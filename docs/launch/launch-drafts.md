@@ -1,6 +1,6 @@
 # Hum: launch drafts
 
-Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country). Every figure below is taken from a live answer on humearth.org; if you change a number, check it against that answer first.
+Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country), and again the same day for the six local answers (Loudoun County, Phoenix, Querétaro, and bills in Ireland, Great Britain and Georgia). Every figure below is taken from a live answer on humearth.org; if you change a number, check it against that answer first.
 
 **Before posting anywhere**
 
@@ -42,7 +42,7 @@ Post at news.ycombinator.com/submit. Weekday mornings US Eastern time tend to ge
 >
 > The front page opens on the night globe with a counter of the electricity data centres have used since you arrived, then lets you tap common claims to see Hum's verdict. If your browser is set to the UK, Ireland, Germany, France, Spain, India, Canada or Brazil, comparisons use a typical home in your country, from that country's own statistics.
 >
-> There are 49 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth
+> There are 55 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth
 >
 > **[optional]** I built it with heavy use of an AI coding assistant, which is part of why I wanted the numbers checked by the build and not by trust.
 >
@@ -146,7 +146,7 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 
 ## 4. For people near a data centre (local groups, planning meetings)
 
-Only where a data centre is being proposed or built. Check the group's rules first.
+Only where a data centre is being proposed or built. Check the group's rules first. If the place has its own answer (list below), lead with that one and put the general page second.
 
 **Title**
 
@@ -157,3 +157,19 @@ Only where a data centre is being proposed or built. Check the group's rules fir
 > If you're trying to work out what a data centre would mean locally, I've collected what's actually published on noise, water, electricity bills, new power plants, jobs and waste heat, with every figure linked to where it comes from and a note where nobody has published anything: https://humearth.org/near-a-data-centre
 >
 > I made this independently; no company funds it. If there's a question about our area it doesn't answer, tell me and I'll look for a source.
+
+**Places with their own answer**
+
+Swap in the matching line as the first paragraph of the body. Each line is taken from the live answer.
+
+- **Loudoun County, Virginia.** Title: "What data centres mean for Loudoun, with the county's own figures"
+  > Data centres paid about 39% of Loudoun County's budget in fiscal year 2026, and the county has generally cut the home tax rate each year for ten years. The page also covers the noise limit at a home's property line (55 dBA), the power lines, the 95 existing and proposed substations, and drinking water, with what nobody publishes yet: https://humearth.org/q/loudoun
+- **Phoenix area, Arizona.**
+  > Are data centres using up the Phoenix area's water? Not on the evidence published so far: farming there uses hundreds of times more. The bigger water cost is at the power plants that make their electricity, and electricity is the tighter limit: https://humearth.org/q/phoenix-water
+- **Querétaro, Mexico.** The page is in English; say so if the group writes in Spanish.
+  > Nobody publishes how much water Querétaro's data centres use; the state says it will start in 2027. The page sets out what does exist (one Microsoft permit, the industry's own figure, the aquifers' official deficits) and the strain on the power grid: https://humearth.org/q/queretaro
+- **Electricity bills, by place.** For a group arguing about bills, link the place's own answer:
+  - Ireland: probably a little, but no official body has put a figure on it. https://humearth.org/q/ireland-bills
+  - Great Britain: nobody official knows yet; estimates run from £35 a year less to £317 a year more. https://humearth.org/q/uk-bills
+  - Georgia, US: not so far on the official record; base rates are frozen until the end of 2028. https://humearth.org/q/georgia-bills
+  - Eastern US (PJM: Ohio, Virginia, Maryland, Pennsylvania, New Jersey and others): estimates land around $9 to $11 a month. https://humearth.org/q/bill-dollars
