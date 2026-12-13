@@ -1,12 +1,12 @@
 {
-  "contentHash": "1ebe9df96577468e",
-  "builtAt": "2026-11-08",
+  "contentHash": "353b36c7ef3fc31a",
+  "builtAt": "2026-12-13",
   "dataset": {
     "name": "Ember yearly electricity data (global)",
     "page": "https://ember-energy.org/data/yearly-electricity-data/",
     "url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
-    "retrieved": "2026-11-08",
-    "sha256": "08932763076fa781634371dd1b75d8156f76592710c7e984836ed56a663d5688",
+    "retrieved": "2026-12-13",
+    "sha256": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
     "licence": "CC-BY-4.0",
     "checked": "dataset",
     "filter": {
@@ -22,11 +22,11 @@
   "countries": [
     {
       "name": "India",
-      "demandTWh": 2081.387
+      "demandTWh": 2094.11
     },
     {
       "name": "Russia",
-      "demandTWh": 1177.743
+      "demandTWh": 1177.824
     },
     {
       "name": "Japan",
@@ -54,7 +54,7 @@
     },
     {
       "name": "Mexico",
-      "demandTWh": 389.731
+      "demandTWh": 389.423
     },
     {
       "name": "Italy",
@@ -74,11 +74,11 @@
     },
     {
       "name": "Sweden",
-      "demandTWh": 136.546
+      "demandTWh": 136.598
     },
     {
       "name": "Netherlands",
-      "demandTWh": 120.987
+      "demandTWh": 120.997
     }
   ]
 }
