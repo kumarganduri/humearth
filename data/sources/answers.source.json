@@ -1689,9 +1689,9 @@
     },
     "del_masley": {
       "publisher": "Andy Masley, independent blog (13 August 2025), his own sums from a drive data sheet and average water use",
-      "quote": "To save as much water in data centers as fixing your toilet would save, you would need to delete 1.5 billion photos, or 200 billion emails.",
+      "quote": "To save as much water in data centers as fixing your toilet would save, you would need to delete 1.5 billion photos, or 127 billion emails.",
       "url": "https://blog.andymasley.com/p/contra-the-uk-government-please-dont",
-      "retrieved": "2026-11-08",
+      "retrieved": "2026-12-13",
       "kind": "estimate",
       "checked": "page"
     },
@@ -3112,26 +3112,26 @@
       "checked": "page"
     },
     "ca_ab_requests": {
-      "publisher": "Government of Alberta, AI Data Centres in Alberta: Is Alberta’s grid ready? (citing the grid operator AESO’s connection list of July 30, 2026; requests in megawatts of capacity, not energy used)",
+      "publisher": "Government of Alberta, AI Data Centres in Alberta: Is Alberta’s grid ready? (citing the grid operator AESO’s connection list of July 30, 2026; requests in megawatts of capacity, not energy used) (Internet Archive copy of 8 Nov 2026; Alberta has since moved the page and removed these figures)",
       "quote": "Companies have asked to connect roughly 19,565 megawatts of new data centre load, far more than the AESO allowed onto the grid in this first stage.",
-      "url": "https://www.alberta.ca/datacentres/grid",
-      "retrieved": "2026-11-15",
+      "url": "https://web.archive.org/web/20261108155437/https://www.alberta.ca/datacentres/grid",
+      "retrieved": "2026-12-13",
       "kind": "report",
       "checked": "page"
     },
     "ca_ab_limit": {
-      "publisher": "Government of Alberta, AI Data Centres in Alberta: Is Alberta’s grid ready? (citing the grid operator AESO’s connection list of July 30, 2026; requests in megawatts of capacity, not energy used)",
+      "publisher": "Government of Alberta, AI Data Centres in Alberta: Is Alberta’s grid ready? (citing the grid operator AESO’s connection list of July 30, 2026; requests in megawatts of capacity, not energy used) (Internet Archive copy of 8 Nov 2026; Alberta has since moved the page and removed these figures)",
       "quote": "It studied how much new large load the existing grid could safely serve and set an interim limit of 1,200 megawatts. That interim room is now fully taken.",
-      "url": "https://www.alberta.ca/datacentres/grid",
-      "retrieved": "2026-11-15",
+      "url": "https://web.archive.org/web/20261108155437/https://www.alberta.ca/datacentres/grid",
+      "retrieved": "2026-12-13",
       "kind": "report",
       "checked": "page"
     },
     "ca_ab_peak": {
-      "publisher": "Government of Alberta, AI Data Centres in Alberta: Is Alberta’s grid ready? (citing the grid operator AESO’s connection list of July 30, 2026; requests in megawatts of capacity, not energy used)",
+      "publisher": "Government of Alberta, AI Data Centres in Alberta: Is Alberta’s grid ready? (citing the grid operator AESO’s connection list of July 30, 2026; requests in megawatts of capacity, not energy used) (Internet Archive copy of 8 Nov 2026; Alberta has since moved the page and removed these figures)",
       "quote": "Requests to connect data centres in Alberta exceed the most power the entire province has ever used in a single hour.",
-      "url": "https://www.alberta.ca/datacentres/grid",
-      "retrieved": "2026-11-15",
+      "url": "https://web.archive.org/web/20261108155437/https://www.alberta.ca/datacentres/grid",
+      "retrieved": "2026-12-13",
       "kind": "report",
       "checked": "page"
     },
@@ -6250,7 +6250,7 @@
       "chips": [],
       "result": "No. The saving is far too small to notice",
       "reveal": "Keeping 1,000 photos for a year uses about 160 to 470 ml of water, by Hum’s sums. A leaky loo can waste 200 to 400 litres a day.",
-      "answer": "No. Data centres do use water to keep cool, but stored files are a small part of their work: storage systems use about 5% of data-centre electricity (IEA). Hum’s sums: one 18 TB data-centre drive idles at 5.3 W. So 1,000 photos of 5 MB, kept as 3 copies, use about 39 Wh a year, about 2 phone charges. At 1 to 9 litres of water per kWh at the data centre (Li et al.), plus 3.14 at US power stations, that’s about 160 to 470 ml a year. The same government advice says a leaky loo can waste 200 to 400 litres a day: about 426 times more, every single day. Andy Masley, an independent writer, worked out you’d need to delete 1.5 billion photos, or 200 billion emails, to match fixing one leaky toilet.",
+      "answer": "No. Data centres do use water to keep cool, but stored files are a small part of their work: storage systems use about 5% of data-centre electricity (IEA). Hum’s sums: one 18 TB data-centre drive idles at 5.3 W. So 1,000 photos of 5 MB, kept as 3 copies, use about 39 Wh a year, about 2 phone charges. At 1 to 9 litres of water per kWh at the data centre (Li et al.), plus 3.14 at US power stations, that’s about 160 to 470 ml a year. The same government advice says a leaky loo can waste 200 to 400 litres a day: about 426 times more, every single day. Andy Masley, an independent writer, worked out you’d need to delete 1.5 billion photos, or 127 billion emails, to match fixing one leaky toilet.",
       "world": "What did help: Yorkshire Water reported a 10% fall in home water use after its hosepipe ban, up to 80 million litres a day. Data-centre water is real but local: US data centres consumed about 17 billion US gallons (about 64 billion litres) on site in a recent year (a Berkeley Lab estimate).",
       "you": true,
       "why": "It points at something real, data-centre cooling water, but at a part of it, stored files, that is far too small to matter. The advice gave no figure.",
