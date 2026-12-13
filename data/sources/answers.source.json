@@ -3758,6 +3758,918 @@
       "retrieved": "2026-12-13",
       "kind": "rule",
       "checked": "page"
+    },
+    "phx_ceres_now": {
+      "publisher": "Grist, same article, reporting the Ceres analysis, March 2026",
+      "quote": "An analysis from the sustainability advocacy organization Ceres estimated that the data centers active in Phoenix last summer used around 385 million gallons of water per year.",
+      "url": "https://grist.org/technology/arizona-water-data-centers-semiconducters",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "phx_kyl_ag": {
+      "publisher": "Phoenix New Times, quoting Sarah Porter, director of ASU's Kyl Center for Water Policy, September 2025",
+      "quote": "To Porter, these numbers are not particularly eye-opening in comparison to agriculture, which uses about 580,000 acre-feet per year in the Phoenix area.",
+      "url": "https://www.phoenixnewtimes.com/news/phoenix-data-center-water-use-surge-nearly-tenfold-study-22762054/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "phx_az_total": {
+      "publisher": "Circle of Blue, 'Data centers a small but growing factor in Arizona's water budget', citing Bluefield Research, April 2025",
+      "quote": "Walsh’s research at Bluefield indicates that data center water consumption in Arizona in 2025 will be roughly 905 million gallons, or 2,777 acre-feet.",
+      "url": "https://www.circleofblue.org/2025/supply/data-centers-a-small-but-growing-factor-in-arizonas-water-budget/",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "phx_az_share": {
+      "publisher": "Circle of Blue, same article, citing Bluefield Research, April 2025",
+      "quote": "It’s less than a tenth of one percent of the state’s annual water use.",
+      "url": "https://www.circleofblue.org/2025/supply/data-centers-a-small-but-growing-factor-in-arizonas-water-budget/",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "phx_ceres_future": {
+      "publisher": "Grist, same article, reporting the Ceres projection, March 2026",
+      "quote": "Ceres projected that the metropolitan’s data center water consumption could grow tenfold to around 3.8 billion gallons per year.",
+      "url": "https://grist.org/technology/arizona-water-data-centers-semiconducters",
+      "retrieved": "2026-12-13",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "phx_metro_share": {
+      "publisher": "Grist, same article (Grist's own comparison against regional water totals), March 2026",
+      "quote": "But even that worst-case-scenario would make data center usage equivalent to just around 1 percent of total residential water consumption in the Phoenix area — and less than half a percent of the region’s total 2024 water usage.",
+      "url": "https://grist.org/technology/arizona-water-data-centers-semiconducters",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "phx_ceres_af": {
+      "publisher": "Phoenix New Times, reporting the Ceres study's direct (on-site) and indirect (power-plant) water figures, September 2025",
+      "quote": "The study’s figures for direct and indirect water use by the data centers come to 11,000 and 44,500 acre-feet per year, respectively.",
+      "url": "https://www.phoenixnewtimes.com/news/phoenix-data-center-water-use-surge-nearly-tenfold-study-22762054/",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "phx_phoenix_rule": {
+      "publisher": "KJZZ, same article, describing the City of Phoenix large water user ordinance, October 2026",
+      "quote": "Since 2024, anybody who wants to use 250,000 gallons or more per day has had to send a special application to the city’s water department, including strategies to use water efficiently and reduce waste.",
+      "url": "https://kjzz.org/science/2026-10-28/arizona-data-centers-drive-up-water-demand-but-not-the-way-you-might-think",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "phx_phoenix_rule500": {
+      "publisher": "Independent Newsmedia (YourValley), 'New Phoenix ordinance adds requirements for large water users', citing a City of Phoenix release, March 2024",
+      "quote": "Any new users projected to use more than 500,000 gallons per day must submit a conservation plan, meet at least 30 percent of their consumptive water demand with recycled or conserved water and fit within the city's existing Water Resource Portfolio, according to a city release.",
+      "url": "https://www.yourvalley.net/stories/new-phoenix-ordinance-adds-requirements-for-large-water-users,482642",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "phx_chandler_policy": {
+      "publisher": "Circle of Blue, reporting City of Chandler's 2015 data-centre water policy, April 2025",
+      "quote": "The city regulates data center water use through a 2015 policy that limits these facilities to 115 gallons per day, per thousand square feet of space.",
+      "url": "https://www.circleofblue.org/2025/supply/data-centers-a-small-but-growing-factor-in-arizonas-water-budget/",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "phx_chandler_vote": {
+      "publisher": "FOX 10 Phoenix, 'Chandler City Council unanimously rejects proposed data center', December 2025",
+      "quote": "The Chandler City Council on Dec. 11 unanimously rejected a controversial proposal to rezone 40 acres for a 400,000-square-foot data center, drawing large crowds of opposing residents.",
+      "url": "https://www.fox10phoenix.com/news/chandler-data-center-proposal-draws-heavy-opposition-council-meeting",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "phx_tucson_dcrule": {
+      "publisher": "KJZZ, 'Here is what's in Tucson's new data center rules while city explores ban options', August 2026",
+      "quote": "If the site plans to use more than 7 million gallons of water per month, it must disclose its intended long-term water use plans and draw up conservation measures with the city.",
+      "url": "https://www.kjzz.org/fronteras-desk/2026-08-06/here-is-whats-in-tucsons-new-data-center-rules-while-city-explores-ban-options",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "phx_srp_peak": {
+      "publisher": "Salt River Project, 'Data Centers and SRP' page, 2026",
+      "quote": "Data centers contributed 7% to SRP's summer 2026 peak demand record and are projected to be SRP's fastest-growing customer segment.",
+      "url": "https://srpnet.com/about/data-center-facts",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "phx_aps_peak": {
+      "publisher": "KJZZ, 'Arizona utilities scramble to keep up as data center boom drives rapid expansion of the power grid', quoting Mike Eugenis, APS director of resource planning, October 2026",
+      "quote": "Last year data center customers were about 5% of our peak load, and this year we think that they’re about 7% of our peak load.",
+      "url": "https://www.kjzz.org/text/business/2026-10-26/arizona-utilities-scramble-to-keep-up-as-data-center-boom-drives-rapid-expansion-of-the-power-grid",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "phx_asu_requests": {
+      "publisher": "Arizona State University news, '4 elements guiding the data center debate', March 2026",
+      "quote": "40,000 megawatts: Amount of electricity that data centers have requested from Arizona’s three largest electricity providers.",
+      "url": "https://news.asu.edu/b/20260325-data-center-water-power-supply",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "phx_goodyear_private": {
+      "publisher": "Independent Newsmedia (Goodyear Independent), quoting Tammy Vo, City of Goodyear digital communications director, April 2024",
+      "quote": "“The information on Microsoft’s water usage is proprietary to Microsoft and cannot be shared by the city,” she wrote.",
+      "url": "https://www.yourvalley.net/goodyear-independent/stories/report-goodyear-air-cooled-ai-data-centers-guzzling-unknown-millions-of-gallons-of-water,489591",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "phx_mesa_industrial": {
+      "publisher": "Grist, 'Arizona's water is drying up. That's not stopping the data center rush', reporting City of Mesa water data, March 2026",
+      "quote": "Even in Mesa, where both Apple and Meta own clusters of data centers, industrial water usage only accounted for around 6 percent of the city’s total potable usage in 2024.",
+      "url": "https://grist.org/technology/arizona-water-data-centers-semiconducters",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ieb_cso_share": {
+      "publisher": "Central Statistics Office (Ireland), Data Centres Metered Electricity Consumption 2025, key findings (7 July 2026; metered consumption)",
+      "quote": "The percentage share of total metered electricity consumption used by data centres rose to 23% in 2025 from 5% in 2015",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ieb_fearon_past": {
+      "publisher": "Seán Fearon (ICTA-UAB), 'The Cost of Data Centres' report commissioned by Friends of the Earth Ireland and Beyond Fossil Fuels, May 2026, executive summary",
+      "quote": "The average household may have paid an estimated €360 in additional electricity costs between 2015-2023 due to the intensity of data centre presence on the Irish Single Electricity Market (ISEM) grid putting upward pressure on prices.",
+      "url": "https://www.friendsoftheearth.ie/assets/files/pdf/the_cost_of_data_centres_-_modelling_the_household_electricity_costs_of_irelands_data_centre_sectordocxpdf.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ieb_fearon_total": {
+      "publisher": "Seán Fearon (ICTA-UAB), 'The Cost of Data Centres' report commissioned by Friends of the Earth Ireland and Beyond Fossil Fuels, May 2026, executive summary",
+      "quote": "Cumulatively for all Irish households, this data centre price effect was as high as €715 million.",
+      "url": "https://www.friendsoftheearth.ie/assets/files/pdf/the_cost_of_data_centres_-_modelling_the_household_electricity_costs_of_irelands_data_centre_sectordocxpdf.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ieb_fearon_future": {
+      "publisher": "Seán Fearon (ICTA-UAB), 'The Cost of Data Centres' report commissioned by Friends of the Earth Ireland and Beyond Fossil Fuels, May 2026, executive summary",
+      "quote": "Depending on the growth of the data centre sector in the future, the average Irish household could expect to pay a further approximated €295 (low demand scenario), €461 (median demand scenario), and €644 (high demand scenario) cumulatively in the 10 year period 2025-2034.",
+      "url": "https://www.friendsoftheearth.ie/assets/files/pdf/the_cost_of_data_centres_-_modelling_the_household_electricity_costs_of_irelands_data_centre_sectordocxpdf.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "ieb_fearon_caveat": {
+      "publisher": "Friends of the Earth Ireland, news post on the report, May 2026, footnote 4 (note from the author Dr Seán Fearon)",
+      "quote": "This report is a modelling exercise. It does not claim to predict the future, and all results in the above sections are estimates.",
+      "url": "https://www.friendsoftheearth.ie/news/the-cost-of-data-centre-growth-in-ireland-households-paid-an-estimated-715-million-more-in-electrici/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ieb_dper": {
+      "publisher": "RTÉ Prime Time, 21 August 2025, reporting a November 2024 Department of Public Expenditure memo to ministers released under FOI",
+      "quote": "The document stated that a single data centre can use as much electricity as Kilkenny and that demand from the sector is expected to rise to 30% of all national use by 2030, \"placing upward pressure on electricity prices\".",
+      "url": "https://www.rte.ie/news/primetime/2025/0821/1529518-govt-warned-of-rising-household-bills-as-data-centres-strain-grid",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ieb_mulligan": {
+      "publisher": "Irish Examiner, 13 May 2026, reporting CRU chair Fergal Mulligan at the Oireachtas Energy Committee",
+      "quote": "“At the moment, data centres carry their fair proportion of network charges,” he said.",
+      "url": "https://www.irishexaminer.com/news/arid-41844252.html",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ieb_leu_charges": {
+      "publisher": "CRU, Large Energy Users Connection Policy decision paper CRU/2025236 (12 December 2025), section 5.1.6 Cost burden & Tariff review",
+      "quote": "The CRU notes that all electricity market charges and a significant percentage of electricity network charges are levied on SEM demand on a €/MWh basis.",
+      "url": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ieb_leu_base": {
+      "publisher": "CRU, Large Energy Users Connection Policy decision paper CRU/2025236 (12 December 2025), section 5.1.6 Cost burden & Tariff review",
+      "quote": "This means that the costs captured by the tariffs/charges are being spread over a larger volume of demand, which has the potential to lower costs on a per unit basis.",
+      "url": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ieb_pr6_dom": {
+      "publisher": "CRU, Price Review Six Final Determination, Impact Analysis Note CRU2025198 (16 December 2025), Table 1 row: domestic customer network charges 2024-25 €, 2029-30 € baseline, change, 2029-30 € high scenario, change (nominal)",
+      "quote": "Domestic 384 442 +59 (+15%) 490 +106 (+28%)",
+      "url": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025198_-_Price_Review_Six_-_Final_Determination_-_Impact_Analysis_Note.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "ieb_pr6_xleu": {
+      "publisher": "CRU, Price Review Six Final Determination, Impact Analysis Note CRU2025198 (16 December 2025), Table 1 row: Extra Large Energy User (XLEU, 190 GWh a year archetype) network charges 2024-25 €, 2029-30 € baseline, change, 2029-30 € high scenario, change (nominal)",
+      "quote": "XLEU 6,758,543 5,379,773 -1,378,770 (-20%) 6,351,624 -406,919 (-6%)",
+      "url": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025198_-_Price_Review_Six_-_Final_Determination_-_Impact_Analysis_Note.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "ieb_pr6_avg": {
+      "publisher": "CRU, Price Review Six Final Determination, Summary Paper CRU2025193 (16 December 2025)",
+      "quote": "As a guide over the five years, the CRU expects the average annual increase for a typical domestic customer’s network tariff to be around €12.",
+      "url": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025193_-_Price_Review_Six_-_Final_Determination_-_Summary_Paper.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "ieb_gannon": {
+      "publisher": "Irish Examiner, 29 September 2026, reporting CRU Commissioner Jim Gannon at an Oireachtas committee",
+      "quote": "He said network tariffs had increased by 175% for large energy users between 2020 and 2026, while the comparable increase in network charges for domestic users was 45%.",
+      "url": "https://www.irishexaminer.com/news/arid-41917285.html",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ieb_ryan": {
+      "publisher": "The Irish Times, 22 September 2026, reporting Eve Ryan's (Trinity College Dublin) report 'By Design, Not by Default', launched by MEP Lynn Boylan",
+      "quote": "It is not possible to assess how much Irish households are paying to subsidise the proliferation of data centres due to an absence of transparency and traceability, according to a new report on how network charges are imposed.",
+      "url": "https://www.irishtimes.com/ireland/2026/09/22/households-put-on-the-hook-for-cost-of-data-centre-expansion-to-electricity-grid/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ieb_cru_forecast": {
+      "publisher": "Commission for Regulation of Utilities (CRU), news release on its data centre connection policy decision, 12 December 2025 (citing EirGrid's forecast)",
+      "quote": "This increase in demand will result in data centre electricity demand consumption increasing from 22% of national electricity demand in 2024 to 31% by 2034.",
+      "url": "https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/",
+      "retrieved": "2026-12-13",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "ieb_esri_pso": {
+      "publisher": "ESRI Research Bulletin 2019/11, Muireann Lynch and Mel Devine, 'Who pays for renewables? The effect of datacentres on renewable subsidies' (June 2019; PSO levy, 2016 basis)",
+      "quote": "If the extra generation is met by onshore wind generation, subsidisation costs for the residential sector increase by 3% for the median demand scenario, and 7% for the high demand scenario, relative to the low demand scenario.",
+      "url": "https://www.esri.ie/system/files/publications/RB201911_0.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ieb_pso": {
+      "publisher": "CRU, news release: CRU approves 2026/27 electricity network charges and reduced PSO Levy (29 July 2026)",
+      "quote": "From 1 October 2026, this will result in a small positive levy for customers, with monthly charges of €0.51 for domestic customers, €1.93 for small commercial customers and €0.24/kVA for medium and large commercial customers.",
+      "url": "https://www.cru.ie/about-us/news/cru-approves-202627-electricity-network-charges-and-reduced-pso-levy/",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_connect_fair": {
+      "publisher": "Ofgem, 'Connect Update: Demand Connections Reform', June 2026",
+      "quote": "We want to achieve a fair allocation of the cost of connecting new large-scale demand, balancing the needs of connecting customers, with the needs of the wider consumer base.",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-06/demand-connections-reform-update-June.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_scr_demand": {
+      "publisher": "Ofgem, Access and Forward-Looking Charges Significant Code Review: Final Decision, May 2022 (in force from April 2023)",
+      "quote": "Remove the contribution to reinforcement for demand connections by introducing a ‘fully shallow’ connection charging boundary.",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2022-05/Access%20SCR%20-%20Final%20Decision.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_scr_shallow": {
+      "publisher": "Ofgem, Access and Forward-Looking Charges Significant Code Review: Final Decision, May 2022 (in force from April 2023)",
+      "quote": "This would result in a ‘fully shallow’ connection boundary, with 100% of reinforcement costs funded through DUoS charges.",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2022-05/Access%20SCR%20-%20Final%20Decision.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_techuk_network": {
+      "publisher": "techUK (tech industry trade body), 'Do data centres drive up my energy bills?', November 2026",
+      "quote": "However, data centres do require significant new power capacity and more grid to deliver it, which increases network charges on consumer bills.",
+      "url": "https://www.techuk.org/insights/news/do-data-centres-drive-up-my-energy-bills",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "gbb_ofgem_surge": {
+      "publisher": "Ofgem, press release 'Ofgem acts to free up grid capacity by tackling speculative data centre projects', July 2026",
+      "quote": "come as demand connection applications have surged from 41 gigawatts (GW) to 125GW, in under a year",
+      "url": "https://www.ofgem.gov.uk/press-release/ofgem-acts-free-grid-capacity-tackling-speculative-data-centre-projects",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "gbb_queue_size": {
+      "publisher": "Ofgem, 'Demand Connections: Data Centre Queue Analysis', December 2026",
+      "quote": "The identified data centre connections queue comprises 75.8GW across 373 projects, of which 58.3GW (77%) are located in the transmission queue and 17.5GW (23%) in the distribution queue.",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-12/Queue-analysis-publication.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "gbb_queue_2030": {
+      "publisher": "Ofgem, 'Demand Connections: Data Centre Queue Analysis', December 2026",
+      "quote": "Only 8.2GW of identified capacity is scheduled to connect by 2030, while around 65GW have connection dates extending to 2042 (excluding 2.72GW with unconfirmed connection dates).",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-12/Queue-analysis-publication.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "gbb_curate_peak": {
+      "publisher": "Ofgem, consultation 'Proposed data centre connection reforms' (Curate), July 2026",
+      "quote": "Peak GB electricity demand in 2025/26 … was 45 GW.",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "gbb_curate_borne": {
+      "publisher": "Ofgem, consultation 'Proposed data centre connection reforms' (Curate), July 2026",
+      "quote": "At the same time, all the associated costs and harms of non-viable, speculative projects holding queue position are directly or indirectly borne by consumers.",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_ofgem_risk": {
+      "publisher": "Ofgem, press release on its data centre connections consultation (Eleanor Warburton, Director for Energy System Design and Development), July 2026",
+      "quote": "Britain's electricity demand connections queue has more than tripled in size in less than a year, and consumers should not bear the risks created by speculative projects taking up space in the system.",
+      "url": "https://www.ofgem.gov.uk/press-release/ofgem-acts-free-grid-capacity-tackling-speculative-data-centre-projects",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_ofgem_fee": {
+      "publisher": "Ofgem, press release on its data centre connections consultation (proposal, not yet decided), July 2026",
+      "quote": "The fee would be set within a proposed range of £237,500 to £712,500 per megawatt, equivalent to around 2.5% to 7.5% of average project costs.",
+      "url": "https://www.ofgem.gov.uk/press-release/ofgem-acts-free-grid-capacity-tackling-speculative-data-centre-projects",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_aigz_discount": {
+      "publisher": "UK Department for Science, Innovation and Technology, policy paper 'Delivering AI Growth Zones', November 2025",
+      "quote": "From April 2027, subject to legislative timetables, data centres in AI Growth Zones will see a reduction in electricity costs of up to: £24/MWh in Scotland £16/MWh in Cumbria £14/MWh in the North East, with a review point in 2030.",
+      "url": "https://www.gov.uk/government/publications/delivering-ai-growth-zones/delivering-ai-growth-zones",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_aigz_80m": {
+      "publisher": "UK Department for Science, Innovation and Technology, policy paper 'Delivering AI Growth Zones', November 2025",
+      "quote": "save a 500 MW data centre up to £80 million annually in electricity bills",
+      "url": "https://www.gov.uk/government/publications/delivering-ai-growth-zones/delivering-ai-growth-zones",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "gbb_aigz_exempt": {
+      "publisher": "UK Department for Science, Innovation and Technology, policy paper 'Delivering AI Growth Zones', November 2025",
+      "quote": "While the precise approach will be determined following consultation, data centres in eligible AI Growth Zone projects will be exempt from paying a portion of the costs that they pay into the electricity system.",
+      "url": "https://www.gov.uk/government/publications/delivering-ai-growth-zones/delivering-ai-growth-zones",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_aigz_nocost": {
+      "publisher": "UK Department for Science, Innovation and Technology, policy paper 'Delivering AI Growth Zones', November 2025 (government's own claim; no costing published)",
+      "quote": "the design of the approach means there will be no additional cost for other electricity billpayers",
+      "url": "https://www.gov.uk/government/publications/delivering-ai-growth-zones/delivering-ai-growth-zones",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_reg_taxes": {
+      "publisher": "The Register (news), on the AI Growth Zones policy paper, November 2025",
+      "quote": "The scheme will impose no additional cost on other electricity billpayers, the document claims, however, if discounts were to be covered by the government, that would still equate to ordinary people subsidizing energy bills for datacenters via their taxes.",
+      "url": "https://www.theregister.com/2025/11/18/uk_ai_growth_zones/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "gbb_techuk_bcg": {
+      "publisher": "techUK (tech industry trade body), reporting a Boston Consulting Group estimate, November 2026",
+      "quote": "Boston Consulting Group has estimated that connecting 14 GW of the data centre pipeline would cut £35 from every household’s annual bill by 2035.",
+      "url": "https://www.techuk.org/insights/news/do-data-centres-drive-up-my-energy-bills",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "gbb_greens_317": {
+      "publisher": "Resultsense (news, via Daily Record), reporting a Scottish Greens (political party) estimate, November 2026",
+      "quote": "The Scottish Greens have calculated that if all 30 hyperscale AI data centres proposed for Scotland were built, average household energy bills would rise by £317 a year.",
+      "url": "https://www.resultsense.com/news/2026-11-23-scottish-greens-data-centres-energy-bills/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "gbb_cap_jan27": {
+      "publisher": "Ofgem, press release 'Energy price cap to rise by 26% from January 2027', November 2026",
+      "quote": "For a typical household paying by Direct Debit for gas and electricity this means the annualised figure rising from £1,723 to £2,166 if this level was sustained for a year.",
+      "url": "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_cap_wholesale": {
+      "publisher": "Ofgem, 'Energy price cap (default tariff) update from 1 January 2027' letter, November 2026 (on the wholesale cost allowance)",
+      "quote": "It now makes up 56% of the total price cap as compared to 47% in the previous quarter.",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-11/summary-of-changes-to-energy-price-cap-1-January-to-31-March-2027.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_cap_network": {
+      "publisher": "Ofgem, 'Summary of changes to energy price cap 1 April to 30 June 2026', February 2026 (dual fuel, typical household)",
+      "quote": "Network costs: The network cost allowance has increased from £397 to £463.",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-02/Summary-of-changes-to-energy-price-cap-1-April-to-30-June-2026.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gbb_cap_apr26": {
+      "publisher": "Ofgem, 'Summary of changes to energy price cap 1 April to 30 June 2026', February 2026",
+      "quote": "The level of the Direct Debit price cap, for cap period 16a (1 April to 30 June 2026) will decrease from £1,758 to £1,641 for a typical customer.",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-02/Summary-of-changes-to-energy-price-cap-1-April-to-30-June-2026.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gab_bills_43": {
+      "publisher": "Atlanta Journal-Constitution, reporting PSC-approved rate increases, February 2026",
+      "quote": "A series of rate increases approved by members of the PSC tacked on an average $43 a month to customer bills since 2023, and more may be on the way later in the decade.",
+      "url": "https://www.ajc.com/business/2026/02/georgia-power-floats-plan-to-lower-customers-monthly-bills",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "gab_fuel_16": {
+      "publisher": "Atlanta Journal-Constitution, reporting PSC-approved rate increases, February 2026",
+      "quote": "Part of that increase was a $16-a-month hike for fuel costs starting June 2023, mostly from rising gas prices when Russia invaded Ukraine the year before.",
+      "url": "https://www.ajc.com/business/2026/02/georgia-power-floats-plan-to-lower-customers-monthly-bills",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "gab_freeze": {
+      "publisher": "Georgia PSC Staff and Georgia Power, joint statement on a large-load contract (filed with the PSC, Docket 44280), August 2026",
+      "quote": "Finally, pursuant to the July 31, 2025, Commission Order in Docket No. 44280, base rates are currently frozen through December 31, 2028.",
+      "url": "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/228126/109296",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gab_freeze_exceptions": {
+      "publisher": "Georgia Public Service Commission, news release on the fuel and storm-cost stipulation, May 2026",
+      "quote": "The only exceptions to the freeze were an outstanding fuel case and a case regarding storm damage recovery, mostly from Hurricane Helene.",
+      "url": "https://psc.ga.gov/site/assets/files/9488/media_advisory_5_28_26_fuel_storm_stip_approval.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gab_fuel_storm_2026": {
+      "publisher": "Georgia Public Service Commission, news release on the fuel and storm-cost stipulation, May 2026",
+      "quote": "In a deal reached earlier this month between Georgia Power and the PSC’s Public Interest Advocacy Staff, the utility agreed to cut $13 million from its fuel recovery estimates and agreed to several cost-cutting measures that – combined – reduced the average homeowner’s bill by $4.03 per month.",
+      "url": "https://psc.ga.gov/site/assets/files/9488/media_advisory_5_28_26_fuel_storm_stip_approval.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gab_load_forecast": {
+      "publisher": "Georgia Public Service Commission, order certifying capacity (Dockets 56298 and 56310), December 2025",
+      "quote": "it was revised further in the February 2025 load forecast update, predicting total peak load growth of 9,354 MW, from a 16,236 MW Winter Peak 2024/2025 to a 25,590 MW Winter Peak",
+      "url": "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/224882/106095",
+      "retrieved": "2026-12-13",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "gab_cert_9885": {
+      "publisher": "Georgia Public Service Commission, news release on the capacity certification vote, December 2025",
+      "quote": "The Georgia Public Service Commission on Friday voted unanimously (5-0) to approve a stipulated agreement that will allow Georgia Power to produce 9,885 megawatts of new energy.",
+      "url": "https://psc.ga.gov/site/assets/files/9176/media_advisory_dec_19_decision.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gab_dc_contracts_7900": {
+      "publisher": "Atlanta Journal-Constitution, reporting Georgia Power's sworn testimony to the PSC, December 2025",
+      "quote": "Jeffrey Grubb, Georgia Power’s director of resource planning, testified last week that the utility now has signed contracts with data centers representing 7,900 megawatts of demand.",
+      "url": "https://www.ajc.com/business/2025/12/georgia-power-gets-pscs-go-ahead-on-16b-data-center-power-plant-expansion/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "gab_rule_100mw": {
+      "publisher": "Georgia Public Service Commission, news release on the large-load rule, January 2025",
+      "quote": "The new Georgia Power rule states that any new customers using more than 100 megawatts of energy can be billed using terms and conditions beyond those used for standard customers to address risks associated with these large-load users.",
+      "url": "https://psc.ga.gov/site/assets/files/8617/media_advisory_data_centers_rule_1-23-2025.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gab_rule_pay": {
+      "publisher": "Georgia Public Service Commission, news release on the large-load rule, January 2025",
+      "quote": "In addition to site specific costs, the data centers would pay for costs incurred by upstream generation, transmission and distribution to these large-load power users as construction of the data centers progresses.",
+      "url": "https://psc.ga.gov/site/assets/files/8617/media_advisory_data_centers_rule_1-23-2025.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gab_order_850": {
+      "publisher": "Georgia Public Service Commission, order certifying capacity (Dockets 56298 and 56310), December 2025",
+      "quote": "the Company shall file its next base rate case in a manner that will ensure the incremental revenue from large load customers has downward pressure of at least $8.50 per month to the typical residential customer using an average of 1,000 kWh per month for the years 2029, 2030, and 2031.",
+      "url": "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/224882/106095",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gab_joint_15": {
+      "publisher": "Georgia PSC Staff and Georgia Power, joint statement on a large-load contract (filed with the PSC, Docket 44280), August 2026",
+      "quote": "the Company agrees to increase the downward pressure on rates from $8.50 per month to now provide at least $15.00 per month to the typical residential customer using an average of 1,000 kWh per month for the years 2029, 2030, and 2031",
+      "url": "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/228126/109296",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "gab_gp_180": {
+      "publisher": "Georgia Power, 'Data Centers & Your Georgia Power Bill' web page, 2026",
+      "quote": "We will file our next base rate case in 2028 and incremental revenue from large-energy users such as data centers will provide benefits equivalent to approximately $180 per year in savings for the typical residential customer using 1,000 kilowatt-hours per month.",
+      "url": "https://www.georgiapower.com/datacenters",
+      "retrieved": "2026-12-13",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "gab_staff_20": {
+      "publisher": "Georgia PSC Public Interest Advocacy Staff, direct testimony of Newsome, Hayet and Wellborn (Dockets 56298 and 56310), November 2025 (the '…' skips a testimony line number)",
+      "quote": "so the $3.4 billion in additional revenue requirements would result in a … cost of approximately $20/MWh or $20/month for a typical 1,000 kWh per month",
+      "url": "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/224506/105769",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "gab_staff_no_guarantee": {
+      "publisher": "Atlanta Journal-Constitution, quoting PSC staff's written testimony, November 2025",
+      "quote": "“Without executed contracts under the new large load framework, there is no guarantee those costs will not be passed on to existing customers,”",
+      "url": "https://www.ajc.com/business/2025/11/analysts-warn-georgia-power-bills-will-rise-if-psc-approves-data-center-buildout",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_capacity_202mw": {
+      "publisher": "Expansión, reporting the DCD Intelligence study for the Mexican Data Centre Association (MEXDC), December 2026",
+      "quote": "En contraste, esta entidad encabeza la concentración del sector en el país, con 202 MW activos en su territorio, es decir, el 72% de toda la capacidad operativa nacional.",
+      "url": "https://expansion.mx/tecnologia/2026/12/09/cuanta-agua-consumen-data-centers-mexico-informe-mexdc",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_sedesu_250mw": {
+      "publisher": "DatacenterDynamics (Spanish edition), reporting Querétaro's Ministry of Sustainable Development (Sedesu), October 2026 (archived copy)",
+      "quote": "Según los datos ofrecidos por la Sedesu, el estado cuenta con 12 instalaciones operativas que suman 250 MW de capacidad energética instalada, además de otros 18 centros pendientes de construcción.",
+      "url": "https://web.archive.org/web/20261016145318/https://www.datacenterdynamics.com/es/noticias/quer%C3%A9taro-publicar%C3%A1-el-consumo-de-agua-de-sus-centros-de-datos/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_forecast_1300mw": {
+      "publisher": "Publimetro Querétaro, reporting MEXDC projections, May 2026",
+      "quote": "Para 2031, se prevé que los centros de datos o data centers en Querétaro alcancen una operación acumulada de mil 300 megawatts, casi siete veces más que los que albergan actualmente.",
+      "url": "https://www.publimetro.com.mx/queretaro/2026/05/15/industria-de-data-centers-en-queretaro-crecera-7-veces-en-cinco-anos/",
+      "retrieved": "2026-12-13",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "qro_aquifer_queretaro": {
+      "publisher": "CONAGUA, Acuerdo updating the mean annual groundwater availability of Mexico's 653 aquifers, Diario Oficial de la Federación, 9 November 2023 (table row for aquifer 2201 Valle de Querétaro)",
+      "quote": "70.0 4.0 127.024409 0.000000 0.430000 4.102352 0.000000 -65.556761",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5708074&fecha=09/11/2023",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "qro_aquifer_sjr": {
+      "publisher": "CONAGUA, Acuerdo updating the mean annual groundwater availability of Mexico's 653 aquifers, Diario Oficial de la Federación, 9 November 2023 (table row for aquifer 2203 Valle de San Juan del Río)",
+      "quote": "277.9 0.0 329.403900 0.800000 0.060000 4.528801 0.000000 -56.892701",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5708074&fecha=09/11/2023",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "qro_drought_now": {
+      "publisher": "Publimetro Querétaro, reporting CONAGUA's Monitor de Sequía de México, December 2026",
+      "quote": "Alrededor del 49.2% del territorio estatal de Querétaro sufre algún nivel de sequía, afectado a 15 de los 18 municipios.",
+      "url": "https://www.publimetro.com.mx/queretaro/2026/12/10/afecta-sequia-a-la-mitad-del-estado/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_drought_split": {
+      "publisher": "Publimetro Querétaro, reporting CONAGUA's Monitor de Sequía de México, December 2026",
+      "quote": "De acuerdo con el reporte federal, 40.6% de la superficie en la entidad se encuentra afectada por sequía anormal, abarcando 13 municipios; mientras que el 8.6% sufre sequía moderada, golpeando a dos municipios.",
+      "url": "https://www.publimetro.com.mx/queretaro/2026/12/10/afecta-sequia-a-la-mitad-del-estado/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_no_reporting_duty": {
+      "publisher": "DatacenterDynamics (Spanish edition), quoting Querétaro's Secretary of Sustainable Development, October 2026 (archived copy)",
+      "quote": "Según el secretario de Desarrollo Sustentable, Marco Antonio Del Prete Tercero, estas instalaciones no están sujetas actualmente a las mismas obligaciones de información sobre consumo de agua que determinados sectores manufactureros.",
+      "url": "https://web.archive.org/web/20261016145318/https://www.datacenterdynamics.com/es/noticias/quer%C3%A9taro-publicar%C3%A1-el-consumo-de-agua-de-sus-centros-de-datos/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_no_eia": {
+      "publisher": "Context (Thomson Reuters Foundation), quoting Querétaro's Secretary of Sustainable Development, October 2025",
+      "quote": "Marco Del Prete, Secretary of Sustainable Development, said data centres are not classified as an industry but as a service provider, which is why they are exempt from providing environmental impact reports.",
+      "url": "https://www.context.news/ai/data-centres-lured-to-mexico-can-avoid-environmental-reporting",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_publish_2027": {
+      "publisher": "DatacenterDynamics (Spanish edition), reporting the Querétaro state government, October 2026 (archived copy)",
+      "quote": "el Gobierno de Querétaro ha informado que publicará los datos de consumo de agua de los centros de datos que operan en el estado a partir de 2027.",
+      "url": "https://web.archive.org/web/20261016145318/https://www.datacenterdynamics.com/es/noticias/quer%C3%A9taro-publicar%C3%A1-el-consumo-de-agua-de-sus-centros-de-datos/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_msft_concession": {
+      "publisher": "Context (Thomson Reuters Foundation), citing CONAGUA data, September 2024",
+      "quote": "Three years later, Microsoft obtained a concession to extract 25 million litres a year from underground for just one of its two data centres units",
+      "url": "https://www.context.news/ai/thirsty-data-centres-spring-up-in-water-poor-mexican-town",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_msft_concession_share": {
+      "publisher": "Context (Thomson Reuters Foundation), citing CONAGUA data, September 2024",
+      "quote": "That equates to 24% of the water allocated to the municipality for public and urban use sourced from springs in the region, according to data by the National Water Commission (CONAGUA).",
+      "url": "https://www.context.news/ai/thirsty-data-centres-spring-up-in-water-poor-mexican-town",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_msft_wells": {
+      "publisher": "Microsoft, 'Microsoft datacenters in Mexico' fact sheet, October 2025",
+      "quote": "In Mexico, Microsoft purchases water from private wells.",
+      "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Mexico.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "qro_msft_cooling": {
+      "publisher": "Microsoft, 'Microsoft datacenters in Mexico' fact sheet, October 2025",
+      "quote": "These datacenters will use water for cooling less than 15% of the year.",
+      "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Mexico.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "qro_conagua_sources": {
+      "publisher": "Context (Thomson Reuters Foundation), quoting CONAGUA, September 2024",
+      "quote": "Apart from the Microsoft concession, water for other data centres, CONAGUA said, would come from state infrastructure, or concessions already granted to industrial parks in the region.",
+      "url": "https://www.context.news/ai/thirsty-data-centres-spring-up-in-water-poor-mexican-town",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_mexdc_water": {
+      "publisher": "Expansión, reporting the DCD Intelligence study commissioned by the Mexican Data Centre Association (MEXDC), December 2026",
+      "quote": "El 98% de los centros de datos en México opera con sistemas de enfriamiento por aire en circuito cerrado, lo que limita su consumo total a 833,614 litros de agua al mes, según la Mexdc.",
+      "url": "https://expansion.mx/tecnologia/2026/12/09/cuanta-agua-consumen-data-centers-mexico-informe-mexdc",
+      "retrieved": "2026-12-13",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "qro_estimate_15bn": {
+      "publisher": "Xataka México, citing an El País investigation, August 2025",
+      "quote": "Según una investigación de El País, estimaciones sugieren que los nuevos centros en Querétaro podrían consumir 15 mil millones de litros de agua anuales, equivalentes al 13% del consumo del área metropolitana.",
+      "url": "https://www.xataka.com.mx/robotica-e-ia/mexico-esta-recibiendo-centros-datos-que-nunca-hay-problema-paralelo-escasez-agua",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "qro_conagua_no_sanctions": {
+      "publisher": "Publimetro Querétaro, quoting CONAGUA's Querétaro state director, July 2026",
+      "quote": "aclaró que, hasta el momento, no existen procedimientos de sanción contra centros de datos por uso indebido del agua",
+      "url": "https://www.publimetro.com.mx/queretaro/2026/07/16/proponen-candados-para-datacenters-sobre-uso-de-agua/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_blackouts": {
+      "publisher": "Expansión, AFP report, August 2026",
+      "quote": "Pero la vetusta red eléctrica es insuficiente para el desarrollo industrial y los pueblos vecinos, que a veces se quedan sin energía durante días.",
+      "url": "https://expansion.mx/empresas/2026/08/31/mexico-inversiones-centros-datos-apagon-limite-red-electrica",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_blackouts_cause": {
+      "publisher": "Expansión, AFP report, August 2026",
+      "quote": "Expertos y la asociación del sector, MEXDC, sostienen que los apagones no responden a la operación de los centros de datos, como sospechan algunos vecinos.",
+      "url": "https://expansion.mx/empresas/2026/08/31/mexico-inversiones-centros-datos-apagon-limite-red-electrica",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_cfe_26mw": {
+      "publisher": "DPL News, reporting a CFE announcement, January 2026",
+      "quote": "La Comisión Federal de Electricidad (CFE) instalará 26.8 MW de capacidad disponible en Querétaro para atender el crecimiento industrial y proyectos tecnológicos estratégicos en el estado.",
+      "url": "https://dplnews.com/cfe-instala-26-8-mw-energia-aws-abbott-odata-queretaro/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_cfe_finsa": {
+      "publisher": "DPL News, reporting a CFE announcement, January 2026",
+      "quote": "CFE informó que el domingo 11 de enero la Subestación FINSA Querétaro quedó energizada y lista para suministrar 2 MW a Amazon y 6 MW a Abbott Laboratories.",
+      "url": "https://dplnews.com/cfe-instala-26-8-mw-energia-aws-abbott-odata-queretaro/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_cfe_1000mw": {
+      "publisher": "Milenio, reporting CFE figures, May 2026",
+      "quote": "La CFE indicó que, al cierre de abril, se ha ampliado la carga a industrias por 91.5 MW, y con los proyectos en proceso y por licitar, se prevé alcanzar una capacidad adicional cercana a mil MW para atender el crecimiento de la entidad.",
+      "url": "https://amp.milenio.com/negocios/cfe-invierte-en-infraestructura-electrica-para-fortalecer-a-queretaro",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_wait_two_years": {
+      "publisher": "Xataka México, reporting former Energy Regulatory Commission president Guillermo García Alcocer, September 2026",
+      "quote": "Algunos, según Guillermo García Alcocer, ex presidente de la Comisión Reguladora de Energía, llevan hasta dos años esperando algo bastante menos sofisticado: poder conectarse a la red eléctrica.",
+      "url": "https://www.xataka.com.mx/robotica-e-ia/hay-centros-datos-queretaro-que-llevan-dos-anos-esperando-algo-basico-poder-conectarse-a-red-electrica",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "qro_capacity_212mw": {
+      "publisher": "Expansión, reporting MEXDC figures, November 2026",
+      "quote": "Hoy en día, en el panorama nacional la industria registra 279 megawatts de energía en operación solo para centros de datos, distribuidos principalmente en Querétaro (212 MW), la Zona Metropolitana del Valle de México (27.6 MW), Monterrey (24 MW) y Guadalajara (14 MW).",
+      "url": "https://expansion.mx/tecnologia/2026/11/26/data-centers-queretaro-inversion-red-electrica-2026",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ldn_budget_fy26": {
+      "publisher": "Loudoun County Government, Data Center Dashboard page, December 2026 (archived copy)",
+      "quote": "In Fiscal Year 2026, data centers generated $1.2 billion in real and personal property tax revenue, representing 39% of the county's overall budget.",
+      "url": "https://web.archive.org/web/20261206110423/https://www.loudoun.gov/6439/Data-Center-Dashboard",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ldn_budget_fy27": {
+      "publisher": "Loudoun County Government, Data Center Dashboard page, December 2026 (archived copy)",
+      "quote": "The FY 2027 adopted budget projects data center revenue at $1.3 billion, representing 40% of the total budget.",
+      "url": "https://web.archive.org/web/20261206110423/https://www.loudoun.gov/6439/Data-Center-Dashboard",
+      "retrieved": "2026-12-13",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "ldn_tax_rate": {
+      "publisher": "Loudoun County Government, Data Centers: Tax Revenues & County Budget, September 2026 (archived copy)",
+      "quote": "Over the past ten years, the Board of Supervisors has generally lowered the real property tax rate every year from $1.145 in tax year 2016 to $0.805 cents per $100 in assessed value for tax year 2026.",
+      "url": "https://web.archive.org/web/20260921182239/https://www.loudoun.gov/6409/Tax-Revenues-County-Budget",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ldn_tax_risk": {
+      "publisher": "Loudoun County Government, Data Centers: Tax Revenues & County Budget, September 2026 (archived copy)",
+      "quote": "When that revenue source does stop growing and if expenditure growth is not well managed, the Board will need to consider an increase in tax rates for real property or vehicle personal property to meet future expenditure obligations.",
+      "url": "https://web.archive.org/web/20260921182239/https://www.loudoun.gov/6409/Tax-Revenues-County-Budget",
+      "retrieved": "2026-12-13",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "ldn_built": {
+      "publisher": "Loudoun County Government, Data Center Dashboard, Numbers at a Glance table (data center status, square footage, number of buildings), December 2026 (archived copy)",
+      "quote": "Built and Under Construction 58.3 million sq. ft. 245",
+      "url": "https://web.archive.org/web/20261206110423/https://www.loudoun.gov/6439/Data-Center-Dashboard",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ldn_approved": {
+      "publisher": "Loudoun County Government, Data Center Dashboard, Numbers at a Glance table (data center status, square footage, number of buildings), December 2026 (archived copy)",
+      "quote": "Approved, But Not Yet Issued Building Permit* 33.8 million sq. ft 114",
+      "url": "https://web.archive.org/web/20261206110423/https://www.loudoun.gov/6439/Data-Center-Dashboard",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ldn_in_process": {
+      "publisher": "Loudoun County Government, Data Center Dashboard, Numbers at a Glance table (data center status, square footage, number of buildings), December 2026 (archived copy)",
+      "quote": "In Legislative Process* 21 million sq. ft. 54",
+      "url": "https://web.archive.org/web/20261206110423/https://www.loudoun.gov/6439/Data-Center-Dashboard",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ldn_power": {
+      "publisher": "Loudoun County Government citing PJM, Data Centers: Energy Issues & Considerations, October 2026 (archived copy)",
+      "quote": "According to PJM, the Regional Transmission Organization serving Virginia, data centers in Loudoun County cumulatively use at least 3 gigawatt (GW) of power at any given time, which is enough to power 2.25 million average U.S. homes.",
+      "url": "https://web.archive.org/web/20261016034424/https://www.loudoun.gov/6404/Energy-Issues-Considerations",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ldn_generators": {
+      "publisher": "Loudoun County Government, Data Centers: Energy Issues & Considerations, October 2026 (archived copy)",
+      "quote": "In Loudoun, there are more than 4,000 backup generators currently permitted to serve more than 200 data centers.",
+      "url": "https://web.archive.org/web/20261016034424/https://www.loudoun.gov/6404/Energy-Issues-Considerations",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ldn_noise_complaints": {
+      "publisher": "Loudoun County Government, Data Centers: Noise & Air Quality Concerns, September 2026 (archived copy)",
+      "quote": "Noise complaints, which residents may submit online, are among the most persistent issues brought forward to Loudoun County officials and frequently pertain to tonal noise.",
+      "url": "https://web.archive.org/web/20260927115418/https://www.loudoun.gov/6405/Noise-Air-Quality-Concerns",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ldn_noise_limit": {
+      "publisher": "Loudoun County Government, Data Centers: Noise & Air Quality Concerns, September 2026 (archived copy)",
+      "quote": "For residential properties, the maximum allowable sound level at the property line is 55 dBA.",
+      "url": "https://web.archive.org/web/20260927115418/https://www.loudoun.gov/6405/Noise-Air-Quality-Concerns",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ldn_towers": {
+      "publisher": "Loudoun County Government, Data Centers: Energy Issues & Considerations, October 2026 (archived copy)",
+      "quote": "Transmission lines in Loudoun County are typically 150–180-foot-tall steel monopole towers supporting 230- or 500-kilovolt (kV) lines.",
+      "url": "https://web.archive.org/web/20261016034424/https://www.loudoun.gov/6404/Energy-Issues-Considerations",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ldn_substations": {
+      "publisher": "Loudoun County Government, Data Centers: Energy Issues & Considerations, October 2026 (archived copy)",
+      "quote": "As of March 1, 2026, Loudoun County had 95 existing and proposed substations, with additional facilities anticipated as demand continues to grow.",
+      "url": "https://web.archive.org/web/20261016034424/https://www.loudoun.gov/6404/Energy-Issues-Considerations",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ldn_water_share": {
+      "publisher": "Loudoun County Government, Data Centers: Water Considerations, December 2026 (archived copy)",
+      "quote": "On an average day, data centers in Loudoun account for 9% of total potable water use.",
+      "url": "https://web.archive.org/web/20261208210258/https://www.loudoun.gov/6402/Water-Considerations",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ldn_reclaimed": {
+      "publisher": "Loudoun County Government citing Loudoun Water, Data Centers: Water Considerations, December 2026 (archived copy)",
+      "quote": "According to Loudoun Water, the system delivered more than 750 million gallons of reclaimed water to roughly 40 customers in 2025, directly offsetting potential use of potable water.",
+      "url": "https://web.archive.org/web/20261208210258/https://www.loudoun.gov/6402/Water-Considerations",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ldn_potable_2025": {
+      "publisher": "Piedmont Environmental Council (advocacy group), 'Data Centers in Loudoun: A Primer', 2026",
+      "quote": "Potable water consumption by data centers (in addition to their use of the reclaimed water system) also rose steeply, tripling over four years to nearly 952 million gallons in 2025.",
+      "url": "https://www.pecva.org/region/loudoun/data-centers-in-loudoun-a-primer/",
+      "retrieved": "2026-12-13",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ldn_byright": {
+      "publisher": "Loudoun County Government, Department of Planning and Zoning, Data Center Standards & Locations, November 2026 (archived copy)",
+      "quote": "Phase 1, approved on March 18, 2025, focused on proposed map and text amendments to the Loudoun County 2019 Comprehensive Plan, and amendments to the Loudoun County Zoning Ordinance, to designate data centers as a conditional or Special Exception (SPEX) use",
+      "url": "https://web.archive.org/web/20261116101237/https://www.loudoun.gov/5990/Data-Center-Standards-Locations",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ldn_pause": {
+      "publisher": "Loudoun County Government, news release 'Loudoun Board Pauses Legislative Data Center & Substation Applications', November 18, 2026 (archived copy)",
+      "quote": "During the November 17, 2026, Board of Supervisors meeting, the majority of the Board voted to pause action on legislative data center and electrical substation applications for up to 12 months, the maximum allowed by Virginia law.",
+      "url": "https://web.archive.org/web/20261208081142/https://www.loudoun.gov/CivicAlerts.aspx?AID=10993",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -3837,7 +4749,7 @@
     "flight_q": {
       "text": "246 kg ÷ 0.16 g ≈ 1.5 million questions",
       "expr": "246*1000/0.161",
-      "result": 1530000.0
+      "result": 1530000
     },
     "flight_co2_only": {
       "text": "246 ÷ 1.9 ≈ 129 g of CO₂ alone per km, so about 129 kg for 1,000 km",
@@ -3847,12 +4759,12 @@
     "flight_q_co2_only": {
       "text": "129 kg ÷ 0.16 g ≈ 0.8 million questions",
       "expr": "129.5*1000/0.161",
-      "result": 804000.0
+      "result": 804000
     },
     "flight_q_high": {
       "text": "129 kg ÷ 1.04 g ≈ 124,000 questions (over 100,000)",
       "expr": "129.5*1000/1.04",
-      "result": 124500.0
+      "result": 124500
     },
     "msgs_per_user": {
       "text": "18 billion ÷ 700 million ≈ 26 messages each a week",
@@ -3929,17 +4841,17 @@
     "home_year_wh": {
       "text": "10,500 kWh = 10.5 MWh",
       "expr": "10500*1000",
-      "result": 10500000.0
+      "result": 10500000
     },
     "ai_rung_wh": {
       "text": "485 TWh × 32% ≈ 156 TWh (the middle of 26.5 to 38%)",
       "expr": "485*1e12*32.25/100",
-      "result": 156400000000000.0
+      "result": 156400000000000
     },
     "dc_wh": {
       "text": "485 TWh = 485 million million Wh",
       "expr": "485*1e12",
-      "result": 485000000000000.0
+      "result": 485000000000000
     },
     "ten_x": {
       "text": "2.9 Wh ÷ 0.3 Wh ≈ 9.7, which became “10 times”",
@@ -4072,7 +4984,7 @@
     "bigdc_p1_homes": {
       "text": "Crusoe’s first phase, 200 MW = 200,000 kW, drawn 24 hours a day for 365 days ÷ 10,791 kWh a home ≈ 162,000 US homes, at full power",
       "expr": "200*1000*24*365/10791",
-      "result": 162358.0,
+      "result": 162358,
       "assume": {
         "24": "hours in a day"
       }
@@ -4080,7 +4992,7 @@
     "bigdc_abilene_homes": {
       "text": "Abilene, 1.2 GW = 1,200,000 kW, drawn 24 hours a day for 365 days ÷ 10,791 kWh a home ≈ 974,000 US homes, at full power",
       "expr": "1.2*1e6*24*365/10791",
-      "result": 974145.0,
+      "result": 974145,
       "assume": {
         "24": "hours in a day"
       }
@@ -4088,7 +5000,7 @@
     "bigdc_hyperion_homes": {
       "text": "Meta’s 5 GW = 5,000,000 kW, drawn 24 hours a day for 365 days ÷ 10,791 kWh a home ≈ 4 million US homes (4,060,000), at full power",
       "expr": "5*1e6*24*365/10791",
-      "result": 4058940.0,
+      "result": 4058940,
       "assume": {
         "24": "hours in a day"
       }
@@ -4096,7 +5008,7 @@
     "bigdc_hyperion_la": {
       "text": "Meta’s 5 GW = 5,000,000 kW, drawn 24 hours a day for 365 days ÷ 14,774 kWh a Louisiana home ≈ 3 million Louisiana homes (2,960,000), at full power",
       "expr": "5*1e6*24*365/14774",
-      "result": 2964670.0,
+      "result": 2964670,
       "assume": {
         "24": "hours in a day"
       }
@@ -4144,8 +5056,8 @@
       "expr": "5.3*8760/18*1000*5*3/1e6",
       "result": 38.69,
       "assume": {
-        "5": "a phone photo is about 5 MB",
-        "3": "data centres keep about 3 copies of each file"
+        "3": "data centres keep about 3 copies of each file",
+        "5": "a phone photo is about 5 MB"
       }
     },
     "del_photos_phone": {
@@ -4605,6 +5517,26 @@
       "text": "0.31 kg ÷ 400 g a mile × 1.609 km a mile ≈ 1.2 km of driving",
       "expr": "0.3056*1000/400*1.609",
       "result": 1.229
+    },
+    "phx_farm_ratio": {
+      "text": "580,000 acre-feet ÷ (385 million gallons × 2,777 acre-feet ÷ 905 million gallons) ≈ 491",
+      "expr": "580000/(385*2777/905)",
+      "result": 491
+    },
+    "phx_farm_future": {
+      "text": "580,000 acre-feet ÷ (11,000 + 44,500 acre-feet) ≈ 10",
+      "expr": "580000/(11000+44500)",
+      "result": 10.45
+    },
+    "qro_aq_qro": {
+      "text": "65.556761 million m³ a year, rounded: about 65.6 million m³",
+      "expr": "65.556761",
+      "result": 65.6
+    },
+    "qro_aq_sjr": {
+      "text": "56.892701 million m³ a year, rounded: about 56.9 million m³",
+      "expr": "56.892701",
+      "result": 56.9
     }
   },
   "ladder": [
@@ -4648,7 +5580,7 @@
     },
     {
       "key": "homeyear",
-      "wh": 10500000.0,
+      "wh": 10500000,
       "label": "A US home for a year",
       "note": "about 10,500 kWh, Epoch AI from US data",
       "source": "epoch_home",
@@ -4656,7 +5588,7 @@
     },
     {
       "key": "ai",
-      "wh": 156400000000000.0,
+      "wh": 156400000000000,
       "label": "AI in the world’s data centres for a year",
       "note": "about 156 TWh by Hum’s sums: the middle of the US share of AI, 26.5 to 38%, used as a world estimate",
       "source": "iea_485",
@@ -4664,7 +5596,7 @@
     },
     {
       "key": "all",
-      "wh": 485000000000000.0,
+      "wh": 485000000000000,
       "label": "All the world’s data centres for a year",
       "note": "about 485 TWh in 2025, IEA",
       "source": "iea_485",
@@ -5922,7 +6854,7 @@
       "keys": "size big large campus gigawatt gw mw megawatt homes one facility",
       "local": {
         "calc": "bigdc_hyperion_twh",
-        "toKwh": 1000000000.0,
+        "toKwh": 1000000000,
         "as": "homes",
         "what": "Meta’s planned 5 GW campus, run flat out for a year,"
       }
@@ -8068,6 +9000,484 @@
         "phone_wh"
       ],
       "keys": "do help helping reduce cut change tips advice guilty guilt worried anxious anxiety action act difference choices campaign planning consultation local; what can i do; what should i do; how can i help; what can we do"
+    },
+    {
+      "slug": "phoenix-water",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "Are data centres using up the Phoenix area’s water?",
+      "guess": {
+        "prompt": "Around Phoenix, Arizona, how does farming’s yearly water use compare with data centres’?",
+        "options": [
+          "Data centres use more",
+          "About the same",
+          "Farming uses a few times more",
+          "Farming uses hundreds of times more"
+        ],
+        "right": 3
+      },
+      "result": "No. Their share is small but growing, and farming uses hundreds of times more",
+      "plain": "No. Farming around Phoenix uses hundreds of times more water than its data centres. Even if their use grows tenfold, it would be about 1% of what the area’s homes use.",
+      "reveal": "Ceres estimates the area’s data centres used about 385 million gallons a year. Farming there uses about 580,000 acre-feet, about 491 times as much by Hum’s sum.",
+      "answer": "Not on the evidence published so far, but their use is growing, and much of their water is used out of sight at power plants. Ceres, a sustainability group, estimated that the data centres running in Phoenix used around 385 million gallons of water a year. Farming in the Phoenix area uses about 580,000 acre-feet a year, according to Sarah Porter of Arizona State University’s Kyl Center for Water Policy. That is about 491 times as much, by Hum’s sum. Across all of Arizona, Bluefield Research put data centres at roughly 905 million gallons in 2025, less than a tenth of one percent of the state’s water. Growth is the worry. Ceres projects the area’s data-centre water could grow tenfold, to around 3.8 billion gallons a year. Grist worked out that even this would be around 1% of the Phoenix area’s home water use, and less than half a percent of all the water the region used in 2024. Most of the extra water would be used not at data centres but at the power plants that make their electricity: Ceres puts that at 44,500 acre-feet a year, against 11,000 on site. Farming would still use about 10 times both together. Cities have set their own limits. Since 2024, Phoenix has required anyone who wants 250,000 gallons or more a day to apply with a plan to save water, and new users over 500,000 gallons a day must meet at least 30 percent of their demand with recycled or conserved water. Chandler has limited data centres since 2015 to 115 gallons a day for every thousand square feet, and in December its council unanimously rejected a 400,000-square-foot data centre. In Tucson, a data centre planning more than 7 million gallons a month must disclose its long-term water plans and agree conservation measures with the city.",
+      "world": "Electricity is the tighter limit. Data centres made up 7% of Salt River Project’s record summer peak in 2026, and APS says their share of its peak rose from about 5% to about 7% in a year. Data centres have asked Arizona’s three largest power companies for 40,000 megawatts.",
+      "you": false,
+      "points": {
+        "title": "Water a year in the Phoenix area (acre-feet)",
+        "unit": "acre-feet a year",
+        "items": [
+          {
+            "value": 11000,
+            "label": "Data centres on site, if use grows tenfold",
+            "how": "Ceres projection",
+            "source": "phx_ceres_af"
+          },
+          {
+            "value": 44500,
+            "label": "Power plants making their electricity, same projection",
+            "how": "Ceres projection",
+            "source": "phx_ceres_af"
+          },
+          {
+            "value": 580000,
+            "label": "Farming today",
+            "how": "ASU Kyl Center",
+            "source": "phx_kyl_ag"
+          }
+        ]
+      },
+      "dontknow": [
+        "No city around Phoenix publishes how much water its data centres use, or their share of the city’s water. Goodyear says Microsoft’s water use is proprietary and can’t be shared.",
+        "The area-wide figures are estimates by Ceres and Bluefield Research, reported by journalists. No water agency has published a measured total.",
+        "In Mesa, where Apple and Meta run data centres, all industrial users together took about 6 percent of the city’s drinking water in 2024. The data centres’ own part of that isn’t published.",
+        "Ceres’ projections assume data centres keep being built at today’s pace. That may not happen."
+      ],
+      "next": {
+        "deeper": "drinking-water",
+        "bigger": "us-share",
+        "closer": "bills"
+      },
+      "share": "Are data centres using up Phoenix’s water? Not so far: farming there uses hundreds of times more. The bigger water cost is at the power plants that run them.",
+      "cites": [
+        "phx_ceres_now",
+        "phx_kyl_ag",
+        "phx_az_total",
+        "phx_az_share",
+        "phx_ceres_future",
+        "phx_metro_share",
+        "phx_ceres_af",
+        "phx_phoenix_rule",
+        "phx_phoenix_rule500",
+        "phx_chandler_policy",
+        "phx_chandler_vote",
+        "phx_tucson_dcrule",
+        "phx_srp_peak",
+        "phx_aps_peak",
+        "phx_asu_requests",
+        "phx_goodyear_private",
+        "phx_mesa_industrial"
+      ],
+      "calcs": [
+        "phx_farm_ratio",
+        "phx_farm_future"
+      ],
+      "chips": [
+        "estimates",
+        "local rules",
+        "growing fast"
+      ],
+      "keys": "phoenix arizona az mesa chandler tempe goodyear tucson scottsdale maricopa srp salt river project aps desert drought colorado river water"
+    },
+    {
+      "slug": "ireland-bills",
+      "type": "how-much",
+      "cat": "Your bills and the grid",
+      "q": "Are data centres pushing up electricity bills in Ireland?",
+      "guess": {
+        "prompt": "Who has put a euro figure on what data centres add to Irish household electricity bills?",
+        "options": [
+          "The energy regulator",
+          "The government",
+          "Only researchers, with model estimates",
+          "Nobody has tried"
+        ],
+        "right": 2
+      },
+      "result": "Probably a little, but no official body has put a figure on it",
+      "plain": "Probably a little. One model, commissioned by campaign groups, says an average home paid about €360 extra from 2015 to 2023. No official body has put a figure on it.",
+      "reveal": "Seán Fearon’s model for Friends of the Earth Ireland puts it at about €360 per home over 2015 to 2023, through higher wholesale prices. The regulator says data centres pay their fair proportion of network charges.",
+      "answer": "Probably a little, through more than one route, but no official body has put a euro figure on it. Data centres used 23% of Ireland’s metered electricity in 2025, up from 5% in 2015, by the Central Statistics Office’s count. The first route is the wholesale price that every supplier pays. A study by Seán Fearon of the Autonomous University of Barcelona, commissioned by Friends of the Earth Ireland and Beyond Fossil Fuels, estimates that the average household paid about €360 more between 2015 and 2023 because data centres pushed prices up: up to €715 million across all homes. For 2025 to 2034 it projects a further €295 to €644 per home, depending on how fast data centres grow. The author says the results are model estimates, not predictions. A November 2024 memo from the Department of Public Expenditure, released to RTÉ under freedom of information, said the sector’s demand was “placing upward pressure on electricity prices”, but gave no number. The second route is the grid. The regulator, the CRU, says data centres carry their fair proportion of network charges. Most of those charges are billed per unit of electricity, so the biggest users pay the most, and spreading costs over more demand can lower the cost per unit. Even so, under the CRU’s plan for the next five years a typical home’s network charges rise from €384 to €442 a year by 2029-30, or €490 in its high case, while the largest energy users’ fall by 20%. Over the past few years it went the other way: from 2020 to 2026, network tariffs rose 175% for large energy users and 45% for homes, a CRU commissioner told an Oireachtas committee. A Trinity College Dublin report says it is not possible to tell how much households pay towards data centres through network charges, because the charges are not transparent enough.",
+      "world": "Ireland is an outlier: no other country Hum has checked comes close to data centres using 23% of its electricity. EirGrid expects their share of national demand to rise from 22% in 2024 to 31% by 2034.",
+      "you": false,
+      "points": {
+        "title": "A typical home’s yearly network charges in Ireland (€)",
+        "unit": "€ a year",
+        "items": [
+          {
+            "value": 384,
+            "label": "Now",
+            "how": "CRU",
+            "source": "ieb_pr6_dom"
+          },
+          {
+            "value": 442,
+            "label": "End of the CRU’s five-year plan",
+            "how": "CRU central case",
+            "source": "ieb_pr6_dom"
+          },
+          {
+            "value": 490,
+            "label": "End of the plan, high case",
+            "how": "CRU high case",
+            "source": "ieb_pr6_dom"
+          }
+        ]
+      },
+      "dontknow": [
+        "No official body (the CRU, the ESRI, EirGrid or a government department) has published what data centres add to a household’s bill, in euro or as a percentage.",
+        "The €360 and the €295 to €644 come from one model, commissioned by campaign groups. They cover wholesale prices only, not network charges.",
+        "The CRU’s tariff tables don’t name data centres. Hum assumes they are among the largest energy users.",
+        "The ESRI’s only estimate is several years old: data-centre growth raised homes’ share of renewable subsidies by 3% to 7%. That levy is now €0.51 a month for homes."
+      ],
+      "next": {
+        "deeper": "bills",
+        "bigger": "ireland",
+        "closer": "bill-dollars"
+      },
+      "share": "Are data centres pushing up Irish electricity bills? Probably a little, but no official body has put a figure on it. One model says about €360 per home over 2015 to 2023.",
+      "cites": [
+        "ieb_cso_share",
+        "ieb_fearon_past",
+        "ieb_fearon_total",
+        "ieb_fearon_future",
+        "ieb_fearon_caveat",
+        "ieb_dper",
+        "ieb_mulligan",
+        "ieb_leu_charges",
+        "ieb_leu_base",
+        "ieb_pr6_dom",
+        "ieb_pr6_xleu",
+        "ieb_pr6_avg",
+        "ieb_gannon",
+        "ieb_ryan",
+        "ieb_cru_forecast",
+        "ieb_esri_pso",
+        "ieb_pso"
+      ],
+      "calcs": [],
+      "chips": [
+        "no official figure",
+        "one model",
+        "network charges"
+      ],
+      "keys": "ireland irish dublin cork bill bills electricity price prices cost costs esb cru network charges tariffs pso levy household euro"
+    },
+    {
+      "slug": "uk-bills",
+      "type": "how-much",
+      "cat": "Your bills and the grid",
+      "q": "Will data centres raise household energy bills in Great Britain?",
+      "guess": {
+        "prompt": "What has Ofgem, Britain’s energy regulator, said data centres will add to a household’s yearly bill?",
+        "options": [
+          "Nothing",
+          "A few pounds",
+          "Hundreds of pounds",
+          "It hasn’t published a figure"
+        ],
+        "right": 3
+      },
+      "result": "Nobody official knows yet. It depends on who pays for the grid they need, and those rules are still being written",
+      "plain": "Nobody official has put a figure on it. Estimates point both ways: one for the tech industry says £35 a year off bills by 2035, one by the Scottish Greens says £317 a year more.",
+      "reveal": "Ofgem and the government have no £-per-household figure. Estimates run from £35 a year less (Boston Consulting Group, quoted by the tech industry) to £317 a year more (the Scottish Greens).",
+      "answer": "Nobody official knows yet. Ofgem, the government and the grid operator NESO have not published what data centres add to a household’s bill. It depends on who pays for the grid they need, and Ofgem is still writing those rules: it says it wants “a fair allocation of the cost of connecting new large-scale demand”. Under today’s rules, homes do share some of the cost. A business connecting to the local network no longer pays towards upgrading the wider network: 100% of those reinforcement costs are recovered through network charges that every bill payer pays. Even techUK, the tech industry’s trade body, says data centres’ need for more grid increases network charges on consumer bills. The queue is huge. Requests to connect new demand surged from 41 gigawatts to 125GW in under a year. Data centres make up 75.8GW of it, across 373 projects, though only 8.2GW is due to connect by 2030. For scale, Britain’s whole peak demand was 45 GW. Ofgem says the costs of speculative projects holding a place in the queue are borne by consumers, and has proposed a refundable fee of £237,500 to £712,500 per megawatt to weed them out. The government is also cutting electricity costs for data centres in its AI Growth Zones from April 2027: up to £24 per MWh off in Scotland, £16 in Cumbria and £14 in the North East, worth up to £80 million a year to a 500 MW data centre. It says this will cost other billpayers nothing, but hasn’t published how. If taxes cover it instead, ordinary people still pay, The Register points out. The two £ estimates point opposite ways. Boston Consulting Group, quoted by techUK, estimated that connecting 14 GW of data centres would cut £35 from every household’s yearly bill by 2035, by spreading grid costs over more users. The Scottish Greens, who oppose the projects, calculated that bills would rise by £317 a year if all 30 hyperscale data centres proposed for Scotland were built.",
+      "world": "What is moving bills now is the price of energy itself. From January 2027 the price cap for a typical home rises from £1,723 to £2,166 a year, and wholesale costs make up 56% of it. Network costs were £463 of the £1,641 cap in April 2026.",
+      "you": false,
+      "dontknow": [
+        "Ofgem, NESO and the government have published no estimate of what data centres do to household bills.",
+        "The government says the AI Growth Zone discount costs other billpayers nothing, but hasn’t published a costing.",
+        "Both £ estimates come from groups with a stake: the £35 was published by the tech industry’s trade body, the £317 by a party that opposes the projects.",
+        "Ofgem’s queue fee is a proposal, and how the biggest grid upgrades for data centres will be charged is still being decided."
+      ],
+      "next": {
+        "deeper": "bills",
+        "bigger": "uk",
+        "closer": "ireland-bills"
+      },
+      "share": "Will data centres raise UK energy bills? Nobody official knows yet. Estimates run from £35 a year less to £317 a year more, and the rules on who pays for the grid are still being written.",
+      "cites": [
+        "gbb_connect_fair",
+        "gbb_scr_demand",
+        "gbb_scr_shallow",
+        "gbb_techuk_network",
+        "gbb_ofgem_surge",
+        "gbb_queue_size",
+        "gbb_queue_2030",
+        "gbb_curate_peak",
+        "gbb_curate_borne",
+        "gbb_ofgem_risk",
+        "gbb_ofgem_fee",
+        "gbb_aigz_discount",
+        "gbb_aigz_80m",
+        "gbb_aigz_exempt",
+        "gbb_aigz_nocost",
+        "gbb_reg_taxes",
+        "gbb_techuk_bcg",
+        "gbb_greens_317",
+        "gbb_cap_jan27",
+        "gbb_cap_wholesale",
+        "gbb_cap_network",
+        "gbb_cap_apr26"
+      ],
+      "calcs": [],
+      "chips": [
+        "no official figure",
+        "rules being written",
+        "estimates disagree"
+      ],
+      "keys": "uk united kingdom britain british great britain gb england scotland scottish wales london energy bill bills price cap ofgem neso network charges ai growth zones pounds household cost"
+    },
+    {
+      "slug": "georgia-bills",
+      "type": "how-much",
+      "cat": "Your bills and the grid",
+      "q": "Are data centres pushing up electricity bills in Georgia?",
+      "guess": {
+        "prompt": "In December 2025, Georgia’s regulators let Georgia Power build new power plants, largely for data centres. What did they require for homes?",
+        "options": [
+          "Nothing",
+          "That data centres’ payments push home bills down from 2029",
+          "A permanent bill freeze",
+          "A one-off rebate"
+        ],
+        "right": 1
+      },
+      "result": "Not so far, on the official record. Base rates are frozen until the end of 2028, and what happens after is disputed",
+      "plain": "Not so far on the official record: base rates are frozen until the end of 2028. After that it is disputed. Regulators’ staff priced the new plants at about $20 a month a home, before data centres pay.",
+      "reveal": "Bills rose about $43 a month since 2023; $16 of that was fuel. Georgia Power has agreed that data centres’ payments will push a typical home bill down by at least $15.00 a month in 2029 to 2031.",
+      "answer": "Not so far, on the official record, but the real test comes after 2028. Rate increases approved by the Georgia Public Service Commission added an average of $43 a month to Georgia Power customers’ bills since 2023. Part of that was a $16-a-month rise for fuel from June 2023, after gas prices jumped. Base rates are now frozen through December 31, 2028. Only fuel costs and storm repairs, mostly from Hurricane Helene, were left outside the freeze, and a deal on those this year cut the average home bill by $4.03 a month. Data centres are why Georgia Power is building so much. Its forecast has peak demand growing by 9,354 MW, from 16,236 MW to 25,590 MW, and in December 2025 the commission voted 5-0 to let it add 9,885 megawatts of new power. The utility has signed contracts with data centres for 7,900 megawatts. Who pays is the open question. Since January 2025, new customers using more than 100 megawatts can be charged on special terms, including the cost of power plants and lines built for them as construction goes ahead. The commission ordered that their payments must put “downward pressure” of at least $8.50 a month on the bill of a typical home using 1,000 kWh a month in 2029, 2030 and 2031, and Georgia Power has since agreed to raise that to $15.00. The utility describes it as about $180 a year in savings. But the commission’s own staff put the cost of the new plants at $3.4 billion a year, about $20 a month for a typical home before counting what data centres pay, and warned that without signed contracts “there is no guarantee those costs will not be passed on to existing customers”.",
+      "world": "Georgia isn’t part of PJM, the eastern US grid where estimates of data centres’ effect on bills already exist. Georgia Power plans and charges for its own power plants, so what homes pay depends on the commission’s decisions.",
+      "you": false,
+      "dontknow": [
+        "Nobody has published a net estimate of what data centres will do to Georgia home bills: not the commission, its staff, Georgia Power or any outside group.",
+        "The $8.50 and $15.00 are “downward pressure” measured against no stated baseline, so they don’t promise that bills will fall. The $15.00 depends on enough data-centre contracts being approved.",
+        "The staff’s $20 a month is the gross cost of the new plants, before data centres’ payments are taken off.",
+        "The $180 a year is Georgia Power’s own claim."
+      ],
+      "next": {
+        "deeper": "bill-dollars",
+        "bigger": "bills",
+        "closer": "new-gas-plants"
+      },
+      "share": "Are data centres pushing up Georgia Power bills? Not so far: base rates are frozen until the end of 2028. After that, regulators’ staff put the new plants at about $20 a month a home, before data centres pay their share.",
+      "cites": [
+        "gab_bills_43",
+        "gab_fuel_16",
+        "gab_freeze",
+        "gab_freeze_exceptions",
+        "gab_fuel_storm_2026",
+        "gab_load_forecast",
+        "gab_cert_9885",
+        "gab_dc_contracts_7900",
+        "gab_rule_100mw",
+        "gab_rule_pay",
+        "gab_order_850",
+        "gab_joint_15",
+        "gab_gp_180",
+        "gab_staff_20",
+        "gab_staff_no_guarantee"
+      ],
+      "calcs": [],
+      "chips": [
+        "rates frozen to 2028",
+        "US evidence",
+        "disputed"
+      ],
+      "keys": "georgia atlanta georgia power southern company psc public service commission bill bills rates rate freeze price prices cost data centers douglas county fayette"
+    },
+    {
+      "slug": "queretaro",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "Are data centres taking Querétaro’s water and power?",
+      "guess": {
+        "prompt": "How much water do the data centres in Querétaro, Mexico, use in a year?",
+        "options": [
+          "About a tenth of the city’s water",
+          "About a hundredth of the city’s water",
+          "Less than one swimming pool",
+          "Nobody publishes it"
+        ],
+        "right": 3
+      },
+      "result": "For water, nobody can say: no one publishes it. The power grid is the clearer strain",
+      "plain": "For water, nobody knows: no data centre there publishes its use, and the state only starts publishing in 2027. The clearer strain is an old power grid that can’t keep up.",
+      "reveal": "No measured figure exists. Microsoft holds a permit for 25 million litres a year at one site, and the industry says all of Mexico’s data centres use 833,614 litres a month. The state will publish data centres’ water use from 2027.",
+      "answer": "Partly, and for water nobody can say, because nobody publishes the numbers. Querétaro is the centre of Mexico’s data-centre industry: it holds 202 MW of the country’s operating capacity, 72% of the total, by an industry study. The state counts 12 sites with 250 MW, and 18 more waiting to be built. The industry association expects capacity there to grow almost sevenfold by 2031. Water was short before the boom. CONAGUA’s official figures show more water is drawn from the Valle de Querétaro aquifer than it can give, by about 65.6 million cubic metres a year, and from the Valle de San Juan del Río aquifer by about 56.9 million. In December, 49.2% of the state was in some level of drought, though 40.6% was only abnormally dry. How much data centres take is unknown. They don’t have to report it: the state’s secretary for sustainable development says they don’t face the same water-reporting duties as some factories, and because they count as service providers they don’t need an environmental impact report. The state says it will publish their water use from 2027. What exists is partial. Microsoft holds a permit to pump 25 million litres a year for one of its two data-centre units, equal to 24% of the spring water allotted to that municipality for public use. Microsoft says it buys water from private wells and uses water for cooling less than 15% of the year. Other data centres get water from state supplies or industrial parks’ existing permits, CONAGUA says. The industry association says all of Mexico’s data centres together use 833,614 litres a month, because 98% are cooled by air. That is its own figure, not audited. A widely repeated estimate from an El País investigation, that the new data centres could use 15 billion litres a year, 13% of the metro area’s use, is a modelled what-if, not a measurement. CONAGUA says it has no sanction cases against data centres for misusing water. Electricity is the clearer strain. The ageing grid isn’t enough for industry or for nearby villages, which sometimes lose power for days, but experts and the industry say data centres don’t cause the blackouts. CFE, the state power company, is adding 26.8 MW of capacity in Querétaro, including a new substation supplying 2 MW to Amazon. It had added 91.5 MW for industry by April and expects close to a thousand megawatts more from projects under way. Some finished sites have waited up to two years for a grid connection, says a former head of Mexico’s energy regulator.",
+      "world": "By industry figures, Mexico has 279 MW of data centres in operation, and 212 MW of them are in Querétaro, far ahead of greater Mexico City’s 27.6 MW and Monterrey’s 24 MW.",
+      "you": false,
+      "points": {
+        "title": "Data centres in operation in Mexico (MW), industry figures",
+        "unit": "MW",
+        "items": [
+          {
+            "value": 24,
+            "label": "Monterrey",
+            "how": "MEXDC",
+            "source": "qro_capacity_212mw"
+          },
+          {
+            "value": 27.6,
+            "label": "Greater Mexico City",
+            "how": "MEXDC",
+            "source": "qro_capacity_212mw"
+          },
+          {
+            "value": 212,
+            "label": "Querétaro",
+            "how": "MEXDC",
+            "source": "qro_capacity_212mw"
+          }
+        ]
+      },
+      "dontknow": [
+        "No data centre in Querétaro publishes its water use, and no agency publishes a total. The state says it will start in 2027.",
+        "Microsoft’s 25 million litres is a permit, not a measurement of what it uses.",
+        "The 833,614 litres a month is the industry’s own figure for all of Mexico, not audited.",
+        "Nobody publishes data centres’ share of Querétaro’s electricity.",
+        "Capacity figures differ by source: 202 MW or 212 MW from the industry, 250 MW from the state."
+      ],
+      "next": {
+        "deeper": "drinking-water",
+        "bigger": "how-many-data-centres",
+        "closer": "jobs"
+      },
+      "share": "Are data centres taking Querétaro’s water? Nobody can say: no data centre there publishes its use, and the state only starts in 2027. The clearer strain is an old power grid.",
+      "cites": [
+        "qro_capacity_202mw",
+        "qro_sedesu_250mw",
+        "qro_forecast_1300mw",
+        "qro_aquifer_queretaro",
+        "qro_aquifer_sjr",
+        "qro_drought_now",
+        "qro_drought_split",
+        "qro_no_reporting_duty",
+        "qro_no_eia",
+        "qro_publish_2027",
+        "qro_msft_concession",
+        "qro_msft_concession_share",
+        "qro_msft_wells",
+        "qro_msft_cooling",
+        "qro_conagua_sources",
+        "qro_mexdc_water",
+        "qro_estimate_15bn",
+        "qro_conagua_no_sanctions",
+        "qro_blackouts",
+        "qro_blackouts_cause",
+        "qro_cfe_26mw",
+        "qro_cfe_finsa",
+        "qro_cfe_1000mw",
+        "qro_wait_two_years",
+        "qro_capacity_212mw"
+      ],
+      "calcs": [
+        "qro_aq_qro",
+        "qro_aq_sjr"
+      ],
+      "chips": [
+        "nobody publishes it",
+        "industry figures",
+        "grid strain"
+      ],
+      "keys": "queretaro querétaro mexico méxico mexican colon colón el marques el marqués san juan del rio cfe conagua latin america water agua centros de datos drought sequia sequía"
+    },
+    {
+      "slug": "loudoun",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "What do data centres mean for Loudoun County?",
+      "guess": {
+        "prompt": "In fiscal year 2026, what share of Loudoun County’s budget came from data centres’ property tax?",
+        "options": [
+          "About a twentieth",
+          "About a seventh",
+          "About 39%",
+          "About three quarters"
+        ],
+        "right": 2
+      },
+      "result": "They pay about 39% of the county’s budget. Neighbours live with the noise, the power lines and the substations",
+      "plain": "Data centres pay about 39% of Loudoun County’s budget, and the home tax rate has generally been cut each year for ten years. Neighbours live with the noise, power lines and substations.",
+      "reveal": "$1.2 billion in property tax in fiscal year 2026: 39% of the county’s overall budget. The adopted budget for 2027 counts on $1.3 billion, 40%.",
+      "answer": "A lot of money, and a lot of building. Loudoun County, in Northern Virginia, has about half of the state’s data-centre industry. In fiscal year 2026, data centres paid $1.2 billion in property tax, 39% of the county’s overall budget, and the adopted budget for 2027 counts on $1.3 billion, 40%. Over the past ten years, the county has generally lowered its real property tax rate every year, from $1.145 per $100 of value in 2016 to $0.805 in 2026. It also warns that when this revenue stops growing, it may have to raise property or vehicle tax rates unless spending is held back. The building goes on. 58.3 million square feet of data centres, in 245 buildings, are built or under construction. Another 33.8 million square feet (114 buildings) are approved, and 21 million (54 buildings) are going through approval. Together they use at least 3 gigawatts at any moment, according to PJM, the regional grid operator, and more than 4,000 backup generators are permitted to serve more than 200 data centres. For neighbours, the costs are local. Noise complaints are among the most persistent issues residents raise with the county, often about a constant tone; the limit at a home’s property line is 55 dBA. New power lines run on steel towers typically 150 to 180 feet tall, and the county had 95 existing and proposed substations as of March 2026. Data centres use 9% of the county’s drinking water on an average day. Loudoun Water also delivered more than 750 million gallons of treated wastewater for reuse, to roughly 40 customers, in 2025. The Piedmont Environmental Council, a conservation group, says data centres’ drinking-water use tripled over four years, to nearly 952 million gallons in 2025. The county has slowed things down. Since March 18, 2025, a new data centre needs special approval instead of being allowed by right, and on November 17, 2026 the board paused decisions on new data-centre and substation applications for up to 12 months.",
+      "world": "Northern Virginia holds 13 percent of the world’s reported data-centre capacity, and data centres used about a quarter of Virginia’s electricity in 2023, by EPRI’s estimate.",
+      "you": false,
+      "points": {
+        "title": "Data-centre floor space in Loudoun County (million square feet)",
+        "unit": "million sq ft",
+        "items": [
+          {
+            "value": 21,
+            "label": "Going through approval",
+            "how": "Loudoun County",
+            "source": "ldn_in_process"
+          },
+          {
+            "value": 33.8,
+            "label": "Approved, not yet built",
+            "how": "Loudoun County",
+            "source": "ldn_approved"
+          },
+          {
+            "value": 58.3,
+            "label": "Built or under construction",
+            "how": "Loudoun County",
+            "source": "ldn_built"
+          }
+        ]
+      },
+      "dontknow": [
+        "Nobody publishes how many of the county’s noise complaints are about data centres.",
+        "Nobody has published what the home tax rate would be without data centres, or what the new power lines and substations will cost Loudoun households.",
+        "The county gives data centres’ share of drinking water on an average day, not on the hottest days, when cooling needs the most.",
+        "The 952 million gallons is the Piedmont Environmental Council’s figure; the council campaigns on how land in the region is used."
+      ],
+      "next": {
+        "deeper": "data-centre-noise",
+        "bigger": "virginia",
+        "closer": "bill-dollars"
+      },
+      "share": "Data centres pay about 39% of Loudoun County’s budget. Neighbours live with the noise, the power lines and 95 existing and proposed substations.",
+      "cites": [
+        "va_jlarc_loudoun",
+        "ldn_budget_fy26",
+        "ldn_budget_fy27",
+        "ldn_tax_rate",
+        "ldn_tax_risk",
+        "ldn_built",
+        "ldn_approved",
+        "ldn_in_process",
+        "ldn_power",
+        "ldn_generators",
+        "ldn_noise_complaints",
+        "ldn_noise_limit",
+        "ldn_towers",
+        "ldn_substations",
+        "ldn_water_share",
+        "ldn_reclaimed",
+        "ldn_potable_2025",
+        "ldn_byright",
+        "ldn_pause",
+        "va_jlarc_13",
+        "va_epri_quarter",
+        "va_epri_row"
+      ],
+      "calcs": [],
+      "chips": [
+        "county figures",
+        "local costs"
+      ],
+      "keys": "loudoun county ashburn sterling leesburg data center alley northern virginia nova tax taxes budget revenue noise substations substation power lines transmission generators loudoun water reclaimed"
     }
   ]
 }

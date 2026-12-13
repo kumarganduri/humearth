@@ -134,11 +134,11 @@ export function sitemapXml(src: AnswersSource): string {
 export const NEAR_GROUPS: [string, string[]][] = [
   ['How big is one?', ['big-data-centre', 'jobs']],
   ['Noise', ['data-centre-noise']],
-  ['Water', ['drinking-water']],
-  ['Your electricity bill', ['bills', 'bill-dollars']],
+  ['Water', ['drinking-water', 'phoenix-water']],
+  ['Your electricity bill', ['bills', 'bill-dollars', 'georgia-bills', 'ireland-bills', 'uk-bills']],
   ['Power plants', ['new-gas-plants', 'coal-kept-open']],
   ['The heat', ['heat-reuse']],
-  ['Where data centres cluster', ['virginia', 'ireland', 'texas', 'oregon', 'singapore']],
+  ['Where data centres cluster', ['loudoun', 'virginia', 'ireland', 'texas', 'oregon', 'queretaro', 'singapore']],
 ];
 
 export function nearBody(src: AnswersSource): string {

@@ -48,6 +48,16 @@ test('Living near a data centre gathers the neighbours’ questions, and the fro
   await expect(page.locator('h1')).toHaveText('Living near a data centre');
   await expect(page.locator('.rows a[href="/q/data-centre-noise"]')).toBeVisible();
   await expect(page.locator('.rows a[href="/q/bill-dollars"]')).toBeVisible();
+  await expect(page.locator('.rows a[href="/q/uk-bills"]')).toBeVisible();
+  await expect(page.locator('.rows a[href="/q/loudoun"]')).toBeVisible();
+});
+
+test('search finds a town’s own answer', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#q', 'Loudoun County');
+  await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/q/loudoun');
+  await page.fill('#q', 'Georgia Power bill');
+  await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/q/georgia-bills');
 });
 
 test('search finds the new answers for parents and for what to do', async ({ page }) => {

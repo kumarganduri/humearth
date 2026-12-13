@@ -163,6 +163,15 @@ describe('Today and search', () => {
     expect(top('tiktok')).toBeNull();
     expect(top('what can I do')).toBe('what-can-i-do'); // every word is a small one: the phrase finds it
     expect(top('my kids use chatgpt for homework')).toBe('homework');
+    // Towns and bills: a place's own answer comes first.
+    expect(top('Loudoun County')).toBe('loudoun');
+    expect(top('Phoenix water')).toBe('phoenix-water');
+    expect(top('Querétaro')).toBe('queretaro');
+    expect(top('Georgia Power bill')).toBe('georgia-bills');
+    expect(top('UK energy bills')).toBe('uk-bills');
+    expect(top('Irish electricity bills')).toBe('ireland-bills');
+    expect(top('Ireland')).toBe('ireland');
+    expect(top('virginia')).toBe('virginia'); // on a tie, the answer whose question names the place
   });
   it('restates an answer’s quantity in the visitor’s own country’s homes, with the sum’s basis', () => {
     const gb = { langs: ['en-GB'], label: 'a typical home in Great Britain', kwh: 2500, year: '2026', by: 'Ofgem' };

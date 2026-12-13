@@ -1,5 +1,5 @@
 {
-  "contentHash": "f80edb577e74be1f",
+  "contentHash": "3879e21c05f483da",
   "builtAt": "2026-12-13",
   "launch": "2026-10-18",
   "deck": [
@@ -177,7 +177,11 @@
     "ae_g42_5gw",
     "do_mistral_publish",
     "do_mistral_size",
-    "do_mistral_chat"
+    "do_mistral_chat",
+    "gab_gp_180",
+    "qro_msft_wells",
+    "qro_msft_cooling",
+    "qro_mexdc_water"
   ],
   "answers": [
     {
@@ -1865,6 +1869,234 @@
       "world": "What gets built, where, and on what power shapes the total far more than one person’s questions. All the world’s data centres used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030. Even where EU rules require data centres to report their energy use, about 36% of the estimated number covered did so in the first round, by the European Commission’s count.",
       "you": true,
       "share": "What can you do about AI’s energy use? Skip the heavy uses: one short AI video clip used about 90 Wh in a lab test, as much as about 260 short questions. Then push the big levers: ask companies to publish figures, and speak up when a data centre is planned near you."
+    },
+    {
+      "slug": "phoenix-water",
+      "q": "Are data centres using up the Phoenix area’s water?",
+      "cat": "Near you",
+      "keys": "phoenix arizona az mesa chandler tempe goodyear tucson scottsdale maricopa srp salt river project aps desert drought colorado river water",
+      "type": "how-much",
+      "guess": {
+        "prompt": "Around Phoenix, Arizona, how does farming’s yearly water use compare with data centres’?",
+        "options": [
+          "Data centres use more",
+          "About the same",
+          "Farming uses a few times more",
+          "Farming uses hundreds of times more"
+        ],
+        "right": 3
+      },
+      "result": "No. Their share is small but growing, and farming uses hundreds of times more",
+      "reveal": "Ceres estimates the area’s data centres used about 385 million gallons a year. Farming there uses about 580,000 acre-feet, about 491 times as much by Hum’s sum.",
+      "world": "Electricity is the tighter limit. Data centres made up 7% of Salt River Project’s record summer peak in 2026, and APS says their share of its peak rose from about 5% to about 7% in a year. Data centres have asked Arizona’s three largest power companies for 40,000 megawatts.",
+      "you": false,
+      "share": "Are data centres using up Phoenix’s water? Not so far: farming there uses hundreds of times more. The bigger water cost is at the power plants that run them.",
+      "points": {
+        "title": "Water a year in the Phoenix area (acre-feet)",
+        "unit": "acre-feet a year",
+        "items": [
+          {
+            "value": 11000,
+            "label": "Data centres on site, if use grows tenfold",
+            "how": "Ceres projection",
+            "source": "phx_ceres_af"
+          },
+          {
+            "value": 44500,
+            "label": "Power plants making their electricity, same projection",
+            "how": "Ceres projection",
+            "source": "phx_ceres_af"
+          },
+          {
+            "value": 580000,
+            "label": "Farming today",
+            "how": "ASU Kyl Center",
+            "source": "phx_kyl_ag"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ireland-bills",
+      "q": "Are data centres pushing up electricity bills in Ireland?",
+      "cat": "Your bills and the grid",
+      "keys": "ireland irish dublin cork bill bills electricity price prices cost costs esb cru network charges tariffs pso levy household euro",
+      "type": "how-much",
+      "guess": {
+        "prompt": "Who has put a euro figure on what data centres add to Irish household electricity bills?",
+        "options": [
+          "The energy regulator",
+          "The government",
+          "Only researchers, with model estimates",
+          "Nobody has tried"
+        ],
+        "right": 2
+      },
+      "result": "Probably a little, but no official body has put a figure on it",
+      "reveal": "Seán Fearon’s model for Friends of the Earth Ireland puts it at about €360 per home over 2015 to 2023, through higher wholesale prices. The regulator says data centres pay their fair proportion of network charges.",
+      "world": "Ireland is an outlier: no other country Hum has checked comes close to data centres using 23% of its electricity. EirGrid expects their share of national demand to rise from 22% in 2024 to 31% by 2034.",
+      "you": false,
+      "share": "Are data centres pushing up Irish electricity bills? Probably a little, but no official body has put a figure on it. One model says about €360 per home over 2015 to 2023.",
+      "points": {
+        "title": "A typical home’s yearly network charges in Ireland (€)",
+        "unit": "€ a year",
+        "items": [
+          {
+            "value": 384,
+            "label": "Now",
+            "how": "CRU",
+            "source": "ieb_pr6_dom"
+          },
+          {
+            "value": 442,
+            "label": "End of the CRU’s five-year plan",
+            "how": "CRU central case",
+            "source": "ieb_pr6_dom"
+          },
+          {
+            "value": 490,
+            "label": "End of the plan, high case",
+            "how": "CRU high case",
+            "source": "ieb_pr6_dom"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "uk-bills",
+      "q": "Will data centres raise household energy bills in Great Britain?",
+      "cat": "Your bills and the grid",
+      "keys": "uk united kingdom britain british great britain gb england scotland scottish wales london energy bill bills price cap ofgem neso network charges ai growth zones pounds household cost",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What has Ofgem, Britain’s energy regulator, said data centres will add to a household’s yearly bill?",
+        "options": [
+          "Nothing",
+          "A few pounds",
+          "Hundreds of pounds",
+          "It hasn’t published a figure"
+        ],
+        "right": 3
+      },
+      "result": "Nobody official knows yet. It depends on who pays for the grid they need, and those rules are still being written",
+      "reveal": "Ofgem and the government have no £-per-household figure. Estimates run from £35 a year less (Boston Consulting Group, quoted by the tech industry) to £317 a year more (the Scottish Greens).",
+      "world": "What is moving bills now is the price of energy itself. From January 2027 the price cap for a typical home rises from £1,723 to £2,166 a year, and wholesale costs make up 56% of it. Network costs were £463 of the £1,641 cap in April 2026.",
+      "you": false,
+      "share": "Will data centres raise UK energy bills? Nobody official knows yet. Estimates run from £35 a year less to £317 a year more, and the rules on who pays for the grid are still being written."
+    },
+    {
+      "slug": "georgia-bills",
+      "q": "Are data centres pushing up electricity bills in Georgia?",
+      "cat": "Your bills and the grid",
+      "keys": "georgia atlanta georgia power southern company psc public service commission bill bills rates rate freeze price prices cost data centers douglas county fayette",
+      "type": "how-much",
+      "guess": {
+        "prompt": "In December 2025, Georgia’s regulators let Georgia Power build new power plants, largely for data centres. What did they require for homes?",
+        "options": [
+          "Nothing",
+          "That data centres’ payments push home bills down from 2029",
+          "A permanent bill freeze",
+          "A one-off rebate"
+        ],
+        "right": 1
+      },
+      "result": "Not so far, on the official record. Base rates are frozen until the end of 2028, and what happens after is disputed",
+      "reveal": "Bills rose about $43 a month since 2023; $16 of that was fuel. Georgia Power has agreed that data centres’ payments will push a typical home bill down by at least $15.00 a month in 2029 to 2031.",
+      "world": "Georgia isn’t part of PJM, the eastern US grid where estimates of data centres’ effect on bills already exist. Georgia Power plans and charges for its own power plants, so what homes pay depends on the commission’s decisions.",
+      "you": false,
+      "share": "Are data centres pushing up Georgia Power bills? Not so far: base rates are frozen until the end of 2028. After that, regulators’ staff put the new plants at about $20 a month a home, before data centres pay their share."
+    },
+    {
+      "slug": "queretaro",
+      "q": "Are data centres taking Querétaro’s water and power?",
+      "cat": "Near you",
+      "keys": "queretaro querétaro mexico méxico mexican colon colón el marques el marqués san juan del rio cfe conagua latin america water agua centros de datos drought sequia sequía",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How much water do the data centres in Querétaro, Mexico, use in a year?",
+        "options": [
+          "About a tenth of the city’s water",
+          "About a hundredth of the city’s water",
+          "Less than one swimming pool",
+          "Nobody publishes it"
+        ],
+        "right": 3
+      },
+      "result": "For water, nobody can say: no one publishes it. The power grid is the clearer strain",
+      "reveal": "No measured figure exists. Microsoft holds a permit for 25 million litres a year at one site, and the industry says all of Mexico’s data centres use 833,614 litres a month. The state will publish data centres’ water use from 2027.",
+      "world": "By industry figures, Mexico has 279 MW of data centres in operation, and 212 MW of them are in Querétaro, far ahead of greater Mexico City’s 27.6 MW and Monterrey’s 24 MW.",
+      "you": false,
+      "share": "Are data centres taking Querétaro’s water? Nobody can say: no data centre there publishes its use, and the state only starts in 2027. The clearer strain is an old power grid.",
+      "points": {
+        "title": "Data centres in operation in Mexico (MW), industry figures",
+        "unit": "MW",
+        "items": [
+          {
+            "value": 24,
+            "label": "Monterrey",
+            "how": "MEXDC",
+            "source": "qro_capacity_212mw"
+          },
+          {
+            "value": 27.6,
+            "label": "Greater Mexico City",
+            "how": "MEXDC",
+            "source": "qro_capacity_212mw"
+          },
+          {
+            "value": 212,
+            "label": "Querétaro",
+            "how": "MEXDC",
+            "source": "qro_capacity_212mw"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "loudoun",
+      "q": "What do data centres mean for Loudoun County?",
+      "cat": "Near you",
+      "keys": "loudoun county ashburn sterling leesburg data center alley northern virginia nova tax taxes budget revenue noise substations substation power lines transmission generators loudoun water reclaimed",
+      "type": "how-much",
+      "guess": {
+        "prompt": "In fiscal year 2026, what share of Loudoun County’s budget came from data centres’ property tax?",
+        "options": [
+          "About a twentieth",
+          "About a seventh",
+          "About 39%",
+          "About three quarters"
+        ],
+        "right": 2
+      },
+      "result": "They pay about 39% of the county’s budget. Neighbours live with the noise, the power lines and the substations",
+      "reveal": "$1.2 billion in property tax in fiscal year 2026: 39% of the county’s overall budget. The adopted budget for 2027 counts on $1.3 billion, 40%.",
+      "world": "Northern Virginia holds 13 percent of the world’s reported data-centre capacity, and data centres used about a quarter of Virginia’s electricity in 2023, by EPRI’s estimate.",
+      "you": false,
+      "share": "Data centres pay about 39% of Loudoun County’s budget. Neighbours live with the noise, the power lines and 95 existing and proposed substations.",
+      "points": {
+        "title": "Data-centre floor space in Loudoun County (million square feet)",
+        "unit": "million sq ft",
+        "items": [
+          {
+            "value": 21,
+            "label": "Going through approval",
+            "how": "Loudoun County",
+            "source": "ldn_in_process"
+          },
+          {
+            "value": 33.8,
+            "label": "Approved, not yet built",
+            "how": "Loudoun County",
+            "source": "ldn_approved"
+          },
+          {
+            "value": 58.3,
+            "label": "Built or under construction",
+            "how": "Loudoun County",
+            "source": "ldn_built"
+          }
+        ]
+      }
     }
   ]
 }

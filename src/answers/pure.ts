@@ -37,9 +37,12 @@ export function matches<T extends Findable>(q: string, items: T[]): T[] {
   const weight = new Map(words.map((w) => [w, Math.log((items.length + 1) / (Math.max(1, hay.filter((h) => has(h, w)).length) + 1))])); // a word found nowhere weighs as much as the rarest found word
   const total = words.reduce((n, w) => n + weight.get(w)!, 0);
   return items
-    .map((a, i) => ({ a, s: words.reduce((n, w) => n + (has(hay[i]!, w) ? weight.get(w)! : 0), 0) }))
+    .map((a, i) => {
+      const title = new Set(tokens(a.q));
+      return { a, s: words.reduce((n, w) => n + (has(hay[i]!, w) ? weight.get(w)! : 0), 0), t: words.filter((w) => has(title, w)).length };
+    })
     .filter((x) => x.s > 0 && x.s >= total / 2)
-    .sort((x, y) => y.s - x.s)
+    .sort((x, y) => y.s - x.s || y.t - x.t) // on a tie, the answer whose question names the words comes first
     .map((x) => x.a)
     .filter((a) => !exact.includes(a))
     .reduce((out, a) => [...out, a], exact)
