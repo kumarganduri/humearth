@@ -139,3 +139,22 @@ Same 20 visitors and script, on the live site at commit `4c8a23b`: what Hum does
 | Looked for their own place and found little | 18 | 19 | 18 | 18 |
 
 Still open: on a phone the search box sits at the bottom of the first screen, so typed results appear out of sight; one zoom step draws two labels on top of each other; units and US-only comparisons; local answers.
+
+## Round 5, 13 December 2026 (comparisons in the visitor's country, 49 answers)
+
+Same 20 visitors and script, on the live site at commit `6e60d15`. New this round: each tester's phone used their persona's country locale (en-GB, en-IE, de-DE, es-ES, en-IN, pt-BR, en-CA and others), so the front door's zoom and two answers showed that country's typical home where Hum has a sourced figure.
+
+| Measure (testers of 20) | Round 4 | Round 5 |
+|---|---|---|
+| Said Hum checks claims, with sources, after 10 seconds | 20 | 20 |
+| Taps and scrolls to the water answer (median) | 2 | 2 |
+| Stumbled on US-only comparisons (US home, US car, gallons) | 16 | 11 |
+| Noticed a comparison in their own country | – | 2 |
+| Found Wh / TWh hard | 19 | 19 |
+| Looked for their own place and found little | 18 | 18 |
+| Found search hard to use | 19 | 15 |
+| Used the new "Living near a data centre" page | – | 3 |
+| Opened the new homework or "what can I do" answers | – | 3 |
+| Would come back tomorrow | 2 | 2 |
+
+US-only complaints fell, but only 2 testers reached a localised comparison: it lives in the fourth zoom step and two answers, while the comparisons inside most answers are still American. Wh and TWh remain the most common stumble. Most testers' single change: a plain, one-line verdict with an everyday comparison at the top of every answer, with the units one tap lower; and answers about their own place (bills, water, local data centres).
