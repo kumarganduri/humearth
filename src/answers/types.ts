@@ -80,6 +80,16 @@ export interface Findable {
   sub?: string;
 }
 
+/** An answer's quantity, in kWh = calc result x toKwh, compared with a typical home in the visitor's country. */
+export interface Local {
+  calc: string;
+  toKwh: number;
+  /** 'homes': as many homes as; 'share': what share of one home's year. */
+  as: 'homes' | 'share';
+  /** "Meta’s planned 5 GW campus, run flat out for a year" (its numbers must be in the calc's text). */
+  what: string;
+}
+
 /** One country's typical home, for "a home's year" comparisons in the visitor's country. */
 export interface Home {
   country: string;
@@ -105,6 +115,8 @@ export interface Answer {
   slug: string;
   /** Other words people search for (places, synonyms). Never shown. */
   keys?: string;
+  /** Restate the answer's main quantity in the visitor's own country's homes (answer pages; scripts on). */
+  local?: Local;
   q: string;
   cat: Category;
   type: 'claim' | 'how-much';

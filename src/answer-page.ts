@@ -1,8 +1,19 @@
-// Answer and topic pages: everything is prebuilt HTML; this only brings the shared styles, visit counts and
-// the Share button.
+// Answer and topic pages: everything is prebuilt HTML; this brings the shared styles, visit counts, the Share
+// button, and (where an answer has one) its comparison restated in the visitor's own country.
 import './analytics';
 import './base.css';
 import './answers.css';
 import { bindShares } from './answers/share';
+import { homeFor, localLine, type LocalHome } from './answers/pure';
 
 bindShares();
+
+const line = document.getElementById('local');
+const homes = document.getElementById('homes-data')?.textContent;
+if (line && homes) {
+  const home = homeFor(JSON.parse(homes) as LocalHome[], navigator.languages ?? [navigator.language]);
+  if (home) {
+    line.textContent = localLine({ kwh: Number(line.dataset.kwh), as: line.dataset.as as 'homes' | 'share', what: line.dataset.what! }, home);
+    line.hidden = false;
+  }
+}

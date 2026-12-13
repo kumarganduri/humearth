@@ -60,6 +60,7 @@ html { scroll-padding-top: 72px; }
 .world { border-left: 3px solid var(--color-data-centres); padding: 4px 0 4px 14px; }
 .short { font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
 .short .k { display: block; font-size: .8125rem; font-weight: 700; color: var(--color-text-muted); letter-spacing: .04em; }
+.local { font-size: .95rem; border-left: 3px solid var(--color-ai); padding: 4px 0 4px 14px; }
 .units-note { font-size: .875rem; color: var(--color-text-muted); }
 .tellme[hidden] { display: none; }
 .share-img { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; }

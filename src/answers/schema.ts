@@ -170,6 +170,15 @@ export function validateAnswersSource(input: unknown): string[] {
     if (r.calc && src.calcs[r.calc] && !close(src.calcs[r.calc]!.result, r.wh, 1e-9)) errs.push(`${key}.wh: must equal calc ${r.calc} (${src.calcs[r.calc]!.result})`);
     for (const n of numbersIn(r.note)) if (!inPool(n, [...pool, ...numbersIn(s.publisher), ...(r.calc ? numbersIn(src.calcs[r.calc]?.text ?? '') : [])])) errs.push(`${key}.note: ${n} is not in its quote or sum`);
   });
+  for (const a of src.answers ?? []) {
+    if (!a.local) continue;
+    const key = `answers[${a.slug}].local`, l = a.local, c = src.calcs[l.calc];
+    if (!c) { errs.push(`${key}.calc: unknown "${l.calc}"`); continue; }
+    if (!(a.calcs ?? []).includes(l.calc)) errs.push(`${key}.calc: "${l.calc}" isn't one of the answer's sums`);
+    if (!(l.toKwh === 1 || CONVERSIONS.includes(l.toKwh))) errs.push(`${key}.toKwh: a unit conversion (1, 1000, 1e6, 1e9 ...)`);
+    if (l.as !== 'homes' && l.as !== 'share') errs.push(`${key}.as: "homes" or "share"`);
+    for (const n of numbersIn(l.what ?? '')) if (!inPool(n, numbersIn(c.text))) errs.push(`${key}.what: ${n} isn't in the sum's text`);
+  }
   (src.homes ?? []).forEach((h, i) => {
     const key = `homes[${h.country ?? i}]`;
     if (!str(h.country) || !str(h.label) || !str(h.year) || !Array.isArray(h.langs) || !h.langs.length || typeof h.kwh !== 'number' || h.kwh <= 0) return errs.push(`${key}: country, langs, label, year and kwh > 0 required`);

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { answerPage, cardHtml, niceMax, dateWords, energy, figureHtml, isRightChoice, ladderHtml, revealHtml, timesWords } from './render';
 import { answerLd, answerPages, searchPages, sitemapXml, homeBody } from './pages';
 import { answerCardSvg, wrap } from './og';
-import { dayNumber, homeFor, matches, todayIndex, todaySlug } from './pure';
+import { dayNumber, homeFor, localLine, matches, todayIndex, todaySlug } from './pure';
 import type { Findable, AnswersSource } from './types';
 
 const src: AnswersSource = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8'));
@@ -163,6 +163,11 @@ describe('Today and search', () => {
     expect(top('tiktok')).toBeNull();
     expect(top('what can I do')).toBe('what-can-i-do'); // every word is a small one: the phrase finds it
     expect(top('my kids use chatgpt for homework')).toBe('homework');
+  });
+  it('restates an answer’s quantity in the visitor’s own country’s homes, with the sum’s basis', () => {
+    const gb = { langs: ['en-GB'], label: 'a typical home in Great Britain', kwh: 2500, year: '2026', by: 'Ofgem' };
+    expect(localLine({ kwh: 43.8e9, as: 'homes', what: 'the campus, run flat out for a year,' }, gb)).toBe('Where you are: the campus, run flat out for a year, would use as much electricity as about 18 million typical homes in Great Britain. Hum’s sum with 2,500 kWh a year for a typical home in Great Britain (Ofgem, 2026).');
+    expect(localLine({ kwh: 1700, as: 'share', what: 'the company’s questions' }, gb)).toContain('about 68% of the electricity of a typical home in Great Britain in a year');
   });
   it('picks the visitor’s own country’s home from the browser’s languages, by region only', () => {
     const homes = [{ langs: ['en-GB'], label: 'a typical UK home', kwh: 1, year: '2024', by: 'x' }, { langs: ['de-DE'], label: 'a typical German home', kwh: 2, year: '2024', by: 'y' }];

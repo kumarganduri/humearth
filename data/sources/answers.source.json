@@ -5897,7 +5897,13 @@
         "bigdc_hyperion_twh",
         "bigdc_hyperion_share"
       ],
-      "keys": "size big large campus gigawatt gw mw megawatt homes one facility"
+      "keys": "size big large campus gigawatt gw mw megawatt homes one facility",
+      "local": {
+        "calc": "bigdc_hyperion_twh",
+        "toKwh": 1000000000.0,
+        "as": "homes",
+        "what": "Meta’s planned 5 GW campus, run flat out for a year,"
+      }
     },
     {
       "slug": "how-many-data-centres",
@@ -6995,7 +7001,13 @@
       "chips": [
         "company figures"
       ],
-      "keys": "company employees employee workplace work business copilot gemini office seat seats scope 3 esg sustainability report rollout enterprise team"
+      "keys": "company employees employee workplace work business copilot gemini office seat seats scope 3 esg sustainability report rollout enterprise team",
+      "local": {
+        "calc": "work_kwh",
+        "toKwh": 1,
+        "as": "share",
+        "what": "the whole company’s text questions in a year"
+      }
     },
     {
       "slug": "virginia",

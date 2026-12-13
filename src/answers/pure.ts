@@ -58,3 +58,17 @@ export function homeFor(homes: LocalHome[], languages: readonly string[]): Local
   }
   return null;
 }
+
+/** "56", "1,500", "46 million": how many of the rung before fit in this one (two significant figures). */
+export function timesFit(r: number): string {
+  if (r >= 1e6) return `${Number((r / 1e6).toPrecision(2))} million`;
+  return Number(r.toPrecision(2)).toLocaleString('en-US');
+}
+
+/** An answer's quantity restated in the visitor's country's homes, or null when Hum has no home for it. */
+export function localLine(l: { kwh: number; as: 'homes' | 'share'; what: string }, home: LocalHome): string {
+  const plural = home.label.replace(/^an? /, '').replace(/\bhome\b/, 'homes');
+  const basis = `Hum’s sum with ${home.kwh.toLocaleString('en-US')} kWh a year for ${home.label} (${home.by}, ${home.year}).`;
+  if (l.as === 'homes') return `Where you are: ${l.what} would use as much electricity as about ${timesFit(l.kwh / home.kwh)} ${plural}. ${basis}`;
+  return `Where you are: ${l.what} use about ${Math.round((l.kwh / home.kwh) * 100)}% of the electricity of ${home.label} in a year. ${basis}`;
+}

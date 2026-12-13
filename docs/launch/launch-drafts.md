@@ -1,12 +1,12 @@
 # Hum: launch drafts
 
-Drafts for Kumar to post under his own name. Nothing here has been posted. Every figure below is taken from a live answer on humearth.org; if you change a number, check it against that answer first.
+Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country). Every figure below is taken from a live answer on humearth.org; if you change a number, check it against that answer first.
 
 **Before posting anywhere**
 
 - Post one place at a time, a few days apart, and stay online for two or three hours afterwards to answer comments. A post with no replies from its author dies quickly.
 - Read each community's rules on the day you post. Rules on self-promotion change, and I have not checked them.
-- Lead with one answer, not the whole site. In both test rounds, the bottle-of-water answer was the one people said they would share.
+- Lead with one answer, not the whole site. In every test round, the bottle-of-water answer was the one people said they would share. For general communities, the front page itself now works as the hook: in the last simulated round, all 20 visitors understood it in ten seconds, and the live counter was what they mentioned most.
 - One decision is yours: whether to say Hum was built with an AI coding assistant. People on Hacker News often ask. I recommend saying so plainly; the sentence is marked **[optional]** below.
 
 ---
@@ -40,7 +40,9 @@ Post at news.ycombinator.com/submit. Weekday mornings US Eastern time tend to ge
 > - One ChatGPT question is about 2% of a phone charge, by OpenAI's own figure (0.34 Wh). The total is the big part: data centres used about 485 TWh in 2025, by the IEA's estimate.
 > - Ireland's data centres used about 23% of the country's metered electricity in 2025, up from 5% in 2015, by its statistics office.
 >
-> There are 47 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth
+> The front page opens on the night globe with a counter of the electricity data centres have used since you arrived, then lets you tap common claims to see Hum's verdict. If your browser is set to the UK, Ireland, Germany, France, Spain, India, Canada or Brazil, comparisons use a typical home in your country, from that country's own statistics.
+>
+> There are 49 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth
 >
 > **[optional]** I built it with heavy use of an AI coding assistant, which is part of why I wanted the numbers checked by the build and not by trust.
 >
@@ -96,7 +98,7 @@ Pick the subreddit that matches the answer you lead with. Check each one's rules
 
 **Body**
 
-> You guess first, then it shows the answer and where it comes from. For example: one ChatGPT question uses about as much electricity as 2% of a phone charge, by OpenAI's own figure.
+> It opens on a globe with a counter of the electricity the world's data centres have used since you arrived. Tap a claim you've heard and it stamps a verdict, with the source underneath. For example: one ChatGPT question uses about as much electricity as 2% of a phone charge, by OpenAI's own figure.
 >
 > https://humearth.org
 >
@@ -139,3 +141,19 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 
 - Tell me which post went up and when. I'll read the Cloudflare Web Analytics numbers with you a few days later: visits, which pages people landed on, and where they came from.
 - Send me any correction someone raises. A fixed error, acknowledged in the open, is the best thing that can happen in a launch thread.
+
+---
+
+## 4. For people near a data centre (local groups, planning meetings)
+
+Only where a data centre is being proposed or built. Check the group's rules first.
+
+**Title**
+
+> Questions about the data centre planned here, with sources
+
+**Body**
+
+> If you're trying to work out what a data centre would mean locally, I've collected what's actually published on noise, water, electricity bills, new power plants, jobs and waste heat, with every figure linked to where it comes from and a note where nobody has published anything: https://humearth.org/near-a-data-centre
+>
+> I made this independently; no company funds it. If there's a question about our area it doesn't answer, tell me and I'll look for a source.

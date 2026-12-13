@@ -3,8 +3,8 @@
 //   src/home.generated.html, src/today.generated.html      (bodies inlined into index.html and today.html)
 
 import { CATEGORIES, type Answer, type AnswersFile, type AnswersSource, type Findable } from './types';
-import { answerPage, answerRow, cardHtml, energy, esc, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
-import { todaySlug } from './pure';
+import { answerPage, answerRow, cardHtml, energy, esc, homesData, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
+import { timesFit, todaySlug } from './pure';
 
 export const NAV_LINKS: [href: string, label: string][] = [
   ['/today', 'Today'],
@@ -149,12 +149,6 @@ ${NEAR_GROUPS.map(([h, slugs]) => `<h2>${esc(h)}</h2><ul class="rows">${slugs.ma
 <p class="muted">Missing a question about your area? <a href="${REPO}/issues/new" rel="noopener noreferrer">Tell Hum what to check next</a>.</p></section>`;
 }
 
-/** The typical home in each country, for the front door to compare with the visitor's own (a JSON data block:
- *  the CSP allows it, and it is not a script). */
-export function homesData(src: AnswersSource): string {
-  const homes = (src.homes ?? []).map((h) => ({ langs: h.langs, label: h.label, kwh: h.kwh, year: h.year, by: src.sources[h.source]!.publisher.split(/[,(]/)[0]!.trim() }));
-  return homes.length ? `<script type="application/json" id="homes-data">${JSON.stringify(homes).replace(/</g, '\\u003c')}</script>` : '';
-}
 
 export const REPO = 'https://github.com/kumarganduri/humearth';
 
@@ -210,11 +204,6 @@ const FITS: Record<string, (x: string) => string> = {
   all: (x) => `About ${x} US homes for a year.`,
 };
 
-/** "56", "1,500", "46 million": how many of the rung before fit in this one (two significant figures). */
-export function timesFit(r: number): string {
-  if (r >= 1e6) return `${Number((r / 1e6).toPrecision(2))} million`;
-  return Number(r.toPrecision(2)).toLocaleString('en-US');
-}
 
 const stampClass = (s: string) => `s-${s === 'NOBODY KNOWS' ? 'nobody' : s.toLowerCase()}`;
 

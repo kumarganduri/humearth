@@ -210,6 +210,7 @@ ${verdict}
 <p class="short"><span class="k">Short answer</span>${esc(a.result)}.</p>
 <p class="lede">${esc(a.answer)}</p>
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
+${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
 ${a.you ? FOR_YOU : ''}
 ${/\b[kMGT]?Wh\b/.test(`${a.answer} ${a.world}`) ? UNITS_NOTE : ''}
 ${figureHtml(a, companies)}
@@ -239,4 +240,11 @@ export function topicPage(cat: Category, answers: Answer[]): string {
   return `<section class="topic"><p class="crumb"><a href="/topics">All topics</a></p><h1>${esc(cat)}</h1>
 <p class="muted">${list.length} reviewed ${list.length === 1 ? 'answer' : 'answers'}.${usNote} More are being checked.</p>
 <ul class="rows">${list.map(answerRow).join('')}</ul></section>`;
+}
+
+/** The typical home in each country, for comparisons in the visitor's own country (a JSON data block: the CSP
+ *  allows it, and it is not a script). */
+export function homesData(src: AnswersSource): string {
+  const homes = (src.homes ?? []).map((h) => ({ langs: h.langs, label: h.label, kwh: h.kwh, year: h.year, by: src.sources[h.source]!.publisher.split(/[,(]/)[0]!.trim() }));
+  return homes.length ? `<script type="application/json" id="homes-data">${JSON.stringify(homes).replace(/</g, '\\u003c')}</script>` : '';
 }

@@ -29,6 +29,17 @@ test.describe('a visitor in Great Britain', () => {
     await expect(page.locator('#zoom-steps li[data-key="homeyear"] .line')).toContainText('Ofgem');
     await expect(page.locator('#zoom-steps li[data-key="all"] .line')).toContainText('typical homes in Great Britain for a year');
   });
+  test('an answer that compares with US homes adds the same comparison for Great Britain', async ({ page }) => {
+    await page.goto('/q/big-data-centre');
+    await expect(page.locator('#local')).toBeVisible();
+    await expect(page.locator('#local')).toContainText('typical homes in Great Britain');
+    await expect(page.locator('#local')).toContainText('Ofgem');
+  });
+});
+
+test('a visitor with no country figure sees no extra comparison line', async ({ page }) => {
+  await page.goto('/q/big-data-centre');
+  await expect(page.locator('#local')).toBeHidden(); // the default test browser is en-US
 });
 
 test('Living near a data centre gathers the neighbours’ questions, and the front door links to it', async ({ page }) => {
