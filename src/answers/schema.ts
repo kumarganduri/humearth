@@ -44,6 +44,7 @@ export function visibleText(a: Answer): [where: string, text: string][] {
   const out: [string, string][] = [
     ['q', a.q], ['result', a.result], ['reveal', a.reveal], ['answer', a.answer], ['world', a.world], ['share', a.share],
   ];
+  if (a.plain) out.push(['plain', a.plain]);
   if (a.heard) out.push(['heard', a.heard]);
   if (a.why) out.push(['why', a.why]);
   a.dontknow.forEach((d, i) => out.push([`dontknow[${i}]`, d]));
@@ -108,7 +109,13 @@ function validateAnswer(a: Answer, src: AnswersSource, slugs: Set<string>, rungs
   if (!isObj(a)) return [`${key}: must be an object`];
   const errs: string[] = [];
   const need = (f: keyof Answer) => { if (!str(a[f])) errs.push(`${key}.${f}: required`); };
-  (['slug', 'q', 'result', 'reveal', 'answer', 'world', 'share'] as const).forEach(need);
+  (['slug', 'q', 'result', 'reveal', 'answer', 'world', 'share', 'plain'] as const).forEach(need);
+  // The plain line is for everyone: no energy units, no long sentences, no dashes doing a sentence's work.
+  if (str(a.plain)) {
+    if (/\b[kMGT]?Wh\b|\b[MG]W\b|\bgCO|\bkWh\b/.test(a.plain)) errs.push(`${key}.plain: no energy units (Wh, kWh, TWh, MW, GW); use an everyday comparison`);
+    if (a.plain.length > 220) errs.push(`${key}.plain: ${a.plain.length} characters; keep it under 220`);
+    if (/[—–] /.test(a.plain) || a.plain.includes(' — ')) errs.push(`${key}.plain: no dashes`);
+  }
   if (str(a.slug) && !SLUG.test(a.slug)) errs.push(`${key}.slug: lowercase words joined by hyphens`);
   if (!CATEGORIES.includes(a.cat)) errs.push(`${key}.cat: unknown category`);
   if (a.type === 'claim') {

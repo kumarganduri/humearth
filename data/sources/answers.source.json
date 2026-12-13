@@ -4688,6 +4688,7 @@
         "right": 0
       },
       "result": "About 2% of a phone charge",
+      "plain": "About 2% of a phone charge. One full phone charge is enough for 10 to 80 short questions, depending on whose figure you use.",
       "reveal": "One phone charge, about 19 Wh, is 10 to 80 short questions, depending on whose figure you use.",
       "answer": "About 2% of a phone charge. OpenAI says an average question uses 0.34 Wh. Other published figures are 0.24 Wh (Google, for Gemini) and 1.86 Wh (one large open model, estimated by MIT Technology Review). They measure different things, so they can’t be ranked. Pasting in a long document can use about 7 to 120 times more (Epoch AI), and thinking modes about 30 times more on average (Hugging Face, open models).",
       "world": "It adds up because there are so many: ChatGPT alone handled 18 billion messages a week by July 2025. At 0.34 Wh each, that’s about 0.32 TWh a year by Hum’s sums. All the world’s data centres together used about 485 TWh in 2025.",
@@ -4760,6 +4761,7 @@
       "heardFrom": "repeated widely since 2023",
       "stamp": "PARTLY",
       "result": "Out of date",
+      "plain": "Partly. The 10 times came from old figures. Newer ones put a short question roughly level with Google’s 2009 search figure, about an oven running for one second.",
       "reveal": "The 10× compared an early estimate with a figure from 2009. On today’s figures they’re roughly level.",
       "answer": "Out of date. The 10× came from the IEA’s 2024 report: 2.9 Wh for a ChatGPT request against 0.3 Wh for a Google search. The ChatGPT number traces back to an estimate of around 3 Wh by de Vries (2023), and the search number is Google’s own, from 2009. Newer figures for a short question are about ten times lower: Epoch AI estimates roughly 0.3 Wh and OpenAI says 0.34 Wh. So on today’s figures they’re roughly level, though nobody has published what a search uses now.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
@@ -4836,6 +4838,7 @@
       "heardFrom": "viral since 2023",
       "stamp": "NO",
       "result": "No. The study said one bottle per 10 to 50 answers, for an older model",
+      "plain": "No. The study behind it said one 500 ml bottle for every 10 to 50 answers, for an older model. Nobody has published an independent figure for today’s models.",
       "reveal": "The peer-reviewed study said one 500 ml bottle per 10 to 50 answers, for GPT-3.",
       "answer": "No, not a bottle per email. The best-known study (Li et al., UC Riverside) estimated GPT-3 used a 500 ml bottle for every 10 to 50 medium-length answers: 10 to 50 ml each. For today’s models, nobody has published an independent figure. Company figures are far lower: OpenAI says about 0.32 ml per average question and Google 0.26 ml per median prompt, and neither says clearly whether it counts water used at power plants. A newer figure for an AI-written email also circulates, but Hum couldn’t read it on its page, so it isn’t used.",
       "world": "Water is felt locally. In a recent year, US data centres used about 17 billion US gallons (about 64 billion litres) on site, and about 211 billion gallons (800 billion litres) more through the power plants that supplied them (Berkeley Lab estimates).",
@@ -4886,6 +4889,7 @@
       "heardFrom": "a common worry in comment threads",
       "stamp": "NO",
       "result": "No: an hour of streaming is about 41 to 230 questions",
+      "plain": "No. One hour of Netflix used about as much electricity as 41 to 230 short ChatGPT questions, so one question uses far less.",
       "reveal": "An hour of Netflix, about 77 Wh in 2019 by the IEA’s estimate, is about 230 short questions at OpenAI’s figure.",
       "answer": "No. The IEA estimated an hour of Netflix in 2019 used about 77 Wh across data centres, networks and your screen. That’s about 230 short questions at OpenAI’s 0.34 Wh, and about 41 even at the highest published figure (1.86 Wh). It’s a rough comparison: the streaming figure is from 2019 and includes your device, while the question figures cover only the data centre.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
@@ -4927,6 +4931,7 @@
       "heardFrom": "social media",
       "stamp": "NO",
       "result": "No, for ordinary chatting",
+      "plain": "No, for ordinary chatting. One 1,000 km flight puts out as much CO₂ as about 1.5 million short AI questions. AI video and all-day coding agents use far more.",
       "reveal": "One 1,000 km domestic flight is roughly a million short questions.",
       "answer": "No, for ordinary chatting. A 1,000 km domestic flight emits about 246 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A short question at OpenAI’s 0.34 Wh on the world-average grid is about 0.16 g of CO₂. So the flight equals about 1.5 million questions, or about 0.8 million counting the flight’s CO₂ alone. Even at the highest published figure on a coal-heavy grid, about 1.04 g a question, it’s over 100,000. AI video and all-day coding agents use far more per task.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
@@ -4974,6 +4979,7 @@
       "heardFrom": "tech forums",
       "stamp": "YES",
       "result": "Yes, often far more",
+      "plain": "Yes. In tests on open models, thinking modes used about 30 times more energy on average, mostly because the model writes a lot of hidden extra text.",
       "reveal": "Measured on open models: about 30 times more on average.",
       "answer": "Yes. Hugging Face’s AI Energy Score team measured open models directly. Reasoning models used about 30 times more energy on average than models without reasoning, and the same model used 150 to 700 times more with reasoning switched on. Most of the difference is length: the hidden “thinking” is extra text the model writes. These are open models, not ChatGPT, whose company hasn’t published figures for its thinking modes.",
       "world": "One person’s share is small, but the total keeps growing: electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate.",
@@ -5013,6 +5019,7 @@
         "right": 0
       },
       "result": "About 0.2 kg of CO₂ a year",
+      "plain": "About 0.2 kg of CO₂ a year for a typical user. One passenger on a 1,000 km flight makes about 246 kg.",
       "reveal": "About 26 questions a week at 0.34 Wh each, on the world-average grid.",
       "answer": "About 0.2 kg of CO₂ a year, by Hum’s sums. OpenAI’s own usage paper reports 18 billion messages a week from 700 million users, about 26 each a week. At 0.34 Wh each, that’s about 0.46 kWh a year, or about 0.2 kg on the world-average grid. Even 50 questions a day comes to about 3 kg. An average person’s fossil CO₂ is about 4.8 tonnes a year. This counts answering questions only, not training models, making chips or building data centres.",
       "world": "One person’s share is small, but the total keeps growing: electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate.",
@@ -5060,6 +5067,7 @@
         "company figures"
       ],
       "result": "Rising, yes. How much is AI, they don’t say",
+      "plain": "Partly. By their own reports, Google’s emissions rose 18% in 2025 and Microsoft’s 25% as it built more data centres. Neither says how much of the rise is AI.",
       "reveal": "Google’s emissions rose 18% in 2025, and Microsoft’s 25% in its 2025 fiscal year, by their own reports.",
       "answer": "Their emissions are rising, by their own 2026 reports. Google’s emissions counted toward its climate goal rose 18% in 2025, to about 14.5 million tonnes of CO₂e, 81% above 2019, while its electricity consumption grew 37%. Its electricity-related (scope 2) emissions fell 3%. Microsoft’s total emissions rose 25% in its 2025 fiscal year, to 20.29 million tonnes, mainly from expanding its data centres and no longer counting renewable certificates that add no new power. Neither company says how much of the rise is AI.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
@@ -5105,6 +5113,7 @@
         "what-if estimates"
       ],
       "result": "Partly: in the eastern US, the grid’s monitor says yes",
+      "plain": "Partly. In the eastern US grid, the market watchdog says data centres are the main reason some power prices jumped. What reaches your bill depends on where you live.",
       "reveal": "In the PJM grid of the eastern US, the independent market monitor calls data-centre load growth the primary reason capacity prices jumped.",
       "answer": "Partly, depending on where you live. In the eastern US grid run by PJM, the independent market monitor calls data-centre load growth the primary reason capacity prices jumped. It estimates data-centre load raised revenue in the 2026/2027 capacity auction by $7.3 billion (82.1%), and made up about 9% ($10.48 per MWh) of the wholesale cost of power in the first seven months of 2026. These are what-if estimates, not measured bills: what reaches yours depends on your utility and state.",
       "world": "Across US states from 2019 to 2025, Berkeley Lab found those with the highest demand growth generally saw average prices fall after inflation, and says data-centre load doesn’t appear to change that. In PJM, the market monitor’s estimates point to data centres pushing capacity costs up.",
@@ -5157,6 +5166,7 @@
         "right": 0
       },
       "result": "Mostly fossil fuels: coal about 30%, gas 26%",
+      "plain": "Mostly fossil fuels. Worldwide, about 30% of their electricity comes from coal and 26% from gas; renewables give 27% and nuclear 15%.",
       "reveal": "Coal is the largest single source at about 30%, then renewables at 27%, gas at 26% and nuclear at 15%.",
       "answer": "Mostly fossil fuels. By the IEA’s estimate (Energy and AI, 2025), the electricity data centres use worldwide comes about 30% from coal, 26% from gas, 27% from renewables (mainly wind, solar and hydro) and 15% from nuclear. It’s shaped by where data centres are: the US used 45% of the total and China 25%. That’s the grid they draw from, not what companies buy on paper, which is why “fully renewable” claims can differ.",
       "world": "Looking ahead, the IEA expects renewables to meet about half of the growth in data-centre demand.",
@@ -5200,6 +5210,7 @@
         "right": 1
       },
       "result": "About 1.5%",
+      "plain": "About 1.5% in 2024. By 2025 the world’s data centres used about as much electricity as all of France uses in a year.",
       "reveal": "About 415 TWh in 2024, and 485 TWh in 2025: about as much as France uses in a year.",
       "answer": "About 1.5% of the world’s electricity in 2024, or 415 TWh, by the IEA’s estimate. It grew to about 485 TWh in 2025, about as much as France uses in a year. AI is one part: in the US, AI servers used about 26.5% to 38% of data-centre electricity. Use is concentrated: the US used 45% of the world total, China 25% and Europe 15%. So in a few places, like Ireland or Northern Virginia, data centres are a much bigger share of local demand.",
       "world": "The IEA expects data centres to use about 950 TWh by 2030, roughly double 2025.",
@@ -5243,6 +5254,7 @@
         "a forecast, not a measurement"
       ],
       "result": "It could, in a forecast. Nobody has measured it",
+      "plain": "Nobody knows yet. One forecast says AI tools could cut about 5% of emissions from energy by 2035, but only if widely used. Nobody has measured it.",
       "reveal": "In the IEA’s wide-adoption scenario, AI tools cut around 5% of energy-related emissions in 2035. That depends on uptake the IEA says has no momentum yet.",
       "answer": "Nobody knows yet. The IEA estimates that if existing AI tools were widely used, for example in factories, buildings and transport, the cuts could equal around 5% of energy-related emissions in 2035: three to four times what data centres would emit. That is a scenario, not a measurement. The IEA says there is “currently no momentum” behind that uptake, that rebound effects could undercut the gains, and that AI is “not a silver bullet”. Data centres’ own emissions are already happening.",
       "world": "Data centres’ own emissions, from the electricity they consume, were about 180 million tonnes of CO₂ in the IEA’s 2025 report, heading for 300 Mt by 2035 in its Base Case and up to 500 Mt in its Lift-Off Case. That stays below 1.5% of energy-sector emissions.",
@@ -5290,6 +5302,7 @@
         "right": 1
       },
       "result": "Up to 55 dBA at night, in one Virginia county",
+      "plain": "Mostly cooling machines running day and night. One US county allows up to 55 decibels at night, about as loud as a conversation, but neighbours say it never stops.",
       "reveal": "A noise expert says people call 55 to 65 decibels no louder than conversation. The trouble, residents say, is that it never stops.",
       "answer": "Mostly cooling. Data centres run cooling machinery night and day, and in Chandler, Arizona, residents traced a high-pitched hum to one centre’s air conditioning. US limits are local. Fairfax County, Virginia, allows 60 dBA of steady noise in residential areas by day and 55 at night; since 2024 a new data centre must show, with a noise study at full cooling load, that it complies. Chandler requires new ones to be no louder than the area’s measured background. Both set daytime hours for routine tests of backup generators.",
       "world": "Near a cluster of Amazon data centres in Prince William County, Virginia, measurements found the noise below the county’s 60-decibel daytime limit about half the time. Residents still said the constant drone, especially at night, cost them sleep. Amazon was muffling its cooling equipment, the local paper reported.",
@@ -5341,6 +5354,7 @@
         "company figures"
       ],
       "result": "Mostly, at Google: about 78% of its data-centre water was drinking-quality",
+      "plain": "Partly, and mostly yes where we know. About 78% of the water Google’s data centres took in during 2024 was drinking-quality. Some sites run on cleaned wastewater instead.",
       "reveal": "Google’s data centres took in about 37 billion litres of water in 2024, and about 29 billion of it was potable, by Google’s own report.",
       "answer": "Partly, and mostly yes where it’s published. Google’s report says its data centres withdrew 9,866 million US gallons (about 37 billion litres) in 2024. Of that, 7,699 million gallons was potable, meaning drinking-quality: about 78%. About 9% was reclaimed wastewater and 13% other non-potable water (Hum’s arithmetic). Sites differ: in Douglas County, Georgia, almost all of it was reclaimed. Amazon says 26 of its facilities run on 100% reclaimed water but publishes no overall share. These are the companies’ own figures.",
       "world": "Across the US, data centres consumed about 17 billion US gallons (about 64 billion litres) of water on site in a recent year (a Berkeley Lab estimate). Nobody publishes how much of that was drinking water.",
@@ -5412,6 +5426,7 @@
         "company figures"
       ],
       "result": "Not on their own",
+      "plain": "No, not on their own. Each AI answer uses far less energy than before, but people use AI so much more that data centres’ electricity still grew 17% in 2025.",
       "reveal": "Each AI answer uses far less energy than it did, but use is growing faster, so the total keeps rising.",
       "answer": "Not on their own. Efficiency is improving fast: the IEA says energy per AI task has fallen at least tenfold a year recently, and Google says its median Gemini text prompt used 33x less energy over 12 months. But use grows faster. Google processed 50 times more tokens a month than a year before, and data centres’ electricity consumption grew 17% in 2025. Even in the IEA’s High Efficiency case, data centres use around 970 TWh in 2035, about double 2025.",
       "world": "The world’s data centres used about 485 TWh in 2025, about as much electricity as France uses in a year. The IEA expects that to roughly double to 950 TWh by 2030.",
@@ -5484,6 +5499,7 @@
         "via trade press"
       ],
       "result": "Unit 1, for Microsoft’s data centres, and not running yet",
+      "plain": "Partly. A reactor there, not the one from the 1979 accident, is being restarted under a deal with Microsoft for its data centres. It isn’t running yet; its owner expects 2027.",
       "reveal": "It’s Unit 1, not Unit 2, the reactor in the 1979 accident. Constellation expects it online in 2027.",
       "answer": "Partly. Constellation is restarting Three Mile Island Unit 1, renamed the Crane Clean Energy Center, under a 20-year agreement for Microsoft to buy its energy. Constellation says that helps match what Microsoft’s data centres in the PJM region use, not AI alone, and the power goes onto the grid. It isn’t the 1979 accident reactor: that was Unit 2, now being decommissioned. Unit 1 shut in 2019 for economic reasons. It isn’t running yet: Constellation expects 2027, and the regulator’s final decision is expected in 2027.",
       "world": "Once running, it would restore 835 megawatts to the grid, Constellation says. All the world’s data centres, of which AI is one part, used about 485 TWh of electricity in 2025.",
@@ -5529,6 +5545,7 @@
         "right": 2
       },
       "result": "About 90 Wh: like boiling a litre of water",
+      "plain": "An AI picture uses about as much as a few text questions. One short video clip used about 5 phone charges in a lab test, and far more on another model.",
       "reveal": "In one lab test, a short clip from an open video model used about 90 Wh (Hugging Face). Boiling a litre of water takes about 99 Wh.",
       "answer": "In lab tests on specific open models, one AI picture used about 0.63 to 1.22 Wh, a few short text questions’ worth (MIT Technology Review estimates). One short video clip used about 90 Wh on one open model (Hugging Face), about 5 phone charges, and about 940 Wh on another (MIT Technology Review). The models and settings differ, so they can’t be ranked. Apps like Sora and Veo don’t publish per-video figures.",
       "world": "Nobody publishes how many AI pictures and videos are made, or what they use in total. All the world’s data centres, of which AI is one part, used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030.",
@@ -5608,6 +5625,7 @@
         "company figures"
       ],
       "result": "A little. The “tens of millions” was a quip",
+      "plain": "Partly. A “thank you” uses as much as any short message: at most an oven running for about a second. The “tens of millions of dollars” was a joke, not a calculation.",
       "reveal": "Altman’s “tens of millions of dollars” came with no calculation. A stand-alone thank-you costs about as much as any short message: 0.34 Wh or less, by OpenAI’s average.",
       "answer": "Partly. Every message uses some electricity, but Sam Altman’s “tens of millions of dollars well spent” was an offhand reply on X, not a measurement: TechCrunch judged he didn’t do a precise calculation. Adding “please” to a question is a word or two more for the model to read, which barely changes it. A separate “thank you” is one more short message. OpenAI says an average question uses 0.34 Wh, about an oven running for a little over one second, and Epoch AI’s estimates shrink with shorter answers.",
       "world": "ChatGPT handled 18 billion messages a week by July 2025: about 0.32 TWh a year at 0.34 Wh each, by Hum’s sums. All the world’s data centres used about 485 TWh in 2025.",
@@ -5651,6 +5669,7 @@
         "peer-reviewed studies"
       ],
       "result": "On paper over a year, yes. Hour by hour, no",
+      "plain": "Partly. On paper, over a year, big tech buys as much clean power as it uses. Hour by hour, Google’s data centres and offices ran on about 65% carbon-free power.",
       "reveal": "Google matched 100% of its 2025 electricity use with renewable purchases over the year, but hour by hour its data centres and offices ran on about 65% carbon-free energy, by its own figures.",
       "answer": "Partly. The 100% is a yearly sum on paper: companies buy clean power or certificates equal to the electricity they use. Google says it matched 100% of its 2025 consumption this way. Counted hour by hour on each local grid, its data centres and offices ran on about 65% carbon-free energy. Google itself says firms with a 100% annual match still use fossil power when or where clean power isn’t available. Counted on the grids it drew from, its electricity emissions were about 5.4 times what it reports after purchases.",
       "world": "Worldwide, the grids data centres draw from supply about 30% of their electricity from coal and 26% from gas, with about 27% from renewables, by the IEA’s estimate. A peer-reviewed Princeton study of the western US grid found that matching a year’s use has minimal impact on long-run emissions, while matching it hour by hour can cut them significantly.",
@@ -5716,6 +5735,7 @@
         "company figures"
       ],
       "result": "Small for you, big in total",
+      "plain": "Partly. Your own share is small: a typical user’s year of questions makes about as much CO₂ as a car driving 0.9 km. The total is what’s big, and growing fast.",
       "reveal": "A typical user’s year of questions makes about 0.2 kg of CO₂, roughly half a mile (about 0.9 km) in a US car. The total is what’s large: data centres used about 485 TWh in 2025.",
       "answer": "Partly. One person’s share is small: a typical user’s year of ChatGPT questions makes about 0.2 kg of CO₂ by Hum’s sums from OpenAI’s figures, roughly what an average US car emits in half a mile, about 0.9 km (US EPA). Even 50 questions a day is about 7 miles (12 km) of driving. Some uses weigh more: one short AI video clip used about 90 Wh in a Hugging Face test, as much as about 260 short questions. The large part is the total, and it’s growing fast.",
       "world": "All the world’s data centres consumed about 485 TWh of electricity in 2025, and the IEA expects about 950 TWh by 2030. Electricity use by AI-focused data centres grew 50% in 2025. How much CO₂ that makes depends on where the power comes from: the IEA expects renewables to meet half of the growth.",
@@ -5772,6 +5792,7 @@
         "right": 1
       },
       "result": "Using it, where anyone has measured",
+      "plain": "Using it, where anyone has measured. At Google, about three fifths of the energy for AI went on people using it and two fifths on training.",
       "reveal": "At Google, about three fifths of machine-learning energy went on use and two fifths on training, in the three years before 2022.",
       "answer": "Using it, in the little data there is. Training is a big one-off; use (called inference) repeats with every question. Google said machine learning was 10% to 15% of its energy, about three fifths of it for use and two fifths for training. AWS estimated inference at 80 to 90% of machine-learning cloud demand. Researchers measuring open models found use overtakes training after hundreds of millions to tens of billions of answers: 200 to 590 million for Hugging Face’s BLOOMz models.",
       "world": "Use adds up fast: ChatGPT alone got about 2.6 billion messages a day by July 2025, by Hum’s sums from OpenAI’s count. All the world’s data centres together used about 485 TWh in 2025.",
@@ -5821,6 +5842,7 @@
         "right": 2
       },
       "result": "Up to millions of homes: about 4 million for Meta’s planned 5 GW campus",
+      "plain": "It depends on size. A typical AI data centre uses as much electricity as 100,000 homes; Meta’s planned campus could match about 4 million US homes, running flat out.",
       "reveal": "A typical AI data centre uses as much electricity as 100,000 households, the IEA says. The largest ones being built will use 20 times that.",
       "answer": "It depends a lot on size. The IEA says a typical AI-focused data centre uses as much electricity as 100,000 households, and the largest ones being built will use 20 times as much: about 2,000,000 households. Companies give the size of a campus as power (how fast it can draw electricity), not as energy used in a year. An average US home bought 10,791 kWh in 2022, which is about 1.23 kW, all the time (Hum’s sum). Crusoe’s AI campus in Abilene, Texas is planned at 1.2 GW: at full power, that’s about 974,000 US homes. Meta says its Richland Parish campus in Louisiana will deliver 5 GW of compute capacity: about 4 million US homes, or about 3 million Louisiana homes, which use more. These are what the campuses would consume, not generate. They are the companies’ own plans, and real use is lower because sites don’t run flat out all the time.",
       "world": "All the world’s data centres consumed about 485 TWh of electricity in 2025 (IEA). Meta’s 5 GW campus, run flat out for a year, would use about 44 TWh: about 9% of that, from one site.",
@@ -5921,6 +5943,7 @@
         "right": 1
       },
       "result": "More than 8,000, but nobody keeps an official count",
+      "plain": "More than 8,000, but nobody keeps an official count. About 1,360 are giant ones, and those can draw 48% of all data-centre power.",
       "reveal": "The IEA counted more than 8,000 in its 2024 report. About 1,360 are giant ‘hyperscale’ ones, and those hold 48% of all data-centre capacity.",
       "answer": "It depends what you count, and there’s no official world count. The IEA’s Electricity 2024 report said there were more than 8,000 data centres, about 33% in the US, 16% in Europe and close to 10% in China. The IEA sorts them into three kinds: a company’s own (enterprise), rented space (colocation) and the giants (hyperscale). The giants are counted on their own. Synergy Research Group, a market-research firm, follows 19 big cloud and internet companies. They ran 1,360 large ‘hyperscale’ data centres at the end of 2025, up 224 in a year. That’s only about 17% of the IEA’s count (rough, since the years differ), but they hold 48% of the world’s data-centre capacity. So counting buildings says less than counting power.",
       "world": "The giants are still growing: Synergy says almost 800 more hyperscale data centres are in the pipeline, enough to double their capacity in about three years.",
@@ -6006,6 +6029,7 @@
         "right": 1
       },
       "result": "About 4.7%, and rising fast",
+      "plain": "About 4.7% in 2024, and rising fast. A US government lab expects about 11.8% by 2030, more than three times as much electricity.",
       "reveal": "About 192 TWh in 2024, by Berkeley Lab’s count. Its central forecast for 2030 is 649 TWh, about 11.8% of US electricity.",
       "answer": "About 4.7% of US electricity consumption in 2024, or 192 TWh, by Berkeley Lab, a US Department of Energy lab. That doesn’t count crypto mining. Around 2017 it was roughly 60 to 80 TWh, by earlier estimates. Use grew 14% from 2023 to 2024. Berkeley Lab expects growth to speed up: 22% in 2025 and 29% in 2026. Its central forecast is 649 TWh by 2030, about 3.4 times 2024 and 11.8% of US electricity. Its range for 2030 runs from 9.5% to 15.3%. The rise is driven mainly by AI servers, which it expects to use 55% of US data-centre electricity by 2030.",
       "world": "The US used 45% of the world’s data-centre electricity in 2024, more than any other country (IEA).",
@@ -6081,6 +6105,7 @@
       "stamp": "YES",
       "chips": [],
       "result": "Yes, the biggest single reason, but not the only one",
+      "plain": "Yes, the biggest single reason, but not the only one. AI servers make almost half of the expected growth to 2030; ordinary servers and cooling make most of the rest.",
       "reveal": "AI-type servers make up almost half of the expected growth to 2030. Ordinary servers, other equipment and cooling make up the rest.",
       "answer": "Yes, but not on its own. The IEA calls AI “the most important driver” of growth. In its forecast to 2030, servers built for AI (called accelerated servers) make almost half of the rise in the world’s data-centre electricity consumption. Ordinary servers make about 20%, other computer equipment about 10%, and cooling and other infrastructure about 20%. Some of that cooling is for AI servers too. AI is also growing fastest: AI-focused data centres used 50% more electricity in 2025, while all data centres used 17% more.",
       "world": "The world’s data centres used about 485 TWh in 2025. The IEA expects 950 TWh by 2030, and expects electricity use by AI-focused data centres to triple in that time.",
@@ -6160,6 +6185,7 @@
         "via trade press"
       ],
       "result": "Yes, in named cases, like Meta’s data centre in Louisiana",
+      "plain": "Yes, in named places. In Louisiana, a power company is building three gas plants for a Meta data centre. Georgia approved a plan with more gas for users like data centres.",
       "reveal": "Entergy is building three gas plants of 754 MW each, 2,262 MW in all, for the site that turned out to be Meta’s. Regulators approved them in August 2025.",
       "answer": "Yes, in some places, and the utilities’ own filings say so. In Louisiana, Entergy asked regulators to build three new gas plants of 754 MW each to serve a large new customer in Richland Parish. The customer’s name was hidden in the filing; it is now known to be Meta, for a data centre. Regulators approved the plants in August 2025, and Entergy expects two of them online in late 2028. Entergy says Meta pays its share of the costs, and that the plants will also strengthen the grid for everyone. In Georgia, Georgia Power asked to build more than 3,600 MW of new gas plants as part of a plan of about 9,900 MW, approved in December 2025, to serve fast-growing “large-load” customers such as data centres.",
       "world": "The IEA calls new demand from data centres a significant near-term driver of growth for gas-fired and coal-fired power, from both existing and new plants. In the US, it expects gas to be the largest source of extra electricity for data centres, adding over 130 TWh a year by 2030.",
@@ -6208,6 +6234,7 @@
         "via trade press"
       ],
       "result": "Some are, and data centres are one of several reasons given",
+      "plain": "Partly. Some US coal plants that were due to close are staying open, and data centres are one of the reasons given, usually alongside others such as old plants retiring.",
       "reveal": "Georgia kept two big coal plants running as data centres grow. A US emergency order for a Michigan coal plant names data centres; the orders for other plants don’t.",
       "answer": "Partly. Some US coal plants that were due to close are still open, and data centres are one of the reasons given, usually alongside others. In Georgia, regulators approved Georgia Power’s plan to keep its Bowen and Scherer coal plants running. Together they make 4,000 MW, and they had been due to shut in 2028 and 2035. Georgia Power points to about 8,500 MW of growth in electricity use over six years, and the regulators’ chairman linked the plan to data centre construction in Georgia. Separately, the US Department of Energy has used emergency orders to keep coal units open in Michigan, Washington, Colorado and Florida. Its order for Michigan’s 1,420 MW J.H. Campbell plant names rising demand from new data centres, together with old power plants retiring. Its announcements for the other plants talk about grid reliability and don’t mention data centres. In September 2026 a federal appeals court ruled the first Campbell order unlawful. A newer order runs to November 14, 2026.",
       "world": "The Department of Energy says more than 17 gigawatts of US coal power were saved from going offline in 2025, for all its reasons, not only data centres. Worldwide, the IEA says coal supplies about 30% of the electricity data centres use, and nearly 70% in China.",
@@ -6255,6 +6282,7 @@
       "stamp": "NO",
       "chips": [],
       "result": "No. The saving is far too small to notice",
+      "plain": "No. Keeping 1,000 photos for a year uses less than half a litre of water. A leaky toilet can waste 200 to 400 litres a day.",
       "reveal": "Keeping 1,000 photos for a year uses about 160 to 470 ml of water, by Hum’s sums. A leaky loo can waste 200 to 400 litres a day.",
       "answer": "No. Data centres do use water to keep cool, but stored files are a small part of their work: storage systems use about 5% of data-centre electricity (IEA). Hum’s sums: one 18 TB data-centre drive idles at 5.3 W. So 1,000 photos of 5 MB, kept as 3 copies, use about 39 Wh a year, about 2 phone charges. At 1 to 9 litres of water per kWh at the data centre (Li et al.), plus 3.14 at US power stations, that’s about 160 to 470 ml a year. The same government advice says a leaky loo can waste 200 to 400 litres a day: about 426 times more, every single day. Andy Masley, an independent writer, worked out you’d need to delete 1.5 billion photos, or 127 billion emails, to match fixing one leaky toilet.",
       "world": "What did help: Yorkshire Water reported a 10% fall in home water use after its hosepipe ban, up to 80 million litres a day. Data-centre water is real but local: US data centres consumed about 17 billion US gallons (about 64 billion litres) on site in a recent year (a Berkeley Lab estimate).",
@@ -6307,6 +6335,7 @@
       "stamp": "PARTLY",
       "chips": [],
       "result": "Usually, unless it thinks for longer",
+      "plain": "Partly. A smaller model usually uses less for the same answer. But in one test, a small model that thought out loud used more than a big one, because it wrote far more.",
       "reveal": "In Hugging Face’s tests a 70B model used about 2.7 times the energy of a 3B one. With thinking switched on, the 3B model used about 1.7 times more than the 70B.",
       "answer": "Partly. For the same kind of answer, smaller models use less. Independent tests of open models agree: within each model family, size and energy went together (Luccioni et al.), and in Hugging Face’s AI Energy Score a 70B model used about 2.7 times as much as a 3B one, with thinking off. Bigger isn’t evenly worse: in the same study a model about 12.5 times bigger used about 1.9 times the energy. And length matters more than size. With thinking on, the same 3B model used about 258 times more than the 70B one with thinking off, and more than the 70B one with thinking on, because it wrote far more text. Google says it builds Gemini Flash smaller to be more efficient, but publishes no figure for each model, so it can’t be ranked against these tests. Epoch AI expects mini models to use less per word, which long thinking can easily outweigh.",
       "world": "One person’s choice is small, but the total keeps growing: electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate.",
@@ -6392,6 +6421,7 @@
         "right": 1
       },
       "result": "About 50 for a big building, half of them contractors",
+      "plain": "About 50 for a big data centre, and half of them are contractors. Building it takes about 1,500 workers at the peak, 30 times as many.",
       "reveal": "Building it takes far more: about 1,500 workers on site at the peak, for 12 to 18 months. That’s 30 times as many as will run it.",
       "answer": "Not many for its size. Virginia’s legislative watchdog, JLARC, heard from the industry that a typical 250,000-square-foot data centre (about 23,000 m²) has about 50 full-time workers. That’s one worker per 5,000 square feet, against one per 650 at some warehouses. About half are contractors, such as electricians and security staff. Building it takes many more: about 1,500 workers on site at the peak, for 12 to 18 months. Virginia’s sales-tax break asks for 50 jobs paying at least 150% of the local average wage, but a company can count all its data centres in one county together. The biggest AI campuses promise more. In Louisiana, Meta is putting more than $50 billion into one campus, and the state expects about 7,500 construction jobs at peak and about 1,000 operational jobs. That’s more than $50 million of investment per permanent job (Hum’s arithmetic).",
       "world": "Northern Virginia is the world’s largest data centre market. There, data centre staff and contractors held over 8,000 full-time jobs in a recent year (FY23). Counting builders, suppliers and the shops their wages reach, JLARC estimated the industry supports about 74,000 jobs a year, just over 1% of the state’s jobs. 80% of them come from construction.",
@@ -6478,6 +6508,7 @@
         "company figures"
       ],
       "result": "Yes, in a few places. Across the EU, about 1.8% of it is reused",
+      "plain": "Partly. In one Danish city a data centre heats more than 12,000 homes, but across the EU only about 1.8% of data centres’ heat is reused.",
       "reveal": "Of 770 data centres that reported to the EU, only 67 said they reuse any heat.",
       "answer": "Yes, it can, but few do. Practically all the electricity a data centre uses turns into heat. In Odense, Denmark, heat pumps take heat from Meta’s data centre, warm it to 70-75°C and send it into the city’s district heating pipes. The engineers say it heats more than 12,000 homes. A Danish price cap on this kind of heat limited how much the local heat company used, until politicians decided to scrap it. Near Helsinki, Fortum says heat from two Microsoft data centres will start flowing step by step from next year, and once complete should cover about 40% of the 2 TWh a year of district heat used by 250,000 heat users. That’s about 0.8 TWh of heat a year (Hum’s arithmetic). But in the EU’s first reporting round, only 67 of 770 data centres reported reusing any heat, and about 1.8% of all the heat was reused. It needs heat pipes nearby and someone who wants heat, and demand is low in summer and in warm places. EU law now says data centres above 1 MW must use their waste heat unless they show it isn’t technically or economically feasible.",
       "world": "All the world’s data centres used about 485 TWh of electricity in 2025, the IEA estimates, and practically all of it ends up as heat. Nobody publishes how much of that is reused worldwide. In the EU, where it is measured, it’s about 1.8%.",
@@ -6533,6 +6564,7 @@
         "right": 2
       },
       "result": "About 23% in 2025, up from 5% in 2015",
+      "plain": "About 23% in 2025, up from 5% in 2015. Data centres now use more electricity than all the homes in Ireland’s towns and cities.",
       "reveal": "That’s 7,663 GWh, counted from electricity meters. All of Ireland’s homes together used 28%.",
       "answer": "About 23% of the Republic of Ireland’s metered electricity consumption in 2025, by the country’s Central Statistics Office (CSO). That’s 7,663 GWh, or about 7.7 TWh. In 2015 it was 5%. This is a count, not an estimate: the CSO went through around 2.6 million electricity meters to find the ones that feed data centres. A small number of data centres use most of it. Their use has grown every single year since 2015, and is now about 6 times what it was. In 2025 it rose 10%, while everyone else’s rose 2%. Data centres now use more than all the homes in towns and cities (18%), and not far off all homes together (28%). The grid operator, EirGrid, expects data centres and other new technology sites to make up 32% of all electricity demand by 2030. Almost all the extra demand already signed up is around Dublin. Since December 2025 the energy regulator’s rules say a new data centre must bring its own power plant or batteries, on site or nearby, as big as the grid connection it asks for. It must also match at least 80% of its yearly use with new renewable power made in Ireland.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Ireland’s share is about 15 times that.",
@@ -6637,6 +6669,7 @@
         "right": 1
       },
       "result": "About 2% in Great Britain, by the first official count",
+      "plain": "About 2% in Great Britain in 2024, by the first official count from electricity meters. In Slough, a town next to London, it was 65%.",
       "reveal": "That’s 4.5 TWh in 2024, read from electricity meters. It leaves out Northern Ireland, and the data centres companies run just for themselves.",
       "answer": "About 2% of the electricity consumed from Great Britain’s grid in 2024: 4.5 TWh out of 249.2 TWh. That’s the UK energy department’s first count. It matched electricity meters to 242 data centres. It isn’t the whole UK picture. It leaves out Northern Ireland. It also leaves out data centres that an organisation runs only for its own use. Other figures are higher. Parliament’s library says around 2.5% for the UK. The grid operator, NESO, had put Great Britain at 7.6 TWh in 2023, working from the size of data centres and how hard it assumed they run. The meters showed 4.1 TWh for that year, a little over half as much. Use is very local: 77% of it was in London and the South East. In Slough, a town next to London, data centres took 65% of all the electricity consumed from the grid. Use grew 41% from 2020 to 2024. NESO’s forecast was just over 20 TWh by 2030, about 4.4 times the 2024 count. In 2026 it lowered its outlook for data centres, because they use less of their capacity than it had assumed.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Next door in Ireland, they used 23% of metered electricity in 2025.",
@@ -6736,6 +6769,7 @@
         "right": 1
       },
       "result": "About 13 TWh in 2024, under 1% of India’s electricity",
+      "plain": "Less than 1% of India’s electricity in 2024, by one research firm’s estimate, against about 1.5% worldwide. It could reach 2.6% by 2030.",
       "reveal": "That’s an estimate by S&P Global, a research firm. It expects 57 TWh by 2030. India’s government publishes capacity (MW), not yearly use (TWh).",
       "answer": "About 13 TWh in 2024. That is an estimate by S&P Global, a research firm, as reported by Indian news outlets. It was about 0.84% of all the electricity generated in India. S&P expects 57 TWh by 2030, about 4.4 times as much, or 2.6% of generation. India’s government doesn’t publish how much electricity data centres use in a year. It publishes capacity: the most power they can draw at one moment. That was around 375 MW in 2020 and 1.57 GW in August 2026, about 4.2 times as much. The government expects nearly 8 GW by 2030, and its Central Electricity Authority says demand could reach 17 GW by 2031–32. Capacity (MW or GW) is not the same as energy used over a year (TWh), because data centres don’t run flat out all the time. Most of India’s electricity comes from fossil fuels: 73% of generation in 2025, by Ember, an energy research group. Ember says emissions from India’s power plants have grown because the country burns more coal.",
       "world": "India’s 13 TWh was about 3% of the 415 TWh that data centres used worldwide in 2024. The US used 45% (IEA).",
@@ -6813,6 +6847,7 @@
         "right": 1
       },
       "result": "About 7% in 2020, and reported at just over a tenth by 2024",
+      "plain": "About 7% in 2020, by the government’s count. A news report puts it at just over a tenth in 2024, almost twice as much.",
       "reveal": "The government’s figure for 2020 was 3.40 TWh. A news report puts 2024 at about 6.5 TWh, about 1.9 times as much.",
       "answer": "About 7% of Singapore’s electricity consumption in 2020, or 3.40 TWh, the government told Parliament. In 2019 it was 5.3%, or 2.75 TWh. Eco-Business, a news site, reports about 6.5 TWh in 2024, slightly more than a tenth of the country’s total. That is about 1.9 times the 2020 figure. Singapore is small and short of land and clean power. So in 2019 the government paused new data centres. It lifted the pause in 2022, but new capacity is handed out in small lots: about 80 MW in the first round, and at least 300 MW more planned. Singapore already has more than 70 data centres, with over 1.4 GW of capacity between them. Capacity (MW or GW) is the most power they can draw at once, not the energy they use in a year (TWh). About 94% of Singapore’s electricity was generated from natural gas in 2024. A new law will license every data centre of at least 3 MW and set energy-efficiency rules.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Singapore’s share is several times that, because it is a small country and a hub for the region.",
@@ -6891,6 +6926,7 @@
         "right": 1
       },
       "result": "About $9 to $11 a month in the eastern US grid. Most places have no figure.",
+      "plain": "In the eastern US grid, estimates say about $9 to $11 a month. For most places, nobody has published a figure.",
       "reveal": "Three estimates for the PJM grid land between $9 and $11 a month. They are estimates, not measured bills, and most places have none.",
       "answer": "It depends where you live, and for most places nobody has published a figure. The best evidence is from PJM, the eastern US grid that covers all or parts of Ohio, Virginia, Maryland, Pennsylvania, New Jersey, Illinois and other states. PJM’s market monitor estimates data centres added $10.48 per MWh to wholesale power costs in the first seven months of 2026. For a home buying 899 kWh a month, the US average, that is about $9 a month by Hum’s sum, if the cost passes straight through. A University of Pennsylvania researcher told FactCheck.org that higher capacity costs added about $16 a month in Ohio and $18 in western Maryland, with 63% of that due to data centres: about $10 and $11. Maryland’s consumer advocate put the whole capacity increase over two auctions at $10.43 to $20.81 a month, depending on the utility, and says most of the new demand came from data centres.",
       "world": "Virginia has a forecast, not a bill: the state’s audit commission said data-centre growth could add $14 to $37 a month to a typical Dominion Energy home’s generation and transmission costs by 2040, before inflation. It found today’s rates charge data centres their share. Outside PJM, Hum found no published dollars-a-month figure. Across US states, Berkeley Lab found prices generally fell where demand grew most, and says data-centre load doesn’t appear to change that.",
@@ -6955,6 +6991,7 @@
         "right": 0
       },
       "result": "For text questions, about 1.7 kWh and 0.8 kg of CO₂ per person a year",
+      "plain": "Not much for text. A 1,000-person company asking 20 questions each per working day uses about 16% of one US home’s yearly electricity. Long documents and thinking modes add much more.",
       "reveal": "That assumes 20 text questions per working day at 0.34 Wh each, OpenAI’s company figure. A 1,000-person company comes to about 1,700 kWh a year.",
       "answer": "For plain text questions, not much. Take a company of 1,000 people, each asking 20 questions on 250 working days: 5,000,000 questions a year. At 0.34 Wh each, OpenAI’s company figure, that is about 1,700 kWh a year, about 16% of one average US home’s electricity. On the world-average grid it makes about 800 kg of CO₂, roughly 3 passengers on a 1,000 km flight. Other company figures give a similar size: Microsoft’s study says 0.16 to 0.60 Wh per question, which is 800 to 3,000 kWh, and Google’s 0.24 Wh sits inside that. Heavier work adds more. If every question carried a long document (about 2.5 Wh, by Epoch AI’s estimate), the year would come to 12,500 kWh, about 1.2 US homes. Thinking modes used about 30 times more energy on average in Hugging Face’s tests of open models.",
       "world": "One company’s share is small, but the total keeps growing: electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate.",
@@ -7025,6 +7062,7 @@
         "right": 2
       },
       "result": "About a quarter, more than in any other US state",
+      "plain": "About a quarter in 2023, more than in any other US state. Across the whole US, data centres use about 4.7%.",
       "reveal": "EPRI estimates 25.59% in 2023, or about 33.9 TWh. Across the whole US the share was about 4.7% in 2024.",
       "answer": "About a quarter. EPRI, a US electricity research institute, estimates that data centres used 25.59% of the electricity consumed in Virginia in 2023. That is about 33.9 TWh (Hum’s arithmetic). EPRI says data centres use more power in Virginia than in any other state. Dominion Energy, Virginia’s biggest power company, said in October 2025 that more than 25% of its Virginia sales go to data centres. The reason is Northern Virginia, the largest data-centre market in the world. It holds 13% of the world’s reported data-centre capacity, a state audit found. Loudoun County alone has about half of Virginia’s data-centre industry. For years this did not show: the state’s energy demand was flat from 2006 to 2020. Then it climbed. From 2019 to 2023, electricity sales to commercial customers grew by 14 billion kWh, the most of any US state. A forecast made for the state’s auditors says Virginia’s demand for power would double within 10 years if nothing held it back, with data centres the main driver. EPRI’s own simple projection puts data centres at 36% of Virginia’s electricity by 2030, averaged across its four scenarios, and almost 50% in the highest one.",
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). Virginia’s share is far above both.",
@@ -7109,6 +7147,7 @@
         "right": 1
       },
       "result": "About 4%",
+      "plain": "About 4% of Germany’s electricity in 2025, by the estimate the government uses. More than a third of its data centres, by size, are around Frankfurt.",
       "reveal": "About 21 TWh in 2025, by the estimate the German government uses. More than a third of the capacity is around Frankfurt.",
       "answer": "About 4% of Germany’s gross electricity consumption in 2025, or about 21 TWh. Gross consumption is everything the country uses, including what is lost in the grid. The figure is an estimate by the Borderstep Institute, and the German government uses it in its 2026 data-centre strategy. Use has grown: the industry group Bitkom put it at 12 billion kWh (12 TWh) in 2014 and 20 billion kWh in 2024. Germany is Europe’s biggest data-centre market. More than a third of its capacity sits around Frankfurt, which grew up beside the DE-CIX internet exchange and the city’s banks. Germany also has its own rules. Under its Energy Efficiency Act, data centres have had to cover 50% of their electricity with renewable power since 2024, counted over the year, and 100% from 2027. Data centres that open from July 2026 must reuse at least 10% of their energy, for example as heat for buildings. That rises to 20% for those that open from July 2028. Operators must also publish their energy data every year and send it to a federal register. What comes next is uncertain. A study for the economy ministry says German data centres could use about 42 TWh in 2035. The grid regulator plans for about 80 to 115 TWh by 2037, based on projects that companies have reported.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Germany’s 4% is well above the world average. Germany’s 21 TWh is about 4.3% of the 485 TWh that all the world’s data centres used in 2025 (Hum’s arithmetic).",
@@ -7207,6 +7246,7 @@
         "right": 1
       },
       "result": "About a twentieth in 2023, close to the US average, and growing fast",
+      "plain": "About a twentieth in 2023, close to the US average. It is growing fast: requests to connect add up to about 5.5 times the main grid’s highest demand in 2024.",
       "reveal": "EPRI estimates 4.59% in 2023, or about 21.8 TWh. Across the whole US the share was about 4.7% in 2024.",
       "answer": "About a twentieth, on the latest state estimate. EPRI, a US electricity research institute, estimates that data centres used 4.59% of the electricity consumed in Texas in 2023. That is about 21.8 TWh (Hum’s arithmetic). Only Virginia’s data centres used more. But Texas industry uses so much power that the share stayed close to the US average. It is growing fast. The US Energy Information Administration (EIA) says electricity consumption is growing faster in Texas than anywhere else in the US. ERCOT, the main Texas grid, carries 90% of the state’s load. In October 2024 the EIA forecast that ERCOT’s biggest flexible users, sites that can draw 75 megawatts or more, would use 54 billion kWh in 2025. That would be about 10% of the electricity consumed on ERCOT. This group counts crypto mines as well as data centres. In July 2025 the EIA forecast that demand on ERCOT would rise 7% in 2025 and 14% in 2026, as large data centres and crypto mines switch on. Far more is waiting. By September 2026, big users asking to connect to ERCOT added up to 474 GW, about 90% of it data centres, Utility Dive reported. That is about 5.5 times ERCOT’s highest demand in 2024, which was 86 GW. A GW measures power at one moment, not energy over a year, and a request is not a building. Texas passed a law in 2025, Senate Bill 6. It covers sites asking for more than 75 megawatts. They must pay towards the cost of connecting them, and share in power cuts when supply runs short. In 2026 the governor paused new data-centre connections while ERCOT audits the requests (EIA). EPRI’s simple projections for 2030 put data centres between 5.47% and 10.64% of Texas’s electricity.",
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). In Virginia it was 25.59% in 2023 (EPRI).",
@@ -7303,6 +7343,7 @@
         "right": 2
       },
       "result": "More than a tenth in 2023. A newer estimate says almost a quarter",
+      "plain": "More than a tenth in 2023, by one estimate. A newer study says almost a quarter in 2025. Nobody measures the total directly.",
       "reveal": "EPRI estimates 11.39% in 2023, or about 6.4 TWh. A 2026 study by ECOnorthwest puts it at about 23% of Oregon’s electricity sales in 2025.",
       "answer": "More than a tenth, and maybe close to a quarter. The estimates differ a lot. EPRI, a US electricity research institute, estimates that data centres used 11.39% of the electricity consumed in Oregon in 2023. That is about 6.4 TWh (Hum’s arithmetic), the fifth most of any state. A newer study, by the consultancy ECOnorthwest and the University of Virginia, estimates 14.0 TWh in 2025. OPB, Oregon’s public broadcaster, reports that the study puts this at about 23% of Oregon’s electricity sales. That is about 2.2 times EPRI’s figure for two years earlier. Growth explains part of the gap. Different methods explain the rest: EPRI says its sources vary most for Oregon. In its 2026 update, EPRI says Virginia is the only state where data centres use over 20% of electricity today. So EPRI still puts Oregon below that. The state regulator has its own estimate, for part of the state. The Oregon Public Utility Commission (PUC) says data centres are roughly 15 percent of the load of Oregon’s investor-owned power companies. It expects 25 percent by 2030. That load grew about 36 percent a year since 2021. The Northwest Power and Conservation Council expects data-centre load across the Pacific Northwest to roughly double by 2030, mostly on public power, which the PUC does not regulate. Oregon passed a law in 2025, the POWER Act (HB 3546). It puts data centres over 20 megawatts in their own price class, with contracts of at least 10 years. After the PUC applied it to Portland General Electric, data centres’ rates rose 29 percent on average and home rates fell 1.3 percent. In July 2026 Hillsboro became the first Oregon city to pause new data-centre applications, for 120 days. Looking ahead, ECOnorthwest expects 24.8 TWh by 2030. EPRI’s 2026 update says Oregon could pass 20% by 2030 in its middle scenario. Water matters locally too. In The Dalles, Google used 434.4 million gallons (about 1.6 billion litres) of water in 2024, OPB reports from city records. That was a third of the city’s water.",
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). Oregon is well above both on every estimate.",
@@ -7406,6 +7447,7 @@
         "right": 1
       },
       "result": "About 2.1% in 2023 by the government’s estimate. Another estimate says 1% or less",
+      "plain": "About 2.1% in 2023, by the government’s estimate. Another review says 1% or less, and nobody has counted it from electricity meters.",
       "reveal": "The 2.1% is from Natural Resources Canada, up from 1.4% in 2021. A 2025 review puts it at 0.5% to 1%. Nobody has counted it from meters.",
       "answer": "About 2.1% of Canada’s electricity consumption in 2023, by an estimate from Natural Resources Canada, a federal department. That was up from 1.4% in 2021. It comes from a market study the department paid for. It is not a count from electricity meters. Not everyone agrees. A 2025 review for an energy-efficiency programme set up under the IEA says Canada’s data centres likely use 3 to 6 TWh a year, or 0.5% to 1% of national electricity use. So the government’s figure is about 2 to 4 times the review’s. Most data centres are in a few cities. In 2024 the Canada Energy Regulator reported an estimated 239 across the country, with 81 in Toronto and 48 in Montreal. The department put the power they draw at 520 MW in the Montreal market, 320 MW in Toronto and 46 MW in Vancouver. Megawatts measure power at one moment, not energy over a year. What comes next is uncertain. The regulator’s baseline scenario assumes Canada adds 1.5 GW of data-centre load by 2030 and 3.5 GW by 2050. Its Higher scenario assumes 12 GW by 2050, which adds about 100 TWh to yearly electricity demand. The regulator says it does not give odds for any of its scenarios. The provinces have their own forecasts. Ontario’s grid operator expects data centres to make up 8.6% of the province’s demand in 2050. Hydro-Québec expects data-centre demand to grow by 4.1 TWh from 2023 to 2032. In Alberta, companies have asked to connect roughly 19,565 MW of new data-centre load. That is more than the most power the whole province has ever used in one hour, and about 16 times the 1,200 MW the grid operator allowed in its first stage.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Next door in the US it was 4.7% (Berkeley Lab).",
@@ -7501,6 +7543,7 @@
         "right": 1
       },
       "result": "About 3% of the main grid in 2025-26, forecast to reach 13% by 2035-36",
+      "plain": "About 3% of the main grid’s electricity in 2025-26, about twice the world share. The grid operator expects 13% by 2035-36.",
       "reveal": "That’s approximately 5 TWh, by the grid operator AEMO. New South Wales and Victoria have 96% of it.",
       "answer": "About 3% of the electricity consumed on Australia’s main grid in 2025-26, or approximately 5 TWh. The figure is from the Australian Energy Market Operator (AEMO), which runs that grid. The year runs from July to June. The grid is called the National Electricity Market (NEM). It covers eastern and south-eastern Australia. Western Australia has its own separate market. AEMO counts around 165 data centres on the main grid. Their average draw rose from nearly 200 MW in January 2018 to more than 700 MW in June 2026, about 3.5 times as much. Megawatts measure power at one moment, not energy over a year. Nearly all of it is in two states: New South Wales has 66% and Victoria has 30%. For the whole country, AEMO says 162 working data centres, mostly in Sydney and Melbourne, use around 2% of grid-supplied electricity. AEMO’s main forecast is that data-centre use triples to around 15 TWh by 2029-30, or 7.8% of the main grid’s consumption. By 2035-36 it reaches around 34 TWh, or 13%. Even then, AEMO does not expect data centres to be the grid’s largest user. These are forecasts, and they have moved. In 2025 AEMO expected approximately 12 TWh, or around 6%, by 2030. The queue is far bigger than what gets built. There are 225 projects in development with 67 GW of capacity between them, but 36% of the projects on the 2025 list were cancelled. Data centres also use much less than they sign up for: on average about 27% of their grid connection.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). The share on Australia’s main grid is about twice that.",
@@ -7586,6 +7629,7 @@
         "right": 1
       },
       "result": "About 2.4% in 2024, by one estimate",
+      "plain": "About 2.4% in 2024, by one estimate. Nobody publishes an official count. Projects with grid permits add up to far more than is running today.",
       "reveal": "More than 6 TWh, by the consultancy DNV. Nobody publishes an official count. Projects with grid permits add up to far more than is running today.",
       "answer": "About 2.4% of Spain’s electricity demand in 2024, by one estimate. Nobody publishes an official count. The consultancy DNV estimated that Spain’s data centres used more than 6 TWh in 2024. Red Eléctrica, the grid operator, put the country’s total demand that year at 248,811 GWh, about 249 TWh. Dividing one by the other gives about 2.4% (Hum’s arithmetic). DNV expects about 12 TWh in 2030 and says it could reach 26 TWh in 2050. Those are forecasts. DNV says new sites, especially around Madrid and Barcelona, have driven the growth so far. The bigger story is what has been asked for. The government says data-centre projects have been given rights to connect more than 12 GW to the grid since 2021. That is capacity, not energy, and a permit is not a building. For scale, the highest demand on mainland Spain’s grid in 2025 was 40,070 MW, about 40 GW. So the permits add up to about 30% of that peak. Spain’s own AI strategy expects data centres to need only 3.5 to 4 GW of electricity demand in 2030. The permits are more than 3 times that. The IEA says the projects planned in Spain are seven times larger on average than the data centres running today. In August 2026 the government published a draft decree. Data centres above 1 MW would have to back 80% of their energy use with new renewable power, hour by hour, and meet the strictest European classes for energy and water efficiency. Data centres above 500 kW would have to send their energy and sustainability data to the ministry, to be published every year.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Spain’s 2.4% is above the world average. Spain’s 6 TWh is about 1.4% of the 415 TWh that all the world’s data centres used in 2024 (Hum’s arithmetic).",
@@ -7669,6 +7713,7 @@
         "right": 1
       },
       "result": "About 1.7% in 2024, by an industry estimate",
+      "plain": "About 1.7% in 2024, by a tech industry estimate, not a count from meters. Government planners expect about 3.1% by 2036.",
       "reveal": "That’s 11.3 TWh, by Brazil’s tech industry association. The government’s planners forecast 30 TWh a year by 2036.",
       "answer": "About 1.7% of Brazil’s electricity consumption in 2024, by an estimate from Brasscom, the country’s tech industry association. That is 11.3 TWh out of 650.4 TWh. It is a calculation, not a count from meters, and there is no official figure for today. Brazil’s Energy Research Office (EPE) plans the country’s energy with the government, and it publishes forecasts. In its plan to 2036, data centres use 30 TWh a year by 2036. That would be about 3.1% of the 979 TWh Brazil is forecast to use that year (Hum’s arithmetic). EPE calls data centres the main driver of growth in electricity use by shops and services. Its chart of big new loads shows data centres at 3 TWh in 2026, so its forecast is a rise of about 10 times in ten years. EPE says requests from data-centre projects to connect to the main grid went up in 2025. It also says the real growth will depend on how fast the planned investments happen. In September 2026 Brazil passed a law called Redata that gives data centres tax breaks. To qualify, a data centre must cover all of its electricity demand with renewable or low-emission sources. It must also use no more than five hundredths of a litre of water per kWh, checked every year.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). If the industry estimate is right, Brazil’s 1.7% is close to the world average.",
@@ -7727,6 +7772,7 @@
         "right": 1
       },
       "result": "About 1.6 TWh for all of Africa in 2025. Nobody publishes a figure for Nigeria",
+      "plain": "A tiny amount: about 0.33% of the world’s data-centre electricity, though Africa has 19% of the world’s people. Nobody publishes a figure for Nigeria.",
       "reveal": "That’s an IEA estimate. It is about 0.33% of the world’s data-centre electricity. Nigeria publishes no yearly figure, only capacity: 56.1 MW in 2025, by one research firm.",
       "answer": "About 1.6 TWh in 2025 for the whole continent. That is an estimate by the International Energy Agency (IEA). It is about 0.33% of the 485 TWh that data centres used worldwide. Africa has 19% of the world’s people and uses 3.1% of the world’s electricity, by Ember, an energy research group. The IEA expects 2.9 TWh by 2030, about 1.8 times as much. That is a projection, not a measurement. Per person it is tiny: less than 1 kWh a year in 2024, against around 540 kWh in the United States. South Africa is far ahead of the rest of the continent. The IEA expects it to pass 25 kWh per person in 2030. Nobody publishes how much electricity Nigeria’s data centres use in a year. What exists is capacity: the most power they can draw at one moment. Estate Intel, a research firm, puts Nigeria at 56.1 MW in 2025 and expects over 218 MW by 2030, as reported by Nairametrics, a Nigerian news site. Capacity (MW) is not energy used over a year (TWh). Hum’s rough ceiling: 56.1 MW running flat out all year would use about 0.49 TWh, or 0.87 TWh if cooling comes on top. Real use is lower, because data centres don’t run flat out. Across Africa, the industry’s own association counts 360 MW of active capacity, which it says is 0.6% of the world’s. In Nigeria, a lot of the power doesn’t come from the grid. Aggreko, a company that rents out generators, says one large Lagos data centre ran on a diesel generator 95% of the time, because the grid was so unreliable. It later switched to gas generators.",
       "world": "Data centres worldwide used about 485 TWh of electricity in 2025 (IEA). Africa’s 1.6 TWh is about 0.33% of that. The US used 45% in 2024.",
@@ -7813,6 +7859,7 @@
         "right": 1
       },
       "result": "About 3 TWh in the UAE in 2025, around 2% of its electricity (one firm’s estimate)",
+      "plain": "About 2% of the UAE’s electricity in 2025, by one research firm’s estimate. There is no official figure, and planned AI campuses could use several times that.",
       "reveal": "That’s by Wood Mackenzie, a research firm. It expects over 6 TWh by 2030. Hum could not find an official UAE figure, and the estimates for the region don’t agree.",
       "answer": "About 3 TWh in 2025, by Wood Mackenzie, a research firm. That was approximately 2% of the UAE’s 173 TWh of electricity demand. It expects over 6 TWh by 2030, at least 2 times as much. Hum could not find a figure from the UAE government or its power companies. In Saudi Arabia, the research centre KAPSARC puts data centres at around 2.8 TWh in 2024, or 0.85% of the country’s electricity. It says that could reach between 10.2 and 42.2 TWh by 2030. The estimates don’t agree. The International Energy Agency (IEA) puts the whole Middle East at 1.7 TWh in 2025, less than the estimate for either country alone. What is planned is far bigger than what exists. The IEA counts 0.4 GW of data-centre capacity in the Middle East in 2025, and a pipeline of projects of almost 10 GW. In Abu Dhabi, G42 and OpenAI have announced Stargate UAE, a 1 GW cluster inside a campus planned for 5 GW. The first 200 MW is expected in 2026. These are announcements, not measurements. Capacity (MW or GW) is the most power a site can draw at once, not the energy it uses in a year (TWh). Hum’s rough ceiling: 1 GW running flat out all year would use 8.76 TWh, about 2.9 times what all the UAE’s data centres used in 2025. The full 5 GW would use 43.8 TWh, about 25% of the UAE’s electricity demand in 2025. Real use would be lower. G42 says the campus will be powered by nuclear, solar and natural gas. Abu Dhabi is also building a 1 GW gas power plant that will supply data centres. Today 68% of the UAE’s electricity comes from fossil fuels and 32% from low-carbon sources, by Ember, an energy research group.",
       "world": "Data centres worldwide used about 485 TWh of electricity in 2025 (IEA). The UAE’s 3 TWh is roughly 0.62% of that. The two figures come from different sources.",
@@ -7906,6 +7953,7 @@
         "right": 1
       },
       "result": "Not much: about 34 phone charges a year for each child",
+      "plain": "Not much: about 34 phone charges a year for a child asking 10 questions every school day. AI videos and thinking modes use far more.",
       "reveal": "That assumes 10 questions each school day for 190 school days, at 0.34 Wh each (OpenAI’s average): about 0.65 kWh a year. One short AI video clip used about 90 Wh in a lab test.",
       "answer": "Not much, by Hum’s sums. Say a child asks 10 questions every school day, for 190 school days a year: 1,900 questions. At 0.34 Wh each, OpenAI’s average, that comes to about 0.65 kWh a year (about 0.46 kWh at Google’s 0.24 Wh). That’s about 34 phone charges, or boiling a litre of water about 7 times. On the world-average grid it makes about 0.31 kg of CO₂, roughly 1.2 km in an average car, by the US EPA’s figure. One day of homework, 3.4 Wh, is less than a fifth of one phone charge. The kind of use matters more than the habit. One short AI video clip used about 90 Wh in a Hugging Face test, as much as about 26 school days of homework questions. AI pictures used about 0.63 to 1.22 Wh each on one open model, by MIT Technology Review’s estimates, and thinking modes used about 30 times more energy on average in Hugging Face’s tests of open models. Plain questions are the light end.",
       "world": "A family’s homework is a tiny part of the total. ChatGPT handled 18 billion messages a week by July 2025, and electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate. All the world’s data centres used about 485 TWh in 2025.",
@@ -7972,6 +8020,7 @@
         "company figures"
       ],
       "result": "Skip the heavy uses. The biggest levers are shared",
+      "plain": "Partly. Everyday questions are small, but one short AI video can use as much as about 260 questions. The bigger levers are shared, like asking companies to publish figures.",
       "reveal": "One short AI video clip used about 90 Wh in a lab test, as much as about 260 short questions. A typical user’s whole year of ChatGPT questions makes about 0.2 kg of CO₂.",
       "answer": "Partly. Everyday questions are small: a typical user’s year of ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. What makes more difference for you: fewer AI videos (one short clip used about 90 Wh in a Hugging Face test, as much as about 260 short questions), thinking modes switched off when you don’t need them (they used about 30 times more energy on average in tests of open models), and a smaller model where it does the job. Mistral AI says a model 10 times bigger has impacts about one order of magnitude larger for the same amount of text, though a small model that thinks at length can use more than a big one. What barely matters: saying please and thank you, or deleting old emails and photos (keeping 1,000 photos for a year uses about 39 Wh, about 2 phone charges). The bigger levers are shared. Ask the AI companies you use to publish energy figures for each model: Mistral AI has published one for an answer from its Le Chat assistant, about 1.14 g of CO₂e. And speak up when a data centre is planned near you. In England, for example, anyone can respond to a planning consultation.",
       "world": "What gets built, where, and on what power shapes the total far more than one person’s questions. All the world’s data centres used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030. Even where EU rules require data centres to report their energy use, about 36% of the estimated number covered did so in the first round, by the European Commission’s count.",

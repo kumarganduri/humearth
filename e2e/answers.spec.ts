@@ -155,7 +155,8 @@ test.describe('with scripts off', () => {
     await page.goto('/q/bottle-of-water');
     await expect(page.locator('.lede')).toContainText('Li et al.');
     await expect(page.locator('.verdict-row .stamp')).toContainText('NO');
-    await expect(page.locator('.short')).toContainText('one bottle per 10 to 50 answers');
+    await expect(page.locator('.short')).toContainText('In plain words');
+    await expect(page.locator('.short')).toContainText('one 500 ml bottle for every 10 to 50 answers');
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('#zoom-steps li')).toHaveCount(5); // the zoom reads as a list

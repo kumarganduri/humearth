@@ -238,7 +238,7 @@ export function homeBody(src: AnswersSource): string {
 
   const claimCards = claims.map((a) => `<article class="fd-claim" data-slug="${a.slug}"><p class="heard">You’ve probably heard</p><p class="said">${esc(a.heard!.replace(/^“|”$/g, ''))}</p>
 <button type="button" class="tap js-only" aria-expanded="false" aria-controls="v-${a.slug}">Tap for Hum’s verdict</button>
-<div class="after" id="v-${a.slug}"><span class="stamp-big ${stampClass(a.stamp!)}">${esc(a.stamp!)}</span><p class="result">${esc(a.result)}.</p><a class="more" href="/q/${a.slug}">See the sources →</a></div></article>`).join('');
+<div class="after" id="v-${a.slug}"><span class="stamp-big ${stampClass(a.stamp!)}">${esc(a.stamp!)}</span><p class="result">${esc(a.plain)}</p><a class="more" href="/q/${a.slug}">See the sources →</a></div></article>`).join('');
 
   return `<section class="fd-hero" aria-labelledby="front-h">
   <div class="fd-text">

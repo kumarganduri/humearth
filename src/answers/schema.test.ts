@@ -60,6 +60,13 @@ describe('validateAnswersSource', () => {
     expect(validateAnswersSource(s).join('\n')).toMatch(/kettle_wh\.assume\.15: an assumption must be shown/);
   });
 
+  it('requires a plain-words line on every answer, with no energy units', () => {
+    const s = real();
+    expect(s.answers.every((a) => a.plain)).toBe(true);
+    answer(s, 'netflix').plain = 'No. A question uses about 0.34 Wh.';
+    expect(validateAnswersSource(s).join('\n')).toMatch(/netflix\]\.plain: no energy units/);
+  });
+
   it('requires quotes read on the page, over https', () => {
     const s = real();
     s.sources.altman!.url = 'http://blog.samaltman.com/the-gentle-singularity';

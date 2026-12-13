@@ -113,6 +113,9 @@ export interface Guess {
 
 export interface Answer {
   slug: string;
+  /** The answer in plain words: the verdict and one everyday comparison (phone charges, kettles, km), no energy units.
+   *  Shown first on the answer page and on the front door's claim cards. */
+  plain: string;
   /** Other words people search for (places, synonyms). Never shown. */
   keys?: string;
   /** Restate the answer's main quantity in the visitor's own country's homes (answer pages; scripts on). */

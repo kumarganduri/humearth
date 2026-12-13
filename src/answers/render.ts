@@ -207,7 +207,7 @@ export function answerPage(a: Answer, src: AnswersSource): string {
 <h1 id="answer-h">${esc(a.q)}</h1>
 ${a.type === 'claim' ? `<p class="claimline">The claim: ${esc(a.heard!)}</p>` : ''}
 ${verdict}
-<p class="short"><span class="k">Short answer</span>${esc(a.result)}.</p>
+<p class="short"><span class="k">In plain words</span>${esc(a.plain)}</p>
 <p class="lede">${esc(a.answer)}</p>
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
 ${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
