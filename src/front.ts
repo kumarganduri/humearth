@@ -12,9 +12,9 @@ import './analytics';
 import './base.css';
 import './answers.css';
 import './front.css';
-import { esc } from './answers/render';
-import { matches } from './answers/pure';
-import { findRow, FIND_SHOWN, FIND_START } from './answers/pages';
+import { energy, esc } from './answers/render';
+import { homeFor, matches, type LocalHome } from './answers/pure';
+import { findRow, FIND_SHOWN, FIND_START, timesFit } from './answers/pages';
 import type { AnswersFile, Findable } from './answers/types';
 import type { HubsFile } from './footprint/types';
 import type { CountriesFile } from './footprint/series-types';
@@ -82,6 +82,30 @@ async function startGlobe() {
   }
 }
 
+/* ---------- your own country's home ---------- */
+
+/** Swap the zoom's US home for a typical home in the visitor's country, where Hum has a sourced figure. */
+function localizeHomes() {
+  const data = $('homes-data')?.textContent;
+  const list = $('zoom-steps');
+  if (!data || !list) return;
+  const home = homeFor(JSON.parse(data) as LocalHome[], navigator.languages ?? [navigator.language]);
+  if (!home) return;
+  const li = (k: string) => list.querySelector<HTMLElement>(`li[data-key="${k}"]`);
+  const day = li('home'), year = li('homeyear'), all = li('all'), phone = li('phone');
+  if (!day || !year || !all || !phone) return;
+  const yearWh = home.kwh * 1000, dayWh = yearWh / 365, name = home.label.replace(/^an? /, '').replace(/\bhome\b/, 'homes'); // "a typical home in Great Britain" -> "typical homes in Great Britain"
+  const set = (el: HTMLElement, wh: number, what: string, line: string) => {
+    el.dataset.wh = String(wh); el.dataset.val = energy(wh);
+    el.querySelector('.what')!.textContent = what;
+    el.querySelector('.val')!.textContent = energy(wh);
+    el.querySelector('.line')!.textContent = line;
+  };
+  set(year, yearWh, `${home.label[0]!.toUpperCase()}${home.label.slice(1)} for a year`, `About ${home.kwh.toLocaleString('en-US')} kWh (${home.by}, ${home.year}).`);
+  set(day, dayWh, `${home.label[0]!.toUpperCase()}${home.label.slice(1)} for a day`, `About ${energy(dayWh)}: a year’s use spread over 365 days (Hum’s sum). About ${timesFit(dayWh / Number(phone.dataset.wh))} phone charges.`);
+  all.querySelector('.line')!.textContent = all.querySelector('.line')!.textContent!.replace(/About [\d.,]+ (million )?US homes for a year\./, `About ${timesFit(Number(all.dataset.wh) / yearWh)} ${name} for a year.`);
+}
+
 /* ---------- the zoom: from one question to the planet ---------- */
 
 interface Step { wh: number; val: string; short: string; li: HTMLElement }
@@ -140,15 +164,16 @@ function startZoom() {
         z.fillText(s.val, cx, cy - r - 8);
       }
     });
-    // The biggest circle too small to label gets a pointer straight up, so you can see where it went.
+    // The biggest circle too small to label gets a pointer straight down, so you can see where it went. Down,
+    // because every value label sits above its circle: the two never draw on top of each other.
     const tiny = steps.filter((s) => s.short && R * Math.sqrt(s.wh / now) < 14).at(-1);
     if (tiny) {
       const r = R * Math.sqrt(tiny.wh / now);
       z.strokeStyle = 'rgba(255,241,201,0.7)'; z.lineWidth = 1;
-      z.beginPath(); z.moveTo(cx, cy - Math.max(r, 2) - 4); z.lineTo(cx, cy - 44); z.stroke();
+      z.beginPath(); z.moveTo(cx, cy + Math.max(r, 2) + 4); z.lineTo(cx, cy + 44); z.stroke();
       z.fillStyle = C.ai; z.textAlign = 'center';
       z.font = "600 12px 'Atkinson Hyperlegible Mono', ui-monospace, monospace";
-      z.fillText(r < 1 ? `${tiny.short}: too small to see` : `${tiny.short}, ${tiny.val}`, cx, cy - 50);
+      z.fillText(r < 1 ? `${tiny.short}: too small to see` : `${tiny.short}, ${tiny.val}`, cx, cy + 60);
     }
     const at = p < 0.15 ? 0 : k > 0.5 ? i + 1 : i;
     if (at !== shown) {
@@ -213,6 +238,10 @@ function startLookup() {
   let data: Data | null = null;
   const load = () => (data ? Promise.resolve(data) : getJson<Data>('answers').then((d) => (data = d)));
   input.addEventListener('focus', () => void load().catch(() => {}), { once: true });
+  // On a phone the box sits low on the first screen, so results would land out of sight: bring the box to the top.
+  input.addEventListener('focus', () => {
+    if (matchMedia('(max-width: 760px)').matches) input.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  });
   input.addEventListener('input', async () => {
     const v = input.value.trim();
     const d = await load().catch(() => null);
@@ -233,6 +262,7 @@ function startLookup() {
 
 if (typeof document !== 'undefined') {
   startCounter();
+  localizeHomes();
   startZoom();
   startClaims();
   startTakeaway();

@@ -27,8 +27,11 @@ const tokens = (s: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length
  * data centres" finds nothing rather than every answer that says "data centres".
  */
 export function matches<T extends Findable>(q: string, items: T[]): T[] {
+  // A whole phrase an answer lists in its keys ("what can i do") finds it even when every word is a small one.
+  const phrase = norm(q).replace(/[^a-z0-9]+/g, ' ').trim();
+  const exact = phrase.length > 3 ? items.filter((a) => a.keys && norm(a.keys).split(';').some((k) => k.trim() === phrase)) : [];
   const words = [...new Set(tokens(q).filter((w) => !STOP.has(w)))];
-  if (!words.length) return [];
+  if (!words.length) return exact.slice(0, 6);
   const hay = items.map((a) => new Set(tokens(`${a.q} ${a.cat ?? ''} ${a.keys ?? ''}`)));
   const has = (set: Set<string>, w: string) => set.has(w) || (w.length >= 4 && [...set].some((t) => t.startsWith(w)));
   const weight = new Map(words.map((w) => [w, Math.log((items.length + 1) / (Math.max(1, hay.filter((h) => has(h, w)).length) + 1))])); // a word found nowhere weighs as much as the rarest found word
@@ -37,6 +40,21 @@ export function matches<T extends Findable>(q: string, items: T[]): T[] {
     .map((a, i) => ({ a, s: words.reduce((n, w) => n + (has(hay[i]!, w) ? weight.get(w)! : 0), 0) }))
     .filter((x) => x.s > 0 && x.s >= total / 2)
     .sort((x, y) => y.s - x.s)
-    .slice(0, 6)
-    .map((x) => x.a);
+    .map((x) => x.a)
+    .filter((a) => !exact.includes(a))
+    .reduce((out, a) => [...out, a], exact)
+    .slice(0, 6);
+}
+
+export interface LocalHome { langs: string[]; label: string; kwh: number; year: string; by: string }
+
+/** The visitor's country, from the browser's languages (en-GB, de-DE ...): only the region counts. */
+export function homeFor(homes: LocalHome[], languages: readonly string[]): LocalHome | null {
+  for (const tag of languages) {
+    const region = tag.split('-')[1]?.toUpperCase();
+    if (!region) continue;
+    const h = homes.find((x) => x.langs.some((l) => l.split('-')[1]?.toUpperCase() === region));
+    if (h) return h;
+  }
+  return null;
 }

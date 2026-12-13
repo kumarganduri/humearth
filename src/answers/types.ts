@@ -80,6 +80,21 @@ export interface Findable {
   sub?: string;
 }
 
+/** One country's typical home, for "a home's year" comparisons in the visitor's country. */
+export interface Home {
+  country: string;
+  /** Browser language tags whose region is this country (en-GB, de-DE ...). */
+  langs: string[];
+  /** Electricity a typical home uses in a year, kWh. In its source's quote, or the result of `calc`. */
+  kwh: number;
+  /** The year the figure is for. */
+  year: string;
+  /** "a typical UK home" */
+  label: string;
+  source: string;
+  calc?: string;
+}
+
 export interface Guess {
   prompt: string;
   options: string[];
@@ -138,6 +153,8 @@ export interface AnswersSource {
   deck: string[];
   /** Today's rotation: the everyday cards, in order. Falls back to the deck. */
   today?: string[];
+  /** A typical home's yearly electricity by country, so comparisons can use the visitor's own country. */
+  homes?: Home[];
   /** Launch day (UTC) for Today's numbering. */
   launch: string;
 }

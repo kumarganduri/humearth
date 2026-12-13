@@ -20,6 +20,33 @@ test('front door: the zoom steps from one question out to all the world’s data
   await expect(page.locator('#steps button').last()).toHaveAttribute('aria-current', 'step');
 });
 
+test.describe('a visitor in Great Britain', () => {
+  test.use({ locale: 'en-GB' });
+  test('the zoom compares with a typical home in Great Britain, from Ofgem, instead of a US home', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#steps button').nth(3).click();
+    await expect(page.locator('#zoom-steps li[data-key="homeyear"] .what')).toHaveText('A typical home in Great Britain for a year');
+    await expect(page.locator('#zoom-steps li[data-key="homeyear"] .line')).toContainText('Ofgem');
+    await expect(page.locator('#zoom-steps li[data-key="all"] .line')).toContainText('typical homes in Great Britain for a year');
+  });
+});
+
+test('Living near a data centre gathers the neighbours’ questions, and the front door links to it', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.near-link a').click();
+  await expect(page.locator('h1')).toHaveText('Living near a data centre');
+  await expect(page.locator('.rows a[href="/q/data-centre-noise"]')).toBeVisible();
+  await expect(page.locator('.rows a[href="/q/bill-dollars"]')).toBeVisible();
+});
+
+test('search finds the new answers for parents and for what to do', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#q', 'my kids use chatgpt for homework');
+  await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/q/homework');
+  await page.fill('#q', 'what can I do');
+  await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/q/what-can-i-do');
+});
+
 test('front door: tapping a claim stamps Hum’s verdict and links to the sources', async ({ page }) => {
   await page.goto('/');
   const card = page.locator('.fd-claim[data-slug="bottle-of-water"]');

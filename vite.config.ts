@@ -60,7 +60,7 @@ function generatedPages(): Record<string, string> {
   const out: Record<string, string> = {};
   const topics = resolve(import.meta.dirname, 'topics.html');
   if (existsSync(topics)) out.topics = topics;
-  for (const page of ['about', '404']) {
+  for (const page of ['about', '404', 'near-a-data-centre']) {
     const abs = resolve(import.meta.dirname, `${page}.html`);
     if (existsSync(abs)) out[page] = abs;
   }

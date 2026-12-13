@@ -170,6 +170,16 @@ export function validateAnswersSource(input: unknown): string[] {
     if (r.calc && src.calcs[r.calc] && !close(src.calcs[r.calc]!.result, r.wh, 1e-9)) errs.push(`${key}.wh: must equal calc ${r.calc} (${src.calcs[r.calc]!.result})`);
     for (const n of numbersIn(r.note)) if (!inPool(n, [...pool, ...numbersIn(s.publisher), ...(r.calc ? numbersIn(src.calcs[r.calc]?.text ?? '') : [])])) errs.push(`${key}.note: ${n} is not in its quote or sum`);
   });
+  (src.homes ?? []).forEach((h, i) => {
+    const key = `homes[${h.country ?? i}]`;
+    if (!str(h.country) || !str(h.label) || !str(h.year) || !Array.isArray(h.langs) || !h.langs.length || typeof h.kwh !== 'number' || h.kwh <= 0) return errs.push(`${key}: country, langs, label, year and kwh > 0 required`);
+    const s = src.sources[h.source];
+    if (!s) return errs.push(`${key}.source: unknown "${h.source}"`);
+    if (h.calc && !src.calcs[h.calc]) return errs.push(`${key}.calc: unknown "${h.calc}"`);
+    const pool = [...numbersIn(s.quote), ...(h.calc ? [src.calcs[h.calc]!.result] : [])];
+    if (!inPool(h.kwh, pool)) errs.push(`${key}.kwh: ${h.kwh} isn't in its quote or sum`);
+    for (const n of numbersIn(h.label)) errs.push(`${key}.label: no numbers in the label (${n})`);
+  });
   if (!Array.isArray(src.deck) || src.deck.length === 0) errs.push('deck: at least one card');
   else for (const s of src.deck) if (!slugs.has(s)) errs.push(`deck: no answer "${s}"`);
   for (const s of src.today ?? []) if (!slugs.has(s)) errs.push(`today: no answer "${s}"`);

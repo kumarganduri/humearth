@@ -1,6 +1,6 @@
 {
-  "contentHash": "2e29e1eceaa676fd",
-  "builtAt": "2026-11-15",
+  "contentHash": "d1658841f9d8420d",
+  "builtAt": "2026-12-13",
   "launch": "2026-10-18",
   "deck": [
     "one-question",
@@ -49,7 +49,9 @@
     "spain",
     "brazil",
     "africa",
-    "uae"
+    "uae",
+    "homework",
+    "what-can-i-do"
   ],
   "today": [
     "one-question",
@@ -76,7 +78,9 @@
     "big-tech-emissions",
     "heat-reuse",
     "how-many-data-centres",
-    "ai-at-work"
+    "ai-at-work",
+    "homework",
+    "what-can-i-do"
   ],
   "pages": [
     {
@@ -84,6 +88,12 @@
       "q": "The Earth: data centres next to countries and cities",
       "sub": "How the world’s data centres compare with a country’s electricity use, and where the biggest hubs are",
       "keys": "country countries map globe city cities hub hubs where India Russia Japan Brazil Canada South Korea Germany France Mexico Italy United Kingdom Australia Spain Sweden Netherlands Northern Virginia United States Dallas-Fort Worth United States Atlanta United States Chicago United States Phoenix United States Silicon Valley United States Hillsboro, Oregon United States São Paulo Brazil Santiago Chile London United Kingdom Frankfurt Germany Amsterdam Netherlands Dublin Ireland Paris France Stockholm Sweden Johannesburg South Africa UAE (Dubai and Abu Dhabi) United Arab Emirates Beijing China Shanghai China Singapore Singapore Tokyo Japan Seoul South Korea Mumbai India Johor Malaysia Sydney Australia Hong Kong China Greater Jakarta Indonesia"
+    },
+    {
+      "href": "/near-a-data-centre",
+      "q": "Living near a data centre",
+      "sub": "Noise, water, your bill, power plants, jobs and heat, with every source",
+      "keys": "near living live neighbour neighbor neighbours local town county planning permission proposed planned build building nearby next door house home"
     },
     {
       "href": "/2030",
@@ -164,7 +174,10 @@
     "af_ng_diesel",
     "ae_g42_1gw",
     "ae_g42_200",
-    "ae_g42_5gw"
+    "ae_g42_5gw",
+    "do_mistral_publish",
+    "do_mistral_size",
+    "do_mistral_chat"
   ],
   "answers": [
     {
@@ -660,7 +673,7 @@
       "slug": "should-i-stop",
       "q": "Should I stop using ChatGPT to help the planet?",
       "cat": "About you",
-      "keys": "bad harm guilty guilt destroying kids children homework stop quit worth",
+      "keys": "bad harm guilty guilt destroying stop quit worth",
       "type": "claim",
       "heard": "“Using ChatGPT is bad for the planet.”",
       "heardFrom": "said at school, at parties and online",
@@ -1815,6 +1828,43 @@
           }
         ]
       }
+    },
+    {
+      "slug": "homework",
+      "q": "My kids use ChatGPT for homework every day. Does it matter for the planet?",
+      "cat": "About you",
+      "keys": "kids children child school homework student students pupil pupils teen teenager teenagers parent parents son daughter study revision essay family; my kids",
+      "type": "how-much",
+      "guess": {
+        "prompt": "A child who asks ChatGPT 10 homework questions every school day uses, in a year, about as much electricity as…",
+        "options": [
+          "Charging a phone every day for a year",
+          "Boiling a litre of water about 7 times",
+          "Boiling a kettle every day for a year",
+          "A month of a family home’s electricity"
+        ],
+        "right": 1
+      },
+      "result": "Not much: about 34 phone charges a year for each child",
+      "reveal": "That assumes 10 questions each school day for 190 school days, at 0.34 Wh each (OpenAI’s average): about 0.65 kWh a year. One short AI video clip used about 90 Wh in a lab test.",
+      "world": "A family’s homework is a tiny part of the total. ChatGPT handled 18 billion messages a week by July 2025, and electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate. All the world’s data centres used about 485 TWh in 2025.",
+      "you": true,
+      "share": "A child asking ChatGPT 10 homework questions every school day uses about 0.65 kWh a year: about 34 phone charges, or boiling a litre of water about 7 times (Hum’s sums from OpenAI’s figure). One short AI video clip used about 90 Wh in a lab test."
+    },
+    {
+      "slug": "what-can-i-do",
+      "q": "What can I actually do about AI’s energy use?",
+      "cat": "About you",
+      "keys": "do help helping reduce cut change tips advice guilty guilt worried anxious anxiety action act difference choices campaign planning consultation local; what can i do; what should i do; how can i help; what can we do",
+      "type": "claim",
+      "heard": "“Cutting your own AI use is what matters most.”",
+      "heardFrom": "said online and among friends",
+      "stamp": "PARTLY",
+      "result": "Skip the heavy uses. The biggest levers are shared",
+      "reveal": "One short AI video clip used about 90 Wh in a lab test, as much as about 260 short questions. A typical user’s whole year of ChatGPT questions makes about 0.2 kg of CO₂.",
+      "world": "What gets built, where, and on what power shapes the total far more than one person’s questions. All the world’s data centres used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030. Even where EU rules require data centres to report their energy use, about 36% of the estimated number covered did so in the first round, by the European Commission’s count.",
+      "you": true,
+      "share": "What can you do about AI’s energy use? Skip the heavy uses: one short AI video clip used about 90 Wh in a lab test, as much as about 260 short questions. Then push the big levers: ask companies to publish figures, and speak up when a data centre is planned near you."
     }
   ]
 }

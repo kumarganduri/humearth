@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { answerPage, cardHtml, niceMax, dateWords, energy, figureHtml, isRightChoice, ladderHtml, revealHtml, timesWords } from './render';
 import { answerLd, answerPages, searchPages, sitemapXml, homeBody } from './pages';
 import { answerCardSvg, wrap } from './og';
-import { dayNumber, matches, todayIndex, todaySlug } from './pure';
+import { dayNumber, homeFor, matches, todayIndex, todaySlug } from './pure';
 import type { Findable, AnswersSource } from './types';
 
 const src: AnswersSource = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8'));
@@ -161,6 +161,14 @@ describe('Today and search', () => {
     expect(top('does AI use more power than Minecraft')).toBeNull();
     expect(top('how many GW')).toBe('big-data-centre');
     expect(top('tiktok')).toBeNull();
+    expect(top('what can I do')).toBe('what-can-i-do'); // every word is a small one: the phrase finds it
+    expect(top('my kids use chatgpt for homework')).toBe('homework');
+  });
+  it('picks the visitor’s own country’s home from the browser’s languages, by region only', () => {
+    const homes = [{ langs: ['en-GB'], label: 'a typical UK home', kwh: 1, year: '2024', by: 'x' }, { langs: ['de-DE'], label: 'a typical German home', kwh: 2, year: '2024', by: 'y' }];
+    expect(homeFor(homes, ['en-GB', 'en'])!.label).toBe('a typical UK home');
+    expect(homeFor(homes, ['en', 'de-AT', 'de-DE'])!.label).toBe('a typical German home');
+    expect(homeFor(homes, ['en-US', 'en'])).toBeNull();
   });
   it('takes Today from the everyday rotation, and from the deck when there is none', () => {
     expect(todaySlug({ deck: ['a', 'b', 'c'], today: ['x', 'y'] }, 0)).toBe('y');

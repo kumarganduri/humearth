@@ -3,7 +3,7 @@
 //   src/home.generated.html, src/today.generated.html      (bodies inlined into index.html and today.html)
 
 import { CATEGORIES, type Answer, type AnswersFile, type AnswersSource, type Findable } from './types';
-import { answerPage, answerRow, cardHtml, energy, esc, SITE, topicPage, topicSlug } from './render';
+import { answerPage, answerRow, cardHtml, energy, esc, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
 import { todaySlug } from './pure';
 
 export const NAV_LINKS: [href: string, label: string][] = [
@@ -92,6 +92,10 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     path: '/topics', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', nav: '/topics',
     body: `<section class="topic"><h1>All topics</h1><p class="muted">${src.answers.length} reviewed answers. More are being checked.</p>${used.map((c) => `<h2><a href="/topics/${topicSlug(c)}">${esc(c)}</a></h2><ul class="rows">${src.answers.filter((a) => a.cat === c).map(answerRow).join('')}</ul>`).join('')}</section>`,
   });
+  out['near-a-data-centre.html'] = pageShell({
+    title: 'Living near a data centre · Hum', description: 'A data centre is planned near you? Noise, water, your electricity bill, power plants, jobs and heat: what is known, with every source.',
+    path: '/near-a-data-centre', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: nearBody(src), nav: '/topics',
+  });
   out['404.html'] = pageShell({
     title: 'Page not found · Hum', description: 'That page isn’t on Hum.', path: '/404', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', noindex: true,
     body: `<article class="answer about"><h1>That page isn’t here</h1><p class="lede">The link may be old or mistyped. Hum has ${src.answers.length} answers about the electricity, water and CO₂ of AI and data centres.</p><p><a class="btn" href="/">Ask Hum a question</a></p><p><a href="/topics">Browse every answer</a></p></article>`,
@@ -122,8 +126,34 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], ['/near-a-data-centre'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
+}
+
+/** "Living near a data centre": the questions neighbours ask, in the order they ask them, from existing answers. */
+export const NEAR_GROUPS: [string, string[]][] = [
+  ['How big is one?', ['big-data-centre', 'jobs']],
+  ['Noise', ['data-centre-noise']],
+  ['Water', ['drinking-water']],
+  ['Your electricity bill', ['bills', 'bill-dollars']],
+  ['Power plants', ['new-gas-plants', 'coal-kept-open']],
+  ['The heat', ['heat-reuse']],
+  ['Where data centres cluster', ['virginia', 'ireland', 'texas', 'oregon', 'singapore']],
+];
+
+export function nearBody(src: AnswersSource): string {
+  const bySlug = new Map(src.answers.map((a) => [a.slug, a]));
+  return `<section class="topic"><h1>Living near a data centre</h1>
+<p class="lede">If a data centre is planned near you, these are the questions people ask first. Each answer says what is measured, what is only estimated, and what nobody has published yet.</p>
+${NEAR_GROUPS.map(([h, slugs]) => `<h2>${esc(h)}</h2><ul class="rows">${slugs.map((s) => bySlug.get(s)).filter((a): a is Answer => !!a).map(answerRow).join('')}</ul>`).join('\n')}
+<p class="muted">Missing a question about your area? <a href="${REPO}/issues/new" rel="noopener noreferrer">Tell Hum what to check next</a>.</p></section>`;
+}
+
+/** The typical home in each country, for the front door to compare with the visitor's own (a JSON data block:
+ *  the CSP allows it, and it is not a script). */
+export function homesData(src: AnswersSource): string {
+  const homes = (src.homes ?? []).map((h) => ({ langs: h.langs, label: h.label, kwh: h.kwh, year: h.year, by: src.sources[h.source]!.publisher.split(/[,(]/)[0]!.trim() }));
+  return homes.length ? `<script type="application/json" id="homes-data">${JSON.stringify(homes).replace(/</g, '\\u003c')}</script>` : '';
 }
 
 export const REPO = 'https://github.com/kumarganduri/humearth';
@@ -155,6 +185,7 @@ export function aboutBody(src: AnswersSource): string {
 export function searchPages(places: string[]): Findable[] {
   return [
     { href: '/earth', q: 'The Earth: data centres next to countries and cities', sub: 'How the world’s data centres compare with a country’s electricity use, and where the biggest hubs are', keys: `country countries map globe city cities hub hubs where ${places.join(' ')}` },
+    { href: '/near-a-data-centre', q: 'Living near a data centre', sub: 'Noise, water, your bill, power plants, jobs and heat, with every source', keys: 'near living live neighbour neighbor neighbours local town county planning permission proposed planned build building nearby next door house home' },
     { href: '/2030', q: '2030: what could data centres’ CO₂ be?', sub: 'Mix the power sources and see the total change', keys: 'future forecast forecasts prediction projection scenario 2035' },
     { href: '/about', q: 'Who makes Hum, and who pays for it?', sub: 'Made and paid for by Kumar Ganduri. No company funds it', keys: 'about site website behind made maker owner author funded funding funds money pays sponsor trust bias contact error hum' },
     { href: '/how-we-know.html', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
@@ -201,8 +232,9 @@ export function homeBody(src: AnswersSource): string {
   const bySlug = new Map(src.answers.map((a) => [a.slug, a]));
   const rung = new Map(src.ladder.map((r) => [r.key, r]));
   const steps = ZOOM_RUNGS.map((k) => rung.get(k)!);
-  const all = rung.get('all')!, homeYear = rung.get('homeyear')!;
-  const perSecondHomes = Math.round((all.wh / SECONDS_A_YEAR / homeYear.wh) * 10) / 10;
+  const all = rung.get('all')!;
+  const phone = rung.get('phone')!;
+  const perSecondCharges = timesFit(all.wh / SECONDS_A_YEAR / phone.wh);
   const claims = FRONT_CLAIMS.map((s) => bySlug.get(s)!);
   const stamped = src.answers.filter((a) => a.stamp);
   const n = (s: string) => stamped.filter((a) => a.stamp === s).length;
@@ -212,7 +244,7 @@ export function homeBody(src: AnswersSource): string {
   const zoomSteps = steps.map((r, i) => {
     const before = steps[i - 1];
     const fit = before && FITS[r.key] ? ` ${FITS[r.key]!(timesFit(r.wh / before.wh))}` : '';
-    return `<li data-wh="${r.wh}" data-val="${esc(energy(r.wh))}" data-short="${esc(SHORT[r.key] ?? '')}"${i === 0 ? ' class="now"' : ''}><span class="what">${esc(r.label)}</span><span class="val num">${esc(energy(r.wh))}</span><p class="line">${esc(r.note.replace(/^./, (c) => c.toUpperCase()))}.${esc(fit)}</p></li>`;
+    return `<li data-key="${r.key}" data-wh="${r.wh}" data-val="${esc(energy(r.wh))}" data-short="${esc(SHORT[r.key] ?? '')}"${i === 0 ? ' class="now"' : ''}><span class="what">${esc(r.label)}</span><span class="val num">${esc(energy(r.wh))}</span><p class="line">${esc(r.note.replace(/^./, (c) => c.toUpperCase()))}.${esc(fit)}</p></li>`;
   }).join('');
 
   const claimCards = claims.map((a) => `<article class="fd-claim" data-slug="${a.slug}"><p class="heard">You’ve probably heard</p><p class="said">${esc(a.heard!.replace(/^“|”$/g, ''))}</p>
@@ -227,12 +259,13 @@ export function homeBody(src: AnswersSource): string {
       <div class="js-only" role="search"><label for="q">Heard a claim? Look it up</label><input id="q" type="search" autocomplete="off" placeholder="e.g. water, Ireland, my electricity bill" aria-controls="picks" aria-describedby="q-note" /></div>
       <p class="note muted" id="q-note">${src.answers.length} checked answers. Some people start with these:</p>
       <ul class="picks" id="picks">${FIND_START.slice(0, FIND_SHOWN).map((s) => findRow(bySlug.get(s)!)).join('')}</ul>
+      <p class="near-link"><a href="/near-a-data-centre">Live near a data centre? Start here <span aria-hidden="true">→</span></a></p>
     </div>
     <p class="fd-sub">AI is the fastest-growing part. <a href="/about">Hum is independent: no company funds it.</a></p>
     <div class="counter js-only" id="counter" data-wh-year="${all.wh}">
       <p class="k">Since you opened this page, the world’s data centres have used</p>
       <p class="v num"><span id="ctr" class="derived">0</span> <small>kWh</small></p>
-      <p class="how">Every second, about ${perSecondHomes} years of a US home’s electricity. Hum’s sum: ${esc(energy(all.wh))} a year (${esc(all.note.replace(/^about [^ ]+ TWh /, '').replace(/^in /, ''))}) spread over the seconds in a year.</p>
+      <p class="how">Every second, about ${perSecondCharges} phone charges. Hum’s sum: ${esc(energy(all.wh))} a year (${esc(all.note.replace(/^about [^ ]+ TWh /, '').replace(/^in /, ''))}) spread over the seconds in a year.</p>
     </div>
   </div>
   <div class="fd-globe" id="globe" data-wh="${all.wh}"><div class="globe-ctrls" hidden><button type="button" class="icon-btn" id="globe-spin" aria-label="Stop turning"></button></div></div>
@@ -252,6 +285,8 @@ export function homeBody(src: AnswersSource): string {
   <div class="steps js-only" id="steps" role="group" aria-label="Jump to a step">${steps.map((r, i) => `<button type="button" aria-label="${esc(r.label)}"${i === 0 ? ' aria-current="step"' : ''}><span>${i + 1}</span></button>`).join('')}</div></div>
   <canvas id="zc" class="js-only" aria-hidden="true"></canvas>
   <ol class="zoom-steps" id="zoom-steps" aria-live="polite">${zoomSteps}</ol>
+  ${UNITS_NOTE}
+  ${homesData(src)}
 </div></section>
 
 <section class="fd-band" aria-labelledby="take-h">

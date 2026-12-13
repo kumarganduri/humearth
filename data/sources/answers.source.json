@@ -48,7 +48,9 @@
     "spain",
     "brazil",
     "africa",
-    "uae"
+    "uae",
+    "homework",
+    "what-can-i-do"
   ],
   "today": [
     "one-question",
@@ -75,7 +77,110 @@
     "big-tech-emissions",
     "heat-reuse",
     "how-many-data-centres",
-    "ai-at-work"
+    "ai-at-work",
+    "homework",
+    "what-can-i-do"
+  ],
+  "homes": [
+    {
+      "country": "United Kingdom",
+      "langs": [
+        "en-GB",
+        "cy-GB"
+      ],
+      "kwh": 2500,
+      "year": "2026",
+      "label": "a typical home in Great Britain",
+      "source": "home_gb"
+    },
+    {
+      "country": "Ireland",
+      "langs": [
+        "en-IE",
+        "ga-IE"
+      ],
+      "kwh": 3228,
+      "year": "2025",
+      "label": "a typical Irish home",
+      "source": "home_ie"
+    },
+    {
+      "country": "Germany",
+      "langs": [
+        "de-DE"
+      ],
+      "kwh": 3383,
+      "year": "2021",
+      "label": "an average German home",
+      "source": "home_de"
+    },
+    {
+      "country": "France",
+      "langs": [
+        "fr-FR"
+      ],
+      "kwh": 4181,
+      "year": "2025",
+      "label": "an average French home",
+      "source": "home_fr",
+      "calc": "home_fr_calc"
+    },
+    {
+      "country": "Spain",
+      "langs": [
+        "es-ES",
+        "ca-ES",
+        "gl-ES",
+        "eu-ES"
+      ],
+      "kwh": 2637,
+      "year": "2025",
+      "label": "an average Spanish home",
+      "source": "home_es",
+      "calc": "home_es_calc"
+    },
+    {
+      "country": "India",
+      "langs": [
+        "en-IN",
+        "hi-IN",
+        "bn-IN",
+        "ta-IN",
+        "te-IN",
+        "mr-IN",
+        "gu-IN",
+        "kn-IN",
+        "ml-IN",
+        "pa-IN"
+      ],
+      "kwh": 1805,
+      "year": "2024",
+      "label": "an Indian home (survey average)",
+      "source": "home_in"
+    },
+    {
+      "country": "Canada",
+      "langs": [
+        "en-CA",
+        "fr-CA"
+      ],
+      "kwh": 10865,
+      "year": "2021",
+      "label": "an average Canadian home",
+      "source": "home_ca",
+      "calc": "home_ca_calc"
+    },
+    {
+      "country": "Brazil",
+      "langs": [
+        "pt-BR"
+      ],
+      "kwh": 2112,
+      "year": "2025",
+      "label": "an average Brazilian home",
+      "source": "home_br",
+      "calc": "home_br_calc"
+    }
   ],
   "sources": {
     "google": {
@@ -3541,6 +3646,118 @@
       "retrieved": "2026-11-15",
       "kind": "measured",
       "checked": "page"
+    },
+    "home_gb": {
+      "publisher": "Ofgem, energy price cap update from 1 July 2026 (revised Typical Domestic Consumption Values)",
+      "quote": "As of 1 July 2026, all bill values will be referenced at the revised Typical Domestic Consumption Values (TDCVs) at medium consumption, 2,500 kWh for electricity",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-06/Summary-of-changes-to-energy-price-cap-1-July-to-30-September-2026-revised-TDCV.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "home_ie": {
+      "publisher": "Central Statistics Office (CSO), Metered Electricity Consumption 2025",
+      "quote": "Overall, the national median consumption for a residential customer in 2025 stood at 3,228 kWh",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-mec/meteredelectricityconsumption2025/keyfindings/",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "home_de": {
+      "publisher": "Destatis (Federal Statistical Office), Umweltökonomische Gesamtrechnungen: Stromverbrauch der privaten Haushalte nach Haushaltsgrößenklassen",
+      "quote": "Merkmale 2015 2016 2017 2018 2019 2020 2021 … Kilowattstunden Strom je Haushalt 3 222 3 194 3 168 3 138 3 103 3 190 3 383",
+      "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Umwelt/UGR/private-haushalte/Tabellen/stromverbrauch-haushalte.html",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "home_fr": {
+      "publisher": "Commission de régulation de l'énergie (CRE), Observatoire des marchés de détail, T4 2025",
+      "quote": "le marché résidentiel augmente de 93 000 sites et compte 35,02 millions de sites au 31 décembre 2025 … Consommation totale des sites 146,42 TWh",
+      "url": "https://www.cre.fr/fileadmin/Documents/Rapports_et_etudes/2026/Observatoire_T4_2025.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "home_es": {
+      "publisher": "Comisión Nacional de los Mercados y la Competencia (CNMC), Informe de supervisión de los mercados minoristas de electricidad y gas 2025",
+      "quote": "N.º de suministros y consumo de electricidad (MWh) por comunicad autónoma y segmento en 2025 Comunidad autónoma Doméstico PYME Industrial Suministros Consumo (MWh) … Total 29.729.865 78.411.181",
+      "url": "https://cnmc.es/sites/default/files/6742152.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "home_in": {
+      "publisher": "CLASP and Bureau of Energy Efficiency (BEE), Residential Energy Consumption Patterns and Appliance Ownership in India: Insights from a 2024 Household Survey",
+      "quote": "urban households consume an average of 1,937 kWh/household-year, while rural households consume 1,486 kWh/household-year, resulting in a combined average of 1,805 kWh/household-year",
+      "url": "https://beeindia.gov.in/WriteReadData/L45218/2878513814676762.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "home_ca": {
+      "publisher": "Statistics Canada, The Daily, Households and the Environment Survey: energy use, 2021 (released 2024-03-19)",
+      "quote": "On average, the amount of energy consumed per household was 85.4 gigajoules in 2021, down from 90.5 gigajoules in 2019. Of the total energy consumed in Canadian homes in 2021, natural gas accounted for 51.5%, down 1.9% from 2019; electricity for 45.8%",
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/240319/dq240319d-eng.htm",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "home_ca_2": {
+      "publisher": "Canada Energy Regulator, Energy conversion tables",
+      "quote": "1.0 Gigajoules (GJ) 277.7778 Kilowatt-hours (kW.h)",
+      "url": "https://apps.cer-rec.gc.ca/Conversion/conversion-tables.aspx",
+      "retrieved": "2026-12-13",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "home_br": {
+      "publisher": "Ministério de Minas e Energia (MME), Boletim de Monitoramento do Sistema Elétrico, Edição Especial Consolidação 2025 (data: EPE)",
+      "quote": "Consumo Médio Mensal Classe Residencial (kWh/NU) 176",
+      "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/secretaria-nacional-energia-eletrica/publicacoes/boletim-anual-de-monitoramento-do-sistema-eletrico/consolidacao-2025/boletim-especial-consolidacao-2025_snee-ddos-defeso.pdf",
+      "retrieved": "2026-12-13",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "do_mistral_publish": {
+      "publisher": "Mistral AI, Our contribution to a global environmental standard for AI (22 July 2025; a lifecycle study with Carbone 4 and ADEME, peer-reviewed by Resilio and Hubblo)",
+      "quote": "AI companies ought to publish the environmental impacts of their models using standardized, internationally recognized frameworks.",
+      "url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai",
+      "retrieved": "2026-12-13",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "do_mistral_size": {
+      "publisher": "Mistral AI, Our contribution to a global environmental standard for AI (22 July 2025; a lifecycle study with Carbone 4 and ADEME, peer-reviewed by Resilio and Hubblo)",
+      "quote": "a model 10 times bigger will generate impacts one order of magnitude larger than a smaller model for the same amount of generated tokens.",
+      "url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai",
+      "retrieved": "2026-12-13",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "do_mistral_chat": {
+      "publisher": "Mistral AI, Our contribution to a global environmental standard for AI (22 July 2025; a lifecycle study with Carbone 4 and ADEME, peer-reviewed by Resilio and Hubblo)",
+      "quote": "the use of our AI assistant Le Chat for a 400-token response - excluding users’ terminals: 1.14 gCO₂e,",
+      "url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai",
+      "retrieved": "2026-12-13",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "do_gov_anyone": {
+      "publisher": "UK Ministry of Housing, Communities and Local Government, Planning Practice Guidance: Consultation and pre-decision matters (England)",
+      "quote": "Anyone can respond to a planning consultation.",
+      "url": "https://www.gov.uk/guidance/consultation-and-pre-decision-matters",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "do_gov_formal": {
+      "publisher": "UK Ministry of Housing, Communities and Local Government, Planning Practice Guidance: Consultation and pre-decision matters (England)",
+      "quote": "Local planning authorities are required to undertake a formal period of public consultation, prior to deciding a planning application.",
+      "url": "https://www.gov.uk/guidance/consultation-and-pre-decision-matters",
+      "retrieved": "2026-12-13",
+      "kind": "rule",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -4311,6 +4528,83 @@
       "text": "3 TWh (UAE, 2025, Wood Mackenzie) + 2.8 TWh (Saudi Arabia, 2024, KAPSARC) = 5.8 TWh. 5.8 ÷ 1.7 TWh (IEA, whole Middle East, 2025) ≈ 3.4 times. Rough: the years and methods differ",
       "expr": "(3+2.8)/1.7",
       "result": 3.4
+    },
+    "home_fr_calc": {
+      "text": "Annualised electricity consumption of France's residential sites, 146.42 TWh (CRE writes 146,42 with a French decimal comma), divided by the 35.02 million residential sites (written 35,02) at 31 December 2025: about 4,181 kWh a site. A residential site is a meter of under 36 kVA, so second homes count as sites.",
+      "expr": "(146 + 42/100) * 1e9 / ((35 + 2/100) * 1e6)",
+      "result": 4181
+    },
+    "home_es_calc": {
+      "text": "Domestic electricity sold in 2025, 78,411,181 MWh (CNMC writes 78.411.181, with full stops between thousands), divided by the 29,729,865 domestic supply points (written 29.729.865): about 2,637 kWh a supply point. A supply point is a meter, so second homes count.",
+      "expr": "(78.411 * 1e6 + 181) * 1000 / (29.729 * 1e6 + 865)",
+      "result": 2637
+    },
+    "home_ca_calc": {
+      "text": "Energy per household in 2021 (85.4 GJ) times electricity's share of household energy (45.8%) gives about 39.1 GJ of electricity per household, converted at 277.7778 kWh per GJ. The survey counts only electricity, natural gas and heating oil. Cross-check: NRCan's 2019 survey gives 39.8 GJ (about 11,056 kWh) of electricity per household.",
+      "expr": "85.4 * 45.8 / 100 * 277.7778",
+      "result": 10865
+    },
+    "home_br_calc": {
+      "text": "Average monthly consumption per residential consumer unit (meter) in 2025, 176 kWh, times 12 months.",
+      "expr": "176 * 12",
+      "result": 2112
+    },
+    "hw_q": {
+      "text": "10 questions × 190 school days = 1,900 questions a year",
+      "expr": "10*190",
+      "result": 1900,
+      "assume": {
+        "10": "a child asks 10 homework questions each school day",
+        "190": "190 school days a year"
+      }
+    },
+    "hw_wh": {
+      "text": "1,900 questions × 0.34 Wh = 646 Wh, about 0.65 kWh a year",
+      "expr": "1900*0.34",
+      "result": 646
+    },
+    "hw_wh_google": {
+      "text": "1,900 questions × 0.24 Wh = 456 Wh, about 0.46 kWh a year",
+      "expr": "1900*0.24",
+      "result": 456
+    },
+    "hw_phones": {
+      "text": "646 Wh ÷ 19 Wh per phone charge ≈ 34 phone charges",
+      "expr": "646/19",
+      "result": 34
+    },
+    "hw_kettles": {
+      "text": "646 Wh ÷ 99 Wh per litre boiled ≈ 6.5: boiling a litre of water about 7 times",
+      "expr": "646/98.8",
+      "result": 6.54
+    },
+    "hw_day": {
+      "text": "10 questions × 0.34 Wh = 3.4 Wh a school day",
+      "expr": "10*0.34",
+      "result": 3.4,
+      "assume": {
+        "10": "a child asks 10 homework questions each school day"
+      }
+    },
+    "hw_day_phone": {
+      "text": "3.4 Wh ÷ 19 Wh ≈ 0.18, less than a fifth of one phone charge",
+      "expr": "3.4/19",
+      "result": 0.179
+    },
+    "hw_video_days": {
+      "text": "90 Wh ÷ 3.4 Wh a school day ≈ 26 school days of homework questions",
+      "expr": "90/3.4",
+      "result": 26.47
+    },
+    "hw_kg": {
+      "text": "0.65 kWh × 473 g/kWh ≈ 0.31 kg of CO₂ a year",
+      "expr": "646*473/1e6",
+      "result": 0.3056
+    },
+    "hw_car_km": {
+      "text": "0.31 kg ÷ 400 g a mile × 1.609 km a mile ≈ 1.2 km of driving",
+      "expr": "0.3056*1000/400*1.609",
+      "result": 1.229
     }
   },
   "ladder": [
@@ -5460,7 +5754,7 @@
         "stop_car_km",
         "stop_heavy_km"
       ],
-      "keys": "bad harm guilty guilt destroying kids children homework stop quit worth"
+      "keys": "bad harm guilty guilt destroying stop quit worth"
     },
     {
       "slug": "training-vs-using",
@@ -7583,6 +7877,136 @@
       ],
       "chips": [],
       "keys": "uae united arab emirates emirati dubai abu dhabi sharjah saudi arabia riyadh qatar doha kuwait bahrain oman gulf gcc middle east stargate g42 khazna openai humain desert"
+    },
+    {
+      "slug": "homework",
+      "type": "how-much",
+      "cat": "About you",
+      "q": "My kids use ChatGPT for homework every day. Does it matter for the planet?",
+      "guess": {
+        "prompt": "A child who asks ChatGPT 10 homework questions every school day uses, in a year, about as much electricity as…",
+        "options": [
+          "Charging a phone every day for a year",
+          "Boiling a litre of water about 7 times",
+          "Boiling a kettle every day for a year",
+          "A month of a family home’s electricity"
+        ],
+        "right": 1
+      },
+      "result": "Not much: about 34 phone charges a year for each child",
+      "reveal": "That assumes 10 questions each school day for 190 school days, at 0.34 Wh each (OpenAI’s average): about 0.65 kWh a year. One short AI video clip used about 90 Wh in a lab test.",
+      "answer": "Not much, by Hum’s sums. Say a child asks 10 questions every school day, for 190 school days a year: 1,900 questions. At 0.34 Wh each, OpenAI’s average, that comes to about 0.65 kWh a year (about 0.46 kWh at Google’s 0.24 Wh). That’s about 34 phone charges, or boiling a litre of water about 7 times. On the world-average grid it makes about 0.31 kg of CO₂, roughly 1.2 km in an average car, by the US EPA’s figure. One day of homework, 3.4 Wh, is less than a fifth of one phone charge. The kind of use matters more than the habit. One short AI video clip used about 90 Wh in a Hugging Face test, as much as about 26 school days of homework questions. AI pictures used about 0.63 to 1.22 Wh each on one open model, by MIT Technology Review’s estimates, and thinking modes used about 30 times more energy on average in Hugging Face’s tests of open models. Plain questions are the light end.",
+      "world": "A family’s homework is a tiny part of the total. ChatGPT handled 18 billion messages a week by July 2025, and electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate. All the world’s data centres used about 485 TWh in 2025.",
+      "you": true,
+      "dontknow": [
+        "10 questions a day and 190 school days are Hum’s assumptions. Your children’s real use could be far lower or higher.",
+        "OpenAI gives only an average per question and hasn’t published how it’s measured. A question with a long document attached costs more: about 2.5 Wh, by Epoch AI’s estimate.",
+        "Nobody publishes how much AI use is homework, or how much is by children.",
+        "The grids behind ChatGPT’s data centres aren’t published, so the world average stands in.",
+        "Training the models, making chips, building data centres and the water they use aren’t counted here."
+      ],
+      "next": {
+        "deeper": "pictures-and-video",
+        "bigger": "world-share",
+        "closer": "what-can-i-do"
+      },
+      "share": "A child asking ChatGPT 10 homework questions every school day uses about 0.65 kWh a year: about 34 phone charges, or boiling a litre of water about 7 times (Hum’s sums from OpenAI’s figure). One short AI video clip used about 90 Wh in a lab test.",
+      "cites": [
+        "altman",
+        "google",
+        "epa_phone",
+        "nist",
+        "ember_473",
+        "stop_epa_car",
+        "hf_video",
+        "pics_mittr_image_std",
+        "pics_mittr_image_hq",
+        "hf_30",
+        "epoch_long",
+        "nber",
+        "iea_ai50",
+        "iea_485"
+      ],
+      "calcs": [
+        "hw_q",
+        "hw_wh",
+        "hw_wh_google",
+        "hw_phones",
+        "hw_kettles",
+        "hw_day",
+        "hw_day_phone",
+        "hw_video_days",
+        "hw_kg",
+        "hw_car_km",
+        "phone_wh",
+        "kettle_wh",
+        "pics_img_std_wh",
+        "pics_img_hq_wh"
+      ],
+      "chips": [
+        "company figures"
+      ],
+      "keys": "kids children child school homework student students pupil pupils teen teenager teenagers parent parents son daughter study revision essay family; my kids"
+    },
+    {
+      "slug": "what-can-i-do",
+      "type": "claim",
+      "cat": "About you",
+      "q": "What can I actually do about AI’s energy use?",
+      "heard": "“Cutting your own AI use is what matters most.”",
+      "heardFrom": "said online and among friends",
+      "stamp": "PARTLY",
+      "chips": [
+        "company figures"
+      ],
+      "result": "Skip the heavy uses. The biggest levers are shared",
+      "reveal": "One short AI video clip used about 90 Wh in a lab test, as much as about 260 short questions. A typical user’s whole year of ChatGPT questions makes about 0.2 kg of CO₂.",
+      "answer": "Partly. Everyday questions are small: a typical user’s year of ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. What makes more difference for you: fewer AI videos (one short clip used about 90 Wh in a Hugging Face test, as much as about 260 short questions), thinking modes switched off when you don’t need them (they used about 30 times more energy on average in tests of open models), and a smaller model where it does the job. Mistral AI says a model 10 times bigger has impacts about one order of magnitude larger for the same amount of text, though a small model that thinks at length can use more than a big one. What barely matters: saying please and thank you, or deleting old emails and photos (keeping 1,000 photos for a year uses about 39 Wh, about 2 phone charges). The bigger levers are shared. Ask the AI companies you use to publish energy figures for each model: Mistral AI has published one for an answer from its Le Chat assistant, about 1.14 g of CO₂e. And speak up when a data centre is planned near you. In England, for example, anyone can respond to a planning consultation.",
+      "world": "What gets built, where, and on what power shapes the total far more than one person’s questions. All the world’s data centres used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030. Even where EU rules require data centres to report their energy use, about 36% of the estimated number covered did so in the first round, by the European Commission’s count.",
+      "you": true,
+      "why": "It’s true of heavy uses like video and thinking modes, not of everyday questions. The largest choices, what is built, where, on what power and what gets published, are made by companies, regulators and local planners, and people can push on those.",
+      "dontknow": [
+        "Few AI companies publish energy figures for each model, and video apps like Sora and Veo publish none per video.",
+        "The figures for video, thinking modes and model size come from tests of open models. The big apps may differ.",
+        "Mistral AI’s figures and advice are a company’s own.",
+        "Nobody can yet say how much people’s choices change what gets built."
+      ],
+      "next": {
+        "deeper": "smaller-models",
+        "bigger": "big-tech-emissions",
+        "closer": "homework"
+      },
+      "share": "What can you do about AI’s energy use? Skip the heavy uses: one short AI video clip used about 90 Wh in a lab test, as much as about 260 short questions. Then push the big levers: ask companies to publish figures, and speak up when a data centre is planned near you.",
+      "cites": [
+        "nber",
+        "altman",
+        "ember_473",
+        "hf_video",
+        "hf_30",
+        "small_hf_3b_on",
+        "small_hf_70b_off",
+        "do_mistral_size",
+        "do_mistral_publish",
+        "do_mistral_chat",
+        "please_epoch_scale",
+        "del_drive_size",
+        "del_drive_idle",
+        "epa_phone",
+        "do_gov_anyone",
+        "do_gov_formal",
+        "iea_485",
+        "heat_com_reported"
+      ],
+      "calcs": [
+        "msgs_per_user",
+        "user_kwh",
+        "user_kg",
+        "stop_video_q",
+        "del_photos_wh",
+        "del_photos_phone",
+        "phone_wh"
+      ],
+      "keys": "do help helping reduce cut change tips advice guilty guilt worried anxious anxiety action act difference choices campaign planning consultation local; what can i do; what should i do; how can i help; what can we do"
     }
   ]
 }
