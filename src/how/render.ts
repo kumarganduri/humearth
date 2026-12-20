@@ -52,7 +52,7 @@ function valueRow(v: RangeValue): string {
 export function renderValues(c: Constants): string {
   return `
 <h2 id="numbers">The numbers</h2>
-<p>Every quote below is looked for again on its page every week: <a href="/sources">this week’s source check</a>.</p>
+<p>Every week a script looks for these quotes again, on every page that lets it in: <a href="/sources">this week’s source check</a>.</p>
 <p>Nobody outside the AI companies can measure a single question exactly. So we start from what companies have published, add independent research, and always keep a low, middle and high estimate. Every number on the main page shows the whole range.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">What</th><th scope="col">Low</th><th scope="col"><abbr title="Middle">Mid</abbr></th><th scope="col">High</th><th scope="col" class="unit-col">Unit</th></tr></thead>

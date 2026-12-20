@@ -1,13 +1,13 @@
-// /sources: "Every source, checked every week". Pure strings, built by build-data from the weekly check's results
+// /sources: "The weekly source check". Pure strings, built by build-data from the weekly check's results
 // (data/freshness.json, committed by .github/workflows/freshness.yml) and the source files themselves.
 //
 //   data/sources/*.source.json ──collectQuotes──> every quote Hum relies on (the same list the check reads)
-//   data/freshness.json ─────────────────────────> this week's status for each (found / changed / missing / down)
+//   data/freshness.json ─────────────────────────> this week's status for each (found / changed / missing / down / saved)
 //      joined on (where, url) ──> needs another look · couldn't be read · every page, with what uses it
 //
 // A quote added since the last check shows as "added since the check", never as found.
 
-import { collectQuotes, DOWN_WEEKS, type FreshnessFile, type Status } from '../../scripts/lib/freshness';
+import { ARCHIVE_REFUSED, collectQuotes, DOWN_WEEKS, type FreshnessFile, type Status } from '../../scripts/lib/freshness';
 import type { AnswersSource } from '../answers/types';
 import { esc } from '../present/format';
 
@@ -73,8 +73,9 @@ const WORD: Record<Shown, [icon: string, word: string]> = {
   missing: ['✕', 'Not found'],
   down: ['?', 'Couldn’t read'],
   new: ['+', 'Added since the check'],
+  saved: ['=', 'Saved copy'],
 };
-const RANK: Shown[] = ['missing', 'changed', 'down', 'new', 'found'];
+const RANK: Shown[] = ['missing', 'changed', 'down', 'new', 'saved', 'found'];
 const badge = (s: Shown) => `<span class="fs fs-${s}"><span aria-hidden="true">${WORD[s][0]}</span> ${WORD[s][1]}</span>`;
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
@@ -86,9 +87,22 @@ function usedHtml(used: Used[], max = 3): string {
   return `<span class="used">Used in: ${shown}${list.length > max ? `; and ${list.length - max} more` : ''}</span>`;
 }
 
+/** Why a page couldn't be read, in plain words, from the check's own note ("HTTP 403; …"). */
+export function whyDown(note = ''): string {
+  const [first = '', ...rest] = note.split('; ');
+  const code = first.match(/HTTP (\d{3})/)?.[1];
+  const why = /bot check|consent or bot page/.test(first) ? 'The site showed the check a cookie or bot page instead of the article'
+    : code === '401' || code === '403' || code === '429' ? `The site refused the automated check (HTTP ${code})`
+    : code === '404' || code === '410' ? `The page wasn’t there (HTTP ${code})`
+    : code ? `The site had an error (HTTP ${code})`
+    : first === 'timed out' ? 'The page took too long to load'
+    : 'The page didn’t load';
+  return `${why}${rest.join('; ') === ARCHIVE_REFUSED ? ', and the Internet Archive isn’t letting the check in this week' : ''}.`;
+}
+
 function quoteItem(r: QuoteRow): string {
   const q = r.quote.length > 220 ? `${r.quote.slice(0, 220)}…` : r.quote;
-  return `<li class="fq">${badge(r.status)}<p><a href="${esc(r.url)}" rel="noopener noreferrer">${esc(r.title)}</a> <span class="muted">(${esc(host(r.url))})</span></p><blockquote>“${esc(q)}”</blockquote>${r.note ? `<p class="muted">${esc(r.note)}</p>` : ''}${usedHtml(r.used)}</li>`;
+  return `<li class="fq">${badge(r.status)}<p><a href="${esc(r.url)}" rel="noopener noreferrer">${esc(r.title)}</a> <span class="muted">(${esc(host(r.url))})</span></p><blockquote>“${esc(q)}”</blockquote>${r.status === 'down' ? `<p class="muted">${esc(whyDown(r.note))}</p>` : r.note ? `<p class="muted">${esc(r.note)}</p>` : ''}${usedHtml(r.used)}</li>`;
 }
 
 /** The page body (inside pageShell). */
@@ -111,13 +125,14 @@ export function sourcesBody(rows: QuoteRow[], fresh: FreshnessFile | null): stri
     .join('');
 
   return `<article class="answer sources-page" aria-labelledby="src-h">
-<h1 id="src-h">Every source, checked every week</h1>
-<p class="lede">The numbers on Hum come from quotes checked on the source’s own page before they go in. Every week a script downloads each of those pages again and looks for each quote, word for word.${when ? ` This is what it found on ${esc(when)}.` : ' The first weekly result will appear here after the next check.'}</p>
+<h1 id="src-h">The weekly source check</h1>
+<p class="lede">The numbers on Hum come from quotes checked on the source’s own page before they go in. Every week a script tries to open each of those pages again and looks for each quote, word for word. Some sites don’t let it in, and this page says which.${when ? ` This is what it found on ${esc(when)}.` : ' The first weekly result will appear here after the next check.'}</p>
 ${fresh ? `<dl class="fresh-sum">
 <div><dt>${badge('found')}</dt><dd><span class="num">${n('found')}</span> quotes still on their page, word for word</dd></div>
 <div><dt>${badge('changed')}</dt><dd><span class="num">${n('changed')}</span> reworded, or the numbers are there in another order</dd></div>
 <div><dt>${badge('missing')}</dt><dd><span class="num">${n('missing')}</span> not found on the page</dd></div>
 <div><dt>${badge('down')}</dt><dd><span class="num">${n('down')}</span> on pages that couldn’t be read this week</dd></div>
+<div><dt>${badge('saved')}</dt><dd><span class="num">${n('saved')}</span> on a saved copy from a fixed date, so there’s nothing new to check</dd></div>
 ${added.length ? `<div><dt>${badge('new')}</dt><dd><span class="num">${added.length}</span> added since the check, each checked on its page when it went in</dd></div>` : ''}
 </dl>
 <p class="muted">${rows.length} quotes on ${pages.size} pages. <a href="${REPO}/blob/main/scripts/lib/freshness.ts" rel="noopener noreferrer">The check’s code</a> and <a href="${REPO}/blob/main/data/freshness.json" rel="noopener noreferrer">its raw results</a> are public.</p>
@@ -126,7 +141,7 @@ ${added.length ? `<div><dt>${badge('new')}</dt><dd><span class="num">${added.len
 ${needs.length ? `<p>These are the pages to re-read. If the source changed its figure, Hum’s number changes too, and the answers that use it say so. If the page only moved, the link is updated. <a href="${REPO}/issues?q=label%3Afreshness" rel="noopener noreferrer">The open list is on GitHub</a>.</p><ul class="fresh-list">${needs.sort((a, b) => RANK.indexOf(a.status) - RANK.indexOf(b.status)).map(quoteItem).join('')}</ul>` : '<p>Nothing this week: every page that could be read still has its quote.</p>'}
 
 <h2>Couldn’t be read this week (${down.length})</h2>
-<p>Some sites block automated downloads or were down when the check ran. When the Internet Archive has a recent copy, the check reads that instead. A page that can’t be read for ${DOWN_WEEKS} weeks in a row goes on the list to look at by hand.</p>
+<p>Some sites refuse automated checks, and some were down when it ran. The check then asks the Internet Archive for a recent copy. If the Archive refuses too, the check stops asking for the rest of that run. A page that can’t be read for ${DOWN_WEEKS} weeks in a row goes on the list to look at by hand.</p>
 ${down.length ? `<details><summary>Show the ${down.length} quotes</summary><ul class="fresh-list">${down.map(quoteItem).join('')}</ul></details>` : ''}
 
 <h2>Every page Hum quotes (${pages.size})</h2>
@@ -144,6 +159,7 @@ ${down.length ? `<details><summary>Show the ${down.length} quotes</summary><ul c
 <li><b>Reworded</b>: not word for word, but most of its words are there together, or every number in it is. It gets another look before Hum calls it gone.</li>
 <li><b>Not found</b>: neither. The source may have changed or removed the figure.</li>
 <li><b>Couldn’t read</b>: the page was down, blocked the download, or showed a cookie or bot page instead of the article.</li>
+<li><b>Saved copy</b>: Hum quotes the Internet Archive’s copy of the page, captured on a fixed date. The quote was checked on it when it went in, and the script doesn’t download it again.</li>
 <li>The country figures are checked a different way: every build downloads the dataset again and compares every row.</li>
 </ul>
 <p>More on the method: <a href="/how-we-know.html">How we know</a>. Found a quote that no longer says what Hum says it does? <a href="${REPO}/issues/new" rel="noopener noreferrer">Tell us on GitHub</a>.</p>

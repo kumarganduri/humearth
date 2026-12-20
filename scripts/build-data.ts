@@ -150,12 +150,12 @@ try {
   // Generated pages are rebuilt from scratch, so a removed answer can't leave an old page behind.
   for (const dir of ['q', 'topics']) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); }
   for (const [file, body] of Object.entries(pages)) writeFileSync(file, body);
-  // Every source, checked every week: the weekly check's results (data/freshness.json) joined with the source files.
+  // The weekly source check: its results (data/freshness.json) joined with the source files.
   const sourceFiles = Object.fromEntries(readdirSync('data/sources').filter((f) => f.endsWith('.source.json')).map((f) => [f.replace('.source.json', ''), JSON.parse(readFileSync(`data/sources/${f}`, 'utf8'))]));
   const fresh = readJson<FreshnessFile>('data/freshness.json');
   writeFileSync('sources.html', pageShell({
-    title: 'Every source, checked every week · Hum', description: 'Every number on Hum comes from a quote on its source’s own page. Every week each page is downloaded again and each quote looked for. Here is what the check found.',
-    path: '/sources', ogImage: '/og/sources.png', ogAlt: 'Hum: every source, checked every week.', body: sourcesBody(quoteRows(sourceFiles, fresh), fresh),
+    title: 'The weekly source check · Hum', description: 'Every number on Hum comes from a quote on its source’s own page. Every week a script tries to open each page again and looks for each quote. Here is what the check found.',
+    path: '/sources', ogImage: '/og/sources.png', ogAlt: 'Hum: the weekly source check.', body: sourcesBody(quoteRows(sourceFiles, fresh), fresh),
   }));
   // Your year of AI: the calculator, prebuilt with an average user's year (the same engine as /earth's "Your part").
   writeFileSync('your-ai-year.html', pageShell({

@@ -164,7 +164,7 @@ export function aboutBody(src: AnswersSource): string {
 <li>Every number comes from a quote read on the source’s own page, with a link and the date it was checked.</li>
 <li>When Hum does a sum, the sum is shown, and the site won’t build if it doesn’t add up.</li>
 <li>A company’s own figure is labelled as the company’s, and is never ranked against independent measurements.</li>
-<li>Every week, each quote is checked again on its page. If one has changed or gone, it is reviewed. <a href="/sources">This week’s check</a>.</li>
+<li>Every week, a script looks for each quote again, on every page that lets it in. If one has changed or gone, it is reviewed. <a href="/sources">This week’s check</a>.</li>
 <li>When nobody has published a number, Hum says so.</li>
 </ul>
 <p>There are ${src.answers.length} reviewed answers so far. <a href="/how-we-know.html">How we know</a> has the full method and every source.</p>
@@ -183,7 +183,7 @@ export function searchPages(places: string[]): Findable[] {
     { href: '/your-ai-year', q: 'Your year of AI: a calculator', sub: 'Your own electricity, CO₂ and water for a year, from how much you use AI', keys: 'calculator calculate footprint personal mine me my year yearly annual own usage habit habits estimate work out' },
     { href: '/2030', q: '2030: what could data centres’ CO₂ be?', sub: 'Mix the power sources and see the total change', keys: 'future forecast forecasts prediction projection scenario 2035' },
     { href: '/about', q: 'Who makes Hum, and who pays for it?', sub: 'Made and paid for by Kumar Ganduri. No company funds it', keys: 'about site website behind made maker owner author funded funding funds money pays sponsor trust bias contact error hum' },
-    { href: '/sources', q: 'Every source, checked every week', sub: 'Which quotes are still on their pages, and which need another look', keys: 'source sources check checked checking fresh freshness quote quotes broken link links dead outdated stale verify verified trust' },
+    { href: '/sources', q: 'The weekly source check', sub: 'Which quotes are still on their pages, and which need another look', keys: 'source sources check checked checking fresh freshness quote quotes broken link links dead outdated stale verify verified trust' },
     { href: '/how-we-know.html', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
   ];
 }

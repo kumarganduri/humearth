@@ -4,11 +4,12 @@
 //   data/sources/*.source.json ──collectQuotes──> [{key, url, quote}]
 //   page text + quote ──matchQuote──> found | changed | missing          (the page loaded)
 //   fetch failed / blocked ───────────> down
+//   the source is an Internet Archive copy ──> saved   (fixed on the day it was captured, so not downloaded again)
 //   results + last state ──decide──> {problems for the issue, summary, next state}
 //     missing / changed  -> in the issue straight away
 //     down               -> in the weekly summary; in the issue after DOWN_WEEKS weeks in a row
 
-export type Status = 'found' | 'changed' | 'missing' | 'down';
+export type Status = 'found' | 'changed' | 'missing' | 'down' | 'saved';
 export interface Quote { key: string; url: string; quote: string; where: string }
 export interface Result extends Quote { status: Status; note?: string }
 export interface State { downWeeks: Record<string, number>; lastRun?: string }
@@ -105,7 +106,7 @@ const tight = (s: string) => s.replace(/ /g, '');
  *          still on the page (a PDF table whose text comes out in another order).
  * missing: neither.
  */
-export function matchQuote(pageText: string, quote: string): Exclude<Status, 'down'> {
+export function matchQuote(pageText: string, quote: string): Exclude<Status, 'down' | 'saved'> {
   const page = normalise(pageText);
   const q = normalise(quote);
   const tp = tight(page);
@@ -143,8 +144,11 @@ export function lacksArticle(pageText: string, quote: string): boolean {
 /** The Internet Archive's most recent copy is used when a page blocks us, if it is no older than this. */
 export const ARCHIVE_MAX_DAYS = 183;
 
-/** A cited Internet Archive link, as the file it captured: without "id_" the Wayback Machine sends its viewer page. */
-export const rawArchiveUrl = (url: string) => url.replace(/^(https:\/\/web\.archive\.org\/web\/\d+)\//, '$1id_/');
+/** A cited Internet Archive copy: one capture from a fixed moment, so there is nothing new to check on it. */
+export const isSavedCopy = (url: string) => /^https:\/\/web\.archive\.org\/web\/\d{14}(?:id_)?\//.test(url);
+
+/** Added to a page's note when its Archive copy couldn't stand in because the Archive refused the script. */
+export const ARCHIVE_REFUSED = 'the Internet Archive isn’t letting the check in';
 
 /** "20260918123456" (a Wayback timestamp) -> days before `today` ("2026-10-25"). */
 export function archiveAgeDays(timestamp: string, today: string): number {
@@ -164,7 +168,7 @@ export interface Decision { problems: Result[]; downNotYet: Result[]; state: Sta
 
 export function decide(results: Result[], previous: State, today: string): Decision {
   const downWeeks: Record<string, number> = {};
-  const counts: Record<Status, number> = { found: 0, changed: 0, missing: 0, down: 0 };
+  const counts: Record<Status, number> = { found: 0, changed: 0, missing: 0, down: 0, saved: 0 };
   const problems: Result[] = [];
   const downNotYet: Result[] = [];
   for (const r of results) {
@@ -175,7 +179,7 @@ export function decide(results: Result[], previous: State, today: string): Decis
       const weeks = previous.lastRun === today ? Math.max(before, 1) : before + 1;
       downWeeks[r.url] = weeks;
       (weeks >= DOWN_WEEKS ? problems : downNotYet).push({ ...r, note: `down ${weeks} weeks in a row${r.note ? `: ${r.note}` : ''}` });
-    } else if (r.status !== 'found') problems.push(r);
+    } else if (r.status !== 'found' && r.status !== 'saved') problems.push(r);
   }
   return { problems, downNotYet, state: { downWeeks, lastRun: today }, counts };
 }
@@ -186,7 +190,7 @@ export const readState = (issueBody: string | null | undefined): State => {
   try { return m ? (JSON.parse(m[1]!) as State) : { downWeeks: {} }; } catch { return { downWeeks: {} }; }
 };
 
-const LABEL: Record<Status, string> = { found: 'Found', changed: 'Wording changed', missing: 'Quote not on the page', down: 'Page down or blocked' };
+const LABEL: Record<Status, string> = { found: 'Found', changed: 'Wording changed', missing: 'Quote not on the page', down: 'Page down or blocked', saved: 'Saved copy' };
 
 /** The one issue's body: what needs a person, then the hidden state the next run reads. */
 export function issueBody(d: Decision, today: string): string {
@@ -195,14 +199,14 @@ export function issueBody(d: Decision, today: string): string {
     .join('\n');
   const head = d.problems.length
     ? `The weekly check (${today}) found ${d.problems.length} quote${d.problems.length === 1 ? '' : 's'} that need a person to look. For each one, re-read the page: if the source changed its figure, update \`data/sources\` (the build will flag every answer that uses it); if it only moved, update the URL or quote.\n\n| What | Where in data/sources | Page | Quote | Note |\n|---|---|---|---|---|\n${rows}`
-    : `The weekly check (${today}) found every quote on its page. Nothing to do.`;
-  return `${head}\n\nThis week: ${d.counts.found} found, ${d.counts.changed} changed, ${d.counts.missing} missing, ${d.counts.down} down (pages down fewer than ${DOWN_WEEKS} weeks in a row are listed only in the run summary).\n\n<!-- freshness-state ${JSON.stringify(d.state)} -->\n`;
+    : `The weekly check (${today}) found nothing that needs a person to look.`;
+  return `${head}\n\nThis week: ${d.counts.found} found, ${d.counts.changed} changed, ${d.counts.missing} missing, ${d.counts.saved} saved copies (not downloaded again), ${d.counts.down} down (pages down fewer than ${DOWN_WEEKS} weeks in a row are listed only in the run summary).\n\n<!-- freshness-state ${JSON.stringify(d.state)} -->\n`;
 }
 
 /** The run's own summary (GitHub's job summary page): everything, including pages that are down for now. */
 export function summaryMarkdown(d: Decision, today: string): string {
   const line = (r: Result) => `- ${LABEL[r.status]}: \`${r.where}\` ${r.url}${r.note ? ` (${r.note})` : ''}`;
-  return `## Freshness watch, ${today}\n\n${d.counts.found} found · ${d.counts.changed} changed · ${d.counts.missing} missing · ${d.counts.down} down\n\n${d.problems.length ? `### In the issue\n${d.problems.map(line).join('\n')}\n\n` : ''}${d.downNotYet.length ? `### Down this week (not yet ${DOWN_WEEKS} weeks)\n${d.downNotYet.map(line).join('\n')}\n` : ''}`;
+  return `## Freshness watch, ${today}\n\n${d.counts.found} found · ${d.counts.changed} changed · ${d.counts.missing} missing · ${d.counts.saved} saved copies · ${d.counts.down} down\n\n${d.problems.length ? `### In the issue\n${d.problems.map(line).join('\n')}\n\n` : ''}${d.downNotYet.length ? `### Down this week (not yet ${DOWN_WEEKS} weeks)\n${d.downNotYet.map(line).join('\n')}\n` : ''}`;
 }
 
 /** data/freshness.json: this week's result for every quote, for the site's /sources page (the weekly Action
@@ -213,7 +217,7 @@ export interface FreshnessFile {
   results: { where: string; url: string; status: Status; note?: string }[];
 }
 export function freshnessFile(results: Result[], today: string): FreshnessFile {
-  const counts: Record<Status, number> = { found: 0, changed: 0, missing: 0, down: 0 };
+  const counts: Record<Status, number> = { found: 0, changed: 0, missing: 0, down: 0, saved: 0 };
   for (const r of results) counts[r.status]++;
   return {
     checkedOn: today,

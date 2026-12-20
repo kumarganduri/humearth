@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { collectQuotes, freshnessFile, type Result } from '../../scripts/lib/freshness';
-import { describe as describeSource, quoteRows, sourcesBody } from './sources';
+import { describe as describeSource, quoteRows, sourcesBody, whyDown } from './sources';
 
 const files = Object.fromEntries(readdirSync('data/sources').filter((f) => f.endsWith('.source.json')).map((f) => [f.replace('.source.json', ''), JSON.parse(readFileSync(`data/sources/${f}`, 'utf8'))]));
 const quotes = collectQuotes(files);
 /** A week where one quote went missing, one page was down and the rest were found. */
 const week = freshnessFile(quotes.map((q, i): Result => ({ ...q, status: i === 0 ? 'missing' : i === 1 ? 'down' : 'found', ...(i === 1 ? { note: 'HTTP 403' } : {}) })), '2026-12-14');
 
-describe('/sources: every source, checked every week', () => {
+describe('/sources: the weekly source check', () => {
   it('joins every quote the check reads with its result', () => {
     const rows = quoteRows(files, week);
     expect(rows.length).toBe(quotes.length);
@@ -38,6 +38,24 @@ describe('/sources: every source, checked every week', () => {
     expect(html.indexOf('Needs another look')).toBeLessThan(html.indexOf('Every page Hum quotes'));
     expect(html).toMatch(/<span class="fs fs-missing"><span aria-hidden="true">✕<\/span> Not found<\/span>/);
     expect(html).not.toMatch(/style=/);
+  });
+  it('says in plain words why a page couldn’t be read', () => {
+    expect(whyDown('HTTP 403')).toBe('The site refused the automated check (HTTP 403).');
+    expect(whyDown('HTTP 403; the Internet Archive isn’t letting the check in')).toBe('The site refused the automated check (HTTP 403), and the Internet Archive isn’t letting the check in this week.');
+    expect(whyDown('HTTP 202, bot check')).toMatch(/^The site showed the check a cookie or bot page/);
+    expect(whyDown('HTTP 404')).toBe('The page wasn’t there (HTTP 404).');
+    expect(whyDown('HTTP 500')).toBe('The site had an error (HTTP 500).');
+    expect(whyDown('timed out')).toBe('The page took too long to load.');
+    expect(whyDown()).toBe('The page didn’t load.');
+  });
+  it('labels an Internet Archive copy as saved, with the date it was last checked', () => {
+    const saved = freshnessFile(quotes.map((q): Result => ({ ...q, status: q.url.startsWith('https://web.archive.org/') ? 'saved' : 'found' })), '2026-12-14');
+    const rows = quoteRows(files, saved);
+    expect(rows.filter((r) => r.status === 'saved').length).toBe(saved.counts.saved);
+    expect(saved.counts.saved).toBeGreaterThan(0);
+    const html = sourcesBody(rows, saved);
+    expect(html).toContain('Needs another look (0)');
+    expect(html).toMatch(/fs-saved"><span aria-hidden="true">=<\/span> Saved copy<\/span><p><a href="https:\/\/web\.archive\.org[^]*?added or re-checked \d+ \w+ \d{4}/);
   });
   it('before the first weekly result, lists the pages without claiming any status', () => {
     const html = sourcesBody(quoteRows(files, null), null);

@@ -5,7 +5,7 @@
 // It never fails the build over a source: a changed page is news for a person, not a broken site.
 
 import { appendFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { archiveAgeDays, ARCHIVE_MAX_DAYS, freshnessFile, rawArchiveUrl, collectQuotes, decide, dropRunningHeaders, htmlText, issueBody, lacksArticle, looksBlocked, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
+import { archiveAgeDays, ARCHIVE_MAX_DAYS, ARCHIVE_REFUSED, freshnessFile, collectQuotes, decide, dropRunningHeaders, htmlText, isSavedCopy, issueBody, lacksArticle, looksBlocked, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
 
 const UA = 'Mozilla/5.0 (compatible; HumFreshnessWatch/1.0; +https://humearth.org/how-we-know)';
 const TIMEOUT_MS = 45_000;
@@ -16,6 +16,7 @@ const today = new Date().toISOString().slice(0, 10);
 const files = Object.fromEntries(readdirSync('data/sources').filter((f) => f.endsWith('.source.json')).map((f) => [f.replace('.source.json', ''), JSON.parse(readFileSync(`data/sources/${f}`, 'utf8'))]));
 const quotes = collectQuotes(files);
 const urls = [...new Set(quotes.map((q) => q.url))];
+const toRead = urls.filter((u) => !isSavedCopy(u)); // a cited Archive copy never changes: nothing to download
 
 async function pdfText(bytes: Uint8Array): Promise<string> {
   const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
@@ -31,7 +32,7 @@ async function pdfText(bytes: Uint8Array): Promise<string> {
 /** The page's text, or why it couldn't be read. */
 async function fetchText(url: string): Promise<{ text: string } | { down: string }> {
   try {
-    const res = await fetch(rawArchiveUrl(url), { headers: { 'user-agent': UA, accept: 'text/html,application/pdf,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(url.includes('web.archive.org/') ? ARCHIVE_TIMEOUT_MS : TIMEOUT_MS) });
+    const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html,application/pdf,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(url.includes('web.archive.org/') ? ARCHIVE_TIMEOUT_MS : TIMEOUT_MS) });
     const bytes = new Uint8Array(await res.arrayBuffer());
     const isPdf = /pdf/i.test(res.headers.get('content-type') ?? '') || new TextDecoder().decode(bytes.slice(0, 5)) === '%PDF-';
     if (isPdf && res.ok) return { text: await pdfText(bytes) };
@@ -43,13 +44,20 @@ async function fetchText(url: string): Promise<{ text: string } | { down: string
   }
 }
 
+/** Set when the Internet Archive refuses the script (it blocks suspected bots). We then stop asking for the rest of
+ *  the run: no retries, and no posing as a browser to get around it. */
+let archiveRefused = false;
+
 /** The Internet Archive's latest copy of a page that blocked us, if it's recent enough to stand in for it. */
 async function archiveCopy(url: string): Promise<{ text: string; note: string } | null> {
+  if (archiveRefused) return null;
   try {
     const r = await fetch(`https://archive.org/wayback/available?url=${encodeURIComponent(url)}`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (r.status === 429 || r.status === 403) { archiveRefused = true; return null; }
     const snap = ((await r.json()) as { archived_snapshots?: { closest?: { timestamp: string; available: boolean; status?: string } } }).archived_snapshots?.closest;
-    if (!snap?.available || (snap.status && snap.status !== '200') || archiveAgeDays(snap.timestamp, today) > ARCHIVE_MAX_DAYS) return null;
+    if (!snap?.available || (snap.status && snap.status !== '200') || archiveAgeDays(snap.timestamp, today) > ARCHIVE_MAX_DAYS || archiveRefused) return null;
     const page = await fetchText(`https://web.archive.org/web/${snap.timestamp}id_/${url}`); // id_: the page as captured, no archive toolbar
+    if ('down' in page && /^HTTP (?:429|403)/.test(page.down)) archiveRefused = true;
     return 'text' in page ? { text: page.text, note: `checked on the Internet Archive's copy from ${snap.timestamp.slice(0, 4)}-${snap.timestamp.slice(4, 6)}-${snap.timestamp.slice(6, 8)}` } : null;
   } catch {
     return null;
@@ -60,21 +68,22 @@ type Page = { text: string; note?: string } | { down: string };
 const pages = new Map<string, Page>();
 let next = 0;
 await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
-  while (next < urls.length) {
-    const url = urls[next++]!;
+  while (next < toRead.length) {
+    const url = toRead[next++]!;
     let page: Page = await fetchText(url);
     // A page that blocked us, or sent a placeholder instead of the article, is read from a recent archive copy.
     const text = 'text' in page ? page.text : null;
     const placeholder = text !== null && quotes.filter((q) => q.url === url).every((q) => lacksArticle(text, q.quote));
     if ('down' in page || placeholder) {
       const why = 'down' in page ? page.down : 'the page that loaded wasn’t the article (a consent or bot page)';
-      page = (await archiveCopy(url)) ?? { down: why };
+      page = (await archiveCopy(url)) ?? { down: archiveRefused ? `${why}; ${ARCHIVE_REFUSED}` : why };
     }
     pages.set(url, page);
   }
 }));
 
 const results: Result[] = quotes.map((q) => {
+  if (isSavedCopy(q.url)) return { ...q, status: 'saved' };
   const page = pages.get(q.url)!;
   if ('down' in page) return { ...q, status: 'down', note: page.down };
   const status = matchQuote(page.text, q.quote);
@@ -96,7 +105,7 @@ if (withIssue) {
 const previous: State = readState(issue?.body);
 const d = decide(results, previous, today);
 
-console.log(`quotes: ${quotes.length} on ${urls.length} pages · found ${d.counts.found} · changed ${d.counts.changed} · missing ${d.counts.missing} · down ${d.counts.down}`);
+console.log(`quotes: ${quotes.length} on ${urls.length} pages · found ${d.counts.found} · changed ${d.counts.changed} · missing ${d.counts.missing} · saved copies ${d.counts.saved} · down ${d.counts.down}`);
 for (const r of [...d.problems, ...d.downNotYet]) console.log(`  ${r.status.padEnd(7)} ${r.where}\n          ${r.url}${r.note ? ` (${r.note})` : ''}`);
 
 if (process.argv.includes('--write')) {

@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 
 test('the source check lists every page Hum quotes, and says when it last ran', async ({ page }) => {
   await page.goto('/sources');
-  await expect(page.locator('h1')).toHaveText('Every source, checked every week');
+  await expect(page.locator('h1')).toHaveText('The weekly source check');
   await expect(page.locator('.lede')).toContainText(/This is what it found on \d+ \w+ \d{4}\.|The first weekly result will appear here/);
   await page.locator('.fresh-pages summary').click();
   expect(await page.locator('.fresh-pages li').count()).toBeGreaterThan(200);

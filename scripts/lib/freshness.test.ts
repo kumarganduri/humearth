@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { archiveAgeDays, collectQuotes, rawArchiveUrl, decide, DOWN_WEEKS, dropRunningHeaders, htmlText, issueBody, lacksArticle, looksBlocked, matchQuote, quotesInLabel, readState, type Result } from './freshness';
+import { archiveAgeDays, collectQuotes, isSavedCopy, decide, DOWN_WEEKS, dropRunningHeaders, htmlText, issueBody, lacksArticle, looksBlocked, matchQuote, quotesInLabel, readState, type Result } from './freshness';
 
 // Saved fragments of real pages Hum quotes (trimmed), so the matcher is tested against what sites actually serve.
 const BLOGGER = `<html><head><script>var x = "Together with other work";</script></head><body><noscript><div class="post-body">The servers it touches each work on it for just a few thousandths of a second. Together with other work performed before your search even starts (such as building the search index) this amounts to 0.0003 kWh of energy per search, or 1 kJ.&nbsp; For comparison…</div></noscript></body></html>`;
@@ -82,7 +82,7 @@ describe('decide: what goes in the issue', () => {
   it('puts missing and changed quotes in the issue at once', () => {
     const d = decide([r('https://a', 'found'), r('https://b', 'missing'), r('https://c', 'changed')], { downWeeks: {} }, '2026-10-26');
     expect(d.problems.map((p) => p.status)).toEqual(['missing', 'changed']);
-    expect(d.counts).toEqual({ found: 1, changed: 1, missing: 1, down: 0 });
+    expect(d.counts).toEqual({ found: 1, changed: 1, missing: 1, down: 0, saved: 0 });
   });
   it(`keeps a down page out of the issue until it has been down ${DOWN_WEEKS} weeks in a row`, () => {
     let state = { downWeeks: {} as Record<string, number> };
@@ -101,7 +101,7 @@ describe('decide: what goes in the issue', () => {
     const body = issueBody(d, '2026-10-26');
     expect(readState(body).downWeeks).toEqual({ 'https://cbre.com/x': 2 });
     expect(readState('no state here')).toEqual({ downWeeks: {} });
-    expect(issueBody(decide([r('https://a', 'found')], { downWeeks: {} }, '2026-10-26'), '2026-10-26')).toContain('Nothing to do');
+    expect(issueBody(decide([r('https://a', 'found')], { downWeeks: {} }, '2026-10-26'), '2026-10-26')).toContain('found nothing that needs a person to look');
   });
 });
 
@@ -121,10 +121,19 @@ describe('pages that send cloud servers something else', () => {
     expect(lacksArticle('Your privacy, your choice. We use essential cookies to make sure the site can function. Accept all cookies', quote)).toBe(true);
     expect(lacksArticle('Carbon credits issued to investigated projects: the share of real emission reductions was estimated at 12%.', quote)).toBe(false);
   });
-  it('reads a cited archive link as the captured file, not the Wayback viewer page', () => {
-    expect(rawArchiveUrl('https://web.archive.org/web/20251231092219/https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf')).toBe('https://web.archive.org/web/20251231092219id_/https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf');
-    expect(rawArchiveUrl('https://web.archive.org/web/20251231092219id_/https://x.org/a')).toBe('https://web.archive.org/web/20251231092219id_/https://x.org/a');
-    expect(rawArchiveUrl('https://www.iea.org/reports/x')).toBe('https://www.iea.org/reports/x');
+  it('knows a cited Internet Archive copy, which never changes, from a live page', () => {
+    expect(isSavedCopy('https://web.archive.org/web/20251231092219/https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf')).toBe(true);
+    expect(isSavedCopy('https://web.archive.org/web/20251231092219id_/https://x.org/a')).toBe(true);
+    expect(isSavedCopy('https://web.archive.org/web/2025*/https://x.org/a')).toBe(false); // a list of captures, not one
+    expect(isSavedCopy('https://x.org/?u=https://web.archive.org/web/20251231092219/')).toBe(false);
+  });
+  it('a saved copy is counted on its own: never a problem, never down, never found', () => {
+    const url = 'https://web.archive.org/web/20251231092219/https://x.org/a';
+    const d = decide([{ key: 'k', where: 'k', url, quote: 'a quote long enough', status: 'saved' }], { downWeeks: { [url]: 5 }, lastRun: '2026-12-07' }, '2026-12-14');
+    expect(d.counts).toEqual({ found: 0, changed: 0, missing: 0, down: 0, saved: 1 });
+    expect(d.problems).toEqual([]);
+    expect(d.downNotYet).toEqual([]);
+    expect(d.state.downWeeks).toEqual({});
   });
   it('dates archive copies', () => {
     expect(archiveAgeDays('20260918120000', '2026-10-25')).toBe(37);
