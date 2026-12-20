@@ -29,7 +29,7 @@ Post at news.ycombinator.com/submit. Weekday mornings US Eastern time tend to ge
 >
 > How it works:
 >
-> - Each answer cites quotes I read on the source's own page, with a link and the date it was checked. A weekly job re-downloads every page and flags any quote that changed or disappeared.
+> - Each answer cites quotes that were checked on the source's own page, with a link and the date. A weekly job looks for each quote again and flags any that changed or disappeared. Some sites refuse automated checks, so the results page also lists what it couldn't read: https://humearth.org/sources
 > - Any arithmetic is shown, and the build fails if a sum doesn't add up or a number on the page isn't in a quote.
 > - A company's own figure is labelled as the company's and never ranked against independent measurements.
 > - When nobody has published a number, the answer says so.
@@ -124,7 +124,7 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 >
 > "ChatGPT uses a bottle of water for every email." The study behind it estimated one 500 ml bottle per 10 to 50 answers, for GPT-3. Nobody has published an independent figure for today's models. The page has the quotes and links: https://humearth.org/q/bottle-of-water
 >
-> Every number on the site links to the page it came from, and each quote is re-checked weekly. It's self-funded, and no company is involved. You're welcome to use anything on it, and I'd be grateful to hear if you spot an error.
+> Every number on the site links to the page it came from, and a weekly script looks for each quote again on every page that lets it in. It's self-funded, and no company is involved. You're welcome to use anything on it, and I'd be grateful to hear if you spot an error.
 >
 > Kumar Ganduri
 > https://humearth.org/about
