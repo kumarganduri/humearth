@@ -26,6 +26,19 @@ test('/question has no serious accessibility problems, before and after a trip',
   await noSeriousViolations(page);
 });
 
+test('Your year of AI, the source check and the "send this question" box have no serious accessibility problems', async ({ page }) => {
+  await page.goto('/your-ai-year');
+  await expect(page.locator('#u-questionsPerDay')).toBeEnabled();
+  await noSeriousViolations(page);
+  await page.goto('/sources');
+  await page.locator('.fresh-pages summary').click();
+  await noSeriousViolations(page);
+  await page.goto('/');
+  await page.fill('#q', 'tiktok');
+  await expect(page.locator('#ask')).toBeVisible();
+  await noSeriousViolations(page);
+});
+
 test('How We Know shows every section, including year by year and the countries', async ({ page }) => {
   await page.goto('/how-we-know.html');
   for (const id of ['numbers', 'growth', 'countries', 'buildings', 'changes', 'privacy']) await expect(page.locator(`#${id}`)).toBeVisible();
@@ -45,7 +58,7 @@ test('/2030 has no serious accessibility problems', async ({ page }) => {
   await noSeriousViolations(page);
 });
 
-for (const path of ['/', '/today', '/q/flight', '/topics', '/earth', '/question', '/live', '/2030', '/daily', '/how-we-know.html']) {
+for (const path of ['/', '/today', '/q/flight', '/topics', '/earth', '/question', '/live', '/2030', '/daily', '/how-we-know.html', '/your-ai-year', '/sources']) {
   test(`${path}: the first Tab reaches "Skip to content", which moves focus to the main content`, async ({ page }) => {
     await page.goto(path);
     await page.keyboard.press('Tab');

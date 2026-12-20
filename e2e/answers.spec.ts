@@ -188,3 +188,29 @@ test('every day of the card cycle: Today has the day’s number and a card to pl
     await expect(page.locator('#card .choices button').first()).toBeVisible();
   }
 });
+
+test('a search that finds nothing offers to send the question, and sends only the text shown', async ({ page }) => {
+  const bodies: string[] = [];
+  await page.route('**/api/ask', async (route) => { bodies.push(route.request().postData() ?? ''); await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+  await page.goto('/');
+  await page.fill('#q', 'tiktok jo@example.com');
+  await expect(page.locator('#ask')).toBeVisible();
+  await expect(page.locator('#ask-text')).toHaveText('“tiktok”');
+  expect(bodies).toEqual([]); // nothing goes until the button is pressed
+  await page.locator('#ask-send').click();
+  await expect(page.locator('#ask-done')).toContainText('Sent.');
+  expect(bodies.map((b) => JSON.parse(b))).toEqual([{ text: 'tiktok' }]);
+  await expect(page.locator('#ask-send')).toBeDisabled();
+  await page.fill('#q', 'water');
+  await expect(page.locator('#ask')).toBeHidden();
+});
+
+test('when sending fails, it says so and offers GitHub instead', async ({ page }) => {
+  await page.route('**/api/ask', (route) => route.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false}' }));
+  await page.goto('/');
+  await page.fill('#q', 'quantum fridge');
+  await page.locator('#ask-send').click();
+  await expect(page.locator('#ask-done')).toContainText('Couldn’t send it just now');
+  await expect(page.locator('#ask-done a')).toHaveAttribute('href', /github\.com\/kumarganduri\/humearth\/issues\/new/);
+  await expect(page.locator('#ask-send')).toBeEnabled();
+});

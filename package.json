@@ -18,7 +18,8 @@
     "checklist": "tsx scripts/source-checklist.ts",
     "check:countries": "tsx scripts/check-countries.ts",
     "build:og": "tsx scripts/build-og.ts",
-    "check:quotes": "tsx scripts/check-quotes.ts"
+    "check:quotes": "tsx scripts/check-quotes.ts",
+    "asked": "tsx scripts/asked.ts"
   },
   "dependencies": {
     "d3-geo": "^3.1.1"

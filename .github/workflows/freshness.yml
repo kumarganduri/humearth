@@ -2,14 +2,16 @@ name: Freshness watch
 
 # Every Monday: re-download every page Hum quotes and check each quote is still there (npm run check:quotes).
 # Quotes that went missing or changed go in one "Freshness watch" issue; a page that is down goes in the issue
-# only after 3 weeks in a row (until then, in this run's summary). It never touches the site or blocks a deploy.
+# only after 3 weeks in a row (until then, in this run's summary). It never blocks a deploy. Every result is saved to
+# data/freshness.json and committed, and the site's /sources page is built from it (the next daily build deploys it:
+# a push made with this workflow's token doesn't start CI itself).
 on:
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # commits data/freshness.json, and nothing else
   issues: write
 
 concurrency:
@@ -29,6 +31,18 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Re-check every quote
-        run: npm run check:quotes -- --issue
+        run: npm run check:quotes -- --issue --write
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save the results for the site's /sources page
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git add data/freshness.json
+          if git diff --cached --quiet; then echo 'No change in the results'; exit 0; fi
+          git commit -m "data(freshness): weekly quote check $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1

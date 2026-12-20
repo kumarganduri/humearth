@@ -1,10 +1,11 @@
-// npm run check:quotes [-- --issue]
+// npm run check:quotes [-- --issue] [-- --write]
 // The freshness watch: downloads every page Hum quotes (HTML or PDF), checks each quote is still there, and
-// reports. With --issue (the weekly GitHub Action) it updates one "Freshness watch" issue and the run summary.
+// reports. With --issue (the weekly GitHub Action) it updates one "Freshness watch" issue and the run summary;
+// with --write it saves every result to data/freshness.json, which the site's /sources page is built from.
 // It never fails the build over a source: a changed page is news for a person, not a broken site.
 
-import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
-import { archiveAgeDays, ARCHIVE_MAX_DAYS, rawArchiveUrl, collectQuotes, decide, dropRunningHeaders, htmlText, issueBody, lacksArticle, looksBlocked, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
+import { appendFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { archiveAgeDays, ARCHIVE_MAX_DAYS, freshnessFile, rawArchiveUrl, collectQuotes, decide, dropRunningHeaders, htmlText, issueBody, lacksArticle, looksBlocked, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
 
 const UA = 'Mozilla/5.0 (compatible; HumFreshnessWatch/1.0; +https://humearth.org/how-we-know)';
 const TIMEOUT_MS = 45_000;
@@ -98,6 +99,10 @@ const d = decide(results, previous, today);
 console.log(`quotes: ${quotes.length} on ${urls.length} pages · found ${d.counts.found} · changed ${d.counts.changed} · missing ${d.counts.missing} · down ${d.counts.down}`);
 for (const r of [...d.problems, ...d.downNotYet]) console.log(`  ${r.status.padEnd(7)} ${r.where}\n          ${r.url}${r.note ? ` (${r.note})` : ''}`);
 
+if (process.argv.includes('--write')) {
+  writeFileSync('data/freshness.json', `${JSON.stringify(freshnessFile(results, today), null, 1)}\n`);
+  console.log('wrote data/freshness.json');
+}
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMarkdown(d, today));
 if (withIssue) {
   const body = issueBody(d, today);

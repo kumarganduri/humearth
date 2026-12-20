@@ -1,0 +1,63 @@
+// /your-ai-year: the page is prebuilt with an average user's year (src/present/year.ts); this wakes the sliders.
+//
+//   sliders / presets / a shared #q=..&p=..&v= link ──► yearResult (same engine) ──► card, breakdown, Share text
+//   the visitor's country (browser languages) ──► the home the card compares with, when Hum has one
+//
+// Nothing the visitor sets is sent anywhere: there is no request, and the shared link keeps it after the #.
+import './analytics';
+import './base.css';
+import './answers.css';
+import './year.css';
+import { bindShares } from './answers/share';
+import { homeFor, type LocalHome } from './answers/pure';
+import { breakdown, shareHash, shareText, usageFromHash, yearCardHtml, yearResult, YEAR_PATH, type YearCompare } from './present/year';
+import { formatNumber, esc } from './present/format';
+import type { Constants, Usage } from './footprint/types';
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
+
+function start() {
+  const raw = $('year-data')?.textContent;
+  if (!raw) return;
+  const { values, cmp } = JSON.parse(raw) as { values: Constants['values']; cmp: YearCompare };
+  const c = { values } as Constants;
+  const homes = $('homes-data')?.textContent;
+  const local = homes ? homeFor(JSON.parse(homes) as LocalHome[], navigator.languages ?? [navigator.language]) : null;
+  if (local) {
+    cmp.home = { label: local.label, kwh: local.kwh, basis: `${local.by}, ${local.year}` };
+    const src = $('y-home-src');
+    if (src) src.innerHTML = `${esc(local.label)} (${formatNumber(local.kwh)} kWh a year, ${esc(cmp.home.basis)})`;
+  }
+
+  const inputs = [...document.querySelectorAll<HTMLInputElement>('.year input[type=range]')];
+  const presets = [...document.querySelectorAll<HTMLButtonElement>('.year .preset')];
+  const share = $('y-share');
+  const read = (): Usage => Object.fromEntries(inputs.map((i) => [i.dataset.k!, Number(i.value)])) as unknown as Usage;
+  const update = () => {
+    const y = yearResult(read(), c);
+    for (const i of inputs) $(`v-${i.dataset.k}`)!.textContent = i.value;
+    $('y-card')!.innerHTML = yearCardHtml(y, cmp);
+    $('y-say')!.textContent = breakdown(y, c);
+    for (const b of presets) b.setAttribute('aria-pressed', String(Number(b.dataset.q) === y.usage.questionsPerDay && Number(b.dataset.p) === y.usage.picturesPerWeek && Number(b.dataset.v) === y.usage.videosPerWeek));
+    if (share) {
+      share.dataset.shareText = shareText(y);
+      share.dataset.shareUrl = `https://humearth.org${YEAR_PATH}${shareHash(y.usage)}`;
+      share.querySelector('.share-done')!.textContent = '';
+    }
+  };
+  const set = (u: Usage) => {
+    for (const i of inputs) i.value = String(u[i.dataset.k as keyof Usage]);
+    update();
+  };
+  for (const i of inputs) {
+    i.addEventListener('input', update);
+    i.disabled = false;
+  }
+  for (const b of presets) b.addEventListener('click', () => set({ questionsPerDay: Number(b.dataset.q), picturesPerWeek: Number(b.dataset.p), videosPerWeek: Number(b.dataset.v) }));
+  const shared = usageFromHash(location.hash);
+  if (shared) set(shared);
+  else update(); // the visitor's own country's home, where Hum has one
+  bindShares();
+}
+
+start();

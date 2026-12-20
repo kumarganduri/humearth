@@ -96,6 +96,12 @@
       "keys": "near living live neighbour neighbor neighbours local town county planning permission proposed planned build building nearby next door house home"
     },
     {
+      "href": "/your-ai-year",
+      "q": "Your year of AI: a calculator",
+      "sub": "Your own electricity, CO₂ and water for a year, from how much you use AI",
+      "keys": "calculator calculate footprint personal mine me my year yearly annual own usage habit habits estimate work out"
+    },
+    {
       "href": "/2030",
       "q": "2030: what could data centres’ CO₂ be?",
       "sub": "Mix the power sources and see the total change",
@@ -106,6 +112,12 @@
       "q": "Who makes Hum, and who pays for it?",
       "sub": "Made and paid for by Kumar Ganduri. No company funds it",
       "keys": "about site website behind made maker owner author funded funding funds money pays sponsor trust bias contact error hum"
+    },
+    {
+      "href": "/sources",
+      "q": "Every source, checked every week",
+      "sub": "Which quotes are still on their pages, and which need another look",
+      "keys": "source sources check checked checking fresh freshness quote quotes broken link links dead outdated stale verify verified trust"
     },
     {
       "href": "/how-we-know.html",

@@ -2,7 +2,7 @@
 // dist/og/<page>.png from the same data the site ships. Fonts are the site's own (woff2 decompressed to TTF
 // for the renderer); no system fonts, so the cards look the same on every machine.
 
-import { mkdirSync, readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
@@ -11,6 +11,7 @@ import { decompress } from 'wawoff2';
 import { cardSvg, OG_PAGES, OG_W, personalCardSvg, type OgData } from '../src/present/og';
 import { resultRange } from '../src/present/share-preview';
 import { answerCardSvg } from '../src/answers/og';
+import { yearCompare } from '../src/present/year';
 import type { AnswersSource } from '../src/answers/types';
 // @ts-expect-error: upng-js ships no types
 import UPNG from 'upng-js';
@@ -35,6 +36,8 @@ const d: OgData = {
   hubs: read('public/data/hubs.json'),
   grids: read('public/data/grids.json'),
   impacts: read('public/data/impacts.json'),
+  year: yearCompare(read<AnswersSource>('data/sources/answers.source.json')),
+  ...(existsSync('data/freshness.json') ? { freshness: read<{ checkedOn: string; counts: Record<string, number> }>('data/freshness.json') } : {}),
 };
 
 mkdirSync('dist/og', { recursive: true });

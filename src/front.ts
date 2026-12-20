@@ -6,6 +6,7 @@
 //   zoom ────── scroll from one question out to all data centres: circles drawn to true area, on one canvas
 //   claims ──── tap a claim, Hum's verdict stamps down
 //   lookup ──── the list is there before anyone types; it narrows as they type, and never ends at nothing
+//   ask ─────── when nothing matches, the visitor may send the question (shown exactly as it would be sent)
 //   old globe links (/?year=, /?s=) forward to /earth with everything after the path kept
 
 import './analytics';
@@ -14,7 +15,8 @@ import './answers.css';
 import './front.css';
 import { energy, esc } from './answers/render';
 import { homeFor, matches, timesFit, type LocalHome } from './answers/pure';
-import { findRow, FIND_SHOWN, FIND_START } from './answers/pages';
+import { findRow, FIND_SHOWN, FIND_START, REPO } from './answers/pages';
+import { cleanAsk } from './ask/clean';
 import type { AnswersFile, Findable } from './answers/types';
 import type { HubsFile } from './footprint/types';
 import type { CountriesFile } from './footprint/series-types';
@@ -236,6 +238,7 @@ function startLookup() {
   const input = $<HTMLInputElement>('q'), list = $('picks'), note = $('q-note');
   if (!input || !list || !note) return;
   let data: Data | null = null;
+  const ask = askBox();
   const load = () => (data ? Promise.resolve(data) : getJson<Data>('answers').then((d) => (data = d)));
   input.addEventListener('focus', () => void load().catch(() => {}), { once: true });
   // On a phone the box sits low on the first screen, so results would land out of sight: bring the box to the top.
@@ -246,6 +249,7 @@ function startLookup() {
     const v = input.value.trim();
     const d = await load().catch(() => null);
     if (!d || input.value.trim() !== v) return;
+    if (!v) ask.hide();
     const bySlug = new Map(d.answers.map((a) => [a.slug, a]));
     const start = FIND_START.map((s) => bySlug.get(s)).filter((a): a is Data['answers'][number] => !!a);
     if (!v) { list.innerHTML = start.slice(0, FIND_SHOWN).map(findRow).join(''); note.textContent = `${d.answers.length} checked answers. Some people start with these:`; return; }
@@ -253,11 +257,48 @@ function startLookup() {
     if (hits.length) {
       list.innerHTML = hits.slice(0, 5).map((h) => (h.href ? `<li><a href="${h.href}"><span class="q">${esc(h.q)}</span><span></span><span class="r">${esc(h.sub ?? '')}</span></a></li>` : findRow(bySlug.get(h.slug!)!))).join('');
       note.textContent = `${hits.length} ${hits.length === 1 ? 'answer' : 'answers'} for “${v}”.`;
+      ask.hide();
     } else {
       list.innerHTML = start.slice(0, FIND_SHOWN).map(findRow).join('');
       note.textContent = `Hum checks claims about the electricity, water and CO₂ of AI and data centres, so there’s nothing on “${v}” yet. People often start with these:`;
+      ask.offer(v);
     }
   });
+}
+
+/** "Send this question": nothing leaves the page until the visitor presses it, and only the text shown is sent. */
+function askBox() {
+  const box = $('ask'), quote = $('ask-text'), send = $<HTMLButtonElement>('ask-send'), done = $('ask-done');
+  const sent = new Set<string>();
+  let text = '';
+  if (box && quote && send && done) {
+    send.addEventListener('click', async () => {
+      if (!text || sent.has(text)) return;
+      send.disabled = true;
+      done.textContent = 'Sending…';
+      try {
+        const r = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) });
+        if (!r.ok) throw new Error(String(r.status));
+        sent.add(text);
+        done.textContent = 'Sent. Thank you: the questions people send decide what Hum checks next.';
+      } catch {
+        send.disabled = false;
+        done.innerHTML = `Couldn’t send it just now. You can <a href="${REPO}/issues/new" rel="noopener noreferrer">ask on GitHub</a> instead.`;
+      }
+    });
+  }
+  return {
+    offer(v: string) {
+      if (!box || !quote || !send || !done) return;
+      text = cleanAsk(v);
+      if (!text) return void (box.hidden = true);
+      quote.textContent = `“${text}”`;
+      send.disabled = sent.has(text);
+      done.textContent = sent.has(text) ? 'Sent. Thank you.' : '';
+      box.hidden = false;
+    },
+    hide() { if (box) box.hidden = true; },
+  };
 }
 
 if (typeof document !== 'undefined') {

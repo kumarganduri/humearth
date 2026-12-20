@@ -52,6 +52,7 @@ function valueRow(v: RangeValue): string {
 export function renderValues(c: Constants): string {
   return `
 <h2 id="numbers">The numbers</h2>
+<p>Every quote below is looked for again on its page every week: <a href="/sources">this week’s source check</a>.</p>
 <p>Nobody outside the AI companies can measure a single question exactly. So we start from what companies have published, add independent research, and always keep a low, middle and high estimate. Every number on the main page shows the whole range.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">What</th><th scope="col">Low</th><th scope="col"><abbr title="Middle">Mid</abbr></th><th scope="col">High</th><th scope="col" class="unit-col">Unit</th></tr></thead>
@@ -128,7 +129,8 @@ export function renderPrivacy(): string {
 <ul>
   <li>No accounts, no cookies, no ads, and no tracking across sites.</li>
   <li>We count visits with Cloudflare Web Analytics, run by Cloudflare, which already hosts this site. It sets no cookies and doesn't fingerprint you; it records the page, where you came from, your country and your kind of device, and only as totals. It is the one thing that loads from outside this site.</li>
-  <li>The calculator runs in your browser. We never see what you enter.</li>
+  <li>The calculators run in your browser. We never see what you enter. A shared “Your year of AI” link keeps your answers after the #, which browsers don't send to any server.</li>
+  <li>What you type in the search stays in your browser. Only if nothing matches, and you press “Send this question”, is that question sent to Hum: exactly the text shown to you, with emails, web addresses, @handles and long numbers taken out. We keep the text and the day for 90 days. Not your IP address, country, browser or anything else.</li>
   <li>Hum Daily keeps your answers and streak on your device only (in your browser's storage). Clear your site data and they're gone; nothing is sent to us.</li>
   <li>Hum's first version saved a "world" on your device; the current site removes it the next time you visit.</li>
 </ul>`;

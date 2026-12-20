@@ -204,3 +204,22 @@ export function summaryMarkdown(d: Decision, today: string): string {
   const line = (r: Result) => `- ${LABEL[r.status]}: \`${r.where}\` ${r.url}${r.note ? ` (${r.note})` : ''}`;
   return `## Freshness watch, ${today}\n\n${d.counts.found} found · ${d.counts.changed} changed · ${d.counts.missing} missing · ${d.counts.down} down\n\n${d.problems.length ? `### In the issue\n${d.problems.map(line).join('\n')}\n\n` : ''}${d.downNotYet.length ? `### Down this week (not yet ${DOWN_WEEKS} weeks)\n${d.downNotYet.map(line).join('\n')}\n` : ''}`;
 }
+
+/** data/freshness.json: this week's result for every quote, for the site's /sources page (the weekly Action
+ *  commits it). No quote text: that stays in data/sources, so the two can't disagree. */
+export interface FreshnessFile {
+  checkedOn: string;
+  counts: Record<Status, number>;
+  results: { where: string; url: string; status: Status; note?: string }[];
+}
+export function freshnessFile(results: Result[], today: string): FreshnessFile {
+  const counts: Record<Status, number> = { found: 0, changed: 0, missing: 0, down: 0 };
+  for (const r of results) counts[r.status]++;
+  return {
+    checkedOn: today,
+    counts,
+    results: results
+      .map((r) => ({ where: r.where, url: r.url, status: r.status, ...(r.note ? { note: r.note } : {}) }))
+      .sort((a, b) => (a.where < b.where ? -1 : a.where > b.where ? 1 : a.url < b.url ? -1 : 1)),
+  };
+}

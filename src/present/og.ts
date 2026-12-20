@@ -13,17 +13,22 @@ import { esc, formatMt, formatNumber } from './format';
 import { resultRange } from './share-preview';
 import { passedFor } from './earth';
 import type { HeroData } from './hero';
+import { energyOf, yearResult, type YearCompare } from './year';
 
 export const OG_W = 1200;
 export const OG_H = 630;
-export type OgPage = 'home' | 'question' | 'live' | '2030' | 'how' | 'daily';
-export const OG_PAGES: OgPage[] = ['home', 'question', 'live', '2030', 'how', 'daily'];
+export type OgPage = 'home' | 'question' | 'live' | '2030' | 'how' | 'daily' | 'year' | 'sources';
+export const OG_PAGES: OgPage[] = ['home', 'question', 'live', '2030', 'how', 'daily', 'year', 'sources'];
 
 export interface OgData extends HeroData {
   world: FeatureCollection<Geometry, { name: string }>;
   impacts?: ImpactsFile;
   hubs: HubsFile;
   grids: GridsFile;
+  /** Your year of AI's yardsticks (from answers.source.json), for its card. */
+  year?: YearCompare;
+  /** The weekly source check's counts (data/freshness.json), for /sources' card. */
+  freshness?: { checkedOn: string; counts: Record<string, number> };
 }
 
 export interface CardText {
@@ -69,6 +74,24 @@ export function cardText(page: OgPage, d: OgData): CardText {
         headline: ["It's 2030. You decide", 'where data centres', 'get their power.'],
         figure: `${formatNumber(base.baseTWh)} TWh a year`,
         caption: 'The IEA forecast. Now choose the grids and see the CO2.',
+      };
+    }
+    case 'year': {
+      if (!d.year) return { headline: ['Your year of AI.'], figure: 'Electricity, CO2, water', caption: 'Set the sliders. Every number sourced.' };
+      const e = energyOf(yearResult({ questionsPerDay: d.year.typicalPerDay, picturesPerWeek: 0, videosPerWeek: 0 }, c).wh);
+      return {
+        headline: ['Your year of AI:', 'electricity, CO2', 'and water.'],
+        figure: `${formatNumber(e.r.mid)} ${e.unit} a year`,
+        caption: `An average ChatGPT user, about ${d.year.typicalPerDay} questions a day. And you?`,
+      };
+    }
+    case 'sources': {
+      const f = d.freshness;
+      const total = f ? Object.values(f.counts).reduce((a, b) => a + b, 0) : 0;
+      return {
+        headline: ['Every source,', 'checked every week.'],
+        figure: f ? `${formatNumber(f.counts.found ?? 0)} of ${formatNumber(total)} quotes found` : 'Every quote re-read',
+        caption: f ? `Word for word on their pages, ${f.checkedOn}` : 'Each quote looked for on its own page',
       };
     }
     case 'daily':

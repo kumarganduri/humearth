@@ -19,12 +19,12 @@ export function navHtml(current?: string): string {
   return `<header class="nav"><a class="wordmark" href="/" aria-label="Hum home">Hum</a><nav aria-label="Main" class="nav-links">${links}</nav></header>`;
 }
 
-export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/about">Who makes Hum</a><span class="foot-tools">Tools: <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
+export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/sources">Source check</a><a href="/about">Who makes Hum</a><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
 
 const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-latin-400-normal', 'atkinson-hyperlegible-next-latin-700-normal', 'atkinson-hyperlegible-mono-latin-600-normal']
   .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`).join('\n    ');
 
-interface Shell { title: string; description: string; path: string; ogImage: string; ogAlt: string; body: string; nav?: string; /** schema.org data for search engines */ ld?: object; noindex?: boolean }
+interface Shell { title: string; description: string; path: string; ogImage: string; ogAlt: string; body: string; nav?: string; /** schema.org data for search engines */ ld?: object; noindex?: boolean; /** the page's script entry (default: the answer pages' Share button) */ script?: string }
 
 /** A full document for a generated page. The script entry brings in the shared CSS and the share button. */
 export function pageShell(p: Shell): string {
@@ -59,7 +59,7 @@ export function pageShell(p: Shell): string {
 ${p.body}
     </main>
     ${FOOTER_HTML}
-    <script type="module" src="/src/answer-page.ts"></script>
+    <script type="module" src="${p.script ?? '/src/answer-page.ts'}"></script>
   </body>
 </html>
 `;
@@ -126,7 +126,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/near-a-data-centre'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -164,7 +164,7 @@ export function aboutBody(src: AnswersSource): string {
 <li>Every number comes from a quote read on the source’s own page, with a link and the date it was checked.</li>
 <li>When Hum does a sum, the sum is shown, and the site won’t build if it doesn’t add up.</li>
 <li>A company’s own figure is labelled as the company’s, and is never ranked against independent measurements.</li>
-<li>Every week, each quote is checked again on its page. If one has changed or gone, it is reviewed.</li>
+<li>Every week, each quote is checked again on its page. If one has changed or gone, it is reviewed. <a href="/sources">This week’s check</a>.</li>
 <li>When nobody has published a number, Hum says so.</li>
 </ul>
 <p>There are ${src.answers.length} reviewed answers so far. <a href="/how-we-know.html">How we know</a> has the full method and every source.</p>
@@ -180,8 +180,10 @@ export function searchPages(places: string[]): Findable[] {
   return [
     { href: '/earth', q: 'The Earth: data centres next to countries and cities', sub: 'How the world’s data centres compare with a country’s electricity use, and where the biggest hubs are', keys: `country countries map globe city cities hub hubs where ${places.join(' ')}` },
     { href: '/near-a-data-centre', q: 'Living near a data centre', sub: 'Noise, water, your bill, power plants, jobs and heat, with every source', keys: 'near living live neighbour neighbor neighbours local town county planning permission proposed planned build building nearby next door house home' },
+    { href: '/your-ai-year', q: 'Your year of AI: a calculator', sub: 'Your own electricity, CO₂ and water for a year, from how much you use AI', keys: 'calculator calculate footprint personal mine me my year yearly annual own usage habit habits estimate work out' },
     { href: '/2030', q: '2030: what could data centres’ CO₂ be?', sub: 'Mix the power sources and see the total change', keys: 'future forecast forecasts prediction projection scenario 2035' },
     { href: '/about', q: 'Who makes Hum, and who pays for it?', sub: 'Made and paid for by Kumar Ganduri. No company funds it', keys: 'about site website behind made maker owner author funded funding funds money pays sponsor trust bias contact error hum' },
+    { href: '/sources', q: 'Every source, checked every week', sub: 'Which quotes are still on their pages, and which need another look', keys: 'source sources check checked checking fresh freshness quote quotes broken link links dead outdated stale verify verified trust' },
     { href: '/how-we-know.html', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
   ];
 }
@@ -246,6 +248,7 @@ export function homeBody(src: AnswersSource): string {
     <p class="fd-job">People say a lot about AI’s electricity, water and CO₂. Hum checks it, and shows every source.</p>
     <div class="find">
       <div class="js-only" role="search"><label for="q">Heard a claim? Look it up</label><input id="q" type="search" autocomplete="off" placeholder="e.g. water, Ireland, my electricity bill" aria-controls="picks" aria-describedby="q-note" /></div>
+      <div class="ask-box js-only" id="ask" hidden><p>Nothing on this yet. Want Hum to check it? Hum keeps only this text and the day, for 90 days. Not your name, IP address or anything about your device.</p><blockquote id="ask-text"></blockquote><p><button type="button" class="btn" id="ask-send">Send this question</button> <span class="muted" id="ask-done" aria-live="polite"></span></p></div>
       <p class="note muted" id="q-note">${src.answers.length} checked answers. Some people start with these:</p>
       <ul class="picks" id="picks">${FIND_START.slice(0, FIND_SHOWN).map((s) => findRow(bySlug.get(s)!)).join('')}</ul>
       <p class="near-link"><a href="/near-a-data-centre">Live near a data centre? Start here <span aria-hidden="true">→</span></a></p>
@@ -282,7 +285,7 @@ export function homeBody(src: AnswersSource): string {
   <p class="eyebrow">The takeaway</p>
   <h2 id="take-h">Three things to remember</h2>
   <div class="take" id="take">
-    <div><p class="who">You</p><div><p class="big">One question is tiny.</p><p class="src">${esc(one.share)}</p></div></div>
+    <div><p class="who">You</p><div><p class="big">One question is tiny.</p><p class="src">${esc(one.share)}</p><p class="src"><a href="/your-ai-year">Work out your own year of AI →</a></p></div></div>
     <div><p class="who">Everyone</p><div><p class="big">All of it together is a country.</p><p class="src">${esc(world.share)}</p></div></div>
     <div><p class="who">The claims</p><div><p class="big">Most claims Hum has checked are false or only partly true.</p><p class="src">Of ${stamped.length} checked claims: ${n('NO')} false, ${n('PARTLY')} partly true, ${n('YES')} true, and for ${n('NOBODY KNOWS')} nobody knows yet.</p></div></div>
   </div>

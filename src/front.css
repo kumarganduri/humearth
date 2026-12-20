@@ -120,3 +120,8 @@
 .front-door .shelves { margin-top: 8px; }
 .front-door .shelves a { color: var(--color-text); }
 .front-door .status { margin-top: 24px !important; }
+
+/* "Send this question" under a search that found nothing: the exact text, then one button. */
+.ask-box { margin: 10px 0; padding: 14px 16px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); display: grid; gap: 10px; font-size: .95rem; }
+.ask-box[hidden] { display: none; }
+.ask-box blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--color-data-centres); font-weight: 700; overflow-wrap: anywhere; }

@@ -5,9 +5,9 @@ export function bindShares(root: ParentNode = document) {
   for (const box of root.querySelectorAll<HTMLElement>('.share[data-share-text]')) {
     if (box.dataset.bound) continue;
     box.dataset.bound = '1';
-    const text = box.dataset.shareText!, url = box.dataset.shareUrl!;
     const done = box.querySelector<HTMLElement>('.share-done')!;
     box.querySelector('button')!.addEventListener('click', async () => {
+      const text = box.dataset.shareText!, url = box.dataset.shareUrl!; // read now: a page may update them (Your year)
       try {
         // Where the phone can share a picture, send the answer's card with the link; else text and link.
         const image = box.dataset.shareImage;
@@ -24,7 +24,8 @@ export function bindShares(root: ParentNode = document) {
         done.textContent = 'Copied. Paste it anywhere.';
       } catch {
         let ta = box.querySelector('textarea');
-        if (!ta) { ta = document.createElement('textarea'); ta.readOnly = true; ta.setAttribute('aria-label', 'Text to share'); ta.value = `${text} ${url}`; box.append(ta); }
+        if (!ta) { ta = document.createElement('textarea'); ta.readOnly = true; ta.setAttribute('aria-label', 'Text to share'); box.append(ta); }
+        ta.value = `${text} ${url}`;
         ta.focus(); ta.select();
         done.textContent = 'Selected. Copy it from here.';
       }

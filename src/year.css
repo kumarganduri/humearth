@@ -1,0 +1,22 @@
+/* /your-ai-year (DESIGN.md: the calculator is a tool to operate). Every result is Hum's sum, so its middle figure
+   is dotted-underlined; the range sits under it, never a lone number. */
+
+.year .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.year .preset[aria-pressed="true"] { border-color: var(--color-data-centres); color: var(--color-data-centres); }
+.year .ctrls { display: grid; gap: 18px; }
+.year .ctrl label { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+.year .ctrl label .num { color: var(--color-data-centres); }
+.year .ctrl input { width: 100%; accent-color: var(--color-data-centres); height: 44px; margin: 0; }
+.year .ctrl input:disabled { opacity: .45; }
+
+.y-card { background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--rounded-md); padding: 20px; display: grid; gap: 16px; }
+.y-who { color: var(--color-text-muted); font-size: .95rem; }
+.y-line { display: grid; gap: 2px; border-top: 1px solid var(--color-rule); padding-top: 12px; }
+.y-line .k { font-weight: 700; font-size: .95rem; }
+.y-line .val { font-size: 1rem; }
+.y-line .mid { font-size: 1.9rem; line-height: 1.15; }
+.y-line .rng { font: 400 .875rem/1.3 var(--num); color: var(--color-text-muted); }
+.y-line .cmp { margin-top: 4px !important; }
+.year .say { color: var(--color-text-muted); }
+.year .share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.year .share textarea { width: 100%; min-height: 6em; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-rule); border-radius: var(--rounded-md); padding: 10px; font: inherit; }

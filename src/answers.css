@@ -162,3 +162,20 @@ ul.plain { margin: 0; padding-left: 20px; }
 /* Today: the card's box is reserved before the script fills it, so nothing moves (CLS). */
 .today .card { min-height: 370px; }
 @media (max-width: 380px) { .today .card { min-height: 560px; } }
+
+/* /sources: every quote, checked every week. Status is always a word and an icon, never colour alone. */
+.fs { display: inline-flex; align-items: center; gap: 6px; font: 600 .75rem/1 var(--num); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: var(--rounded-sm); border: 1.5px solid var(--color-text-muted); color: var(--color-text-muted); white-space: nowrap; }
+.fs-found { border-color: var(--color-success); color: var(--color-success); }
+.fs-missing { border-color: var(--color-warning); color: var(--color-warning); }
+.fs-changed { border-color: var(--color-ai); color: var(--color-ai); }
+.fresh-sum { display: grid; gap: 10px; margin: 0; }
+.fresh-sum div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.fresh-sum dt, .fresh-sum dd { margin: 0; }
+.fresh-sum .num { font-size: 1.25rem; font-weight: 600; }
+.fresh-list { list-style: none; margin: 0; padding: 0; }
+.fresh-list li { border-top: 1px solid var(--color-rule); padding: 12px 0; display: grid; gap: 6px; justify-items: start; }
+.fresh-list blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--color-rule); color: var(--color-text-muted); font-size: .95rem; }
+.fresh-list .used { font-size: .875rem; color: var(--color-text-muted); }
+.fresh-list .used a { color: var(--color-text-muted); }
+.sources-page details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+@media (max-width: 520px) { .fresh-sum div { grid-template-columns: 1fr; gap: 2px; } }

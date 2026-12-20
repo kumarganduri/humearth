@@ -13,7 +13,12 @@ import { livePageHtml } from '../src/present/live';
 import { simPageHtml } from '../src/present/sim';
 import { extractInlineStyles } from '../src/present/inline-styles';
 import { validateAnswersSource } from '../src/answers/schema';
-import { answerPages, answersFile, FOOTER_HTML, homeBody, sitemapXml, todayBody } from '../src/answers/pages';
+import { answerPages, answersFile, FOOTER_HTML, homeBody, pageShell, sitemapXml, todayBody } from '../src/answers/pages';
+import { homesData } from '../src/answers/render';
+import { YEAR_PATH, yearCompare, yearPageHtml } from '../src/present/year';
+import { quoteRows, sourcesBody } from '../src/how/sources';
+import type { FreshnessFile } from './lib/freshness';
+import { readdirSync } from 'node:fs';
 import { dayNumber } from '../src/answers/pure';
 import { buildPool, dayNumber as dailyDay, questionFor } from '../src/daily/pool';
 import { cardHtml as dailyCardHtml } from '../src/daily/view';
@@ -145,6 +150,18 @@ try {
   // Generated pages are rebuilt from scratch, so a removed answer can't leave an old page behind.
   for (const dir of ['q', 'topics']) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); }
   for (const [file, body] of Object.entries(pages)) writeFileSync(file, body);
+  // Every source, checked every week: the weekly check's results (data/freshness.json) joined with the source files.
+  const sourceFiles = Object.fromEntries(readdirSync('data/sources').filter((f) => f.endsWith('.source.json')).map((f) => [f.replace('.source.json', ''), JSON.parse(readFileSync(`data/sources/${f}`, 'utf8'))]));
+  const fresh = readJson<FreshnessFile>('data/freshness.json');
+  writeFileSync('sources.html', pageShell({
+    title: 'Every source, checked every week · Hum', description: 'Every number on Hum comes from a quote on its source’s own page. Every week each page is downloaded again and each quote looked for. Here is what the check found.',
+    path: '/sources', ogImage: '/og/sources.png', ogAlt: 'Hum: every source, checked every week.', body: sourcesBody(quoteRows(sourceFiles, fresh), fresh),
+  }));
+  // Your year of AI: the calculator, prebuilt with an average user's year (the same engine as /earth's "Your part").
+  writeFileSync('your-ai-year.html', pageShell({
+    title: 'Your year of AI · Hum', description: 'How much electricity, CO₂ and water does your own AI use add up to in a year? Set the sliders; every figure is a range with its sources.',
+    path: YEAR_PATH, ogImage: '/og/year.png', ogAlt: 'Hum: your year of AI, in electricity, CO₂ and water.', body: yearPageHtml(readJson<Constants>(OUT)!, yearCompare(src), homesData(src)), script: '/src/year.ts',
+  }));
   writeFileSync('public/sitemap.xml', sitemapXml(src));
   console.log(`wrote ${Object.keys(pages).length} answer and topic pages (${src.answers.length} answers)`);
   for (const [file, body] of [
