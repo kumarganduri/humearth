@@ -1,12 +1,15 @@
 # Hum: launch drafts
 
-Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country), and again the same day for the six local answers (Loudoun County, Phoenix, Querétaro, and bills in Ireland, Great Britain and Georgia). Every figure below is taken from a live answer on humearth.org; if you change a number, check it against that answer first.
+Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country), and again the same day for the six local answers (Loudoun County, Phoenix, Querétaro, and bills in Ireland, Great Britain and Georgia). Refreshed 2026-12-20 for the calculator (Your year of AI), the weekly source check page and the question box. Every figure below is taken from a live answer or the calculator on humearth.org; if you change a number, check it against that page first.
 
 **Before posting anywhere**
 
 - Post one place at a time, a few days apart, and stay online for two or three hours afterwards to answer comments. A post with no replies from its author dies quickly.
 - Read each community's rules on the day you post. Rules on self-promotion change, and I have not checked them.
 - Lead with one answer, not the whole site. In every test round, the bottle-of-water answer was the one people said they would share. For general communities, the front page itself now works as the hook: in the last simulated round, all 20 visitors understood it in ten seconds, and the live counter was what they mentioned most.
+- The calculator is a second possible lead for communities about AI tools (draft 2d). It hasn't been through a test round with visitors, so I can't say how it compares with the bottle-of-water answer.
+- The question box saves questions only once its storage is set up in Cloudflare. Until then it offers GitHub instead. Lines that mention it are marked **[once the question box is on]**; leave them out before that.
+- The source check page gets its first saved results after the next weekly run. Look at https://humearth.org/sources before you post a link to it.
 - One decision is yours: whether to say Hum was built with an AI coding assistant. People on Hacker News often ask. I recommend saying so plainly; the sentence is marked **[optional]** below.
 
 ---
@@ -42,6 +45,10 @@ Post at news.ycombinator.com/submit. Weekday mornings US Eastern time tend to ge
 >
 > The front page opens on the night globe with a counter of the electricity data centres have used since you arrived, then lets you tap common claims to see Hum's verdict. If your browser is set to the UK, Ireland, Germany, France, Spain, India, Canada or Brazil, comparisons use a typical home in your country, from that country's own statistics.
 >
+> There's also a calculator for your own year: set how many questions, pictures and short videos you ask for, and it gives a year's electricity, CO₂ and water, each as a range from the lowest to the highest published estimate. An average ChatGPT user (about 4 questions a day) comes to about 495 Wh a year, around 26 phone charges, in a range from 349 to 2,708 Wh. At 50 questions a day it's about 6.19 kWh, around 5.2 hours of electricity for a US home. One short AI video uses about as much electricity as 260 questions. https://humearth.org/your-ai-year
+>
+> **[once the question box is on]** If you search for something Hum hasn't checked, you can send the question. Hum keeps only the text and the day, for 90 days.
+>
 > There are 55 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth
 >
 > **[optional]** I built it with heavy use of an AI coding assistant, which is part of why I wanted the numbers checked by the build and not by trust.
@@ -66,7 +73,7 @@ Pick the subreddit that matches the answer you lead with. Check each one's rules
 >
 > I wrote this up with the quotes and links here: https://humearth.org/q/bottle-of-water
 >
-> It's part of a small site I made that does the same for other claims (10x a Google search, should you stop using it, please and thank you). I made it myself and no company funds it. Happy to be corrected if I've read a source wrong.
+> It's part of a small site I made that does the same for other claims (10x a Google search, should you stop using it, please and thank you), and has a calculator for a year of your own use: https://humearth.org/your-ai-year. I made it myself and no company funds it. Happy to be corrected if I've read a source wrong.
 
 ### 2b. For a community about energy or climate
 
@@ -102,7 +109,33 @@ Pick the subreddit that matches the answer you lead with. Check each one's rules
 >
 > https://humearth.org
 >
+> There's also a calculator that adds up a year of your own AI use: https://humearth.org/your-ai-year
+>
 > I made it; no ads and no sign-up.
+
+### 2d. For a community about ChatGPT or AI tools, leading with the calculator
+
+Use this or 2a in one community, not both.
+
+**Title**
+
+> What a year of ChatGPT adds up to in electricity, CO₂ and water: a calculator with sources
+
+**Body**
+
+> I made a calculator that adds up a year of AI use from the published figures.
+>
+> For an average ChatGPT user (about 4 questions a day, from OpenAI's usage paper), a year comes to:
+>
+> - Electricity: about 495 Wh, around 26 phone charges.
+> - CO₂: about 234 g, about the same as flying 0.95 km on a domestic flight.
+> - Water: about 1.26 litres, counting the water power plants use.
+>
+> Each is the middle of a range, because the published figures differ a lot: electricity runs from 349 to 2,708 Wh. At 50 questions a day it's about 6.19 kWh, around 5.2 hours of electricity for a US home. Video changes the picture most: one short AI video uses about as much electricity as 260 questions.
+>
+> Set your own numbers here: https://humearth.org/your-ai-year
+>
+> It leaves out training the models, making the chips and building the data centres, and says so on the page. Your answers stay on the page unless you share the link. I made it myself and no company funds it.
 
 ---
 
@@ -124,7 +157,9 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 >
 > "ChatGPT uses a bottle of water for every email." The study behind it estimated one 500 ml bottle per 10 to 50 answers, for GPT-3. Nobody has published an independent figure for today's models. The page has the quotes and links: https://humearth.org/q/bottle-of-water
 >
-> Every number on the site links to the page it came from, and a weekly script looks for each quote again on every page that lets it in. It's self-funded, and no company is involved. You're welcome to use anything on it, and I'd be grateful to hear if you spot an error.
+> Every number on the site links to the page it came from, and a weekly script looks for each quote again on every page that lets it in, with the results public at https://humearth.org/sources. It's self-funded, and no company is involved. You're welcome to use anything on it, and I'd be grateful to hear if you spot an error.
+>
+> **[for teachers]** There's also a calculator a class can use to add up a year of their own AI use, with every figure shown as a range: https://humearth.org/your-ai-year
 >
 > Kumar Ganduri
 > https://humearth.org/about
@@ -141,6 +176,7 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 
 - Tell me which post went up and when. I'll read the Cloudflare Web Analytics numbers with you a few days later: visits, which pages people landed on, and where they came from.
 - Send me any correction someone raises. A fixed error, acknowledged in the open, is the best thing that can happen in a launch thread.
+- **[once the question box is on]** I'll also list the questions visitors sent, so we can see what people looked for and didn't find.
 
 ---
 
