@@ -13,7 +13,8 @@
         "/2030.html",
         "/daily.html",
         "/your-ai-year.html",
-        "/sources.html"
+        "/sources.html",
+        "/convert.html"
       ],
       "numberOfRuns": 3,
       "settings": {

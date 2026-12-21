@@ -262,6 +262,18 @@ function startLookup() {
     if (matchMedia('(max-width: 760px)').matches) input.scrollIntoView({ block: 'start' });
   };
   addEventListener('hashchange', fromLink);
+  // "/" jumps to the box, as on many sites (not while typing somewhere else).
+  addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement | null;
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
+    e.preventDefault();
+    input.focus();
+  });
+  // "A random answer": any one of them. With scripts off the link goes to the list of topics.
+  $('lucky')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    void load().then((d) => { location.href = `/q/${d.answers[Math.floor(Math.random() * d.answers.length)]!.slug}`; }).catch(() => { location.href = '/topics'; });
+  });
   input.addEventListener('input', async () => {
     const v = input.value.trim();
     keepLink(v);

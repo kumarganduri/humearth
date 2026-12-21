@@ -18,6 +18,16 @@ if (line && homes) {
   }
 }
 
+// "Copy the code" under "Put this on your site".
+for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+  b.addEventListener('click', async () => {
+    const from = document.getElementById(b.dataset.copy!), done = document.getElementById('embed-done');
+    if (!from || !done) return;
+    try { await navigator.clipboard.writeText(from.textContent ?? ''); done.textContent = 'Copied.'; }
+    catch { getSelection()?.selectAllChildren(from); done.textContent = 'Selected. Copy it from here.'; }
+  });
+}
+
 // On paper the folds (sources, sums, what nobody knows) are open: a closed <details> prints empty whatever the CSS says.
 let openedForPrint: HTMLDetailsElement[] = [];
 addEventListener('beforeprint', () => {

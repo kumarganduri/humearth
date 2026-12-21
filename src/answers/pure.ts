@@ -17,7 +17,7 @@ export function todaySlug(d: { deck: string[]; today?: string[] }, day: number):
 }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/center/g, 'centre'); // US spelling finds UK text
-const STOP = new Set('a an the is are do does did i my me of to in on for and or it its be can how what why will with by from than that this ai use uses using really much one any about there who'.split(' '));
+const STOP = new Set('a an the is are do does did i my me of to in on for and or it its be can how what why will with by from than that this ai use uses using really much one any about there who mean meaning'.split(' '));
 const stem = (w: string) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
 const tokens = (s: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 1).map(stem);
 
@@ -34,7 +34,9 @@ export function matches<T extends Findable>(q: string, items: T[]): T[] {
   if (!words.length) return exact.slice(0, 6);
   const hay = items.map((a) => new Set(tokens(`${a.q} ${a.cat ?? ''} ${a.keys ?? ''}`)));
   const has = (set: Set<string>, w: string) => set.has(w) || (w.length >= 4 && [...set].some((t) => t.startsWith(w)));
-  const weight = new Map(words.map((w) => [w, Math.log((items.length + 1) / (Math.max(1, hay.filter((h) => has(h, w)).length) + 1))])); // a word found nowhere weighs as much as the rarest found word
+  // How rare a word is, is counted among the answers only, so adding pages (the glossary) can't make an answer's own word look common.
+  const pool = items.some((a) => a.slug) ? hay.filter((_, i) => items[i]!.slug) : hay;
+  const weight = new Map(words.map((w) => [w, Math.log((pool.length + 1) / (Math.max(1, pool.filter((h) => has(h, w)).length) + 1))])); // a word found nowhere weighs as much as the rarest found word
   const total = words.reduce((n, w) => n + weight.get(w)!, 0);
   return items
     .map((a, i) => {
@@ -42,7 +44,7 @@ export function matches<T extends Findable>(q: string, items: T[]): T[] {
       return { a, s: words.reduce((n, w) => n + (has(hay[i]!, w) ? weight.get(w)! : 0), 0), t: words.filter((w) => has(title, w)).length };
     })
     .filter((x) => x.s > 0 && x.s >= total / 2)
-    .sort((x, y) => y.s - x.s || y.t - x.t) // on a tie, the answer whose question names the words comes first
+    .sort((x, y) => y.s - x.s || Number(!!y.a.slug) - Number(!!x.a.slug) || y.t - x.t) // on a tie, answers come before the site's pages, and the answer whose question names the words comes first
     .map((x) => x.a)
     .filter((a) => !exact.includes(a))
     .reduce((out, a) => [...out, a], exact)
@@ -92,4 +94,40 @@ export function searchFromHash(hash: string): string {
   } catch {
     return '';
   }
+}
+
+/* ---------- the quiz ---------- */
+
+/** How many questions one round of /quiz deals. */
+export const QUIZ_SIZE = 10;
+const QUIZ_SEEDS = 1e6;
+
+/** A round's questions: `n` slugs from the deck, shuffled by the seed, so a shared seed deals the same round. */
+export function quizPick(deck: string[], seed: number, n = QUIZ_SIZE): string[] {
+  let s = (Math.floor(seed) >>> 0) || 1;
+  const rnd = () => { // mulberry32
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const out = [...deck];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out.slice(0, n);
+}
+
+/** What the quiz deals from: the everyday cards when there is such a list, else the whole deck. */
+export const quizPool = (d: { deck: string[]; today?: string[] }) => (d.today?.length ? d.today : d.deck);
+
+/** A new round's seed from a random number in [0, 1). */
+export const quizSeed = (random: number) => 1 + Math.floor(random * (QUIZ_SEEDS - 1));
+/** The round in a link: "/quiz#set=4821". After the #, so it is never sent to a server. */
+export const quizHash = (seed: number) => `#set=${seed}`;
+export function quizSeedFromHash(hash: string): number | null {
+  const m = /^#set=(\d{1,6})$/.exec(hash);
+  return m && Number(m[1]) > 0 ? Number(m[1]) : null;
 }

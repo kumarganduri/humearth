@@ -20,3 +20,10 @@
 .year .say { color: var(--color-text-muted); }
 .year .share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .year .share textarea { width: 100%; min-height: 6em; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-rule); border-radius: var(--rounded-md); padding: 10px; font: inherit; }
+
+/* /convert: the same card, fed by a number and a unit. */
+.cv-in { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+.cv-in label { display: block; font-weight: 700; margin-bottom: 6px; }
+.cv-in input, .cv-in select { width: 100%; min-height: 48px; padding: 8px 12px; background: var(--color-surface); color: var(--color-text); border: 1px solid #5C6573; border-radius: var(--rounded-md); font: 600 1.125rem/1.2 var(--num); }
+.cv-in input:disabled, .cv-in select:disabled { opacity: .45; }
+.convert .y-line .mid { font-size: 1.6rem; }

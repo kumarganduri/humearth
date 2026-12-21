@@ -169,6 +169,19 @@ ul.plain { margin: 0; padding-left: 20px; }
 .teach-key summary::after { content: "+"; margin-left: auto; font-family: var(--num); color: var(--color-text-muted); }
 .teach-key[open] summary::after { content: "–"; }
 .teach-key > div { padding-bottom: var(--space-md); display: flex; flex-direction: column; gap: 10px; }
+/* /glossary */
+.gloss { margin: 0; display: flex; flex-direction: column; }
+.gloss > div { border-top: 1px solid var(--color-rule); padding: 14px 0; scroll-margin-top: 80px; }
+.gloss > div:target { border-top-color: var(--color-data-centres); }
+.gloss dt { font-weight: 700; font-size: 1.0625rem; }
+.gloss dd { margin: 4px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.gloss .see { color: var(--color-text-muted); font-size: .9rem; }
+.facts { display: flex; flex-direction: column; gap: 10px; }
+/* "Put this on your site" */
+.embed { margin: 0; padding: 12px; background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--rounded-md); font: 400 .8125rem/1.5 var(--num); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* /quiz */
+.quiz-end { display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-md); }
+.quiz-end .share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 @media print {
   .nav, .foot, .share, .cardnav, .search, .skip-link, .no-print { display: none !important; }
   .teach-key:not([open]) { display: none; }

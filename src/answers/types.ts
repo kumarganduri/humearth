@@ -176,6 +176,17 @@ export interface AnswersSource {
   launch: string;
   /** Things Hum got wrong and fixed, shown on /corrections (and on the answer, when it names one). */
   corrections?: Correction[];
+  /** Words and units in plain words, shown on /glossary and found by search. */
+  glossary?: GlossaryTerm[];
+}
+
+/** One glossary entry: the word, what it means in plain words, and the answers that use it. */
+export interface GlossaryTerm {
+  /** The anchor on /glossary (#pue). */
+  id: string;
+  term: string;
+  plain: string;
+  see?: string[];
 }
 
 /** One correction: the day it was fixed, what was wrong and what the site says now, and where it was. */

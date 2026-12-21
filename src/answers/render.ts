@@ -146,6 +146,12 @@ export function citeText(a: Answer, sources: Record<string, AnswerSource>): stri
   return `${first.publisher}, as quoted in Hum, “${a.q}”, ${SITE}${answerUrl(a.slug)} (quote checked ${dateWords(first.retrieved)}).`;
 }
 
+/** HTML that shows an answer's card on another site: a picture and a link, nothing that runs. */
+export function embedCode(a: Pick<Answer, 'slug' | 'q' | 'result' | 'stamp'>): string {
+  const alt = `${a.q} ${a.stamp ? `Hum’s verdict: ${a.stamp}. ` : ''}${a.result}.`;
+  return `<a href="${SITE}${answerUrl(a.slug)}"><img src="${SITE}/og/q/${a.slug}.png" alt="${esc(alt)}" width="600" height="315"></a>`;
+}
+
 /* ---------- share ---------- */
 
 /** An answer's share card (question, verdict, one-line answer), the same image link previews use. */
@@ -232,6 +238,7 @@ ${a.why ? `<details><summary>Why the claim misleads</summary><div><p>${esc(a.why
 <details><summary>What nobody knows yet</summary><div><ul class="plain">${a.dontknow.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
 <details><summary>Sources (${a.cites.length})</summary><div>${sourcesHtml(a.cites, src.sources)}${calcsHtml(a.calcs, src.calcs)}</div></details>
 <details><summary>Cite this</summary><div><p>${esc(citeText(a, src.sources))}</p><p class="muted">Cite the original source first; Hum is where you found it.</p></div></details>
+<details class="no-print"><summary>Put this on your site</summary><div><p>This code shows the answer’s card with a link back to its sources.</p><pre class="embed" id="embed-code" tabindex="0"><code>${esc(embedCode(a))}</code></pre><p class="js-only"><button type="button" class="btn" data-copy="embed-code">Copy the code</button> <span class="muted" id="embed-done" aria-live="polite"></span></p><p class="muted">The card is a plain picture and a link. No script from Hum runs on your page, and Hum sets no cookies.</p></div></details>
 ${UNITS_HTML}
 </div>
 <section aria-labelledby="send-h"><h2 id="send-h">Send this answer</h2><p class="muted">${esc(a.share)}</p>${shareHtml(a.share, SITE + answerUrl(a.slug))}</section>

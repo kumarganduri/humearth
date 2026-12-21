@@ -1,5 +1,5 @@
 {
-  "contentHash": "164e7a84258439c4",
+  "contentHash": "a42a37c1dbec74f8",
   "builtAt": "2026-12-21",
   "launch": "2026-10-18",
   "deck": [
@@ -148,6 +148,210 @@
       "q": "How we know: the method and every source",
       "sub": "Where each number comes from and how it is checked",
       "keys": "sources method methodology verdict verdicts citation citations cite evidence"
+    },
+    {
+      "href": "/convert",
+      "q": "What does that number mean? A converter for MW, GW and TWh",
+      "sub": "Turn a headline’s number into phone charges, homes and a share of the world’s data centres",
+      "keys": "convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt"
+    },
+    {
+      "href": "/quiz",
+      "q": "Test yourself: a quiz of ten guesses",
+      "sub": "Guess, then see the answer and its sources. Send a friend the same ten",
+      "keys": "quiz quizzes game play test guess guessing trivia challenge score fun"
+    },
+    {
+      "href": "/glossary",
+      "q": "Words and units, in plain words",
+      "sub": "What MW, TWh, PUE, scope 3 and inference mean",
+      "keys": "glossary word words term terms jargon definition definitions meaning unit units abbreviation abbreviations dictionary"
+    },
+    {
+      "href": "/press",
+      "q": "For journalists: key numbers and how to quote Hum",
+      "sub": "The figures and verdicts people ask for, each with its source",
+      "keys": "journalist journalists press media reporter reporters newsroom quote quoting fact sheet facts interview story article embed"
+    },
+    {
+      "href": "/glossary#watt",
+      "q": "Watt (W): in plain words",
+      "sub": "How fast electricity is being used at one moment, like the speed of a car.",
+      "keys": "watt"
+    },
+    {
+      "href": "/glossary#watt-hour",
+      "q": "Watt-hour (Wh): in plain words",
+      "sub": "An amount of electricity: one watt used for one hour, like the distance a car has gone.",
+      "keys": "watt hour"
+    },
+    {
+      "href": "/glossary#kwh",
+      "q": "kWh, MWh, GWh and TWh: in plain words",
+      "sub": "Bigger amounts of electricity.",
+      "keys": "kwh"
+    },
+    {
+      "href": "/glossary#mw",
+      "q": "MW and GW (megawatt, gigawatt): in plain words",
+      "sub": "The size of a data centre or power plant: the most power it can draw or make at one moment.",
+      "keys": "mw"
+    },
+    {
+      "href": "/glossary#data-centre",
+      "q": "Data centre: in plain words",
+      "sub": "A building full of computers that store data and run online services, with the cooling and power equipment they need.",
+      "keys": "data centre"
+    },
+    {
+      "href": "/glossary#hyperscaler",
+      "q": "Hyperscaler: in plain words",
+      "sub": "One of the few very large companies that build and run the biggest data centres, such as Amazon, Microsoft, Google and Meta.",
+      "keys": "hyperscaler"
+    },
+    {
+      "href": "/glossary#training",
+      "q": "Training: in plain words",
+      "sub": "The work of making an AI model: computers go through huge amounts of data before anyone can use the model.",
+      "keys": "training"
+    },
+    {
+      "href": "/glossary#inference",
+      "q": "Inference: in plain words",
+      "sub": "Running a finished AI model to answer one request.",
+      "keys": "inference"
+    },
+    {
+      "href": "/glossary#token",
+      "q": "Token: in plain words",
+      "sub": "The small pieces of text an AI model reads and writes: a short word, or part of a longer one.",
+      "keys": "token"
+    },
+    {
+      "href": "/glossary#thinking-mode",
+      "q": "Thinking (reasoning) mode: in plain words",
+      "sub": "A setting where the model works through a problem in many steps before it answers.",
+      "keys": "thinking mode"
+    },
+    {
+      "href": "/glossary#pue",
+      "q": "PUE (power usage effectiveness): in plain words",
+      "sub": "All the electricity a data centre uses, divided by the part that reaches its computers.",
+      "keys": "pue"
+    },
+    {
+      "href": "/glossary#water-use",
+      "q": "Water withdrawn and water consumed: in plain words",
+      "sub": "Water withdrawn is taken from a river, a lake or the mains.",
+      "keys": "water use"
+    },
+    {
+      "href": "/glossary#power-plant-water",
+      "q": "Water at the power plant: in plain words",
+      "sub": "Power plants use water too, to make the electricity a data centre buys.",
+      "keys": "power plant water"
+    },
+    {
+      "href": "/glossary#grid",
+      "q": "The grid: in plain words",
+      "sub": "The network of power plants and lines that brings electricity to homes and businesses.",
+      "keys": "grid"
+    },
+    {
+      "href": "/glossary#carbon-intensity",
+      "q": "Grid carbon intensity: in plain words",
+      "sub": "How much CO₂ is released for each kWh a grid makes.",
+      "keys": "carbon intensity"
+    },
+    {
+      "href": "/glossary#co2e",
+      "q": "CO₂e (CO₂ equivalent): in plain words",
+      "sub": "All greenhouse gases counted together, each turned into the amount of CO₂ that would warm the planet as much.",
+      "keys": "co2e"
+    },
+    {
+      "href": "/glossary#scopes",
+      "q": "Scope 1, 2 and 3: in plain words",
+      "sub": "How companies sort their emissions.",
+      "keys": "scopes"
+    },
+    {
+      "href": "/glossary#market-based",
+      "q": "Location-based and market-based: in plain words",
+      "sub": "Two ways to count the CO₂ of bought electricity.",
+      "keys": "market based"
+    },
+    {
+      "href": "/glossary#ppa",
+      "q": "Power purchase agreement (PPA): in plain words",
+      "sub": "A long contract to buy the electricity of one wind farm, solar farm or other plant.",
+      "keys": "ppa"
+    },
+    {
+      "href": "/glossary#certificate",
+      "q": "Renewable energy certificate: in plain words",
+      "sub": "A certificate saying one unit of renewable electricity was made somewhere.",
+      "keys": "certificate"
+    },
+    {
+      "href": "/glossary#matched",
+      "q": "Matched with renewables: in plain words",
+      "sub": "When a company says it runs on renewable energy, it usually means it bought as much renewable electricity over a year as it used.",
+      "keys": "matched"
+    },
+    {
+      "href": "/glossary#behind-the-meter",
+      "q": "Behind the meter: in plain words",
+      "sub": "A power plant built at the data centre itself, feeding it directly and not through the grid.",
+      "keys": "behind the meter"
+    },
+    {
+      "href": "/glossary#demand",
+      "q": "Demand (load): in plain words",
+      "sub": "The electricity being drawn from the grid at one moment.",
+      "keys": "demand"
+    },
+    {
+      "href": "/glossary#ratepayer",
+      "q": "Ratepayer: in plain words",
+      "sub": "A home or business that pays an electricity bill.",
+      "keys": "ratepayer"
+    },
+    {
+      "href": "/glossary#rebound",
+      "q": "Rebound effect (Jevons paradox): in plain words",
+      "sub": "When something gets more efficient it gets cheaper to use, so people use more of it, and the total can go up, not down.",
+      "keys": "rebound"
+    },
+    {
+      "href": "/glossary#consumption",
+      "q": "Consumption and generation: in plain words",
+      "sub": "Generation is the electricity power plants make.",
+      "keys": "consumption"
+    },
+    {
+      "href": "/glossary#district-heating",
+      "q": "District heating: in plain words",
+      "sub": "Hot water piped from one big source to warm many buildings.",
+      "keys": "district heating"
+    },
+    {
+      "href": "/glossary#decibel",
+      "q": "Decibel (dB): in plain words",
+      "sub": "A measure of how loud a sound is.",
+      "keys": "decibel"
+    },
+    {
+      "href": "/glossary#range",
+      "q": "Range (low, middle, high): in plain words",
+      "sub": "Most numbers about AI’s electricity are estimates, so Hum gives the lowest and the highest published figure, not just one in the middle.",
+      "keys": "range"
+    },
+    {
+      "href": "/glossary#hums-sum",
+      "q": "Hum’s sum: in plain words",
+      "sub": "A number Hum worked out from published ones.",
+      "keys": "hums sum"
     }
   ],
   "companies": [

@@ -179,6 +179,19 @@ export function validateAnswersSource(input: unknown): string[] {
     if (c.page !== undefined && (!str(c.page) || !/^\/[a-z0-9./#-]*$/.test(c.page) || !str(c.pageName))) errs.push(`${key}.page: a path on this site ("/about") with a pageName`);
     if ((c.slug === undefined) === (c.page === undefined)) errs.push(`${key}: name the answer (slug) or the page (page, pageName), not both`);
   });
+  if (src.glossary !== undefined && !Array.isArray(src.glossary)) errs.push('glossary: must be a list');
+  const termIds = new Set<string>();
+  (Array.isArray(src.glossary) ? src.glossary : []).forEach((g, i) => {
+    const key = `glossary[${isObj(g) && str(g.id) ? g.id : i}]`;
+    if (!isObj(g)) return errs.push(`${key}: must be an object`);
+    if (!str(g.id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.id)) errs.push(`${key}.id: lower-case words joined by hyphens`);
+    else if (termIds.has(g.id)) errs.push(`${key}.id: used twice`);
+    else termIds.add(g.id);
+    if (!str(g.term)) errs.push(`${key}.term: the word or unit`);
+    if (!str(g.plain)) errs.push(`${key}.plain: what it means, in plain words`);
+    if (g.see !== undefined && !Array.isArray(g.see)) errs.push(`${key}.see: a list of answer slugs`);
+    for (const s of Array.isArray(g.see) ? g.see : []) if (!slugs.has(s)) errs.push(`${key}.see: unknown answer "${s}"`);
+  });
   const rungs = new Set((src.ladder ?? []).map((r) => r.key));
   (src.ladder ?? []).forEach((r, i) => {
     const key = `ladder[${r.key ?? i}]`;

@@ -18,6 +18,8 @@
 .fd-hero .find label { margin-top: 0; }
 .fd-hero .find input { scroll-margin-top: 44px; }
 .near-link { margin-top: 10px !important; }
+.more-links { margin-top: 0 !important; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.more-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-data-centres); }
 .near-link a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-data-centres); font-weight: 700; }
 .fd-sub { font-size: 1rem; color: var(--color-text-muted); margin-top: 20px !important; max-width: 46ch; }
 .fd-sub a { color: inherit; }

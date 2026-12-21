@@ -6,6 +6,8 @@ import { CATEGORIES, type Answer, type AnswersFile, type AnswersSource, type Fin
 import { answerPage, answerRow, cardHtml, dateWords, energy, esc, homesData, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
 import { teachBody } from './teach';
 import { correctionsBody } from './data';
+import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
+import { CONVERT_PATH, convertBody } from './convert';
 import { timesFit, todaySlug } from './pure';
 
 export const NAV_LINKS: [href: string, label: string][] = [
@@ -21,10 +23,13 @@ export function navHtml(current?: string): string {
   return `<header class="nav"><a class="wordmark" href="/" aria-label="Hum home">Hum</a><nav aria-label="Main" class="nav-links">${links}</nav></header>`;
 }
 
-export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/about">Who makes Hum</a><span class="foot-tools">More: <a href="/for-teachers">For teachers</a> · <a href="/open-data">Open data</a> · <a href="/corrections">Corrections</a></span><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
+export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/about">Who makes Hum</a><span class="foot-tools">More: <a href="/for-teachers">For teachers</a> · <a href="/press">For journalists</a> · <a href="/glossary">Glossary</a> · <a href="/open-data">Open data</a> · <a href="/corrections">Corrections</a></span><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/convert">Converter</a> · <a href="/quiz">Quiz</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
 
 const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-latin-400-normal', 'atkinson-hyperlegible-next-latin-700-normal', 'atkinson-hyperlegible-mono-latin-600-normal']
   .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`).join('\n    ');
+
+/** Lets a browser add Hum as a search engine (public/opensearch.xml). Also in the hand-written pages’ heads. */
+export const SEARCH_LINK = '<link rel="search" type="application/opensearchdescription+xml" title="Hum" href="/opensearch.xml" />';
 
 /** Tells feed readers (and browsers that look) where Hum’s feed is. Also in the hand-written pages’ heads. */
 export const FEED_LINK = '<link rel="alternate" type="application/atom+xml" title="Hum: new answers" href="/feed.xml" />';
@@ -47,6 +52,7 @@ export function pageShell(p: Shell): string {
     ${FONTS}
     <link rel="canonical" href="${url}" />
     ${FEED_LINK}
+    ${SEARCH_LINK}
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Hum" />
     <meta property="og:url" content="${url}" />
@@ -118,6 +124,22 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     title: 'Corrections · Hum', description: 'When Hum gets something wrong, it is fixed and listed here: the day, what was wrong, and what the site says now.',
     path: '/corrections', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: correctionsBody(src, REPO),
   });
+  out['glossary.html'] = pageShell({
+    title: 'Words and units, in plain words · Hum', description: 'What MW, TWh, PUE, scope 3, inference and the other words in reports about AI and data centres mean, in plain words.',
+    path: '/glossary', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: glossaryBody(src, REPO),
+  });
+  out['press.html'] = pageShell({
+    title: 'For journalists · Hum', description: 'The numbers and verdicts journalists ask for about AI’s electricity, water and CO₂, each with its source, and how to quote Hum.',
+    path: '/press', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: pressBody(src, { claims: FRONT_CLAIMS, repo: REPO }),
+  });
+  out['quiz.html'] = pageShell({
+    title: 'Test yourself · Hum', description: 'Ten guesses about AI’s electricity, water and CO₂. After each one you see the answer and where it comes from.',
+    path: '/quiz', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: quizBody(src), script: '/src/quiz.ts',
+  });
+  out['convert.html'] = pageShell({
+    title: 'What does that number mean? · Hum', description: 'Turn the MW, GW and TWh in news about data centres into phone charges, homes and a share of the world’s data centres. Every yardstick is sourced.',
+    path: CONVERT_PATH, ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: convertBody(src), script: '/src/convert.ts',
+  });
   out['about.html'] = pageShell({
     title: 'Who makes Hum · Hum', description: 'Hum is an independent, open-source project made and paid for by Kumar Ganduri. No AI company, energy company or advertiser funds it.',
     path: '/about', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: aboutBody(src),
@@ -144,7 +166,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -233,12 +255,12 @@ export function aboutBody(src: AnswersSource): string {
 <h2>Found a mistake?</h2>
 <p>Please say so. <a href="${REPO}/issues/new" rel="noopener noreferrer">Report an error on GitHub</a>, with the page and what looks wrong. Corrections are made in the open: <a href="/corrections">the list of corrections</a>.</p>
 <h2>Open source</h2>
-<p>The code, the data and every quote are public: <a href="${REPO}" rel="noopener noreferrer">github.com/kumarganduri/humearth</a>. To download the answers and the quotes as files, see <a href="/open-data">Use Hum’s data</a>.</p>
+<p>The code, the data and every quote are public: <a href="${REPO}" rel="noopener noreferrer">github.com/kumarganduri/humearth</a>. To download the answers and the quotes as files, see <a href="/open-data">Use Hum’s data</a>. Writing about this? <a href="/press">For journalists</a>.</p>
 </article>`;
 }
 
 /** The site's own pages for search: places lead to The Earth, where countries and data-centre hubs are compared. */
-export function searchPages(places: string[]): Findable[] {
+export function searchPages(places: string[], glossary: AnswersSource['glossary'] = []): Findable[] {
   return [
     { href: '/earth', q: 'The Earth: data centres next to countries and cities', sub: 'How the world’s data centres compare with a country’s electricity use, and where the biggest hubs are', keys: `country countries map globe city cities hub hubs where ${places.join(' ')}` },
     { href: '/near-a-data-centre', q: 'Living near a data centre', sub: 'Noise, water, your bill, power plants, jobs and heat, with every source', keys: 'near living live neighbour neighbor neighbours local town county planning permission proposed planned build building nearby next door house home' },
@@ -251,6 +273,11 @@ export function searchPages(places: string[]): Findable[] {
     { href: '/open-data', q: 'Use Hum’s data: download the answers and every quote', sub: 'Spreadsheet and JSON files, free to use, with what to keep in mind', keys: 'data dataset datasets download downloads csv json spreadsheet excel file files open licence license mit api reuse export raw research researcher' },
     { href: '/corrections', q: 'Corrections: what Hum got wrong and fixed', sub: 'The day, what was wrong, and what the site says now', keys: 'correction corrections corrected mistake mistakes error errors wrong fixed fix retraction retracted accuracy; what did hum get wrong' },
     { href: '/how-we-know.html', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
+    { href: '/convert', q: 'What does that number mean? A converter for MW, GW and TWh', sub: 'Turn a headline’s number into phone charges, homes and a share of the world’s data centres', keys: 'convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt' },
+    { href: '/quiz', q: 'Test yourself: a quiz of ten guesses', sub: 'Guess, then see the answer and its sources. Send a friend the same ten', keys: 'quiz quizzes game play test guess guessing trivia challenge score fun' },
+    { href: '/glossary', q: 'Words and units, in plain words', sub: 'What MW, TWh, PUE, scope 3 and inference mean', keys: 'glossary word words term terms jargon definition definitions meaning unit units abbreviation abbreviations dictionary' },
+    { href: '/press', q: 'For journalists: key numbers and how to quote Hum', sub: 'The figures and verdicts people ask for, each with its source', keys: 'journalist journalists press media reporter reporters newsroom quote quoting fact sheet facts interview story article embed' },
+    ...glossaryFindables(glossary),
   ];
 }
 
@@ -318,6 +345,7 @@ export function homeBody(src: AnswersSource): string {
       <p class="note muted" id="q-note">${src.answers.length} checked answers. Some people start with these:</p>
       <ul class="picks" id="picks">${FIND_START.slice(0, FIND_SHOWN).map((s) => findRow(bySlug.get(s)!)).join('')}</ul>
       <p class="near-link"><a href="/near-a-data-centre">Live near a data centre? Start here <span aria-hidden="true">→</span></a></p>
+      <p class="more-links"><a href="/quiz">Test yourself</a><a href="/convert">Convert a number</a><a href="/topics" id="lucky">A random answer</a></p>
     </div>
     <p class="fd-sub">AI is the fastest-growing part. <a href="/about">Hum is independent: no company funds it.</a></p>
     <div class="counter js-only" id="counter" data-wh-year="${all.wh}">
@@ -379,7 +407,7 @@ export function todayBody(data: string, src: AnswersSource, day: number): string
 export function answersFile(src: AnswersSource, contentHash: string, builtAt: string, places: string[] = []): AnswersFile & { companies: string[] } {
   return {
     contentHash, builtAt, launch: src.launch, deck: src.deck, ...(src.today ? { today: src.today } : {}),
-    pages: searchPages(places),
+    pages: searchPages(places, src.glossary),
     companies: Object.entries(src.sources).filter(([, s]) => s.kind === 'company_claim').map(([k]) => k),
     answers: src.answers.map(({ slug, q, cat, keys, type, heard, heardFrom, stamp, guess, result, reveal, world, you, share, points, range }) =>
       ({ slug, q, cat, keys, type, heard, heardFrom, stamp, guess, result, reveal, world, you, share, points, range })),
