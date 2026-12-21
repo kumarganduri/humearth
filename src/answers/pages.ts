@@ -3,7 +3,8 @@
 //   src/home.generated.html, src/today.generated.html      (bodies inlined into index.html and today.html)
 
 import { CATEGORIES, type Answer, type AnswersFile, type AnswersSource, type Findable } from './types';
-import { answerPage, answerRow, cardHtml, energy, esc, homesData, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
+import { answerPage, answerRow, cardHtml, dateWords, energy, esc, homesData, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
+import { teachBody } from './teach';
 import { timesFit, todaySlug } from './pure';
 
 export const NAV_LINKS: [href: string, label: string][] = [
@@ -19,10 +20,13 @@ export function navHtml(current?: string): string {
   return `<header class="nav"><a class="wordmark" href="/" aria-label="Hum home">Hum</a><nav aria-label="Main" class="nav-links">${links}</nav></header>`;
 }
 
-export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/sources">Source check</a><a href="/about">Who makes Hum</a><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
+export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/for-teachers">For teachers</a><a href="/about">Who makes Hum</a><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
 
 const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-latin-400-normal', 'atkinson-hyperlegible-next-latin-700-normal', 'atkinson-hyperlegible-mono-latin-600-normal']
   .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`).join('\n    ');
+
+/** Tells feed readers (and browsers that look) where Hum’s feed is. Also in the hand-written pages’ heads. */
+export const FEED_LINK = '<link rel="alternate" type="application/atom+xml" title="Hum: new answers" href="/feed.xml" />';
 
 interface Shell { title: string; description: string; path: string; ogImage: string; ogAlt: string; body: string; nav?: string; /** schema.org data for search engines */ ld?: object; noindex?: boolean; /** the page's script entry (default: the answer pages' Share button) */ script?: string }
 
@@ -41,6 +45,7 @@ export function pageShell(p: Shell): string {
     <meta name="theme-color" content="#0B0D12" />
     ${FONTS}
     <link rel="canonical" href="${url}" />
+    ${FEED_LINK}
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Hum" />
     <meta property="og:url" content="${url}" />
@@ -100,6 +105,14 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     title: 'Page not found · Hum', description: 'That page isn’t on Hum.', path: '/404', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', noindex: true,
     body: `<article class="answer about"><h1>That page isn’t here</h1><p class="lede">The link may be old or mistyped. Hum has ${src.answers.length} answers about the electricity, water and CO₂ of AI and data centres.</p><p><a class="btn" href="/">Ask Hum a question</a></p><p><a href="/topics">Browse every answer</a></p></article>`,
   });
+  out['new.html'] = pageShell({
+    title: 'What’s new · Hum', description: 'Every answer on Hum in the order it was added, newest first, and a feed to follow.',
+    path: '/new', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: newBody(src),
+  });
+  out['for-teachers.html'] = pageShell({
+    title: 'Hum in the classroom · Hum', description: 'One lesson on checking a claim against its source, using what people say about AI’s electricity, water and CO₂. Free to print and copy.',
+    path: '/for-teachers', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: teachBody(src, { claims: FRONT_CLAIMS, repo: REPO }),
+  });
   out['about.html'] = pageShell({
     title: 'Who makes Hum · Hum', description: 'Hum is an independent, open-source project made and paid for by Kumar Ganduri. No AI company, energy company or advertiser funds it.',
     path: '/about', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: aboutBody(src),
@@ -126,8 +139,52 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
+}
+
+/** Answers by the day they were added, newest first. Answers added on the same day keep the file's order. */
+export function byAdded(src: AnswersSource): Answer[] {
+  return src.answers.map((a, i) => [a, i] as const).sort(([a, i], [b, j]) => b.added.localeCompare(a.added) || i - j).map(([a]) => a);
+}
+
+/** /new: every answer under the day it was added, newest first, with the feed. */
+export function newBody(src: AnswersSource): string {
+  const days = new Map<string, Answer[]>();
+  for (const a of byAdded(src)) days.set(a.added, [...(days.get(a.added) ?? []), a]);
+  return `<section class="topic"><h1>What’s new on Hum</h1>
+<p class="lede">Every answer, in the order it was added, newest first. There are ${src.answers.length} so far.</p>
+<p class="muted">To hear about new answers, add <a href="/feed.xml">Hum’s feed</a> to a feed reader. It needs no email address and no account.</p>
+${[...days].map(([day, list]) => `<h2>${dateWords(day)}</h2><ul class="rows">${list.map(answerRow).join('')}</ul>`).join('\n')}
+<p class="muted">Dates are the day an answer first went on Hum. Each answer’s page shows when its quotes were last checked.</p></section>`;
+}
+
+/** The feed holds the newest answers; a reader that has been away longer can use /new. */
+export const FEED_MAX = 50;
+
+/** feed.xml (Atom): one entry for each answer, newest first, with its plain-words answer as the summary. */
+export function feedXml(src: AnswersSource): string {
+  const list = byAdded(src).slice(0, FEED_MAX);
+  const at = (day: string) => `${day}T00:00:00Z`;
+  return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Hum: new answers</title>
+  <subtitle>Sourced answers about the electricity, water and CO₂ of AI and data centres.</subtitle>
+  <id>${SITE}/</id>
+  <link rel="self" type="application/atom+xml" href="${SITE}/feed.xml" />
+  <link rel="alternate" type="text/html" href="${SITE}/new" />
+  <updated>${at(list[0]?.added ?? src.launch)}</updated>
+  <author><name>Hum</name><uri>${SITE}/about</uri></author>
+${list.map((a) => `  <entry>
+    <title>${esc(a.q)}</title>
+    <link rel="alternate" type="text/html" href="${SITE}/q/${a.slug}" />
+    <id>${SITE}/q/${a.slug}</id>
+    <published>${at(a.added)}</published>
+    <updated>${at(a.added)}</updated>
+    <summary>${esc(a.plain)}</summary>
+  </entry>`).join('\n')}
+</feed>
+`;
 }
 
 /** "Living near a data centre": the questions neighbours ask, in the order they ask them, from existing answers. */
@@ -167,7 +224,7 @@ export function aboutBody(src: AnswersSource): string {
 <li>Every week, a script looks for each quote again, on every page that lets it in. If one has changed or gone, it is reviewed. <a href="/sources">This week’s check</a>.</li>
 <li>When nobody has published a number, Hum says so.</li>
 </ul>
-<p>There are ${src.answers.length} reviewed answers so far. <a href="/how-we-know.html">How we know</a> has the full method and every source.</p>
+<p>There are ${src.answers.length} reviewed answers so far. <a href="/how-we-know.html">How we know</a> has the full method and every source, and <a href="/new">What’s new</a> lists the answers as they are added.</p>
 <h2>Found a mistake?</h2>
 <p>Please say so. <a href="${REPO}/issues/new" rel="noopener noreferrer">Report an error on GitHub</a>, with the page and what looks wrong. Corrections are made in the open.</p>
 <h2>Open source</h2>
@@ -184,6 +241,8 @@ export function searchPages(places: string[]): Findable[] {
     { href: '/2030', q: '2030: what could data centres’ CO₂ be?', sub: 'Mix the power sources and see the total change', keys: 'future forecast forecasts prediction projection scenario 2035' },
     { href: '/about', q: 'Who makes Hum, and who pays for it?', sub: 'Made and paid for by Kumar Ganduri. No company funds it', keys: 'about site website behind made maker owner author funded funding funds money pays sponsor trust bias contact error hum' },
     { href: '/sources', q: 'The weekly source check', sub: 'Which quotes are still on their pages, and which need another look', keys: 'source sources check checked checking fresh freshness quote quotes broken link links dead outdated stale verify verified trust' },
+    { href: '/new', q: 'What’s new on Hum', sub: 'Every answer in the order it was added, and a feed to follow', keys: 'new newest latest recent recently added update updates updated changes feed rss atom subscribe follow news; what is new; whats new; what s new; new answers; latest answers' },
+    { href: '/for-teachers', q: 'Hum in the classroom: a lesson for teachers', sub: 'One lesson on checking a claim against its source, free to print', keys: 'teacher teachers teach teaching school schools class classroom lesson lessons plan student students pupils worksheet activity education media literacy print printable' },
     { href: '/how-we-know.html', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
   ];
 }

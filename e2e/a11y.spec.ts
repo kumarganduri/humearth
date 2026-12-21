@@ -26,6 +26,15 @@ test('/question has no serious accessibility problems, before and after a trip',
   await noSeriousViolations(page);
 });
 
+test('What’s new and Hum in the classroom have no serious accessibility problems', async ({ page }) => {
+  await page.goto('/new');
+  await expect(page.locator('h1')).toBeVisible();
+  await noSeriousViolations(page);
+  await page.goto('/for-teachers');
+  await page.locator('.teach-key summary').click();
+  await noSeriousViolations(page);
+});
+
 test('Your year of AI, the source check and the "send this question" box have no serious accessibility problems', async ({ page }) => {
   await page.goto('/your-ai-year');
   await expect(page.locator('#u-questionsPerDay')).toBeEnabled();
@@ -58,7 +67,7 @@ test('/2030 has no serious accessibility problems', async ({ page }) => {
   await noSeriousViolations(page);
 });
 
-for (const path of ['/', '/today', '/q/flight', '/topics', '/earth', '/question', '/live', '/2030', '/daily', '/how-we-know.html', '/your-ai-year', '/sources']) {
+for (const path of ['/', '/today', '/q/flight', '/topics', '/earth', '/question', '/live', '/2030', '/daily', '/how-we-know.html', '/your-ai-year', '/sources', '/new', '/for-teachers']) {
   test(`${path}: the first Tab reaches "Skip to content", which moves focus to the main content`, async ({ page }) => {
     await page.goto(path);
     await page.keyboard.press('Tab');

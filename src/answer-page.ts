@@ -17,3 +17,14 @@ if (line && homes) {
     line.hidden = false;
   }
 }
+
+// On paper the folds (sources, sums, what nobody knows) are open: a closed <details> prints empty whatever the CSS says.
+let openedForPrint: HTMLDetailsElement[] = [];
+addEventListener('beforeprint', () => {
+  openedForPrint = [...document.querySelectorAll<HTMLDetailsElement>('.folds details:not([open])')];
+  for (const d of openedForPrint) d.open = true;
+});
+addEventListener('afterprint', () => {
+  for (const d of openedForPrint) d.open = false;
+  openedForPrint = [];
+});

@@ -13,7 +13,7 @@ import { livePageHtml } from '../src/present/live';
 import { simPageHtml } from '../src/present/sim';
 import { extractInlineStyles } from '../src/present/inline-styles';
 import { validateAnswersSource } from '../src/answers/schema';
-import { answerPages, answersFile, FOOTER_HTML, homeBody, pageShell, sitemapXml, todayBody } from '../src/answers/pages';
+import { answerPages, answersFile, feedXml, FOOTER_HTML, homeBody, pageShell, sitemapXml, todayBody } from '../src/answers/pages';
 import { homesData } from '../src/answers/render';
 import { YEAR_PATH, yearCompare, yearPageHtml } from '../src/present/year';
 import { quoteRows, sourcesBody } from '../src/how/sources';
@@ -163,6 +163,7 @@ try {
     path: YEAR_PATH, ogImage: '/og/year.png', ogAlt: 'Hum: your year of AI, in electricity, CO₂ and water.', body: yearPageHtml(readJson<Constants>(OUT)!, yearCompare(src), homesData(src)), script: '/src/year.ts',
   }));
   writeFileSync('public/sitemap.xml', sitemapXml(src));
+  writeFileSync('public/feed.xml', feedXml(src));
   console.log(`wrote ${Object.keys(pages).length} answer and topic pages (${src.answers.length} answers)`);
   for (const [file, body] of [
     [ANSWERS_OUT, answersJson],

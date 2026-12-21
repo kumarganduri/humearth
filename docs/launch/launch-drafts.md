@@ -9,6 +9,7 @@ Drafts for Kumar to post under his own name. Nothing here has been posted. Refre
 - Lead with one answer, not the whole site. In every test round, the bottle-of-water answer was the one people said they would share. For general communities, the front page itself now works as the hook: in the last simulated round, all 20 visitors understood it in ten seconds, and the live counter was what they mentioned most.
 - The calculator is a second possible lead for communities about AI tools (draft 2d). It hasn't been through a test round with visitors, so I can't say how it compares with the bottle-of-water answer.
 - The question box saves questions only once its storage is set up in Cloudflare. Until then it offers GitHub instead. Lines that mention it are marked **[once the question box is on]**; leave them out before that.
+- The lesson plan for teachers hasn't been tried in a classroom, and its page says so. Don't describe it as tested.
 - The source check page gets its first saved results after the next weekly run. Look at https://humearth.org/sources before you post a link to it.
 - One decision is yours: whether to say Hum was built with an AI coding assistant. People on Hacker News often ask. I recommend saying so plainly; the sentence is marked **[optional]** below.
 
@@ -159,7 +160,9 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 >
 > Every number on the site links to the page it came from, and a weekly script looks for each quote again on every page that lets it in, with the results public at https://humearth.org/sources. It's self-funded, and no company is involved. You're welcome to use anything on it, and I'd be grateful to hear if you spot an error.
 >
-> **[for teachers]** There's also a calculator a class can use to add up a year of their own AI use, with every figure shown as a range: https://humearth.org/your-ai-year
+> **[for teachers]** There's a one-lesson plan on checking a claim against its source, free to print: https://humearth.org/for-teachers. It uses a calculator where a class can add up a year of their own AI use, with every figure shown as a range: https://humearth.org/your-ai-year
+>
+> **[for newsletter writers and reporters]** New answers are listed at https://humearth.org/new, which also has a feed.
 >
 > Kumar Ganduri
 > https://humearth.org/about

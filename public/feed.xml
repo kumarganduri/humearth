@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Hum: new answers</title>
+  <subtitle>Sourced answers about the electricity, water and CO₂ of AI and data centres.</subtitle>
+  <id>https://humearth.org/</id>
+  <link rel="self" type="application/atom+xml" href="https://humearth.org/feed.xml" />
+  <link rel="alternate" type="text/html" href="https://humearth.org/new" />
+  <updated>2026-12-13T00:00:00Z</updated>
+  <author><name>Hum</name><uri>https://humearth.org/about</uri></author>
+  <entry>
+    <title>My kids use ChatGPT for homework every day. Does it matter for the planet?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/homework" />
+    <id>https://humearth.org/q/homework</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Not much: about 34 phone charges a year for a child asking 10 questions every school day. AI videos and thinking modes use far more.</summary>
+  </entry>
+  <entry>
+    <title>What can I actually do about AI’s energy use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/what-can-i-do" />
+    <id>https://humearth.org/q/what-can-i-do</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Partly. Everyday questions are small, but one short AI video can use as much as about 260 questions. The bigger levers are shared, like asking companies to publish figures.</summary>
+  </entry>
+  <entry>
+    <title>Are data centres using up the Phoenix area’s water?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/phoenix-water" />
+    <id>https://humearth.org/q/phoenix-water</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>No. Farming around Phoenix uses hundreds of times more water than its data centres. Even if their use grows tenfold, it would be about 1% of what the area’s homes use.</summary>
+  </entry>
+  <entry>
+    <title>Are data centres pushing up electricity bills in Ireland?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/ireland-bills" />
+    <id>https://humearth.org/q/ireland-bills</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Probably a little. One model, commissioned by campaign groups, says an average home paid about €360 extra from 2015 to 2023. No official body has put a figure on it.</summary>
+  </entry>
+  <entry>
+    <title>Will data centres raise household energy bills in Great Britain?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/uk-bills" />
+    <id>https://humearth.org/q/uk-bills</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Nobody official has put a figure on it. Estimates point both ways: one for the tech industry says £35 a year off bills by 2035, one by the Scottish Greens says £317 a year more.</summary>
+  </entry>
+  <entry>
+    <title>Are data centres pushing up electricity bills in Georgia?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/georgia-bills" />
+    <id>https://humearth.org/q/georgia-bills</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Not so far on the official record: base rates are frozen until the end of 2028. After that it is disputed. Regulators’ staff priced the new plants at about $20 a month a home, before data centres pay.</summary>
+  </entry>
+  <entry>
+    <title>Are data centres taking Querétaro’s water and power?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/queretaro" />
+    <id>https://humearth.org/q/queretaro</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>For water, nobody knows: no data centre there publishes its use, and the state only starts publishing in 2027. The clearer strain is an old power grid that can’t keep up.</summary>
+  </entry>
+  <entry>
+    <title>What do data centres mean for Loudoun County?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/loudoun" />
+    <id>https://humearth.org/q/loudoun</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Data centres pay about 39% of Loudoun County’s budget, and the home tax rate has generally been cut each year for ten years. Neighbours live with the noise, power lines and substations.</summary>
+  </entry>
+  <entry>
+    <title>How much of Texas’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/texas" />
+    <id>https://humearth.org/q/texas</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>About a twentieth in 2023, close to the US average. It is growing fast: requests to connect add up to about 5.5 times the main grid’s highest demand in 2024.</summary>
+  </entry>
+  <entry>
+    <title>How much of Oregon’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/oregon" />
+    <id>https://humearth.org/q/oregon</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>More than a tenth in 2023, by one estimate. A newer study says almost a quarter in 2025. Nobody measures the total directly.</summary>
+  </entry>
+  <entry>
+    <title>How much of Canada’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/canada" />
+    <id>https://humearth.org/q/canada</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>About 2.1% in 2023, by the government’s estimate. Another review says 1% or less, and nobody has counted it from electricity meters.</summary>
+  </entry>
+  <entry>
+    <title>How much of Australia’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/australia" />
+    <id>https://humearth.org/q/australia</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>About 3% of the main grid’s electricity in 2025-26, about twice the world share. The grid operator expects 13% by 2035-36.</summary>
+  </entry>
+  <entry>
+    <title>How much of Spain’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/spain" />
+    <id>https://humearth.org/q/spain</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>About 2.4% in 2024, by one estimate. Nobody publishes an official count. Projects with grid permits add up to far more than is running today.</summary>
+  </entry>
+  <entry>
+    <title>How much of Brazil’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/brazil" />
+    <id>https://humearth.org/q/brazil</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>About 1.7% in 2024, by a tech industry estimate, not a count from meters. Government planners expect about 3.1% by 2036.</summary>
+  </entry>
+  <entry>
+    <title>How much electricity do data centres use in Nigeria and the rest of Africa?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/africa" />
+    <id>https://humearth.org/q/africa</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>A tiny amount: about 0.33% of the world’s data-centre electricity, though Africa has 19% of the world’s people. Nobody publishes a figure for Nigeria.</summary>
+  </entry>
+  <entry>
+    <title>How much electricity do data centres use in the UAE and the Gulf?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/uae" />
+    <id>https://humearth.org/q/uae</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>About 2% of the UAE’s electricity in 2025, by one research firm’s estimate. There is no official figure, and planned AI campuses could use several times that.</summary>
+  </entry>
+  <entry>
+    <title>How much of Ireland’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/ireland" />
+    <id>https://humearth.org/q/ireland</id>
+    <published>2026-11-14T00:00:00Z</published>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <summary>About 23% in 2025, up from 5% in 2015. Data centres now use more electricity than all the homes in Ireland’s towns and cities.</summary>
+  </entry>
+  <entry>
+    <title>How much of the UK’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/uk" />
+    <id>https://humearth.org/q/uk</id>
+    <published>2026-11-14T00:00:00Z</published>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <summary>About 2% in Great Britain in 2024, by the first official count from electricity meters. In Slough, a town next to London, it was 65%.</summary>
+  </entry>
+  <entry>
+    <title>How much electricity do India’s data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/india" />
+    <id>https://humearth.org/q/india</id>
+    <published>2026-11-14T00:00:00Z</published>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <summary>Less than 1% of India’s electricity in 2024, by one research firm’s estimate, against about 1.5% worldwide. It could reach 2.6% by 2030.</summary>
+  </entry>
+  <entry>
+    <title>How much of Singapore’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/singapore" />
+    <id>https://humearth.org/q/singapore</id>
+    <published>2026-11-14T00:00:00Z</published>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <summary>About 7% in 2020, by the government’s count. A news report puts it at just over a tenth in 2024, almost twice as much.</summary>
+  </entry>
+  <entry>
+    <title>How many dollars a month do data centres add to a home electricity bill?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/bill-dollars" />
+    <id>https://humearth.org/q/bill-dollars</id>
+    <published>2026-11-14T00:00:00Z</published>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <summary>In the eastern US grid, estimates say about $9 to $11 a month. For most places, nobody has published a figure.</summary>
+  </entry>
+  <entry>
+    <title>My company is rolling out AI assistants. How much electricity and CO₂ does that add?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/ai-at-work" />
+    <id>https://humearth.org/q/ai-at-work</id>
+    <published>2026-11-14T00:00:00Z</published>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <summary>Not much for text. A 1,000-person company asking 20 questions each per working day uses about 16% of one US home’s yearly electricity. Long documents and thinking modes add much more.</summary>
+  </entry>
+  <entry>
+    <title>How much of Virginia’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/virginia" />
+    <id>https://humearth.org/q/virginia</id>
+    <published>2026-11-14T00:00:00Z</published>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <summary>About a quarter in 2023, more than in any other US state. Across the whole US, data centres use about 4.7%.</summary>
+  </entry>
+  <entry>
+    <title>How much of Germany’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/germany" />
+    <id>https://humearth.org/q/germany</id>
+    <published>2026-11-14T00:00:00Z</published>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <summary>About 4% of Germany’s electricity in 2025, by the estimate the government uses. More than a third of its data centres, by size, are around Frankfurt.</summary>
+  </entry>
+  <entry>
+    <title>How much electricity does one big AI data centre use, compared with homes?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/big-data-centre" />
+    <id>https://humearth.org/q/big-data-centre</id>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>It depends on size. A typical AI data centre uses as much electricity as 100,000 homes; Meta’s planned campus could match about 4 million US homes, running flat out.</summary>
+  </entry>
+  <entry>
+    <title>How many data centres are there in the world?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/how-many-data-centres" />
+    <id>https://humearth.org/q/how-many-data-centres</id>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>More than 8,000, but nobody keeps an official count. About 1,360 are giant ones, and those can draw 48% of all data-centre power.</summary>
+  </entry>
+  <entry>
+    <title>What share of US electricity do data centres use, and how fast is it rising?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/us-share" />
+    <id>https://humearth.org/q/us-share</id>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>About 4.7% in 2024, and rising fast. A US government lab expects about 11.8% by 2030, more than three times as much electricity.</summary>
+  </entry>
+  <entry>
+    <title>Is AI the main reason data-centre electricity use is growing?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/is-ai-the-reason" />
+    <id>https://humearth.org/q/is-ai-the-reason</id>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>Yes, the biggest single reason, but not the only one. AI servers make almost half of the expected growth to 2030; ordinary servers and cooling make most of the rest.</summary>
+  </entry>
+  <entry>
+    <title>Are data centres causing new gas power plants to be built?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/new-gas-plants" />
+    <id>https://humearth.org/q/new-gas-plants</id>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>Yes, in named places. In Louisiana, a power company is building three gas plants for a Meta data centre. Georgia approved a plan with more gas for users like data centres.</summary>
+  </entry>
+  <entry>
+    <title>Are coal plants being kept open because of data centres?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/coal-kept-open" />
+    <id>https://humearth.org/q/coal-kept-open</id>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>Partly. Some US coal plants that were due to close are staying open, and data centres are one of the reasons given, usually alongside others such as old plants retiring.</summary>
+  </entry>
+  <entry>
+    <title>Will deleting old emails and photos really save water?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/delete-emails" />
+    <id>https://humearth.org/q/delete-emails</id>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>No. Keeping 1,000 photos for a year uses less than half a litre of water. A leaky toilet can waste 200 to 400 litres a day.</summary>
+  </entry>
+  <entry>
+    <title>Is it greener to use a smaller “mini” or “flash” AI model?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/smaller-models" />
+    <id>https://humearth.org/q/smaller-models</id>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>Partly. A smaller model usually uses less for the same answer. But in one test, a small model that thought out loud used more than a big one, because it wrote far more.</summary>
+  </entry>
+  <entry>
+    <title>How many permanent jobs does a data centre create?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/jobs" />
+    <id>https://humearth.org/q/jobs</id>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>About 50 for a big data centre, and half of them are contractors. Building it takes about 1,500 workers at the peak, 30 times as many.</summary>
+  </entry>
+  <entry>
+    <title>Can the heat from data centres be used to warm homes?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/heat-reuse" />
+    <id>https://humearth.org/q/heat-reuse</id>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>Partly. In one Danish city a data centre heats more than 12,000 homes, but across the EU only about 1.8% of data centres’ heat is reused.</summary>
+  </entry>
+  <entry>
+    <title>Will AI cut more emissions than it causes?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/can-ai-cut-emissions" />
+    <id>https://humearth.org/q/can-ai-cut-emissions</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>Nobody knows yet. One forecast says AI tools could cut about 5% of emissions from energy by 2035, but only if widely used. Nobody has measured it.</summary>
+  </entry>
+  <entry>
+    <title>Why do people near data centres hear a constant hum, and how loud can it be?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/data-centre-noise" />
+    <id>https://humearth.org/q/data-centre-noise</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>Mostly cooling machines running day and night. One US county allows up to 55 decibels at night, about as loud as a conversation, but neighbours say it never stops.</summary>
+  </entry>
+  <entry>
+    <title>Do data centres use drinking water?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/drinking-water" />
+    <id>https://humearth.org/q/drinking-water</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>Partly, and mostly yes where we know. About 78% of the water Google’s data centres took in during 2024 was drinking-quality. Some sites run on cleaned wastewater instead.</summary>
+  </entry>
+  <entry>
+    <title>Will more efficient AI chips fix AI’s energy problem?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/efficiency-rebound" />
+    <id>https://humearth.org/q/efficiency-rebound</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>No, not on their own. Each AI answer uses far less energy than before, but people use AI so much more that data centres’ electricity still grew 17% in 2025.</summary>
+  </entry>
+  <entry>
+    <title>Are tech companies restarting Three Mile Island to power AI?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/nuclear-restarts" />
+    <id>https://humearth.org/q/nuclear-restarts</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>Partly. A reactor there, not the one from the 1979 accident, is being restarted under a deal with Microsoft for its data centres. It isn’t running yet; its owner expects 2027.</summary>
+  </entry>
+  <entry>
+    <title>How much electricity does making an AI picture or video use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/pictures-and-video" />
+    <id>https://humearth.org/q/pictures-and-video</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>An AI picture uses about as much as a few text questions. One short video clip used about 5 phone charges in a lab test, and far more on another model.</summary>
+  </entry>
+  <entry>
+    <title>Does saying “please” and “thank you” to ChatGPT waste energy?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/please-thank-you" />
+    <id>https://humearth.org/q/please-thank-you</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>Partly. A “thank you” uses as much as any short message: at most an oven running for about a second. The “tens of millions of dollars” was a joke, not a calculation.</summary>
+  </entry>
+  <entry>
+    <title>Does big tech really run on 100% renewable energy?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/renewable-claims" />
+    <id>https://humearth.org/q/renewable-claims</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>Partly. On paper, over a year, big tech buys as much clean power as it uses. Hour by hour, Google’s data centres and offices ran on about 65% carbon-free power.</summary>
+  </entry>
+  <entry>
+    <title>Should I stop using ChatGPT to help the planet?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/should-i-stop" />
+    <id>https://humearth.org/q/should-i-stop</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>Partly. Your own share is small: a typical user’s year of questions makes about as much CO₂ as a car driving 0.9 km. The total is what’s big, and growing fast.</summary>
+  </entry>
+  <entry>
+    <title>Which uses more electricity: training AI, or people using it?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/training-vs-using" />
+    <id>https://humearth.org/q/training-vs-using</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>Using it, where anyone has measured. At Google, about three fifths of the energy for AI went on people using it and two fifths on training.</summary>
+  </entry>
+  <entry>
+    <title>How much electricity does one ChatGPT question use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/one-question" />
+    <id>https://humearth.org/q/one-question</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <summary>About 2% of a phone charge. One full phone charge is enough for 10 to 80 short questions, depending on whose figure you use.</summary>
+  </entry>
+  <entry>
+    <title>Does asking ChatGPT use 10 times more energy than a Google search?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/google-search" />
+    <id>https://humearth.org/q/google-search</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <summary>Partly. The 10 times came from old figures. Newer ones put a short question roughly level with Google’s 2009 search figure, about an oven running for one second.</summary>
+  </entry>
+  <entry>
+    <title>Does ChatGPT use a bottle of water for every email it writes?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/bottle-of-water" />
+    <id>https://humearth.org/q/bottle-of-water</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <summary>No. The study behind it said one 500 ml bottle for every 10 to 50 answers, for an older model. Nobody has published an independent figure for today’s models.</summary>
+  </entry>
+  <entry>
+    <title>Is asking ChatGPT worse than streaming Netflix?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/netflix" />
+    <id>https://humearth.org/q/netflix</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <summary>No. One hour of Netflix used about as much electricity as 41 to 230 short ChatGPT questions, so one question uses far less.</summary>
+  </entry>
+  <entry>
+    <title>Is using AI worse for the climate than taking a flight?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/flight" />
+    <id>https://humearth.org/q/flight</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <summary>No, for ordinary chatting. One 1,000 km flight puts out as much CO₂ as about 1.5 million short AI questions. AI video and all-day coding agents use far more.</summary>
+  </entry>
+  <entry>
+    <title>Do “thinking” modes use more energy than normal answers?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/reasoning" />
+    <id>https://humearth.org/q/reasoning</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <summary>Yes. In tests on open models, thinking modes used about 30 times more energy on average, mostly because the model writes a lot of hidden extra text.</summary>
+  </entry>
+</feed>

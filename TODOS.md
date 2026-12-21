@@ -11,6 +11,4 @@ Each keeps its approved design. Build it only when its unlock signal appears.
 | Translations | A fluent reviewer is lined up, plus real traffic from that language's countries | Per-language files; the build fails on missing keys; changed English shows "translation pending"; quotes stay in the original language |
 
 ## Small follow-ups
-- Re-check the Northern Virginia diesel-generator quote on virginiamercury.com (it was verified only on a republication).
 - Move CI from `ubuntu-24.04` to `ubuntu-26.04` once Playwright's `--with-deps` supports it.
-- /2030 previews under 100 Mt: the title shows a decimal ("96.4") while the card shows "96".

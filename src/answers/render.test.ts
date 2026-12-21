@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { answerPage, cardHtml, niceMax, dateWords, energy, figureHtml, isRightChoice, ladderHtml, revealHtml, timesWords } from './render';
-import { answerLd, answerPages, searchPages, sitemapXml, homeBody } from './pages';
+import { answerLd, answerPages, byAdded, feedXml, FEED_LINK, FEED_MAX, FRONT_CLAIMS, newBody, REPO, searchPages, sitemapXml, homeBody } from './pages';
+import { teachBody, TEACH_MINUTES } from './teach';
+import { validateAnswersSource } from './schema';
 import { answerCardSvg, wrap } from './og';
 import { dayNumber, homeFor, localLine, matches, todayIndex, todaySlug } from './pure';
 import type { Findable, AnswersSource } from './types';
@@ -188,5 +190,81 @@ describe('Today and search', () => {
     expect(todaySlug({ deck: ['a', 'b', 'c'], today: ['x', 'y'] }, 0)).toBe('y');
     expect(todaySlug({ deck: ['a', 'b', 'c'] }, 0)).toBe('b');
     expect(src.today!.every((s) => src.deck.includes(s))).toBe(true);
+  });
+});
+
+describe('What’s new and the feed', () => {
+  it('orders answers by the day they were added, newest first, keeping the file’s order within a day', () => {
+    const list = byAdded(src);
+    expect(list).toHaveLength(src.answers.length);
+    for (let i = 1; i < list.length; i++) expect(list[i - 1]!.added >= list[i]!.added).toBe(true);
+    const day = list[0]!.added, sameDay = list.filter((a) => a.added === day).map((a) => a.slug);
+    expect(sameDay).toEqual(src.answers.filter((a) => a.added === day).map((a) => a.slug));
+  });
+  it('the page lists every answer once, under its day', () => {
+    const html = newBody(src);
+    for (const a of src.answers) expect(html.split(`href="/q/${a.slug}"`)).toHaveLength(2);
+    expect(html.indexOf(`<h2>${dateWords(byAdded(src)[0]!.added)}</h2>`)).toBeLessThan(html.indexOf(`<h2>${dateWords(src.launch)}</h2>`));
+    expect(html).toContain('href="/feed.xml"');
+  });
+  it('the feed is well-formed Atom with one entry for each of the newest answers', () => {
+    const xml = feedXml(src);
+    expect(xml.startsWith('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">')).toBe(true);
+    expect(xml.match(/<entry>/g)).toHaveLength(Math.min(FEED_MAX, src.answers.length));
+    expect(xml.match(/<\/entry>/g)).toHaveLength(Math.min(FEED_MAX, src.answers.length));
+    const newest = byAdded(src)[0]!;
+    expect(xml).toContain(`<updated>${newest.added}T00:00:00Z</updated>`);
+    expect(xml).toContain(`<id>https://humearth.org/q/${newest.slug}</id>`);
+    // No raw ampersand or angle bracket inside any text: every "&" starts an entity.
+    expect(xml.replace(/&(amp|lt|gt|quot|#39);/g, '')).not.toContain('&');
+    for (const t of xml.match(/<(title|summary)>[^]*?<\/\1>/g)!) expect(t.replace(/^<\w+>|<\/\w+>$/g, '')).not.toMatch(/[<>]/);
+  });
+  it('every generated page and the front door point feed readers at it', () => {
+    const pages = answerPages(src);
+    for (const f of ['q/one-question.html', 'topics.html', 'new.html', 'for-teachers.html', 'about.html']) expect(pages[f]).toContain(FEED_LINK);
+    expect(readFileSync('index.html', 'utf8')).toContain(FEED_LINK);
+    expect(sitemapXml(src)).toContain(`<loc>https://humearth.org/new</loc><lastmod>${byAdded(src)[0]!.added}</lastmod>`);
+  });
+  it('an answer needs the day it was added, and not before the launch', () => {
+    const bad = (added: unknown) => validateAnswersSource({ ...src, answers: [{ ...src.answers[0]!, added }, ...src.answers.slice(1)] });
+    expect(bad(undefined).join(' ')).toContain('.added: the day it was added');
+    expect(bad('13 Dec 2026').join(' ')).toContain('.added: the day it was added');
+    expect(bad('2026-13-45').join(' ')).toContain('.added: the day it was added');
+    expect(bad('2020-01-01').join(' ')).toContain('is before the launch');
+    expect(validateAnswersSource(src)).toEqual([]);
+  });
+  it('search finds both pages', () => {
+    const pages = searchPages([]);
+    expect(matches('latest updates', pages)[0]?.href).toBe('/new');
+    // "new" is also in a question about gas plants; the whole phrase still leads to the page.
+    const all = [...src.answers.map((a) => ({ href: `/q/${a.slug}`, q: a.q, keys: a.keys })), ...pages];
+    for (const q of ['what is new', 'What’s new?', 'new answers']) expect(matches(q, all)[0]?.href).toBe('/new');
+    expect(matches('new gas plants', all)[0]?.href).toBe('/q/new-gas-plants');
+    expect(matches('lesson plan for my class', pages)[0]?.href).toBe('/for-teachers');
+  });
+});
+
+describe('Hum in the classroom', () => {
+  const html = teachBody(src, { claims: FRONT_CLAIMS, repo: REPO });
+  it('lists each front-door claim to vote on, then links its page and gives Hum’s verdict in the key', () => {
+    for (const slug of FRONT_CLAIMS) {
+      const a = get(slug);
+      expect(html).toContain(`href="/q/${slug}"`);
+      expect(html.split(a.plain.replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;'))).toHaveLength(2);
+    }
+    expect(html.match(/<ol class="teach-claims">([^]*?)<\/ol>/)![1]!.match(/<li>/g)).toHaveLength(FRONT_CLAIMS.length);
+  });
+  it('keeps the verdicts out of the part students vote on', () => {
+    const vote = html.slice(html.indexOf('teach-claims'), html.indexOf('2. Check one claim'));
+    expect(vote).not.toMatch(/True|False|Partly|Nobody knows\./);
+    expect(html.indexOf('teach-key')).toBeGreaterThan(html.indexOf('4. Talk about it'));
+  });
+  it('the minutes in the lede are the sum of the four parts', () => {
+    const m = TEACH_MINUTES;
+    expect(html).toContain(`About ${m.guess + m.check + m.year + m.talk} minutes.`);
+  });
+  it('takes its figures from the answers, never typed in', () => {
+    expect(html).toContain(get('one-question').share.replace(/'/g, '&#39;'));
+    expect(html).toContain(get('world-share').share.replace(/'/g, '&#39;'));
   });
 });

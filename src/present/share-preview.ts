@@ -6,7 +6,7 @@ import type { Constants, GridsFile } from '../footprint/types';
 import type { SeriesFile } from '../footprint/series-types';
 import { simGrids, simulate2030 } from '../footprint/rates';
 import { readSim } from './links';
-import { formatNumber } from './format';
+import { formatMt } from './format';
 import { verdict } from './sim';
 
 export interface PreviewData {
@@ -43,8 +43,8 @@ export function sharedPreview(search: string, d: PreviewData): { title: string; 
   const eff = Math.round(input.efficiency * 100);
   return {
     image: personalImagePath(r.mtCO2, d),
-    imageAlt: `My 2030 for the world's data centres: ${formatNumber(r.mtCO2)} million tonnes of CO2 a year, shown on a bar against ${d.series.metrics.co2.latestMeasuredYear}.`,
-    title: `My 2030: ${formatNumber(r.mtCO2)} million tonnes of CO2 from data centres`,
+    imageAlt: `My 2030 for the world's data centres: ${formatMt(r.mtCO2)} million tonnes of CO2 a year, shown on a bar against ${d.series.metrics.co2.latestMeasuredYear}.`,
+    title: `My 2030: ${formatMt(r.mtCO2)} million tonnes of CO2 from data centres`,
     description: `${mix}; ${eff ? `${eff}% of the IEA's efficiency gains` : 'no extra efficiency'}. ${verdict(r, d.series)} Try yours on Hum.`,
   };
 }

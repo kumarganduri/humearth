@@ -11,7 +11,9 @@
         "/question.html",
         "/live.html",
         "/2030.html",
-        "/daily.html"
+        "/daily.html",
+        "/your-ai-year.html",
+        "/sources.html"
       ],
       "numberOfRuns": 3,
       "settings": {

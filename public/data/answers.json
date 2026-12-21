@@ -1,6 +1,6 @@
 {
-  "contentHash": "b98c0d33f0fd4892",
-  "builtAt": "2026-12-20",
+  "contentHash": "d0d4d3dda572e8fa",
+  "builtAt": "2026-12-21",
   "launch": "2026-10-18",
   "deck": [
     "one-question",
@@ -118,6 +118,18 @@
       "q": "The weekly source check",
       "sub": "Which quotes are still on their pages, and which need another look",
       "keys": "source sources check checked checking fresh freshness quote quotes broken link links dead outdated stale verify verified trust"
+    },
+    {
+      "href": "/new",
+      "q": "What’s new on Hum",
+      "sub": "Every answer in the order it was added, and a feed to follow",
+      "keys": "new newest latest recent recently added update updates updated changes feed rss atom subscribe follow news; what is new; whats new; what s new; new answers; latest answers"
+    },
+    {
+      "href": "/for-teachers",
+      "q": "Hum in the classroom: a lesson for teachers",
+      "sub": "One lesson on checking a claim against its source, free to print",
+      "keys": "teacher teachers teach teaching school schools class classroom lesson lessons plan student students pupils worksheet activity education media literacy print printable"
     },
     {
       "href": "/how-we-know.html",

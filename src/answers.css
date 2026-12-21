@@ -150,8 +150,19 @@ ul.plain { margin: 0; padding-left: 20px; }
 .foot a { color: var(--color-text-muted); display: inline-flex; min-height: 44px; align-items: center; }
 
 @media (max-width: 380px) { .choices, .shelves { grid-template-columns: 1fr; } }
+/* /for-teachers: a lesson that prints as a worksheet. The verdicts stay shut on paper unless the teacher opens them. */
+.teach .mins { font: 600 .75rem/1 var(--num); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); margin-left: 8px; white-space: nowrap; }
+.teach ol.plain, .teach-claims { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+.teach-claims { font-size: 1.0625rem; }
+.teach-key { border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+.teach-key summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 700; list-style: none; }
+.teach-key summary::-webkit-details-marker { display: none; }
+.teach-key summary::after { content: "+"; margin-left: auto; font-family: var(--num); color: var(--color-text-muted); }
+.teach-key[open] summary::after { content: "–"; }
+.teach-key > div { padding-bottom: var(--space-md); display: flex; flex-direction: column; gap: 10px; }
 @media print {
-  .nav, .foot, .share, .cardnav, .search, .skip-link { display: none !important; }
+  .nav, .foot, .share, .cardnav, .search, .skip-link, .no-print { display: none !important; }
+  .teach-key:not([open]) { display: none; }
   .folds details > div { display: flex !important; }
 }
 

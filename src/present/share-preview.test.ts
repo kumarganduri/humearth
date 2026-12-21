@@ -14,6 +14,12 @@ describe('shared /2030 link previews', () => {
   it('matches what the page itself shows for the same link (same model)', () => {
     expect(sharedPreview('?mix=world:100', d)!.title).toBe('My 2030: 449 million tonnes of CO2 from data centres');
   });
+  it('a result under 100 is a whole number in the title, like the number on its card', () => {
+    const p = sharedPreview('?mix=clean:100&eff=100', d)!;
+    expect(p.title).toMatch(/^My 2030: \d+ million tonnes of CO2 from data centres$/);
+    expect(p.image).toBe(`/og/2030/${/: (\d+) /.exec(p.title)![1]}.png`);
+    expect(p.imageAlt).toContain(`${/: (\d+) /.exec(p.title)![1]} million tonnes`);
+  });
   it('plain /2030 (no choices) keeps the page\'s own preview', () => {
     expect(sharedPreview('', d)).toBeNull();
     expect(sharedPreview('?utm_source=x', d)).toBeNull();

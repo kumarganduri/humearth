@@ -113,6 +113,8 @@ export interface Guess {
 
 export interface Answer {
   slug: string;
+  /** The day the answer was added to Hum (YYYY-MM-DD). Orders What’s new and the feed. */
+  added: string;
   /** The answer in plain words: the verdict and one everyday comparison (phone charges, kettles, km), no energy units.
    *  Shown first on the answer page and on the front door's claim cards. */
   plain: string;

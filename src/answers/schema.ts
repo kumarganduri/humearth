@@ -117,6 +117,9 @@ function validateAnswer(a: Answer, src: AnswersSource, slugs: Set<string>, rungs
     if (/[—–] /.test(a.plain) || a.plain.includes(' — ')) errs.push(`${key}.plain: no dashes`);
   }
   if (str(a.slug) && !SLUG.test(a.slug)) errs.push(`${key}.slug: lowercase words joined by hyphens`);
+  // The day the answer first went on Hum: What’s new and the feed are ordered by it.
+  if (!str(a.added) || !DATE.test(a.added) || Number.isNaN(Date.parse(a.added))) errs.push(`${key}.added: the day it was added, YYYY-MM-DD`);
+  else if (str(src.launch) && a.added < src.launch) errs.push(`${key}.added: ${a.added} is before the launch (${src.launch})`);
   if (!CATEGORIES.includes(a.cat)) errs.push(`${key}.cat: unknown category`);
   if (a.type === 'claim') {
     if (!STAMPS.includes(a.stamp!)) errs.push(`${key}.stamp: one of ${STAMPS.join(', ')}`);
