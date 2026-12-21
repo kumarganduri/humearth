@@ -8,6 +8,7 @@ import { teachBody } from './teach';
 import { correctionsBody } from './data';
 import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
 import { CONVERT_PATH, convertBody } from './convert';
+import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, sumsBody } from './extra';
 import { timesFit, todaySlug } from './pure';
 
 export const NAV_LINKS: [href: string, label: string][] = [
@@ -23,7 +24,7 @@ export function navHtml(current?: string): string {
   return `<header class="nav"><a class="wordmark" href="/" aria-label="Hum home">Hum</a><nav aria-label="Main" class="nav-links">${links}</nav></header>`;
 }
 
-export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/about">Who makes Hum</a><span class="foot-tools">More: <a href="/for-teachers">For teachers</a> · <a href="/press">For journalists</a> · <a href="/glossary">Glossary</a> · <a href="/open-data">Open data</a> · <a href="/corrections">Corrections</a></span><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/convert">Converter</a> · <a href="/quiz">Quiz</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
+export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/about">Who makes Hum</a><span class="foot-tools">More: <a href="/claims">Claims, checked</a> · <a href="/in-brief">In brief</a> · <a href="/for-teachers">For teachers</a> · <a href="/press">For journalists</a> · <a href="/glossary">Glossary</a> · <a href="/open-data">Open data</a> · <a href="/corrections">Corrections</a></span><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/convert">Converter</a> · <a href="/quiz">Quiz</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
 
 const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-latin-400-normal', 'atkinson-hyperlegible-next-latin-700-normal', 'atkinson-hyperlegible-mono-latin-600-normal']
   .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`).join('\n    ');
@@ -32,6 +33,9 @@ const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-
 export const SEARCH_LINK = '<link rel="search" type="application/opensearchdescription+xml" title="Hum" href="/opensearch.xml" />';
 
 /** Tells feed readers (and browsers that look) where Hum’s feed is. Also in the hand-written pages’ heads. */
+/** Lets a phone add Hum to its home screen with its own name and icon. */
+export const APP_LINKS = '<link rel="manifest" href="/manifest.webmanifest" />\n    <link rel="apple-touch-icon" href="/og/apple-touch-icon.png" />';
+
 export const FEED_LINK = '<link rel="alternate" type="application/atom+xml" title="Hum: new answers" href="/feed.xml" />';
 
 interface Shell { title: string; description: string; path: string; ogImage: string; ogAlt: string; body: string; nav?: string; /** schema.org data for search engines */ ld?: object; noindex?: boolean; /** the page's script entry (default: the answer pages' Share button) */ script?: string }
@@ -53,6 +57,7 @@ export function pageShell(p: Shell): string {
     <link rel="canonical" href="${url}" />
     ${FEED_LINK}
     ${SEARCH_LINK}
+    ${APP_LINKS}
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Hum" />
     <meta property="og:url" content="${url}" />
@@ -126,7 +131,7 @@ export function answerPages(src: AnswersSource): Record<string, string> {
   });
   out['glossary.html'] = pageShell({
     title: 'Words and units, in plain words · Hum', description: 'What MW, TWh, PUE, scope 3, inference and the other words in reports about AI and data centres mean, in plain words.',
-    path: '/glossary', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: glossaryBody(src, REPO),
+    path: '/glossary', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: glossaryBody(src, REPO), ld: glossaryLd(src),
   });
   out['press.html'] = pageShell({
     title: 'For journalists · Hum', description: 'The numbers and verdicts journalists ask for about AI’s electricity, water and CO₂, each with its source, and how to quote Hum.',
@@ -139,6 +144,18 @@ export function answerPages(src: AnswersSource): Record<string, string> {
   out['convert.html'] = pageShell({
     title: 'What does that number mean? · Hum', description: 'Turn the MW, GW and TWh in news about data centres into phone charges, homes and a share of the world’s data centres. Every yardstick is sourced.',
     path: CONVERT_PATH, ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: convertBody(src), script: '/src/convert.ts',
+  });
+  out['claims.html'] = pageShell({
+    title: 'Claims, checked · Hum', description: 'What people say about AI’s electricity, water and CO₂, sorted by verdict: false, partly true, true, and nobody knows. Every verdict links to its sources.',
+    path: '/claims', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: claimsBody(src), ld: claimsLd(src), nav: '/topics',
+  });
+  out['in-brief.html'] = pageShell({
+    title: 'Every answer, in plain words · Hum', description: 'All of Hum’s answers about AI’s electricity, water and CO₂ on one page, a line or two each, with no units to decode.',
+    path: '/in-brief', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: briefBody(src), nav: '/topics',
+  });
+  out['sums.html'] = pageShell({
+    title: 'Check Hum’s sums · Hum', description: 'Every sum Hum does, written out with arithmetic you can type into a calculator, and the answer each one belongs to.',
+    path: '/sums', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: sumsBody(src),
   });
   out['about.html'] = pageShell({
     title: 'Who makes Hum · Hum', description: 'Hum is an independent, open-source project made and paid for by Kumar Ganduri. No AI company, energy company or advertiser funds it.',
@@ -166,7 +183,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -251,7 +268,8 @@ export function aboutBody(src: AnswersSource): string {
 <li>Every week, a script looks for each quote again, on every page that lets it in. If one has changed or gone, it is reviewed. <a href="/sources">This week’s check</a>.</li>
 <li>When nobody has published a number, Hum says so.</li>
 </ul>
-<p>There are ${src.answers.length} reviewed answers so far. <a href="/how-we-know.html">How we know</a> has the full method and every source, and <a href="/new">What’s new</a> lists the answers as they are added.</p>
+${kindsHtml(src)}
+<p>There are ${src.answers.length} reviewed answers so far. <a href="/in-brief">All of them in plain words, on one page</a>. <a href="/how-we-know.html">How we know</a> has the full method and every source, and <a href="/new">What’s new</a> lists the answers as they are added.</p>
 <h2>Found a mistake?</h2>
 <p>Please say so. <a href="${REPO}/issues/new" rel="noopener noreferrer">Report an error on GitHub</a>, with the page and what looks wrong. Corrections are made in the open: <a href="/corrections">the list of corrections</a>.</p>
 <h2>Open source</h2>
@@ -277,6 +295,9 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
     { href: '/quiz', q: 'Test yourself: a quiz of ten guesses', sub: 'Guess, then see the answer and its sources. Send a friend the same ten', keys: 'quiz quizzes game play test guess guessing trivia challenge score fun' },
     { href: '/glossary', q: 'Words and units, in plain words', sub: 'What MW, TWh, PUE, scope 3 and inference mean', keys: 'glossary word words term terms jargon definition definitions meaning unit units abbreviation abbreviations dictionary' },
     { href: '/press', q: 'For journalists: key numbers and how to quote Hum', sub: 'The figures and verdicts people ask for, each with its source', keys: 'journalist journalists press media reporter reporters newsroom quote quoting fact sheet facts interview story article embed' },
+    { href: '/claims', q: 'Claims, checked: every verdict in one list', sub: 'What people say about AI and data centres, sorted into false, partly true, true and nobody knows', keys: 'claim claims myth myths rumour rumours rumor rumors debunk debunked misinformation checked verdict verdicts; fact check; fact checks; true or false; is it true' },
+    { href: '/in-brief', q: 'Every answer, in plain words', sub: 'All of Hum’s answers on one page, a line or two each', keys: 'brief summary summaries overview short shortest quick everything all gist digest simple; in brief; cheat sheet; one page; tl dr; the short version' },
+    { href: '/sums', q: 'Check Hum’s sums', sub: 'Every sum Hum does, with arithmetic you can type into a calculator', keys: 'sum sums maths math arithmetic calculation calculations working workings worked multiply formula formulas; show your working; how did you work that out; check the maths; check the math' },
     ...glossaryFindables(glossary),
   ];
 }
@@ -364,6 +385,7 @@ export function homeBody(src: AnswersSource): string {
   <p class="muted">Tap a claim you’ve heard. Hum’s verdict comes from the sources, and each one links to them.</p>
   <div class="claims" id="claims">${claimCards}</div>
   <p class="score muted js-only" id="score" aria-live="polite">${claims.length} claims to check.</p>
+  <p class="more-links"><a href="/claims">All ${checkedClaims(src).length} checked claims</a></p>
 </section>
 
 <section class="zoom" id="zoom" aria-labelledby="zoom-h"><div class="stage">

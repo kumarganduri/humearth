@@ -6,7 +6,7 @@ test('Use Hum’s data: every file it offers is there, and the spreadsheets have
   await page.goto('/open-data');
   await expect(page.locator('h1')).toHaveText('Use Hum’s data');
   const hrefs = await page.locator('main .rows a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
-  expect(hrefs).toHaveLength(7);
+  expect(hrefs).toHaveLength(8);
   for (const h of hrefs) expect((await request.get(h)).status(), h).toBe(200);
   const answers = await (await request.get('/data/answers.csv')).text();
   expect(answers.split('\r\n')[0]).toBe('url,question,verdict,short_answer,in_plain_words,topic,added,sources_last_checked');

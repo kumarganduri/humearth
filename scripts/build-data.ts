@@ -15,6 +15,7 @@ import { extractInlineStyles } from '../src/present/inline-styles';
 import { validateAnswersSource } from '../src/answers/schema';
 import { answerPages, answersFile, feedXml, FOOTER_HTML, homeBody, pageShell, REPO, sitemapXml, todayBody } from '../src/answers/pages';
 import { answersCsv, dataBody, sourcesCsv } from '../src/answers/data';
+import { dataLd, sumsCsv } from '../src/answers/extra';
 import { homesData } from '../src/answers/render';
 import { YEAR_PATH, yearCompare, yearPageHtml } from '../src/present/year';
 import { quoteRows, sourcesBody } from '../src/how/sources';
@@ -162,9 +163,10 @@ try {
   const allQuotes = quoteRows(sourceFiles, null);
   writeFileSync('public/data/answers.csv', answersCsv(src));
   writeFileSync('public/data/sources.csv', sourcesCsv(allQuotes));
+  writeFileSync('public/data/sums.csv', sumsCsv(src));
   writeFileSync('open-data.html', pageShell({
     title: 'Use Hum’s data · Hum', description: 'Download every answer and every quote behind Hum as spreadsheet or JSON files. Free to use, with what to keep in mind.',
-    path: '/open-data', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: dataBody(src, { quotes: allQuotes.length, pages: new Set(allQuotes.map((q) => q.url)).size }, REPO),
+    path: '/open-data', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: dataBody(src, { quotes: allQuotes.length, pages: new Set(allQuotes.map((q) => q.url)).size }, REPO), ld: dataLd(src, REPO),
   }));
   // Your year of AI: the calculator, prebuilt with an average user's year (the same engine as /earth's "Your part").
   writeFileSync('your-ai-year.html', pageShell({

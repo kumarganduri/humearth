@@ -68,3 +68,12 @@ for (const a of answers) {
   writeFileSync(`dist/og/q/${a.slug}.png`, Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256)));
 }
 console.log(`wrote dist/og/q/*.png (${answers.length} answer cards)`);
+
+// Home-screen icons (public/manifest.webmanifest, apple-touch-icon): the favicon's two circles on the site's
+// night colour, kept inside the middle 62% so a round or squircle mask never cuts them.
+const marks = /<svg[^>]*>(.*)<\/svg>/s.exec(readFileSync('public/favicon.svg', 'utf8'))![1]!;
+const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#0B0D12"/><g transform="translate(16 16) scale(.62) translate(-16.25 -16.75)">${marks}</g></svg>`;
+for (const [name, size] of [['icon-192', 192], ['icon-512', 512], ['apple-touch-icon', 180]] as const) {
+  writeFileSync(`dist/og/${name}.png`, new Resvg(iconSvg, { fitTo: { mode: 'width', value: size } }).render().asPng());
+}
+console.log('wrote dist/og/icon-192.png, icon-512.png, apple-touch-icon.png');

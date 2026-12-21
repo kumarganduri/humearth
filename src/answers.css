@@ -212,3 +212,15 @@ ul.plain { margin: 0; padding-left: 20px; }
 .fresh-list .used a { color: var(--color-text-muted); }
 .sources-page details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
 @media (max-width: 520px) { .fresh-sum div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* /claims, /in-brief: links that jump to a group. /sums: each sum with arithmetic to retype. */
+.jump { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9375rem; }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; }
+.about h2[id] { scroll-margin-top: 80px; }
+.brief dt { font-weight: 400; }
+.brief dt a { font-weight: 700; }
+.sums.all { display: flex; flex-direction: column; gap: 10px; font-size: .9375rem; }
+.sums.all li { overflow-wrap: anywhere; }
+.sums .check { display: block; color: var(--color-text-muted); font-size: .8125rem; }
+.brief dt a, .about h2 > a:only-child { display: inline-block; padding-block: 10px; }
+.brief dd { margin-top: 0; }

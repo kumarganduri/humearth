@@ -166,6 +166,8 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 >
 > **[for reporters]** The figures people ask for, each with its source, and how to quote Hum: https://humearth.org/press. To turn a headline's MW, GW or TWh into homes and a share of the world's data centres: https://humearth.org/convert (1 GW at full power all year is 8.76 TWh, about 830,000 US homes; real sites run below full power, and the page says so).
 >
+> **[for sceptics]** Every claim Hum has checked, sorted by verdict: https://humearth.org/claims. Every sum Hum does, with arithmetic you can type into a calculator: https://humearth.org/sums.
+>
 > Kumar Ganduri
 > https://humearth.org/about
 

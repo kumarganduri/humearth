@@ -42,6 +42,7 @@ export function dataBody(src: AnswersSource, n: { quotes: number; pages: number 
 <ul class="rows">
 ${file('/data/answers.csv', `Every answer (${src.answers.length})`, 'CSV', 'The question, Hum’s verdict, the short answer, the day it was added and the day its sources were last checked. Opens in any spreadsheet.')}
 ${file('/data/sources.csv', `Every quote (${n.quotes.toLocaleString('en-US')}, from ${n.pages.toLocaleString('en-US')} pages)`, 'CSV', 'Who published it, the link, the words quoted, the day they were checked, and where Hum uses them.')}
+${file('/data/sums.csv', `Every sum (${Object.keys(src.calcs).length})`, 'CSV', 'Each sum Hum does, its arithmetic and result, anything it assumes, and the answers that use it.')}
 ${file('/data/answers.json', 'The answers in full', 'JSON', 'What the site itself loads: each answer with its text, its figures and when the file was built.')}
 ${file('/data/constants.json', 'What one use takes', 'JSON', 'One question, picture and short video; water and CO₂ for each kWh. Each with a low, a middle and a high.')}
 ${file('/data/series.json', 'Data centres year by year', 'JSON', 'Electricity and CO₂ as published, with the years in between marked as worked out by Hum.')}

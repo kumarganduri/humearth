@@ -1,0 +1,134 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { briefBody, checkedClaims, claimsBody, claimsLd, dataLd, glossaryLd, kindsHtml, otherSums, sumCheck, SUMS_CSV_HEAD, sumsBody, sumsCsv, VERDICT_ORDER } from './extra';
+import { answerPages, answersFile, FOOTER_HTML, homeBody, REPO, searchPages, sitemapXml } from './pages';
+import { matches } from './pure';
+import { evaluate } from './schema';
+import type { AnswersSource, Findable } from './types';
+
+const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource;
+const count = (html: string, needle: string) => html.split(needle).length - 1;
+
+describe('/claims', () => {
+  const claims = checkedClaims(src);
+  const html = claimsBody(src);
+  it('lists every checked claim once, under its verdict, with a link to its page', () => {
+    expect(claims.length).toBe(src.answers.filter((a) => a.stamp).length);
+    for (const a of claims) expect(count(html, `href="/q/${a.slug}"`), a.slug).toBe(1);
+    expect(html).toContain(`${claims.length} things people say`);
+  });
+  it('groups them false first, and leaves out a verdict nothing has', () => {
+    const at = VERDICT_ORDER.map(([, , id]) => html.indexOf(`<h2 id="${id}">`));
+    expect(at.every((i) => i > 0)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    for (const [stamp, label] of VERDICT_ORDER) expect(html).toContain(`${label} (${claims.filter((a) => a.stamp === stamp).length})`);
+    const noTrue = claimsBody({ ...src, answers: src.answers.filter((a) => a.stamp !== 'YES') });
+    expect(noTrue).not.toContain('id="true"');
+  });
+  it('tells search engines the list', () => {
+    const ld = claimsLd(src) as { itemListElement: { url: string; position: number }[] };
+    expect(ld.itemListElement).toHaveLength(claims.length);
+    expect(ld.itemListElement[0]!.url).toBe(`https://humearth.org/q/${claims[0]!.slug}`);
+  });
+});
+
+describe('/in-brief', () => {
+  const html = briefBody(src);
+  it('has every answer once, with its plain words and no energy units', () => {
+    for (const a of src.answers) expect(count(html, `href="/q/${a.slug}"`), a.slug).toBe(1);
+    expect(html).toContain(`All ${src.answers.length} of Hum’s answers`);
+    expect(html).toContain('One full phone charge is enough for 10 to 80 short questions');
+    expect(html).not.toMatch(/\b[kMGT]?Wh\b|\b[MG]W\b/);
+  });
+});
+
+describe('/sums', () => {
+  const html = sumsBody(src);
+  const keys = Object.keys(src.calcs);
+  it('shows every sum with arithmetic that really gives its result', () => {
+    for (const k of keys) {
+      const c = src.calcs[k]!;
+      expect(html, k).toContain(sumCheck(c).replace(/&/g, '&amp;'));
+      const [expr, result] = sumCheck(c).split(' ≈ ');
+      expect(Math.abs(evaluate(expr!) - Number(result)) / Math.abs(Number(result))).toBeLessThan(0.06);
+    }
+    expect(html).toContain(`Here are all ${keys.length}`);
+    expect(html).toContain('6706/3600 ≈ 1.86');
+  });
+  it('names what a sum assumes, and keeps the sums no answer uses', () => {
+    expect(html).toContain('Assumes a heavy user asking 50 questions a day.');
+    const rest = otherSums(src);
+    expect(rest.length).toBeGreaterThan(0);
+    expect(html).toContain('Behind the size ladder');
+    for (const k of rest) expect(src.answers.some((a) => a.calcs.includes(k))).toBe(false);
+  });
+  it('is also a spreadsheet, one row a sum', () => {
+    const rows = sumsCsv(src).trimEnd().split('\r\n');
+    expect(rows[0]).toBe(SUMS_CSV_HEAD.join(','));
+    expect(rows).toHaveLength(keys.length + 1);
+    expect(sumsCsv(src)).toContain('llama_wh,"6,706 J ÷ 3,600 ≈ 1.86 Wh",6706/3600,1.86,,https://humearth.org/q/');
+  });
+});
+
+describe('what kind of quotes', () => {
+  it('counts every quote once, by the kind its source file gives it', () => {
+    const html = kindsHtml(src);
+    const all = Object.values(src.sources);
+    const shown = [...html.matchAll(/<li><span class="num">([\d,]+)<\/span>/g)].map((m) => Number(m[1]!.replace(/,/g, '')));
+    expect(shown.reduce((a, b) => a + b, 0)).toBe(all.length);
+    expect(html).toContain(`<span class="num">${all.filter((s) => s.kind === 'company_claim').length}</span> are a company’s figures about itself`);
+    expect(html).toContain('<span class="num">1</span> is a row of a published data file');
+  });
+});
+
+describe('schema.org data', () => {
+  it('describes the downloads and the glossary', () => {
+    const d = dataLd(src, REPO) as { '@type': string; distribution: { contentUrl: string }[]; license: string };
+    expect(d['@type']).toBe('Dataset');
+    expect(d.distribution.map((x) => x.contentUrl)).toContain('https://humearth.org/data/sums.csv');
+    expect(d.license).toBe(`${REPO}/blob/main/LICENSE`);
+    const g = glossaryLd(src) as { hasDefinedTerm: unknown[] };
+    expect(g.hasDefinedTerm).toHaveLength(src.glossary!.length);
+  });
+});
+
+describe('the pages are wired in', () => {
+  const pages = answerPages(src);
+  it('are generated, linked, searchable and in the sitemap', () => {
+    expect(pages['claims.html']).toContain('<h1>Claims, checked</h1>');
+    expect(pages['in-brief.html']).toContain('<h1>Every answer, in plain words</h1>');
+    expect(pages['sums.html']).toContain('<h1>Check Hum’s sums</h1>');
+    for (const p of ['/claims', '/in-brief', '/sums']) {
+      expect(sitemapXml(src)).toContain(`<loc>https://humearth.org${p}</loc>`);
+      expect(searchPages([], src.glossary).some((x) => x.href === p)).toBe(true);
+    }
+    for (const p of ['/claims', '/in-brief']) expect(FOOTER_HTML).toContain(`href="${p}"`);
+    expect(pages['about.html']).toContain('href="/sums"');
+    expect(pages['about.html']).toContain('href="/in-brief"');
+    expect(homeBody(src)).toContain(`<a href="/claims">All ${checkedClaims(src).length} checked claims</a>`);
+    expect(pages['claims.html']).toContain('"@type":"ItemList"');
+    expect(pages['glossary.html']).toContain('"@type":"DefinedTermSet"');
+  });
+  it('every generated page can be added to a home screen', () => {
+    for (const html of Object.values(pages)) {
+      expect(html).toContain('<link rel="manifest" href="/manifest.webmanifest" />');
+      expect(html).toContain('<link rel="apple-touch-icon" href="/og/apple-touch-icon.png" />');
+    }
+    const m = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8')) as { short_name: string; icons: { src: string }[] };
+    expect(m.short_name).toBe('Hum');
+    expect(m.icons.map((i) => i.src)).toEqual(['/og/icon-192.png', '/og/icon-512.png', '/favicon.svg']);
+  });
+  it('search finds them, and still puts answers first', () => {
+    const f = answersFile(src, 'x', 'now');
+    const all: Findable[] = [...f.answers, ...f.pages];
+    const top = (q: string) => { const m = matches(q, all)[0]; return m ? (m.href ?? m.slug) : null; };
+    expect(top('fact check')).toBe('/claims');
+    expect(top('debunked')).toBe('/claims');
+    expect(top('myths')).toBe('google-search'); // the answers filed under myths still come first
+    expect(top('check the maths')).toBe('/sums');
+    expect(top('summary')).toBe('/in-brief');
+    expect(top('bottle of water')).toBe('bottle-of-water');
+    expect(top('is it true that AI uses water')).toBe('bottle-of-water'); // “true” is not a word to search by
+    expect(top('true or false')).toBe('/claims');
+  });
+});
