@@ -1,6 +1,14 @@
 {
   "$comment": "Hum v4 reviewed answers. Every number a reader sees must be in a cited quote or a checked sum (src/answers/schema.ts). Sums are evaluated by the build.",
   "launch": "2026-10-18",
+  "corrections": [
+    {
+      "date": "2026-12-20",
+      "page": "/about",
+      "pageName": "Who makes Hum, and How we know",
+      "text": "Both pages said each quote is checked again on its page every week. That overstated it: a script does the check, and many sites refuse it. Both pages now say what the check does, and a new page, the weekly source check, shows what it finds."
+    }
+  ],
   "deck": [
     "one-question",
     "power-mix",

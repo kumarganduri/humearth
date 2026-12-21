@@ -13,7 +13,8 @@ import { livePageHtml } from '../src/present/live';
 import { simPageHtml } from '../src/present/sim';
 import { extractInlineStyles } from '../src/present/inline-styles';
 import { validateAnswersSource } from '../src/answers/schema';
-import { answerPages, answersFile, feedXml, FOOTER_HTML, homeBody, pageShell, sitemapXml, todayBody } from '../src/answers/pages';
+import { answerPages, answersFile, feedXml, FOOTER_HTML, homeBody, pageShell, REPO, sitemapXml, todayBody } from '../src/answers/pages';
+import { answersCsv, dataBody, sourcesCsv } from '../src/answers/data';
 import { homesData } from '../src/answers/render';
 import { YEAR_PATH, yearCompare, yearPageHtml } from '../src/present/year';
 import { quoteRows, sourcesBody } from '../src/how/sources';
@@ -156,6 +157,14 @@ try {
   writeFileSync('sources.html', pageShell({
     title: 'The weekly source check · Hum', description: 'Every number on Hum comes from a quote on its source’s own page. Every week a script tries to open each page again and looks for each quote. Here is what the check found.',
     path: '/sources', ogImage: '/og/sources.png', ogAlt: 'Hum: the weekly source check.', body: sourcesBody(quoteRows(sourceFiles, fresh), fresh),
+  }));
+  // Open data: the page, and the answers and every quote as spreadsheet files.
+  const allQuotes = quoteRows(sourceFiles, null);
+  writeFileSync('public/data/answers.csv', answersCsv(src));
+  writeFileSync('public/data/sources.csv', sourcesCsv(allQuotes));
+  writeFileSync('open-data.html', pageShell({
+    title: 'Use Hum’s data · Hum', description: 'Download every answer and every quote behind Hum as spreadsheet or JSON files. Free to use, with what to keep in mind.',
+    path: '/open-data', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: dataBody(src, { quotes: allQuotes.length, pages: new Set(allQuotes.map((q) => q.url)).size }, REPO),
   }));
   // Your year of AI: the calculator, prebuilt with an average user's year (the same engine as /earth's "Your part").
   writeFileSync('your-ai-year.html', pageShell({

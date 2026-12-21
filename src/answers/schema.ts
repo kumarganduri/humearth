@@ -168,6 +168,17 @@ export function validateAnswersSource(input: unknown): string[] {
   for (const a of src.answers) {
     if (isObj(a) && str(a.slug)) { if (slugs.has(a.slug)) errs.push(`answers[${a.slug}]: duplicate slug`); slugs.add(a.slug); }
   }
+  if (src.corrections !== undefined && !Array.isArray(src.corrections)) errs.push('corrections: must be a list');
+  (Array.isArray(src.corrections) ? src.corrections : []).forEach((c, i) => {
+    const key = `corrections[${i}]`;
+    if (!isObj(c)) return errs.push(`${key}: must be an object`);
+    if (!str(c.date) || !DATE.test(c.date) || Number.isNaN(Date.parse(c.date))) errs.push(`${key}.date: the day it was fixed, YYYY-MM-DD`);
+    else if (str(src.launch) && c.date < src.launch) errs.push(`${key}.date: ${c.date} is before the launch (${src.launch})`);
+    if (!str(c.text)) errs.push(`${key}.text: say what was wrong and what the site says now`);
+    if (c.slug !== undefined && !slugs.has(c.slug)) errs.push(`${key}.slug: unknown answer "${c.slug}"`);
+    if (c.page !== undefined && (!str(c.page) || !/^\/[a-z0-9./#-]*$/.test(c.page) || !str(c.pageName))) errs.push(`${key}.page: a path on this site ("/about") with a pageName`);
+    if ((c.slug === undefined) === (c.page === undefined)) errs.push(`${key}: name the answer (slug) or the page (page, pageName), not both`);
+  });
   const rungs = new Set((src.ladder ?? []).map((r) => r.key));
   (src.ladder ?? []).forEach((r, i) => {
     const key = `ladder[${r.key ?? i}]`;

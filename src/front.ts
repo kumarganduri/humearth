@@ -14,7 +14,7 @@ import './base.css';
 import './answers.css';
 import './front.css';
 import { energy, esc } from './answers/render';
-import { homeFor, matches, timesFit, type LocalHome } from './answers/pure';
+import { homeFor, matches, searchFromHash, searchHash, timesFit, type LocalHome } from './answers/pure';
 import { findRow, FIND_SHOWN, FIND_START, REPO } from './answers/pages';
 import { cleanAsk } from './ask/clean';
 import type { AnswersFile, Findable } from './answers/types';
@@ -245,8 +245,26 @@ function startLookup() {
   input.addEventListener('focus', () => {
     if (matchMedia('(max-width: 760px)').matches) input.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
   });
+  // The address follows the search ("#q=water"), so a search can be sent as a link. It is after the #: never sent to a server.
+  let linkTimer = 0;
+  const keepLink = (v: string) => {
+    clearTimeout(linkTimer);
+    linkTimer = window.setTimeout(() => {
+      if (!v && !location.hash.startsWith('#q=')) return; // leave another anchor (#zoom) alone
+      try { history.replaceState(history.state, '', v ? searchHash(v) : location.pathname + location.search); } catch { /* some browsers limit how often */ }
+    }, 300);
+  };
+  const fromLink = () => {
+    const v = searchFromHash(location.hash);
+    if (!v || v === input.value.trim()) return;
+    input.value = v;
+    input.dispatchEvent(new Event('input'));
+    if (matchMedia('(max-width: 760px)').matches) input.scrollIntoView({ block: 'start' });
+  };
+  addEventListener('hashchange', fromLink);
   input.addEventListener('input', async () => {
     const v = input.value.trim();
+    keepLink(v);
     const d = await load().catch(() => null);
     if (!d || input.value.trim() !== v) return;
     if (!v) ask.hide();
@@ -264,6 +282,7 @@ function startLookup() {
       ask.offer(v);
     }
   });
+  fromLink();
 }
 
 /** "Send this question": nothing leaves the page until the visitor presses it, and only the text shown is sent. */

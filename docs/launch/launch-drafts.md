@@ -1,6 +1,6 @@
 # Hum: launch drafts
 
-Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country), and again the same day for the six local answers (Loudoun County, Phoenix, Querétaro, and bills in Ireland, Great Britain and Georgia). Refreshed 2026-12-20 for the calculator (Your year of AI), the weekly source check page and the question box. Every figure below is taken from a live answer or the calculator on humearth.org; if you change a number, check it against that page first.
+Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country), and again the same day for the six local answers (Loudoun County, Phoenix, Querétaro, and bills in Ireland, Great Britain and Georgia). Refreshed 2026-12-20 for the calculator (Your year of AI), the weekly source check page and the question box, and 2026-12-21 for What's new, the lesson for teachers, the open data page and the corrections list. Every figure below is taken from a live answer or the calculator on humearth.org; if you change a number, check it against that page first.
 
 **Before posting anywhere**
 
@@ -50,7 +50,7 @@ Post at news.ycombinator.com/submit. Weekday mornings US Eastern time tend to ge
 >
 > **[once the question box is on]** If you search for something Hum hasn't checked, you can send the question. Hum keeps only the text and the day, for 90 days.
 >
-> There are 55 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth
+> There are 55 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth. The answers and all the quotes are also there as CSV files (https://humearth.org/open-data), and mistakes Hum has fixed are listed at https://humearth.org/corrections.
 >
 > **[optional]** I built it with heavy use of an AI coding assistant, which is part of why I wanted the numbers checked by the build and not by trust.
 >
@@ -162,7 +162,7 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 >
 > **[for teachers]** There's a one-lesson plan on checking a claim against its source, free to print: https://humearth.org/for-teachers. It uses a calculator where a class can add up a year of their own AI use, with every figure shown as a range: https://humearth.org/your-ai-year
 >
-> **[for newsletter writers and reporters]** New answers are listed at https://humearth.org/new, which also has a feed.
+> **[for newsletter writers and reporters]** New answers are listed at https://humearth.org/new, which also has a feed. The quotes behind every answer can be downloaded as a spreadsheet: https://humearth.org/open-data
 >
 > Kumar Ganduri
 > https://humearth.org/about

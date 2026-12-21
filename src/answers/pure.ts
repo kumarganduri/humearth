@@ -75,3 +75,21 @@ export function localLine(l: { kwh: number; as: 'homes' | 'share'; what: string 
   if (l.as === 'homes') return `Where you are: ${l.what} would use as much electricity as about ${timesFit(l.kwh / home.kwh)} ${plural}. ${basis}`;
   return `Where you are: ${l.what} use about ${Math.round((l.kwh / home.kwh) * 100)}% of the electricity of ${home.label} in a year. ${basis}`;
 }
+
+/** The longest search a link carries (the same as a sent question). */
+export const SEARCH_MAX = 120;
+
+/** A search as the end of a link: "#q=bottle%20of%20water". After the #, so browsers never send it to a server. */
+export const searchHash = (v: string) => (v.trim() ? `#q=${encodeURIComponent(v.trim().slice(0, SEARCH_MAX))}` : '');
+
+/** The search a link carries, or '' when it carries none (or something that isn't text). */
+export function searchFromHash(hash: string): string {
+  const m = /^#q=([^&]*)/.exec(hash);
+  if (!m) return '';
+  try {
+    // Control and invisible characters become spaces, as in a sent question (src/ask/clean.ts).
+    return decodeURIComponent(m[1]!.replace(/\+/g, ' ')).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, SEARCH_MAX);
+  } catch {
+    return '';
+  }
+}

@@ -5,6 +5,7 @@
 import { CATEGORIES, type Answer, type AnswersFile, type AnswersSource, type Findable } from './types';
 import { answerPage, answerRow, cardHtml, dateWords, energy, esc, homesData, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
 import { teachBody } from './teach';
+import { correctionsBody } from './data';
 import { timesFit, todaySlug } from './pure';
 
 export const NAV_LINKS: [href: string, label: string][] = [
@@ -20,7 +21,7 @@ export function navHtml(current?: string): string {
   return `<header class="nav"><a class="wordmark" href="/" aria-label="Hum home">Hum</a><nav aria-label="Main" class="nav-links">${links}</nav></header>`;
 }
 
-export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/for-teachers">For teachers</a><a href="/about">Who makes Hum</a><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
+export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/about">Who makes Hum</a><span class="foot-tools">More: <a href="/for-teachers">For teachers</a> · <a href="/open-data">Open data</a> · <a href="/corrections">Corrections</a></span><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
 
 const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-latin-400-normal', 'atkinson-hyperlegible-next-latin-700-normal', 'atkinson-hyperlegible-mono-latin-600-normal']
   .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`).join('\n    ');
@@ -113,6 +114,10 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     title: 'Hum in the classroom · Hum', description: 'One lesson on checking a claim against its source, using what people say about AI’s electricity, water and CO₂. Free to print and copy.',
     path: '/for-teachers', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: teachBody(src, { claims: FRONT_CLAIMS, repo: REPO }),
   });
+  out['corrections.html'] = pageShell({
+    title: 'Corrections · Hum', description: 'When Hum gets something wrong, it is fixed and listed here: the day, what was wrong, and what the site says now.',
+    path: '/corrections', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: correctionsBody(src, REPO),
+  });
   out['about.html'] = pageShell({
     title: 'Who makes Hum · Hum', description: 'Hum is an independent, open-source project made and paid for by Kumar Ganduri. No AI company, energy company or advertiser funds it.',
     path: '/about', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: aboutBody(src),
@@ -139,7 +144,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -226,9 +231,9 @@ export function aboutBody(src: AnswersSource): string {
 </ul>
 <p>There are ${src.answers.length} reviewed answers so far. <a href="/how-we-know.html">How we know</a> has the full method and every source, and <a href="/new">What’s new</a> lists the answers as they are added.</p>
 <h2>Found a mistake?</h2>
-<p>Please say so. <a href="${REPO}/issues/new" rel="noopener noreferrer">Report an error on GitHub</a>, with the page and what looks wrong. Corrections are made in the open.</p>
+<p>Please say so. <a href="${REPO}/issues/new" rel="noopener noreferrer">Report an error on GitHub</a>, with the page and what looks wrong. Corrections are made in the open: <a href="/corrections">the list of corrections</a>.</p>
 <h2>Open source</h2>
-<p>The code, the data and every quote are public: <a href="${REPO}" rel="noopener noreferrer">github.com/kumarganduri/humearth</a>.</p>
+<p>The code, the data and every quote are public: <a href="${REPO}" rel="noopener noreferrer">github.com/kumarganduri/humearth</a>. To download the answers and the quotes as files, see <a href="/open-data">Use Hum’s data</a>.</p>
 </article>`;
 }
 
@@ -243,6 +248,8 @@ export function searchPages(places: string[]): Findable[] {
     { href: '/sources', q: 'The weekly source check', sub: 'Which quotes are still on their pages, and which need another look', keys: 'source sources check checked checking fresh freshness quote quotes broken link links dead outdated stale verify verified trust' },
     { href: '/new', q: 'What’s new on Hum', sub: 'Every answer in the order it was added, and a feed to follow', keys: 'new newest latest recent recently added update updates updated changes feed rss atom subscribe follow news; what is new; whats new; what s new; new answers; latest answers' },
     { href: '/for-teachers', q: 'Hum in the classroom: a lesson for teachers', sub: 'One lesson on checking a claim against its source, free to print', keys: 'teacher teachers teach teaching school schools class classroom lesson lessons plan student students pupils worksheet activity education media literacy print printable' },
+    { href: '/open-data', q: 'Use Hum’s data: download the answers and every quote', sub: 'Spreadsheet and JSON files, free to use, with what to keep in mind', keys: 'data dataset datasets download downloads csv json spreadsheet excel file files open licence license mit api reuse export raw research researcher' },
+    { href: '/corrections', q: 'Corrections: what Hum got wrong and fixed', sub: 'The day, what was wrong, and what the site says now', keys: 'correction corrections corrected mistake mistakes error errors wrong fixed fix retraction retracted accuracy; what did hum get wrong' },
     { href: '/how-we-know.html', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
   ];
 }

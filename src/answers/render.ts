@@ -9,7 +9,7 @@
 //   figureHtml(a)        published figures as points (not comparable) or one study's range against the claim
 
 import { esc } from '../present/format';
-import type { Answer, AnswerSource, AnswersSource, Calc, Category, Points, Range, Rung, Stamp } from './types';
+import type { Answer, AnswerSource, AnswersSource, Calc, Category, Correction, Points, Range, Rung, Stamp } from './types';
 
 export { esc };
 export const SITE = 'https://humearth.org';
@@ -194,6 +194,17 @@ ${shareHtml(a.share, SITE + answerUrl(a.slug))}`;
 
 /* ---------- the answer page ---------- */
 
+/** Corrections, newest first; ones fixed on the same day keep the file's order. */
+export function correctionsSorted(src: AnswersSource): Correction[] {
+  return (src.corrections ?? []).map((c, i) => [c, i] as const).sort(([a, i], [b, j]) => b.date.localeCompare(a.date) || i - j).map(([c]) => c);
+}
+
+/** On an answer's own page: its corrections, newest first ('' when it has none). */
+export function correctionNote(slug: string, src: AnswersSource): string {
+  const mine = correctionsSorted(src).filter((c) => c.slug === slug);
+  return mine.map((c) => `<p class="corrected"><span class="k">Corrected ${dateWords(c.date)}</span>${esc(c.text)} <a href="/corrections">All corrections</a></p>`).join('\n');
+}
+
 export function answerPage(a: Answer, src: AnswersSource): string {
   const bySlug = new Map(src.answers.map((x) => [x.slug, x]));
   const companies = companySources(src.sources);
@@ -209,6 +220,7 @@ ${a.type === 'claim' ? `<p class="claimline">The claim: ${esc(a.heard!)}</p>` : 
 ${verdict}
 <p class="short"><span class="k">In plain words</span>${esc(a.plain)}</p>
 <p class="lede">${esc(a.answer)}</p>
+${correctionNote(a.slug, src)}
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
 ${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
 ${a.you ? FOR_YOU : ''}

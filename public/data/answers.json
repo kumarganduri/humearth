@@ -1,5 +1,5 @@
 {
-  "contentHash": "d0d4d3dda572e8fa",
+  "contentHash": "164e7a84258439c4",
   "builtAt": "2026-12-21",
   "launch": "2026-10-18",
   "deck": [
@@ -130,6 +130,18 @@
       "q": "Hum in the classroom: a lesson for teachers",
       "sub": "One lesson on checking a claim against its source, free to print",
       "keys": "teacher teachers teach teaching school schools class classroom lesson lessons plan student students pupils worksheet activity education media literacy print printable"
+    },
+    {
+      "href": "/open-data",
+      "q": "Use Hum’s data: download the answers and every quote",
+      "sub": "Spreadsheet and JSON files, free to use, with what to keep in mind",
+      "keys": "data dataset datasets download downloads csv json spreadsheet excel file files open licence license mit api reuse export raw research researcher"
+    },
+    {
+      "href": "/corrections",
+      "q": "Corrections: what Hum got wrong and fixed",
+      "sub": "The day, what was wrong, and what the site says now",
+      "keys": "correction corrections corrected mistake mistakes error errors wrong fixed fix retraction retracted accuracy; what did hum get wrong"
     },
     {
       "href": "/how-we-know.html",

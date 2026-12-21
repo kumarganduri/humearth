@@ -174,6 +174,19 @@ export interface AnswersSource {
   homes?: Home[];
   /** Launch day (UTC) for Today's numbering. */
   launch: string;
+  /** Things Hum got wrong and fixed, shown on /corrections (and on the answer, when it names one). */
+  corrections?: Correction[];
+}
+
+/** One correction: the day it was fixed, what was wrong and what the site says now, and where it was. */
+export interface Correction {
+  date: string;
+  text: string;
+  /** The answer it was in ... */
+  slug?: string;
+  /** ... or another page of the site ("/about"), with the name to show for it. */
+  page?: string;
+  pageName?: string;
 }
 
 /** public/data/answers.json: what the client needs for cards, search and Today (no source quotes). */

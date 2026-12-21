@@ -39,7 +39,8 @@ export function describe(where: string, files: Record<string, unknown>): { title
     const id = path.replace(/^sources\./, '');
     const used: Used[] = a.answers.filter((x) => x.cites.includes(id)).map((x) => ({ href: `/q/${x.slug}`, label: x.q }));
     if (a.ladder.some((r) => r.source === id)) used.push({ href: '/#zoom', label: 'The size ladder on the front page' });
-    if ((a.homes ?? []).some((h) => h.source === id)) used.push({ href: '/your-ai-year', label: 'Homes by country (front page, answers and Your year of AI)' });
+    // A home's second source (the conversion table behind its sum) is named after the first: home_ca, home_ca_2.
+    if ((a.homes ?? []).some((h) => h.source === id || id.startsWith(`${h.source}_`))) used.push({ href: '/your-ai-year', label: 'Homes by country (front page, answers and Your year of AI)' });
     return { title: a.sources[id]?.publisher ?? id, retrieved, used };
   }
   // The other files: the thing the source backs is the object holding its `sources` list.
