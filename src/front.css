@@ -10,7 +10,7 @@
 .derived { text-decoration: underline dotted; text-underline-offset: 4px; }
 
 /* 1. the planet */
-.fd-hero { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 8px 32px; padding-block: 8px 24px; }
+.fd-hero { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: 8px 32px; padding-block: 8px 24px; }
 .fd-hero h1 { font: 400 clamp(2.4rem, 5.6vw, 4.2rem)/1.04 var(--display); letter-spacing: -.005em; margin: 0; text-wrap: balance; }
 .fd-hero h1 .dc { color: var(--color-data-centres); }
 .fd-job { font: 400 clamp(1.35rem, 3.4vw, 1.7rem)/1.25 var(--display); color: var(--color-ai); margin-top: 16px !important; max-width: 30ch; text-wrap: balance; }
@@ -28,7 +28,9 @@
 .counter .how { margin-top: 6px !important; font-size: .8125rem; }
 .counter .v { font: 600 clamp(1.8rem, 4.6vw, 2.4rem)/1.15 var(--num); color: var(--color-data-centres); font-variant-numeric: tabular-nums; }
 .counter .v small { font-size: 1rem; color: var(--color-text-muted); font-weight: 400; }
-.fd-go { margin-top: 18px !important; }
+.fd-go { margin-top: 18px !important; display: flex; flex-wrap: wrap; gap: 10px; }
+.go.quiet { background: none; border: 1px solid var(--color-data-centres); color: var(--color-data-centres); }
+.go.quiet:hover { background: color-mix(in srgb, var(--color-data-centres) 12%, transparent); }
 .go { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: var(--rounded-md); background: var(--color-data-centres); color: var(--color-on-primary); font-weight: 700; text-decoration: none; }
 .go:hover { background: color-mix(in srgb, var(--color-data-centres) 85%, white); }
 .fd-globe { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 600px; justify-self: center; container-type: size; }

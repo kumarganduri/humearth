@@ -24,7 +24,7 @@ const VERDICT_COLOUR: Record<Stamp, string> = { NO: '#FF6B5B', PARTLY: '#FFA630'
 /** The claim on the quiz's card. Its verdict is not shown. */
 export const QUIZ_CARD_CLAIM = 'bottle-of-water';
 
-export const CARD_PAGES = ['guess', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
+export const CARD_PAGES = ['guess', 'read', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
 export type CardPage = (typeof CARD_PAGES)[number];
 
 const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${esc(s)}</text>`;
@@ -35,6 +35,7 @@ const mono = (x: number, y: number, size: number, s: string, fill = C.dc) => `<t
 function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>, src: AnswersSource): { headline: string[]; figure: string; caption: string } {
   const n = src.answers.length, sums = Object.keys(src.calcs).length;
   switch (page) {
+    case 'read': return { headline: ['Paste a news story.', 'Hum reads it with you.'], figure: 'Claims, sizes, jargon', caption: 'What has been checked, and how big the numbers are. The text stays with you' };
     case 'in-brief': return { headline: ['Every answer,', 'in plain words.'], figure: `${n} answers, one page`, caption: "AI’s electricity, water and CO2, with no units to decode" };
     case 'sums': return { headline: ["Check Hum’s sums."], figure: `${sums} sums, all shown`, caption: 'Each with arithmetic you can type into a calculator' };
     case 'glossary': return { headline: ['MW, TWh, PUE, inference:', 'what do they mean?'], figure: `${src.glossary?.length ?? 0} terms, in plain words`, caption: 'The words and units in reports about AI and data centres' };

@@ -164,6 +164,12 @@
       "keys": "guess guesses guessing game play drag circle size scale visual compare interactive; three guesses"
     },
     {
+      "href": "/read",
+      "q": "Read a news story with Hum",
+      "sub": "Paste it: Hum marks what it has checked and explains the numbers",
+      "keys": "read article articles news story paste check fact checker factcheck text annotate headline journalist; check an article; check this article; fact check an article"
+    },
+    {
       "href": "/quiz",
       "q": "Test yourself: a quiz of ten guesses",
       "sub": "Guess, then see the answer and its sources. Send a friend the same ten",

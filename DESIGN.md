@@ -142,6 +142,7 @@ components:
   - "How big is it? From one question to the planet": a sticky stage, about two screens of scrolling, that zooms out through the size ladder (one question, a phone charge, a home's day, a home's year, all data centres). Circles are area-true, and anything too small to see gets a pointer. Numbered steps let you jump. With scripts off it is a plain list.
   - "Three things to remember" closes the story, then the topics.
 - **Three guesses (`/guess`, since 2026-12-25):** one question, one stage, one control. The ring (`country`) is a size people know; the visitor's guess is dim and dashed, the real circle bright (`ai` for a question, amber for data centres, dim and dashed for the 2030 forecast). Circles are area-true. The real one is never on the page's stage before a guess is locked in. On phones the question, the stage and the button share the first screen, down to 320 x 568; on wide screens the stage takes seven of twelve columns.
+- **Read it with Hum (`/read`, since 2026-12-25):** the story in the reading column, Hum's notes beside each paragraph (under it on phones). A claim is underlined in amber, a size dotted in `country`, a unit slip underlined in `warning`; every mark also carries a number, so colour is never the only sign.
 - **The story:**
   - One left-aligned 640px reading column. Charts break out to the full content width (max 1120px).
   - 20px side gutter, 48–72px between sections, separated by a 1px `rule` line rather than by cards.
