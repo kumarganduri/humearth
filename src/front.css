@@ -13,7 +13,7 @@
 .fd-hero { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: 8px 32px; padding-block: 8px 24px; }
 .fd-hero h1 { font: 400 clamp(2.4rem, 5.6vw, 4.2rem)/1.04 var(--display); letter-spacing: -.005em; margin: 0; text-wrap: balance; }
 .fd-hero h1 .dc { color: var(--color-data-centres); }
-.fd-job { font: 400 clamp(1.35rem, 3.4vw, 1.7rem)/1.25 var(--display); color: var(--color-ai); margin-top: 16px !important; max-width: 30ch; text-wrap: balance; }
+.fd-job { font: 400 clamp(1.35rem, 3.4vw, 1.7rem)/1.25 var(--display); color: var(--color-ai); margin-top: 16px !important; max-width: 36ch; text-wrap: balance; }
 .fd-hero .find { margin-top: 20px; max-width: 520px; }
 .fd-hero .find label { margin-top: 0; }
 .fd-hero .find input { scroll-margin-top: 44px; }
@@ -21,9 +21,11 @@
 .more-links { margin-top: 0 !important; display: flex; flex-wrap: wrap; gap: 0 20px; }
 .more-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-data-centres); }
 .near-link a { display: inline-flex; gap: .35em; align-items: center; min-height: 44px; color: var(--color-data-centres); font-weight: 700; }
-.fd-sub { font-size: 1rem; color: var(--color-text-muted); margin-top: 20px !important; max-width: 46ch; }
-.fd-sub a { color: inherit; }
-.counter { margin-top: 28px; padding: 16px 18px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); max-width: 460px; }
+.fd-job a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* Wide: words on the left, the planet, its legend and the counter down the right. Phones: planet, words, counter. */
+.fd-text { grid-column: 1; grid-row: 1 / 4; }
+.fd-globe, .fd-legend, .counter { grid-column: 2; }
+.counter { justify-self: center; width: 100%; padding: 16px 18px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); max-width: 460px; }
 .counter .k, .counter .how { font-size: .875rem; color: var(--color-text-muted); }
 .counter .how { margin-top: 6px !important; font-size: .8125rem; }
 .counter .v { font: 600 clamp(1.8rem, 4.6vw, 2.4rem)/1.15 var(--num); color: var(--color-data-centres); font-variant-numeric: tabular-nums; }
@@ -45,12 +47,15 @@
 .icon-btn:hover { color: var(--color-data-centres); border-color: var(--color-data-centres); }
 .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .icon-btn svg path[d^="M8 5"] { fill: currentColor; stroke: none; }
-.fd-legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .8125rem; color: var(--color-text-muted); }
+.fd-legend { justify-content: center; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .8125rem; color: var(--color-text-muted); }
 .fd-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .fd-legend .sw-dc { background: var(--color-data-centres); }
 .fd-legend .sw-hub { background: var(--color-ai); }
 @media (max-width: 760px) {
   .fd-hero { grid-template-columns: minmax(0, 1fr); }
+  .fd-text, .fd-globe, .fd-legend, .counter { grid-column: 1; grid-row: auto; }
+  .fd-legend { justify-content: flex-start; }
+  .counter { margin-top: 12px; }
   .fd-globe { order: -1; max-width: 230px; margin-top: -8px; }
   .fd-hero h1 { font-size: clamp(2rem, 8.4vw, 2.6rem); }
   .fd-job { font-size: 1.3rem; margin-top: 10px !important; }

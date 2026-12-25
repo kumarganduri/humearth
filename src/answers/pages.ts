@@ -368,7 +368,7 @@ export function homeBody(src: AnswersSource): string {
   return `<section class="fd-hero" aria-labelledby="front-h">
   <div class="fd-text">
     <h1 id="front-h">The world’s data centres use about as much electricity as <span class="dc">France</span>.</h1>
-    <p class="fd-job">People say a lot about AI’s electricity, water and CO₂. Hum checks it, and shows every source.</p>
+    <p class="fd-job">People say a lot about AI’s electricity, water and CO₂. Hum checks it, and shows every source. <a href="/about">No company funds it.</a></p>
     <p class="fd-go"><a class="go" href="/guess">Guess how big it really is</a><a class="go quiet" href="/read">Read a news story with Hum</a></p>
     <div class="find">
       <div class="js-only" role="search"><label for="q">Heard a claim? Look it up</label><input id="q" type="search" autocomplete="off" placeholder="e.g. water, Ireland, my electricity bill" aria-controls="picks" aria-describedby="q-note" /></div>
@@ -376,17 +376,15 @@ export function homeBody(src: AnswersSource): string {
       <p class="note muted" id="q-note">${src.answers.length} checked answers. Some people start with these:</p>
       <ul class="picks" id="picks">${FIND_START.slice(0, FIND_SHOWN).map((s) => findRow(bySlug.get(s)!)).join('')}</ul>
       <p class="near-link"><a href="/near-a-data-centre">Live near a data centre? Start here <span aria-hidden="true">→</span></a></p>
-      <p class="more-links"><a href="/quiz">True or false?</a><a href="/convert">Convert a number</a><a href="/topics" id="lucky">A random answer</a></p>
-    </div>
-    <p class="fd-sub">AI is the fastest-growing part. <a href="/about">Hum is independent: no company funds it.</a></p>
-    <div class="counter js-only" id="counter" data-wh-year="${all.wh}">
-      <p class="k">Since you opened this page, the world’s data centres have used</p>
-      <p class="v num"><span id="ctr" class="derived">0</span> <small>kWh</small></p>
-      <p class="how">Every second, about ${perSecondCharges} phone charges. Hum’s sum: ${esc(energy(all.wh))} a year (${esc(all.note.replace(/^about [^ ]+ TWh /, '').replace(/^in /, ''))}) spread over the seconds in a year.</p>
     </div>
   </div>
   <div class="fd-globe" id="globe" data-wh="${all.wh}"><div class="globe-ctrls" hidden><button type="button" class="icon-btn" id="globe-spin" aria-label="Stop turning"></button></div></div>
   <p class="fd-legend" aria-hidden="true"><span><i class="sw-dc"></i>Countries data centres have passed</span><span><i class="sw-hub"></i>The biggest data-centre hubs</span></p>
+  <div class="counter js-only" id="counter" data-wh-year="${all.wh}">
+    <p class="k">Since you opened this page, the world’s data centres have used</p>
+    <p class="v num"><span id="ctr" class="derived">0</span> <small>kWh</small></p>
+    <p class="how">Every second, about ${perSecondCharges} phone charges. Hum’s sum: ${esc(energy(all.wh))} a year (${esc(all.note.replace(/^about [^ ]+ TWh /, '').replace(/^in /, ''))}) spread over the seconds in a year.</p>
+  </div>
 </section>
 
 <section class="fd-band fd-claims" aria-labelledby="claims-h">
@@ -419,6 +417,7 @@ export function homeBody(src: AnswersSource): string {
 </section>
 
 <section class="fd-band" aria-labelledby="topics-h"><h2 id="topics-h">Browse by topic</h2><div class="shelves">${counts.map(([c, k]) => `<a href="/topics/${topicSlug(c)}"><span>${esc(c)}</span><span class="num muted">${k}</span></a>`).join('')}</div>
+<p class="more-links"><a href="/quiz">True or false?</a><a href="/convert">Convert a number</a><a href="/your-ai-year">Your year of AI</a><a href="/topics" id="lucky">A random answer</a></p>
 <p class="status">${src.answers.length} reviewed answers. Each source shows the date its quote was checked on its page.</p></section>`;
 }
 
