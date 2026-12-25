@@ -147,7 +147,7 @@ ${needs.length ? `<p>These are the pages to re-read. If the source changed its f
 <p>Some sites refuse automated checks, and some were down when it ran. The check then asks the Internet Archive for a recent copy. If the Archive refuses too, the check stops asking for the rest of that run.</p>
 <ul class="plain">
 <li><b>The site refused the check</b> (${refused.length} of the ${down.length}): that says nothing about the quote, so a person re-reads it on the page instead. A quote goes on the list to re-read once it was last read more than ${HAND_DAYS} days ago. ${due.length === 0 ? 'None is due this week.' : `${due.length} ${due.length === 1 ? 'is' : 'are'} due this week.`}</li>
-<li><b>The page was down, gone or too slow</b> (${down.length - refused.length}): if that lasts ${DOWN_WEEKS} weeks in a row, it goes on the list to look at by hand.</li>
+<li><b>The page was down, gone or too slow</b> (${down.length - refused.length}): if that lasts ${DOWN_WEEKS} weeks in a row, it goes on the list to look at by hand. Some pages fail only for the script and open in a browser: once a person has read the quote there, it stays off the list for ${HAND_DAYS} days.</li>
 </ul>
 ${down.length ? `<details><summary>Show the ${down.length} quotes</summary><ul class="fresh-list">${down.map(quoteItem).join('')}</ul></details>` : ''}
 

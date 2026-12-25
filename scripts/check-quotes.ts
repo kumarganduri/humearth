@@ -106,7 +106,7 @@ const previous: State = readState(issue?.body);
 const d = decide(results, previous, today);
 
 console.log(`quotes: ${quotes.length} on ${urls.length} pages · found ${d.counts.found} · changed ${d.counts.changed} · missing ${d.counts.missing} · saved copies ${d.counts.saved} · down ${d.counts.down}`);
-if (d.refused.length) console.log(`  ${d.refused.length} of the down quotes are on sites that refuse the script and were read by hand in the last ${HAND_DAYS} days`);
+if (d.byHand.length) console.log(`  ${d.byHand.length} of the down quotes were read by hand on their pages in the last ${HAND_DAYS} days`);
 for (const r of [...d.problems, ...d.downNotYet]) console.log(`  ${r.status.padEnd(7)} ${r.where}\n          ${r.url}${r.note ? ` (${r.note})` : ''}`);
 
 if (process.argv.includes('--write')) {

@@ -126,18 +126,18 @@ describe('a site that refuses the script', () => {
     const d = decide([q('2026-12-25', 'HTTP 403; the Internet Archive isn’t letting the check in')], { downWeeks: { 'https://eur-lex.europa.eu/x': 7 }, lastRun: '2026-12-21' }, today);
     expect(d.problems).toEqual([]);
     expect(d.downNotYet).toEqual([]);
-    expect(d.refused).toHaveLength(1);
-    expect(d.refused[0]!.note).toBe('last read by hand 2026-12-25; the site refuses the script (HTTP 403; the Internet Archive isn’t letting the check in)');
+    expect(d.byHand).toHaveLength(1);
+    expect(d.byHand[0]!.note).toBe('last read by hand 2026-12-25; the site refuses the script (HTTP 403; the Internet Archive isn’t letting the check in)');
     expect(d.counts.down).toBe(1);
     expect(d.state.downWeeks['https://eur-lex.europa.eu/x']).toBe(8); // the weeks are still counted
     const body = issueBody(d, today);
     expect(body).toContain('found nothing that needs a person to look');
-    expect(body).toContain(`1 down. Of those, 1 are on sites that refuse the script and were read by hand in the last ${HAND_DAYS} days, so they are not listed`);
-    expect(summaryMarkdown(d, today)).toContain(`### The site refuses the script; read by hand in the last ${HAND_DAYS} days (1)`);
+    expect(body).toContain(`1 down. Of those, 1 were read by hand on their pages in the last ${HAND_DAYS} days, so they are not listed`);
+    expect(summaryMarkdown(d, today)).toContain(`### Out of the script’s reach; read by hand in the last ${HAND_DAYS} days (1)`);
   });
   it('joins the issue once its quote was last read more than 90 days ago, in its first week too', () => {
     const d = decide([q('2026-09-01', 'HTTP 202, bot check'), q(undefined, 'HTTP 403', 'https://b.example/y')], { downWeeks: {} }, today);
-    expect(d.refused).toEqual([]);
+    expect(d.byHand).toEqual([]);
     expect(d.problems.map((p) => p.note)).toEqual([
       'last read by hand 2026-09-01, 118 days ago; the site refuses the script (HTTP 202, bot check)',
       'no date for its last read by hand; the site refuses the script (HTTP 403)',
@@ -146,13 +146,36 @@ describe('a site that refuses the script', () => {
     expect(body).toContain('| Re-read by hand | `answers:sources.k` |');
     expect(body).toContain(`it then stays off this list for ${HAND_DAYS} days`);
   });
-  it('a page that is down for another reason still waits three weeks, whenever it was last read', () => {
-    const gone = q('2026-12-25', 'HTTP 404');
-    expect(decide([gone], { downWeeks: {} }, today).downNotYet).toHaveLength(1);
-    const d = decide([gone], { downWeeks: { [gone.url]: 2 }, lastRun: '2026-12-21' }, today);
-    expect(d.problems).toHaveLength(1);
-    expect(d.problems[0]!.refused).toBeUndefined();
-    expect(issueBody(d, today)).toContain('| Page down or blocked |');
+  it('a page that is down for another reason joins after three weeks, unless its quote was read by hand since it went down', () => {
+    const url = 'https://law.example/x';
+    const down = (retrieved: string) => q(retrieved, 'fetch failed', url);
+    expect(decide([down('2026-12-01')], { downWeeks: {} }, today).downNotYet).toHaveLength(1);
+    const third = { downWeeks: { [url]: 2 }, downSince: { [url]: '2026-12-14' }, lastRun: '2026-12-21' };
+    const before = decide([down('2026-12-13')], third, today); // read the day before it went down: says nothing about now
+    expect(before.problems).toHaveLength(1);
+    expect(before.problems[0]!.refused).toBeUndefined();
+    expect(issueBody(before, today)).toContain('| Page down or blocked |');
+    const after = decide([down('2026-12-25')], third, today);
+    expect(after.problems).toEqual([]);
+    expect(after.byHand[0]!.note).toBe('last read by hand 2026-12-25, since it went down; down 3 weeks in a row: fetch failed');
+    expect(after.state.downSince).toEqual({ [url]: '2026-12-14' }); // the first week is remembered
+    // 25 Dec + 90 days = 25 March: still covered that day, back on the list the day after.
+    const later = { downWeeks: { [url]: 14 }, downSince: { [url]: '2026-12-14' }, lastRun: '2027-03-22' };
+    expect(decide([down('2026-12-25')], later, '2027-03-25').problems).toEqual([]);
+    expect(decide([down('2026-12-25')], later, '2027-03-26').problems).toHaveLength(1);
+  });
+  it('works out when a page went down from a state saved before that was kept, and forgets it once the page is back', () => {
+    const url = 'https://law.example/x';
+    const old = { downWeeks: { [url]: 2 }, lastRun: '2026-12-21' };
+    expect(decide([q('2026-12-25', 'timed out', url)], old, today).state.downSince).toEqual({ [url]: '2026-12-14' });
+    expect(decide([q('2026-12-14', 'timed out', url)], old, today).problems).toEqual([]);
+    expect(decide([q('2026-12-13', 'timed out', url)], old, today).problems).toHaveLength(1);
+    const back = decide([{ ...q('2026-12-25', '', url), status: 'found' }], old, today);
+    expect(back.state.downSince).toEqual({});
+    expect(readState(issueBody(decide([q('2026-12-25', 'timed out', url)], old, today), today)).downSince).toEqual({ [url]: '2026-12-14' });
+  });
+  it('a missing or reworded quote is listed at once, however recently it was read by hand', () => {
+    for (const status of ['missing', 'changed'] as const) expect(decide([{ ...q('2026-12-27', ''), status }], { downWeeks: {} }, today).problems).toHaveLength(1);
   });
   it('every quote in the source files carries the day it was last read', async () => {
     const { readFileSync, readdirSync } = await import('node:fs');
