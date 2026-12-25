@@ -1,17 +1,31 @@
 # Hum: launch drafts
 
-Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country), and again the same day for the six local answers (Loudoun County, Phoenix, Querétaro, and bills in Ireland, Great Britain and Georgia). Refreshed 2026-12-20 for the calculator (Your year of AI), the weekly source check page and the question box, and 2026-12-21 for What's new, the lesson for teachers, the open data page, the corrections list, the converter, the quiz, the glossary and the page for journalists. Every figure below is taken from a live answer or the calculator on humearth.org; if you change a number, check it against that page first.
+Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country), and again the same day for the six local answers (Loudoun County, Phoenix, Querétaro, and bills in Ireland, Great Britain and Georgia). Refreshed 2026-12-20 for the calculator (Your year of AI), the weekly source check page and the question box, and 2026-12-21 for What's new, the lesson for teachers, the open data page, the corrections list, the converter, the quiz, the glossary and the page for journalists. Refreshed 2026-12-25 for Three guesses and Read it with Hum, which now lead. Every figure below is taken from a live answer or the calculator on humearth.org; if you change a number, check it against that page first.
+
+**When: open on 31 December, post in January**
+
+- The site can go official on 31 December. The posts below should wait: New Year's Eve and the first days of January are among the quietest of the year on Hacker News and Reddit, and a post gets one real chance. I suggest Hacker News on Tuesday 5 or Wednesday 6 January 2027, in the morning US Eastern time, and one community a few days apart after that.
+- On 31 December itself, tell people you know: friends, former colleagues, your own social accounts. Draft 0 is for that. Their mistakes and questions are the last test before strangers arrive.
 
 **Before posting anywhere**
 
 - Post one place at a time, a few days apart, and stay online for two or three hours afterwards to answer comments. A post with no replies from its author dies quickly.
 - Read each community's rules on the day you post. Rules on self-promotion change, and I have not checked them.
-- Lead with one answer, not the whole site. In every test round, the bottle-of-water answer was the one people said they would share. For general communities, the front page itself now works as the hook: in the last simulated round, all 20 visitors understood it in ten seconds, and the live counter was what they mentioned most.
+- Lead with **Three guesses** (https://humearth.org/guess): it asks for something instead of telling, and the result is about the person who shares it. It is new and hasn't been through a round with real visitors, so watch what people say about it. For reporters, lead with **Read it with Hum** (https://humearth.org/read).
+- If you lead with an answer, lead with one, not the whole site. In every earlier test round, the bottle-of-water answer was the one people said they would share. For general communities, the front page itself now works as the hook: in the last simulated round, all 20 visitors understood it in ten seconds, and the live counter was what they mentioned most.
 - The calculator is a second possible lead for communities about AI tools (draft 2d). It hasn't been through a test round with visitors, so I can't say how it compares with the bottle-of-water answer.
 - The question box saves questions only once its storage is set up in Cloudflare. Until then it offers GitHub instead. Lines that mention it are marked **[once the question box is on]**; leave them out before that.
 - The lesson plan for teachers hasn't been tried in a classroom, and its page says so. Don't describe it as tested.
 - The source check page gets its first saved results after the next weekly run. Look at https://humearth.org/sources before you post a link to it.
 - One decision is yours: whether to say Hum was built with an AI coding assistant. People on Hacker News often ask. I recommend saying so plainly; the sentence is marked **[optional]** below.
+
+---
+
+## 0. For people you know (31 December)
+
+> How much electricity does one ChatGPT question use? Drag the circle and guess: https://humearth.org/guess
+>
+> It takes a minute. I've been building this for months: it checks what people say about AI's electricity and water, and shows where every number comes from. Tell me how far off you were, and tell me if anything looks wrong.
 
 ---
 
@@ -21,17 +35,23 @@ Post at news.ycombinator.com/submit. Weekday mornings US Eastern time tend to ge
 
 **Title**
 
-> Show HN: Hum – Sourced answers to claims about AI's electricity and water use
+> Show HN: Guess how much electricity one ChatGPT question uses
+
+A plainer second choice: "Show HN: Hum – Sourced answers to claims about AI's electricity and water use", with the front page as the URL.
 
 **URL**
 
-> https://humearth.org
+> https://humearth.org/guess
 
 **First comment (post it yourself, right after submitting)**
 
 > Hi HN. I kept seeing the same claims about AI and the environment ("a bottle of water per email", "10x a Google search") repeated with no source, so I built a site that checks each one and shows where every number comes from.
 >
-> How it works:
+> The link is three guesses: drag a circle until it looks as big as one ChatGPT question next to a phone charge, then all the world's data centres next to Sweden, then 2030. The circles are true to area and the sizes come from the data files, with the published range shown.
+>
+> The other new part is https://humearth.org/read: paste a news story and it puts notes beside it, on claims like ones Hum has checked, on sizes ("1.2 GW is about a million US homes"), and on slips like "megawatts per hour". It's pattern matching, not a language model, and it runs in your browser; the text isn't sent anywhere.
+>
+> How the answers work:
 >
 > - Each answer cites quotes that were checked on the source's own page, with a link and the date. A weekly job looks for each quote again and flags any that changed or disappeared. Some sites refuse automated checks, so the results page also lists what it couldn't read: https://humearth.org/sources
 > - Any arithmetic is shown, and the build fails if a sum doesn't add up or a number on the page isn't in a quote.
@@ -44,13 +64,13 @@ Post at news.ycombinator.com/submit. Weekday mornings US Eastern time tend to ge
 > - One ChatGPT question is about 2% of a phone charge, by OpenAI's own figure (0.34 Wh). The total is the big part: data centres used about 485 TWh in 2025, by the IEA's estimate.
 > - Ireland's data centres used about 23% of the country's metered electricity in 2025, up from 5% in 2015, by its statistics office.
 >
-> The front page opens on the night globe with a counter of the electricity data centres have used since you arrived, then lets you tap common claims to see Hum's verdict. If your browser is set to the UK, Ireland, Germany, France, Spain, India, Canada or Brazil, comparisons use a typical home in your country, from that country's own statistics.
+> If your browser is set to the UK, Ireland, Germany, France, Spain, India, Canada or Brazil, comparisons use a typical home in your country, from that country's own statistics.
 >
 > There's also a calculator for your own year: set how many questions, pictures and short videos you ask for, and it gives a year's electricity, CO₂ and water, each as a range from the lowest to the highest published estimate. An average ChatGPT user (about 4 questions a day) comes to about 495 Wh a year, around 26 phone charges, in a range from 349 to 2,708 Wh. At 50 questions a day it's about 6.19 kWh, around 5.2 hours of electricity for a US home. One short AI video uses about as much electricity as 260 questions. https://humearth.org/your-ai-year
 >
 > **[once the question box is on]** If you search for something Hum hasn't checked, you can send the question. Hum keeps only the text and the day, for 90 days.
 >
-> There are 55 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth. The answers and all the quotes are also there as CSV files (https://humearth.org/open-data), and mistakes Hum has fixed are listed at https://humearth.org/corrections.
+> There are 57 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth. The answers and all the quotes are also there as CSV files (https://humearth.org/open-data), and mistakes Hum has fixed are listed at https://humearth.org/corrections.
 >
 > **[optional]** I built it with heavy use of an AI coding assistant, which is part of why I wanted the numbers checked by the build and not by trust.
 >
@@ -102,11 +122,13 @@ Pick the subreddit that matches the answer you lead with. Check each one's rules
 
 **Title**
 
-> A site that fact-checks claims about AI's energy and water use, with every number sourced
+> Drag a circle to guess how much electricity one ChatGPT question uses
 
 **Body**
 
-> It opens on a globe with a counter of the electricity the world's data centres have used since you arrived. Tap a claim you've heard and it stamps a verdict, with the source underneath. For example: one ChatGPT question uses about as much electricity as 2% of a phone charge, by OpenAI's own figure.
+> Three guesses, about a minute: https://humearth.org/guess. You lock yours in, then see the real one drawn to the same scale.
+>
+> The rest of the site checks what people say about AI's electricity and water. It opens on a globe with a counter of the electricity the world's data centres have used since you arrived. Tap a claim you've heard and it stamps a verdict, with the source underneath. For example: one ChatGPT question uses about as much electricity as 2% of a phone charge, by OpenAI's own figure.
 >
 > https://humearth.org
 >
@@ -164,7 +186,7 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 >
 > **[for newsletter writers and reporters]** New answers are listed at https://humearth.org/new, which also has a feed. The quotes behind every answer can be downloaded as a spreadsheet: https://humearth.org/open-data
 >
-> **[for reporters]** The figures people ask for, each with its source, and how to quote Hum: https://humearth.org/press. To turn a headline's MW, GW or TWh into homes and a share of the world's data centres: https://humearth.org/convert (1 GW at full power all year is 8.76 TWh, about 830,000 US homes; real sites run below full power, and the page says so).
+> **[for reporters]** Paste a draft or a press release into https://humearth.org/read and it puts notes beside it: claims already checked, sizes in everyday terms, and unit slips. The text stays in your browser; nothing is sent. The figures people ask for, each with its source, and how to quote Hum: https://humearth.org/press. To turn a headline's MW, GW or TWh into homes and a share of the world's data centres: https://humearth.org/convert (1 GW at full power all year is 8.76 TWh, about 830,000 US homes; real sites run below full power, and the page says so).
 >
 > **[for sceptics]** Every claim Hum has checked, sorted by verdict: https://humearth.org/claims. Every sum Hum does, with arithmetic you can type into a calculator: https://humearth.org/sums.
 >
