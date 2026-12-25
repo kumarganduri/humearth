@@ -5,7 +5,7 @@
 
 import type { Answer, AnswersSource, Findable, GlossaryTerm } from './types';
 import { answerRow, dateWords, energy, esc, ICON, SITE } from './render';
-import { QUIZ_SIZE, quizHash, quizPool } from './pure';
+import { QUIZ_SIZE, quizHash, quizPool, type QuizKind } from './pure';
 
 /* ---------- glossary ---------- */
 
@@ -80,7 +80,7 @@ export function quizBody(src: AnswersSource): string {
   return `<section class="today quiz" aria-labelledby="quiz-h"><h1 id="quiz-h">Test yourself</h1>
 <p class="lede">${QUIZ_SIZE} guesses about AI’s electricity, water and CO₂. After each one you see the answer and where it comes from.</p>
 <p class="muted" id="quiz-note">Drawn from ${quizPool(src).length} checked answers. Your guesses stay on this page: nothing is stored or sent.</p>
-<p class="js-only"><button type="button" class="btn solid" id="quiz-start">Start</button></p>
+<p class="js-only quiz-starts"><button type="button" class="btn solid" id="quiz-start" data-kind="mix">Start</button> <button type="button" class="btn" id="quiz-claims" data-kind="claims">Only claims: true or false?</button></p>
 <noscript><p>The quiz needs scripts. Without them, <a href="/topics">every answer is here to read</a>.</p></noscript>
 <div class="card" id="card" hidden></div>
 <div class="quiz-end" id="quiz-end" hidden></div></section>`;
@@ -88,17 +88,19 @@ export function quizBody(src: AnswersSource): string {
 
 type Played = Pick<Answer, 'slug' | 'q' | 'result'> & { right: boolean };
 
-export function quizShareText(right: number, of: number): string {
-  return `I got ${right} of ${of} on Hum’s quiz about AI’s electricity, water and CO₂. Same ${of} questions:`;
+export function quizShareText(right: number, of: number, kind: QuizKind = 'mix'): string {
+  return kind === 'claims'
+    ? `I got ${right} of ${of} on Hum’s quiz: true or false, what people say about AI’s electricity, water and CO₂. Same ${of} claims:`
+    : `I got ${right} of ${of} on Hum’s quiz about AI’s electricity, water and CO₂. Same ${of} questions:`;
 }
 
 /** The score: how many were right, each question with its answer, and a link that deals the same questions. */
-export function quizEndHtml(played: Played[], seed: number): string {
+export function quizEndHtml(played: Played[], seed: number, kind: QuizKind = 'mix'): string {
   const right = played.filter((p) => p.right).length;
   const rows = played.map((p) => `<li><a href="/q/${p.slug}"><span>${esc(p.q)}</span><span class="s"><span aria-hidden="true">${p.right ? ICON.YES : ICON.NO}</span> ${p.right ? 'Right' : 'Missed'}</span><span class="sub">${esc(p.result)}</span></a></li>`).join('');
   return `<h2 id="quiz-score" tabindex="-1">You got ${right} of ${played.length}.</h2>
 <p class="muted">${right === played.length ? 'Every one of them.' : right * 2 >= played.length ? 'The ones you missed are worth a read.' : 'What gets repeated is often not what the sources say. Each answer below has its sources.'}</p>
-<div class="share" data-share-text="${esc(quizShareText(right, played.length))}" data-share-url="${SITE}/quiz${quizHash(seed)}"><button type="button" class="btn solid">Challenge a friend</button><span class="share-done" aria-live="polite"></span></div>
+<div class="share" data-share-text="${esc(quizShareText(right, played.length, kind))}" data-share-url="${SITE}/quiz${quizHash(seed, kind)}"><button type="button" class="btn solid">Challenge a friend</button><span class="share-done" aria-live="polite"></span></div>
 <ul class="rows">${rows}</ul>
-<p><button type="button" class="btn" id="quiz-again">${played.length} different questions</button></p>`;
+<p><button type="button" class="btn" id="quiz-again">${played.length} different ${kind === 'claims' ? 'claims' : 'questions'}</button></p>`;
 }

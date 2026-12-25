@@ -224,3 +224,7 @@ ul.plain { margin: 0; padding-left: 20px; }
 .sums .check { display: block; color: var(--color-text-muted); font-size: .8125rem; }
 .brief dt a, .about h2 > a:only-child { display: inline-block; padding-block: 10px; }
 .brief dd { margin-top: 0; }
+.dates { font-size: .875rem; }
+.words { font-size: .9375rem; }
+.all-topic { display: inline-flex; align-items: center; min-height: 44px; }
+.quiz-starts { display: flex; flex-wrap: wrap; gap: 12px; }

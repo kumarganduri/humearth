@@ -211,8 +211,23 @@ export function correctionNote(slug: string, src: AnswersSource): string {
   return mine.map((c) => `<p class="corrected"><span class="k">Corrected ${dateWords(c.date)}</span>${esc(c.text)} <a href="/corrections">All corrections</a></p>`).join('\n');
 }
 
+/** When an answer was added and when its quotes were read on their pages: one day, or the first and the last. */
+export function datesLine(a: Answer, src: AnswersSource): string {
+  const days = a.cites.map((k) => src.sources[k]!.retrieved).sort();
+  const first = days[0], last = days.at(-1);
+  if (!first || !last) return `Added ${dateWords(a.added)}.`;
+  return `Added ${dateWords(a.added)}. Its quotes were checked on their pages ${first === last ? `on ${dateWords(last)}` : `between ${dateWords(first)} and ${dateWords(last)}`}.`;
+}
+
+/** Glossary words that point at this answer, as links (”” when there are none). */
+export function wordsLine(a: Answer, src: AnswersSource): string {
+  const words = (src.glossary ?? []).filter((g) => g.see?.includes(a.slug));
+  return words.length ? `<p class="words muted">Words explained: ${words.map((g) => `<a href="/glossary#${g.id}">${esc(g.term)}</a>`).join(' · ')}</p>` : '';
+}
+
 export function answerPage(a: Answer, src: AnswersSource): string {
   const bySlug = new Map(src.answers.map((x) => [x.slug, x]));
+  const inTopic = src.answers.filter((x) => x.cat === a.cat).length;
   const companies = companySources(src.sources);
   const nexts = ([['Go deeper', a.next.deeper], ['Zoom out', a.next.bigger], ['Closer to home', a.next.closer]] as const)
     .map(([k, s]) => `<li><a href="${answerUrl(s)}"><span class="k">${k}</span><span>${esc(bySlug.get(s)!.q)}</span></a></li>`)
@@ -226,6 +241,7 @@ ${a.type === 'claim' ? `<p class="claimline">The claim: ${esc(a.heard!)}</p>` : 
 ${verdict}
 <p class="short"><span class="k">In plain words</span>${esc(a.plain)}</p>
 <p class="lede">${esc(a.answer)}</p>
+<p class="dates muted">${datesLine(a, src)}</p>
 ${correctionNote(a.slug, src)}
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
 ${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
@@ -241,8 +257,9 @@ ${a.why ? `<details><summary>Why the claim misleads</summary><div><p>${esc(a.why
 <details class="no-print"><summary>Put this on your site</summary><div><p>This code shows the answer’s card with a link back to its sources.</p><pre class="embed" id="embed-code" tabindex="0"><code>${esc(embedCode(a))}</code></pre><p class="js-only"><button type="button" class="btn" data-copy="embed-code">Copy the code</button> <span class="muted" id="embed-done" aria-live="polite"></span></p><p class="muted">The card is a plain picture and a link. No script from Hum runs on your page, and Hum sets no cookies.</p></div></details>
 ${UNITS_HTML}
 </div>
+${wordsLine(a, src)}
 <section aria-labelledby="send-h"><h2 id="send-h">Send this answer</h2><p class="muted">${esc(a.share)}</p>${shareHtml(a.share, SITE + answerUrl(a.slug))}</section>
-<section aria-labelledby="next-h"><h2 id="next-h">Next questions</h2><ul class="next">${nexts}</ul></section>
+<section aria-labelledby="next-h"><h2 id="next-h">Next questions</h2><ul class="next">${nexts}</ul>${inTopic > 1 ? `<p class="words"><a class="all-topic" href="/topics/${topicSlug(a.cat)}">All ${inTopic} answers about “${esc(a.cat)}”</a></p>` : ''}</section>
 </article>`;
 }
 

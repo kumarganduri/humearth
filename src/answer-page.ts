@@ -4,7 +4,7 @@ import './analytics';
 import './base.css';
 import './answers.css';
 import { bindShares } from './answers/share';
-import { homeFor, localLine, type LocalHome } from './answers/pure';
+import { homeFor, localLine, searchHash, wordsFromPath, type LocalHome } from './answers/pure';
 
 bindShares();
 
@@ -16,6 +16,18 @@ if (line && homes) {
     line.textContent = localLine({ kwh: Number(line.dataset.kwh), as: line.dataset.as as 'homes' | 'share', what: line.dataset.what! }, home);
     line.hidden = false;
   }
+}
+
+// A page that isn't there: offer the words in its address as a search.
+const tryIt = document.getElementById('try-search');
+const lost = tryIt ? wordsFromPath(location.pathname) : '';
+if (tryIt && lost) {
+  const a = document.createElement('a');
+  a.className = 'btn solid';
+  a.href = `/${searchHash(lost)}`;
+  a.textContent = `Search Hum for “${lost}”`;
+  tryIt.append(a);
+  tryIt.hidden = false;
 }
 
 // "Copy the code" under "Put this on your site".

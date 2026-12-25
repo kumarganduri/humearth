@@ -115,7 +115,7 @@ export function answerPages(src: AnswersSource): Record<string, string> {
   });
   out['404.html'] = pageShell({
     title: 'Page not found · Hum', description: 'That page isn’t on Hum.', path: '/404', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', noindex: true,
-    body: `<article class="answer about"><h1>That page isn’t here</h1><p class="lede">The link may be old or mistyped. Hum has ${src.answers.length} answers about the electricity, water and CO₂ of AI and data centres.</p><p><a class="btn" href="/">Ask Hum a question</a></p><p><a href="/topics">Browse every answer</a></p></article>`,
+    body: `<article class="answer about"><h1>That page isn’t here</h1><p class="lede">The link may be old or mistyped. Hum has ${src.answers.length} answers about the electricity, water and CO₂ of AI and data centres.</p><p id="try-search" hidden></p><p><a class="btn" href="/">Ask Hum a question</a></p><p><a href="/topics">Browse every answer</a> · <a href="/in-brief">Every answer in plain words</a></p></article>`,
   });
   out['new.html'] = pageShell({
     title: 'What’s new · Hum', description: 'Every answer on Hum in the order it was added, newest first, and a feed to follow.',

@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { briefBody, checkedClaims, claimsBody, claimsLd, dataLd, glossaryLd, kindsHtml, otherSums, sumCheck, SUMS_CSV_HEAD, sumsBody, sumsCsv, VERDICT_ORDER } from './extra';
 import { answerPages, answersFile, FOOTER_HTML, homeBody, REPO, searchPages, sitemapXml } from './pages';
-import { matches } from './pure';
+import { matches, QUIZ_SIZE, quizFromHash, quizHash, quizPick, quizPool, quizSeedFromHash, wordsFromPath } from './pure';
+import { quizBody, quizEndHtml, quizShareText } from './more';
+import { answerPage, datesLine, wordsLine } from './render';
 import { evaluate } from './schema';
 import type { AnswersSource, Findable } from './types';
 
@@ -130,5 +132,66 @@ describe('the pages are wired in', () => {
     expect(top('bottle of water')).toBe('bottle-of-water');
     expect(top('is it true that AI uses water')).toBe('bottle-of-water'); // “true” is not a word to search by
     expect(top('true or false')).toBe('/claims');
+  });
+});
+
+describe('a claims round of the quiz', () => {
+  it('deals only checked claims, the same ten for the same link', () => {
+    const pool = quizPool(src, 'claims');
+    expect(pool).toEqual(checkedClaims(src).map((a) => a.slug));
+    expect(pool.length).toBeGreaterThanOrEqual(QUIZ_SIZE);
+    expect(quizPick(pool, 7)).toEqual(quizPick(pool, 7));
+    expect(quizPool(src)).toEqual(src.today); // the everyday round is unchanged
+  });
+  it('keeps its kind in the link', () => {
+    expect(quizHash(42, 'claims')).toBe('#claims=42');
+    expect(quizHash(42)).toBe('#set=42');
+    expect(quizFromHash('#claims=42')).toEqual({ seed: 42, kind: 'claims' });
+    expect(quizFromHash('#set=42')).toEqual({ seed: 42, kind: 'mix' });
+    expect(quizSeedFromHash('#claims=42')).toBe(42);
+    for (const bad of ['', '#claims=0', '#claims=abc', '#claims=1234567', '#other=4']) expect(quizFromHash(bad)).toBeNull();
+  });
+  it('is offered on the page and shared as a claims round', () => {
+    expect(quizBody(src)).toContain('id="quiz-claims" data-kind="claims"');
+    const end = quizEndHtml([{ slug: 'netflix', q: 'q', result: 'r', right: true }], 42, 'claims');
+    expect(end).toContain('data-share-url="https://humearth.org/quiz#claims=42"');
+    expect(end).toContain('1 different claims');
+    expect(quizShareText(7, 10, 'claims')).toContain('Same 10 claims:');
+    expect(quizShareText(7, 10)).toContain('Same 10 questions:');
+  });
+});
+
+describe('on every answer page', () => {
+  const one = src.answers.find((a) => a.slug === 'one-question')!;
+  it('says when it was added and when its quotes were checked', () => {
+    const days = one.cites.map((k) => src.sources[k]!.retrieved).sort();
+    expect(days[0]).not.toBe(days.at(-1));
+    expect(datesLine(one, src)).toMatch(/^Added \d+ \w+ 2026\. Its quotes were checked on their pages between \d+ \w+ \d{4} and \d+ \w+ \d{4}\.$/);
+    const sameDay = { ...one, cites: [one.cites[0]!] };
+    expect(datesLine(sameDay, src)).toMatch(/checked on their pages on \d+ \w+ \d{4}\.$/);
+    for (const a of src.answers) expect(answerPage(a, src)).toContain(`<p class="dates muted">${datesLine(a, src)}</p>`);
+  });
+  it('links the glossary words that point at it, and its whole topic', () => {
+    const g = src.glossary!.find((t) => t.see?.length)!;
+    const a = src.answers.find((x) => x.slug === g.see![0])!;
+    expect(wordsLine(a, src)).toContain(`<a href="/glossary#${g.id}">`);
+    const none = src.answers.find((x) => !src.glossary!.some((t) => t.see?.includes(x.slug)));
+    if (none) expect(wordsLine(none, src)).toBe('');
+    const n = src.answers.filter((x) => x.cat === one.cat).length;
+    expect(answerPage(one, src)).toContain(`href="/topics/about-you">All ${n} answers about “About you”</a>`);
+  });
+});
+
+describe('a page that is not there', () => {
+  it('turns its address into words to search for', () => {
+    expect(wordsFromPath('/q/water-use.html')).toBe('water use');
+    expect(wordsFromPath('/topics/near_you')).toBe('near you');
+    expect(wordsFromPath('/data%20centre/noise')).toBe('data centre noise');
+    expect(wordsFromPath('/%E0%A4%A')).toBe('E0 A4 A'); // a broken escape is kept as it came, never thrown
+    for (const nothing of ['/', '/404', '/404.html', '/2031', '']) expect(wordsFromPath(nothing)).toBe('');
+    expect(wordsFromPath(`/${'word-'.repeat(40)}`).length).toBeLessThanOrEqual(60);
+  });
+  it('the 404 page has a place for the search offer', () => {
+    expect(answerPages(src)['404.html']).toContain('<p id="try-search" hidden></p>');
   });
 });

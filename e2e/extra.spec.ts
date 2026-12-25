@@ -60,3 +60,50 @@ test('search engines are told about the data and the glossary', async ({ page })
   await page.goto('/glossary');
   expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain('"@type":"DefinedTermSet"');
 });
+
+test('a claims round of the quiz: ten claims, and a link that deals the same ten', async ({ page }) => {
+  await page.goto('/quiz');
+  await page.locator('#quiz-claims').click();
+  await expect(page).toHaveURL(/\/quiz#claims=\d+$/);
+  for (let i = 0; i < 10; i++) {
+    await expect(page.locator('#card .hint')).toHaveText('True, false, or somewhere in between?');
+    await page.locator('#card .choices button').first().click();
+    await page.locator('#next-card').click();
+  }
+  await expect(page.locator('#quiz-score')).toHaveText(/^You got \d+ of 10\.$/);
+  await expect(page.locator('#quiz-end .share')).toHaveAttribute('data-share-url', /^https:\/\/humearth\.org\/quiz#claims=\d+$/);
+  await expect(page.locator('#quiz-again')).toHaveText('10 different claims');
+});
+
+test('a friend’s claims link starts that round', async ({ page }) => {
+  await page.goto('/quiz#claims=42');
+  await expect(page.locator('#quiz-claims')).toBeHidden();
+  await page.locator('#quiz-start').click();
+  await expect(page.locator('#card .hint')).toHaveText('True, false, or somewhere in between?');
+  await expect(page).toHaveURL(/\/quiz#claims=42$/);
+});
+
+test('an answer says when its quotes were checked, links its glossary words and its topic', async ({ page }) => {
+  await page.goto('/q/one-question');
+  await expect(page.locator('.dates')).toHaveText(/^Added \d+ \w+ 2026\. Its quotes were checked on their pages between /);
+  await page.locator('a.all-topic').click();
+  await expect(page).toHaveURL(/\/topics\/about-you$/);
+  await page.goto('/q/reasoning');
+  const word = page.locator('.words a[href^="/glossary#"]').first();
+  await word.click();
+  await expect(page).toHaveURL(/\/glossary#[a-z-]+$/);
+});
+
+test('the not-found page offers the words in the address as a search', async ({ page }) => {
+  await page.goto('/404.html');
+  await expect(page.locator('h1')).toHaveText('That page isn’t here');
+  await expect(page.locator('#try-search')).toBeHidden(); // its own address has no words to offer
+  // Cloudflare Pages answers an unknown path with this page; the preview server doesn't, so serve it here.
+  const html = await (await page.request.get('/404.html')).text();
+  await page.route('**/q/bottle-water', (r) => r.fulfill({ status: 404, contentType: 'text/html', body: html }));
+  await page.goto('/q/bottle-water');
+  await expect(page.locator('#try-search a')).toHaveText('Search Hum for “bottle water”');
+  await page.locator('#try-search a').click();
+  await expect(page.locator('#q')).toHaveValue('bottle water');
+  await expect(page.locator('#picks a[href="/q/bottle-of-water"]')).toBeVisible();
+});

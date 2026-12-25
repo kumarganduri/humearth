@@ -6,23 +6,27 @@ import './answers.css';
 import { play, type Card } from './answers/play';
 import { bindShares } from './answers/share';
 import { quizEndHtml } from './answers/more';
-import { QUIZ_SIZE, quizHash, quizPick, quizPool, quizSeed, quizSeedFromHash } from './answers/pure';
+import { QUIZ_SIZE, quizFromHash, quizHash, quizPick, quizPool, quizSeed, type QuizKind } from './answers/pure';
 import type { AnswersFile } from './answers/types';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
 function start() {
-  const btn = $<HTMLButtonElement>('quiz-start'), host = $('card'), end = $('quiz-end'), note = $('quiz-note');
+  const btn = $<HTMLButtonElement>('quiz-start'), claimsBtn = $<HTMLButtonElement>('quiz-claims'), host = $('card'), end = $('quiz-end'), note = $('quiz-note');
   if (!btn || !host || !end) return;
   let data: AnswersFile | null = null;
   const load = () => (data ? Promise.resolve(data) : fetch('/data/answers.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<AnswersFile>; }).then((d) => (data = d)));
-  if (quizSeedFromHash(location.hash) && note) note.textContent = `A friend sent you these ${QUIZ_SIZE}. Your guesses stay on this page: nothing is stored or sent.`;
+  const sent = quizFromHash(location.hash);
+  if (sent) {
+    if (note) note.textContent = `A friend sent you these ${QUIZ_SIZE}. Your guesses stay on this page: nothing is stored or sent.`;
+    if (claimsBtn) claimsBtn.hidden = true; // the link already says which round
+  }
 
-  const round = (d: AnswersFile, seed: number) => {
+  const round = (d: AnswersFile, seed: number, kind: QuizKind) => {
     const bySlug = new Map(d.answers.map((a) => [a.slug, a]));
-    const cards = quizPick(quizPool(d).filter((s) => bySlug.has(s)), seed).map((s) => bySlug.get(s)!);
+    const cards = quizPick(quizPool(d, kind).filter((s) => bySlug.has(s)), seed).map((s) => bySlug.get(s)!);
     const got: boolean[] = [];
-    try { history.replaceState(history.state, '', quizHash(seed)); } catch { /* the round still plays */ }
+    try { history.replaceState(history.state, '', quizHash(seed, kind)); } catch { /* the round still plays */ }
     const show = (i: number) => {
       const a: Card = cards[i]!;
       host.dataset.slug = ''; // always a fresh card
@@ -38,24 +42,26 @@ function start() {
     const finish = () => {
       host.hidden = true;
       host.innerHTML = '';
-      end.innerHTML = quizEndHtml(cards.map((a, i) => ({ slug: a.slug, q: a.q, result: a.result, right: !!got[i] })), seed);
+      end.innerHTML = quizEndHtml(cards.map((a, i) => ({ slug: a.slug, q: a.q, result: a.result, right: !!got[i] })), seed, kind);
       end.hidden = false;
       bindShares(end);
-      end.querySelector('#quiz-again')?.addEventListener('click', () => round(d, quizSeed(Math.random())));
+      end.querySelector('#quiz-again')?.addEventListener('click', () => round(d, quizSeed(Math.random()), kind));
       end.querySelector<HTMLElement>('#quiz-score')?.focus();
     };
     show(0);
   };
 
-  btn.addEventListener('click', async () => {
-    btn.disabled = true;
+  const starts = [btn, claimsBtn].filter((b): b is HTMLButtonElement => !!b);
+  for (const b of starts) b.addEventListener('click', async () => {
+    for (const x of starts) x.disabled = true;
     try {
       const d = await load();
       btn.parentElement!.hidden = true;
-      round(d, quizSeedFromHash(location.hash) ?? quizSeed(Math.random()));
+      const from = quizFromHash(location.hash);
+      round(d, from?.seed ?? quizSeed(Math.random()), from?.kind ?? (b.dataset.kind === 'claims' ? 'claims' : 'mix'));
       host.querySelector<HTMLElement>('#card-h')?.focus();
     } catch {
-      btn.disabled = false;
+      for (const x of starts) x.disabled = false;
       if (note) note.textContent = 'Couldn’t load the questions just now. Try again in a moment.';
     }
   });

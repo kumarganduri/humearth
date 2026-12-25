@@ -120,14 +120,30 @@ export function quizPick(deck: string[], seed: number, n = QUIZ_SIZE): string[] 
   return out.slice(0, n);
 }
 
-/** What the quiz deals from: the everyday cards when there is such a list, else the whole deck. */
-export const quizPool = (d: { deck: string[]; today?: string[] }) => (d.today?.length ? d.today : d.deck);
+/** A round of everyday questions, or one of only the claims Hum has checked. */
+export type QuizKind = 'mix' | 'claims';
+
+/** What the quiz deals from: the everyday cards when there is such a list, else the whole deck; for a claims
+ *  round, every answer with a verdict. */
+export const quizPool = (d: { deck: string[]; today?: string[]; answers?: { slug: string; stamp?: string }[] }, kind: QuizKind = 'mix') =>
+  kind === 'claims' ? (d.answers ?? []).filter((a) => a.stamp).map((a) => a.slug) : d.today?.length ? d.today : d.deck;
 
 /** A new round's seed from a random number in [0, 1). */
 export const quizSeed = (random: number) => 1 + Math.floor(random * (QUIZ_SEEDS - 1));
-/** The round in a link: "/quiz#set=4821". After the #, so it is never sent to a server. */
-export const quizHash = (seed: number) => `#set=${seed}`;
-export function quizSeedFromHash(hash: string): number | null {
-  const m = /^#set=(\d{1,6})$/.exec(hash);
-  return m && Number(m[1]) > 0 ? Number(m[1]) : null;
+/** The round in a link: "/quiz#set=4821", or "/quiz#claims=4821" for a claims round. After the #, so it is never sent to a server. */
+export const quizHash = (seed: number, kind: QuizKind = 'mix') => `#${kind === 'claims' ? 'claims' : 'set'}=${seed}`;
+export function quizFromHash(hash: string): { seed: number; kind: QuizKind } | null {
+  const m = /^#(set|claims)=(\d{1,6})$/.exec(hash);
+  return m && Number(m[2]) > 0 ? { seed: Number(m[2]), kind: m[1] === 'claims' ? 'claims' : 'mix' } : null;
+}
+export const quizSeedFromHash = (hash: string): number | null => quizFromHash(hash)?.seed ?? null;
+
+/* ---------- a page that isn't there ---------- */
+
+/** The words in an address that led nowhere ("/q/water-use.html" -> "water use"), to offer as a search. */
+export function wordsFromPath(path: string): string {
+  let p = path;
+  try { p = decodeURIComponent(path); } catch { /* keep it as it came */ }
+  const words = p.replace(/\.html?$/i, '').replace(/^\/(?:q|topics)\//, '/').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().slice(0, 60).trim();
+  return /^\d*$/.test(words) ? '' : words;
 }
