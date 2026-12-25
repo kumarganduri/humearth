@@ -10,5 +10,3 @@ Each keeps its approved design. Build it only when its unlock signal appears.
 | Annual "State of AI's footprint" page | Press interest from the outlet list, or the first year-end with new IEA/Ember editions | Generated from Hum's data with share cards |
 | Translations | A fluent reviewer is lined up, plus real traffic from that language's countries | Per-language files; the build fails on missing keys; changed English shows "translation pending"; quotes stay in the original language |
 
-## Small follow-ups
-- Move CI from `ubuntu-24.04` to `ubuntu-26.04` once Playwright's `--with-deps` supports it.

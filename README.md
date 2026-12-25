@@ -1,30 +1,64 @@
-# hum
+# Hum
 
-See how much water, air and power AI uses, as your own little living world.
+**What people say about AI's electricity, water and CO₂, checked, with every source shown.** → [humearth.org](https://humearth.org)
 
-Hum is an open-source website for kids (and grown-ups). Spin a toy-globe Earth with glowing AI buildings, answer three quick questions, and dive down into your own clay world. Use AI pictures and videos a lot and your world goes quiet; make greener choices and it blooms. Every number has a range and a source.
+[![Three guesses: how much electricity does one question use? A ring the size of one phone charge, with a question mark inside.](docs/guess.png)](https://humearth.org/guess)
 
-**Status:** Phase 1 nearly complete: globe and dive, 3-tap quiz, saved and shared worlds, How We Know. Deploys to Cloudflare Pages.
+Start with one of these:
 
-## Develop
+- **[Three guesses](https://humearth.org/guess).** Drag a circle until it looks as big as one ChatGPT question, then see the real one. Then every data centre in the world. Then 2030.
+- **[Read a story with Hum](https://humearth.org/read).** Paste a news story. Hum puts notes beside it: claims it has checked, sizes in everyday terms, slips like "megawatts per hour". It matches patterns, it isn't a language model, and the text never leaves your browser.
+- **[Look something up](https://humearth.org).** Does ChatGPT use a bottle of water per email? Will data centres cause blackouts? Each answer has a verdict in plain words, the quotes behind it, the sums, and what nobody knows yet.
+
+Hum is independent and self-funded. No company pays for it, or to be in it or left out of it.
+
+## How the numbers stay honest
+
+The site won't build unless all of this holds:
+
+- Every number a reader sees in an answer is in one of its quotes or in a sum shown on the page.
+- Every sum adds up. The build works each one out again.
+- Every quote has a link and the date it was read on the source's own page.
+- A company's figure about itself is labelled as that, and is never ranked against independent measurements.
+- Anything Hum worked out itself is drawn dashed or dotted. Published figures are solid.
+
+Every Monday a script looks for each quote again. [What it found, and what it couldn't read](https://humearth.org/sources). When Hum gets something wrong, it goes [on the corrections page](https://humearth.org/corrections).
+
+## Use the data
+
+Every answer, quote and sum is a [CSV or JSON file](https://humearth.org/open-data). The source of truth is [`data/sources/`](data/sources).
+
+## Run it
+
+Node 24.
 
 ```bash
 npm install
-npm run derive:k     # choose the health scale and check the "no guilt" guardrails
-npm run build:data   # validate sourced numbers -> public/data/constants.json
-npm test            # unit
-npm run test:e2e    # browser tests (needs: npx playwright install chromium)
-npm run dev         # http://localhost:5173
+npm run build:data   # check every number and quote, and write the pages
+npm run dev          # http://localhost:5173
 ```
 
-## Deploy
+```bash
+npm test             # unit tests
+npm run build        # production build, with link pictures
+npm run test:e2e     # browser tests (first: npx playwright install chromium)
+npm run lighthouse   # speed, after a build
+```
 
-CI deploys `main` to Cloudflare Pages (project `humearth`) once the repo has two secrets: `CLOUDFLARE_API_TOKEN` (a token with *Cloudflare Pages: Edit*) and `CLOUDFLARE_ACCOUNT_ID`. `public/_headers` sets a strict Content-Security-Policy: nothing loads from anyone else's servers except Cloudflare Web Analytics (cookieless visit counts, real site only; token in `src/analytics.ts`).
+Vite and TypeScript, no framework. Pages are written at build time, and every answer reads in full with scripts off. A strict Content-Security-Policy lets nothing load from other servers, except Cloudflare's cookieless visit count.
 
-## How the numbers work
+| Where | What |
+|---|---|
+| `data/sources/` | Every figure, quote, sum and answer |
+| `src/answers/` | The answers, search, Three guesses and the story reader (pure functions, tested beside the code) |
+| `src/footprint/` | The energy, CO₂ and water model |
+| `scripts/` | The build, the weekly quote check, link pictures |
+| `DESIGN.md` | The design system: brightness means certainty |
 
-See `data/sources/constants.source.json` for every figure and its sources, and `data/changelog.json` for every change we've made to them. Your world's health is a designed scale, not a measurement: your weekly AI use compared with a multiple of the average person's share of all data-centre electricity.
+## Found a mistake?
 
-## License
+[Open an issue](https://github.com/kumarganduri/humearth/issues/new) with the page and what looks wrong. A better primary source is the most useful thing you can send.
 
-MIT. See `LICENSE`.
+## Licence
+
+[MIT](LICENSE) for the code, the answers and the sums. The quotes belong to their publishers.
