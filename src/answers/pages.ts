@@ -7,6 +7,7 @@ import { answerPage, answerRow, cardHtml, dateWords, energy, esc, homesData, SIT
 import { teachBody } from './teach';
 import { correctionsBody } from './data';
 import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
+import { pageCard } from './cards';
 import { CONVERT_PATH, convertBody } from './convert';
 import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, sumsBody } from './extra';
 import { timesFit, todaySlug } from './pure';
@@ -106,12 +107,12 @@ export function answerPages(src: AnswersSource): Record<string, string> {
   }
   out['topics.html'] = pageShell({
     title: 'All topics · Hum', description: 'Every reviewed answer about AI’s electricity, water and CO₂, by topic.',
-    path: '/topics', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', nav: '/topics',
+    path: '/topics', ...pageCard('topics', src), nav: '/topics',
     body: `<section class="topic"><h1>All topics</h1><p class="muted">${src.answers.length} reviewed answers. More are being checked.</p>${used.map((c) => `<h2><a href="/topics/${topicSlug(c)}">${esc(c)}</a></h2><ul class="rows">${src.answers.filter((a) => a.cat === c).map(answerRow).join('')}</ul>`).join('')}</section>`,
   });
   out['near-a-data-centre.html'] = pageShell({
     title: 'Living near a data centre · Hum', description: 'A data centre is planned near you? Noise, water, your electricity bill, power plants, jobs and heat: what is known, with every source.',
-    path: '/near-a-data-centre', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: nearBody(src), nav: '/topics',
+    path: '/near-a-data-centre', ...pageCard('near-a-data-centre', src), body: nearBody(src), nav: '/topics',
   });
   out['404.html'] = pageShell({
     title: 'Page not found · Hum', description: 'That page isn’t on Hum.', path: '/404', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', noindex: true,
@@ -119,43 +120,43 @@ export function answerPages(src: AnswersSource): Record<string, string> {
   });
   out['new.html'] = pageShell({
     title: 'What’s new · Hum', description: 'Every answer on Hum in the order it was added, newest first, and a feed to follow.',
-    path: '/new', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: newBody(src),
+    path: '/new', ...pageCard('new', src), body: newBody(src),
   });
   out['for-teachers.html'] = pageShell({
     title: 'Hum in the classroom · Hum', description: 'One lesson on checking a claim against its source, using what people say about AI’s electricity, water and CO₂. Free to print and copy.',
-    path: '/for-teachers', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: teachBody(src, { claims: FRONT_CLAIMS, repo: REPO }),
+    path: '/for-teachers', ...pageCard('for-teachers', src), body: teachBody(src, { claims: FRONT_CLAIMS, repo: REPO }),
   });
   out['corrections.html'] = pageShell({
     title: 'Corrections · Hum', description: 'When Hum gets something wrong, it is fixed and listed here: the day, what was wrong, and what the site says now.',
-    path: '/corrections', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: correctionsBody(src, REPO),
+    path: '/corrections', ...pageCard('corrections', src), body: correctionsBody(src, REPO),
   });
   out['glossary.html'] = pageShell({
     title: 'Words and units, in plain words · Hum', description: 'What MW, TWh, PUE, scope 3, inference and the other words in reports about AI and data centres mean, in plain words.',
-    path: '/glossary', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: glossaryBody(src, REPO), ld: glossaryLd(src),
+    path: '/glossary', ...pageCard('glossary', src), body: glossaryBody(src, REPO), ld: glossaryLd(src),
   });
   out['press.html'] = pageShell({
     title: 'For journalists · Hum', description: 'The numbers and verdicts journalists ask for about AI’s electricity, water and CO₂, each with its source, and how to quote Hum.',
-    path: '/press', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: pressBody(src, { claims: FRONT_CLAIMS, repo: REPO }),
+    path: '/press', ...pageCard('press', src), body: pressBody(src, { claims: FRONT_CLAIMS, repo: REPO }),
   });
   out['quiz.html'] = pageShell({
     title: 'Test yourself · Hum', description: 'Ten guesses about AI’s electricity, water and CO₂. After each one you see the answer and where it comes from.',
-    path: '/quiz', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: quizBody(src), script: '/src/quiz.ts',
+    path: '/quiz', ...pageCard('quiz', src), body: quizBody(src), script: '/src/quiz.ts',
   });
   out['convert.html'] = pageShell({
     title: 'What does that number mean? · Hum', description: 'Turn the MW, GW and TWh in news about data centres into phone charges, homes and a share of the world’s data centres. Every yardstick is sourced.',
-    path: CONVERT_PATH, ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: convertBody(src), script: '/src/convert.ts',
+    path: CONVERT_PATH, ...pageCard('convert', src), body: convertBody(src), script: '/src/convert.ts',
   });
   out['claims.html'] = pageShell({
     title: 'Claims, checked · Hum', description: 'What people say about AI’s electricity, water and CO₂, sorted by verdict: false, partly true, true, and nobody knows. Every verdict links to its sources.',
-    path: '/claims', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: claimsBody(src), ld: claimsLd(src), nav: '/topics',
+    path: '/claims', ...pageCard('claims', src), body: claimsBody(src), ld: claimsLd(src), nav: '/topics',
   });
   out['in-brief.html'] = pageShell({
     title: 'Every answer, in plain words · Hum', description: 'All of Hum’s answers about AI’s electricity, water and CO₂ on one page, a line or two each, with no units to decode.',
-    path: '/in-brief', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: briefBody(src), nav: '/topics',
+    path: '/in-brief', ...pageCard('in-brief', src), body: briefBody(src), nav: '/topics',
   });
   out['sums.html'] = pageShell({
     title: 'Check Hum’s sums · Hum', description: 'Every sum Hum does, written out with arithmetic you can type into a calculator, and the answer each one belongs to.',
-    path: '/sums', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: sumsBody(src),
+    path: '/sums', ...pageCard('sums', src), body: sumsBody(src),
   });
   out['about.html'] = pageShell({
     title: 'Who makes Hum · Hum', description: 'Hum is an independent, open-source project made and paid for by Kumar Ganduri. No AI company, energy company or advertiser funds it.',

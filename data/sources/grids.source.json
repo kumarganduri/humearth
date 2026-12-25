@@ -10,7 +10,7 @@
         {
           "label": "Ember, Global Electricity Review 2025: \"The carbon intensity of India's power sector was 708 gCO2/kWh in 2024.\"",
           "url": "https://ember-energy.org/latest-insights/global-electricity-review-2025/major-countries-and-regions/",
-          "retrieved": "2026-10-03",
+          "retrieved": "2026-12-25",
           "supports": "low,mid,high",
           "checked": "page"
         }
@@ -55,7 +55,7 @@
         {
           "label": "Ember, Global Electricity Review 2025: \"The carbon intensity of US electricity generation was 384 gCO2/kWh\"",
           "url": "https://ember-energy.org/latest-insights/global-electricity-review-2025/major-countries-and-regions/",
-          "retrieved": "2026-10-03",
+          "retrieved": "2026-12-25",
           "supports": "low,mid,high",
           "checked": "page"
         }

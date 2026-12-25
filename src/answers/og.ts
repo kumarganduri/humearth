@@ -23,7 +23,7 @@ export function answerCardSvg(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'slug'>
   const head = q.map((l, i) => `<text x="72" y="${top + i * lh}" font-family="Instrument Serif" font-size="60" fill="${C.text}">${esc(l)}</text>`).join('');
   const y = top + (q.length - 1) * lh + 90;
   const verdict = a.stamp
-    ? `<rect x="72" y="${y - 44}" width="${48 + a.stamp.length * 26}" height="64" rx="4" fill="none" stroke="${C.ai}" stroke-width="3"/><text x="96" y="${y}" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="34" fill="${C.ai}">${esc(a.stamp)}</text>`
+    ? `<rect x="72" y="${y - 44}" width="${Math.round(48 + a.stamp.length * 21.4)}" height="64" rx="4" fill="none" stroke="${C.ai}" stroke-width="3"/><text x="96" y="${y}" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="34" fill="${C.ai}">${esc(a.stamp)}</text>`
     : '';
   const resultY = a.stamp ? y + 70 : y;
   const result = wrap(a.result, 52).slice(0, 2).map((l, i) => `<text x="72" y="${resultY + i * 40}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="32" fill="${a.stamp ? C.text : C.dc}">${esc(l)}</text>`).join('');

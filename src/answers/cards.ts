@@ -1,0 +1,108 @@
+// Link-preview cards (1200 x 630) for the generated pages that aren't answers: /quiz, /convert, /claims and the rest.
+// Pure SVG strings; scripts/build-og.ts renders them to dist/og/{name}.png. Every count comes from
+// answers.source.json and every converted figure from the converter itself, so a card can't disagree with its page.
+//
+//   quiz     a real claim with the four choices, no verdict given away
+//   claims   how many claims got each verdict
+//   convert  the page's own opening example, in homes and shares
+//   others   headline, one figure, one line
+//
+// Text uses "CO2": the card fonts have no subscript two.
+
+import { esc } from '../present/format';
+import { START, amountText, isPower, lines, toWh } from './convert';
+import { checkedClaims, VERDICT_ORDER } from './extra';
+import { wrap } from './og';
+import { QUIZ_SIZE } from './pure';
+import { CLAIM_CHOICES } from './render';
+import type { AnswersSource, Stamp } from './types';
+
+const C = { night: '#0B0D12', surface: '#161A23', text: '#F2EBDD', muted: '#9BA1AD', ai: '#FFF1C9', dc: '#FFA630', rule: '#2A3038' };
+/** The front door's stamp colours (.s-no, .s-partly, .s-yes, .s-nobody in src/front.css). */
+const VERDICT_COLOUR: Record<Stamp, string> = { NO: '#FF6B5B', PARTLY: '#FFA630', YES: '#5FBF8F', 'NOBODY KNOWS': '#FFF1C9' };
+
+/** The claim on the quiz's card. Its verdict is not shown. */
+export const QUIZ_CARD_CLAIM = 'bottle-of-water';
+
+export const CARD_PAGES = ['quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'for-teachers', 'press', 'open-data', 'corrections'] as const;
+export type CardPage = (typeof CARD_PAGES)[number];
+
+const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${esc(s)}</text>`;
+const body = (x: number, y: number, size: number, s: string, fill = C.muted, weight = 400) => `<text x="${x}" y="${y}" font-family="Atkinson Hyperlegible Next" font-weight="${weight}" font-size="${size}" fill="${fill}">${esc(s)}</text>`;
+const mono = (x: number, y: number, size: number, s: string, fill = C.dc) => `<text x="${x}" y="${y}" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="${size}" fill="${fill}">${esc(s)}</text>`;
+
+/** What a plain card says. */
+function words(page: Exclude<CardPage, 'quiz' | 'convert' | 'claims'>, src: AnswersSource): { headline: string[]; figure: string; caption: string } {
+  const n = src.answers.length, sums = Object.keys(src.calcs).length;
+  switch (page) {
+    case 'in-brief': return { headline: ['Every answer,', 'in plain words.'], figure: `${n} answers, one page`, caption: "AI’s electricity, water and CO2, with no units to decode" };
+    case 'sums': return { headline: ["Check Hum’s sums."], figure: `${sums} sums, all shown`, caption: 'Each with arithmetic you can type into a calculator' };
+    case 'glossary': return { headline: ['MW, TWh, PUE, inference:', 'what do they mean?'], figure: `${src.glossary?.length ?? 0} terms, in plain words`, caption: 'The words and units in reports about AI and data centres' };
+    case 'topics': return { headline: ["AI’s electricity, water", 'and CO2: straight answers.'], figure: `${n} reviewed answers`, caption: 'By topic, every number sourced' };
+    case 'new': return { headline: ["What’s new on Hum."], figure: `${n} answers so far`, caption: 'Newest first, with a feed to follow' };
+    case 'near-a-data-centre': return { headline: ['A data centre is', 'planned near you?'], figure: 'Noise, water, bills, jobs', caption: 'What is known, what is not, and every source' };
+    case 'for-teachers': return { headline: ['Teach a class to check', 'a claim at its source.'], figure: 'One lesson, free to print', caption: "Using what people say about AI’s electricity, water and CO2" };
+    case 'press': return { headline: ['For journalists:', 'the numbers and sources.'], figure: `${checkedClaims(src).length} checked claims`, caption: "On AI’s electricity, water and CO2, and how to quote Hum" };
+    case 'open-data': return { headline: ["Use Hum’s data.", 'It is free.'], figure: `${n} answers, ${sums} sums`, caption: 'And every quote behind them, with its link and check date' };
+    case 'corrections': return { headline: ['What Hum got wrong,', 'and fixed.'], figure: 'Every correction, listed', caption: 'The day, what was wrong, and what the site says now' };
+  }
+}
+
+/** One card's parts: what is drawn, and the same thing in words for people who can't see the picture. */
+function card(page: CardPage, src: AnswersSource): { art: string; alt: string } {
+  if (page === 'quiz') {
+    const heard = src.answers.find((a) => a.slug === QUIZ_CARD_CLAIM)!.heard!;
+    const claim = wrap(heard, 36).slice(0, 3);
+    const y = 268 + claim.length * 66;
+    let x = 72;
+    const choices = CLAIM_CHOICES.map(([, label]) => {
+      const w = Math.round(48 + [...label].reduce((t, ch) => t + (/[rtlfi ]/.test(ch) ? 10 : 17), 0)), at = x;
+      x += w + 18;
+      return `<rect x="${at}" y="${y - 40}" width="${w}" height="64" rx="6" fill="none" stroke="${C.dc}" stroke-width="2.5"/><text x="${at + w / 2}" y="${y + 2}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="28" fill="${C.dc}">${esc(label)}</text>`;
+    }).join('');
+    return {
+      art: `${body(72, 184, 28, 'Have you heard this one?')}${claim.map((l, i) => serif(72, 256 + i * 66, 60, l)).join('')}${choices}${body(72, y + 74, 28, `${QUIZ_SIZE} guesses. How many can you get?`, C.text, 700)}`,
+      alt: `Hum’s quiz: ${QUIZ_SIZE} guesses. ${heard} True, partly true, false, or nobody knows?`,
+    };
+  }
+  if (page === 'claims') {
+    const all = checkedClaims(src);
+    const rows = VERDICT_ORDER.map(([stamp, label]) => ({ stamp, label, n: all.filter((a) => a.stamp === stamp).length })).filter((r) => r.n);
+    const size = Math.min(34, Math.floor(700 / Math.max(...rows.map((r) => r.n)) - 8));
+    return {
+      art: `${serif(72, 206, 66, `${all.length} claims about AI, checked.`)}${rows.map((r, i) => {
+        const y = 288 + i * 64;
+        return `${body(72, y, 30, r.label, C.text, 700)}${mono(r.n > 9 ? 300 : 320, y, 34, String(r.n), VERDICT_COLOUR[r.stamp])}${Array.from({ length: r.n }, (_, k) => `<rect x="${372 + k * (size + 8)}" y="${y - 28}" width="${size}" height="${size}" rx="3" fill="${VERDICT_COLOUR[r.stamp]}"/>`).join('')}`;
+      }).join('')}`,
+      alt: `${all.length} claims about AI’s electricity, water and CO₂, checked: ${rows.map((r) => `${r.n} ${r.label.toLowerCase()}`).join(', ')}.`,
+    };
+  }
+  if (page === 'convert') {
+    const shown = lines(toWh(START), src.ladder).filter((l) => ['home', 'ai', 'all'].includes(l.key));
+    const what: Record<string, string> = { ai: 'of AI’s yearly electricity', all: 'of all the world’s data centres' };
+    const row = shown.map((l) => ({ big: l.big, rest: what[l.key] ?? l.rest }));
+    return {
+      art: `${serif(72, 206, 66, `What does “${amountText(START)}” mean?`)}${row.map((r, i) => `${mono(72, 292 + i * 66, 44, r.big)}${body(330, 290 + i * 66, 30, r.rest, C.text)}`).join('')}${body(72, 292 + row.length * 66 - 8, 24, isPower(START.u) ? 'At full power every hour of a year: a ceiling. Now try your own number.' : 'Now try your own number.')}`,
+      alt: `What does ${amountText(START)} mean? At full power for a year, about ${row.map((r) => `${r.big} ${r.rest}`).join(', ')}.`,
+    };
+  }
+  const w = words(page, src);
+  const figY = 226 + (w.headline.length - 1) * 74 + 100;
+  return {
+    art: `${w.headline.map((l, i) => serif(72, 226 + i * 74, 70, l)).join('')}${mono(72, figY, 46, w.figure)}${body(72, figY + 50, 28, w.caption)}`,
+    alt: `${w.headline.join(' ')} ${w.figure}. ${w.caption}.`,
+  };
+}
+
+export function pageCardSvg(page: CardPage, src: AnswersSource): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="${C.night}"/>
+${serif(72, 104, 52, 'Hum')}
+${card(page, src).art}
+<line x1="72" y1="548" x2="1128" y2="548" stroke="${C.rule}" stroke-width="2"/>
+${body(72, 592, 22, `humearth.org/${page} · every number sourced`, C.muted, 700)}
+</svg>`;
+}
+
+/** The two fields pageShell needs for a page that has its own card. */
+export const pageCard = (page: CardPage, src: AnswersSource) => ({ ogImage: `/og/${page}.png`, ogAlt: card(page, src).alt });

@@ -90,8 +90,8 @@ export function cardText(page: OgPage, d: OgData): CardText {
       const total = f ? Object.values(f.counts).reduce((a, b) => a + b, 0) : 0;
       return {
         headline: ['The weekly', 'source check.'],
-        figure: f ? `${formatNumber(f.counts.found ?? 0)} of ${formatNumber(total)} quotes found` : 'Every quote re-read',
-        caption: f ? `Word for word on their pages, ${f.checkedOn}` : 'Each quote looked for on its own page',
+        figure: f ? `${formatNumber(f.counts.found ?? 0)} of ${formatNumber(total)} found` : 'Every quote re-read',
+        caption: f ? `Quotes still word for word on their pages, ${f.checkedOn}` : 'Each quote looked for on its own page',
       };
     }
     case 'daily':

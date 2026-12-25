@@ -11,6 +11,7 @@ import { decompress } from 'wawoff2';
 import { cardSvg, OG_PAGES, OG_W, personalCardSvg, type OgData } from '../src/present/og';
 import { resultRange } from '../src/present/share-preview';
 import { answerCardSvg } from '../src/answers/og';
+import { CARD_PAGES, pageCardSvg } from '../src/answers/cards';
 import { yearCompare } from '../src/present/year';
 import type { AnswersSource } from '../src/answers/types';
 // @ts-expect-error: upng-js ships no types
@@ -28,6 +29,12 @@ for (const f of FONTS) {
   fontFiles.push(out);
 }
 
+/** The mono font file names its own family "… Mono ExtraLight" (its variable source's default), and the renderer
+ *  matches on that name; asked for the CSS name it silently falls back to the body font. */
+const MONO_IN_FILE = 'Atkinson Hyperlegible Mono ExtraLight';
+const draw = (svg: string) =>
+  new Resvg(svg.replaceAll('font-family="Atkinson Hyperlegible Mono"', `font-family="${MONO_IN_FILE}"`), { fitTo: { mode: 'width', value: OG_W }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Atkinson Hyperlegible Next' } });
+
 const d: OgData = {
   series: read('public/data/series.json'),
   countries: read('public/data/countries.json'),
@@ -40,9 +47,13 @@ const d: OgData = {
   ...(existsSync('data/freshness.json') ? { freshness: read<{ checkedOn: string; counts: Record<string, number> }>('data/freshness.json') } : {}),
 };
 
+// A missing family fails silently, so check it: in a monospaced font these two are equally wide.
+const monoWidth = (t: string) => draw(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><text x="0" y="99" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="40">${t}</text></svg>`).getBBox()?.width ?? 0;
+if (Math.abs(monoWidth('HiiiiiiiH') - monoWidth('HMMMMMMMH')) > 2) throw new Error(`the cards' number font isn't loading: no family called "${MONO_IN_FILE}" in the font files`);
+
 mkdirSync('dist/og', { recursive: true });
 for (const page of OG_PAGES) {
-  const png = new Resvg(cardSvg(page, d), { fitTo: { mode: 'width', value: OG_W }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Atkinson Hyperlegible Next' } }).render().asPng();
+  const png = draw(cardSvg(page, d)).render().asPng();
   writeFileSync(`dist/og/${page}.png`, png);
   console.log(`wrote dist/og/${page}.png (${Math.round(png.length / 1024)} KB)`);
 }
@@ -52,7 +63,7 @@ const { min, max } = resultRange(d.series, d.constants, d.grids);
 mkdirSync('dist/og/2030', { recursive: true });
 let bytes = 0;
 for (let mt = min; mt <= max; mt++) {
-  const img = new Resvg(personalCardSvg(mt, d), { fitTo: { mode: 'width', value: OG_W }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Atkinson Hyperlegible Next' } }).render();
+  const img = draw(personalCardSvg(mt, d)).render();
   // 256-colour palette: these cards use a handful of flat colours, so this is ~23 KB instead of ~54 KB, same look.
   const png = Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256));
   writeFileSync(`dist/og/2030/${mt}.png`, png);
@@ -61,13 +72,21 @@ for (let mt = min; mt <= max; mt++) {
 console.log(`wrote dist/og/2030/${min}..${max}.png (${max - min + 1} cards, ${(bytes / 1048576).toFixed(1)} MB, ~${Math.round(bytes / (max - min + 1) / 1024)} KB each)`);
 
 // Answer pages: one card each, showing the question and Hum's verdict (or the result).
-const answers = read<AnswersSource>('data/sources/answers.source.json').answers;
+const answersSource = read<AnswersSource>('data/sources/answers.source.json');
+const answers = answersSource.answers;
 mkdirSync('dist/og/q', { recursive: true });
 for (const a of answers) {
-  const img = new Resvg(answerCardSvg(a), { fitTo: { mode: 'width', value: OG_W }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Atkinson Hyperlegible Next' } }).render();
+  const img = draw(answerCardSvg(a)).render();
   writeFileSync(`dist/og/q/${a.slug}.png`, Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256)));
 }
 console.log(`wrote dist/og/q/*.png (${answers.length} answer cards)`);
+
+// The generated pages that aren't answers (/quiz, /convert, /claims…): one card each.
+for (const page of CARD_PAGES) {
+  const img = draw(pageCardSvg(page, answersSource)).render();
+  writeFileSync(`dist/og/${page}.png`, Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256)));
+}
+console.log(`wrote dist/og/{${CARD_PAGES.join(',')}}.png`);
 
 // Home-screen icons (public/manifest.webmanifest, apple-touch-icon): the favicon's two circles on the site's
 // night colour, kept inside the middle 62% so a round or squircle mask never cuts them.

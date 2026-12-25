@@ -1,6 +1,6 @@
 {
-  "contentHash": "1baea3eb76307d72",
-  "builtAt": "2026-12-13",
+  "contentHash": "ff6ebce7a6f797f7",
+  "builtAt": "2026-12-25",
   "hubs": [
     {
       "name": "Northern Virginia",
@@ -17,7 +17,7 @@
         {
           "label": "Visual Capitalist, Top 50 Data Center Markets (Jan 2024, \"data from Cushman & Wakefield\"): Northern Virginia 2,552 MW",
           "url": "https://www.visualcapitalist.com/cp/top-data-center-markets/",
-          "retrieved": "2026-10-02",
+          "retrieved": "2026-12-25",
           "supports": "low",
           "checked": "page"
         },
@@ -31,7 +31,7 @@
         {
           "label": "Cushman & Wakefield press release (20 May 2026): \"Virginia maintained its position as the world's largest data center market with 11.3GW of operational capacity\"",
           "url": "https://ir.cushmanwakefield.com/news/press-release-details/2026/Dallas-Texas-Ranked-No--1-Primary-Data-Market-in-the-World-as-AI-Demand-Power-Constraints-and-Regulation-Reshape-CRE-Strategy/default.aspx",
-          "retrieved": "2026-10-02",
+          "retrieved": "2026-12-25",
           "supports": "high",
           "checked": "page"
         }
