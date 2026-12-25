@@ -5,8 +5,16 @@
   <id>https://humearth.org/</id>
   <link rel="self" type="application/atom+xml" href="https://humearth.org/feed.xml" />
   <link rel="alternate" type="text/html" href="https://humearth.org/new" />
-  <updated>2026-12-13T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Hum</name><uri>https://humearth.org/about</uri></author>
+  <entry>
+    <title>How much electricity does AI use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/ai-total" />
+    <id>https://humearth.org/q/ai-total</id>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Roughly as much as Sweden uses in a year. That is about a third of what all data centres use. It is an estimate: nobody publishes a world count for AI alone.</summary>
+  </entry>
   <entry>
     <title>My kids use ChatGPT for homework every day. Does it matter for the planet?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/homework" />
@@ -398,13 +406,5 @@
     <published>2026-10-18T00:00:00Z</published>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>No, for ordinary chatting. One 1,000 km flight puts out as much CO₂ as about 1.5 million short AI questions. AI video and all-day coding agents use far more.</summary>
-  </entry>
-  <entry>
-    <title>Do “thinking” modes use more energy than normal answers?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/reasoning" />
-    <id>https://humearth.org/q/reasoning</id>
-    <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Yes. In tests on open models, thinking modes used about 30 times more energy on average, mostly because the model writes a lot of hidden extra text.</summary>
   </entry>
 </feed>

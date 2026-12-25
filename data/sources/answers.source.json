@@ -90,7 +90,8 @@
     "africa",
     "uae",
     "homework",
-    "what-can-i-do"
+    "what-can-i-do",
+    "ai-total"
   ],
   "today": [
     "one-question",
@@ -340,6 +341,14 @@
       "quote": "Data row: France, 2025, electricity demand 480.6 TWh. Demand includes grid losses, so it is close to, not the same as, consumption.",
       "url": "https://ember-energy.org/data/yearly-electricity-data/",
       "retrieved": "2026-10-06",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "ember_se": {
+      "publisher": "Ember, yearly electricity data (CSV, CC BY 4.0)",
+      "quote": "Data row: Sweden, 2025, electricity demand 136.6 TWh. Demand includes grid losses, so it is close to, not the same as, consumption.",
+      "url": "https://ember-energy.org/data/yearly-electricity-data/",
+      "retrieved": "2026-12-25",
       "kind": "dataset",
       "checked": "dataset"
     },
@@ -4864,6 +4873,26 @@
       "expr": "76/200*100",
       "result": 38
     },
+    "ai_total_low": {
+      "text": "485 TWh × 26.5% ≈ 129 TWh (the US low share, used for the world)",
+      "expr": "485*26.5/100",
+      "result": 128.5
+    },
+    "ai_total_high": {
+      "text": "485 TWh × 38% ≈ 184 TWh (the US high share, used for the world)",
+      "expr": "485*38/100",
+      "result": 184.3
+    },
+    "ai_world_low": {
+      "text": "1.5% × 26.5% ≈ 0.4% of the world’s electricity (2024)",
+      "expr": "1.5*26.5/100",
+      "result": 0.3975
+    },
+    "ai_world_high": {
+      "text": "1.5% × 38% ≈ 0.6% of the world’s electricity (2024)",
+      "expr": "1.5*38/100",
+      "result": 0.57
+    },
     "kettle_wh": {
       "text": "1,000 g × (100 − 15) °C × 4.184 J ÷ 3,600 ≈ 99 Wh to heat a litre of water from 15 °C to boiling",
       "expr": "1000*(100-15)*4.184/3600",
@@ -5697,7 +5726,7 @@
       ],
       "next": {
         "deeper": "reasoning",
-        "bigger": "world-share",
+        "bigger": "ai-total",
         "closer": "bills"
       },
       "share": "One ChatGPT question uses about 2% of a phone charge (0.34 Wh, OpenAI’s figure). Billions of them add up: data centres used about 485 TWh in 2025.",
@@ -5723,7 +5752,7 @@
         "chatgpt_year_twh"
       ],
       "chips": [],
-      "keys": "energy power watt per prompt query message chat"
+      "keys": "energy power watt per prompt query message chat phone battery charge"
     },
     {
       "slug": "google-search",
@@ -5853,7 +5882,7 @@
         "water_17_l"
       ],
       "chips": [],
-      "keys": "drink drinks litre liter thirsty"
+      "keys": "drink drinks litre liter thirsty waste wasting wasted"
     },
     {
       "slug": "netflix",
@@ -6032,7 +6061,7 @@
         "flight_kg"
       ],
       "chips": [],
-      "keys": "footprint personal me guilty carbon year"
+      "keys": "footprint personal me guilty carbon year co2 emissions; how many people use chatgpt; chatgpt users"
     },
     {
       "slug": "big-tech-emissions",
@@ -6226,6 +6255,60 @@
       "keys": "world global total percent share france"
     },
     {
+      "slug": "ai-total",
+      "added": "2026-12-25",
+      "type": "how-much",
+      "cat": "The world’s total",
+      "q": "How much electricity does AI use?",
+      "guess": {
+        "prompt": "All the world’s AI together uses about as much electricity in a year as…",
+        "options": [
+          "A small city",
+          "Sweden",
+          "India",
+          "The United States"
+        ],
+        "right": 1
+      },
+      "result": "Roughly as much as Sweden",
+      "plain": "Roughly as much as Sweden uses in a year. That is about a third of what all data centres use. It is an estimate: nobody publishes a world count for AI alone.",
+      "reveal": "About 129 to 184 TWh in 2025, by Hum’s sums. Sweden’s electricity demand that year was 136.6 TWh.",
+      "answer": "Nobody publishes a world total for AI alone, so this is an estimate: about 129 to 184 TWh in 2025, by Hum’s sums. The world’s data centres used about 485 TWh that year (IEA). In the US in 2024, servers built for AI used about 26.5% to 38% of data-centre electricity, from Berkeley Lab figures reported by MIT Technology Review. Hum applies that US share to the world. It may not hold everywhere, so read this as a rough size, not a measurement. Sweden’s electricity demand in 2025, 136.6 TWh, falls inside that range.",
+      "world": "In 2024 that was roughly 0.4% to 0.6% of all the electricity the world used, and it is growing fast. AI-focused data centres used 50% more in 2025, and the IEA expects their use to triple by 2030.",
+      "you": false,
+      "rung": "ai",
+      "dontknow": [
+        "There’s no published world figure for AI alone, so the US share stands in for it.",
+        "The US figure counts the AI servers themselves. How much of the cooling is for AI isn’t published.",
+        "AI that runs on phones and laptops isn’t counted: these figures are for data centres only."
+      ],
+      "next": {
+        "deeper": "is-ai-the-reason",
+        "bigger": "world-share",
+        "closer": "one-question"
+      },
+      "share": "All the world’s AI used roughly 129 to 184 TWh of electricity in 2025, by Hum’s sums: about as much as Sweden. Nobody publishes an exact count.",
+      "cites": [
+        "iea_485",
+        "lbnl_ai",
+        "lbnl_us",
+        "iea_15",
+        "iea_ai50",
+        "aigrowth_triple",
+        "ember_se"
+      ],
+      "calcs": [
+        "ai_total_low",
+        "ai_total_high",
+        "ai_share_low",
+        "ai_share_high",
+        "ai_world_low",
+        "ai_world_high"
+      ],
+      "chips": [],
+      "keys": "total world global artificial intelligence sweden country; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume"
+    },
+    {
       "slug": "can-ai-cut-emissions",
       "added": "2026-10-25",
       "type": "claim",
@@ -6268,7 +6351,7 @@
         "aicut_marginal"
       ],
       "calcs": [],
-      "keys": "good benefit benefits help climate solve save"
+      "keys": "good benefit benefits help climate solve save co2 carbon"
     },
     {
       "slug": "data-centre-noise",
@@ -6398,7 +6481,7 @@
         "dw_nonpotable_share",
         "water_17_l"
       ],
-      "keys": "potable tap drinking drought local water supply town"
+      "keys": "potable tap drinking drought local water supply town potable cooling"
     },
     {
       "slug": "efficiency-rebound",
@@ -6600,7 +6683,7 @@
         "kettle_wh"
       ],
       "chips": [],
-      "keys": "image images picture pictures photo art drawing video videos sora generate generation make making create"
+      "keys": "image images picture pictures photo art drawing video videos sora generate generation make making create; dall e; dalle; midjourney"
     },
     {
       "slug": "please-thank-you",
@@ -6766,7 +6849,7 @@
         "stop_car_km",
         "stop_heavy_km"
       ],
-      "keys": "bad harm guilty guilt destroying stop quit worth"
+      "keys": "bad harm guilty guilt destroying stop quit worth environment environmental impact boycott car driving; global warming; climate change"
     },
     {
       "slug": "training-vs-using",
@@ -6817,7 +6900,7 @@
       "chips": [
         "company figures"
       ],
-      "keys": "training train model models inference"
+      "keys": "training train model models inference openai anthropic google"
     },
     {
       "slug": "big-data-centre",
@@ -6913,7 +6996,7 @@
         "bigdc_hyperion_twh",
         "bigdc_hyperion_share"
       ],
-      "keys": "size big large campus gigawatt gw mw megawatt homes one facility",
+      "keys": "size big large campus gigawatt gw mw megawatt homes one facility largest biggest",
       "local": {
         "calc": "bigdc_hyperion_twh",
         "toKwh": 1000000000,
@@ -7146,7 +7229,7 @@
       ],
       "next": {
         "deeper": "training-vs-using",
-        "bigger": "world-share",
+        "bigger": "ai-total",
         "closer": "efficiency-rebound"
       },
       "share": "AI is the biggest single reason data-centre electricity is growing, but not the only one: the IEA expects AI-type servers to make almost half of the growth to 2030.",
@@ -7404,7 +7487,7 @@
         "small_bloom_energy",
         "small_bloom_params"
       ],
-      "keys": "mini flash small smaller model models gemini claude gpt which better greener"
+      "keys": "mini flash small smaller model models gemini claude gpt which better greener anthropic openai"
     },
     {
       "slug": "jobs",
@@ -9088,7 +9171,7 @@
         "del_photos_phone",
         "phone_wh"
       ],
-      "keys": "do help helping reduce cut change tips advice guilty guilt worried anxious anxiety action act difference choices campaign planning consultation local; what can i do; what should i do; how can i help; what can we do"
+      "keys": "do help helping reduce cut change tips advice guilty guilt worried anxious anxiety action act difference choices campaign planning consultation local environment; what can i do; what should i do; how can i help; what can we do"
     },
     {
       "slug": "phoenix-water",
@@ -9483,7 +9566,7 @@
         "industry figures",
         "grid strain"
       ],
-      "keys": "queretaro querétaro mexico méxico mexican colon colón el marques el marqués san juan del rio cfe conagua latin america water agua centros de datos drought sequia sequía"
+      "keys": "queretaro querétaro mexico méxico mexican colon colón el marques el marqués san juan del rio cfe conagua latin america water agua centros de datos drought sequia sequía aquifer aquifers"
     },
     {
       "slug": "loudoun",

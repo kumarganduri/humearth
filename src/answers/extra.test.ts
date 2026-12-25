@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { briefBody, checkedClaims, claimsBody, claimsLd, dataLd, glossaryLd, kindsHtml, otherSums, sumCheck, SUMS_CSV_HEAD, sumsBody, sumsCsv, VERDICT_ORDER } from './extra';
 import { answerPages, answersFile, FOOTER_HTML, homeBody, REPO, searchPages, sitemapXml } from './pages';
-import { matches, QUIZ_SIZE, quizFromHash, quizHash, quizPick, quizPool, quizSeedFromHash, wordsFromPath } from './pure';
+import { matches, withoutSlips, QUIZ_SIZE, quizFromHash, quizHash, quizPick, quizPool, quizSeedFromHash, wordsFromPath } from './pure';
 import { quizBody, quizEndHtml, quizShareText } from './more';
 import { answerPage, datesLine, wordsLine } from './render';
 import { evaluate } from './schema';
@@ -81,7 +81,7 @@ describe('what kind of quotes', () => {
     const shown = [...html.matchAll(/<li><span class="num">([\d,]+)<\/span>/g)].map((m) => Number(m[1]!.replace(/,/g, '')));
     expect(shown.reduce((a, b) => a + b, 0)).toBe(all.length);
     expect(html).toContain(`<span class="num">${all.filter((s) => s.kind === 'company_claim').length}</span> are a company’s figures about itself`);
-    expect(html).toContain('<span class="num">1</span> is a row of a published data file');
+    expect(html).toContain(`<span class="num">${all.filter((s) => s.kind === 'dataset').length}</span> are rows of published data files`);
   });
 });
 
@@ -198,5 +198,57 @@ describe('a page that is not there', () => {
   });
   it('the 404 page has a place for the search offer', () => {
     expect(answerPages(src)['404.html']).toContain('<p id="try-search" hidden></p>');
+  });
+});
+
+describe('searching the way people type', () => {
+  const f = answersFile(src, 'x', 'now');
+  const all: Findable[] = [...f.answers, ...f.pages];
+  const top = (q: string) => { const m = matches(q, all)[0]; return m ? (m.href ?? m.slug) : null; };
+  it('a question about AI as a whole finds the answer about AI as a whole', () => {
+    for (const q of ['how much energy does ai use', 'How much electricity does AI use?', 'AI energy consumption', 'ai power usage', 'how much power does ai use', 'total ai electricity']) expect(top(q), q).toBe('ai-total');
+    expect(top('how much electricity does chatgpt use')).toBe('one-question');
+    expect(matches('does', all)).toEqual([]); // a small word on its own finds nothing
+    expect(top('global warming')).toBe('should-i-stop');
+    expect(top('does ai waste water')).toBe('bottle-of-water');
+    expect(top('ai carbon footprint')).toBe('my-year');
+  });
+  it('knows the everyday words for what it covers, and stays empty for what it doesn’t', () => {
+    const wanted: Record<string, string> = { datacenter: '/glossary#data-centre', co2: 'my-year', 'environmental impact of ai': 'should-i-stop', 'dall-e': 'pictures-and-video', midjourney: 'pictures-and-video', 'largest data center': 'big-data-centre', 'phone battery': 'one-question', 'how many people use chatgpt': 'my-year' };
+    for (const [q, slug] of Object.entries(wanted)) expect(top(q), q).toBe(slug);
+    for (const q of ['property values', 'vegan burger', 'run ai locally', 'blackouts']) { expect(matches(q, all), q).toEqual([]); expect(withoutSlips(q, all), q).toBeNull(); }
+  });
+  it('puts a typing slip right only when nothing was found, and says what it looked for', () => {
+    const fixed: Record<string, string> = { electrcity: 'electricity', enviroment: 'environment', chatgbt: 'chatgpt', 'teh water': 'the water', irland: 'ireland', nucler: 'nuclear' };
+    for (const [q, to] of Object.entries(fixed)) { expect(matches(q, all), q).toEqual([]); expect(withoutSlips(q, all), q).toBe(to); expect(matches(to, all).length, to).toBeGreaterThan(0); }
+  });
+  it('never turns a real place into another one', () => {
+    const name = new Intl.DisplayNames(['en'], { type: 'region' });
+    const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+    const countries = letters.flatMap((x) => letters.map((y) => x + y)).map((c) => name.of(c)!).filter((n) => n.length > 2);
+    expect(countries).toContain('Iceland');
+    const states = 'Alabama Alaska Arkansas California Colorado Connecticut Delaware Florida Hawaii Idaho Indiana Iowa Kansas Kentucky Maine Massachusetts Minnesota Mississippi Missouri Montana Nebraska Nevada Oklahoma Tennessee Utah Vermont Wisconsin Wyoming'.split(' ');
+    // The list the site loads, which also knows the Earth page's countries and cities.
+    const live = JSON.parse(readFileSync('public/data/answers.json', 'utf8')) as { answers: Findable[]; pages: Findable[] };
+    const items = [...live.answers, ...live.pages];
+    const swapped = [...countries, ...states].filter((p) => !matches(p, items).length).map((p) => [p, withoutSlips(p, items)] as const).filter(([, to]) => to);
+    expect(swapped).toEqual([]);
+  });
+});
+
+describe('how much electricity AI uses', () => {
+  const a = src.answers.find((x) => x.slug === 'ai-total')!;
+  it('is given as a range that holds the ladder’s middle figure and the country it is compared with', () => {
+    const low = src.calcs.ai_total_low!.result, high = src.calcs.ai_total_high!.result;
+    const rung = src.ladder.find((r) => r.key === 'ai')!.wh / 1e12;
+    expect(low).toBeLessThan(rung); expect(rung).toBeLessThan(high);
+    const sweden = (JSON.parse(readFileSync('data/sources/countries.source.json', 'utf8')) as { countries: { name: string; demandTWh: number }[] }).countries.find((c) => c.name === 'Sweden')!.demandTWh;
+    expect(low).toBeLessThan(sweden); expect(sweden).toBeLessThan(high);
+    expect(a.answer).toContain(`${sweden.toFixed(1)} TWh`);
+    expect(src.sources.ember_se!.quote).toContain(`${sweden.toFixed(1)} TWh`);
+  });
+  it('says plainly that it is an estimate', () => {
+    expect(a.plain).toContain('It is an estimate');
+    expect(a.dontknow[0]).toContain('no published world figure');
   });
 });

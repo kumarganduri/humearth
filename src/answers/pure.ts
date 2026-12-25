@@ -16,10 +16,56 @@ export function todaySlug(d: { deck: string[]; today?: string[] }, day: number):
   return list[todayIndex(day, list.length)]!;
 }
 
-const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/center/g, 'centre'); // US spelling finds UK text
-const STOP = new Set('a an the is are do does did i my me of to in on for and or it its be can how what why will with by from than that this ai use uses using really much one any about there who mean meaning true false'.split(' '));
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/center/g, 'centre').replace(/\bdatacentre/g, 'data centre'); // US spelling, and one word for two, find UK text
+const STOP = new Set('a an the is are do does did i my me of to in on for and or it its be can how what why will with by from than that this ai use uses using really much one any about there who mean meaning true false run running'.split(' '));
 const stem = (w: string) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
 const tokens = (s: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 1).map(stem);
+/** The words worth searching by. Small words go before stemming: "does" stems to "doe", which isn't one of them. */
+const telling = (s: string, keep?: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && (w === keep || (!STOP.has(w) && !STOP.has(stem(w))))).map(stem);
+
+/** The words of a phrase that names AI, without the small ones and in one order; '' when it doesn't name AI. */
+function aiWords(phrase: string): string {
+  const w = telling(phrase, 'ai');
+  return w.includes('ai') && w.length > 1 ? [...new Set(w)].sort().join(' ') : '';
+}
+
+/** Letters to change, add, drop or swap with a neighbour to turn one word into the other. */
+function editDistance(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i]![j] = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i]![j] = Math.min(d[i]![j]!, d[i - 2]![j - 2]! + 1);
+  }
+  return d[a.length]![b.length]!;
+}
+
+/** Real words one letter away from a word Hum has: a different thing, not a slip. */
+const NOT_SLIPS = new Set(['colombia', 'iceland', 'indiana', 'maine']);
+
+/**
+ * For a search that found nothing: the same words with likely typing slips put right ("electrcity" -> "electricity"),
+ * or null. Only a word Hum has nowhere is changed, only to one that starts with the same letter: one slip in 5 to 8
+ * letters, two in 9 or more, and in a short word only two letters swapped. The page says what it searched instead.
+ */
+export function withoutSlips<T extends Findable>(q: string, items: T[]): string | null {
+  const count = new Map<string, number>([...STOP].map((w) => [w, 0]));
+  for (const a of items) for (const w of new Set(norm(`${a.q} ${a.cat ?? ''} ${a.keys ?? ''}`).split(/[^a-z0-9]+/))) if (w.length > 1) count.set(w, (count.get(w) ?? 0) + 1);
+  const known = [...count.keys()];
+  let changed = false;
+  const fixed = norm(q).split(/[^a-z0-9]+/).filter(Boolean).map((w) => {
+    if (w.length < 3 || /\d/.test(w) || NOT_SLIPS.has(w) || count.has(w) || known.some((k) => w.length >= 4 && k.startsWith(w))) return w;
+    const max = w.length >= 9 ? 2 : 1;
+    const near = known
+      .filter((k) => k[0] === w[0] && Math.abs(k.length - w.length) <= max && (w.length > 4 || (k.length === w.length && [...k].sort().join('') === [...w].sort().join(''))))
+      .map((k) => ({ k, d: editDistance(w, k) }))
+      .filter((x) => x.d <= max)
+      .sort((x, y) => x.d - y.d || Number(y.k.length > w.length) - Number(x.k.length > w.length) || count.get(y.k)! - count.get(x.k)!)[0]; // a dropped letter is the likelier slip
+    if (!near) return w;
+    changed = true;
+    return near.k;
+  }).join(' ');
+  return changed && matches(fixed, items).length ? fixed : null;
+}
 
 /**
  * Search answers and pages. Whole words (a plural or a longer form counts), accents ignored. A rare word counts
@@ -29,8 +75,11 @@ const tokens = (s: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length
 export function matches<T extends Findable>(q: string, items: T[]): T[] {
   // A whole phrase an answer lists in its keys ("what can i do") finds it even when every word is a small one.
   const phrase = norm(q).replace(/[^a-z0-9]+/g, ' ').trim();
-  const exact = phrase.length > 3 ? items.filter((a) => a.keys && norm(a.keys).split(';').some((k) => k.trim() === phrase)) : [];
-  const words = [...new Set(tokens(q).filter((w) => !STOP.has(w)))];
+  // "ai" is in too many questions to search by, but "how much energy does ai use" is about AI as a whole: such a
+  // phrase finds the answer that lists its words ("ai energy"), in any order and whatever small words are around them.
+  const ai = aiWords(phrase);
+  const exact = phrase.length > 3 ? items.filter((a) => a.keys && norm(a.keys).split(';').some((k) => k.trim() === phrase || (ai && aiWords(k) === ai))) : [];
+  const words = [...new Set(telling(q))];
   if (!words.length) return exact.slice(0, 6);
   const hay = items.map((a) => new Set(tokens(`${a.q} ${a.cat ?? ''} ${a.keys ?? ''}`)));
   const has = (set: Set<string>, w: string) => set.has(w) || (w.length >= 4 && [...set].some((t) => t.startsWith(w)));

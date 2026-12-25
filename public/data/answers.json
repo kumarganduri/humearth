@@ -1,5 +1,5 @@
 {
-  "contentHash": "ef0d9e7e40e18742",
+  "contentHash": "630608c1aaddb88b",
   "builtAt": "2026-12-25",
   "launch": "2026-10-18",
   "deck": [
@@ -51,7 +51,8 @@
     "africa",
     "uae",
     "homework",
-    "what-can-i-do"
+    "what-can-i-do",
+    "ai-total"
   ],
   "today": [
     "one-question",
@@ -446,7 +447,7 @@
       "slug": "one-question",
       "q": "How much electricity does one ChatGPT question use?",
       "cat": "About you",
-      "keys": "energy power watt per prompt query message chat",
+      "keys": "energy power watt per prompt query message chat phone battery charge",
       "type": "how-much",
       "guess": {
         "prompt": "One short ChatGPT question uses about as much electricity as…",
@@ -538,7 +539,7 @@
       "slug": "bottle-of-water",
       "q": "Does ChatGPT use a bottle of water for every email it writes?",
       "cat": "Comparisons and myths",
-      "keys": "drink drinks litre liter thirsty",
+      "keys": "drink drinks litre liter thirsty waste wasting wasted",
       "type": "claim",
       "heard": "“ChatGPT drinks a bottle of water for every email it writes.”",
       "heardFrom": "viral since 2023",
@@ -607,7 +608,7 @@
       "slug": "my-year",
       "q": "How much does my ChatGPT use add to my carbon footprint in a year?",
       "cat": "About you",
-      "keys": "footprint personal me guilty carbon year",
+      "keys": "footprint personal me guilty carbon year co2 emissions; how many people use chatgpt; chatgpt users",
       "type": "how-much",
       "guess": {
         "prompt": "A typical ChatGPT user’s year of questions makes about…",
@@ -700,10 +701,32 @@
       "share": "Data centres used about 1.5% of the world’s electricity in 2024 (IEA). By 2025 that was about as much as France uses in a year, and the IEA expects it to roughly double by 2030."
     },
     {
+      "slug": "ai-total",
+      "q": "How much electricity does AI use?",
+      "cat": "The world’s total",
+      "keys": "total world global artificial intelligence sweden country; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume",
+      "type": "how-much",
+      "guess": {
+        "prompt": "All the world’s AI together uses about as much electricity in a year as…",
+        "options": [
+          "A small city",
+          "Sweden",
+          "India",
+          "The United States"
+        ],
+        "right": 1
+      },
+      "result": "Roughly as much as Sweden",
+      "reveal": "About 129 to 184 TWh in 2025, by Hum’s sums. Sweden’s electricity demand that year was 136.6 TWh.",
+      "world": "In 2024 that was roughly 0.4% to 0.6% of all the electricity the world used, and it is growing fast. AI-focused data centres used 50% more in 2025, and the IEA expects their use to triple by 2030.",
+      "you": false,
+      "share": "All the world’s AI used roughly 129 to 184 TWh of electricity in 2025, by Hum’s sums: about as much as Sweden. Nobody publishes an exact count."
+    },
+    {
       "slug": "can-ai-cut-emissions",
       "q": "Will AI cut more emissions than it causes?",
       "cat": "Growth and the future",
-      "keys": "good benefit benefits help climate solve save",
+      "keys": "good benefit benefits help climate solve save co2 carbon",
       "type": "claim",
       "heard": "“AI will cut more emissions than it causes.”",
       "heardFrom": "a common argument for building more AI",
@@ -740,7 +763,7 @@
       "slug": "drinking-water",
       "q": "Do data centres use drinking water?",
       "cat": "Water",
-      "keys": "potable tap drinking drought local water supply town",
+      "keys": "potable tap drinking drought local water supply town potable cooling",
       "type": "claim",
       "heard": "“Data centres use drinking water.”",
       "heardFrom": "news coverage and planning debates",
@@ -834,7 +857,7 @@
       "slug": "pictures-and-video",
       "q": "How much electricity does making an AI picture or video use?",
       "cat": "About you",
-      "keys": "image images picture pictures photo art drawing video videos sora generate generation make making create",
+      "keys": "image images picture pictures photo art drawing video videos sora generate generation make making create; dall e; dalle; midjourney",
       "type": "how-much",
       "guess": {
         "prompt": "One short AI video clip uses about as much electricity as…",
@@ -935,7 +958,7 @@
       "slug": "should-i-stop",
       "q": "Should I stop using ChatGPT to help the planet?",
       "cat": "About you",
-      "keys": "bad harm guilty guilt destroying stop quit worth",
+      "keys": "bad harm guilty guilt destroying stop quit worth environment environmental impact boycott car driving; global warming; climate change",
       "type": "claim",
       "heard": "“Using ChatGPT is bad for the planet.”",
       "heardFrom": "said at school, at parties and online",
@@ -950,7 +973,7 @@
       "slug": "training-vs-using",
       "q": "Which uses more electricity: training AI, or people using it?",
       "cat": "About you",
-      "keys": "training train model models inference",
+      "keys": "training train model models inference openai anthropic google",
       "type": "how-much",
       "guess": {
         "prompt": "Where a company has published the split, which took more of its machine-learning energy?",
@@ -972,7 +995,7 @@
       "slug": "big-data-centre",
       "q": "How much electricity does one big AI data centre use, compared with homes?",
       "cat": "Comparisons and myths",
-      "keys": "size big large campus gigawatt gw mw megawatt homes one facility",
+      "keys": "size big large campus gigawatt gw mw megawatt homes one facility largest biggest",
       "type": "how-much",
       "guess": {
         "prompt": "Meta says its Louisiana AI campus will have 5 gigawatts of compute capacity. Running flat out, that’s the electricity of about how many average US homes?",
@@ -1233,7 +1256,7 @@
       "slug": "smaller-models",
       "q": "Is it greener to use a smaller “mini” or “flash” AI model?",
       "cat": "About you",
-      "keys": "mini flash small smaller model models gemini claude gpt which better greener",
+      "keys": "mini flash small smaller model models gemini claude gpt which better greener anthropic openai",
       "type": "claim",
       "heard": "“Pick the mini model. Smaller is always greener.”",
       "heardFrom": "a common belief, says Hugging Face’s AI Energy Score team",
@@ -2117,7 +2140,7 @@
       "slug": "what-can-i-do",
       "q": "What can I actually do about AI’s energy use?",
       "cat": "About you",
-      "keys": "do help helping reduce cut change tips advice guilty guilt worried anxious anxiety action act difference choices campaign planning consultation local; what can i do; what should i do; how can i help; what can we do",
+      "keys": "do help helping reduce cut change tips advice guilty guilt worried anxious anxiety action act difference choices campaign planning consultation local environment; what can i do; what should i do; how can i help; what can we do",
       "type": "claim",
       "heard": "“Cutting your own AI use is what matters most.”",
       "heardFrom": "said online and among friends",
@@ -2268,7 +2291,7 @@
       "slug": "queretaro",
       "q": "Are data centres taking Querétaro’s water and power?",
       "cat": "Near you",
-      "keys": "queretaro querétaro mexico méxico mexican colon colón el marques el marqués san juan del rio cfe conagua latin america water agua centros de datos drought sequia sequía",
+      "keys": "queretaro querétaro mexico méxico mexican colon colón el marques el marqués san juan del rio cfe conagua latin america water agua centros de datos drought sequia sequía aquifer aquifers",
       "type": "how-much",
       "guess": {
         "prompt": "How much water do the data centres in Querétaro, Mexico, use in a year?",

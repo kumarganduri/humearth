@@ -26,8 +26,12 @@ water_per_q_low,500 ml ÷ 50 answers = 10 ml,500/50,10,,https://humearth.org/q/b
 water_per_q_high,500 ml ÷ 10 answers = 50 ml,500/10,50,,https://humearth.org/q/bottle-of-water
 openai_ml,"0.000085 gallons × 3,785 ml ≈ 0.32 ml",0.000085*3785,0.322,,https://humearth.org/q/bottle-of-water
 search_wh,0.0003 kWh = 0.3 Wh,0.0003*1000,0.3,,https://humearth.org/q/google-search
-ai_share_low,"53 ÷ 200 TWh = 26.5% (US, 2024)",53/200*100,26.5,,https://humearth.org/q/world-share
-ai_share_high,"76 ÷ 200 TWh = 38% (US, 2024)",76/200*100,38,,https://humearth.org/q/world-share
+ai_share_low,"53 ÷ 200 TWh = 26.5% (US, 2024)",53/200*100,26.5,,https://humearth.org/q/world-share https://humearth.org/q/ai-total
+ai_share_high,"76 ÷ 200 TWh = 38% (US, 2024)",76/200*100,38,,https://humearth.org/q/world-share https://humearth.org/q/ai-total
+ai_total_low,"485 TWh × 26.5% ≈ 129 TWh (the US low share, used for the world)",485*26.5/100,128.5,,https://humearth.org/q/ai-total
+ai_total_high,"485 TWh × 38% ≈ 184 TWh (the US high share, used for the world)",485*38/100,184.3,,https://humearth.org/q/ai-total
+ai_world_low,1.5% × 26.5% ≈ 0.4% of the world’s electricity (2024),1.5*26.5/100,0.3975,,https://humearth.org/q/ai-total
+ai_world_high,1.5% × 38% ≈ 0.6% of the world’s electricity (2024),1.5*38/100,0.57,,https://humearth.org/q/ai-total
 kettle_wh,"1,000 g × (100 − 15) °C × 4.184 J ÷ 3,600 ≈ 99 Wh to heat a litre of water from 15 °C to boiling",1000*(100-15)*4.184/3600,98.8,"tap water starts at about 15 °C; a litre of water weighs about 1,000 g",https://humearth.org/q/pictures-and-video https://humearth.org/q/homework
 home_day_wh,"28,000 Wh = 28 kWh",28000,28000,,
 home_year_wh,"10,500 kWh = 10.5 MWh",10500*1000,10500000,,
