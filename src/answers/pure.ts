@@ -81,7 +81,8 @@ export function matches<T extends Findable>(q: string, items: T[]): T[] {
   const exact = phrase.length > 3 ? items.filter((a) => a.keys && norm(a.keys).split(';').some((k) => k.trim() === phrase || (ai && aiWords(k) === ai))) : [];
   const words = [...new Set(telling(q))];
   if (!words.length) return exact.slice(0, 6);
-  const hay = items.map((a) => new Set(tokens(`${a.q} ${a.cat ?? ''} ${a.keys ?? ''}`)));
+  // Words come before the first ";" in keys. After it are whole phrases, whose words don't count one by one ("power cuts" isn't about "power").
+  const hay = items.map((a) => new Set(tokens(`${a.q} ${a.cat ?? ''} ${(a.keys ?? '').split(';')[0]}`)));
   const has = (set: Set<string>, w: string) => set.has(w) || (w.length >= 4 && [...set].some((t) => t.startsWith(w)));
   // How rare a word is, is counted among the answers only, so adding pages (the glossary) can't make an answer's own word look common.
   const pool = items.some((a) => a.slug) ? hay.filter((_, i) => items[i]!.slug) : hay;

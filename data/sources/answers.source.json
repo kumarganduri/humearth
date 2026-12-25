@@ -32,6 +32,7 @@
     {"id": "certificate", "term": "Renewable energy certificate", "plain": "A certificate saying one unit of renewable electricity was made somewhere. A company can buy certificates to claim renewable power without using that electricity itself.", "see": ["renewable-claims"]},
     {"id": "matched", "term": "Matched with renewables", "plain": "When a company says it runs on renewable energy, it usually means it bought as much renewable electricity over a year as it used. It does not mean every hour was covered: at night or in still weather, the grid’s normal mix runs the computers.", "see": ["renewable-claims"]},
     {"id": "behind-the-meter", "term": "Behind the meter", "plain": "A power plant built at the data centre itself, feeding it directly and not through the grid.", "see": ["new-gas-plants"]},
+    {"id": "load-shedding", "term": "Load shedding (controlled outages)", "plain": "Cutting the power to some areas for a short time, on purpose, when there isn’t enough to go round. It keeps the whole grid from failing. Also called rolling blackouts.", "see": ["blackouts"]},
     {"id": "demand", "term": "Demand (load)", "plain": "The electricity being drawn from the grid at one moment. When demand grows faster than new power plants and lines are built, prices can rise.", "see": ["bills", "us-share"]},
     {"id": "ratepayer", "term": "Ratepayer", "plain": "A home or business that pays an electricity bill. When a utility builds lines or power plants for data centres, regulators decide how much of the cost its ratepayers carry.", "see": ["bills", "georgia-bills"]},
     {"id": "rebound", "term": "Rebound effect (Jevons paradox)", "plain": "When something gets more efficient it gets cheaper to use, so people use more of it, and the total can go up, not down.", "see": ["efficiency-rebound"]},
@@ -91,7 +92,8 @@
     "uae",
     "homework",
     "what-can-i-do",
-    "ai-total"
+    "ai-total",
+    "blackouts"
   ],
   "today": [
     "one-question",
@@ -351,6 +353,118 @@
       "retrieved": "2026-12-25",
       "kind": "dataset",
       "checked": "dataset"
+    },
+    "bo_pjm_area": {
+      "publisher": "PJM Interconnection (the grid operator across 13 US states and Washington, D.C.), statement by Mike Bryson, its head of operations, published by tEDmag, 21 December 2026",
+      "quote": "the operator of the electric grid for 67 million people across 13 states and the District of Columbia",
+      "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+      "retrieved": "2026-12-25",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bo_pjm_driver": {
+      "publisher": "PJM Interconnection (the grid operator across 13 US states and Washington, D.C.), statement by Mike Bryson, its head of operations, published by tEDmag, 21 December 2026",
+      "quote": "Electricity demand is growing rapidly, driven by new data centers and other large energy users.",
+      "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+      "retrieved": "2026-12-25",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bo_pjm_build": {
+      "publisher": "PJM Interconnection (the grid operator across 13 US states and Washington, D.C.), statement by Mike Bryson, its head of operations, published by tEDmag, 21 December 2026",
+      "quote": "We as a region are not building transmission or generation fast enough to keep up.",
+      "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+      "retrieved": "2026-12-25",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bo_pjm_2027": {
+      "publisher": "PJM Interconnection (the grid operator across 13 US states and Washington, D.C.), statement by Mike Bryson, its head of operations, published by tEDmag, 21 December 2026",
+      "quote": "In the near term, those concerns are most pronounced in parts of Maryland, Washington, D.C., and Northern Virginia. Based on current forecasts and system conditions, that risk could emerge as early as the summer of 2027 in the most constrained areas of our footprint.",
+      "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+      "retrieved": "2026-12-25",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "bo_pjm_controlled": {
+      "publisher": "PJM Interconnection (the grid operator across 13 US states and Washington, D.C.), statement by Mike Bryson, its head of operations, published by tEDmag, 21 December 2026",
+      "quote": "Until new generation and transmission infrastructure catch up with electricity demand, the region must prepare for the possibility of temporary, controlled customer outages.",
+      "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+      "retrieved": "2026-12-25",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "bo_pjm_last": {
+      "publisher": "PJM Interconnection (the grid operator across 13 US states and Washington, D.C.), statement by Mike Bryson, its head of operations, published by tEDmag, 21 December 2026",
+      "quote": "Controlled customer outages are a measure of last resort.",
+      "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+      "retrieved": "2026-12-25",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bo_pjm_first": {
+      "publisher": "PJM Interconnection (the grid operator across 13 US states and Washington, D.C.), statement by Mike Bryson, its head of operations, published by tEDmag, 21 December 2026",
+      "quote": "Support for policies that allow reliability-based curtailment of data centers before residential customers are subjected to outages",
+      "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+      "retrieved": "2026-12-25",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bo_nerc_1500": {
+      "publisher": "North American Electric Reliability Corporation (NERC), Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions (event of 10 July 2024)",
+      "quote": "A 230 kV transmission line fault led to customer-initiated simultaneous loss of approximately 1,500 MW of voltage-sensitive load that was not anticipated by the BES operators.",
+      "url": "https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf",
+      "retrieved": "2026-12-25",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "bo_nerc_backup": {
+      "publisher": "North American Electric Reliability Corporation (NERC), Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions (event of 10 July 2024)",
+      "quote": "It was determined that the data centers transferred their loads to their backup power systems in response to the disturbance.",
+      "url": "https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf",
+      "retrieved": "2026-12-25",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "bo_nerc_future": {
+      "publisher": "North American Electric Reliability Corporation (NERC), Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions (event of 10 July 2024)",
+      "quote": "While this disturbance did not cause significant operating issues with the grid at this location and at this time, as data center loads continue to grow rapidly, the risk could quickly increase.",
+      "url": "https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf",
+      "retrieved": "2026-12-25",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "bo_pjm_3800": {
+      "publisher": "Utility Dive, reporting PJM’s review of the event of 22 July 2026 (12 August 2026)",
+      "quote": "about 3,800 MW of data center load tripped offline in northern Virginia on July 22, the latest and largest such event in PJM’s history, the grid operator said",
+      "url": "https://www.utilitydive.com/news/pjm-nerc-data-center-crypto-reliability-standards/827653/",
+      "retrieved": "2026-12-25",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bo_dominion_lights": {
+      "publisher": "RTO Insider, reporting the utility Dominion Energy (23 July 2026)",
+      "quote": "About 3 GW of data center load automatically switched to backup power after a transmission line fault occurred in Northern Virginia, leading to flickering lights in the area but no loss of power, according to Dominion Energy.",
+      "url": "https://www.rtoinsider.com/137301-line-fault-causes-3-gw-in-data-center-load-to-drop-in-virginia/",
+      "retrieved": "2026-12-25",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bo_nerc_13": {
+      "publisher": "North American Electric Reliability Corporation (NERC), 2025 Long-Term Reliability Assessment",
+      "quote": "NERC finds that 13 of 23 assessment areas face resource adequacy challenges over the next 10 years. Projections for resource and transmission growth lag what is needed to support new data centers and other large loads that drive escalating demand forecasts.",
+      "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf",
+      "retrieved": "2026-12-25",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "bo_grid_strategies": {
+      "publisher": "Utility Dive, reporting a study by the consulting firm Grid Strategies for four environmental groups (10 March 2026)",
+      "quote": "overstates the risks facing the U.S. electric grid, partly by overestimating how much data center load will connect to the grid, according to Grid Strategies, a consulting firm",
+      "url": "https://www.utilitydive.com/news/nerc-overstates-reliability-risks-ltra-grid-strategies/814292/",
+      "retrieved": "2026-12-25",
+      "kind": "report",
+      "checked": "page"
     },
     "lbnl_ai": {
       "publisher": "MIT Technology Review (citing Lawrence Berkeley National Laboratory; US figures)",
@@ -6159,6 +6273,54 @@
         "bills_9"
       ],
       "keys": "electric electricity bill bills price prices cost raise raising rise rising higher pjm ohio virginia maryland pennsylvania jersey illinois"
+    },
+    {
+      "slug": "blackouts",
+      "added": "2026-12-25",
+      "type": "claim",
+      "cat": "Your bills and the grid",
+      "q": "Will data centres cause blackouts?",
+      "heard": "“AI data centres are going to cause blackouts.”",
+      "heardFrom": "news about the US power grid",
+      "stamp": "PARTLY",
+      "chips": [],
+      "result": "A real risk in some places, but not so far",
+      "plain": "Partly. Hum found no power cut to homes blamed on them so far. But the grid operator around Washington, D.C. warns that short, planned power cuts could come as early as summer 2027.",
+      "reveal": "PJM, the grid operator around Washington, D.C., warns of controlled power cuts from as early as summer 2027. It points to demand from data centres, and to power plants and lines being built too slowly.",
+      "answer": "Partly. There are two different risks. The first is running short. PJM runs the grid for 67 million people across 13 US states and Washington, D.C. It says demand is growing rapidly, driven by new data centres and other large users, and that power plants and lines aren’t being built fast enough. In December 2026 it warned that temporary, controlled power cuts could come as early as summer 2027, above all in parts of Maryland, Washington, D.C. and Northern Virginia. It calls them a last resort. The second risk is sudden. When a power line fails, many data centres can switch to their own backup at the same moment, which jolts the grid. In Northern Virginia about 1,500 MW dropped off like this in July 2024, and about 3,800 MW in July 2026, the most in PJM’s history. That time lights flickered in the area but there was no loss of power, according to the utility, Dominion Energy.",
+      "world": "NERC, which oversees the reliability of North America’s grids, says 13 of the 23 areas it studies could struggle to have enough power over the next 10 years. Grid Strategies, a consulting firm writing for four environmental groups, says NERC overstates the risk, partly by expecting too many data centres.",
+      "you": false,
+      "why": "It leaves out half the story. Data centres add the demand, but whether the lights stay on also depends on how fast power plants and lines are built, and on who is cut off first. PJM wants rules that cut data centres before homes. Texas already has a law making the largest users share the cuts in a shortage.",
+      "dontknow": [
+        "Hum found no official report blaming a power cut to homes on data centres, as of December 2026. That isn’t proof there has been none.",
+        "Nobody knows how many of the planned data centres will be built, and the forecasts of shortage depend on it.",
+        "This evidence is from the US. Other countries’ grids have their own limits."
+      ],
+      "next": {
+        "deeper": "new-gas-plants",
+        "bigger": "is-ai-the-reason",
+        "closer": "bills"
+      },
+      "share": "Will data centres cause blackouts? Partly: Hum found none blamed on them so far, but the grid operator around Washington, D.C. warns of controlled power cuts as early as summer 2027.",
+      "cites": [
+        "bo_pjm_area",
+        "bo_pjm_driver",
+        "bo_pjm_build",
+        "bo_pjm_controlled",
+        "bo_pjm_2027",
+        "bo_pjm_last",
+        "bo_nerc_1500",
+        "bo_nerc_backup",
+        "bo_nerc_future",
+        "bo_pjm_3800",
+        "bo_dominion_lights",
+        "bo_nerc_13",
+        "bo_grid_strategies",
+        "bo_pjm_first",
+        "tx_sb6_shed"
+      ],
+      "calcs": [],
+      "keys": "blackout blackouts brownout outage outages rolling shortage grid fail failure collapse crash lights reliability pjm nerc maryland; will the grid fail; will the lights go out; can the grid handle ai; power cut; power cuts; power outage; power outages; power shortage"
     },
     {
       "slug": "power-mix",

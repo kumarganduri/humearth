@@ -8,6 +8,14 @@
   <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Hum</name><uri>https://humearth.org/about</uri></author>
   <entry>
+    <title>Will data centres cause blackouts?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/blackouts" />
+    <id>https://humearth.org/q/blackouts</id>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Partly. Hum found no power cut to homes blamed on them so far. But the grid operator around Washington, D.C. warns that short, planned power cuts could come as early as summer 2027.</summary>
+  </entry>
+  <entry>
     <title>How much electricity does AI use?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/ai-total" />
     <id>https://humearth.org/q/ai-total</id>
@@ -398,13 +406,5 @@
     <published>2026-10-18T00:00:00Z</published>
     <updated>2026-10-18T00:00:00Z</updated>
     <summary>No. One hour of Netflix used about as much electricity as 41 to 230 short ChatGPT questions, so one question uses far less.</summary>
-  </entry>
-  <entry>
-    <title>Is using AI worse for the climate than taking a flight?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/flight" />
-    <id>https://humearth.org/q/flight</id>
-    <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>No, for ordinary chatting. One 1,000 km flight puts out as much CO₂ as about 1.5 million short AI questions. AI video and all-day coding agents use far more.</summary>
   </entry>
 </feed>

@@ -1,5 +1,5 @@
 {
-  "contentHash": "630608c1aaddb88b",
+  "contentHash": "c591a81b2cdb0135",
   "builtAt": "2026-12-25",
   "launch": "2026-10-18",
   "deck": [
@@ -52,7 +52,8 @@
     "uae",
     "homework",
     "what-can-i-do",
-    "ai-total"
+    "ai-total",
+    "blackouts"
   ],
   "today": [
     "one-question",
@@ -323,6 +324,12 @@
       "q": "Behind the meter: in plain words",
       "sub": "A power plant built at the data centre itself, feeding it directly and not through the grid.",
       "keys": "behind the meter"
+    },
+    {
+      "href": "/glossary#load-shedding",
+      "q": "Load shedding (controlled outages): in plain words",
+      "sub": "Cutting the power to some areas for a short time, on purpose, when there isn’t enough to go round.",
+      "keys": "load shedding"
     },
     {
       "href": "/glossary#demand",
@@ -655,6 +662,21 @@
       "world": "Across US states from 2019 to 2025, Berkeley Lab found those with the highest demand growth generally saw average prices fall after inflation, and says data-centre load doesn’t appear to change that. In PJM, the market monitor’s estimates point to data centres pushing capacity costs up.",
       "you": false,
       "share": "PJM’s independent market monitor estimates data-centre load raised the eastern US grid’s 2026/2027 capacity auction revenue by $7.3 billion (82.1%). What reaches your bill depends on your utility and state."
+    },
+    {
+      "slug": "blackouts",
+      "q": "Will data centres cause blackouts?",
+      "cat": "Your bills and the grid",
+      "keys": "blackout blackouts brownout outage outages rolling shortage grid fail failure collapse crash lights reliability pjm nerc maryland; will the grid fail; will the lights go out; can the grid handle ai; power cut; power cuts; power outage; power outages; power shortage",
+      "type": "claim",
+      "heard": "“AI data centres are going to cause blackouts.”",
+      "heardFrom": "news about the US power grid",
+      "stamp": "PARTLY",
+      "result": "A real risk in some places, but not so far",
+      "reveal": "PJM, the grid operator around Washington, D.C., warns of controlled power cuts from as early as summer 2027. It points to demand from data centres, and to power plants and lines being built too slowly.",
+      "world": "NERC, which oversees the reliability of North America’s grids, says 13 of the 23 areas it studies could struggle to have enough power over the next 10 years. Grid Strategies, a consulting firm writing for four environmental groups, says NERC overstates the risk, partly by expecting too many data centres.",
+      "you": false,
+      "share": "Will data centres cause blackouts? Partly: Hum found none blamed on them so far, but the grid operator around Washington, D.C. warns of controlled power cuts as early as summer 2027."
     },
     {
       "slug": "power-mix",
