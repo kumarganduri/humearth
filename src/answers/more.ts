@@ -64,7 +64,7 @@ ${facts}
 <p>Hum is made by Kumar Ganduri, as an independent project. He pays for it himself. No AI company, energy company, advertiser or sponsor funds it. <a href="/about">Who makes Hum</a>.</p>
 <h2>Check Hum</h2>
 <ul class="plain">
-<li><a href="/how-we-know.html">How we know</a>: the method and every source.</li>
+<li><a href="/how-we-know">How we know</a>: the method and every source.</li>
 <li><a href="/sources">The weekly source check</a>: which quotes a script found again on their pages.</li>
 <li><a href="/corrections">Corrections</a>: what Hum got wrong and fixed.</li>
 <li><a href="/glossary">Words and units</a>, and <a href="/convert">a converter</a> for MW, GW and TWh.</li>

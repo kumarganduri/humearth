@@ -10,6 +10,7 @@ import type { GridsFile, HubsFile, ImpactsFile } from '../footprint/types';
 import { aiRates, perRequest, requestsPerSecond, simGrids, simulate2030, todayTWh } from '../footprint/rates';
 import { START_ROTATION } from '../globe/earth';
 import { esc, formatMt, formatNumber } from './format';
+import { wrapEven } from '../answers/og';
 import { resultRange } from './share-preview';
 import { passedFor } from './earth';
 import type { HeroData } from './hero';
@@ -156,6 +157,9 @@ ${lands}
 ${glows}`;
 }
 
+/** Characters in a caption line that stay clear of the globe. */
+export const CAPTION_MAX = 50;
+
 export function cardSvg(page: OgPage, d: OgData): string {
   const t = cardText(page, d);
   const lineH = 70;
@@ -168,7 +172,7 @@ ${globeSvg(d, 922, 330, 262)}
 <text x="72" y="104" font-family="Instrument Serif" font-size="52" fill="${C.text}">Hum</text>
 ${head}
 <text x="72" y="${figY}" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="46" fill="${C.dc}">${esc(t.figure)}</text>
-<text x="72" y="${figY + 46}" font-family="Atkinson Hyperlegible Next" font-size="24" fill="${C.muted}">${esc(t.caption)}</text>
+${wrapEven(t.caption, CAPTION_MAX).map((l, i) => `<text x="72" y="${figY + 46 + i * 30}" font-family="Atkinson Hyperlegible Next" font-size="24" fill="${C.muted}">${esc(l)}</text>`).join('')}
 <text x="72" y="584" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="22" fill="${C.muted}">humearth.org</text>
 </svg>`;
 }

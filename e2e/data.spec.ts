@@ -22,7 +22,7 @@ test('Corrections: what counts, the list, and how to report a mistake', async ({
   await expect(page.locator('h1')).toHaveText('Corrections');
   expect(await page.locator('.corrections li').count()).toBeGreaterThan(0);
   await expect(page.locator('.corrections li .when').first()).toContainText(/\d+ \w{3} \d{4}/);
-  await expect(page.locator('main a[href="/how-we-know.html#changes"]')).toBeAttached();
+  await expect(page.locator('main a[href="/how-we-know#changes"]')).toBeAttached();
   await page.locator('.corrections li a').first().click();
   await expect(page.locator('h1')).toBeVisible();
   await page.goto('/about');

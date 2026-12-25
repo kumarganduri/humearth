@@ -16,7 +16,7 @@ test('today: a question, two answers; answering reveals both figures, the source
   await page.click('[data-pick="more"]');
   await expect(page.locator('.dq-verdict')).toContainText(/^. (Right|Not quite)\. It's (more|less)\.$/);
   await expect(page.locator('.dq-reveal')).not.toBeEmpty();
-  await expect(page.locator('.dq-src a')).toHaveAttribute('href', /^\/how-we-know\.html#/);
+  await expect(page.locator('.dq-src a')).toHaveAttribute('href', /^\/how-we-know#/);
   await expect(page.locator('.dq-stats')).toContainText('1 played');
 });
 

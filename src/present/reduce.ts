@@ -86,7 +86,7 @@ export function reduceHtml(u: Usage, c: Constants, impacts?: ImpactsFile): strin
   <h2 id="heading-reduce">What actually reduces it</h2>
   <p>Your week from <a href="#your-part">Your part</a>, ranked: what each change would save, in watt-hours a week. Same scale for every bar, so the small ones look as small as they are.</p>
   <div id="cuts">${reduceBarsHtml(u, c)}</div>
-  <p class="src">Middle figure, with the low to high range. Per-use figures from <a href="/how-we-know.html#numbers">How we know</a>, counted at the data centre.</p>
+  <p class="src">Middle figure, with the low to high range. Per-use figures from <a href="/how-we-know#numbers">How we know</a>, counted at the data centre.</p>
   <h3>Bigger than any of these</h3>
   <p>Next to the world's total, one person's week is tiny. The biggest levers aren't in your chat window:</p>
   <ul class="civic">

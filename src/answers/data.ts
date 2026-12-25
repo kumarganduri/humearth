@@ -79,7 +79,7 @@ export function correctionsBody(src: AnswersSource, repo: string): string {
 <h2>What goes on this list</h2>
 <ul class="plain">
 <li><b>Listed here:</b> a wrong number, verdict or statement that was on the site.</li>
-<li><b>Listed on How we know:</b> a figure that changed because its source published a new one. <a href="/how-we-know.html#changes">We changed our numbers</a>.</li>
+<li><b>Listed on How we know:</b> a figure that changed because its source published a new one. <a href="/how-we-know#changes">We changed our numbers</a>.</li>
 <li><b>Not listed:</b> spelling, layout, and a link that moved while its quote stayed the same. Those are in <a href="${repo}/commits/main" rel="noopener noreferrer">the public history on GitHub</a>.</li>
 </ul>
 <h2>The list</h2>

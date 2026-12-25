@@ -1,5 +1,5 @@
 {
-  "contentHash": "dd183d76dcbbae86",
+  "contentHash": "ef0d9e7e40e18742",
   "builtAt": "2026-12-25",
   "launch": "2026-10-18",
   "deck": [
@@ -144,7 +144,7 @@
       "keys": "correction corrections corrected mistake mistakes error errors wrong fixed fix retraction retracted accuracy; what did hum get wrong"
     },
     {
-      "href": "/how-we-know.html",
+      "href": "/how-we-know",
       "q": "How we know: the method and every source",
       "sub": "Where each number comes from and how it is checked",
       "keys": "sources method methodology verdict verdicts citation citations cite evidence"
@@ -680,7 +680,7 @@
     {
       "slug": "world-share",
       "q": "What share of the world’s electricity do data centres use?",
-      "cat": "The world's total",
+      "cat": "The world’s total",
       "keys": "world global total percent share france",
       "type": "how-much",
       "guess": {
@@ -1031,7 +1031,7 @@
     {
       "slug": "how-many-data-centres",
       "q": "How many data centres are there in the world?",
-      "cat": "The world's total",
+      "cat": "The world’s total",
       "keys": "count number many hyperscale",
       "type": "how-much",
       "guess": {
@@ -1089,7 +1089,7 @@
     {
       "slug": "us-share",
       "q": "What share of US electricity do data centres use, and how fast is it rising?",
-      "cat": "The world's total",
+      "cat": "The world’s total",
       "keys": "america american usa united states us",
       "type": "how-much",
       "guess": {

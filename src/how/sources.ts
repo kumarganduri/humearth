@@ -49,13 +49,13 @@ export function describe(where: string, files: Record<string, unknown>): { title
   const label = typeof src?.label === 'string' ? src.label : '';
   const title = label.split(/[:“"]/)[0]!.trim() || name;
   const HOW: Record<string, [string, string]> = {
-    constants: ['/how-we-know.html#numbers', name],
-    series: ['/how-we-know.html#growth', path.includes('co2') ? 'Data centres’ CO₂, year by year' : 'Data centres’ electricity, year by year'],
-    grids: ['/how-we-know.html#grids', `Grid: ${name}`],
+    constants: ['/how-we-know#numbers', name],
+    series: ['/how-we-know#growth', path.includes('co2') ? 'Data centres’ CO₂, year by year' : 'Data centres’ electricity, year by year'],
+    grids: ['/how-we-know#grids', `Grid: ${name}`],
     hubs: ['/earth', `Data-centre hub: ${name}`],
-    impacts: [path.startsWith('practices') ? '/how-we-know.html#claims' : '/how-we-know.html#cases', name],
+    impacts: [path.startsWith('practices') ? '/how-we-know#claims' : '/how-we-know#cases', name],
   };
-  const [href, what] = HOW[file!] ?? ['/how-we-know.html', name];
+  const [href, what] = HOW[file!] ?? ['/how-we-know', name];
   return { title, retrieved, used: [{ href, label: what || 'How we know' }] };
 }
 
@@ -169,6 +169,6 @@ ${down.length ? `<details><summary>Show the ${down.length} quotes</summary><ul c
 <li><b>Saved copy</b>: Hum quotes the Internet Archive’s copy of the page, captured on a fixed date. The quote was checked on it when it went in, and the script doesn’t download it again.</li>
 <li>The country figures are checked a different way: every build downloads the dataset again and compares every row.</li>
 </ul>
-<p>More on the method: <a href="/how-we-know.html">How we know</a>. Found a quote that no longer says what Hum says it does? <a href="${REPO}/issues/new" rel="noopener noreferrer">Tell us on GitHub</a>.</p>
+<p>More on the method: <a href="/how-we-know">How we know</a>. Found a quote that no longer says what Hum says it does? <a href="${REPO}/issues/new" rel="noopener noreferrer">Tell us on GitHub</a>.</p>
 </article>`;
 }

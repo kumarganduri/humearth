@@ -103,6 +103,6 @@ export function calculatorHtml(c: Constants): string {
     <div class="outs" id="calc-out">${outputsHtml(o)}</div>
   </div>
   <p class="say" id="calc-say" aria-live="polite">${esc(o.sentence)}</p>
-  <p class="src">Low · middle · high, from the figures on <a href="/how-we-know.html#numbers">How we know</a>. One week, everything counted at the data centre (not your phone).</p>
+  <p class="src">Low · middle · high, from the figures on <a href="/how-we-know#numbers">How we know</a>. One week, everything counted at the data centre (not your phone).</p>
 </section>`;
 }

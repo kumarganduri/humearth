@@ -64,7 +64,7 @@ ${src.answers.filter((a) => a.cat === c).map((a) => `<div><dt><a href="${answerU
 /* ---------- /sums ---------- */
 
 /** A sum's arithmetic, written so it can be typed into a calculator or a spreadsheet. */
-export const sumCheck = (c: { expr: string; result: number }) => `${c.expr.replace(/\s+/g, '')} ≈ ${c.result}`;
+export const sumCheck = (c: { expr: string; result: number }) => `${c.expr.replace(/\s+/g, '')} ≈ ${c.result.toLocaleString('en-US', { maximumFractionDigits: 10 })}`;
 
 function sumItem(key: string, src: AnswersSource): string {
   const c = src.calcs[key]!;

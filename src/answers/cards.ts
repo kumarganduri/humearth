@@ -14,8 +14,8 @@ import { START, amountText, isPower, lines, toWh } from './convert';
 import { checkedClaims, VERDICT_ORDER } from './extra';
 import { wrap } from './og';
 import { QUIZ_SIZE } from './pure';
-import { CLAIM_CHOICES } from './render';
-import type { AnswersSource, Stamp } from './types';
+import { CLAIM_CHOICES, topicSlug } from './render';
+import type { AnswersSource, Category, Stamp } from './types';
 
 const C = { night: '#0B0D12', surface: '#161A23', text: '#F2EBDD', muted: '#9BA1AD', ai: '#FFF1C9', dc: '#FFA630', rule: '#2A3038' };
 /** The front door's stamp colours (.s-no, .s-partly, .s-yes, .s-nobody in src/front.css). */
@@ -24,7 +24,7 @@ const VERDICT_COLOUR: Record<Stamp, string> = { NO: '#FF6B5B', PARTLY: '#FFA630'
 /** The claim on the quiz's card. Its verdict is not shown. */
 export const QUIZ_CARD_CLAIM = 'bottle-of-water';
 
-export const CARD_PAGES = ['quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'for-teachers', 'press', 'open-data', 'corrections'] as const;
+export const CARD_PAGES = ['quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
 export type CardPage = (typeof CARD_PAGES)[number];
 
 const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${esc(s)}</text>`;
@@ -44,6 +44,8 @@ function words(page: Exclude<CardPage, 'quiz' | 'convert' | 'claims'>, src: Answ
     case 'for-teachers': return { headline: ['Teach a class to check', 'a claim at its source.'], figure: 'One lesson, free to print', caption: "Using what people say about AI’s electricity, water and CO2" };
     case 'press': return { headline: ['For journalists:', 'the numbers and sources.'], figure: `${checkedClaims(src).length} checked claims`, caption: "On AI’s electricity, water and CO2, and how to quote Hum" };
     case 'open-data': return { headline: ["Use Hum’s data.", 'It is free.'], figure: `${n} answers, ${sums} sums`, caption: 'And every quote behind them, with its link and check date' };
+    case 'about': return { headline: ['Who makes Hum,', 'and who pays for it?'], figure: 'No company funds it', caption: 'Independent and open source' };
+    case 'today': return { headline: ['One question a day.', 'Guess before you look.'], figure: 'Then see the sources', caption: 'On AI’s electricity, water and CO2' };
     case 'corrections': return { headline: ['What Hum got wrong,', 'and fixed.'], figure: 'Every correction, listed', caption: 'The day, what was wrong, and what the site says now' };
   }
 }
@@ -86,23 +88,34 @@ function card(page: CardPage, src: AnswersSource): { art: string; alt: string } 
       alt: `What does ${amountText(START)} mean? At full power for a year, about ${row.map((r) => `${r.big} ${r.rest}`).join(', ')}.`,
     };
   }
-  const w = words(page, src);
+  return plain(words(page, src));
+}
+
+function plain(w: { headline: string[]; figure: string; caption: string }): { art: string; alt: string } {
   const figY = 226 + (w.headline.length - 1) * 74 + 100;
   return {
     art: `${w.headline.map((l, i) => serif(72, 226 + i * 74, 70, l)).join('')}${mono(72, figY, 46, w.figure)}${body(72, figY + 50, 28, w.caption)}`,
-    alt: `${w.headline.join(' ')} ${w.figure}. ${w.caption}.`,
+    alt: `${w.headline.join(' ')} ${w.figure}. ${w.caption}`.replace(/(?<![.?!])$/, '.'),
   };
 }
 
-export function pageCardSvg(page: CardPage, src: AnswersSource): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+const frame = (art: string, path: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="${C.night}"/>
 ${serif(72, 104, 52, 'Hum')}
-${card(page, src).art}
+${art}
 <line x1="72" y1="548" x2="1128" y2="548" stroke="${C.rule}" stroke-width="2"/>
-${body(72, 592, 22, `humearth.org/${page} · every number sourced`, C.muted, 700)}
+${body(72, 592, 22, `humearth.org/${path} · every number sourced`, C.muted, 700)}
 </svg>`;
-}
+
+export const pageCardSvg = (page: CardPage, src: AnswersSource) => frame(card(page, src).art, page);
 
 /** The two fields pageShell needs for a page that has its own card. */
 export const pageCard = (page: CardPage, src: AnswersSource) => ({ ogImage: `/og/${page}.png`, ogAlt: card(page, src).alt });
+
+/** A topic page's card: its name, how many answers it has, and its first question. */
+function topicWords(cat: Category, src: AnswersSource) {
+  const list = src.answers.filter((a) => a.cat === cat);
+  return { headline: wrap(cat, 24), figure: `${list.length} reviewed ${list.length === 1 ? 'answer' : 'answers'}`, caption: list[0]!.q.replace(/₂/g, '2') };
+}
+export const topicCardSvg = (cat: Category, src: AnswersSource) => frame(plain(topicWords(cat, src)).art, `topics/${topicSlug(cat)}`);
+export const topicCard = (cat: Category, src: AnswersSource) => ({ ogImage: `/og/topics/${topicSlug(cat)}.png`, ogAlt: plain({ ...topicWords(cat, src), headline: [`${cat}:`] }).alt });

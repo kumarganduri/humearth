@@ -11,7 +11,9 @@ import { decompress } from 'wawoff2';
 import { cardSvg, OG_PAGES, OG_W, personalCardSvg, type OgData } from '../src/present/og';
 import { resultRange } from '../src/present/share-preview';
 import { answerCardSvg } from '../src/answers/og';
-import { CARD_PAGES, pageCardSvg } from '../src/answers/cards';
+import { CARD_PAGES, pageCardSvg, topicCardSvg } from '../src/answers/cards';
+import { topicSlug } from '../src/answers/render';
+import { CATEGORIES } from '../src/answers/types';
 import { yearCompare } from '../src/present/year';
 import type { AnswersSource } from '../src/answers/types';
 // @ts-expect-error: upng-js ships no types
@@ -82,11 +84,14 @@ for (const a of answers) {
 console.log(`wrote dist/og/q/*.png (${answers.length} answer cards)`);
 
 // The generated pages that aren't answers (/quiz, /convert, /claims…): one card each.
-for (const page of CARD_PAGES) {
-  const img = draw(pageCardSvg(page, answersSource)).render();
+mkdirSync('dist/og/topics', { recursive: true });
+const topics = CATEGORIES.filter((c) => answers.some((a) => a.cat === c));
+const cards: [string, string][] = [...CARD_PAGES.map((p): [string, string] => [p, pageCardSvg(p, answersSource)]), ...topics.map((c): [string, string] => [`topics/${topicSlug(c)}`, topicCardSvg(c, answersSource)])];
+for (const [page, svg] of cards) {
+  const img = draw(svg).render();
   writeFileSync(`dist/og/${page}.png`, Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256)));
 }
-console.log(`wrote dist/og/{${CARD_PAGES.join(',')}}.png`);
+console.log(`wrote dist/og/{${cards.map(([p]) => p).join(',')}}.png`);
 
 // Home-screen icons (public/manifest.webmanifest, apple-touch-icon): the favicon's two circles on the site's
 // night colour, kept inside the middle 62% so a round or squircle mask never cuts them.

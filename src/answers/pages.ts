@@ -7,7 +7,7 @@ import { answerPage, answerRow, cardHtml, dateWords, energy, esc, homesData, SIT
 import { teachBody } from './teach';
 import { correctionsBody } from './data';
 import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
-import { pageCard } from './cards';
+import { pageCard, topicCard } from './cards';
 import { CONVERT_PATH, convertBody } from './convert';
 import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, sumsBody } from './extra';
 import { timesFit, todaySlug } from './pure';
@@ -16,7 +16,7 @@ export const NAV_LINKS: [href: string, label: string][] = [
   ['/today', 'Today'],
   ['/topics', 'Topics'],
   ['/earth', 'The Earth'],
-  ['/how-we-know.html', 'How we know'],
+  ['/how-we-know', 'How we know'],
 ];
 
 /** The shared header. `current` is the href of the page you're on. */
@@ -25,7 +25,7 @@ export function navHtml(current?: string): string {
   return `<header class="nav"><a class="wordmark" href="/" aria-label="Hum home">Hum</a><nav aria-label="Main" class="nav-links">${links}</nav></header>`;
 }
 
-export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know.html">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/about">Who makes Hum</a><span class="foot-tools">More: <a href="/claims">Claims, checked</a> · <a href="/in-brief">In brief</a> · <a href="/for-teachers">For teachers</a> · <a href="/press">For journalists</a> · <a href="/glossary">Glossary</a> · <a href="/open-data">Open data</a> · <a href="/corrections">Corrections</a></span><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/convert">Converter</a> · <a href="/quiz">Quiz</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
+export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/about">Who makes Hum</a><span class="foot-tools">More: <a href="/claims">Claims, checked</a> · <a href="/in-brief">In brief</a> · <a href="/for-teachers">For teachers</a> · <a href="/press">For journalists</a> · <a href="/glossary">Glossary</a> · <a href="/open-data">Open data</a> · <a href="/corrections">Corrections</a></span><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/convert">Converter</a> · <a href="/quiz">Quiz</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
 
 const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-latin-400-normal', 'atkinson-hyperlegible-next-latin-700-normal', 'atkinson-hyperlegible-mono-latin-600-normal']
   .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`).join('\n    ');
@@ -102,7 +102,7 @@ export function answerPages(src: AnswersSource): Record<string, string> {
   for (const c of used) {
     out[`topics/${topicSlug(c)}.html`] = pageShell({
       title: `${c} · Hum`, description: `Straight answers about AI’s electricity, water and CO₂: ${c.toLowerCase()}. Every number sourced.`,
-      path: `/topics/${topicSlug(c)}`, ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: topicPage(c, src.answers), nav: '/topics',
+      path: `/topics/${topicSlug(c)}`, ...topicCard(c, src), body: topicPage(c, src.answers), nav: '/topics',
     });
   }
   out['topics.html'] = pageShell({
@@ -160,7 +160,7 @@ export function answerPages(src: AnswersSource): Record<string, string> {
   });
   out['about.html'] = pageShell({
     title: 'Who makes Hum · Hum', description: 'Hum is an independent, open-source project made and paid for by Kumar Ganduri. No AI company, energy company or advertiser funds it.',
-    path: '/about', ogImage: '/og/home.png', ogAlt: 'Hum: straight answers about AI’s electricity, water and CO₂.', body: aboutBody(src),
+    path: '/about', ...pageCard('about', src), body: aboutBody(src),
   });
   return out;
 }
@@ -270,7 +270,7 @@ export function aboutBody(src: AnswersSource): string {
 <li>When nobody has published a number, Hum says so.</li>
 </ul>
 ${kindsHtml(src)}
-<p>There are ${src.answers.length} reviewed answers so far. <a href="/in-brief">All of them in plain words, on one page</a>. <a href="/how-we-know.html">How we know</a> has the full method and every source, and <a href="/new">What’s new</a> lists the answers as they are added.</p>
+<p>There are ${src.answers.length} reviewed answers so far. <a href="/in-brief">All of them in plain words, on one page</a>. <a href="/how-we-know">How we know</a> has the full method and every source, and <a href="/new">What’s new</a> lists the answers as they are added.</p>
 <h2>Found a mistake?</h2>
 <p>Please say so. <a href="${REPO}/issues/new" rel="noopener noreferrer">Report an error on GitHub</a>, with the page and what looks wrong. Corrections are made in the open: <a href="/corrections">the list of corrections</a>.</p>
 <h2>Open source</h2>
@@ -291,7 +291,7 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
     { href: '/for-teachers', q: 'Hum in the classroom: a lesson for teachers', sub: 'One lesson on checking a claim against its source, free to print', keys: 'teacher teachers teach teaching school schools class classroom lesson lessons plan student students pupils worksheet activity education media literacy print printable' },
     { href: '/open-data', q: 'Use Hum’s data: download the answers and every quote', sub: 'Spreadsheet and JSON files, free to use, with what to keep in mind', keys: 'data dataset datasets download downloads csv json spreadsheet excel file files open licence license mit api reuse export raw research researcher' },
     { href: '/corrections', q: 'Corrections: what Hum got wrong and fixed', sub: 'The day, what was wrong, and what the site says now', keys: 'correction corrections corrected mistake mistakes error errors wrong fixed fix retraction retracted accuracy; what did hum get wrong' },
-    { href: '/how-we-know.html', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
+    { href: '/how-we-know', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
     { href: '/convert', q: 'What does that number mean? A converter for MW, GW and TWh', sub: 'Turn a headline’s number into phone charges, homes and a share of the world’s data centres', keys: 'convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt' },
     { href: '/quiz', q: 'Test yourself: a quiz of ten guesses', sub: 'Guess, then see the answer and its sources. Send a friend the same ten', keys: 'quiz quizzes game play test guess guessing trivia challenge score fun' },
     { href: '/glossary', q: 'Words and units, in plain words', sub: 'What MW, TWh, PUE, scope 3 and inference mean', keys: 'glossary word words term terms jargon definition definitions meaning unit units abbreviation abbreviations dictionary' },

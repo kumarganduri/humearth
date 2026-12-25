@@ -102,7 +102,7 @@ export function livePageHtml(c: Constants, s: SeriesFile, hubs: Hub[]): string {
   <h2 id="gn-h">Right now on the grid</h2>
   <p>The same electricity can be clean or dirty depending on where and when it's made. The latest figures from two of the biggest data-centre hubs, in grams of CO2 per kWh generated:</p>
   <div class="g-cards" id="grid-now">${gridSkeleton(['London', 'Northern Virginia'])}</div>
-  <p class="src">Both count CO2 from generating the electricity on that grid (NESO also counts imports). They're the grid's average, not a measurement of any data centre: a data centre may buy cleaner (or dirtier) power, or run at different times. Northern Virginia is calculated by Hum from EIA's hourly fuel mix for the PJM grid and EIA's CO2 per kWh by fuel. Hum checks about every 15 minutes; NESO publishes every half hour, EIA about a day late. <a href="/how-we-know.html#numbers">How we know</a></p>
+  <p class="src">Both count CO2 from generating the electricity on that grid (NESO also counts imports). They're the grid's average, not a measurement of any data centre: a data centre may buy cleaner (or dirtier) power, or run at different times. Northern Virginia is calculated by Hum from EIA's hourly fuel mix for the PJM grid and EIA's CO2 per kWh by fuel. Hum checks about every 15 minutes; NESO publishes every half hour, EIA about a day late. <a href="/how-we-know#numbers">How we know</a></p>
 </section>
 <section class="col" aria-labelledby="ps-h">
   <h2 id="ps-h">Every second</h2>
@@ -112,6 +112,6 @@ export function livePageHtml(c: Constants, s: SeriesFile, hubs: Hub[]): string {
     <li class="c"><span class="k">CO2</span> ${per(r.gramsCO2PerSecond, co2Words)}</li>
   </ul>
   <p>${powerLine(r, hubs)} At this rate AI fills an Olympic pool (${formatNumber(pool / 1e6)} million litres) with the water it uses about every <span class="derived">${formatNumber(secondsPerPool / 60)} minutes</span>.</p>
-  <p class="src">A model, not a live meter: the world's data-centre electricity in ${year} (IEA) times AI's share (${formatNumber(c.values.aiShareOfDataCentres.low * 100)}–${formatNumber(c.values.aiShareOfDataCentres.high * 100)}%, a United States figure used as a world estimate), spread evenly over the year. Water: on-site cooling plus power-plant water per kWh. CO2: world-average grid (middle). Dotted numbers are calculated. <a href="/how-we-know.html#numbers">How we know</a></p>
+  <p class="src">A model, not a live meter: the world's data-centre electricity in ${year} (IEA) times AI's share (${formatNumber(c.values.aiShareOfDataCentres.low * 100)}–${formatNumber(c.values.aiShareOfDataCentres.high * 100)}%, a United States figure used as a world estimate), spread evenly over the year. Water: on-site cooling plus power-plant water per kWh. CO2: world-average grid (middle). Dotted numbers are calculated. <a href="/how-we-know#numbers">How we know</a></p>
 </section>`;
 }

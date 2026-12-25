@@ -6180,7 +6180,7 @@
       "slug": "world-share",
       "added": "2026-10-18",
       "type": "how-much",
-      "cat": "The world's total",
+      "cat": "The world’s total",
       "q": "What share of the world’s electricity do data centres use?",
       "guess": {
         "prompt": "What share of the world’s electricity did data centres use in 2024?",
@@ -6925,7 +6925,7 @@
       "slug": "how-many-data-centres",
       "added": "2026-11-08",
       "type": "how-much",
-      "cat": "The world's total",
+      "cat": "The world’s total",
       "q": "How many data centres are there in the world?",
       "guess": {
         "prompt": "About how many giant ‘hyperscale’ data centres did the big cloud and internet companies run at the end of 2025?",
@@ -7012,7 +7012,7 @@
       "slug": "us-share",
       "added": "2026-11-08",
       "type": "how-much",
-      "cat": "The world's total",
+      "cat": "The world’s total",
       "q": "What share of US electricity do data centres use, and how fast is it rising?",
       "guess": {
         "prompt": "What share of US electricity did data centres use in 2024?",

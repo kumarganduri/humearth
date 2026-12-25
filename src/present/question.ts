@@ -121,6 +121,6 @@ export function questionPageHtml(c: Constants, s: SeriesFile): string {
 <section class="col" aria-labelledby="t-h">
   <h2 id="t-h">All three, side by side</h2>
   ${staticTable(c)}
-  <p class="src">Per request, counted at the data centre (not your phone). Electricity: Google, OpenAI and MIT Technology Review (questions); MIT Technology Review and Hugging Face researchers (pictures, short videos). Water: on-site cooling plus water used at power plants. CO2: from a very clean grid to the world average (middle) and China's grid (Ember, Google). Real requests vary a lot, so every figure has a range. <a href="/how-we-know.html#numbers">How we know</a></p>
+  <p class="src">Per request, counted at the data centre (not your phone). Electricity: Google, OpenAI and MIT Technology Review (questions); MIT Technology Review and Hugging Face researchers (pictures, short videos). Water: on-site cooling plus water used at power plants. CO2: from a very clean grid to the world average (middle) and China's grid (Ember, Google). Real requests vary a lot, so every figure has a range. <a href="/how-we-know#numbers">How we know</a></p>
 </section>`;
 }

@@ -74,7 +74,7 @@ export function teachBody(src: AnswersSource, o: { claims: string[]; repo: strin
 
 <h2>Before the lesson</h2>
 <ul class="plain">
-<li>Hum works on a phone and needs no account. <a href="/how-we-know.html#privacy">What Hum does and doesn’t collect</a>.</li>
+<li>Hum works on a phone and needs no account. <a href="/how-we-know#privacy">What Hum does and doesn’t collect</a>.</li>
 <li>Every answer page prints with its sources open.</li>
 <li>Numbers change when a source publishes a new one. Each quote shows the date it was last checked on its page.</li>
 </ul>

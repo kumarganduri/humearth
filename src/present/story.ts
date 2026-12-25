@@ -46,7 +46,7 @@ export function whereItGoesHtml(d: StoryData): string {
     <span class="split-ai" style="width:${lowW.toFixed(2)}%"></span><span class="split-band" style="left:${lowW.toFixed(2)}%;width:${(highW - lowW).toFixed(2)}%"></span>
   </div>
   <div class="split-legend"><span><i class="k-ai" aria-hidden="true"></i>AI: ${pct(share.low)}–${pct(share.high)}</span><span><i class="k-rest" aria-hidden="true"></i>Everything else</span></div>
-  <p class="src">AI's share is a figure for the United States, used as a world estimate, because nobody publishes a world figure in words. <a href="/how-we-know.html#numbers">How we know</a></p>
+  <p class="src">AI's share is a figure for the United States, used as a world estimate, because nobody publishes a world figure in words. <a href="/how-we-know#numbers">How we know</a></p>
   <h3>AI is the fastest-growing part</h3>
   <div class="growth" role="img" aria-label="${esc(`Growth in ${today.year}: AI-focused data centres about ${pct(aiGrowth.mid)}, all data centres about ${pct(allGrowth)}.`)}">
     <div class="g-row"><span class="g-name">AI-focused data centres</span><span class="g-bar"><span class="g-fill ai" style="width:${((aiGrowth.mid / maxGrowth) * 100).toFixed(2)}%"></span></span><span class="g-v num">+${pct(aiGrowth.mid)}</span></div>
@@ -84,6 +84,6 @@ export function impactsHtml(d: StoryData): string {
     )}
     ${d.impacts ? explainedTilesHtml(d.impacts) : ''}
   </div>
-  <p class="src">Every source, and how each range was built, is on <a href="/how-we-know.html#numbers">How we know</a>.</p>
+  <p class="src">Every source, and how each range was built, is on <a href="/how-we-know#numbers">How we know</a>.</p>
 </section>`;
 }

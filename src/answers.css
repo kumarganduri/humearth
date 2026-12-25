@@ -228,3 +228,6 @@ ul.plain { margin: 0; padding-left: 20px; }
 .words { font-size: .9375rem; }
 .all-topic { display: inline-flex; align-items: center; min-height: 44px; }
 .quiz-starts { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* A heading inside the Sources fold: an h2 in the outline, small on the page. */
+.v4 .sums-h { font: 700 1rem/1.3 var(--body); letter-spacing: normal; margin: 0 0 8px; }

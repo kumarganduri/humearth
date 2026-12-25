@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { cardSvg, cardText, OG_PAGES, type OgData } from './og';
+import { wrapEven } from '../answers/og';
+import { cardSvg, cardText, CAPTION_MAX, OG_PAGES, type OgData } from './og';
 
 const read = <T>(p: string) => JSON.parse(readFileSync(p, 'utf8')) as T;
 const d: OgData = {
@@ -8,6 +9,17 @@ const d: OgData = {
   world: read('public/data/world.json'), hubs: read('public/data/hubs.json'), grids: read('public/data/grids.json'),
   impacts: read('public/data/impacts.json'),
 };
+
+describe('evening out a caption', () => {
+  it('keeps the words and the number of lines, without a stray last word', () => {
+    const t = 'The IEA forecast. Now choose the grids and see the CO2.';
+    expect(wrapEven(t, 50)).toHaveLength(2);
+    expect(wrapEven(t, 50).join(' ')).toBe(t);
+    expect(wrapEven(t, 50)[1]!.length).toBeGreaterThan(20);
+    expect(wrapEven('One line', 50)).toEqual(['One line']);
+    expect(wrapEven('Unbreakableword', 4)).toEqual(['Unbreakableword']);
+  });
+});
 
 describe('link-preview cards', () => {
   it('every card\'s figure comes from the data', () => {
@@ -21,6 +33,14 @@ describe('link-preview cards', () => {
     const html = readFileSync('src/how/content.generated.html', 'utf8');
     const listed = (html.match(/<li><a href="https:/g) ?? []).length; // one per quoted source (+ the dataset)
     expect(cardText('how', d).figure).toBe(`${listed} quoted sources`);
+  });
+  it('captions stay clear of the globe, on two lines at most', () => {
+    for (const p of OG_PAGES) {
+      const caption = [...cardSvg(p, d).matchAll(/font-size="24"[^>]*>([^<]*)</g)].map((m) => m[1]!);
+      expect(caption.length, p).toBeGreaterThan(0);
+      expect(caption.length, p).toBeLessThanOrEqual(2);
+      for (const l of caption.map((x) => x.replace(/&[^;]+;/g, '.'))) expect(l.length, l).toBeLessThanOrEqual(CAPTION_MAX);
+    }
   });
   it('cards are valid 1200x630 SVG with escaped text', () => {
     for (const p of OG_PAGES) {

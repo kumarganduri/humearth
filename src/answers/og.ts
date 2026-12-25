@@ -17,6 +17,14 @@ export function wrap(text: string, max: number): string[] {
   return lines;
 }
 
+/** The same number of lines as `wrap`, but evened out, so the last line isn't one stray word. */
+export function wrapEven(text: string, max: number): string[] {
+  const n = wrap(text, max).length;
+  let even = max;
+  while (even > 1 && wrap(text, even - 1).length === n) even--;
+  return wrap(text, even);
+}
+
 export function answerCardSvg(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'slug'>): string {
   const q = wrap(a.q, 34).slice(0, 4);
   const top = 200, lh = 64;

@@ -51,7 +51,9 @@ describe('/sums', () => {
     for (const k of keys) {
       const c = src.calcs[k]!;
       expect(html, k).toContain(sumCheck(c).replace(/&/g, '&amp;'));
-      const [expr, result] = sumCheck(c).split(' ≈ ');
+      const [expr, shown] = sumCheck(c).split(' ≈ ');
+      const result = shown!.replace(/,/g, '');
+      expect(Number(result), k).toBe(c.result); // commas only: nothing is rounded away
       expect(Math.abs(evaluate(expr!) - Number(result)) / Math.abs(Number(result))).toBeLessThan(0.06);
     }
     expect(html).toContain(`Here are all ${keys.length}`);
@@ -110,6 +112,9 @@ describe('the pages are wired in', () => {
     expect(homeBody(src)).toContain(`<a href="/claims">All ${checkedClaims(src).length} checked claims</a>`);
     expect(pages['claims.html']).toContain('"@type":"ItemList"');
     expect(pages['glossary.html']).toContain('"@type":"DefinedTermSet"');
+  });
+  it('no link goes through a redirect: page addresses never end in .html', () => {
+    for (const [f, html] of Object.entries(pages)) expect(html.match(/href="\/[^"]*\.html[^"]*"/g) ?? [], f).toEqual([]);
   });
   it('every generated page can be added to a home screen', () => {
     for (const html of Object.values(pages)) {

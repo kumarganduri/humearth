@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 // Link previews: every page names its card, and the card image is served (rendered at build time).
 const PAGES: [string, string][] = [['/', 'home'], ['/earth', 'home'], ['/question', 'question'], ['/live', 'live'], ['/2030', '2030'], ['/daily', 'daily'], ['/how-we-know.html', 'how'],
-  ...['quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'for-teachers', 'press', 'open-data', 'corrections'].map((p): [string, string] => [`/${p}`, p])];
+  ...['quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today', 'topics/water'].map((p): [string, string] => [`/${p}`, p])];
 
 for (const [path, card] of PAGES) {
   test(`${path}: preview tags point at its card, and the card is a 1200x630 PNG`, async ({ page, request }) => {

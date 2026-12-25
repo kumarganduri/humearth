@@ -27,7 +27,7 @@ describe('/sources: the weekly source check', () => {
     expect(a.used.some((u) => u.href === '/q/my-year')).toBe(true);
     expect(a.retrieved).toMatch(/^\d{4}-\d\d-\d\d$/);
     const c = describeSource('constants:values.textPromptWh.sources[0]#0', files);
-    expect(c.used[0]).toEqual({ href: '/how-we-know.html#numbers', label: 'Electricity per text answer' });
+    expect(c.used[0]).toEqual({ href: '/how-we-know#numbers', label: 'Electricity per text answer' });
     expect(describeSource('hubs:hubs[0].sources[0]#0', files).used[0]!.label).toMatch(/^Data-centre hub: /);
   });
   it('puts what needs another look first, and every status in words', () => {

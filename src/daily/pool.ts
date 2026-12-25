@@ -64,7 +64,7 @@ export function buildPool(d: PoolData): Question[] {
   const m = d.series.metrics.electricity;
   const cs = [...d.countries.countries].sort((x, y) => x.name.localeCompare(y.name));
   const country = (c: (typeof cs)[number]) => single(c.name, c.demandTWh, 'TWh a year');
-  const countriesSrc = { label: `Ember (${d.countries.year}) and the IEA`, href: '/how-we-know.html#countries' };
+  const countriesSrc = { label: `Ember (${d.countries.year}) and the IEA`, href: '/how-we-know#countries' };
 
   // Data centres (published years only) vs each country.
   for (const y of m.years.filter((x) => x.mid.kind === 'published' && x.mid.value !== null)) {
@@ -81,7 +81,7 @@ export function buildPool(d: PoolData): Question[] {
   // Per-use: one video or picture vs N questions (ranges, so only settled N survive).
   const v = d.constants.values;
   const r = (label: string, k: 'textPromptWh' | 'imageWh' | 'videoClipWh', n = 1): Side => ({ label, plural: n > 1, mid: v[k].mid * n, low: v[k].low * n, high: v[k].high * n, unit: 'Wh' });
-  const perUseSrc = { label: 'company disclosures and researchers (How we know)', href: '/how-we-know.html#numbers' };
+  const perUseSrc = { label: 'company disclosures and researchers (How we know)', href: '/how-we-know#numbers' };
   for (const n of [5, 10, 13, 20, 50, 100]) {
     push(out, { id: `video-vs-${n}q`, topic: 'per-use', measure: 'electricity', a: r(`${n} AI questions`, 'textPromptWh', n), b: r('One short AI video', 'videoClipWh'), source: perUseSrc });
   }
@@ -94,7 +94,7 @@ export function buildPool(d: PoolData): Question[] {
   // "An India-like grid", "A US-like grid" (said "you"), "The world-average grid".
   const gridLabel = (name: string) => (/^world average$/i.test(name) ? 'The world-average grid' : `${/^[AEIO]/i.test(name) ? 'An' : 'A'} ${name}`);
   for (const [i, x] of gs.entries()) for (const y of gs.slice(i + 1)) {
-    push(out, { id: `grid-${x.key}-vs-${y.key}`, topic: 'grids', measure: 'CO2', a: single(gridLabel(x.name), x.gCO2PerKWh, 'g CO2 per kWh'), b: single(gridLabel(y.name), y.gCO2PerKWh, 'g CO2 per kWh'), source: { label: 'Ember (2024)', href: '/how-we-know.html#grids' } });
+    push(out, { id: `grid-${x.key}-vs-${y.key}`, topic: 'grids', measure: 'CO2', a: single(gridLabel(x.name), x.gCO2PerKWh, 'g CO2 per kWh'), b: single(gridLabel(y.name), y.gCO2PerKWh, 'g CO2 per kWh'), source: { label: 'Ember (2024)', href: '/how-we-know#grids' } });
   }
 
   // Hubs: power capacity, only between hubs measured the same way (sources count different things:
@@ -103,7 +103,7 @@ export function buildPool(d: PoolData): Question[] {
   const hub = (h: (typeof hs)[number]): Side => ({ label: h.name, mid: h.mw.mid, low: h.mw.low, high: h.mw.high, unit: `MW of data centres (${h.measure.replace(/[()]/g, '')})` });
   for (const [i, x] of hs.entries()) for (const y of hs.slice(i + 1)) {
     if (x.measure !== y.measure) continue;
-    push(out, { id: `hub-${x.name}-vs-${y.name}`, topic: 'hubs', measure: 'capacity', a: hub(x), b: hub(y), source: { label: 'industry surveys (How we know)', href: '/how-we-know.html#buildings' } });
+    push(out, { id: `hub-${x.name}-vs-${y.name}`, topic: 'hubs', measure: 'capacity', a: hub(x), b: hub(y), source: { label: 'industry surveys (How we know)', href: '/how-we-know#buildings' } });
   }
 
   return out.sort((x, y) => x.id.localeCompare(y.id));

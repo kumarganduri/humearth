@@ -50,7 +50,7 @@ export function timesWords(r: number): string {
 
 export function stampHtml(s: Stamp, tag: 'a' | 'span' = 'a'): string {
   const inner = `<span aria-hidden="true">${ICON[s]}</span> ${s} <span class="who">Hum’s verdict</span>`;
-  return tag === 'a' ? `<a class="stamp" href="/how-we-know.html#verdicts">${inner}</a>` : `<span class="stamp">${inner}</span>`;
+  return tag === 'a' ? `<a class="stamp" href="/how-we-know#verdicts">${inner}</a>` : `<span class="stamp">${inner}</span>`;
 }
 
 /* ---------- figures: linear axes from 0; marks in SVG, every label in HTML ---------- */
@@ -138,7 +138,7 @@ export function sourcesHtml(keys: string[], sources: Record<string, AnswerSource
 
 export function calcsHtml(keys: string[], calcs: Record<string, Calc>): string {
   if (!keys.length) return '';
-  return `<h3>Hum’s sums</h3><ul class="sums">${keys.map((k) => `<li class="num">${esc(calcs[k]!.text)}</li>`).join('')}</ul>`;
+  return `<h2 class="sums-h">Hum’s sums</h2><ul class="sums">${keys.map((k) => `<li class="num">${esc(calcs[k]!.text)}</li>`).join('')}</ul>`;
 }
 
 export function citeText(a: Answer, sources: Record<string, AnswerSource>): string {

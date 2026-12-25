@@ -9,7 +9,7 @@ export const STAMPS: readonly Stamp[] = ['YES', 'PARTLY', 'NO', 'NOBODY KNOWS'];
 export const CATEGORIES = [
   'About you',
   'Comparisons and myths',
-  "The world's total",
+  'The world’s total',
   'Growth and the future',
   'Your bills and the grid',
   'Water',

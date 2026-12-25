@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CARD_PAGES, pageCard, pageCardSvg, QUIZ_CARD_CLAIM } from './cards';
+import { CARD_PAGES, pageCard, pageCardSvg, QUIZ_CARD_CLAIM, topicCardSvg } from './cards';
 import { lines, START, toWh } from './convert';
 import { checkedClaims } from './extra';
 import { answerPages } from './pages';
-import type { AnswersSource } from './types';
+import { topicSlug } from './render';
+import { CATEGORIES, type AnswersSource } from './types';
 
 const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource;
 const texts = (svg: string) => [...svg.matchAll(/<text x="([\d.]+)"([^>]*)>([^<]*)<\/text>/g)].map((m) => ({ x: Number(m[1]), attrs: m[2]!, size: Number(/font-size="(\d+)"/.exec(m[2]!)![1]), t: m[3]! }));
@@ -12,7 +13,7 @@ const texts = (svg: string) => [...svg.matchAll(/<text x="([\d.]+)"([^>]*)>([^<]
 describe('cards for the generated pages', () => {
   it('each page points at its own card, with words for people who can’t see it', () => {
     const pages = answerPages(src);
-    for (const p of CARD_PAGES.filter((x) => x !== 'open-data')) { // open-data is written by build-data
+    for (const p of CARD_PAGES.filter((x) => x !== 'open-data' && x !== 'today')) { // written by build-data; a page of its own
       expect(pages[`${p}.html`], p).toContain(`content="https://humearth.org/og/${p}.png"`);
       expect(pages[`${p}.html`], p).not.toContain('/og/home.png');
     }
@@ -29,6 +30,19 @@ describe('cards for the generated pages', () => {
       for (const t of texts(svg)) if (t.attrs.includes('Mono')) expect(t.x + t.t.length * t.size * 0.63, `${p}: ${t.t}`).toBeLessThan(1140);
       for (const m of svg.matchAll(/<rect x="([\d.]+)"[^>]*? width="([\d.]+)"/g)) expect(Number(m[1]) + Number(m[2]), p).toBeLessThanOrEqual(1140);
     }
+  });
+  it('a topic page has its own card too, with its count of answers', () => {
+    const pages = answerPages(src);
+    for (const c of CATEGORIES.filter((x) => src.answers.some((a) => a.cat === x))) {
+      const slug = topicSlug(c), n = src.answers.filter((a) => a.cat === c).length;
+      expect(pages[`topics/${slug}.html`], c).toContain(`content="https://humearth.org/og/topics/${slug}.png"`);
+      expect(topicCardSvg(c, src)).toContain(`>${n} reviewed answer`);
+      expect(topicCardSvg(c, src)).toMatch(new RegExp(`humearth\\.org/topics/${slug} `));
+      expect(topicCardSvg(c, src)).not.toContain('₂');
+    }
+  });
+  it('today.html points at its card', () => {
+    expect(readFileSync('today.html', 'utf8')).toContain('https://humearth.org/og/today.png');
   });
   it('the quiz card shows a real claim and its choices, not the verdict', () => {
     const a = src.answers.find((x) => x.slug === QUIZ_CARD_CLAIM)!;
