@@ -225,6 +225,34 @@ export function wordsLine(a: Answer, src: AnswersSource): string {
   return words.length ? `<p class="words muted">Words explained: ${words.map((g) => `<a href="/glossary#${g.id}">${esc(g.term)}</a>`).join(' · ')}</p>` : '';
 }
 
+/** An answer's text in paragraphs of two or three sentences. Nothing is dropped or reworded: joined with spaces it is
+ *  the text again. A stop after a single capital ("D.C.", "U.S.") doesn't end a sentence. */
+export function paragraphs(text: string, max = 260): string[] {
+  const sentences: string[] = [];
+  let from = 0;
+  for (const m of text.matchAll(/[.!?][”")]?\s+(?=[A-Z“"(])/g)) {
+    if (/(?:^|[^A-Za-z])[A-Z]$/.test(text.slice(Math.max(0, m.index - 2), m.index))) continue;
+    const end = m.index + m[0].length;
+    sentences.push(text.slice(from, end).trimEnd());
+    from = end;
+  }
+  sentences.push(text.slice(from));
+  const out: string[] = [];
+  let last = '';
+  for (const s of sentences) {
+    // A short sentence that doesn't lean on the one before opens a thought ("The second risk is sudden."), so it starts a paragraph.
+    const opens = s.length <= 42 && !/^(?:It|That|This|They|These|Those|He|She|So|But|And|Some|Each|Both|Then|Not|No|Yes)\b/.test(s);
+    if (last && ((last.length + s.length > max && last.length > 60) || (opens && last.length >= 90))) { out.push(last); last = s; } else last = last ? `${last} ${s}` : s;
+  }
+  if (last) { if (out.length && last.length < 60) out[out.length - 1] += ` ${last}`; else out.push(last); }
+  return out;
+}
+/** The answer without a first word that the plain line above it has just said ("Partly."). */
+export const afterPlain = (a: Pick<Answer, 'answer' | 'plain'>): string => {
+  const m = /^(Yes|No|Partly)\. (?=[A-Z])/.exec(a.answer);
+  return m && a.plain.startsWith(m[1]!) ? a.answer.slice(m[0].length) : a.answer;
+};
+
 export function answerPage(a: Answer, src: AnswersSource): string {
   const bySlug = new Map(src.answers.map((x) => [x.slug, x]));
   const inTopic = src.answers.filter((x) => x.cat === a.cat).length;
@@ -240,7 +268,7 @@ export function answerPage(a: Answer, src: AnswersSource): string {
 ${a.type === 'claim' ? `<p class="claimline">The claim: ${esc(a.heard!)}</p>` : ''}
 ${verdict}
 <p class="short"><span class="k">In plain words</span>${esc(a.plain)}</p>
-<p class="lede">${esc(a.answer)}</p>
+<div class="full">${paragraphs(afterPlain(a)).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 <p class="dates muted">${datesLine(a, src)}</p>
 ${correctionNote(a.slug, src)}
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { answerPage, cardHtml, niceMax, dateWords, energy, figureHtml, isRightChoice, ladderHtml, revealHtml, timesWords } from './render';
+import { afterPlain, paragraphs, answerPage, cardHtml, niceMax, dateWords, energy, figureHtml, isRightChoice, ladderHtml, revealHtml, timesWords } from './render';
 import { answerLd, answerPages, byAdded, feedXml, FEED_LINK, FEED_MAX, FRONT_CLAIMS, newBody, REPO, searchPages, sitemapXml, homeBody } from './pages';
 import { teachBody, TEACH_MINUTES } from './teach';
 import { validateAnswersSource } from './schema';
@@ -266,5 +266,41 @@ describe('Hum in the classroom', () => {
   it('takes its figures from the answers, never typed in', () => {
     expect(html).toContain(get('one-question').share.replace(/'/g, '&#39;'));
     expect(html).toContain(get('world-share').share.replace(/'/g, '&#39;'));
+  });
+});
+
+describe('an answer in paragraphs', () => {
+  it('loses and changes nothing, and none is a wall', () => {
+    for (const a of src.answers) {
+      const p = paragraphs(a.answer);
+      expect(p.join(' '), a.slug).toBe(a.answer);
+      for (const x of p) expect(x.length, `${a.slug}: ${x.slice(0, 40)}`).toBeLessThan(520);
+      if (a.answer.length > 600) expect(p.length, a.slug).toBeGreaterThan(2);
+    }
+  });
+  it('knows a full stop from an initial', () => {
+    expect(paragraphs('PJM runs the grid in Washington, D.C. and Ohio. It is large.', 30)).toEqual(['PJM runs the grid in Washington, D.C. and Ohio. It is large.']);
+    const p = paragraphs('The grid across the whole of the U.S. South is old and it is very long indeed. Building in the U.S. North takes a lot longer than anyone there would like. New lines take many years to build here.', 60);
+    expect(p.length).toBeGreaterThan(1);
+    for (const x of p) expect(x).not.toMatch(/U\.S\.$/);
+  });
+  it('starts a new thought in a new paragraph', () => {
+    const p = paragraphs(src.answers.find((x) => x.slug === 'blackouts')!.answer);
+    expect(p.some((x) => x.startsWith('The second risk is sudden. When a power line fails'))).toBe(true);
+  });
+  it('doesn’t say the verdict word twice', () => {
+    const b = src.answers.find((x) => x.slug === 'blackouts')!;
+    expect(b.answer.startsWith('Partly. ')).toBe(true);
+    expect(afterPlain(b).startsWith('There are two different risks.')).toBe(true);
+    const c = src.answers.find((x) => x.slug === 'is-ai-the-reason')!;
+    expect(afterPlain(c)).toBe(c.answer); // “Yes, but not on its own.” says more than the word
+  });
+});
+
+describe('older phones', () => {
+  it('no lookbehind in any pattern: Safari before 16.4 refuses the whole script', async () => {
+    const { readdirSync } = await import('node:fs');
+    const files = (readdirSync('src', { recursive: true }) as string[]).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
+    for (const f of files) expect(readFileSync(`src/${f}`, 'utf8'), f).not.toMatch(/\(\?<[=!]/);
   });
 });

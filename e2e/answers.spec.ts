@@ -12,19 +12,17 @@ test('front door: the planet first, a counter that climbs, and the globe once th
   await expect(page.locator('#counter .how')).toContainText('Hum’s sum');
 });
 
-test('front door: the zoom steps from one question out to all the world’s data centres', async ({ page }) => {
+test('front door: five sizes, from one question to all the world’s data centres', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#zoom-steps li.now .what')).toHaveText('One short AI question');
-  await page.locator('#steps button').last().click();
-  await expect(page.locator('#zoom-steps li.now .what')).toContainText('All the world’s data centres');
-  await expect(page.locator('#steps button').last()).toHaveAttribute('aria-current', 'step');
+  await expect(page.locator('#zoom-steps li')).toHaveCount(5);
+  await expect(page.locator('#zoom-steps .what').first()).toHaveText('One short AI question');
+  await expect(page.locator('#zoom-steps .what').last()).toContainText('All the world’s data centres');
 });
 
 test.describe('a visitor in Great Britain', () => {
   test.use({ locale: 'en-GB' });
-  test('the zoom compares with a typical home in Great Britain, from Ofgem, instead of a US home', async ({ page }) => {
+  test('the ladder compares with a typical home in Great Britain, from Ofgem, instead of a US home', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#steps button').nth(3).click();
     await expect(page.locator('#zoom-steps li[data-key="homeyear"] .what')).toHaveText('A typical home in Great Britain for a year');
     await expect(page.locator('#zoom-steps li[data-key="homeyear"] .line')).toContainText('Ofgem');
     await expect(page.locator('#zoom-steps li[data-key="all"] .line')).toContainText('typical homes in Great Britain for a year');
@@ -163,13 +161,13 @@ test.describe('with scripts off', () => {
   test.use({ javaScriptEnabled: false });
   test('answer pages and the front door read in full', async ({ page }) => {
     await page.goto('/q/bottle-of-water');
-    await expect(page.locator('.lede')).toContainText('Li et al.');
+    await expect(page.locator('.full')).toContainText('Li et al.');
     await expect(page.locator('.verdict-row .stamp')).toContainText('NO');
     await expect(page.locator('.short')).toContainText('In plain words');
     await expect(page.locator('.short')).toContainText('one 500 ml bottle for every 10 to 50 answers');
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('#zoom-steps li')).toHaveCount(5); // the zoom reads as a list
+    await expect(page.locator('#zoom-steps li')).toHaveCount(5);
     await expect(page.locator('.fd-claim[data-slug="bottle-of-water"] .stamp-big')).toHaveText('NO'); // verdicts show
     await expect(page.locator('#picks a').first()).toHaveAttribute('href', /^\/q\//);
     await page.goto('/today');

@@ -10,7 +10,7 @@
 .derived { text-decoration: underline dotted; text-underline-offset: 4px; }
 
 /* 1. the planet */
-.fd-hero { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: 8px 32px; padding-block: 8px 24px; }
+.fd-hero { max-width: 1120px; margin: 0 auto; display: grid; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: 8px 32px; padding-block: 8px 24px; }
 .fd-hero h1 { font: 400 clamp(2.4rem, 5.6vw, 4.2rem)/1.04 var(--display); letter-spacing: -.005em; margin: 0; text-wrap: balance; }
 .fd-hero h1 .dc { color: var(--color-data-centres); }
 .fd-job { font: 400 clamp(1.35rem, 3.4vw, 1.7rem)/1.25 var(--display); color: var(--color-ai); margin-top: 16px !important; max-width: 36ch; text-wrap: balance; }
@@ -62,31 +62,19 @@
   .fd-hero .find { margin-top: 14px; }
 }
 
-/* 2. the zoom: a plain list until the script makes it a tall, sticky stage */
-.zoom { border-top: 1px solid var(--color-rule); margin-top: 72px; }
-.stage { max-width: 1120px; margin: 0 auto; padding-block: 28px; display: flex; flex-direction: column; gap: 16px; }
-.stage-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 16px; flex-wrap: wrap; }
-.steps { display: flex; gap: 2px; }
-.steps button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
-.steps span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--color-rule); color: var(--color-text-muted); font: 600 .8rem/1 var(--num); }
-.steps button[aria-current="step"] span { border-color: var(--color-data-centres); background: var(--color-data-centres); color: var(--color-on-primary); }
-.zoom-steps { list-style: none; margin: 0; padding: 0; }
-.zoom-steps li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; padding: 14px 0; border-top: 1px solid var(--color-rule); }
-.zoom-steps .what { font: 400 clamp(1.4rem, 4.2vw, 1.9rem)/1.15 var(--display); }
-.zoom-steps .val { font: 600 clamp(1.3rem, 3.8vw, 1.8rem)/1.15 var(--num); color: var(--color-data-centres); text-align: right; }
-.zoom-steps .line { grid-column: 1 / -1; color: var(--color-text-muted); max-width: 62ch; }
-#zc { display: none; }
-.zoom.live { height: 300vh; } /* about two screens of scrolling for five steps (round 3: five screens felt stuck) */
-.zoom.live .stage { position: sticky; top: env(safe-area-inset-top, 0px); height: 100vh; height: 100svh; }
-.zoom.live #zc { display: block; flex: 1 1 auto; min-height: 0; width: 100%; }
-.zoom.live .zoom-steps { min-height: 150px; }
-.zoom.live .zoom-steps li:not(.now) { display: none; }
+/* 2. the size ladder: five sizes, smallest first */
+.zoom-steps { list-style: none; margin: 8px 0 0; padding: 0; }
+.zoom-steps li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--color-rule); }
+.zoom-steps .what { font: 400 clamp(1.3rem, 4.2vw, 1.6rem)/1.15 var(--display); }
+.zoom-steps .val { font: 600 clamp(1.1rem, 3.8vw, 1.35rem)/1.2 var(--num); color: var(--color-data-centres); text-align: right; }
+.zoom-steps .line { grid-column: 1 / -1; color: var(--color-text-muted); font-size: .95rem; }
 
 /* 3. claims: tap to stamp */
 .fd-band { max-width: 640px; margin: 0 auto; padding-block: 72px 0; display: flex; flex-direction: column; gap: 12px; }
+.fd-claims .score { font: 400 .95rem/1.4 var(--body); color: var(--color-text-muted); }
 .claims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-@media (max-width: 560px) { .claims { grid-template-columns: minmax(0, 1fr); } }
-.fd-claim { min-height: 200px; padding: 18px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
+@media (max-width: 560px) { .claims { grid-template-columns: minmax(0, 1fr); } .fd-claim { min-height: 0 !important; } }
+.fd-claim { min-height: 180px; padding: 18px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
 .fd-claim:hover { border-color: #3B424D; }
 .fd-claim .heard { font-size: .8125rem; color: var(--color-text-muted); }
 .fd-claim .said { font: 400 1.35rem/1.2 var(--display); }

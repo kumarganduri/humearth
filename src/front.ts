@@ -3,7 +3,6 @@
 //
 //   globe ───── the night Earth: countries the world's data centres have passed light up (lazy: map + d3-geo)
 //   counter ─── electricity used since the page opened, from the size ladder's yearly total (a derived number)
-//   zoom ────── scroll from one question out to all data centres: circles drawn to true area, on one canvas
 //   claims ──── tap a claim, Hum's verdict stamps down
 //   lookup ──── the list is there before anyone types; it narrows as they type, and never ends at nothing
 //   ask ─────── when nothing matches, the visitor may send the question (shown exactly as it would be sent)
@@ -106,94 +105,6 @@ function localizeHomes() {
   set(year, yearWh, `${home.label[0]!.toUpperCase()}${home.label.slice(1)} for a year`, `About ${home.kwh.toLocaleString('en-US')} kWh (${home.by}, ${home.year}).`);
   set(day, dayWh, `${home.label[0]!.toUpperCase()}${home.label.slice(1)} for a day`, `About ${energy(dayWh)}: a year’s use spread over 365 days (Hum’s sum). About ${timesFit(dayWh / Number(phone.dataset.wh))} phone charges.`);
   all.querySelector('.line')!.textContent = all.querySelector('.line')!.textContent!.replace(/About [\d.,]+ (million )?US homes for a year\./, `About ${timesFit(Number(all.dataset.wh) / yearWh)} ${name} for a year.`);
-}
-
-/* ---------- the zoom: from one question to the planet ---------- */
-
-interface Step { wh: number; val: string; short: string; li: HTMLElement }
-
-function startZoom() {
-  const zone = $('zoom'), canvas = $<HTMLCanvasElement>('zc'), list = $('zoom-steps'), stepsBox = $('steps');
-  if (!zone || !canvas || !list || !stepsBox) return;
-  const steps: Step[] = [...list.querySelectorAll<HTMLElement>('li')].map((li) => ({ wh: Number(li.dataset.wh), val: li.dataset.val!, short: li.dataset.short!, li }));
-  const ctx = canvas.getContext('2d');
-  if (!ctx || steps.length < 2) return;
-  const z: CanvasRenderingContext2D = ctx;
-  zone.classList.add('live'); // the tall, sticky version; without this the steps read as a plain list
-  const C = { ai: token('--color-ai'), dc: token('--color-data-centres'), muted: token('--color-text-muted') };
-  let w = 0, h = 0, dpr = 1, shown = -1, queued = false;
-
-  const fit = () => { dpr = Math.min(2, devicePixelRatio || 1); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); };
-  const progress = () => {
-    const span = zone.offsetHeight - innerHeight;
-    const p = span > 0 ? (scrollY - zone.offsetTop) / span : 0;
-    return Math.min(1, Math.max(0, p)) * (steps.length - 1);
-  };
-
-  function draw() {
-    queued = false;
-    if (!w || !h) return;
-    const p = progress();
-    const i = Math.min(steps.length - 2, Math.floor(p)), t = p - i;
-    // Hold on each step, then zoom: the size eases on a log scale between one step and the next.
-    const e = t < 0.25 ? 0 : t > 0.85 ? 1 : (t - 0.25) / 0.6;
-    const k = e * e * (3 - 2 * e);
-    const now = Math.exp(Math.log(steps[i]!.wh) * (1 - k) + Math.log(steps[i + 1]!.wh) * k);
-    const R = Math.min(w, h) * 0.4, cx = w / 2, cy = h / 2 + R * 0.06;
-    z.setTransform(dpr, 0, 0, dpr, 0, 0);
-    z.clearRect(0, 0, w, h);
-    steps.forEach((s, j) => {
-      const r = R * Math.sqrt(s.wh / now); // area-true: a circle's area is its electricity
-      if (r > Math.hypot(w, h)) return;
-      const last = j === steps.length - 1;
-      z.beginPath();
-      z.arc(cx, cy, Math.max(r, 0.6), 0, Math.PI * 2);
-      if (last || j === 0) {
-        const g = z.createRadialGradient(cx, cy, 0, cx, cy, Math.max(r, 1));
-        const rgb = last ? '255,166,48' : '255,241,201';
-        g.addColorStop(0, `rgba(${rgb},${last ? 0.55 : 0.95})`);
-        g.addColorStop(1, `rgba(${rgb},${last ? 0.12 : 0.08})`);
-        z.fillStyle = g;
-      } else z.fillStyle = 'rgba(242,235,221,0.05)';
-      z.fill();
-      z.strokeStyle = last ? C.dc : j === 0 ? C.ai : 'rgba(242,235,221,0.55)';
-      z.lineWidth = last ? 1.5 : 1.2;
-      z.stroke();
-      if (r >= 14 && r <= R * 1.25) {
-        z.fillStyle = last ? C.ai : C.muted;
-        z.font = "600 13px 'Atkinson Hyperlegible Mono', ui-monospace, monospace";
-        z.textAlign = 'center';
-        z.fillText(s.val, cx, cy - r - 8);
-      }
-    });
-    // The biggest circle too small to label gets a pointer straight down, so you can see where it went. Down,
-    // because every value label sits above its circle: the two never draw on top of each other.
-    const tiny = steps.filter((s) => s.short && R * Math.sqrt(s.wh / now) < 14).at(-1);
-    if (tiny) {
-      const r = R * Math.sqrt(tiny.wh / now);
-      z.strokeStyle = 'rgba(255,241,201,0.7)'; z.lineWidth = 1;
-      z.beginPath(); z.moveTo(cx, cy + Math.max(r, 2) + 4); z.lineTo(cx, cy + 44); z.stroke();
-      z.fillStyle = C.ai; z.textAlign = 'center';
-      z.font = "600 12px 'Atkinson Hyperlegible Mono', ui-monospace, monospace";
-      z.fillText(r < 1 ? `${tiny.short}: too small to see` : `${tiny.short}, ${tiny.val}`, cx, cy + 60);
-    }
-    const at = p < 0.15 ? 0 : k > 0.5 ? i + 1 : i;
-    if (at !== shown) {
-      shown = at;
-      steps.forEach((s, j) => s.li.classList.toggle('now', j === at));
-      [...stepsBox!.children].forEach((b, j) => (j === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
-    }
-  }
-  const later = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-
-  [...stepsBox.children].forEach((b, j) => b.addEventListener('click', () => {
-    const top = zone.offsetTop + (j / (steps.length - 1)) * (zone.offsetHeight - innerHeight) + 1;
-    scrollTo({ top, behavior: reduceMotion() ? 'auto' : 'smooth' });
-  }));
-  addEventListener('scroll', later, { passive: true });
-  new ResizeObserver(() => { fit(); later(); }).observe(canvas);
-  fit();
-  draw();
 }
 
 /* ---------- claims: tap to stamp ---------- */
@@ -340,7 +251,6 @@ function askBox() {
 if (typeof document !== 'undefined') {
   startCounter();
   localizeHomes();
-  startZoom();
   startClaims();
   startTakeaway();
   startLookup();

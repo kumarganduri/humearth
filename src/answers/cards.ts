@@ -103,7 +103,7 @@ function plain(w: { headline: string[]; figure: string; caption: string }): { ar
   const figY = 226 + (w.headline.length - 1) * 74 + 100;
   return {
     art: `${w.headline.map((l, i) => serif(72, 226 + i * 74, 70, l)).join('')}${mono(72, figY, 46, w.figure)}${body(72, figY + 50, 28, w.caption)}`,
-    alt: `${w.headline.join(' ')} ${w.figure}. ${w.caption}`.replace(/(?<![.?!])$/, '.'),
+    alt: `${w.headline.join(' ')} ${w.figure}. ${w.caption}`.replace(/([^.?!])$/, '$1.'),
   };
 }
 

@@ -177,7 +177,7 @@ try {
   const rounds = guessRounds(guessData(src, { countries: readJson<{ countries: { name: string; demandTWh: number }[] }>('public/data/countries.json')!.countries, question: { low: kn.low, mid: kn.mid, high: kn.high }, next: future.mid.value }));
   writeFileSync('guess.html', pageShell({
     title: 'Three guesses: how much electricity does AI use? · Hum', description: 'Drag a circle of light until it looks right, then see the real one: one ChatGPT question, every data centre in the world, and 2030.',
-    path: GUESS_PATH, ...pageCard('guess', src), body: guessBody(rounds), script: '/src/guess.ts',
+    path: GUESS_PATH, ...pageCard('guess', src), nav: GUESS_PATH, body: guessBody(rounds), script: '/src/guess.ts',
   }));
   writeFileSync('your-ai-year.html', pageShell({
     title: 'Your year of AI · Hum', description: 'How much electricity, CO₂ and water does your own AI use add up to in a year? Set the sliders; every figure is a range with its sources.',

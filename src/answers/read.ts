@@ -124,7 +124,7 @@ function readParagraph(p: string, story: string, d: ReadData, seen: Set<string>,
   const out: Omit<Note, 'n'>[] = [];
   const by = new Map(d.answers.map((a) => [a.slug, a]));
   // Sentences: a full stop inside "U.S." or "1.2" doesn't end one.
-  for (const m of p.matchAll(/(?:[^.!?]|[.](?=\d)|(?<=\b[A-Z])[.](?=[A-Z ]))+[.!?]*["”’)]*/g)) {
+  for (const m of p.matchAll(/(?:\b[A-Z][.](?=[A-Z ])|[.](?=\d)|[^.!?])+[.!?]*["”’)]*/g)) {
     const s = m[0], at = m.index + (s.length - s.trimStart().length), text = s.trim();
     if (text.length < 12 || text.length > 700) continue; // a "sentence" this long is a page's menus, not prose
     const found = RULES.filter(([slug, ...all]) => by.has(slug) && all.every((re) => re.test(ABOUT.has(re) ? story : text))).slice(0, 2);

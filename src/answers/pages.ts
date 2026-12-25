@@ -14,9 +14,9 @@ import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, 
 import { timesFit, todaySlug } from './pure';
 
 export const NAV_LINKS: [href: string, label: string][] = [
-  ['/today', 'Today'],
-  ['/topics', 'Topics'],
-  ['/earth', 'The Earth'],
+  ['/guess', 'Guess'],
+  ['/read', 'Read'],
+  ['/topics', 'Answers'],
   ['/how-we-know', 'How we know'],
 ];
 
@@ -158,7 +158,7 @@ export function answerPages(src: AnswersSource): Record<string, string> {
   });
   out['read.html'] = pageShell({
     title: 'Read a news story with Hum · Hum', description: 'Paste a story about AI and energy. Hum marks the claims it has checked, puts the numbers in everyday terms and explains the jargon. The text stays in your browser.',
-    path: READ_PATH, ...pageCard('read', src), body: readBody(src), script: '/src/read.ts',
+    path: READ_PATH, ...pageCard('read', src), nav: READ_PATH, body: readBody(src), script: '/src/read.ts',
   });
   out['claims.html'] = pageShell({
     title: 'Claims, checked · Hum', description: 'What people say about AI’s electricity, water and CO₂, sorted by verdict: false, partly true, true, and nobody knows. Every verdict links to its sources.',
@@ -324,14 +324,13 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
 
 /* ---------- the front door ---------- */
 
-/** The size ladder's rungs the front door zooms through, smallest first. */
+/** The size ladder's rungs on the front door, smallest first. */
 export const ZOOM_RUNGS = ['question', 'phone', 'home', 'homeyear', 'all'];
 /** The claims people repeat most, to tap and stamp. */
 export const FRONT_CLAIMS = ['bottle-of-water', 'google-search', 'netflix', 'reasoning', 'please-thank-you', 'delete-emails'];
 /** What the lookup lists before anyone types (the first FIND_SHOWN), and when nothing matches. */
 export const FIND_SHOWN = 3;
 export const FIND_START = ['should-i-stop', 'bottle-of-water', 'one-question', 'bills', 'world-share', 'power-mix', 'drinking-water', 'reasoning'];
-const SHORT: Record<string, string> = { question: 'one question', phone: 'a phone charge', home: 'a home’s day', homeyear: 'a home’s year' };
 const SECONDS_A_YEAR = 365 * 24 * 3600;
 /** How each rung holds the one before it, in words ("about 56 questions charge one phone"). */
 const FITS: Record<string, (x: string) => string> = {
@@ -349,7 +348,7 @@ export function findRow(a: Pick<Answer, 'slug' | 'q' | 'stamp' | 'result'>): str
 }
 
 /** The front door's body (inlined into index.html). Everything is prebuilt and reads with scripts off; the
- *  script turns the globe, runs the counter, drives the zoom, stamps the claims and filters the lookup.
+ *  script turns the globe, runs the counter, stamps the claims and filters the lookup.
  *
  *    the planet (globe, headline, what Hum does, the lookup, live counter)  ->  claims people repeat (tap to
  *    stamp)  ->  one question out to the planet (size ladder, area-true)  ->  three things to remember  ->  topics */
@@ -369,7 +368,7 @@ export function homeBody(src: AnswersSource): string {
   const zoomSteps = steps.map((r, i) => {
     const before = steps[i - 1];
     const fit = before && FITS[r.key] ? ` ${FITS[r.key]!(timesFit(r.wh / before.wh))}` : '';
-    return `<li data-key="${r.key}" data-wh="${r.wh}" data-val="${esc(energy(r.wh))}" data-short="${esc(SHORT[r.key] ?? '')}"${i === 0 ? ' class="now"' : ''}><span class="what">${esc(r.label)}</span><span class="val num">${esc(energy(r.wh))}</span><p class="line">${esc(r.note.replace(/^./, (c) => c.toUpperCase()))}.${esc(fit)}</p></li>`;
+    return `<li data-key="${r.key}" data-wh="${r.wh}" data-val="${esc(energy(r.wh))}"><span class="what">${esc(r.label)}</span><span class="val num">${esc(energy(r.wh))}</span><p class="line">${esc(r.note.replace(/^./, (c) => c.toUpperCase()))}.${esc(fit)}</p></li>`;
   }).join('');
 
   const claimCards = claims.map((a) => `<article class="fd-claim" data-slug="${a.slug}"><p class="heard">You’ve probably heard</p><p class="said">${esc(a.heard!.replace(/^“|”$/g, ''))}</p>
@@ -407,14 +406,12 @@ export function homeBody(src: AnswersSource): string {
   <p class="more-links"><a href="/claims">All ${checkedClaims(src).length} checked claims</a></p>
 </section>
 
-<section class="zoom" id="zoom" aria-labelledby="zoom-h"><div class="stage">
-  <div class="stage-head"><div><p class="eyebrow js-only">Scroll to zoom out</p><h2 id="zoom-h">How big is it? From one question to the planet</h2></div>
-  <div class="steps js-only" id="steps" role="group" aria-label="Jump to a step">${steps.map((r, i) => `<button type="button" aria-label="${esc(r.label)}"${i === 0 ? ' aria-current="step"' : ''}><span>${i + 1}</span></button>`).join('')}</div></div>
-  <canvas id="zc" class="js-only" aria-hidden="true"></canvas>
-  <ol class="zoom-steps" id="zoom-steps" aria-live="polite">${zoomSteps}</ol>
+<section class="fd-band" id="zoom" aria-labelledby="zoom-h">
+  <h2 id="zoom-h">From one question to the planet</h2>
+  <ol class="zoom-steps" id="zoom-steps">${zoomSteps}</ol>
   ${UNITS_NOTE}
   ${homesData(src)}
-</div></section>
+</section>
 
 <section class="fd-band" aria-labelledby="take-h">
   <p class="eyebrow">The takeaway</p>
@@ -428,7 +425,7 @@ export function homeBody(src: AnswersSource): string {
 </section>
 
 <section class="fd-band" aria-labelledby="topics-h"><h2 id="topics-h">Browse by topic</h2><div class="shelves">${counts.map(([c, k]) => `<a href="/topics/${topicSlug(c)}"><span>${esc(c)}</span><span class="num muted">${k}</span></a>`).join('')}</div>
-<p class="more-links"><a href="/quiz">True or false?</a><a href="/convert">Convert a number</a><a href="/your-ai-year">Your year of AI</a><a href="/topics" id="lucky">A random answer</a></p>
+<p class="more-links"><a href="/today">Today’s question</a><a href="/earth">The Earth</a><a href="/convert">Convert a number</a><a href="/your-ai-year">Your year of AI</a><a href="/topics" id="lucky">A random answer</a></p>
 <p class="status">${src.answers.length} reviewed answers. Each source shows the date its quote was checked on its page.</p></section>`;
 }
 

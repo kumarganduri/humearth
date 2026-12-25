@@ -58,8 +58,10 @@ html { scroll-padding-top: 72px; }
 .chip { font: 600 .75rem/1 var(--num); letter-spacing: .08em; text-transform: uppercase; padding: 6px 8px; border-radius: var(--rounded-sm); border: 1.5px solid var(--color-text-muted); color: var(--color-text-muted); }
 .verdict-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .world { border-left: 3px solid var(--color-data-centres); padding: 4px 0 4px 14px; }
-.short { font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
-.short .k { display: block; font-size: .8125rem; font-weight: 700; color: var(--color-text-muted); letter-spacing: .04em; }
+/* The answer in one breath: the page's headline sentence, so it has the display face. */
+.short { font: 400 clamp(1.5rem, 5.6vw, 2rem)/1.22 var(--display); text-wrap: pretty; }
+.full { display: flex; flex-direction: column; gap: 14px; font-size: 1.0625rem; }
+.short .k { display: block; font: 700 .8125rem/1.7 var(--body); color: var(--color-text-muted); letter-spacing: .04em; }
 .local { font-size: .95rem; border-left: 3px solid var(--color-ai); padding: 4px 0 4px 14px; }
 .units-note { font-size: .875rem; color: var(--color-text-muted); }
 .tellme[hidden] { display: none; }

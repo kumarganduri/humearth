@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { briefBody, checkedClaims, claimsBody, claimsLd, dataLd, glossaryLd, kindsHtml, otherSums, sumCheck, SUMS_CSV_HEAD, sumsBody, sumsCsv, VERDICT_ORDER } from './extra';
-import { answerPages, answersFile, EVERYTHING, FOOTER_HTML, homeBody, REPO, searchPages, sitemapXml } from './pages';
+import { answerPages, answersFile, EVERYTHING, FOOTER_HTML, homeBody, NAV_LINKS, REPO, searchPages, sitemapXml } from './pages';
 import { closest, matches, withoutSlips, QUIZ_SIZE, quizFromHash, quizHash, quizPick, quizPool, quizSeedFromHash, wordsFromPath } from './pure';
 import { quizBody, quizEndHtml, quizShareText } from './more';
 import { answerPage, datesLine, wordsLine } from './render';
@@ -112,6 +112,10 @@ describe('the pages are wired in', () => {
     expect(homeBody(src)).toContain(`<a href="/claims">All ${checkedClaims(src).length} checked claims</a>`);
     expect(pages['claims.html']).toContain('"@type":"ItemList"');
     expect(pages['glossary.html']).toContain('"@type":"DefinedTermSet"');
+  });
+  it('the pages written by hand have the same menu as the rest', () => {
+    const links = (h: string) => [...(/<nav aria-label="Main"[^>]*>(.*?)<\/nav>/s.exec(h)?.[1] ?? '').matchAll(/href="([^"]+)"[^>]*>([^<]+)</g)].map((m) => [m[1], m[2]]);
+    for (const f of ['index', 'today', 'earth', 'live', 'question', 'daily', '2030', 'how-we-know']) expect(links(readFileSync(`${f}.html`, 'utf8')), f).toEqual(NAV_LINKS);
   });
   it('the footer stays short, and /about lists every page there is, once', () => {
     expect((FOOTER_HTML.match(/<a /g) ?? []).length).toBeLessThanOrEqual(8);
