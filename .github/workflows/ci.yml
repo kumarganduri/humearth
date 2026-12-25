@@ -44,23 +44,48 @@ jobs:
         run: npx playwright test
         env:
           CI: true
-      - name: Lighthouse (LCP < 2.5 s on throttled mobile, median of 3 runs per page)
-        run: npx --yes @lhci/cli@0.15 autorun
 
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: test-reports
-          include-hidden-files: true # .lighthouseci/ starts with a dot; v4 skips hidden files by default
           path: |
             playwright-report/
             test-results/
-            .lighthouseci/
           retention-days: 7
       - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
+          retention-days: 7
+
+  lighthouse:
+    # Its own machines, beside the tests: one page after another took 17 of the test job's 25 minutes and grew with
+    # every page. Each group builds the site itself, so it doesn't wait. `npm run lighthouse` does the same locally.
+    name: Lighthouse ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ['1/4', '2/4', '3/4', '4/4']
+    runs-on: ubuntu-26.04 # pinned; Playwright supports 26.04 from 1.63
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:data
+      - run: npx vite build
+      - name: Lighthouse (LCP < 2.5 s on throttled mobile, median of 3 runs per page)
+        run: npm run lighthouse -- ${{ matrix.group }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: lighthouse-${{ strategy.job-index }}
+          include-hidden-files: true # .lighthouseci/ starts with a dot; v4 skips hidden files by default
+          path: .lighthouseci/
           retention-days: 7
 
   source-data:
@@ -82,7 +107,7 @@ jobs:
 
   deploy:
     name: Deploy to Cloudflare Pages
-    needs: test
+    needs: [test, lighthouse]
     if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04 # pinned; Playwright supports 26.04 from 1.63
     timeout-minutes: 10
