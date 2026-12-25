@@ -41,7 +41,7 @@ npm run dev          # http://localhost:5173
 ```bash
 npm test             # unit tests
 npm run build        # production build, with link pictures
-npm run test:e2e     # browser tests (first: npx playwright install chromium)
+npm run test:e2e     # browser tests (first: npx playwright install chromium webkit)
 npm run lighthouse   # speed, after a build
 ```
 

@@ -62,6 +62,16 @@
   .fd-hero .find { margin-top: 14px; }
 }
 
+/* A phone with the browser's bars showing: the planet gives way, so the two things to do are on the first screen. */
+@media (max-width: 760px) and (max-height: 740px) {
+  .front-door { padding-top: 0; }
+  .fd-globe { max-width: 165px; }
+  .fd-legend { gap: 2px 12px; }
+  .fd-hero h1 { font-size: 1.85rem; }
+  .fd-job { font-size: 1.12rem; margin-top: 8px !important; }
+  .fd-go { margin-top: 12px !important; }
+}
+
 /* 2. the size ladder: five sizes, smallest first */
 .zoom-steps { list-style: none; margin: 8px 0 0; padding: 0; }
 .zoom-steps li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--color-rule); }

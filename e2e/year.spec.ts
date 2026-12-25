@@ -26,7 +26,7 @@ test('Your year of AI: an average user’s year first, then it follows the slide
 
 test('a shared link opens the same year, and nothing is requested while the sliders move', async ({ page }) => {
   const calls: string[] = [];
-  page.on('request', (r) => { if (!/\.(js|css|woff2|svg|png|json)$/.test(new URL(r.url()).pathname) && new URL(r.url()).pathname !== '/your-ai-year') calls.push(r.url()); });
+  page.on('request', (r) => { if (!/\.(js|css|woff2|svg|png|json|webmanifest)$/.test(new URL(r.url()).pathname) && new URL(r.url()).pathname !== '/your-ai-year') calls.push(r.url()); });
   await page.goto('/your-ai-year#q=12&p=3&v=1');
   await expect(page.locator('#v-questionsPerDay')).toHaveText('12');
   await expect(page.locator('.y-who')).toContainText('12 questions a day, 3 pictures and 1 short video a week');

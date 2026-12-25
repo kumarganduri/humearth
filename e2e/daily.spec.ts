@@ -31,8 +31,8 @@ test('your answer is kept on this device: coming back the same day shows the res
   expect(await page.evaluate(() => localStorage.getItem('hum.daily'))).toContain('"lastDay":3');
 });
 
-test('right two days running is a streak of 2; the share text has no spoiler', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('right two days running is a streak of 2; the share text has no spoiler', async ({ page, context, browserName }) => {
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']); // Safari's engine has no such setting
   for (const day of [DAY3, new Date(2026, 9, 15, 10, 0, 0)]) {
     await page.clock.setFixedTime(day);
     await page.goto('/daily');

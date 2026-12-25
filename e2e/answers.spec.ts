@@ -12,6 +12,15 @@ test('front door: the planet first, a counter that climbs, and the globe once th
   await expect(page.locator('#counter .how')).toContainText('Hum’s sum');
 });
 
+for (const [w, h] of [[390, 664], [375, 667], [1280, 720]] as const) {
+  test(`front door at ${w}x${h}: what Hum is, and the first thing to do, without scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/');
+    const b = (await page.locator('a.go[href="/guess"]').boundingBox())!;
+    expect(b.y + b.height).toBeLessThanOrEqual(h);
+  });
+}
+
 test('front door: five sizes, from one question to all the world’s data centres', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#zoom-steps li')).toHaveCount(5);

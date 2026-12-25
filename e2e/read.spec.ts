@@ -26,13 +26,18 @@ test('Read it with Hum: the example, a note, back again, and another story', asy
 test('the pasted story never leaves the page', async ({ page }) => {
   await page.goto('/read');
   await page.waitForLoadState('networkidle');
-  const sent: string[] = [];
-  page.on('request', (r) => sent.push(r.url()));
+  const sent: string[] = [], all: string[] = [];
+  page.on('request', (r) => {
+    all.push(`${r.url()} ${r.postData() ?? ''} ${JSON.stringify(r.headers())}`);
+    // Safari fetches a font the first time a letter needs it. The site's own font files, and nothing else, may load.
+    if (r.method() !== 'GET' || !/^http:\/\/127\.0\.0\.1:4191\/fonts\/[a-z0-9-]+\.woff2$/.test(r.url())) sent.push(r.url());
+  });
   await page.locator('#rd-t').fill('Secret draft: the data centre will push up electricity bills by 40 MW per hour.');
   await page.locator('#rd-go').click();
   await expect(page.locator('#rd-sum')).toBeVisible();
   await page.waitForTimeout(400);
   expect(sent).toEqual([]);
+  for (const r of all) expect(decodeURIComponent(r)).not.toMatch(/secret|draft|electricity bills/i);
   expect(page.url()).toMatch(/\/read$/);
   expect(await page.evaluate(() => Object.keys(localStorage).concat(Object.keys(sessionStorage)).filter((k) => /read|text|story/i.test(k)))).toEqual([]);
 });

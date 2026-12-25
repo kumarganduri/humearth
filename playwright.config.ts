@@ -1,6 +1,7 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 
-// E2E runs against the production build (vite preview), in Chromium. v2 has no WebGL (the globe is a 2D
+// E2E runs against the production build (vite preview): everything in Chromium, and what visitors meet first in
+// Safari's engine as an iPhone too (most of a shared link's visitors). v2 has no WebGL (the globe is a 2D
 // canvas), so no software-GPU flags: forcing SwiftShader only added CPU load, which stalled browsers on CI.
 export default defineConfig({
   testDir: 'e2e',
@@ -25,5 +26,6 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { browserName: 'chromium' } },
     { name: 'phone', use: { browserName: 'chromium', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 } },
+    { name: 'iphone', testMatch: /(answers|csp|daily|guess|read|year)\.spec\.ts/, use: { ...devices['iPhone 14'], launchOptions: { args: [] } } },
   ],
 });
