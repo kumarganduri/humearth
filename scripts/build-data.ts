@@ -16,6 +16,7 @@ import { validateAnswersSource } from '../src/answers/schema';
 import { answerPages, answersFile, feedXml, FOOTER_HTML, homeBody, pageShell, REPO, sitemapXml, todayBody } from '../src/answers/pages';
 import { answersCsv, dataBody, sourcesCsv } from '../src/answers/data';
 import { pageCard } from '../src/answers/cards';
+import { GUESS_PATH, guessBody, guessData, guessRounds } from '../src/answers/guess';
 import { dataLd, sumsCsv } from '../src/answers/extra';
 import { homesData } from '../src/answers/render';
 import { YEAR_PATH, yearCompare, yearPageHtml } from '../src/present/year';
@@ -170,6 +171,14 @@ try {
     path: '/open-data', ...pageCard('open-data', src), body: dataBody(src, { quotes: allQuotes.length, pages: new Set(allQuotes.map((q) => q.url)).size }, REPO), ld: dataLd(src, REPO),
   }));
   // Your year of AI: the calculator, prebuilt with an average user's year (the same engine as /earth's "Your part").
+  // Three guesses: every circle's size comes from the files the site loads.
+  const kn = readJson<Constants>(OUT)!.values.textPromptWh, future = readJson<{ metrics: { electricity: { years: { year: number; mid: { value: number; kind: string } }[] } } }>('public/data/series.json')!.metrics.electricity.years.find((y) => y.year === 2030)!;
+  if (future.mid.kind !== 'published') throw new Error('/guess: the 2030 figure must be a published forecast');
+  const rounds = guessRounds(guessData(src, { countries: readJson<{ countries: { name: string; demandTWh: number }[] }>('public/data/countries.json')!.countries, question: { low: kn.low, mid: kn.mid, high: kn.high }, next: future.mid.value }));
+  writeFileSync('guess.html', pageShell({
+    title: 'Three guesses: how much electricity does AI use? · Hum', description: 'Drag a circle of light until it looks right, then see the real one: one ChatGPT question, every data centre in the world, and 2030.',
+    path: GUESS_PATH, ...pageCard('guess', src), body: guessBody(rounds), script: '/src/guess.ts',
+  }));
   writeFileSync('your-ai-year.html', pageShell({
     title: 'Your year of AI · Hum', description: 'How much electricity, CO₂ and water does your own AI use add up to in a year? Set the sliders; every figure is a range with its sources.',
     path: YEAR_PATH, ogImage: '/og/year.png', ogAlt: 'Hum: your year of AI, in electricity, CO₂ and water.', body: yearPageHtml(readJson<Constants>(OUT)!, yearCompare(src), homesData(src)), script: '/src/year.ts',

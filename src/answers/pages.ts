@@ -25,7 +25,7 @@ export function navHtml(current?: string): string {
   return `<header class="nav"><a class="wordmark" href="/" aria-label="Hum home">Hum</a><nav aria-label="Main" class="nav-links">${links}</nav></header>`;
 }
 
-export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/about">Who makes Hum</a><span class="foot-tools">More: <a href="/claims">Claims, checked</a> · <a href="/in-brief">In brief</a> · <a href="/for-teachers">For teachers</a> · <a href="/press">For journalists</a> · <a href="/glossary">Glossary</a> · <a href="/open-data">Open data</a> · <a href="/corrections">Corrections</a></span><span class="foot-tools">Tools: <a href="/your-ai-year">Your year of AI</a> · <a href="/convert">Converter</a> · <a href="/quiz">Quiz</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
+export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/about">Who makes Hum</a><span class="foot-tools">More: <a href="/claims">Claims, checked</a> · <a href="/in-brief">In brief</a> · <a href="/for-teachers">For teachers</a> · <a href="/press">For journalists</a> · <a href="/glossary">Glossary</a> · <a href="/open-data">Open data</a> · <a href="/corrections">Corrections</a></span><span class="foot-tools">Tools: <a href="/guess">Three guesses</a> · <a href="/your-ai-year">Your year of AI</a> · <a href="/convert">Converter</a> · <a href="/quiz">Quiz</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
 
 const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-latin-400-normal', 'atkinson-hyperlegible-next-latin-700-normal', 'atkinson-hyperlegible-mono-latin-600-normal']
   .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`).join('\n    ');
@@ -184,7 +184,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -294,6 +294,7 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
     { href: '/corrections', q: 'Corrections: what Hum got wrong and fixed', sub: 'The day, what was wrong, and what the site says now', keys: 'correction corrections corrected mistake mistakes error errors wrong fixed fix retraction retracted accuracy; what did hum get wrong' },
     { href: '/how-we-know', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
     { href: '/convert', q: 'What does that number mean? A converter for MW, GW and TWh', sub: 'Turn a headline’s number into phone charges, homes and a share of the world’s data centres', keys: 'convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt' },
+    { href: '/guess', q: 'Three guesses: how much electricity does AI use?', sub: 'Drag a circle until it looks right, then see the real size', keys: 'guess guesses guessing game play drag circle size scale visual compare interactive; three guesses' },
     { href: '/quiz', q: 'Test yourself: a quiz of ten guesses', sub: 'Guess, then see the answer and its sources. Send a friend the same ten', keys: 'quiz quizzes game play test guess guessing trivia challenge score fun' },
     { href: '/glossary', q: 'Words and units, in plain words', sub: 'What MW, TWh, PUE, scope 3 and inference mean', keys: 'glossary word words term terms jargon definition definitions meaning unit units abbreviation abbreviations dictionary' },
     { href: '/press', q: 'For journalists: key numbers and how to quote Hum', sub: 'The figures and verdicts people ask for, each with its source', keys: 'journalist journalists press media reporter reporters newsroom quote quoting fact sheet facts interview story article embed' },
@@ -362,13 +363,14 @@ export function homeBody(src: AnswersSource): string {
   <div class="fd-text">
     <h1 id="front-h">The world’s data centres use about as much electricity as <span class="dc">France</span>.</h1>
     <p class="fd-job">People say a lot about AI’s electricity, water and CO₂. Hum checks it, and shows every source.</p>
+    <p class="fd-go"><a class="go" href="/guess">Guess how big it really is</a></p>
     <div class="find">
       <div class="js-only" role="search"><label for="q">Heard a claim? Look it up</label><input id="q" type="search" autocomplete="off" placeholder="e.g. water, Ireland, my electricity bill" aria-controls="picks" aria-describedby="q-note" /></div>
       <div class="ask-box js-only" id="ask" hidden><p>Nothing on this yet. Want Hum to check it? Hum keeps only this text and the day, for 90 days. Not your name, IP address or anything about your device.</p><blockquote id="ask-text"></blockquote><p><button type="button" class="btn" id="ask-send">Send this question</button> <span class="muted" id="ask-done" aria-live="polite"></span></p></div>
       <p class="note muted" id="q-note">${src.answers.length} checked answers. Some people start with these:</p>
       <ul class="picks" id="picks">${FIND_START.slice(0, FIND_SHOWN).map((s) => findRow(bySlug.get(s)!)).join('')}</ul>
       <p class="near-link"><a href="/near-a-data-centre">Live near a data centre? Start here <span aria-hidden="true">→</span></a></p>
-      <p class="more-links"><a href="/quiz">Test yourself</a><a href="/convert">Convert a number</a><a href="/topics" id="lucky">A random answer</a></p>
+      <p class="more-links"><a href="/quiz">True or false?</a><a href="/convert">Convert a number</a><a href="/topics" id="lucky">A random answer</a></p>
     </div>
     <p class="fd-sub">AI is the fastest-growing part. <a href="/about">Hum is independent: no company funds it.</a></p>
     <div class="counter js-only" id="counter" data-wh-year="${all.wh}">

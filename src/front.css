@@ -28,7 +28,8 @@
 .counter .how { margin-top: 6px !important; font-size: .8125rem; }
 .counter .v { font: 600 clamp(1.8rem, 4.6vw, 2.4rem)/1.15 var(--num); color: var(--color-data-centres); font-variant-numeric: tabular-nums; }
 .counter .v small { font-size: 1rem; color: var(--color-text-muted); font-weight: 400; }
-.go { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; min-height: 48px; padding: 0 18px; border-radius: var(--rounded-md); background: var(--color-data-centres); color: var(--color-on-primary); font-weight: 700; text-decoration: none; }
+.fd-go { margin-top: 18px !important; }
+.go { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: var(--rounded-md); background: var(--color-data-centres); color: var(--color-on-primary); font-weight: 700; text-decoration: none; }
 .go:hover { background: color-mix(in srgb, var(--color-data-centres) 85%, white); }
 .fd-globe { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 600px; justify-self: center; container-type: size; }
 /* A dim sphere holds the globe's place while the map loads (same geometry as fitGlobe); the canvas paints over it. */

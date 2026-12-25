@@ -141,6 +141,7 @@ components:
   - Claims people repeat come next, as cards; tapping one stamps Hum's verdict (a rotated, bordered stamp in the verdict's colour) above the one-line answer and a link to the sources.
   - "How big is it? From one question to the planet": a sticky stage, about two screens of scrolling, that zooms out through the size ladder (one question, a phone charge, a home's day, a home's year, all data centres). Circles are area-true, and anything too small to see gets a pointer. Numbered steps let you jump. With scripts off it is a plain list.
   - "Three things to remember" closes the story, then the topics.
+- **Three guesses (`/guess`, since 2026-12-25):** one question, one stage, one control. The ring (`country`) is a size people know; the visitor's guess is dim and dashed, the real circle bright (`ai` for a question, amber for data centres, dim and dashed for the 2030 forecast). Circles are area-true. The real one is never on the page's stage before a guess is locked in. On phones the question, the stage and the button share the first screen, down to 320 x 568; on wide screens the stage takes seven of twelve columns.
 - **The story:**
   - One left-aligned 640px reading column. Charts break out to the full content width (max 1120px).
   - 20px side gutter, 48–72px between sections, separated by a 1px `rule` line rather than by cards.
@@ -215,3 +216,4 @@ Small, quiet radii: 3px for bars and badges, 6px for buttons and panels. Bars ar
 | 2026-10-03 | The page opens at today, with a Play button (replaces autoplay on load) | Scale shock with no waiting; respects reduced motion |
 | 2026-11-15 | Front door rebuilt: globe, zoom out from one question, stamped claims, three takeaways, a lookup with a list | The founder found the answer library dull and unclear; two rounds of simulated visitors agreed the page didn't say what Hum is or what to take away. Prototype approved: https://claude.ai/artifact/B4eotwba7urKfAkvHPgytx |
 | 2026-11-15 | Front door reordered: what Hum does and the lookup on the first screen, claims before the zoom, zoom cut to two screens | Round 3 of the simulated test: only 4 of 20 read the new page as a fact-checker (several read it as an alarm page), 16 struggled to find search, and 17 felt stuck in the five-screen zoom |
+| 2026-12-25 | "Three guesses" added, linked first on the front door | Before launch the founder judged the site not good enough to be proud of: it told people things and gave them nothing to do. Here their own guess is the story |

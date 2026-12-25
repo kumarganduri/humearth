@@ -24,7 +24,7 @@ const VERDICT_COLOUR: Record<Stamp, string> = { NO: '#FF6B5B', PARTLY: '#FFA630'
 /** The claim on the quiz's card. Its verdict is not shown. */
 export const QUIZ_CARD_CLAIM = 'bottle-of-water';
 
-export const CARD_PAGES = ['quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
+export const CARD_PAGES = ['guess', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
 export type CardPage = (typeof CARD_PAGES)[number];
 
 const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${esc(s)}</text>`;
@@ -32,7 +32,7 @@ const body = (x: number, y: number, size: number, s: string, fill = C.muted, wei
 const mono = (x: number, y: number, size: number, s: string, fill = C.dc) => `<text x="${x}" y="${y}" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="${size}" fill="${fill}">${esc(s)}</text>`;
 
 /** What a plain card says. */
-function words(page: Exclude<CardPage, 'quiz' | 'convert' | 'claims'>, src: AnswersSource): { headline: string[]; figure: string; caption: string } {
+function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>, src: AnswersSource): { headline: string[]; figure: string; caption: string } {
   const n = src.answers.length, sums = Object.keys(src.calcs).length;
   switch (page) {
     case 'in-brief': return { headline: ['Every answer,', 'in plain words.'], figure: `${n} answers, one page`, caption: "AI’s electricity, water and CO2, with no units to decode" };
@@ -52,6 +52,13 @@ function words(page: Exclude<CardPage, 'quiz' | 'convert' | 'claims'>, src: Answ
 
 /** One card's parts: what is drawn, and the same thing in words for people who can't see the picture. */
 function card(page: CardPage, src: AnswersSource): { art: string; alt: string } {
+  if (page === 'guess') {
+    // A phone charge as the ring, and a guess that is plainly too big or too small for no one: just the question.
+    return {
+      art: `${serif(72, 236, 74, 'How much electricity')}${serif(72, 312, 74, 'does one question use?')}${body(72, 378, 30, 'The ring is one phone charge. How big is the light?')}${mono(72, 462, 44, 'Three guesses')}<circle cx="930" cy="300" r="170" fill="none" stroke="#7D93B5" stroke-width="3"/><text x="930" y="322" text-anchor="middle" font-family="Instrument Serif" font-size="120" fill="${C.ai}">?</text>`,
+      alt: 'Three guesses: how much electricity does one ChatGPT question use? A ring the size of one phone charge, with a question mark inside.',
+    };
+  }
   if (page === 'quiz') {
     const heard = src.answers.find((a) => a.slug === QUIZ_CARD_CLAIM)!.heard!;
     const claim = wrap(heard, 36).slice(0, 3);

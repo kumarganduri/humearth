@@ -158,6 +158,12 @@
       "keys": "convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt"
     },
     {
+      "href": "/guess",
+      "q": "Three guesses: how much electricity does AI use?",
+      "sub": "Drag a circle until it looks right, then see the real size",
+      "keys": "guess guesses guessing game play drag circle size scale visual compare interactive; three guesses"
+    },
+    {
       "href": "/quiz",
       "q": "Test yourself: a quiz of ten guesses",
       "sub": "Guess, then see the answer and its sources. Send a friend the same ten",
