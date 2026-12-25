@@ -17,7 +17,7 @@ export function todaySlug(d: { deck: string[]; today?: string[] }, day: number):
 }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/center/g, 'centre').replace(/\bdatacentre/g, 'data centre'); // US spelling, and one word for two, find UK text
-const STOP = new Set('a an the is are do does did i my me of to in on for and or it its be can how what why will with by from than that this ai use uses using really much one any about there who mean meaning true false run running'.split(' '));
+const STOP = new Set('a an the is are do does did i my me of to in on for and or it its be can how what why will with by from than that this ai use uses using really much one any about there who mean meaning true false run running lot lots going go our we you your us make makes making get gets need needs take takes have has had should would could so much still actually even just like tell worse better bad good compared versus vs than all whole'.split(' '));
 const stem = (w: string) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
 const tokens = (s: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 1).map(stem);
 /** The words worth searching by. Small words go before stemming: "does" stems to "doe", which isn't one of them. */
@@ -41,6 +41,17 @@ function editDistance(a: string, b: string): number {
 
 /** Real words one letter away from a word Hum has: a different thing, not a slip. */
 const NOT_SLIPS = new Set(['colombia', 'iceland', 'indiana', 'maine']);
+
+/**
+ * For a search that found nothing: what Hum has on the words it does know ("does ai use a lot of tap water in ohio"),
+ * leaving out the ones it has nowhere. Empty when it knows none of them. The page calls these the closest, not answers.
+ */
+export function closest<T extends Findable>(q: string, items: T[]): T[] {
+  const words = [...new Set(telling(q))];
+  const hay = items.map((a) => tokens(`${a.q} ${a.cat ?? ''} ${(a.keys ?? '').split(';')[0]}`));
+  const known = words.filter((w) => hay.some((h) => h.some((t) => t === w || (w.length >= 4 && t.startsWith(w)))));
+  return known.length && known.length < words.length ? matches(known.join(' '), items) : [];
+}
 
 /**
  * For a search that found nothing: the same words with likely typing slips put right ("electrcity" -> "electricity"),

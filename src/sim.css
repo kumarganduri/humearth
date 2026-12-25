@@ -17,7 +17,7 @@
 .stack { height: 28px; display: flex; border-radius: var(--rounded-md); overflow: hidden; border: 1px solid var(--color-rule); }
 .stack span { transition: width .2s; }
 .g-india { background: #8A5A3B; } .g-china { background: #A8704A; } .g-world { background: var(--color-country); } .g-us { background: #5F7DA3; } .g-clean { background: var(--color-success); }
-.out { display: grid; gap: 14px; }
+.out, #s-out { display: grid; gap: 14px; }
 .gauge { border: 1px solid var(--color-rule); border-radius: 10px; padding: 12px 14px; }
 .gauge .k { color: var(--color-text-muted); font-size: .9rem; }
 .gauge .v { font: 600 2rem/1.15 var(--num); font-variant-numeric: tabular-nums; }

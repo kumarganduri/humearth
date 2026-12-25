@@ -64,11 +64,10 @@ test('on paper the lesson drops the site’s chrome and keeps the verdicts shut'
   await expect(page.locator('.teach-key ol')).toBeVisible();
 });
 
-test('the footer, About and search lead to both pages', async ({ page }) => {
+test('About and search lead to both pages', async ({ page }) => {
   await page.goto('/about');
-  await expect(page.locator('footer a[href="/new"]')).toBeAttached();
-  await expect(page.locator('footer a[href="/for-teachers"]')).toBeAttached();
-  await expect(page.locator('main a[href="/new"]')).toBeAttached();
+  await expect(page.locator('main a[href="/new"]').first()).toBeAttached();
+  await expect(page.locator('main a[href="/for-teachers"]').first()).toBeAttached();
   await page.goto('/');
   await page.locator('#q').fill('lesson for my class');
   await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/for-teachers');

@@ -3,6 +3,23 @@
   "launch": "2026-10-18",
   "corrections": [
     {
+      "date": "2026-12-25",
+      "slug": "flight",
+      "text": "The short answer said “one 1,000 km flight” equals about 1.5 million AI questions. The figure is for one passenger’s share of that flight, not the whole plane. The full answer always said “per passenger”; now the short one does too."
+    },
+    {
+      "date": "2026-12-25",
+      "page": "/how-we-know",
+      "pageName": "How we know",
+      "text": "The 20 December correction below said this page had been fixed. One sentence was missed: it still claimed that a weekly check downloads every page Hum quotes and confirms each quote. Many sites refuse the script. The page now says so."
+    },
+    {
+      "date": "2026-12-25",
+      "page": "/2030",
+      "pageName": "2030",
+      "text": "The page compared Hum’s sum for 2030 with the IEA’s own figure for 2024. The two are worked out differently, which made the rise look bigger than it was: 2.5 times, when the same sum for both years gives 2.3. Both years now use the same sum, and the IEA’s figure is shown beside it."
+    },
+    {
       "date": "2026-12-20",
       "page": "/about",
       "pageName": "Who makes Hum, and How we know",
@@ -6051,8 +6068,8 @@
       "heardFrom": "social media",
       "stamp": "NO",
       "result": "No, for ordinary chatting",
-      "plain": "No, for ordinary chatting. One 1,000 km flight puts out as much CO₂ as about 1.5 million short AI questions. AI video and all-day coding agents use far more.",
-      "reveal": "One 1,000 km domestic flight is roughly a million short questions.",
+      "plain": "No, for ordinary chatting. One passenger’s share of a 1,000 km flight is as much CO₂ as about 1.5 million short AI questions. AI video and all-day coding agents use far more.",
+      "reveal": "One passenger’s 1,000 km domestic flight is roughly a million short questions.",
       "answer": "No, for ordinary chatting. A 1,000 km domestic flight emits about 246 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A short question at OpenAI’s 0.34 Wh on the world-average grid is about 0.16 g of CO₂. So the flight equals about 1.5 million questions, or about 0.8 million counting the flight’s CO₂ alone. Even at the highest published figure on a coal-heavy grid, about 1.04 g a question, it’s over 100,000. AI video and all-day coding agents use far more per task.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
@@ -6065,7 +6082,7 @@
         "bigger": "world-share",
         "closer": "my-year"
       },
-      "share": "One 1,000 km domestic flight is about 0.8 to 1.5 million short AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s 0.34 Wh; world-average grid).",
+      "share": "One passenger’s 1,000 km domestic flight is about 0.8 to 1.5 million short AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s 0.34 Wh; world-average grid).",
       "cites": [
         "owid_flight",
         "owid_rf",
@@ -6435,7 +6452,7 @@
       "result": "Roughly as much as Sweden",
       "plain": "Roughly as much as Sweden uses in a year. That is about a third of what all data centres use. It is an estimate: nobody publishes a world count for AI alone.",
       "reveal": "About 129 to 184 TWh in 2025, by Hum’s sums. Sweden’s electricity demand that year was 136.6 TWh.",
-      "answer": "Nobody publishes a world total for AI alone, so this is an estimate: about 129 to 184 TWh in 2025, by Hum’s sums. The world’s data centres used about 485 TWh that year (IEA). In the US in 2024, servers built for AI used about 26.5% to 38% of data-centre electricity, from Berkeley Lab figures reported by MIT Technology Review. Hum applies that US share to the world. It may not hold everywhere, so read this as a rough size, not a measurement. Sweden’s electricity demand in 2025, 136.6 TWh, falls inside that range.",
+      "answer": "Nobody publishes a world total for AI alone, so this is an estimate: about 129 to 184 TWh in 2025, by Hum’s sums. The world’s data centres used about 485 TWh that year (IEA). In the US in 2024, servers built for AI used about 26.5% to 38% of data-centre electricity, from Berkeley Lab figures reported by MIT Technology Review. Hum applies that US share to the world. The world’s real share is probably lower, so read this as a rough size, not a measurement. Sweden’s electricity demand in 2025, 136.6 TWh, falls inside that range.",
       "world": "In 2024 that was roughly 0.4% to 0.6% of all the electricity the world used, and it is growing fast. AI-focused data centres used 50% more in 2025, and the IEA expects their use to triple by 2030.",
       "you": false,
       "rung": "ai",
@@ -6468,7 +6485,7 @@
         "ai_world_high"
       ],
       "chips": [],
-      "keys": "total world global artificial intelligence sweden country; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume"
+      "keys": "total world global artificial intelligence sweden country; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume; ai co2; ai co2 emissions; ai carbon; ai emissions; ai pollution"
     },
     {
       "slug": "can-ai-cut-emissions",
@@ -6643,7 +6660,7 @@
         "dw_nonpotable_share",
         "water_17_l"
       ],
-      "keys": "potable tap drinking drought local water supply town potable cooling"
+      "keys": "potable tap drinking drought local water supply town potable cooling; ai water; ai water use; ai water usage; ai water consumption; data center water use"
     },
     {
       "slug": "efficiency-rebound",
@@ -7158,7 +7175,7 @@
         "bigdc_hyperion_twh",
         "bigdc_hyperion_share"
       ],
-      "keys": "size big large campus gigawatt gw mw megawatt homes one facility largest biggest",
+      "keys": "size big large campus gigawatt gw mw megawatt homes one facility largest biggest; how much power does a data center use; how much electricity does a data center use; how much energy does a data center use; how much power does a data centre use; how big is a data center",
       "local": {
         "calc": "bigdc_hyperion_twh",
         "toKwh": 1000000000,

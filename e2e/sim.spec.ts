@@ -15,7 +15,7 @@ test('with JavaScript off: the starting point and the one-grid table, sliders di
 test('moving to clean power and full efficiency cuts emissions below 2024; Start again restores', async ({ page }) => {
   await page.goto('/2030');
   await expect(page.locator('#s-eff')).toBeEnabled();
-  await expect(page.locator('#s-verdict')).toHaveText("Emissions 2.5 times 2024's. Where data centres plug in matters as much as how much they use.");
+  await expect(page.locator('#s-verdict')).toHaveText("Emissions 2.29 times 2024's. Where data centres plug in matters as much as how much they use.");
   await page.locator('#s-world').fill('0');
   await page.locator('#s-clean').fill('100');
   await page.locator('#s-eff').fill('100');

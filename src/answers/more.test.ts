@@ -187,7 +187,7 @@ describe('the new pages are wired in', () => {
     expect(pages['convert.html']).toContain('src="/src/convert.ts"');
     for (const p of ['/convert', '/quiz', '/glossary', '/press']) {
       expect(sitemapXml(src)).toContain(`<loc>https://humearth.org${p}</loc>`);
-      expect(FOOTER_HTML).toContain(`href="${p}"`);
+      expect(pages['about.html']).toContain(`href="${p}"`);
       expect(searchPages([], src.glossary).some((x) => x.href === p)).toBe(true);
     }
     expect(pages['about.html']).toContain('href="/press"');

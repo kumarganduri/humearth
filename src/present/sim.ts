@@ -41,7 +41,7 @@ export const shareText = (r: SimResult) => `My 2030 for the world's data centres
 export function outputsHtml(r: SimResult, grids: SimGrid[], co2Year: number): string {
   const max = gaugeMax(r, grids);
   const saved = r.baseTWh - r.twh;
-  return `<div class="gauge"><div class="k">CO2 from data-centre electricity in 2030</div><div class="v c"><span class="derived">${formatMt(r.mtCO2)}</span> <small>million tonnes a year</small></div><div class="bar"><i style="width:${((Math.min(r.mtCO2, max) / max) * 100).toFixed(2)}%"></i><b style="left:${((r.todayMtCO2 / max) * 100).toFixed(2)}%"></b></div><div class="ref">White line: ${co2Year}, ${formatNumber(r.todayMtCO2)} million tonnes (IEA)</div></div>
+  return `<div class="gauge"><div class="k">CO2 from data-centre electricity in 2030</div><div class="v c"><span class="derived">${formatMt(r.mtCO2)}</span> <small>million tonnes a year</small></div><div class="bar"><i style="width:${((Math.min(r.mtCO2, max) / max) * 100).toFixed(2)}%"></i><b style="left:${((r.todayMtCO2 / max) * 100).toFixed(2)}%"></b></div><div class="ref">White line: ${co2Year} by the same sum, <span class="derived">${formatMt(r.todayMtCO2)}</span> million tonnes (the IEA’s own figure is ${formatNumber(r.publishedMtCO2)})</div></div>
 <div class="gauge"><div class="k">Electricity</div><div class="v e">${saved > 0 ? `<span class="derived">${formatNumber(r.twh)}</span>` : formatNumber(r.twh)} <small>TWh a year</small></div><div class="ref">${saved > 0 ? `IEA forecast ${formatNumber(r.baseTWh)}; your efficiency saves <span class="derived">${formatNumber(saved)}</span>` : 'IEA forecast for 2030'}</div></div>
 <div class="gauge"><div class="k">Water (cooling + power plants)</div><div class="v w"><span class="derived">${formatNumber(r.waterBillionLitres[1])}</span> <small>billion litres</small></div><div class="ref">range <span class="derived">${formatNumber(r.waterBillionLitres[0])}</span> to <span class="derived">${formatNumber(r.waterBillionLitres[2])}</span></div></div>`;
 }
@@ -68,7 +68,7 @@ export function simPageHtml(c: Constants, s: SeriesFile, gridList: Grid[]): stri
     .join('');
   return `<section class="sim-head" aria-labelledby="s-h">
   <h1 id="s-h">It's 2030. You decide where the world's data centres get their power.</h1>
-  <p class="lede">The IEA expects data centres to need about ${formatNumber(r.baseTWh)} TWh in 2030. In ${co2Year} their electricity put out about ${formatNumber(r.todayMtCO2)} million tonnes of CO2. Mix the grids they plug into, and choose how efficient AI gets.</p>
+  <p class="lede">The IEA expects data centres to need about ${formatNumber(r.baseTWh)} TWh in 2030. In ${co2Year} their electricity put out about ${formatNumber(r.publishedMtCO2)} million tonnes of CO2, by its estimate. Mix the grids they plug into, and choose how efficient AI gets.</p>
 </section>
 <div class="sim">
   <form class="mix" id="mix" aria-labelledby="mix-h">
@@ -88,6 +88,6 @@ export function simPageHtml(c: Constants, s: SeriesFile, gridList: Grid[]): stri
   <h2 id="e-h">One grid at a time</h2>
   <p>If all of 2030's ${formatNumber(r.baseTWh)} TWh came from one kind of grid, with no extra efficiency:</p>
   <div class="table-scroll"><table class="each"><thead><tr><th scope="col">Grid</th><th scope="col">g CO2 per kWh</th><th scope="col">Million tonnes CO2</th></tr></thead><tbody>${each}</tbody></table></div>
-  <p class="src">Grid intensities are 2024 figures (Ember; clean-power deals: Google's market-based figure), so real 2030 grids will be somewhat cleaner. Efficiency at 100% is the IEA's High Efficiency case: about <span class="derived">${pct(r.efficiencyCut)}</span> less electricity than its base case (from its 2035 figures, ${formatNumber(c.values.dcHighEfficiency2035TWh.mid)} vs ${formatNumber(s.metrics.electricity.years.find((y) => y.year === 2035)!.mid.value!)} TWh). Water uses the middle litres per kWh. Dotted numbers are calculated. <a href="/how-we-know#grids">How we know</a></p>
+  <p class="src">Grid intensities are 2024 figures (Ember; clean-power deals: Google's market-based figure), so real 2030 grids should be cleaner and the totals lower: the IEA’s own path from ${co2Year} to 2035 passes about <span class="derived">${formatMt(s.metrics.co2.years.find((y) => y.year === 2030)!.mid.value!)}</span> million tonnes in 2030 (Hum’s sum between its two figures). To compare like with like, both years here use the same sum. Efficiency at 100% is the IEA's High Efficiency case: about <span class="derived">${pct(r.efficiencyCut)}</span> less electricity than its base case (from its 2035 figures, ${formatNumber(c.values.dcHighEfficiency2035TWh.mid)} vs ${formatNumber(s.metrics.electricity.years.find((y) => y.year === 2035)!.mid.value!)} TWh). Water uses the middle litres per kWh. Dotted numbers are calculated. <a href="/how-we-know#grids">How we know</a></p>
 </section>`;
 }

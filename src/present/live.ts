@@ -98,6 +98,7 @@ export function livePageHtml(c: Constants, s: SeriesFile, hubs: Hub[]): string {
   </div>
   <div class="counts">${counter('e', 'Electricity')}${counter('c', 'CO2')}</div>
 </div>
+<p class="col muted js-only">These count at the middle estimate. The real total could be far lower or higher, water most of all: <a href="#ps-h">the range, every second</a>.</p>
 <section class="col grid-now js-only" aria-labelledby="gn-h">
   <h2 id="gn-h">Right now on the grid</h2>
   <p>The same electricity can be clean or dirty depending on where and when it's made. The latest figures from two of the biggest data-centre hubs, in grams of CO2 per kWh generated:</p>

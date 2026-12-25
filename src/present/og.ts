@@ -202,7 +202,7 @@ export function personalCardSvg(mt: number, d: OgData): string {
 <rect x="${x0}" y="${y}" width="${w}" height="18" rx="9" fill="${C.other}"/>
 <rect x="${x0}" y="${y}" width="${fill.toFixed(1)}" height="18" rx="9" fill="${C.co2}"/>
 <rect x="${(line - 1.5).toFixed(1)}" y="${y - 10}" width="3" height="38" fill="${C.text}"/>
-<text x="${line.toFixed(1)}" y="${y + 62}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-size="22" fill="${C.muted}">${year}: ${esc(formatNumber(today))}</text>
+<text x="${line.toFixed(1)}" y="${y + 62}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-size="22" fill="${C.muted}">${year}: ${esc(formatMt(today))}</text>
 <text x="72" y="584" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="22" fill="${C.muted}">humearth.org/2030: choose the grids, see the CO2</text>
 </svg>`;
 }

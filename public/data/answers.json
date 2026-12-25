@@ -1,5 +1,5 @@
 {
-  "contentHash": "c591a81b2cdb0135",
+  "contentHash": "8bcd899cd524a584",
   "builtAt": "2026-12-25",
   "launch": "2026-10-18",
   "deck": [
@@ -603,10 +603,10 @@
       "heardFrom": "social media",
       "stamp": "NO",
       "result": "No, for ordinary chatting",
-      "reveal": "One 1,000 km domestic flight is roughly a million short questions.",
+      "reveal": "One passenger’s 1,000 km domestic flight is roughly a million short questions.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
-      "share": "One 1,000 km domestic flight is about 0.8 to 1.5 million short AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s 0.34 Wh; world-average grid)."
+      "share": "One passenger’s 1,000 km domestic flight is about 0.8 to 1.5 million short AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s 0.34 Wh; world-average grid)."
     },
     {
       "slug": "reasoning",
@@ -738,7 +738,7 @@
       "slug": "ai-total",
       "q": "How much electricity does AI use?",
       "cat": "The world’s total",
-      "keys": "total world global artificial intelligence sweden country; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume",
+      "keys": "total world global artificial intelligence sweden country; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume; ai co2; ai co2 emissions; ai carbon; ai emissions; ai pollution",
       "type": "how-much",
       "guess": {
         "prompt": "All the world’s AI together uses about as much electricity in a year as…",
@@ -797,7 +797,7 @@
       "slug": "drinking-water",
       "q": "Do data centres use drinking water?",
       "cat": "Water",
-      "keys": "potable tap drinking drought local water supply town potable cooling",
+      "keys": "potable tap drinking drought local water supply town potable cooling; ai water; ai water use; ai water usage; ai water consumption; data center water use",
       "type": "claim",
       "heard": "“Data centres use drinking water.”",
       "heardFrom": "news coverage and planning debates",
@@ -1029,7 +1029,7 @@
       "slug": "big-data-centre",
       "q": "How much electricity does one big AI data centre use, compared with homes?",
       "cat": "Comparisons and myths",
-      "keys": "size big large campus gigawatt gw mw megawatt homes one facility largest biggest",
+      "keys": "size big large campus gigawatt gw mw megawatt homes one facility largest biggest; how much power does a data center use; how much electricity does a data center use; how much energy does a data center use; how much power does a data centre use; how big is a data center",
       "type": "how-much",
       "guess": {
         "prompt": "Meta says its Louisiana AI campus will have 5 gigawatts of compute capacity. Running flat out, that’s the electricity of about how many average US homes?",

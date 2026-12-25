@@ -39,7 +39,7 @@ export function guessRounds(d: GuessData): Round[] {
       key: 'one', anchor: d.phone, anchorName: 'one full phone charge',
       realName: 'one question', truth: d.question.mid, low: d.question.low, high: d.question.high, min: d.phone / 1000, max: d.phone * 1000,
       ask: 'How much electricity does one ChatGPT question use?',
-      hint: 'The ring is one full phone charge. Make the light as big as one question.',
+      hint: 'The ring is one full phone charge. Make the light as big as one question: twice the area is twice the electricity.',
       title: `About ${sig((d.question.mid / d.phone) * 100, 1)}% of a phone charge.`,
       body: `OpenAI says an average question uses ${d.question.mid} Wh. Published figures for a short question run from ${d.question.low} to ${d.question.high} Wh.`,
       href: '/q/one-question', link: 'Where that comes from',
@@ -105,6 +105,10 @@ export function ending(rounds: Round[], guesses: number[]): string {
   return 'You know today. 2030 is the surprise.';
 }
 
+/** The same line in the first person, for the picture people post: "I blamed myself too much…". */
+export const endingMine = (rounds: Round[], guesses: number[]): string =>
+  ending(rounds, guesses).replace('You blamed yourself', 'I blamed myself').replace('You see', 'I see').replace('You know', 'I know').replace('you thought', 'I thought');
+
 const SHORT: Record<RoundKey, string> = { one: 'One question', all: 'Every data centre', next: 'In 2030' };
 export const roundShort = (k: RoundKey) => SHORT[k];
 /** Says how far off, never what the answers are, so it spoils nothing. */
@@ -115,6 +119,8 @@ export function guessShare(rounds: Round[], guesses: number[]): string {
 /* ---------- the drawing ---------- */
 
 export const VIEW = 360, CENTRE = VIEW / 2, R_MAX = 140;
+/** Taller than wide: two lines of words fit under a full disc. */
+export const VIEW_H = 384;
 /** A circle's radius when `biggest` fills the stage: area is electricity. */
 export const radius = (wh: number, biggest: number) => R_MAX * Math.sqrt(wh / biggest);
 /** The slider is a power scale: each step multiplies, so tiny and huge are equally easy to reach. */
@@ -132,8 +138,9 @@ export function guessBody(rounds: Round[]): string {
   <p class="g-at num js-only" id="g-at">1 of ${rounds.length}</p>
   <h1 id="g-ask" tabindex="-1">${esc(r.ask)}</h1>
   <p class="g-hint" id="g-hint">${esc(r.hint)}</p>
+  <p class="g-friend js-only" id="g-friend" hidden>A friend sent you this. Their guesses are waiting at the end, next to yours.</p>
 </div>
-<div class="g-stage js-only" id="g-stage"><svg viewBox="0 0 ${VIEW} ${VIEW}" id="g-svg" aria-hidden="true" focusable="false"><circle id="g-truth" cx="${CENTRE}" cy="${CENTRE}" r="0"/><circle id="g-mine" cx="${CENTRE}" cy="${CENTRE}" r="${R_MAX / 2}"/><circle id="g-ring" cx="${CENTRE}" cy="${CENTRE}" r="${R_MAX}"/><g id="g-labels"></g></svg></div>
+<div class="g-stage js-only" id="g-stage"><svg viewBox="0 0 ${VIEW} ${VIEW_H}" id="g-svg" aria-hidden="true" focusable="false"><circle id="g-truth" cx="${CENTRE}" cy="${CENTRE}" r="0"/><circle id="g-mine" cx="${CENTRE}" cy="${CENTRE}" r="${R_MAX / 2}"/><circle id="g-ring" cx="${CENTRE}" cy="${CENTRE}" r="${R_MAX}"/><g id="g-labels"></g></svg></div>
 <div class="g-do js-only" id="g-do">
   <p class="g-now" id="g-now">Drag the light</p>
   <input type="range" id="g-size" min="0" max="${STEPS}" step="1" value="${toStep(r, waiting(r))}" aria-labelledby="g-ask" aria-describedby="g-hint" />
@@ -153,16 +160,25 @@ export function afterHtml(r: Round, wh: number, last: boolean): string {
   return `<h2 id="g-title" tabindex="-1">${esc(r.title)}</h2><p class="g-said">${esc(said)}</p><p class="g-body">${esc(r.body)} <a href="${r.href}">${esc(r.link)}</a></p><p><button type="button" class="btn solid" id="g-next">${last ? 'See how you did' : 'Next'}</button></p>`;
 }
 
-export function endHtml(rounds: Round[], guesses: number[]): string {
+export function endHtml(rounds: Round[], guesses: number[], friend?: number[] | null): string {
   const rows = rounds.map((r, i) => {
     const { miss } = judge(r, guesses[i]!);
-    return `<li><span class="w">${esc(SHORT[r.key])}</span><span class="m num ${miss}">${esc(missWords(r, guesses[i]!))}</span><span class="t">${esc(r.title)}</span></li>`;
+    return `<li><span class="w">${esc(SHORT[r.key])}</span><span class="m num ${miss}">${esc(missWords(r, guesses[i]!))}</span><span class="t">${esc(r.title)}</span>${friend ? `<span class="f">Your friend: ${esc(missWords(r, friend[i]!))}</span>` : ''}</li>`;
   }).join('');
   return `<h2 id="g-done" tabindex="-1">${esc(ending(rounds, guesses))}</h2>
 <ol class="g-score">${rows}</ol>
 <p class="g-moral">Your own question is tiny. All of them together are a country, and it’s growing. Both are true.</p>
-<div class="share" data-share-text="${esc(guessShare(rounds, guesses))}" data-share-url="${SITE}${GUESS_PATH}"><button type="button" class="btn solid">Challenge a friend</button><button type="button" class="btn" id="g-save">Save as a picture</button><span class="share-done" aria-live="polite"></span></div>
+<div class="share" data-share-text="${esc(guessShare(rounds, guesses))}" data-share-url="${SITE}${GUESS_PATH}${guessHash(rounds, guesses)}"><button type="button" class="btn solid">Challenge a friend</button><button type="button" class="btn" id="g-save">Save as a picture</button><span class="share-done" aria-live="polite"></span></div>
 <p class="more-links"><a href="/">Look up something you’ve heard</a><a href="/claims">True or false?</a><button type="button" class="linkish" id="g-again">Guess again</button></p>`;
+}
+
+/** The three guesses as slider steps, after the #, so a friend sees how they compare: "/guess#vs=390.260.200". Never sent to a server. */
+export const guessHash = (rounds: Round[], guesses: number[]) => `#vs=${rounds.map((r, i) => toStep(r, guesses[i]!)).join('.')}`;
+export function friendFromHash(hash: string, rounds: Round[]): number[] | null {
+  const m = /^#vs=(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(hash);
+  if (!m) return null;
+  const s = m.slice(1).map(Number);
+  return s.every((x) => x <= STEPS) ? s.map((x, i) => fromStep(rounds[i]!, x)) : null;
 }
 
 /** Everything the page needs, from the files the site already loads. */

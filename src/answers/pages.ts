@@ -26,7 +26,16 @@ export function navHtml(current?: string): string {
   return `<header class="nav"><a class="wordmark" href="/" aria-label="Hum home">Hum</a><nav aria-label="Main" class="nav-links">${links}</nav></header>`;
 }
 
-export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/topics">All topics</a><a href="/how-we-know">How we know</a><a href="/sources">Source check</a><a href="/new">What’s new</a><a href="/about">Who makes Hum</a><span class="foot-tools">More: <a href="/claims">Claims, checked</a> · <a href="/in-brief">In brief</a> · <a href="/for-teachers">For teachers</a> · <a href="/press">For journalists</a> · <a href="/glossary">Glossary</a> · <a href="/open-data">Open data</a> · <a href="/corrections">Corrections</a></span><span class="foot-tools">Tools: <a href="/guess">Three guesses</a> · <a href="/read">Read a story</a> · <a href="/your-ai-year">Your year of AI</a> · <a href="/convert">Converter</a> · <a href="/quiz">Quiz</a> · <a href="/question">One question</a> · <a href="/live">Live</a> · <a href="/2030">2030</a> · <a href="/daily">Daily</a> · <a href="/earth">The Earth</a></span></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
+export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/guess">Three guesses</a><a href="/read">Read a story with Hum</a><a href="/claims">Claims, checked</a><a href="/topics">All topics</a><a href="/how-we-know">How we know</a><a href="/about">Who makes Hum</a><a href="/about#everything">Everything on Hum</a></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
+
+/** Everything else, once, on /about: what it is in a line, so nobody has to guess from a name. */
+export const EVERYTHING: [heading: string, links: [href: string, name: string, what: string][]][] = [
+  ['Try it', [['/guess', 'Three guesses', 'Drag a circle, then see the real size'], ['/read', 'Read a story with Hum', 'Paste a news story and get notes beside it'], ['/quiz', 'True or false?', 'Ten guesses, and a link that deals a friend the same ten'], ['/your-ai-year', 'Your year of AI', 'Your own use, added up'], ['/convert', 'Converter', 'What does 1 GW mean?'], ['/today', 'Today', 'One question a day']]],
+  ['Look it up', [['/topics', 'All topics', 'Every answer, by topic'], ['/claims', 'Claims, checked', 'Every verdict in one list'], ['/in-brief', 'In brief', 'Every answer in a line or two'], ['/near-a-data-centre', 'Living near a data centre', 'Noise, water, bills, jobs'], ['/glossary', 'Glossary', 'The words and units'], ['/new', 'What’s new', 'The latest answers, and a feed']]],
+  ['See it', [['/earth', 'The Earth', 'Data centres next to countries'], ['/live', 'Live', 'What AI uses while you watch'], ['/question', 'One question', 'Follow it from your phone and back'], ['/2030', '2030', 'Choose the power, see the CO₂'], ['/daily', 'More or less?', 'A daily pair to compare']]],
+  ['Check Hum', [['/how-we-know', 'How we know', 'The method and every source'], ['/sources', 'Source check', 'What a weekly script found, and couldn’t read'], ['/sums', 'Hum’s sums', 'Every sum, to retype'], ['/corrections', 'Corrections', 'What Hum got wrong and fixed']]],
+  ['Use it', [['/for-teachers', 'For teachers', 'A lesson to print'], ['/press', 'For journalists', 'Key figures and how to quote them'], ['/open-data', 'Open data', 'Everything as files']]],
+];
 
 const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-latin-400-normal', 'atkinson-hyperlegible-next-latin-700-normal', 'atkinson-hyperlegible-mono-latin-600-normal']
   .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`).join('\n    ');
@@ -281,6 +290,8 @@ ${kindsHtml(src)}
 <p>Please say so. <a href="${REPO}/issues/new" rel="noopener noreferrer">Report an error on GitHub</a>, with the page and what looks wrong. Corrections are made in the open: <a href="/corrections">the list of corrections</a>.</p>
 <h2>Open source</h2>
 <p>The code, the data and every quote are public: <a href="${REPO}" rel="noopener noreferrer">github.com/kumarganduri/humearth</a>. To download the answers and the quotes as files, see <a href="/open-data">Use Hum’s data</a>. Writing about this? <a href="/press">For journalists</a>.</p>
+<h2 id="everything">Everything on Hum</h2>
+${EVERYTHING.map(([h, l]) => `<h3>${esc(h)}</h3><ul class="plain all-links">${l.map(([href, name, what]) => `<li><a href="${href}">${esc(name)}</a> <span class="muted">${esc(what)}</span></li>`).join('')}</ul>`).join('\n')}
 </article>`;
 }
 

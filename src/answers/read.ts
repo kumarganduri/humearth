@@ -22,14 +22,14 @@ export const READ_MAX = 40_000;
 const AI = /\bA\.?I\.?\b|artificial intelligence|chat ?gpt|chatbots?|generative|language models?|\bLLMs?\b|openai|gemini|copilot/i;
 const DC = /data[ -]?cent(?:er|re)s?|server farms?|hyperscal/i;
 const EITHER = /data[ -]?cent|\bA\.?I\b/i;
-/** What the story is about: these may be anywhere in the paragraph. */
+/** What the story is about: these may be anywhere in it. */
 const ABOUT = new Set([AI, DC, EITHER]);
 const POWERISH = /electric|energy|power|watt/i;
 const PCT = /\d(?:\.\d+)?\s?(?:%|percent|per cent)/i;
 const TECH = /\b(?:google|microsoft|meta|amazon|big tech|tech (?:giants?|companies|firms))\b/i;
 
 /** In order of how surely each is meant; a sentence gets two at most. Each is tested against the claim as people say it.
- *  What it is about may come from anywhere in the paragraph ("The data centre is huge. It will bring jobs."); the rest must be in the sentence. */
+ *  What the story is about may be said anywhere in it ("The data centre is huge." … "It will bring jobs."); the rest must be in the sentence. */
 export const RULES: [slug: string, ...all: RegExp[]][] = [
   ['please-thank-you', /\bplease\b/i, /\bthank(?:s| you)\b/i, /million|cost|energy|electric|water|power/i],
   ['delete-emails', /\b(?:delet|clear)\w*/i, /\b(?:e-?mails?|photos?|pictures?|inbox)\b/i, /water|energy|electric|data/i],
@@ -43,12 +43,13 @@ export const RULES: [slug: string, ...all: RegExp[]][] = [
   ['blackouts', EITHER, /\b(?:blackouts?|brownouts?|power (?:cuts?|outages?)|outages|load[ -]shed\w*|grid (?:failures?|collapse))\b/i],
   ['bills', EITHER, /\b(?:(?:electric(?:ity)?|power|energy|utility|household) (?:bills?|rates?|prices?|costs?)|ratepayers?)\b/i, /rais|ris|high|increas|push|driv|surg|soar|jump|pay|climb|up\b/i],
   ['renewable-claims', TECH, /100 ?(?:%|percent|per cent)|entirely|matched/i, /renewable|clean (?:energy|power)|green (?:energy|power)/i],
+  ['renewable-claims', EITHER, /100 ?(?:%|percent|per cent)|entirely|matched/i, /renewable|clean (?:energy|power)|green (?:energy|power)/i],
   ['big-tech-emissions', TECH, /emissions|carbon footprint/i, /ris|rose|increas|grow|grew|jump|climb|surg|higher|\bup\b/i],
   ['heat-reuse', DC, /waste heat|district heat|heat(?:ing)? (?:homes|houses|reuse)|\bheat\b.{0,60}\b(?:homes|houses)\b|warm(?:ing)? (?:\w+ )?(?:homes|houses)/i],
   ['can-ai-cut-emissions', AI, /\b(?:cut|reduc|lower|offset|sav)\w*/i, /emissions|carbon/i, /more\b.{0,40}\bthan|outweigh|offset|\bnet\b/i],
   ['data-centre-noise', DC, /\b(?:noise|noisy|hum|humming|loud|decibels?)\b/i],
   ['drinking-water', DC, /\b(?:drinking|potable|tap|municipal|fresh|gallons|lit(?:er|re)s)\b/i, /\bwater\b/i],
-  ['jobs', DC, /\bjobs?\b(?! (?:Act|Bill)\b)/i],
+  ['jobs', DC, /\bjobs?\b(?! (?:Act|Bill)\b)/i, /creat|bring|permanent|construction|full[- ]time|promis|hundreds|thousands|local|hire|\d/i],
   ['reasoning', /\b(?:reasoning|thinking) (?:models?|modes?)\b|deep research/i, POWERISH],
   ['pictures-and-video', AI, /\b(?:images?|pictures?|videos?)\b/i, /generat|creat|mak(?:e|ing)/i, POWERISH],
   ['training-vs-using', /\btrain(?:ing|ed)?\b/i, /\bmodels?\b|\bGPT\b|\bAI\b/, POWERISH],
@@ -119,14 +120,14 @@ export function sizeWords(wh: number, power: boolean, ladder: Rung[], home?: Loc
 }
 
 /** Everything Hum has to say about one paragraph, in reading order. `seen` spans the article: one note a claim, one a word. */
-function readParagraph(p: string, d: ReadData, seen: Set<string>, home?: LocalHome | null): Omit<Note, 'n'>[] {
+function readParagraph(p: string, story: string, d: ReadData, seen: Set<string>, home?: LocalHome | null): Omit<Note, 'n'>[] {
   const out: Omit<Note, 'n'>[] = [];
   const by = new Map(d.answers.map((a) => [a.slug, a]));
   // Sentences: a full stop inside "U.S." or "1.2" doesn't end one.
   for (const m of p.matchAll(/(?:[^.!?]|[.](?=\d)|(?<=\b[A-Z])[.](?=[A-Z ]))+[.!?]*["”’)]*/g)) {
     const s = m[0], at = m.index + (s.length - s.trimStart().length), text = s.trim();
     if (text.length < 12 || text.length > 700) continue; // a "sentence" this long is a page's menus, not prose
-    const found = RULES.filter(([slug, ...all]) => by.has(slug) && all.every((re) => re.test(ABOUT.has(re) ? p : text))).slice(0, 2);
+    const found = RULES.filter(([slug, ...all]) => by.has(slug) && all.every((re) => re.test(ABOUT.has(re) ? story : text))).slice(0, 2);
     for (const [slug] of found) {
       if (seen.has(slug)) continue;
       seen.add(slug);
@@ -166,7 +167,7 @@ export function read(input: string, d: ReadData, home?: LocalHome | null): Readi
   const seen = new Set<string>(), count: Record<Kind, number> = { claim: 0, size: 0, slip: 0, word: 0 };
   let n = 0;
   const paragraphs = text.split(/\n+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean).map((p) => {
-    const notes = readParagraph(p, d, seen, home).map((x) => ({ ...x, n: ++n }));
+    const notes = readParagraph(p, text, d, seen, home).map((x) => ({ ...x, n: ++n }));
     for (const x of notes) count[x.kind]++;
     return { text: p, notes };
   });
@@ -216,7 +217,7 @@ export function noteHtml(x: Note, d: ReadData): string {
 export function readingHtml(r: Reading, d: ReadData): string {
   const by = new Map(d.answers.map((a) => [a.slug, a]));
   return `<h2 id="rd-sum" tabindex="-1">${esc(summary(r))}</h2>
-<p class="rd-care muted">Hum matches words, it doesn’t judge the article. A sentence with no note is one Hum hasn’t checked.</p>
+<p class="rd-care muted">Hum matches words, it doesn’t judge the article. No note means Hum found no match, not that a sentence is right.</p>
 <div class="rd-text">${r.paragraphs.map((p) => `<div class="rd-row"><p class="rd-p">${markedHtml(p.text, p.notes)}</p>${p.notes.length ? `<ol class="rd-notes">${p.notes.map((x) => noteHtml(x, d)).join('')}</ol>` : ''}</div>`).join('')}</div>
 ${r.places.length ? `<h2 class="rd-h">Places in this story</h2><ul class="rows">${r.places.map((s) => `<li><a href="/q/${s}"><span>${esc(by.get(s)!.q)}</span><span></span><span class="sub">${esc(by.get(s)!.plain)}</span></a></li>`).join('')}</ul>` : ''}
 <p class="rd-do"><button type="button" class="btn" id="rd-copy">Copy Hum’s notes</button><button type="button" class="btn" id="rd-again">Read another</button><span class="muted" id="rd-done" aria-live="polite"></span></p>`;

@@ -14,8 +14,8 @@ const grids = simGrids(gl, c);
 const at = (mix: Record<string, number>, efficiency = 0) => simulate2030(s, c, grids, { mix, efficiency });
 
 describe('verdicts come from the numbers', () => {
-  it('starting point (world-average grid): about 2.5 times 2024\'s emissions; both comparisons use 2024', () => {
-    expect(verdict(at(START.mix), s)).toBe("Emissions 2.5 times 2024's. Where data centres plug in matters as much as how much they use.");
+  it('starting point (world-average grid): emissions rise exactly as much as electricity, because both years use the same sum', () => {
+    expect(verdict(at(START.mix), s)).toBe("Emissions 2.29 times 2024's. Where data centres plug in matters as much as how much they use.");
   });
   it('clean deals + full efficiency: a cut, with more electricity than today', () => {
     expect(verdict(at({ clean: 1 }, 1), s)).toMatch(/^You cut emissions to \d+% of 2024's, while data centres use 1\.\d+ times their 2024 electricity\.$/);

@@ -26,10 +26,8 @@ test('Corrections: what counts, the list, and how to report a mistake', async ({
   await page.locator('.corrections li a').first().click();
   await expect(page.locator('h1')).toBeVisible();
   await page.goto('/about');
-  await expect(page.locator('main a[href="/corrections"]')).toBeAttached();
-  await expect(page.locator('main a[href="/open-data"]')).toBeAttached();
-  await expect(page.locator('footer a[href="/corrections"]')).toBeAttached();
-  await expect(page.locator('footer a[href="/open-data"]')).toBeAttached();
+  await expect(page.locator('main a[href="/corrections"]').first()).toBeAttached();
+  await expect(page.locator('main a[href="/open-data"]').first()).toBeAttached();
 });
 
 test('a search can be sent as a link: it opens with the results, and the address follows what is typed', async ({ page }) => {

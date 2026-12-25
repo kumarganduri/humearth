@@ -28,6 +28,11 @@ describe('reading a story: claims', () => {
     ];
     for (const [t, slug] of said) expect(claims(t), t).toContain(slug);
   });
+  it('remembers what the story is about, paragraphs later', () => {
+    const t = 'A company plans a 300 MW data center outside Millbrook.\n\nOpponents fear their electricity bills will rise. The site would use 1.2 million gallons of water a day.\n\nThe developer says it will run on 100% renewable energy and bring 150 permanent jobs.\n\nThe basketball team won on Friday. Volunteers baked cookies.';
+    const r = read(t, d);
+    expect(r.paragraphs.map((p) => p.notes.filter((n) => n.kind === 'claim').map((n) => n.slug))).toEqual([[], ['bills', 'drinking-water'], ['renewable-claims', 'jobs'], []]);
+  });
   it('says nothing about sentences it has no business with', () => {
     for (const t of [
       'The council approved its budget on Tuesday. Jobs in retail fell by 200, and the mayor thanked staff.',

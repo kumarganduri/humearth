@@ -31,12 +31,21 @@ test('Three guesses: the real circle is hidden until you lock yours in, then the
   await page.locator('#g-next').click();
   await expect(page.locator('#g-done')).toHaveText('You blamed yourself too much, and the whole too little.');
   await expect(page.locator('.g-score li')).toHaveCount(3);
-  await expect(page.locator('#g-end .share')).toHaveAttribute('data-share-url', 'https://humearth.org/guess');
+  await expect(page.locator('#g-end .share')).toHaveAttribute('data-share-url', /^https:\/\/humearth\.org\/guess#vs=\d+\.\d+\.\d+$/);
   const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#g-save').click()]);
   expect(file.suggestedFilename()).toBe('hum-three-guesses.png');
   await page.locator('#g-again').click();
   await expect(page.locator('#g-at')).toHaveText('1 of 3');
   await expect(page.locator('#g-lock')).toBeDisabled();
+});
+
+test('a friend’s link: their guesses wait at the end, next to yours', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/guess#vs=390.260.200');
+  await expect(page.locator('#g-friend')).toBeVisible();
+  for (const v of [200, 300, 400]) { await set(page, v); await page.locator('#g-lock').click(); await page.locator('#g-next').click(); }
+  await expect(page.locator('.g-score .f')).toHaveCount(3);
+  await expect(page.locator('.g-score .f').first()).toContainText('Your friend: ');
 });
 
 test('the light can be dragged, and the keyboard moves it too', async ({ page }) => {

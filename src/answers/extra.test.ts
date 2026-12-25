@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { briefBody, checkedClaims, claimsBody, claimsLd, dataLd, glossaryLd, kindsHtml, otherSums, sumCheck, SUMS_CSV_HEAD, sumsBody, sumsCsv, VERDICT_ORDER } from './extra';
-import { answerPages, answersFile, FOOTER_HTML, homeBody, REPO, searchPages, sitemapXml } from './pages';
-import { matches, withoutSlips, QUIZ_SIZE, quizFromHash, quizHash, quizPick, quizPool, quizSeedFromHash, wordsFromPath } from './pure';
+import { answerPages, answersFile, EVERYTHING, FOOTER_HTML, homeBody, REPO, searchPages, sitemapXml } from './pages';
+import { closest, matches, withoutSlips, QUIZ_SIZE, quizFromHash, quizHash, quizPick, quizPool, quizSeedFromHash, wordsFromPath } from './pure';
 import { quizBody, quizEndHtml, quizShareText } from './more';
 import { answerPage, datesLine, wordsLine } from './render';
 import { evaluate } from './schema';
@@ -106,12 +106,19 @@ describe('the pages are wired in', () => {
       expect(sitemapXml(src)).toContain(`<loc>https://humearth.org${p}</loc>`);
       expect(searchPages([], src.glossary).some((x) => x.href === p)).toBe(true);
     }
-    for (const p of ['/claims', '/in-brief']) expect(FOOTER_HTML).toContain(`href="${p}"`);
+    for (const p of ['/claims', '/in-brief']) expect(pages['about.html']).toContain(`href="${p}"`);
     expect(pages['about.html']).toContain('href="/sums"');
     expect(pages['about.html']).toContain('href="/in-brief"');
     expect(homeBody(src)).toContain(`<a href="/claims">All ${checkedClaims(src).length} checked claims</a>`);
     expect(pages['claims.html']).toContain('"@type":"ItemList"');
     expect(pages['glossary.html']).toContain('"@type":"DefinedTermSet"');
+  });
+  it('the footer stays short, and /about lists every page there is, once', () => {
+    expect((FOOTER_HTML.match(/<a /g) ?? []).length).toBeLessThanOrEqual(8);
+    const listed = EVERYTHING.flatMap(([, l]) => l.map(([href]) => href));
+    expect(new Set(listed).size).toBe(listed.length);
+    const own = [...sitemapXml(src).matchAll(/humearth\.org(\/[^<]*)</g)].map((m) => m[1]!).filter((u) => u !== '/' && u !== '/about' && !/^\/(q|topics)\//.test(u));
+    expect([...listed].sort()).toEqual(own.sort());
   });
   it('no link goes through a redirect: page addresses never end in .html', () => {
     for (const [f, html] of Object.entries(pages)) expect(html.match(/href="\/[^"]*\.html[^"]*"/g) ?? [], f).toEqual([]);
@@ -135,7 +142,7 @@ describe('the pages are wired in', () => {
     expect(top('check the maths')).toBe('/sums');
     expect(top('summary')).toBe('/in-brief');
     expect(top('bottle of water')).toBe('bottle-of-water');
-    expect(top('is it true that AI uses water')).toBe('bottle-of-water'); // “true” is not a word to search by
+    expect(top('is it true that AI uses water')).toBe('drinking-water'); // “true” is not a word to search by
     expect(top('true or false')).toBe('/claims');
   });
 });
@@ -235,6 +242,24 @@ describe('searching the way people type', () => {
     const items = [...live.answers, ...live.pages];
     const swapped = [...countries, ...states].filter((p) => !matches(p, items).length).map((p) => [p, withoutSlips(p, items)] as const).filter(([, to]) => to);
     expect(swapped).toEqual([]);
+  });
+});
+
+describe('natural questions, from a first-time visitor who found nothing', () => {
+  const live = JSON.parse(readFileSync('public/data/answers.json', 'utf8')) as { answers: Findable[]; pages: Findable[] };
+  const items = [...live.answers, ...live.pages], first = (q: string) => { const m = matches(q, items)[0]; return m ? (m.slug ?? m.href) : null; };
+  it('land on the answer that covers them', () => {
+    const want: Record<string, string> = {
+      'does ai use a lot of water': 'drinking-water', 'is my data center going to use all our water': 'drinking-water', 'how much co2 does ai make': 'ai-total', 'how much power does a data center use': 'big-data-centre',
+      'will ai raise my electric bill': 'bills', 'is chatgpt killing the planet': 'should-i-stop', 'why are data centers so loud': 'data-centre-noise', 'does ai use more energy than google': 'google-search',
+      'is ai worse than flying': 'flight', 'do data centers create jobs': 'jobs', 'why does ai need so much power': 'ai-total', 'should kids use chatgpt': 'homework',
+    };
+    for (const [q, slug] of Object.entries(want)) expect(first(q), q).toBe(slug);
+  });
+  it('a near miss gets the closest Hum has; something else entirely gets nothing', () => {
+    expect(matches('tap water in reykjavik saunas', items)).toEqual([]);
+    expect(closest('tap water in reykjavik saunas', items).map((m) => m.slug)).toContain('drinking-water');
+    for (const q of ['vegan burger', 'iceland', 'property values']) expect(closest(q, items), q).toEqual([]);
   });
 });
 

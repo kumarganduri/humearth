@@ -7,7 +7,7 @@ import './answers.css';
 import './guess.css';
 import { bindShares } from './answers/share';
 import { wrapEven } from './answers/og';
-import { afterHtml, CENTRE, endHtml, ending, fromStep, guessWords, missWords, radius, realLabel, ringLabel, roundShort, STEPS, toStep, VIEW, waiting, type Round } from './answers/guess';
+import { afterHtml, CENTRE, endHtml, endingMine, friendFromHash, fromStep, guessWords, missWords, radius, realLabel, ringLabel, roundShort, STEPS, toStep, VIEW, VIEW_H, waiting, type Round } from './answers/guess';
 
 const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T | null;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,6 +20,9 @@ function start() {
   if (!json || !root || !stage || !size || !lock || !mine || !ring || !real || !labels || !now || !doing || !after || !end) return;
   const rounds = JSON.parse(json) as Round[];
   const guesses: number[] = [];
+  const friend = friendFromHash(location.hash, rounds);
+  const fromFriend = $('g-friend');
+  if (friend && fromFriend) fromFriend.hidden = false;
   let at = 0, wh = waiting(rounds[0]!), moved = false, locked = false, frame = 0;
   const r = () => rounds[at]!;
 
@@ -31,7 +34,7 @@ function start() {
   const label = (text: string, rad: number, cls: string, side: 1 | -1) => {
     const tiny = rad < 9;
     const edge = CENTRE + side * (tiny ? 34 : rad);
-    const y = Math.min(VIEW - 4, Math.max(unit, edge + (side < 0 ? -8 : unit + 5)));
+    const y = Math.min(VIEW_H - 4, Math.max(unit, edge + (side < 0 ? -8 : unit + 5)));
     return `${tiny ? `<line x1="${CENTRE}" x2="${CENTRE}" y1="${CENTRE + side * (rad + 3)}" y2="${CENTRE + side * 32}" class="${cls}"/>` : ''}${words(y, cls, text)}`;
   };
   function draw(biggest = Math.max(r().anchor, wh, locked ? r().truth : 0)) {
@@ -44,9 +47,11 @@ function start() {
     root!.classList.toggle('ring-in', locked && a < t);
     // Three labels at most, and never two on one spot: the ring's goes above, the real one's below.
     const said = locked && Math.abs(g - a) > 26 && Math.abs(g - t) > 14 && g > 40 ? words(Math.max(unit, CENTRE - g + unit + 5), 'l-mine', 'your guess') : '';
-    // The ring's name doesn't fit on a small bright disc: say it under the disc's own.
-    const squeezed = locked && a < t && t < 100;
-    labels!.innerHTML = (squeezed ? words(Math.min(VIEW - 4, CENTRE + Math.max(t, 34) + 2 * unit + 9), 'l-out', `ring inside: ${ringLabel(r())}`) : label(ringLabel(r()), a, 'l-ring', -1)) + (locked ? label(realLabel(r()), t, 'l-real', 1) : '') + said;
+    // The ring's name sits on the bright disc only if the disc is wide enough there; else it goes under the disc's own.
+    const name = ringLabel(r()), up = a + 8 + unit;
+    const chord = t > up ? 2 * Math.sqrt(t * t - up * up) : 0;
+    const squeezed = locked && a < t && chord < name.length * unit * 0.63 + 6;
+    labels!.innerHTML = (squeezed ? words(Math.min(VIEW_H - 4, CENTRE + Math.max(t, 34) + 2 * unit + 9), 'l-out', `ring inside: ${name}`) : label(name, a, 'l-ring', -1)) + (locked ? label(realLabel(r()), t, 'l-real', 1) : '') + said;
   }
   function set(next: number) {
     if (locked) return;
@@ -63,7 +68,7 @@ function start() {
 
   // Dragging on the stage: outward multiplies, inward divides, so any size is a few centimetres away.
   let from: { d: number; wh: number } | null = null;
-  const away = (e: PointerEvent) => { const b = stage.getBoundingClientRect(); return Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2) / b.width; };
+  const away = (e: PointerEvent) => { const b = stage.getBoundingClientRect(); return Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.width / 2) / b.width; };
   stage.addEventListener('pointerdown', (e) => { if (locked) return; from = { d: away(e), wh }; stage.setPointerCapture(e.pointerId); });
   stage.addEventListener('pointermove', (e) => { if (from && !locked) set(from.wh * 10 ** ((away(e) - from.d) * 7)); });
   for (const type of ['pointerup', 'pointercancel'] as const) stage.addEventListener(type, () => { from = null; });
@@ -96,13 +101,14 @@ function start() {
     lock!.disabled = true;
     doing!.hidden = false; after!.hidden = true; end!.hidden = true;
     draw();
+    if (i > 0 && fromFriend) fromFriend.hidden = true;
     if (focus) { scrollTo({ top: 0 }); $('g-ask')!.focus({ preventScroll: true }); }
   }
   function finish() {
     cancelAnimationFrame(frame);
     root!.classList.add('done');
     after!.hidden = true;
-    end!.innerHTML = endHtml(rounds, guesses);
+    end!.innerHTML = endHtml(rounds, guesses, friend);
     end!.hidden = false;
     bindShares(end!);
     end!.querySelector('#g-again')!.addEventListener('click', () => begin(0));
@@ -121,7 +127,8 @@ function start() {
     const serif = "'Instrument Serif', Georgia, serif", mono = "'Atkinson Hyperlegible Mono', monospace", body = "'Atkinson Hyperlegible Next', sans-serif";
     x.fillStyle = col('--color-night'); x.fillRect(0, 0, 1200, 630);
     text('Hum', 72, 104, `52px ${serif}`, col('--color-text'));
-    wrapEven(ending(rounds, guesses), 38).forEach((l, i) => text(l, 72, 190 + i * 64, `60px ${serif}`, col('--color-text')));
+    text('How much electricity does AI use? My three guesses', 190, 102, `26px ${body}`, col('--color-text-muted'));
+    wrapEven(endingMine(rounds, guesses), 38).forEach((l, i) => text(l, 72, 190 + i * 64, `60px ${serif}`, col('--color-text')));
     rounds.forEach((q, i) => {
       text(roundShort(q.key), 72, 340 + i * 62, `30px ${body}`, col('--color-text-muted'));
       text(missWords(q, guesses[i]!), 380, 340 + i * 62, `600 36px ${mono}`, col('--color-data-centres'));

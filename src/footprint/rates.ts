@@ -94,7 +94,10 @@ export interface SimResult {
   mtCO2: number;
   waterBillionLitres: Triple;
   shares: Record<string, number>;
+  /** The latest year with a published CO2 figure, by the same sum as 2030 (its electricity on the world-average grid), so the two compare like for like. */
   todayMtCO2: number;
+  /** That year's CO2 as the IEA publishes it, worked out its own way. */
+  publishedMtCO2: number;
 }
 
 export function simulate2030(s: SeriesFile, c: Constants, grids: SimGrid[], input: SimInput): SimResult {
@@ -119,6 +122,7 @@ export function simulate2030(s: SeriesFile, c: Constants, grids: SimGrid[], inpu
     mtCO2: (twh * 1e9 * gramsPerKWh) / 1e12,
     waterBillionLitres: water.map((w) => (twh * 1e9 * w) / 1e9) as Triple,
     shares,
-    todayMtCO2: todayCO2,
+    todayMtCO2: (at(co2.latestMeasuredYear).mid.value! * 1e9 * c.values.gridGCO2PerKWh.mid) / 1e12,
+    publishedMtCO2: todayCO2,
   };
 }

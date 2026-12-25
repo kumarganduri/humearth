@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { afterHtml, endHtml, ending, fromStep, guessBody, guessData, guessRounds, guessShare, guessWords, judge, missWords, radius, R_MAX, STEPS, toStep, waiting } from './guess';
+import { afterHtml, endHtml, ending, endingMine, friendFromHash, fromStep, guessBody, guessHash, guessData, guessRounds, guessShare, guessWords, judge, missWords, radius, R_MAX, STEPS, toStep, waiting } from './guess';
 import type { AnswersSource } from './types';
 
 const read = <T>(p: string) => JSON.parse(readFileSync(p, 'utf8')) as T;
@@ -57,6 +57,7 @@ describe('three guesses: the words', () => {
       const g = [pick(one, a), pick(all, b), pick(future, c)], e = ending(rounds, g);
       seen.add(e);
       expect(`${e} ${endHtml(rounds, g)} ${guessShare(rounds, g)}`).not.toMatch(/most people|everyone thinks|undefined|NaN|Infinity/);
+      expect(endingMine(rounds, g)).not.toMatch(/\b[Yy]ou/);
       if (a === 'high' && b === 'low') expect(e).toBe('You blamed yourself too much, and the whole too little.');
       if (a === 'high' && b !== 'low') expect(e).toBe('One question is smaller than you thought.');
       if (a === 'right' && b === 'right' && c === 'right') expect(e).toBe('You see it clearly.');
@@ -67,6 +68,13 @@ describe('three guesses: the words', () => {
     const s = guessShare(rounds, [one.truth * 180, all.truth / 9, future.truth * 2]);
     expect(s).toBe('I guessed how much electricity AI uses. One question: 180 times too big. Every data centre: 9 times too small. In 2030: 2 times too big. How far off are you?');
     expect(s).not.toMatch(/Wh|France|Sweden|phone/);
+  });
+  it('a friend’s link carries their guesses, and nothing else gets in', () => {
+    const g = [one.truth * 100, all.truth / 4, future.truth * 2], f = friendFromHash(guessHash(rounds, g), rounds)!;
+    f.forEach((x, i) => { expect(x / g[i]!).toBeGreaterThan(0.95); expect(x / g[i]!).toBeLessThan(1.05); });
+    expect(endHtml(rounds, g, f)).toContain('Your friend: ');
+    expect(endHtml(rounds, g)).not.toContain('Your friend');
+    for (const bad of ['', '#vs=1.2', '#vs=1.2.3.4', '#vs=700.1.1', '#vs=a.b.c', '#vs=<b>.1.1']) expect(friendFromHash(bad, rounds), bad).toBeNull();
   });
   it('each reveal names its source page, and the page reads with scripts off', () => {
     for (const r of rounds) expect(afterHtml(r, r.anchor, false)).toContain(`href="${r.href}"`);
