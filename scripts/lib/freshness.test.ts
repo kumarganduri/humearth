@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { archiveAgeDays, collectQuotes, isSavedCopy, decide, DOWN_WEEKS, dropRunningHeaders, htmlText, issueBody, lacksArticle, looksBlocked, matchQuote, quotesInLabel, readState, type Result } from './freshness';
+import { archiveAgeDays, collectQuotes, daysBetween, handDue, HAND_DAYS, isSavedCopy, decide, DOWN_WEEKS, refusesScript, summaryMarkdown, dropRunningHeaders, htmlText, issueBody, lacksArticle, looksBlocked, matchQuote, quotesInLabel, readState, type Result } from './freshness';
 
 // Saved fragments of real pages Hum quotes (trimmed), so the matcher is tested against what sites actually serve.
 const BLOGGER = `<html><head><script>var x = "Together with other work";</script></head><body><noscript><div class="post-body">The servers it touches each work on it for just a few thousandths of a second. Together with other work performed before your search even starts (such as building the search index) this amounts to 0.0003 kWh of energy per search, or 1 kJ.&nbsp; For comparison…</div></noscript></body></html>`;
@@ -102,6 +102,63 @@ describe('decide: what goes in the issue', () => {
     expect(readState(body).downWeeks).toEqual({ 'https://cbre.com/x': 2 });
     expect(readState('no state here')).toEqual({ downWeeks: {} });
     expect(issueBody(decide([r('https://a', 'found')], { downWeeks: {} }, '2026-10-26'), '2026-10-26')).toContain('found nothing that needs a person to look');
+  });
+});
+
+describe('a site that refuses the script', () => {
+  const q = (retrieved: string | undefined, note: string, url = 'https://eur-lex.europa.eu/x'): Result => ({ key: 'k', where: 'answers:sources.k', quote: 'a quote long enough', url, status: 'down', note, ...(retrieved ? { retrieved } : {}) });
+  const today = '2026-12-28';
+
+  it('tells being turned away from a page that is down or gone', () => {
+    for (const note of ['HTTP 403', 'HTTP 403; the Internet Archive isn’t letting the check in', 'HTTP 401', 'HTTP 429', 'HTTP 202, bot check', 'the page that loaded wasn’t the article (a consent or bot page)']) expect(refusesScript(note), note).toBe(true);
+    for (const note of ['HTTP 404', 'HTTP 410', 'HTTP 500', 'HTTP 503', 'timed out', 'fetch failed', '', 'HTTP 404; HTTP 403']) expect(refusesScript(note), note).toBe(false);
+    expect(refusesScript()).toBe(false);
+  });
+  it(`a quote is due a re-read by hand after ${HAND_DAYS} days, or when its last read has no date`, () => {
+    expect(daysBetween('2026-09-29', today)).toBe(90);
+    expect(handDue('2026-09-29', today)).toBe(false); // 90 days: not yet
+    expect(handDue('2026-09-28', today)).toBe(true); // 91 days
+    expect(handDue('2026-12-25', today)).toBe(false);
+    expect(handDue(undefined, today)).toBe(true);
+    expect(handDue('not a date', today)).toBe(true);
+  });
+  it('stays out of the issue while its quote was read by hand recently, however many weeks it has refused', () => {
+    const d = decide([q('2026-12-25', 'HTTP 403; the Internet Archive isn’t letting the check in')], { downWeeks: { 'https://eur-lex.europa.eu/x': 7 }, lastRun: '2026-12-21' }, today);
+    expect(d.problems).toEqual([]);
+    expect(d.downNotYet).toEqual([]);
+    expect(d.refused).toHaveLength(1);
+    expect(d.refused[0]!.note).toBe('last read by hand 2026-12-25; the site refuses the script (HTTP 403; the Internet Archive isn’t letting the check in)');
+    expect(d.counts.down).toBe(1);
+    expect(d.state.downWeeks['https://eur-lex.europa.eu/x']).toBe(8); // the weeks are still counted
+    const body = issueBody(d, today);
+    expect(body).toContain('found nothing that needs a person to look');
+    expect(body).toContain(`1 down. Of those, 1 are on sites that refuse the script and were read by hand in the last ${HAND_DAYS} days, so they are not listed`);
+    expect(summaryMarkdown(d, today)).toContain(`### The site refuses the script; read by hand in the last ${HAND_DAYS} days (1)`);
+  });
+  it('joins the issue once its quote was last read more than 90 days ago, in its first week too', () => {
+    const d = decide([q('2026-09-01', 'HTTP 202, bot check'), q(undefined, 'HTTP 403', 'https://b.example/y')], { downWeeks: {} }, today);
+    expect(d.refused).toEqual([]);
+    expect(d.problems.map((p) => p.note)).toEqual([
+      'last read by hand 2026-09-01, 118 days ago; the site refuses the script (HTTP 202, bot check)',
+      'no date for its last read by hand; the site refuses the script (HTTP 403)',
+    ]);
+    const body = issueBody(d, today);
+    expect(body).toContain('| Re-read by hand | `answers:sources.k` |');
+    expect(body).toContain(`it then stays off this list for ${HAND_DAYS} days`);
+  });
+  it('a page that is down for another reason still waits three weeks, whenever it was last read', () => {
+    const gone = q('2026-12-25', 'HTTP 404');
+    expect(decide([gone], { downWeeks: {} }, today).downNotYet).toHaveLength(1);
+    const d = decide([gone], { downWeeks: { [gone.url]: 2 }, lastRun: '2026-12-21' }, today);
+    expect(d.problems).toHaveLength(1);
+    expect(d.problems[0]!.refused).toBeUndefined();
+    expect(issueBody(d, today)).toContain('| Page down or blocked |');
+  });
+  it('every quote in the source files carries the day it was last read', async () => {
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const files = Object.fromEntries(readdirSync('data/sources').filter((f) => f.endsWith('.source.json')).map((f) => [f, JSON.parse(readFileSync(`data/sources/${f}`, 'utf8'))]));
+    const undated = collectQuotes(files).filter((x) => !/^\d{4}-\d\d-\d\d$/.test(x.retrieved ?? ''));
+    expect(undated.map((x) => x.where)).toEqual([]);
   });
 });
 

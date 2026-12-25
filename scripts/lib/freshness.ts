@@ -8,13 +8,18 @@
 //   results + last state ──decide──> {problems for the issue, summary, next state}
 //     missing / changed  -> in the issue straight away
 //     down               -> in the weekly summary; in the issue after DOWN_WEEKS weeks in a row
+//     down, because the site refuses the script (403, a bot or cookie page): nothing says the page changed, so
+//                           its quotes are re-read by hand instead. Each joins the issue only once the day it was
+//                           last read on its page (`retrieved`) is more than HAND_DAYS ago.
 
 export type Status = 'found' | 'changed' | 'missing' | 'down' | 'saved';
-export interface Quote { key: string; url: string; quote: string; where: string }
-export interface Result extends Quote { status: Status; note?: string }
+export interface Quote { key: string; url: string; quote: string; where: string; /** The day a person last read it on its page (YYYY-MM-DD). */ retrieved?: string }
+export interface Result extends Quote { status: Status; note?: string; /** The site refuses the script: read by hand instead. */ refused?: boolean }
 export interface State { downWeeks: Record<string, number>; lastRun?: string }
 
 export const DOWN_WEEKS = 3;
+/** A quote on a site that refuses the script is due a re-read by hand when it was last read more than this many days ago. */
+export const HAND_DAYS = 90;
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 
@@ -29,17 +34,17 @@ export function quotesInLabel(label: string): string[] {
  *  check:countries already re-downloads the dataset and compares every row. */
 export function collectQuotes(files: Record<string, unknown>): Quote[] {
   const out = new Map<string, Quote>();
-  const add = (where: string, url: unknown, quote: string) => {
+  const add = (where: string, url: unknown, quote: string, retrieved: unknown) => {
     if (typeof url !== 'string' || !/^https:\/\//.test(url) || quote.length < 12) return;
     const k = `${url}\n${quote}`;
-    if (!out.has(k)) out.set(k, { key: where, url, quote, where });
+    if (!out.has(k)) out.set(k, { key: where, url, quote, where, ...(typeof retrieved === 'string' ? { retrieved } : {}) });
   };
   const walk = (file: string, x: unknown, path: string) => {
     if (Array.isArray(x)) return x.forEach((v, i) => walk(file, v, `${path}[${i}]`));
     if (!isObj(x)) return;
     if (typeof x.url === 'string' && x.checked === 'page') {
-      if (typeof x.quote === 'string') add(`${file}:${path}`, x.url, x.quote);
-      else if (typeof x.label === 'string') quotesInLabel(x.label).forEach((q, i) => add(`${file}:${path}#${i}`, x.url, q));
+      if (typeof x.quote === 'string') add(`${file}:${path}`, x.url, x.quote, x.retrieved);
+      else if (typeof x.label === 'string') quotesInLabel(x.label).forEach((q, i) => add(`${file}:${path}#${i}`, x.url, q, x.retrieved));
     }
     for (const [k, v] of Object.entries(x)) walk(file, v, path ? `${path}.${k}` : k);
   };
@@ -164,13 +169,27 @@ export function looksBlocked(status: number, body: string): boolean {
   return /just a moment\.\.\.|cf-chl|enable javascript and cookies to continue|access denied|captcha/i.test(body.slice(0, 5000)) && body.length < 60_000;
 }
 
-export interface Decision { problems: Result[]; downNotYet: Result[]; state: State; counts: Record<Status, number> }
+/** True when the check's note says the site turned the script away (HTTP 401, 403 or 429, or a bot or cookie
+ *  page in place of the article). Not a 404, an error or a timeout: those say something about the page. */
+export function refusesScript(note = ''): boolean {
+  const first = note.split('; ')[0]!;
+  return /bot check|consent or bot page/.test(first) || /HTTP (?:401|403|429)\b/.test(first);
+}
+
+/** Whole days from one YYYY-MM-DD to another. */
+export const daysBetween = (from: string, to: string) => Math.floor((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 864e5);
+
+/** A quote the script can't reach is due a re-read by hand when nobody dated its last one, or it was more than HAND_DAYS ago. */
+export const handDue = (retrieved: string | undefined, today: string) => !retrieved || !(daysBetween(retrieved, today) <= HAND_DAYS);
+
+export interface Decision { problems: Result[]; downNotYet: Result[]; /** On a site that refuses the script, read by hand within HAND_DAYS: nothing to do. */ refused: Result[]; state: State; counts: Record<Status, number> }
 
 export function decide(results: Result[], previous: State, today: string): Decision {
   const downWeeks: Record<string, number> = {};
   const counts: Record<Status, number> = { found: 0, changed: 0, missing: 0, down: 0, saved: 0 };
   const problems: Result[] = [];
   const downNotYet: Result[] = [];
+  const refused: Result[] = [];
   for (const r of results) {
     counts[r.status]++;
     if (r.status === 'down') {
@@ -178,10 +197,14 @@ export function decide(results: Result[], previous: State, today: string): Decis
       const before = previous.downWeeks[r.url] ?? 0;
       const weeks = previous.lastRun === today ? Math.max(before, 1) : before + 1;
       downWeeks[r.url] = weeks;
-      (weeks >= DOWN_WEEKS ? problems : downNotYet).push({ ...r, note: `down ${weeks} weeks in a row${r.note ? `: ${r.note}` : ''}` });
+      if (refusesScript(r.note)) {
+        const read = r.retrieved ? `last read by hand ${r.retrieved}` : 'no date for its last read by hand';
+        const due = handDue(r.retrieved, today);
+        (due ? problems : refused).push({ ...r, refused: true, note: `${read}${due && r.retrieved ? `, ${daysBetween(r.retrieved, today)} days ago` : ''}; the site refuses the script (${r.note})` });
+      } else (weeks >= DOWN_WEEKS ? problems : downNotYet).push({ ...r, note: `down ${weeks} weeks in a row${r.note ? `: ${r.note}` : ''}` });
     } else if (r.status !== 'found' && r.status !== 'saved') problems.push(r);
   }
-  return { problems, downNotYet, state: { downWeeks, lastRun: today }, counts };
+  return { problems, downNotYet, refused, state: { downWeeks, lastRun: today }, counts };
 }
 
 const STATE_RE = /<!-- freshness-state (\{[\s\S]*?\}) -->/;
@@ -195,18 +218,18 @@ const LABEL: Record<Status, string> = { found: 'Found', changed: 'Wording change
 /** The one issue's body: what needs a person, then the hidden state the next run reads. */
 export function issueBody(d: Decision, today: string): string {
   const rows = d.problems
-    .map((r) => `| ${LABEL[r.status]} | \`${r.where}\` | [${new URL(r.url).hostname}](${r.url}) | ${r.quote.slice(0, 90).replace(/\|/g, '\\|')}${r.quote.length > 90 ? '…' : ''} | ${r.note ?? ''} |`)
+    .map((r) => `| ${r.refused ? 'Re-read by hand' : LABEL[r.status]} | \`${r.where}\` | [${new URL(r.url).hostname}](${r.url}) | ${r.quote.slice(0, 90).replace(/\|/g, '\\|')}${r.quote.length > 90 ? '…' : ''} | ${r.note ?? ''} |`)
     .join('\n');
   const head = d.problems.length
-    ? `The weekly check (${today}) found ${d.problems.length} quote${d.problems.length === 1 ? '' : 's'} that need a person to look. For each one, re-read the page: if the source changed its figure, update \`data/sources\` (the build will flag every answer that uses it); if it only moved, update the URL or quote.\n\n| What | Where in data/sources | Page | Quote | Note |\n|---|---|---|---|---|\n${rows}`
+    ? `The weekly check (${today}) found ${d.problems.length} quote${d.problems.length === 1 ? '' : 's'} that need a person to look. For each one, re-read the page: if the source changed its figure, update \`data/sources\` (the build will flag every answer that uses it); if it only moved, update the URL or quote. “Re-read by hand” is a site that refuses the script: open the page in a browser, find the quote, and set its \`retrieved\` date; it then stays off this list for ${HAND_DAYS} days.\n\n| What | Where in data/sources | Page | Quote | Note |\n|---|---|---|---|---|\n${rows}`
     : `The weekly check (${today}) found nothing that needs a person to look.`;
-  return `${head}\n\nThis week: ${d.counts.found} found, ${d.counts.changed} changed, ${d.counts.missing} missing, ${d.counts.saved} saved copies (not downloaded again), ${d.counts.down} down (pages down fewer than ${DOWN_WEEKS} weeks in a row are listed only in the run summary).\n\n<!-- freshness-state ${JSON.stringify(d.state)} -->\n`;
+  return `${head}\n\nThis week: ${d.counts.found} found, ${d.counts.changed} changed, ${d.counts.missing} missing, ${d.counts.saved} saved copies (not downloaded again), ${d.counts.down} down. Of those, ${d.refused.length} are on sites that refuse the script and were read by hand in the last ${HAND_DAYS} days, so they are not listed; other pages down fewer than ${DOWN_WEEKS} weeks in a row are listed only in the run summary.\n\n<!-- freshness-state ${JSON.stringify(d.state)} -->\n`;
 }
 
 /** The run's own summary (GitHub's job summary page): everything, including pages that are down for now. */
 export function summaryMarkdown(d: Decision, today: string): string {
   const line = (r: Result) => `- ${LABEL[r.status]}: \`${r.where}\` ${r.url}${r.note ? ` (${r.note})` : ''}`;
-  return `## Freshness watch, ${today}\n\n${d.counts.found} found · ${d.counts.changed} changed · ${d.counts.missing} missing · ${d.counts.saved} saved copies · ${d.counts.down} down\n\n${d.problems.length ? `### In the issue\n${d.problems.map(line).join('\n')}\n\n` : ''}${d.downNotYet.length ? `### Down this week (not yet ${DOWN_WEEKS} weeks)\n${d.downNotYet.map(line).join('\n')}\n` : ''}`;
+  return `## Freshness watch, ${today}\n\n${d.counts.found} found · ${d.counts.changed} changed · ${d.counts.missing} missing · ${d.counts.saved} saved copies · ${d.counts.down} down\n\n${d.problems.length ? `### In the issue\n${d.problems.map(line).join('\n')}\n\n` : ''}${d.downNotYet.length ? `### Down this week (not yet ${DOWN_WEEKS} weeks)\n${d.downNotYet.map(line).join('\n')}\n\n` : ''}${d.refused.length ? `### The site refuses the script; read by hand in the last ${HAND_DAYS} days (${d.refused.length})\n${d.refused.map(line).join('\n')}\n` : ''}`;
 }
 
 /** data/freshness.json: this week's result for every quote, for the site's /sources page (the weekly Action

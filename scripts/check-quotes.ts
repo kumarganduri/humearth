@@ -5,7 +5,7 @@
 // It never fails the build over a source: a changed page is news for a person, not a broken site.
 
 import { appendFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { archiveAgeDays, ARCHIVE_MAX_DAYS, ARCHIVE_REFUSED, freshnessFile, collectQuotes, decide, dropRunningHeaders, htmlText, isSavedCopy, issueBody, lacksArticle, looksBlocked, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
+import { archiveAgeDays, ARCHIVE_MAX_DAYS, ARCHIVE_REFUSED, freshnessFile, collectQuotes, decide, HAND_DAYS, dropRunningHeaders, htmlText, isSavedCopy, issueBody, lacksArticle, looksBlocked, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
 
 const UA = 'Mozilla/5.0 (compatible; HumFreshnessWatch/1.0; +https://humearth.org/how-we-know)';
 const TIMEOUT_MS = 45_000;
@@ -106,6 +106,7 @@ const previous: State = readState(issue?.body);
 const d = decide(results, previous, today);
 
 console.log(`quotes: ${quotes.length} on ${urls.length} pages · found ${d.counts.found} · changed ${d.counts.changed} · missing ${d.counts.missing} · saved copies ${d.counts.saved} · down ${d.counts.down}`);
+if (d.refused.length) console.log(`  ${d.refused.length} of the down quotes are on sites that refuse the script and were read by hand in the last ${HAND_DAYS} days`);
 for (const r of [...d.problems, ...d.downNotYet]) console.log(`  ${r.status.padEnd(7)} ${r.where}\n          ${r.url}${r.note ? ` (${r.note})` : ''}`);
 
 if (process.argv.includes('--write')) {

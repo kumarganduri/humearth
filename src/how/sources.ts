@@ -7,7 +7,7 @@
 //
 // A quote added since the last check shows as "added since the check", never as found.
 
-import { ARCHIVE_REFUSED, collectQuotes, DOWN_WEEKS, type FreshnessFile, type Status } from '../../scripts/lib/freshness';
+import { ARCHIVE_REFUSED, collectQuotes, DOWN_WEEKS, HAND_DAYS, handDue, refusesScript, type FreshnessFile, type Status } from '../../scripts/lib/freshness';
 import type { AnswersSource } from '../answers/types';
 import { esc } from '../present/format';
 
@@ -103,7 +103,7 @@ export function whyDown(note = ''): string {
 
 function quoteItem(r: QuoteRow): string {
   const q = r.quote.length > 220 ? `${r.quote.slice(0, 220)}…` : r.quote;
-  return `<li class="fq">${badge(r.status)}<p><a href="${esc(r.url)}" rel="noopener noreferrer">${esc(r.title)}</a> <span class="muted">(${esc(host(r.url))})</span></p><blockquote>“${esc(q)}”</blockquote>${r.status === 'down' ? `<p class="muted">${esc(whyDown(r.note))}</p>` : r.note ? `<p class="muted">${esc(r.note)}</p>` : ''}${usedHtml(r.used)}</li>`;
+  return `<li class="fq">${badge(r.status)}<p><a href="${esc(r.url)}" rel="noopener noreferrer">${esc(r.title)}</a> <span class="muted">(${esc(host(r.url))})</span></p><blockquote>“${esc(q)}”</blockquote>${r.status === 'down' ? `<p class="muted">${esc(whyDown(r.note))}${r.retrieved ? ` Last read by hand on ${esc(day(r.retrieved))}.` : ''}</p>` : r.note ? `<p class="muted">${esc(r.note)}</p>` : ''}${usedHtml(r.used)}</li>`;
 }
 
 /** The page body (inside pageShell). */
@@ -113,6 +113,8 @@ export function sourcesBody(rows: QuoteRow[], fresh: FreshnessFile | null): stri
   for (const r of rows) pages.set(r.url, [...(pages.get(r.url) ?? []), r]);
   const needs = rows.filter((r) => r.status === 'missing' || r.status === 'changed');
   const down = rows.filter((r) => r.status === 'down');
+  const refused = down.filter((r) => refusesScript(r.note));
+  const due = fresh ? refused.filter((r) => handDue(r.retrieved, fresh.checkedOn)) : [];
   const added = rows.filter((r) => r.status === 'new');
   const when = fresh ? day(fresh.checkedOn) : null;
 
@@ -142,7 +144,11 @@ ${added.length ? `<div><dt>${badge('new')}</dt><dd><span class="num">${added.len
 ${needs.length ? `<p>These are the pages to re-read. If the source changed its figure, Hum’s number changes too, and the answers that use it say so. If the page only moved, the link is updated. <a href="${REPO}/issues?q=label%3Afreshness" rel="noopener noreferrer">The open list is on GitHub</a>.</p><ul class="fresh-list">${needs.sort((a, b) => RANK.indexOf(a.status) - RANK.indexOf(b.status)).map(quoteItem).join('')}</ul>` : '<p>Nothing this week: every page that could be read still has its quote.</p>'}
 
 <h2>Couldn’t be read this week (${down.length})</h2>
-<p>Some sites refuse automated checks, and some were down when it ran. The check then asks the Internet Archive for a recent copy. If the Archive refuses too, the check stops asking for the rest of that run. A page that can’t be read for ${DOWN_WEEKS} weeks in a row goes on the list to look at by hand.</p>
+<p>Some sites refuse automated checks, and some were down when it ran. The check then asks the Internet Archive for a recent copy. If the Archive refuses too, the check stops asking for the rest of that run.</p>
+<ul class="plain">
+<li><b>The site refused the check</b> (${refused.length} of the ${down.length}): that says nothing about the quote, so a person re-reads it on the page instead. A quote goes on the list to re-read once it was last read more than ${HAND_DAYS} days ago. ${due.length === 0 ? 'None is due this week.' : `${due.length} ${due.length === 1 ? 'is' : 'are'} due this week.`}</li>
+<li><b>The page was down, gone or too slow</b> (${down.length - refused.length}): if that lasts ${DOWN_WEEKS} weeks in a row, it goes on the list to look at by hand.</li>
+</ul>
 ${down.length ? `<details><summary>Show the ${down.length} quotes</summary><ul class="fresh-list">${down.map(quoteItem).join('')}</ul></details>` : ''}
 
 <h2>Every page Hum quotes (${pages.size})</h2>
@@ -159,7 +165,7 @@ ${down.length ? `<details><summary>Show the ${down.length} quotes</summary><ul c
 <li><b>Found</b>: the quote is on the page, letter for letter (spacing, curly quotes and dashes aside).</li>
 <li><b>Reworded</b>: not word for word, but most of its words are there together, or every number in it is. It gets another look before Hum calls it gone.</li>
 <li><b>Not found</b>: neither. The source may have changed or removed the figure.</li>
-<li><b>Couldn’t read</b>: the page was down, blocked the download, or showed a cookie or bot page instead of the article.</li>
+<li><b>Couldn’t read</b>: the page was down, blocked the download, or showed a cookie or bot page instead of the article. Each of these quotes shows the day a person last read it on the page.</li>
 <li><b>Saved copy</b>: Hum quotes the Internet Archive’s copy of the page, captured on a fixed date. The quote was checked on it when it went in, and the script doesn’t download it again.</li>
 <li>The country figures are checked a different way: every build downloads the dataset again and compares every row.</li>
 </ul>

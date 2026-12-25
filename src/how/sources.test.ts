@@ -39,6 +39,21 @@ describe('/sources: the weekly source check', () => {
     expect(html).toMatch(/<span class="fs fs-missing"><span aria-hidden="true">✕<\/span> Not found<\/span>/);
     expect(html).not.toMatch(/style=/);
   });
+  it('separates a site that refused the check from a page that was down, and says when each quote was last read by hand', () => {
+    // Three quotes down: two refused (one read long ago, one recently), one gone.
+    const dated = quotes.map((q, i) => ({ ...q, retrieved: i === 0 ? '2026-08-01' : i === 1 ? '2026-12-10' : q.retrieved }));
+    const w = freshnessFile(dated.map((q, i): Result => ({ ...q, status: i < 3 ? 'down' : 'found', ...(i < 2 ? { note: 'HTTP 403' } : i === 2 ? { note: 'HTTP 404' } : {}) })), '2026-12-14');
+    const rows = quoteRows(files, w).map((r, i) => (i < 2 ? { ...r, retrieved: dated[i]!.retrieved } : r));
+    const html = sourcesBody(rows, w);
+    expect(html).toContain('Couldn’t be read this week (3)');
+    expect(html).toContain('<b>The site refused the check</b> (2 of the 3)');
+    expect(html).toContain('once it was last read more than 90 days ago. 1 is due this week.');
+    expect(html).toContain('<b>The page was down, gone or too slow</b> (1)');
+    expect(html).toContain('The site refused the automated check (HTTP 403). Last read by hand on 1 Aug 2026.');
+    expect(html).toContain('Last read by hand on 10 Dec 2026.');
+    const none = sourcesBody(quoteRows(files, week), week); // one refused quote, read within 90 days
+    expect(none).toMatch(/\(1 of the 1\)[^<]*(None is due this week\.|1 is due this week\.)/);
+  });
   it('says in plain words why a page couldn’t be read', () => {
     expect(whyDown('HTTP 403')).toBe('The site refused the automated check (HTTP 403).');
     expect(whyDown('HTTP 403; the Internet Archive isn’t letting the check in')).toBe('The site refused the automated check (HTTP 403), and the Internet Archive isn’t letting the check in this week.');
