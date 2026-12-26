@@ -389,8 +389,8 @@ export function homeBody(src: AnswersSource): string {
     <p class="fd-job">People say a lot about AI’s electricity, water and CO₂. Hum checks it, and shows every source. <a href="/about">No company funds it.</a></p>
     <p class="fd-go"><a class="go" href="/guess">Guess how big it really is</a><a class="go quiet" href="/read">Read a news story with Hum</a></p>
     <div class="find">
-      <div class="js-only" role="search"><label for="q">Heard a claim? Look it up</label><input id="q" type="search" autocomplete="off" placeholder="e.g. water, Ireland, my electricity bill" aria-controls="picks" aria-describedby="q-note" /></div>
-      <div class="ask-box js-only" id="ask" hidden><p>Nothing on this yet. Want Hum to check it? Hum keeps only this text and the day, for 90 days. Not your name, IP address or anything about your device.</p><blockquote id="ask-text"></blockquote><p><button type="button" class="btn" id="ask-send">Send this question</button> <span class="muted" id="ask-done" aria-live="polite"></span></p></div>
+      <div class="js-only" role="search"><label for="q">Heard a claim? Look it up</label><input id="q" type="search" maxlength="120" autocomplete="off" placeholder="e.g. water, Ireland, my electricity bill" aria-controls="picks" aria-describedby="q-note" /></div>
+      <div class="ask-box js-only" id="ask" hidden><p>Nothing on this yet. Want Hum to check it? Hum keeps only this text and the day, for 90 days. Nothing else about you or your device is kept. Please leave out names and other personal details.</p><blockquote id="ask-text"></blockquote><p><button type="button" class="btn" id="ask-send">Send this question</button> <span class="muted" id="ask-done" aria-live="polite"></span></p></div>
       <p class="note muted" id="q-note">${src.answers.length} checked answers. Some people start with these:</p>
       <ul class="picks" id="picks">${FIND_START.slice(0, FIND_SHOWN).map((s) => findRow(bySlug.get(s)!)).join('')}</ul>
       <p class="near-link"><a href="/near-a-data-centre">Live near a data centre? Start here <span aria-hidden="true">→</span></a></p>
