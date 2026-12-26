@@ -284,6 +284,22 @@
     }
   ],
   "sources": {
+    "tx_audit_177": {
+      "publisher": "Utility Dive (11 December 2026), on ERCOT’s audit reports",
+      "quote": "They are based on responses from the developers of 429 data centers and crypto-mining facilities that are collectively requesting about 177 GW of grid capacity",
+      "url": "https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tx_audit_cust": {
+      "publisher": "Utility Dive (11 December 2026), on ERCOT’s audit reports",
+      "quote": "Two-thirds have no end-use customer under contract",
+      "url": "https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
     "iea_weo_eb": {
       "publisher": "Eco-Business, reporting the IEA’s World Energy Outlook 2026 (published 19 November 2026)",
       "quote": "their demand will double from about 500 TWh today to 1,000 TWh by 2030, and reach 1,500 TWh by 2035",
@@ -9293,7 +9309,7 @@
       "result": "About a twentieth in 2023, close to the US average, and growing fast",
       "plain": "About a twentieth in 2023, close to the US average. It is growing fast: requests to connect add up to about 5.5 times the main grid’s highest demand in 2024.",
       "reveal": "EPRI estimates 4.59% in 2023, or about 21.8 TWh. Across the whole US the share was about 4.7% in 2024.",
-      "answer": "About a twentieth, on the latest state estimate. EPRI, a US electricity research institute, estimates that data centres used 4.59% of the electricity consumed in Texas in 2023. That is about 21.8 TWh (Hum’s arithmetic). Only Virginia’s data centres used more. But Texas industry uses so much power that the share stayed close to the US average. It is growing fast. The US Energy Information Administration (EIA) says electricity consumption is growing faster in Texas than anywhere else in the US. ERCOT, the main Texas grid, carries 90% of the state’s load. In October 2024 the EIA forecast that ERCOT’s biggest flexible users, sites that can draw 75 megawatts or more, would use 54 billion kWh in 2025. That would be about 10% of the electricity consumed on ERCOT. This group counts crypto mines as well as data centres. In July 2025 the EIA forecast that demand on ERCOT would rise 7% in 2025 and 14% in 2026, as large data centres and crypto mines switch on. Far more is waiting. By September 2026, big users asking to connect to ERCOT added up to 474 GW, about 90% of it data centres, Utility Dive reported. That is about 5.5 times ERCOT’s highest demand in 2024, which was 86 GW. A GW measures power at one moment, not energy over a year, and a request is not a building. Texas passed a law in 2025, Senate Bill 6. It covers sites asking for more than 75 megawatts. They must pay towards the cost of connecting them, and share in power cuts when supply runs short. In 2026 the governor paused new data-centre connections while ERCOT audits the requests (EIA). EPRI’s simple projections for 2030 put data centres between 5.47% and 10.64% of Texas’s electricity.",
+      "answer": "About a twentieth, on the latest state estimate. EPRI, a US electricity research institute, estimates that data centres used 4.59% of the electricity consumed in Texas in 2023. That is about 21.8 TWh (Hum’s arithmetic). Only Virginia’s data centres used more. But Texas industry uses so much power that the share stayed close to the US average. It is growing fast. The US Energy Information Administration (EIA) says electricity consumption is growing faster in Texas than anywhere else in the US. ERCOT, the main Texas grid, carries 90% of the state’s load. In October 2024 the EIA forecast that ERCOT’s biggest flexible users, sites that can draw 75 megawatts or more, would use 54 billion kWh in 2025. That would be about 10% of the electricity consumed on ERCOT. This group counts crypto mines as well as data centres. In July 2025 the EIA forecast that demand on ERCOT would rise 7% in 2025 and 14% in 2026, as large data centres and crypto mines switch on. Far more is waiting. By September 2026, big users asking to connect to ERCOT added up to 474 GW, about 90% of it data centres, Utility Dive reported. That is about 5.5 times ERCOT’s highest demand in 2024, which was 86 GW. A GW measures power at one moment, not energy over a year, and a request is not a building. Texas passed a law in 2025, Senate Bill 6. It covers sites asking for more than 75 megawatts. They must pay towards the cost of connecting them, and share in power cuts when supply runs short. In 2026 the governor paused new data-centre connections and ordered an audit of the requests (EIA). ERCOT published it in December. The developers of 429 planned sites, crypto mines included, ask for about 177 GW, and two-thirds of the sites have no customer under contract yet, Utility Dive reported. EPRI’s simple projections for 2030 put data centres between 5.47% and 10.64% of Texas’s electricity.",
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). In Virginia it was 25.59% in 2023 (EPRI).",
       "you": false,
       "why": "EPRI says Texas draws data centres because it is business-friendly and has plenty of land. Its challenges are grid reliability and how fast the grid can expand. From 2019 to 2023, electricity sales to commercial customers in Texas grew by 13 billion kWh. Only Virginia added more.",
@@ -9341,6 +9357,8 @@
       },
       "share": "Data centres used about 4.59% of Texas’s electricity in 2023 (EPRI), close to the US average. Requests to connect now add up to 474 GW, about 5.5 times the Texas grid’s highest demand in 2024.",
       "cites": [
+        "tx_audit_177",
+        "tx_audit_cust",
         "tx_epri_row",
         "tx_epri_rank",
         "tx_epri26_par",
