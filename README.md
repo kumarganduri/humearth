@@ -8,6 +8,7 @@ Start with one of these:
 
 - **[Three guesses](https://humearth.org/guess).** Drag a circle until it looks as big as one ChatGPT question, then see the real one. Then every data centre in the world. Then 2030.
 - **[Read a story with Hum](https://humearth.org/read).** Paste a news story. Hum puts notes beside it: claims it has checked, sizes in everyday terms, slips like "megawatts per hour". It matches patterns, it isn't a language model, and the text never leaves your browser.
+- **[Do something with it](https://humearth.org/letter).** Write to your council, your electricity company or an AI company with a polite, sourced letter. Or see [what would change your own year of AI most](https://humearth.org/your-ai-year).
 - **[Look something up](https://humearth.org).** Does ChatGPT use a bottle of water per email? Will data centres cause blackouts? Each answer has a verdict in plain words, the quotes behind it, the sums, and what nobody knows yet.
 
 Hum is independent and self-funded. No company pays for it, or to be in it or left out of it. Hum is built with heavy use of an AI coding assistant, Claude, which also read most of the quotes.

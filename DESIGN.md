@@ -225,3 +225,4 @@ Small, quiet radii: 3px for bars and badges, 6px for buttons and panels. Bars ar
 | 2026-12-26 | The forecast chart is drawn twice, 640 wide for the reading column and 350 for a phone; ranges in sentences read "1,200 TWh (700 to 1,700)" | One 1080-wide drawing shrank its labels to 4px on a phone, and nothing said which of three dotted numbers was which |
 | 2026-12-26 | "Press and hold" in the front door's counter card: one small light for each home's whole year | A number in kWh ticking up means nothing to most people; how long you held a button does |
 | 2026-12-26 | /earth's MEASURED badges became ESTIMATED | The sources call their own world totals estimates |
+| 2026-12-26 | "What you can do" on the front door: change your own year, write to the people who decide, check any story | The founder asked for features with an impact on people's lives. Hum told people what is true and left them there; these are for the moment after |
