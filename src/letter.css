@@ -1,0 +1,47 @@
+/* /letter: three short lists to choose from, the letter in a box, and the same letter as black text on paper. */
+.lt-form { display: flex; flex-direction: column; gap: var(--space-lg); margin-top: 8px; }
+.letter fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.letter fieldset:disabled { opacity: .6; }
+.letter legend { font: 400 1.6rem/1.15 var(--display); padding: 0; margin-bottom: 12px; }
+.lt-pick label { display: flex; gap: 12px; align-items: flex-start; min-height: 48px; padding: 11px 0; border-top: 1px solid var(--color-rule); cursor: pointer; line-height: 1.5; }
+.lt-pick > label:last-child, .lt-topics label:last-child { border-bottom: 1px solid var(--color-rule); }
+.lt-pick input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--color-data-centres); cursor: pointer; }
+.lt-pick .sub { display: block; color: var(--color-text-muted); font-size: .9rem; }
+.lt-pick label:has(input:checked) > span { font-weight: 700; }
+.lt-pick .sub { font-weight: 400; }
+.lt-more, .lt-site { display: flex; flex-direction: column; gap: var(--space-md); }
+.lt-more > div > label, .lt-site > div:not(.lt-pick) label { display: block; font-weight: 700; margin-bottom: 6px; }
+.lt-more :is(input[type="text"], select) { width: 100%; min-height: 48px; padding: 8px 12px; background-color: var(--color-surface); color: var(--color-text); border: 1px solid #5C6573; border-radius: var(--rounded-md); font: inherit; }
+.lt-more [aria-invalid="true"] { border-color: var(--color-warning); }
+.lt-size { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+.lt-more .lt-size :is(input[type="text"], select) { font: 600 1.125rem/1.2 var(--num); }
+/* Safari draws a select at its own height unless it's told not to: the arrow is drawn here instead (as in year.css). */
+.lt-more .lt-size select { appearance: none; -webkit-appearance: none; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-size: 6px 6px; background-position: right 18px center, right 12px center; background-repeat: no-repeat; }
+@media (forced-colors: active) { .lt-more .lt-size select { appearance: auto; -webkit-appearance: auto; } }
+.lt-out { display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-md); }
+.lt-out h2 { margin: 0; }
+.lt-sub { overflow-wrap: anywhere; }
+.lt-label { display: block; margin: 12px 0 6px; color: var(--color-text-muted); font-size: .95rem; }
+#lt-text { display: block; width: 100%; min-height: 320px; padding: 16px; border-radius: var(--rounded-md); border: 1.5px solid #5C6573; background: var(--color-surface); color: var(--color-text); font: inherit; resize: vertical; overflow-wrap: anywhere; }
+#lt-text:focus { border-color: var(--color-focus); }
+.lt-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.v4 a.btn { min-height: 44px; }
+.lt-ask { border-left: 3px solid var(--color-data-centres); padding: 4px 0 4px 14px; display: flex; flex-direction: column; gap: 10px; }
+#lt-done:empty { display: none; }
+/* The letter as plain text: for paper, and for reading with scripts off (public/noscript.css shows it then). */
+.lt-paper { display: none; }
+.lt-text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 12px; }
+
+/* On paper: only the letter. */
+@page { margin: 22mm 20mm; }
+@media print {
+  :root { color-scheme: light; font-size: 11pt; }
+  body, .letter, .letter * { background: none !important; color: #000 !important; }
+  body { line-height: 1.45; }
+  .late { display: none !important; }
+  .v4 { max-width: none; padding: 0; }
+  .letter > :not(.lt-out), .lt-out > :not(.lt-paper) { display: none !important; }
+  .letter, .lt-out { display: block; margin: 0; }
+  .lt-paper { display: block; }
+  .letter a { text-decoration: none; }
+}

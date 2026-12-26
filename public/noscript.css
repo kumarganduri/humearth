@@ -5,3 +5,5 @@
 .fd-claim .after { display: flex !important; }
 /* The page doesn't wait for a script that isn't coming. */
 .late { display: none !important; }
+/* /letter: the sample letter, instead of the box that needs a script. */
+.lt-paper { display: block !important; }

@@ -140,6 +140,7 @@ ${KNOWN.map(get).map((x) => `<div><dt><a href="${answerUrl(x.slug)}">${esc(x.q)}
 
 <h2 id="ask">Questions to ask at the meeting</h2>
 <ol class="pl-ask">${QUESTIONS.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
+<p class="no-print"><a class="all-topic" href="/letter">Can’t go to the meeting? Put your questions in a letter</a></p>
 
 <section class="pl-take" id="pl-take" aria-labelledby="take"><h2 id="take">Copy it, send it, print it</h2>
 <p class="pl-story" id="pl-story">${storyHtml(a, data.rungs)}</p>
