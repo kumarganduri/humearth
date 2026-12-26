@@ -25,6 +25,9 @@ function start() {
   const presets = [...document.querySelectorAll<HTMLButtonElement>('.planned .preset')];
   const say = sayer('pl-say');
   let linkTimer = 0;
+  /** The size the address should carry, once there is one to keep. */
+  let kept = '';
+  const keepLink = () => { try { history.replaceState(history.state, '', kept); } catch { /* some browsers limit how often */ } };
 
   const update = (keep = true) => {
     clearTimeout(linkTimer);
@@ -43,15 +46,16 @@ function start() {
     share.dataset.shareText = sheetShare(a, data.rungs, home);
     share.dataset.shareUrl = url.textContent = sizeUrl(a);
     share.querySelector('.share-done')!.textContent = done.textContent = '';
-    if (keep) linkTimer = window.setTimeout(() => { try { history.replaceState(history.state, '', convertHash(a)); } catch { /* some browsers limit how often */ } }, 300);
+    if (keep) { kept = convertHash(a); linkTimer = window.setTimeout(keepLink, 300); }
   };
   const set = (a: Amount, keep = true) => { num.value = String(a.n); unit.value = a.u; update(keep); };
 
   num.addEventListener('input', () => update());
   unit.addEventListener('change', () => { num.value = num.value.replace(/\s*[mg]w\s*$/i, ''); update(); }); // the menu wins over a unit typed in the box
   for (const b of presets) b.addEventListener('click', () => set({ n: Number(b.dataset.n), u: b.dataset.u as Amount['u'] }));
-  const fromLink = () => { const a = sizeFromHash(location.hash); if (a) set(a, false); return !!a; };
-  addEventListener('hashchange', fromLink);
+  const fromLink = () => { const a = sizeFromHash(location.hash); if (a) { set(a, false); kept = convertHash(a); } return !!a; };
+  // A jump down the page (#ask) takes the size out of the address: put it back, or a reload would lose it.
+  addEventListener('hashchange', () => { if (!fromLink() && kept) keepLink(); });
 
   $('pl-copy')?.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(story.textContent ?? ''); done.textContent = 'Copied, with the link.'; }

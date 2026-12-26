@@ -15,6 +15,8 @@ describe('the converter', () => {
   it('reads a number and a unit, and refuses what is not one', () => {
     expect(readAmount('1,200', 'MW')).toEqual({ n: 1200, u: 'MW' });
     expect(readAmount(' 0.5 ', 'TWh')).toEqual({ n: 0.5, u: 'TWh' });
+    // A comma for the decimals, and a space or a point for the thousands, as much of the world types them.
+    for (const [typed, n] of [['1,5', 1.5], ['0,125', 0.125], ['1 200', 1200], ['1 200,5', 1200.5], ['1.200,5', 1200.5], ['12,34,567', MAX_AMOUNT], ['1,234.5', 1234.5]] as const) expect(readAmount(typed, 'GW'), typed).toEqual({ n, u: 'GW' });
     for (const bad of ['', 'abc', '0', '-3', 'Infinity']) expect(readAmount(bad, 'MW')).toBeNull();
     expect(readAmount('5', 'furlongs')).toBeNull();
     expect(readAmount('1e30', 'GW')!.n).toBe(MAX_AMOUNT);

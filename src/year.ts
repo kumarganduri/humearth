@@ -60,6 +60,8 @@ function start() {
   const shared = usageFromHash(location.hash);
   if (shared) set(shared, false);
   else update(false); // the visitor's own country's home, where Hum has one
+  // Coming back to the page, some browsers put the sliders where they were only after this has run.
+  addEventListener('pageshow', () => update(false));
   bindShares();
 }
 

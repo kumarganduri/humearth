@@ -110,3 +110,14 @@ describe('the line above the results', () => {
     expect(note('tap water in reykjavik saunas')).toBe('Nothing exactly on “tap water in reykjavik saunas”. The closest Hum has:');
   });
 });
+
+describe('numbers as people elsewhere type them', () => {
+  it('reads "1 200 MW" as twelve hundred, never as 200, and "0,125 GW" as an eighth', () => {
+    expect(amountIn('1 200 MW')?.amount).toEqual({ n: 1200, u: 'MW' });
+    expect(amountIn('a 1 000 MW site')).toMatchObject({ amount: { n: 1000, u: 'MW' }, said: '1,000 MW', rest: 'a MW site' });
+    expect(amountIn('0,125 GW')?.amount).toEqual({ n: 0.125, u: 'GW' });
+    expect(amountIn('in 2030 300 MW')?.amount).toEqual({ n: 300, u: 'MW' }); // a year, then a size
+    amountIn('1 '.repeat(20000));
+    amountIn('111 '.repeat(10000));
+  });
+});

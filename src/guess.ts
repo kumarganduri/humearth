@@ -20,9 +20,11 @@ function start() {
   if (!json || !root || !stage || !size || !lock || !mine || !ring || !real || !labels || !now || !doing || !after || !end) return;
   const rounds = JSON.parse(json) as Round[];
   const guesses: number[] = [];
-  const friend = friendFromHash(location.hash, rounds);
+  let friend: number[] | null = null;
   const fromFriend = $('g-friend');
-  if (friend && fromFriend) fromFriend.hidden = false;
+  const friendLink = () => { friend = friendFromHash(location.hash, rounds) ?? friend; if (friend && fromFriend) fromFriend.hidden = false; };
+  friendLink();
+  addEventListener('hashchange', friendLink); // a link opened over a game already on the screen
   let at = 0, wh = waiting(rounds[0]!), moved = false, locked = false, frame = 0;
   const r = () => rounds[at]!;
 
@@ -67,11 +69,11 @@ function start() {
   size.addEventListener('input', () => set(fromStep(r(), Number(size.value))));
 
   // Dragging on the stage: outward multiplies, inward divides, so any size is a few centimetres away.
-  let from: { d: number; wh: number } | null = null;
+  let from: { id: number; d: number; wh: number } | null = null; // the finger that started it: a second one changes nothing
   const away = (e: PointerEvent) => { const b = stage.getBoundingClientRect(); return Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.width / 2) / b.width; };
-  stage.addEventListener('pointerdown', (e) => { if (locked) return; from = { d: away(e), wh }; stage.setPointerCapture(e.pointerId); });
-  stage.addEventListener('pointermove', (e) => { if (from && !locked) set(from.wh * 10 ** ((away(e) - from.d) * 7)); });
-  for (const type of ['pointerup', 'pointercancel'] as const) stage.addEventListener(type, () => { from = null; });
+  stage.addEventListener('pointerdown', (e) => { if (locked || from) return; from = { id: e.pointerId, d: away(e), wh }; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', (e) => { if (from?.id === e.pointerId && !locked) set(from.wh * 10 ** ((away(e) - from.d) * 7)); });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) stage.addEventListener(type, (e) => { if (from?.id === e.pointerId) from = null; });
 
   lock.addEventListener('click', () => {
     const before = Math.max(r().anchor, wh), all = Math.max(before, r().truth);

@@ -9,7 +9,7 @@
 // It matches words; it does not understand the article. So a note says "Hum has checked a claim like this", never
 // that the article is wrong, and a sentence that doesn't clearly match gets no note at all.
 
-import { ENERGY_UNITS, energyText, HOURS_A_YEAR, isPower, lines, POWER_UNITS, type Unit } from './convert';
+import { ENERGY_UNITS, energyText, HOURS_A_YEAR, isPower, lines, POWER_UNITS, typedNumber, type Unit } from './convert';
 import type { LocalHome } from './pure';
 import { esc, homesData, SITE } from './render';
 import type { AnswersSource, GlossaryTerm, Rung, Stamp } from './types';
@@ -116,6 +116,10 @@ const MULT: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9
 const UNIT_WORD = '(?:[kMGT]Wh|Wh|[kMG]W|(?:kilo|mega|giga|tera)?watt[ -]?hours?|(?:kilo|mega|giga)watts?|(?:Kilo|Mega|Giga|Tera)watt[ -]?hours?|(?:Kilo|Mega|Giga)watts?)';
 /** The digits are capped, and a match can't start inside a longer number, so a page of digits is read once and not over and over. */
 const SIZE = new RegExp(`(^|[^\\d.,]|\\D,)(\\d[\\d,]{0,14}(?:\\.\\d{1,9})?)[ -]?(?:(thousand|million|billion|trillion)[ -])?(${UNIT_WORD})\\b`, 'g');
+/** A size said per hour. Not "20 MW an hour ago" or "a 500 MW hourly average", which say when, or what kind of figure. */
+const PER_HOUR = /^\s?(?:\/ ?h\b|per hour\b|an hour\b(?! (?:ago|later|earlier|before|after|away|from|into)\b)|each hour\b|hourly\b(?=\s*(?:[.,;:!?)”"]|$)))/i;
+/** "1 200 MW": twelve hundred, or something numbered 1 and then 200 MW? Nobody can tell from the words, so no note. */
+const splitNumber = (digits: string, before: string) => /^\d{3}(?!\d)/.test(digits) && /(?:^|[^\d.,])\d{1,3}(?: \d{3})* $/.test(before);
 /** "MW", "megawatt-hours", "gigawatts" -> the converter's unit. */
 export function unitOf(w: string): Unit | null {
   if (w in ENERGY_UNITS || w in POWER_UNITS) return w as Unit;
@@ -186,10 +190,10 @@ function readParagraph(p: string, rules: Rule[], d: ReadData, seen: Set<string>,
   }
   for (const m of p.matchAll(SIZE)) {
     const [all, before, digits, many, word] = m as unknown as [string, string, string, string | undefined, string];
-    const unit = unitOf(word), n = Number(digits.replace(/,/g, '')) * (many ? MULT[many]! : 1), start = m.index + before.length;
-    if (!unit || !Number.isFinite(n) || n <= 0) continue;
+    const unit = unitOf(word), n = typedNumber(digits) * (many ? MULT[many]! : 1), start = m.index + before.length;
+    if (!unit || !Number.isFinite(n) || n <= 0 || splitNumber(digits, p.slice(Math.max(0, start - 16), start))) continue;
     const power = isPower(unit), end = m.index + all.length, rest = p.slice(end, end + 24);
-    const hour = power && /^\s?(?:\/ ?h\b|per hour\b|an hour\b|each hour\b|hourly\b)/i.exec(rest);
+    const hour = power && PER_HOUR.exec(rest);
     if (hour) {
       out.push({ kind: 'slip', start, end: end + hour[0].length, quote: p.slice(start, end + hour[0].length), text: `“${word}” already says how fast electricity is used, so “${hour[0].trim()}” doesn’t belong after it. Usually the writer means ${digits}${many ? ` ${many}` : ''} ${word}, or an amount in ${unit}h.` });
       continue;

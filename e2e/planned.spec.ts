@@ -87,3 +87,15 @@ test('Living near a data centre leads to it', async ({ page }) => {
   await page.locator('main a[href="/planned"]').click();
   await expect(page.locator('h1')).toHaveText('A data centre is planned near you');
 });
+
+test('The size stays in the address after a jump down the page, so a reload or a link keeps it', async ({ page }) => {
+  await page.goto('/planned');
+  await expect(page.locator('#pl-n')).toBeEnabled();
+  await page.locator('#pl-n').fill('500');
+  await expect(page).toHaveURL(/#n=500&u=MW$/);
+  await page.locator('.jump a[href="#ask"]').click();
+  await expect(page.locator('#ask')).toBeInViewport();
+  await expect(page).toHaveURL(/#n=500&u=MW$/);
+  await page.reload();
+  await expect(page.locator('#pl-title')).toHaveText('A 500 MW data centre');
+});

@@ -54,6 +54,20 @@ test.describe('with scripts off', () => {
   });
 });
 
+test('coming back to the page: the result matches the sliders the browser put back', async ({ page }) => {
+  await page.goto('/your-ai-year');
+  await expect(page.locator('#u-questionsPerDay')).toBeEnabled();
+  await page.locator('#u-questionsPerDay').fill('90');
+  await expect(page.locator('.y-who')).toContainText('90 questions a day');
+  await page.goto('/about');
+  await page.goBack();
+  await expect(page.locator('#u-questionsPerDay')).toBeEnabled();
+  await page.waitForTimeout(300);
+  const n = await page.locator('#u-questionsPerDay').inputValue(); // the browser decides whether it keeps them
+  await expect(page.locator('#v-questionsPerDay')).toHaveText(n);
+  await expect(page.locator('.y-who')).toContainText(`${n} questions a day`);
+});
+
 test('the front door and answers about you link to it', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#take a[href="/your-ai-year"]')).toBeAttached();

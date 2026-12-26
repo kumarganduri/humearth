@@ -259,4 +259,54 @@ test('a correction is one line on the answer, with its story a tap away', async 
   await expect(c.locator('p')).toBeHidden();
   await c.locator('summary').click();
   await expect(c.locator('p')).toContainText('The verdict was “No”');
+
+test('a question typed while another is being sent isn’t marked as sent', async ({ page }) => {
+  const sent: string[] = [];
+  let answer = () => {};
+  const held = new Promise<void>((done) => { answer = done; });
+  await page.route('**/api/ask', async (route) => { sent.push(route.request().postDataJSON().text); if (sent.length === 1) await held; await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+  await page.goto('/');
+  await page.locator('#q').fill('zebra dance');
+  await expect(page.locator('#ask-text')).toHaveText('“zebra dance”');
+  await page.locator('#ask-send').click();
+  await expect.poll(() => sent.length).toBe(1);
+  await page.locator('#q').fill('walrus opera');
+  await expect(page.locator('#ask-text')).toHaveText('“walrus opera”');
+  const back = page.waitForResponse('**/api/ask');
+  answer();
+  await back;
+  await page.waitForTimeout(200);
+  await expect(page.locator('#ask-done')).toHaveText('');
+  await page.locator('#ask-send').click();
+  await expect(page.locator('#ask-done')).toContainText('Sent.');
+  expect(sent).toEqual(['zebra dance', 'walrus opera']);
+});
+
+test('a search cleared before a failed load doesn’t say “Looking…” for ever', async ({ page }) => {
+  let fail = () => {};
+  const held = new Promise<void>((done) => { fail = done; });
+  await page.route('**/data/answers.json', async (route) => { await held; await route.abort(); });
+  await page.goto('/');
+  const first = await page.locator('#q-note').textContent();
+  await page.locator('#q').fill('water');
+  await expect(page.locator('#q-note')).toHaveText('Looking…');
+  await page.locator('#q').fill('');
+  fail();
+  await expect(page.locator('#q-note')).toHaveText(first!);
+});
+
+test('press and hold: a second finger coming and going doesn’t end the first one’s hold', async ({ page }) => {
+  await page.goto('/');
+  const btn = page.locator('#hold');
+  const at = (type: string, pointerId: number) => btn.evaluate((b, [t, id]) => {
+    b.setPointerCapture = () => {}; // made-up fingers can't be captured
+    b.dispatchEvent(new PointerEvent(t as string, { pointerId: id as number, pointerType: 'touch', bubbles: true, isPrimary: id === 11 }));
+  }, [type, pointerId] as const);
+  await at('pointerdown', 11);
+  await page.waitForTimeout(400);
+  await at('pointerdown', 12);
+  await at('pointerup', 12);
+  await expect(btn).toHaveText('Let go whenever you like');
+  await at('pointerup', 11);
+  await expect(btn).toHaveText('Hold it again');
 });

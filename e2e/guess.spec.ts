@@ -96,3 +96,29 @@ test('on a phone, the score picture goes to the share sheet, so it can go straig
   await expect.poll(() => page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(['hum-three-guesses.png image/png']);
   await ctx.close();
 });
+
+test('a second finger on the stage doesn’t throw the light', async ({ page }) => {
+  await page.goto('/guess');
+  const stage = page.locator('#g-stage');
+  const at = (type: string, pointerId: number, x: number) => stage.evaluate((s, [t, id, dx]) => {
+    s.setPointerCapture = () => {}; // made-up fingers can't be captured
+    const b = s.getBoundingClientRect();
+    s.dispatchEvent(new PointerEvent(t as string, { pointerId: id as number, clientX: b.left + b.width / 2 + (dx as number) * b.width, clientY: b.top + b.width / 2, bubbles: true }));
+  }, [type, pointerId, x] as const);
+  await at('pointerdown', 11, 0.1);
+  await at('pointermove', 11, 0.15);
+  const mine = await page.locator('#g-now').textContent();
+  await at('pointerdown', 12, 0.45);
+  await at('pointermove', 11, 0.15);
+  await expect(page.locator('#g-now')).toHaveText(mine!);
+  await at('pointerup', 12, 0.45);
+  await at('pointermove', 11, 0.2);
+  await expect(page.locator('#g-now')).not.toHaveText(mine!);
+});
+
+test('a friend’s link opened over a game that is already open counts too', async ({ page }) => {
+  await page.goto('/guess');
+  await expect(page.locator('#g-size')).toBeVisible();
+  await page.goto('/guess#vs=390.260.200');
+  await expect(page.locator('#g-friend')).toBeVisible();
+});
