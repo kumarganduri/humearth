@@ -443,6 +443,15 @@ export function homeBody(src: AnswersSource): string {
   <div class="share-row js-only"><button type="button" class="btn solid" id="copy-take">Copy these three</button><span class="muted" id="copied" aria-live="polite"></span></div>
 </section>
 
+<section class="fd-band" aria-labelledby="do-h">
+  <h2 id="do-h">What you can do</h2>
+  <ul class="fd-do">
+    <li><a href="/your-ai-year#y-c-h"><span class="big">Change your own year</span><span class="line">Set how you use AI, switch on a change, and see what it saves.</span></a></li>
+    <li><a href="/letter"><span class="big">Write to the people who decide</span><span class="line">A polite, sourced letter to your council, your electricity company or an AI company.</span></a></li>
+    <li><a href="/anywhere"><span class="big">Check any news story</span><span class="line">One click on a news site opens the story here, with Hum’s notes beside it.</span></a></li>
+  </ul>
+</section>
+
 <section class="fd-band" aria-labelledby="topics-h"><h2 id="topics-h">Browse by topic</h2><div class="shelves">${counts.map(([c, k]) => `<a href="/topics/${topicSlug(c)}"><span>${esc(c)}</span><span class="num muted">${k}</span></a>`).join('')}</div>
 <p class="more-links"><a href="/today">Today’s question</a><a href="/earth">The Earth</a><a href="/convert">Convert a number</a><a href="/your-ai-year">Your year of AI</a><a href="/topics" id="lucky">A random answer</a></p>
 <p class="status">${src.answers.length} reviewed answers. Each source shows the date its quote was checked on its page.</p></section>`;

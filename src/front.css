@@ -117,6 +117,14 @@
 .s-nobody { color: var(--color-ai); }
 
 /* 4. the takeaway */
+/* What you can do: three rows, each a whole link. */
+.fd-do { list-style: none; margin: 8px 0 0; padding: 0; }
+.fd-do li { border-top: 1px solid var(--color-rule); }
+.fd-do li:last-child { border-bottom: 1px solid var(--color-rule); }
+.fd-do a { display: grid; gap: 4px; padding: 16px 0; text-decoration: none; }
+.fd-do .big { font: 400 clamp(1.35rem, 3.8vw, 1.65rem)/1.2 var(--display); color: var(--color-data-centres); }
+.fd-do a:hover .big { text-decoration: underline; text-underline-offset: 4px; }
+.fd-do .line { color: var(--color-text-muted); font-size: .95rem; }
 .take { margin-top: 16px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); padding: 4px 22px; }
 .take > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--color-rule); }
 .take > div:first-child { border-top: 0; }

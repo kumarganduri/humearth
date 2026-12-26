@@ -21,6 +21,16 @@ for (const [w, h] of [[390, 664], [375, 667], [1280, 720]] as const) {
   });
 }
 
+test('front door: three things to do, and each link opens its page', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.fd-do a')).toHaveCount(3);
+  for (const [path, title] of [['/your-ai-year#y-c-h', 'Your year of AI'], ['/letter', 'Write to the people who decide'], ['/anywhere', 'Hum on any page']] as const) {
+    await page.goto('/');
+    await page.locator(`.fd-do a[href="${path}"]`).click();
+    await expect(page.locator('h1')).toHaveText(title);
+  }
+});
+
 test('front door: five sizes, from one question to all the world’s data centres', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#zoom-steps li')).toHaveCount(5);
