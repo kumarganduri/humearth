@@ -136,14 +136,14 @@ export function guessBody(rounds: Round[]): string {
 <script type="application/json" id="guess-data">${JSON.stringify(rounds).replace(/</g, '\\u003c')}</script>
 <div class="g-words">
   <p class="g-at num js-only" id="g-at">1 of ${rounds.length}</p>
-  <h1 id="g-ask" tabindex="-1">${esc(r.ask)}</h1>
+  <h1 id="g-ask" tabindex="-1" aria-describedby="g-at">${esc(r.ask)}</h1>
   <p class="g-hint" id="g-hint">${esc(r.hint)}</p>
   <p class="g-friend js-only" id="g-friend" hidden>A friend sent you this. Their guesses are waiting at the end, next to yours.</p>
 </div>
 <div class="g-stage js-only" id="g-stage"><svg viewBox="0 0 ${VIEW} ${VIEW_H}" id="g-svg" aria-hidden="true" focusable="false"><circle id="g-truth" cx="${CENTRE}" cy="${CENTRE}" r="0"/><circle id="g-mine" cx="${CENTRE}" cy="${CENTRE}" r="${R_MAX / 2}"/><circle id="g-ring" cx="${CENTRE}" cy="${CENTRE}" r="${R_MAX}"/><g id="g-labels"></g></svg></div>
 <div class="g-do js-only" id="g-do">
   <p class="g-now" id="g-now">Drag the light</p>
-  <input type="range" id="g-size" min="0" max="${STEPS}" step="1" value="${toStep(r, waiting(r))}" aria-labelledby="g-ask" aria-describedby="g-hint" />
+  <input type="range" id="g-size" min="0" max="${STEPS}" step="1" value="${toStep(r, waiting(r))}" aria-valuetext="not set yet, waiting at ${esc(guessWords(r, waiting(r)))}" aria-labelledby="g-ask" aria-describedby="g-hint" />
   <p><button type="button" class="btn solid" id="g-lock" disabled>That’s my guess</button></p>
 </div>
 <div class="g-after" id="g-after" hidden></div>
@@ -157,7 +157,7 @@ export function afterHtml(r: Round, wh: number, last: boolean): string {
   const { miss } = judge(r, wh);
   const mine = guessWords(r, wh);
   const said = miss === 'right' ? `You said ${mine}. That’s ${r.key === 'one' ? 'inside the published range' : 'about right'}.` : `You said ${mine}: ${missWords(r, wh)}.`;
-  return `<h2 id="g-title" tabindex="-1">${esc(r.title)}</h2><p class="g-said">${esc(said)}</p><p><button type="button" class="btn solid" id="g-next">${last ? 'See how you did' : 'Next'}</button></p><p class="g-body">${esc(r.body)} <a href="${r.href}">${esc(r.link)}</a></p>`;
+  return `<h2 id="g-title" tabindex="-1" aria-describedby="g-said">${esc(r.title)}</h2><p class="g-said" id="g-said">${esc(said)}</p><p><button type="button" class="btn solid" id="g-next">${last ? 'See how you did' : 'Next'}</button></p><p class="g-body">${esc(r.body)} <a href="${r.href}">${esc(r.link)}</a></p>`;
 }
 
 export function endHtml(rounds: Round[], guesses: number[], friend?: number[] | null): string {
@@ -165,7 +165,7 @@ export function endHtml(rounds: Round[], guesses: number[], friend?: number[] | 
     const { miss } = judge(r, guesses[i]!);
     return `<li><span class="w">${esc(SHORT[r.key])}</span><span class="m num ${miss}">${esc(missWords(r, guesses[i]!))}</span><span class="t">${esc(r.title)}</span>${friend ? `<span class="f">Your friend: ${esc(missWords(r, friend[i]!))}</span>` : ''}</li>`;
   }).join('');
-  return `<h2 id="g-done" tabindex="-1">${esc(ending(rounds, guesses))}</h2>
+  return `<h1 id="g-done" tabindex="-1">${esc(ending(rounds, guesses))}</h1>
 <ol class="g-score">${rows}</ol>
 <p class="g-moral">Your own question is tiny. All the world’s data centres together are a country, and growing. Both are true.</p>
 ${dotLine(rounds[0]!.truth, rounds[1]!.truth)}

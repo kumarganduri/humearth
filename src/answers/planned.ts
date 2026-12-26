@@ -117,7 +117,8 @@ export function plannedBody(src: AnswersSource): string {
 <p class="jump no-print"><a href="#known">What is known</a><a href="#ask">Questions to ask</a><a href="#take">Copy or print</a></p>
 
 <h2 id="pl-title">${esc(sheetTitle(a))}</h2>
-<section class="y-card" id="pl-card" aria-live="polite" aria-label="How big that is">${sizeCardHtml(a, data.rungs)}</section>
+<section class="y-card" id="pl-card" aria-label="How big that is">${sizeCardHtml(a, data.rungs)}</section>
+<p class="sr-only" id="pl-say" role="status"></p>
 <div id="pl-notes"><p class="say">${esc(POWER_NOTE)}</p>
 <p class="src"><span id="pl-from">${yardstickLine(data.from)}</span> <span class="no-print">How that compares with other sites: <a href="${answerUrl('big-data-centre')}">${esc(get('big-data-centre').q)}</a></span></p></div>
 

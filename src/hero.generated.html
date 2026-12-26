@@ -8,7 +8,7 @@
   </div>
   <p class="passed-short" id="passed-short" aria-hidden="true">Passed 8 of 15 countries. Biggest so far: France.</p>
   <div class="controls">
-    <output class="year num" id="year" for="slider">2025</output>
+    <output class="year num" id="year" for="slider" aria-live="off">2025</output><span class="sr-only" id="year-live" role="status"></span>
     <input type="range" id="slider" min="2017" max="2035" step="1" value="2025" aria-label="Year" aria-valuetext="2025" disabled>
     <button type="button" class="btn" id="play" disabled>Play 2017 to 2035</button>
     <button type="button" class="icon-btn hum-btn js-only" id="hum" aria-pressed="false" aria-label="Turn on the hum" title="The hum: louder with more electricity, wavering in forecast years"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
@@ -74,10 +74,11 @@
   <h2 id="heading-you">Your part</h2>
   <p class="say-big">Your typing is small. Your video isn’t. And your voice is the big one.</p>
   <div class="calc-grid">
-    <div class="ctrls"><div class="ctrl"><label for="u-questionsPerDay">AI questions a day <output class="num" id="v-questionsPerDay" for="u-questionsPerDay">20</output></label><input type="range" id="u-questionsPerDay" data-k="questionsPerDay" min="0" max="100" step="1" value="20" disabled></div><div class="ctrl"><label for="u-picturesPerWeek">AI pictures a week <output class="num" id="v-picturesPerWeek" for="u-picturesPerWeek">3</output></label><input type="range" id="u-picturesPerWeek" data-k="picturesPerWeek" min="0" max="40" step="1" value="3" disabled></div><div class="ctrl"><label for="u-videosPerWeek">Short AI videos a week <output class="num" id="v-videosPerWeek" for="u-videosPerWeek">1</output></label><input type="range" id="u-videosPerWeek" data-k="videosPerWeek" min="0" max="10" step="1" value="1" disabled></div></div>
+    <div class="ctrls"><div class="ctrl"><label for="u-questionsPerDay">AI questions a day <output class="num" aria-live="off" id="v-questionsPerDay" for="u-questionsPerDay">20</output></label><input type="range" id="u-questionsPerDay" data-k="questionsPerDay" min="0" max="100" step="1" value="20" disabled></div><div class="ctrl"><label for="u-picturesPerWeek">AI pictures a week <output class="num" aria-live="off" id="v-picturesPerWeek" for="u-picturesPerWeek">3</output></label><input type="range" id="u-picturesPerWeek" data-k="picturesPerWeek" min="0" max="40" step="1" value="3" disabled></div><div class="ctrl"><label for="u-videosPerWeek">Short AI videos a week <output class="num" aria-live="off" id="v-videosPerWeek" for="u-videosPerWeek">1</output></label><input type="range" id="u-videosPerWeek" data-k="videosPerWeek" min="0" max="10" step="1" value="1" disabled></div></div>
     <div class="outs" id="calc-out"><div class="out-line" data-ch="energy"><span class="k">Electricity</span><span class="val"><span class="first"><span class="mid num">140</span> Wh <span class="muted">a week</span></span><span class="rng">from 60.8 to 1,359</span></span><span class="sr-only">Electricity: 60.8 · 140 · 1,359 Wh a week</span></div><div class="out-line" data-ch="co2"><span class="k">CO₂</span><span class="val"><span class="first"><span class="mid num">66.2</span> g CO₂ <span class="muted">a week</span></span><span class="rng">from 7.6 to 761</span></span><span class="sr-only">CO₂: 7.6 · 66.2 · 761 g CO₂ a week</span></div><div class="out-line" data-ch="water"><span class="k">Water</span><span class="val"><span class="first"><span class="mid num">0.355</span> litres <span class="muted">a week</span></span><span class="rng">from 0.00729 to 7.45</span></span><span class="sr-only">Water: 0.00729 · 0.355 · 7.45 litres a week</span></div></div>
   </div>
-  <p class="say" id="calc-say" aria-live="polite">Your questions: 46.2 Wh. Your pictures: 3.66 Wh. Your videos: 90 Wh, 64% of your week.</p>
+  <p class="say" id="calc-say">Your questions: 46.2 Wh. Your pictures: 3.66 Wh. Your videos: 90 Wh, 64% of your week.</p>
+  <p class="sr-only" id="calc-live" role="status"></p>
   <p class="src">Low · middle · high, from the figures on <a href="/how-we-know#numbers">How we know</a>. One week, everything counted at the data centre (not your phone).</p>
 </section>
 <section class="col reduce" id="reduce" aria-labelledby="heading-reduce">

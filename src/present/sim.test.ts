@@ -48,7 +48,7 @@ describe('prebuilt page', () => {
   const h = simPageHtml(c, s, gl);
   it('starts at the world average, controls disabled until JS, one-grid-at-a-time table', () => {
     expect(h).toContain('id="s-world" data-grid="world" min="0" max="100" step="5" value="100" disabled');
-    expect(h).toContain('<output class="num" id="s-worldv" for="s-world">100%</output>');
+    expect(h).toContain('<output class="num" aria-live="off" id="s-worldv" for="s-world">100%</output>');
     expect(h.match(/<tr><th scope="row">/g)).toHaveLength(5);
     expect(h).toContain('970 vs 1,200 TWh');
   });

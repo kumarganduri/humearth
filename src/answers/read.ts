@@ -268,7 +268,7 @@ export function noteHtml(x: Note, d: ReadData): string {
 
 export function readingHtml(r: Reading, d: ReadData): string {
   const by = new Map(d.answers.map((a) => [a.slug, a]));
-  return `<h2 id="rd-sum" tabindex="-1">${esc(summary(r))}</h2>
+  return `<h1 id="rd-sum" tabindex="-1">${esc(summary(r))}</h1>
 <p class="rd-care muted">Hum matches words, it doesn’t judge the article. No note means Hum found no match, not that a sentence is right.</p>
 <div class="rd-text">${r.paragraphs.map((p) => `<div class="rd-row"><p class="rd-p">${markedHtml(p.text, p.notes)}</p>${p.notes.length ? `<ol class="rd-notes">${p.notes.map((x) => noteHtml(x, d)).join('')}</ol>` : ''}</div>`).join('')}</div>
 ${r.places.length ? `<h2 class="rd-h">Places in this story</h2><ul class="rows">${r.places.map((s) => `<li><a href="/q/${s}"><span>${esc(by.get(s)!.q)}</span><span></span><span class="sub">${esc(by.get(s)!.plain)}</span></a></li>`).join('')}</ul>` : ''}

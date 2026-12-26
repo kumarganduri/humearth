@@ -7,6 +7,7 @@ import './analytics';
 import './base.css';
 import './answers.css';
 import './year.css';
+import { cardSays, sayer } from './answers/say';
 import { bindShares } from './answers/share';
 import { homeFor, type LocalHome } from './answers/pure';
 import { amountFromHash, CONVERT_PATH, convertCardHtml, convertHash, isPower, readAmount, shareText, type Amount } from './answers/convert';
@@ -21,10 +22,12 @@ function start() {
   const homes = $('homes-data')?.textContent;
   const home = homes ? homeFor(JSON.parse(homes) as LocalHome[], navigator.languages ?? [navigator.language]) : null;
   const presets = [...document.querySelectorAll<HTMLButtonElement>('.convert .preset')];
+  const say = sayer('cv-say');
   let linkTimer = 0;
   const update = (keep = true) => {
     const a = readAmount(num.value, unit.value);
     card.innerHTML = convertCardHtml(a, rungs, home);
+    if (keep) say(cardSays(card));
     note.hidden = !a || !isPower(a.u);
     for (const b of presets) b.setAttribute('aria-pressed', String(!!a && Number(b.dataset.n) === a.n && b.dataset.u === a.u));
     if (share && a) {

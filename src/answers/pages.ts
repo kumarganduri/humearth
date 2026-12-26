@@ -28,6 +28,10 @@ export function navHtml(current?: string): string {
   return `<header class="nav"><a class="wordmark" href="/" aria-label="Hum home">Hum</a><nav aria-label="Main" class="nav-links">${links}</nav></header>`;
 }
 
+/** Shown by CSS alone, ten seconds on, if the page's script never woke (src/analytics.ts marks it awake): a dropped
+ *  connection, or a page kept from before an update. Reading still works; the buttons don't. */
+export const LATE_HTML = '<aside class="late" aria-label="This page">The buttons on this page haven’t loaded, so they won’t work yet. <a href="">Load the page again</a></aside>';
+
 export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href="/guess">Three guesses</a><a href="/read">Read a story with Hum</a><a href="/claims">Claims, checked</a><a href="/topics">All topics</a><a href="/how-we-know">How we know</a><a href="/about">Who makes Hum</a><a href="/about#everything">Everything on Hum</a></nav><p>Hum is open source. Every number is sourced, with the date its quote was checked.</p></footer>`;
 
 /** Everything else, once, on /about: what it is in a line, so nobody has to guess from a name. */
@@ -84,7 +88,7 @@ export function pageShell(p: Shell): string {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    ${navHtml(p.nav)}
+    ${navHtml(p.nav)}${p.script ? `\n    ${LATE_HTML}` : ''}
     <main id="main" tabindex="-1" class="v4">
 ${p.body}
     </main>
@@ -384,7 +388,7 @@ export function homeBody(src: AnswersSource): string {
 
   const claimCards = claims.map((a) => `<article class="fd-claim" data-slug="${a.slug}"><p class="heard">You’ve probably heard</p><p class="said">${esc(a.heard!.replace(/^“|”$/g, ''))}</p>
 <button type="button" class="tap js-only" aria-expanded="false" aria-controls="v-${a.slug}">Tap for Hum’s verdict</button>
-<div class="after" id="v-${a.slug}"><span class="stamp-big ${stampClass(a.stamp!)}">${esc(a.stamp!)}</span><p class="result">${esc(a.plain)}</p><a class="more" href="/q/${a.slug}">See the sources →</a></div></article>`).join('');
+<div class="after" id="v-${a.slug}"><span class="stamp-big ${stampClass(a.stamp!)}">${esc(a.stamp!)}</span><p class="result" id="r-${a.slug}">${esc(a.plain)}</p><a class="more" href="/q/${a.slug}" aria-describedby="r-${a.slug}">See the sources →</a></div></article>`).join('');
 
   return `<section class="fd-hero" aria-labelledby="front-h">
   <div class="fd-text">
@@ -395,6 +399,7 @@ export function homeBody(src: AnswersSource): string {
       <div class="js-only" role="search"><label for="q">Heard a claim? Look it up</label><input id="q" type="search" maxlength="120" autocomplete="off" placeholder="e.g. water, Ireland, my electricity bill" aria-controls="picks" aria-describedby="q-note" /></div>
       <div class="ask-box js-only" id="ask" hidden><p>Nothing on this yet. Want Hum to check it? Hum keeps only this text and the day, for 90 days. Nothing else about you or your device is kept. Please leave out names and other personal details.</p><blockquote id="ask-text"></blockquote><p><button type="button" class="btn" id="ask-send">Send this question</button> <span class="muted" id="ask-done" aria-live="polite"></span></p></div>
       <p class="note muted" id="q-note">${src.answers.length} checked answers. Some people start with these:</p>
+      <p class="sr-only" id="q-say" role="status"></p>
       <ul class="picks" id="picks">${FIND_START.slice(0, FIND_SHOWN).map((s) => findRow(bySlug.get(s)!)).join('')}</ul>
       <p class="near-link"><a href="/near-a-data-centre">Live near a data centre? Start here <span aria-hidden="true">→</span></a></p>
     </div>
@@ -406,6 +411,7 @@ export function homeBody(src: AnswersSource): string {
     <p class="v num"><span id="ctr" class="derived">0</span> <small>kWh</small></p>
     ${holdHtml({ label: 'a US home', wh: src.ladder.find((r) => r.key === 'homeyear')!.wh })}
     <p class="how">Every second, about ${perSecondCharges} phone charges. Hum’s sum: ${esc(energy(all.wh))} a year (${esc(all.note.replace(/^about [^ ]+ TWh /, '').replace(/^in /, ''))}) spread over the seconds in a year.</p>
+    <button type="button" class="ctr-hold" id="ctr-hold">Pause counting</button>
   </div>
 </section>
 

@@ -79,7 +79,7 @@ ${facts}
 export function quizBody(src: AnswersSource): string {
   return `<section class="today quiz" aria-labelledby="quiz-h"><h1 id="quiz-h">Test yourself</h1>
 <p class="lede">${QUIZ_SIZE} guesses about AI’s electricity, water and CO₂. After each one you see the answer and where it comes from.</p>
-<p class="muted" id="quiz-note">Drawn from ${quizPool(src).length} checked answers. Your guesses stay on this page: nothing is stored or sent.</p>
+<p class="muted" id="quiz-note" role="status">Drawn from ${quizPool(src).length} checked answers. Your guesses stay on this page: nothing is stored or sent.</p>
 <p class="js-only quiz-starts"><button type="button" class="btn solid" id="quiz-start" data-kind="mix">Start</button> <button type="button" class="btn" id="quiz-claims" data-kind="claims">Only claims: true or false?</button></p>
 <noscript><p>The quiz needs scripts. Without them, <a href="/topics">every answer is here to read</a>.</p></noscript>
 <div class="card" id="card" hidden></div>

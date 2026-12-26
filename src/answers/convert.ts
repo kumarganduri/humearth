@@ -161,7 +161,8 @@ export function convertBody(src: AnswersSource): string {
 <div class="cv-in js-only" role="group" aria-label="The number to convert"><div><label for="cv-n">Number</label><input id="cv-n" type="text" inputmode="decimal" autocomplete="off" value="${START.n}" disabled></div><div><label for="cv-u">Unit</label><select id="cv-u" disabled><optgroup label="An amount of electricity">${(Object.keys(ENERGY_UNITS) as Unit[]).map(opt).join('')}</optgroup><optgroup label="A size, running all year">${(Object.keys(POWER_UNITS) as Unit[]).map(opt).join('')}</optgroup></select></div></div>
 <div class="presets js-only" role="group" aria-label="Try">${EXAMPLES.map((a) => preset(a)).join('')}${worldPreset}</div>
 <noscript><p class="muted">With scripts off this shows one example: a site of ${esc(amountText(START))}.</p></noscript>
-<section class="y-card" id="cv-card" aria-live="polite" aria-label="In everyday things">${convertCardHtml(START, rungs)}</section>
+<section class="y-card" id="cv-card" aria-label="In everyday things">${convertCardHtml(START, rungs)}</section>
+<p class="sr-only" id="cv-say" role="status"></p>
 <p class="say" id="cv-note"${isPower(START.u) ? '' : ' hidden'}>${esc(POWER_NOTE)}</p>
 <div class="share js-only" id="cv-share" data-share-text="${esc(shareText(START, rungs))}" data-share-url="${SITE}${CONVERT_PATH}${convertHash(START)}"><button type="button" class="btn solid">Share this</button> <span class="share-done muted" aria-live="polite"></span></div>
 <p class="muted">The number stays on this page. A shared link carries it after a #, the part of a link browsers never send to a server.</p>

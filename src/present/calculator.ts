@@ -94,7 +94,7 @@ export function outputsHtml(o: CalculatorOutputs): string {
 export function calculatorHtml(c: Constants): string {
   const o = calculatorOutputs(DEFAULT_USAGE, c);
   const ctrl = (k: keyof Usage) =>
-    `<div class="ctrl"><label for="u-${k}">${esc(LIMITS[k].label)} ${esc(LIMITS[k].per)} <output class="num" id="v-${k}" for="u-${k}">${DEFAULT_USAGE[k]}</output></label><input type="range" id="u-${k}" data-k="${k}" min="0" max="${LIMITS[k].max}" step="1" value="${DEFAULT_USAGE[k]}" disabled></div>`;
+    `<div class="ctrl"><label for="u-${k}">${esc(LIMITS[k].label)} ${esc(LIMITS[k].per)} <output class="num" aria-live="off" id="v-${k}" for="u-${k}">${DEFAULT_USAGE[k]}</output></label><input type="range" id="u-${k}" data-k="${k}" min="0" max="${LIMITS[k].max}" step="1" value="${DEFAULT_USAGE[k]}" disabled></div>`;
   return `<section class="col calc" id="your-part" aria-labelledby="heading-you">
   <h2 id="heading-you">Your part</h2>
   <p class="say-big">Your typing is small. Your video isn’t. And your voice is the big one.</p>
@@ -102,7 +102,8 @@ export function calculatorHtml(c: Constants): string {
     <div class="ctrls">${ctrl('questionsPerDay')}${ctrl('picturesPerWeek')}${ctrl('videosPerWeek')}</div>
     <div class="outs" id="calc-out">${outputsHtml(o)}</div>
   </div>
-  <p class="say" id="calc-say" aria-live="polite">${esc(o.sentence)}</p>
+  <p class="say" id="calc-say">${esc(o.sentence)}</p>
+  <p class="sr-only" id="calc-live" role="status"></p>
   <p class="src">Low · middle · high, from the figures on <a href="/how-we-know#numbers">How we know</a>. One week, everything counted at the data centre (not your phone).</p>
 </section>`;
 }

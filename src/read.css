@@ -5,7 +5,7 @@ main.v4:has(.rd.open) { max-width: 1120px; }
 #rd-in[hidden], #rd-out[hidden] { display: none; }
 .rd label { display: block; font-weight: 700; margin-bottom: 8px; }
 .rd textarea { width: 100%; padding: 14px 16px; border-radius: var(--rounded-md); border: 1.5px solid #5C6573; background: var(--color-surface); color: var(--color-text); font: inherit; resize: vertical; min-height: 180px; }
-.rd textarea:focus { border-color: var(--color-focus); outline: none; }
+.rd textarea:focus { border-color: var(--color-focus); }
 .rd-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px !important; }
 #rd-sum { font: 400 clamp(1.6rem, 5.4vw, 2.3rem)/1.15 var(--display); margin: 0; max-width: 24em; text-wrap: balance; }
 #rd-sum:focus { outline: none; }

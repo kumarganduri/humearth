@@ -54,7 +54,7 @@ a { color: var(--color-data-centres); text-underline-offset: 3px; }
 .derived { text-decoration: underline dotted; text-underline-offset: 4px; }
 .btn { appearance: none; background: transparent; cursor: pointer; border: 1px solid var(--color-data-centres); color: var(--color-data-centres); padding: 10px 16px; border-radius: var(--rounded-md); font: 700 1rem/1 var(--body); min-height: 44px; }
 .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--color-data-centres) 12%, transparent); }
-.btn:disabled { opacity: .45; cursor: default; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: default; }
 .src { font-size: .85rem; color: var(--color-text-muted); margin: var(--space-md) 0 0; }
 .src a { color: var(--color-text-muted); }
 .btn.solid { background: var(--color-data-centres); color: var(--color-on-primary); }
@@ -80,6 +80,12 @@ main:focus { outline: none; }
   .btn:active:not(:disabled), .kind:active:not(:disabled), .icon-btn:active { transform: scale(.97); }
 }
 
+/* The page's script never came (src/answers/pages.ts, LATE_HTML): said after ten seconds, by CSS alone. */
+.late { position: fixed; inset: auto 0 0; z-index: 50; padding: 12px 20px; background: var(--color-surface); border-top: 1px solid var(--color-rule); visibility: hidden; animation: late 0s 10s forwards; }
+.late a { display: inline-flex; align-items: center; min-height: 44px; }
+.awake .late { display: none; }
+@keyframes late { to { visibility: visible; } }
+
 /* The footer: the same seven links under every page, as wide as the page above it. */
 .foot { max-width: 640px; margin: 0 auto; padding: var(--space-lg) 20px var(--space-2xl); border-top: 1px solid var(--color-rule); font-size: .875rem; color: var(--color-text-muted); display: flex; flex-direction: column; gap: 8px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
@@ -93,3 +99,16 @@ main:focus { outline: none; }
 input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: #3B414C; }
 input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--color-data-centres); }
 input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #FFF; }
+
+/* Windows high contrast (forced colours) paints every background over. Where the colour is the data, keep it, on its
+   own night ground; a choice that is only a colour gets a thicker border. */
+@media (forced-colors: active) {
+  .race .bar, .race .fill, .race .band, .race .ai, .ai-key, .split, .split *, .split-legend i, .g-fill, .cut-fill, .stack, .stack span, .gauge .bar, .gauge .bar *, .pool, .pool *, .sw, .fd-legend i, .lights i, .dot, .progress span, .badge { forced-color-adjust: none; }
+  .fan, .fig svg, .ladder svg, .spark, .g-stage { forced-color-adjust: none; background: var(--color-night); }
+  .globe-canvas { forced-color-adjust: none; }
+  .race .bar, .g-bar, .cut-bar { background: var(--color-night); forced-color-adjust: none; }
+  .sw, .fd-legend i, .split-legend i, .ai-key { outline: 1px solid CanvasText; }
+  .preset[aria-pressed="true"], .kind[aria-pressed="true"], .hum-btn[aria-pressed="true"], #hold.held { border: 3px solid Highlight; }
+  .navlink[aria-current="page"] { text-decoration: underline; }
+  .go, .btn.solid { border: 2px solid; }
+}

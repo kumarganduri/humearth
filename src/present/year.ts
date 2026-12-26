@@ -164,7 +164,7 @@ export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string):
   const start: Usage = { questionsPerDay: cmp.typicalPerDay, picturesPerWeek: 0, videosPerWeek: 0 };
   const y = yearResult(start, c);
   const ctrl = (k: keyof Usage) =>
-    `<div class="ctrl"><label for="u-${k}">${esc(LIMITS[k].label)} ${esc(LIMITS[k].per)} <output class="num" id="v-${k}" for="u-${k}">${start[k]}</output></label><input type="range" id="u-${k}" data-k="${k}" min="0" max="${LIMITS[k].max}" step="1" value="${start[k]}" disabled></div>`;
+    `<div class="ctrl"><label for="u-${k}">${esc(LIMITS[k].label)} ${esc(LIMITS[k].per)} <output class="num" aria-live="off" id="v-${k}" for="u-${k}">${start[k]}</output></label><input type="range" id="u-${k}" data-k="${k}" min="0" max="${LIMITS[k].max}" step="1" value="${start[k]}" disabled></div>`;
   const preset = (label: string, u: Usage, on = false) =>
     `<button type="button" class="btn quiet preset" data-q="${u.questionsPerDay}" data-p="${u.picturesPerWeek}" data-v="${u.videosPerWeek}" aria-pressed="${on}">${esc(label)}</button>`;
   const v = c.values;
@@ -176,7 +176,8 @@ export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string):
 <div class="presets js-only" role="group" aria-label="Start from">${preset(`About ${cmp.typicalPerDay} typical questions a day`, start, true)}${preset(`A heavy user: ${cmp.heavyPerDay} a day`, { questionsPerDay: cmp.heavyPerDay, picturesPerWeek: 0, videosPerWeek: 0 })}</div>
 <div class="ctrls">${ctrl('questionsPerDay')}${ctrl('picturesPerWeek')}${ctrl('videosPerWeek')}</div>
 <noscript><p class="muted">With scripts off this shows about ${cmp.typicalPerDay} typical questions a day: OpenAI’s paper counts about ${formatNumber(Math.round(cmp.typicalPerWeek))} messages a week for each user.</p></noscript>
-<section class="y-card" id="y-card" aria-live="polite" aria-label="Your year">${yearCardHtml(y, cmp)}</section>
+<section class="y-card" id="y-card" aria-label="Your year">${yearCardHtml(y, cmp)}</section>
+<p class="sr-only" id="y-live" role="status"></p>
 <p class="say" id="y-say">${esc(breakdown(y, c))}</p>
 <div class="share js-only" id="y-share" data-share-text="${esc(shareText(y, cmp))}" data-share-url="https://humearth.org${YEAR_PATH}${shareHash(start)}"><button type="button" class="btn solid">Share my year</button> <span class="share-done muted" aria-live="polite"></span></div>
 <p class="muted">Your answers stay on this page. A shared link carries them after a #, the part of a link browsers never send to a server.</p>

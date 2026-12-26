@@ -17,6 +17,7 @@ import { homeFor, searchFromHash, searchHash, timesFit, type LocalHome } from '.
 import { find, foundNote, FOUND_SHOWN } from './answers/find';
 import { findRow, FIND_SHOWN, FIND_START, REPO } from './answers/pages';
 import { holdShare, holdWords, homesIn, MAX_LIGHTS } from './answers/hold';
+import { sayer } from './answers/say';
 import { bindShares } from './answers/share';
 import { cleanAsk } from './ask/clean';
 import type { AnswersFile, Findable } from './answers/types';
@@ -39,13 +40,20 @@ async function getJson<T>(name: string): Promise<T> {
 /* ---------- the live counter ---------- */
 
 function startCounter() {
-  const box = $('counter'), out = $('ctr');
+  const box = $('counter'), out = $('ctr'), hold = $('ctr-hold');
   if (!box || !out) return;
   const kwhPerSecond = Number(box.dataset.whYear) / 1000 / (365 * 24 * 3600);
   const t0 = performance.now();
   const tick = () => { out.textContent = Math.round(((performance.now() - t0) / 1000) * kwhPerSecond).toLocaleString('en-US'); };
   tick();
-  setInterval(tick, reduceMotion() ? 1000 : 100);
+  let timer = 0;
+  const run = () => { timer = window.setInterval(tick, reduceMotion() ? 1000 : 100); };
+  run();
+  // Numbers that change by themselves need a way to stop them (WCAG 2.2.2), as on /live.
+  hold?.addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = 0; } else { tick(); run(); }
+    hold.textContent = timer ? 'Pause counting' : 'Resume counting';
+  });
 }
 
 /* ---------- press and hold ---------- */
@@ -57,7 +65,10 @@ function startHold() {
   if (!btn || !box || !lights || !said || !more || !share || !allWh) return;
   const local = data ? homeFor(JSON.parse(data) as LocalHome[], navigator.languages ?? [navigator.language]) : null;
   const home = local ? { label: local.label, wh: local.kwh * 1000 } : { label: box.dataset.home!, wh: Number(box.dataset.homeWh) };
-  let since = 0, timer = 0;
+  let since = 0, timer = 0, lastPress = -Infinity;
+  /** Started by a tap: it runs until the next press, for hands, switches and screen readers that can't hold. */
+  let latched = false;
+  const TAP = .3; // seconds; shorter than this is a tap, not a hold
   const seconds = () => (performance.now() - since) / 1000;
   const light = () => {
     const n = Math.min(MAX_LIGHTS, Math.floor(homesIn(seconds(), allWh, home)));
@@ -74,19 +85,23 @@ function startHold() {
     if (!since) return;
     const s = seconds();
     light(); clearInterval(timer); since = 0;
-    btn.classList.remove('held'); btn.textContent = 'Hold it again';
+    latched = false; btn.classList.remove('held'); btn.textContent = 'Hold it again';
     said.textContent = holdWords(s, allWh, home);
     share.dataset.shareText = holdShare(s, allWh, home);
     more.hidden = false;
   };
-  btn.addEventListener('pointerdown', (e) => { if (e.button) return; btn.setPointerCapture(e.pointerId); down(); });
-  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'] as const) btn.addEventListener(t, up);
+  const latch = () => { latched = true; btn.textContent = 'Press again to stop'; };
+  const press = () => { if (latched) up(); else down(); };
+  const letGo = () => { if (!since || latched) return; if (seconds() < TAP) latch(); else up(); };
+  btn.addEventListener('pointerdown', (e) => { if (e.button) return; lastPress = performance.now(); btn.setPointerCapture(e.pointerId); press(); });
+  for (const t of ['pointerup', 'lostpointercapture'] as const) btn.addEventListener(t, letGo);
+  for (const t of ['pointercancel', 'blur'] as const) btn.addEventListener(t, up);
   btn.addEventListener('contextmenu', (e) => { if (since) e.preventDefault(); }); // a long press isn't a right click here
   const key = (e: KeyboardEvent) => e.key === ' ' || e.key === 'Enter';
-  btn.addEventListener('keydown', (e) => { if (key(e)) { e.preventDefault(); if (!e.repeat) down(); } });
-  btn.addEventListener('keyup', (e) => { if (key(e)) { e.preventDefault(); up(); } });
-  // Screen readers and switches press without holding: once starts it, once more stops it.
-  btn.addEventListener('click', (e) => { if (e.detail === 0) (since ? up : down)(); });
+  btn.addEventListener('keydown', (e) => { if (key(e)) { e.preventDefault(); if (!e.repeat) press(); } });
+  btn.addEventListener('keyup', (e) => { if (key(e)) { e.preventDefault(); letGo(); } });
+  // Some screen readers send only a click: once starts it, once more stops it.
+  btn.addEventListener('click', (e) => { if (e.detail !== 0 || performance.now() - lastPress < 1000) return; if (since) up(); else { down(); latch(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) up(); });
   bindShares(box);
 }
@@ -116,6 +131,7 @@ async function startGlobe() {
       tracked: new Set(countries.countries.map((c) => c.name)),
       reduceMotion: reduceMotion(),
       centred: true,
+      label: 'The Earth at night. Countries that use less electricity than the world’s data centres are lit, and the biggest data-centre hubs glow.',
       onPick: () => {},
       onSpinChange: show,
     });
@@ -196,6 +212,9 @@ function startLookup() {
   if (!input || !list || !note) return;
   let data: Data | null = null;
   const ask = askBox();
+  // The count changes with every letter: a screen reader hears it once, when the typing stops.
+  const say = sayer('q-say');
+  const tell = (text: string, aloud = true) => { note.textContent = text; if (aloud) say(text); };
   const load = () => (data ? Promise.resolve(data) : getJson<Data>('answers').then((d) => (data = d)));
   input.addEventListener('focus', () => void load().catch(() => {}), { once: true });
   // On a phone the box sits low on the first screen, so results would land out of sight: bring the box to the top.
@@ -234,12 +253,20 @@ function startLookup() {
   input.addEventListener('input', async () => {
     const v = input.value.trim();
     keepLink(v);
+    if (!data && v) tell('Looking…', false);
     const d = await load().catch(() => null);
-    if (!d || input.value.trim() !== v) return;
+    if (input.value.trim() !== v) return;
+    if (!d) {
+      if (!v) return;
+      const sorry = 'Couldn’t load Hum’s answers just now. Type again in a moment, or see all topics.';
+      tell(sorry);
+      note.innerHTML = sorry.replace('all topics', '<a href="/topics">$&</a>');
+      return;
+    }
     if (!v) ask.hide();
     const bySlug = new Map(d.answers.map((a) => [a.slug, a]));
     const start = FIND_START.map((s) => bySlug.get(s)).filter((a): a is Data['answers'][number] => !!a);
-    if (!v) { list.innerHTML = start.slice(0, FIND_SHOWN).map(findRow).join(''); note.textContent = `${d.answers.length} checked answers. Some people start with these:`; return; }
+    if (!v) { list.innerHTML = start.slice(0, FIND_SHOWN).map(findRow).join(''); tell(`${d.answers.length} checked answers. Some people start with these:`, false); say(''); return; }
     const all: Findable[] = [...d.answers, ...(d.pages ?? [])];
     const found = find(v, all, navigator.languages ?? [navigator.language]), { hits } = found;
     if (hits.length) {
@@ -247,14 +274,14 @@ function startLookup() {
       const show = (n: number) => {
         const cut = n < hits.length;
         list.innerHTML = hits.slice(0, n).map(row).join('') + (cut && !found.near ? `<li><button type="button" class="btn quiet" id="q-all">Show all ${hits.length}</button></li>` : '');
-        note.textContent = foundNote(v, found, Math.min(n, hits.length));
+        tell(foundNote(v, found, Math.min(n, hits.length)));
         $('q-all')?.addEventListener('click', () => { show(hits.length); list.querySelectorAll('a')[n]?.focus(); }); // the first new one, so the keyboard keeps its place
       };
       show(FOUND_SHOWN);
       if (found.near) ask.offer(v); else ask.hide();
     } else {
       list.innerHTML = start.slice(0, FIND_SHOWN).map(findRow).join('');
-      note.textContent = `Hum checks claims about the electricity, water and CO₂ of AI and data centres, so there’s nothing on “${v}” yet. People often start with these:`;
+      tell(`Hum checks claims about the electricity, water and CO₂ of AI and data centres, so there’s nothing on “${v}” yet. People often start with these:`);
       ask.offer(v);
     }
   });
@@ -266,10 +293,11 @@ function askBox() {
   const box = $('ask'), quote = $('ask-text'), send = $<HTMLButtonElement>('ask-send'), done = $('ask-done');
   const sent = new Set<string>();
   let text = '';
+  const off = (on: boolean) => send?.setAttribute('aria-disabled', String(on)); // not `disabled`: that throws the keyboard off the button
   if (box && quote && send && done) {
     send.addEventListener('click', async () => {
-      if (!text || sent.has(text)) return;
-      send.disabled = true;
+      if (!text || sent.has(text) || send.getAttribute('aria-disabled') === 'true') return;
+      off(true);
       done.textContent = 'Sending…';
       try {
         const r = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) });
@@ -277,7 +305,7 @@ function askBox() {
         sent.add(text);
         done.textContent = 'Sent. Thank you: the questions people send decide what Hum checks next.';
       } catch {
-        send.disabled = false;
+        off(false);
         done.innerHTML = `Couldn’t send it just now. You can <a href="${REPO}/issues/new" rel="noopener noreferrer">ask on GitHub</a> instead.`;
       }
     });
@@ -288,7 +316,7 @@ function askBox() {
       text = cleanAsk(v);
       if (!text) return void (box.hidden = true);
       quote.textContent = `“${text}”`;
-      send.disabled = sent.has(text);
+      off(sent.has(text));
       done.textContent = sent.has(text) ? 'Sent. Thank you.' : '';
       box.hidden = false;
     },
@@ -298,7 +326,7 @@ function askBox() {
 
 if (typeof document !== 'undefined') {
   startCounter();
-startHold();
+  startHold();
   localizeHomes();
   startClaims();
   startTakeaway();
