@@ -8,7 +8,7 @@ describe('calculatorOutputs: a week, always as a range in readable units', () =>
   it('the default week: electricity, CO2 and water as low · mid · high', () => {
     const o = calculatorOutputs(DEFAULT_USAGE, c);
     expect(o.energy.text).toMatch(/^[\d.,]+ · [\d.,]+ · [\d.,]+ k?Wh$/);
-    expect(o.co2.text).toMatch(/ k?g CO2$/);
+    expect(o.co2.text).toMatch(/ k?g CO₂$/);
     expect(o.water.text).toMatch(/ litres$/);
   });
 
@@ -49,6 +49,6 @@ describe('calculatorHtml: prebuilt with the default week', () => {
     expect(h).toMatch(/id="u-questionsPerDay" data-k="questionsPerDay" min="0" max="100" step="1" value="20" disabled/);
     expect(h).toContain(outputsHtml(calculatorOutputs(DEFAULT_USAGE, c)));
     expect(h).toContain('aria-live="polite"');
-    expect(h).toContain("Your typing is small. Your video isn't. And your voice is the big one.");
+    expect(h).toContain("Your typing is small. Your video isn’t. And your voice is the big one.");
   });
 });

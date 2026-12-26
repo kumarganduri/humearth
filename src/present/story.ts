@@ -8,7 +8,7 @@
 import type { Constants, ImpactsFile } from '../footprint/types';
 import type { SeriesFile } from '../footprint/series-types';
 import { explainedTilesHtml } from './cases';
-import { esc, formatNumber, rangeText } from './format';
+import { esc, formatNumber, rangeProse } from './format';
 
 export interface StoryData {
   series: SeriesFile;
@@ -41,12 +41,12 @@ export function whereItGoesHtml(d: StoryData): string {
   const maxGrowth = Math.max(aiGrowth.mid, allGrowth);
   return `<section class="col" aria-labelledby="heading-where">
   <h2 id="heading-where">Where the electricity goes</h2>
-  <p>Of the ${formatNumber(total)} TWh the world's data centres used in ${today.year}, AI was about <strong>${formatNumber(total * share.low)} to ${formatNumber(total * share.high)} TWh</strong>: ${esc(shareWords(share.low, share.high))}. The rest runs everything else online: streaming, cloud storage, websites, email and business software.</p>
-  <div class="split" role="img" aria-label="${esc(`Data centres in ${today.year}: ${formatNumber(total)} TWh. AI's part: ${pct(share.low)} to ${pct(share.high)}.`)}">
+  <p>Of the ${formatNumber(total)} TWh the world’s data centres used in ${today.year}, AI was about <strong>${formatNumber(total * share.low)} to ${formatNumber(total * share.high)} TWh</strong>: ${esc(shareWords(share.low, share.high))}. The rest runs everything else online: streaming, cloud storage, websites, email and business software.</p>
+  <div class="split" role="img" aria-label="${esc(`Data centres in ${today.year}: ${formatNumber(total)} TWh. AI’s part: ${pct(share.low)} to ${pct(share.high)}.`)}">
     <span class="split-ai" style="width:${lowW.toFixed(2)}%"></span><span class="split-band" style="left:${lowW.toFixed(2)}%;width:${(highW - lowW).toFixed(2)}%"></span>
   </div>
   <div class="split-legend"><span><i class="k-ai" aria-hidden="true"></i>AI: ${pct(share.low)}–${pct(share.high)}</span><span><i class="k-rest" aria-hidden="true"></i>Everything else</span></div>
-  <p class="src">AI's share is a figure for the United States, used as a world estimate, because nobody publishes a world figure in words. <a href="/how-we-know#numbers">How we know</a></p>
+  <p class="src">AI’s share is a figure for the United States, used as a world estimate, because nobody publishes a world figure in words. <a href="/how-we-know#numbers">How we know</a></p>
   <h3>AI is the fastest-growing part</h3>
   <div class="growth" role="img" aria-label="${esc(`Growth in ${today.year}: AI-focused data centres about ${pct(aiGrowth.mid)}, all data centres about ${pct(allGrowth)}.`)}">
     <div class="g-row"><span class="g-name">AI-focused data centres</span><span class="g-bar"><span class="g-fill ai" style="width:${((aiGrowth.mid / maxGrowth) * 100).toFixed(2)}%"></span></span><span class="g-v num">+${pct(aiGrowth.mid)}</span></div>
@@ -73,14 +73,14 @@ export function impactsHtml(d: StoryData): string {
   const val = (y: (typeof e.years)[number]) => r({ low: y.low.value, mid: y.mid.value, high: y.high.value });
   return `<section class="col" aria-labelledby="heading-impacts">
   <h2 id="heading-impacts">What it does to the world</h2>
-  <p>Three effects have published worldwide numbers (MEASURED). Others are real but only known place by place, so instead of inventing a total we explain them with named cases (EXPLAINED).</p>
+  <p>Three effects have published worldwide numbers (MEASURED). Others are real but only known place by place, so instead of inventing a total we explain them with named cases (EXPLAINED). Where estimates differ, the middle one comes first, with the lowest and highest in brackets.</p>
   <div class="impacts">
-    ${impact('Electricity', `Published for ${eToday.year} (IEA). Forecast for ${eEnd.year}: ${esc(rangeText(val(eEnd), 'TWh'))}.`, esc(rangeText(val(eToday), 'TWh a year')))}
-    ${impact('CO2 from that electricity', `Published for ${cToday.year} (IEA). Forecast for ${cEnd.year}: ${esc(rangeText(val(cEnd), 'Mt'))}${cEnd.low.value === null ? ' (no low case published)' : ''}.`, esc(rangeText(val(cToday), 'Mt CO2 a year')))}
+    ${impact('Electricity', `Published for ${eToday.year} (IEA). Forecast for ${eEnd.year}: ${esc(rangeProse(val(eEnd), 'TWh'))}.`, esc(rangeProse(val(eToday), 'TWh a year')))}
+    ${impact('CO₂ from that electricity', `Published for ${cToday.year} (IEA). Forecast for ${cEnd.year}: ${esc(rangeProse(val(cEnd), 'Mt'))}${cEnd.low.value === null ? '; no low case published' : ''}.`, esc(rangeProse(val(cToday), 'Mt CO₂ a year')))}
     ${impact(
       'Water',
-      `Cooling at the building uses ${esc(rangeText(on, 'litres per kWh'))}; the power plants feeding it often use more: ${esc(rangeText(off, 'litres per kWh'))}. For ${eToday.year}'s electricity that comes to <span class="derived" title="calculated: ${eToday.year} electricity x litres per kWh">${esc(rangeText(litres, 'billion litres'))}</span> (calculated).`,
-      esc(rangeText({ low: on.low + off.low, mid: on.mid + off.mid, high: on.high + off.high }, 'litres per kWh')),
+      `Cooling at the building uses ${esc(rangeProse(on, 'litres per kWh'))}; the power plants feeding it often use more: ${esc(rangeProse(off, 'litres per kWh'))}. For ${eToday.year}’s electricity that comes to <span class="derived" title="calculated: ${eToday.year} electricity x litres per kWh">${esc(rangeProse(litres, 'billion litres'))}</span> (calculated).`,
+      esc(rangeProse({ low: on.low + off.low, mid: on.mid + off.mid, high: on.high + off.high }, 'litres per kWh')),
     )}
     ${d.impacts ? explainedTilesHtml(d.impacts) : ''}
   </div>

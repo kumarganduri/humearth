@@ -32,6 +32,6 @@ export function explainedTilesHtml(d: ImpactsFile): string {
 export function practicesHtml(d: ImpactsFile): string {
   const items = d.practices.map((p) => `<li class="claim" id="claim-${esc(p.key)}"><h4>${esc(p.title)}</h4><p>${esc(p.summary)}</p>${sourcesHtml(p)}</li>`).join('');
   return `<h3 id="claims">Claims to read twice</h3>
-  <p>When a company says its AI is green, these are the common ways the wording can say more than the electricity does. They're practices, not accusations: each one is explained by researchers, regulators or reporters.</p>
+  <p>When a company says its AI is green, these are the common ways the wording can say more than the electricity does. They’re practices, not accusations: each one is explained by researchers, regulators or reporters.</p>
   <ul class="claims">${items}</ul>`;
 }

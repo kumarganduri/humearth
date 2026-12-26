@@ -5064,7 +5064,7 @@
       "result": 20.29
     },
     "bills_73": {
-      "text": "The monitor's $7,271,197,971 is about $7.3 billion.",
+      "text": "The monitor’s $7,271,197,971 is about $7.3 billion.",
       "expr": "7271197971/1e9",
       "result": 7.3
     },
@@ -5642,7 +5642,7 @@
       "result": 3.4
     },
     "home_fr_calc": {
-      "text": "Annualised electricity consumption of France's residential sites, 146.42 TWh (CRE writes 146,42 with a French decimal comma), divided by the 35.02 million residential sites (written 35,02) at 31 December 2025: about 4,181 kWh a site. A residential site is a meter of under 36 kVA, so second homes count as sites.",
+      "text": "Annualised electricity consumption of France’s residential sites, 146.42 TWh (CRE writes 146,42 with a French decimal comma), divided by the 35.02 million residential sites (written 35,02) at 31 December 2025: about 4,181 kWh a site. A residential site is a meter of under 36 kVA, so second homes count as sites.",
       "expr": "(146 + 42/100) * 1e9 / ((35 + 2/100) * 1e6)",
       "result": 4181
     },
@@ -5652,7 +5652,7 @@
       "result": 2637
     },
     "home_ca_calc": {
-      "text": "Energy per household in 2021 (85.4 GJ) times electricity's share of household energy (45.8%) gives about 39.1 GJ of electricity per household, converted at 277.7778 kWh per GJ. The survey counts only electricity, natural gas and heating oil. Cross-check: NRCan's 2019 survey gives 39.8 GJ (about 11,056 kWh) of electricity per household.",
+      "text": "Energy per household in 2021 (85.4 GJ) times electricity’s share of household energy (45.8%) gives about 39.1 GJ of electricity per household, converted at 277.7778 kWh per GJ. The survey counts only electricity, natural gas and heating oil. Cross-check: NRCan’s 2019 survey gives 39.8 GJ (about 11,056 kWh) of electricity per household.",
       "expr": "85.4 * 45.8 / 100 * 277.7778",
       "result": 10865
     },

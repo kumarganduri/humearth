@@ -106,6 +106,8 @@ table.static caption { text-align: left; font-family: var(--body); color: var(--
 .col p { margin: 0 0 var(--space-md); }
 .fanwrap { margin: var(--space-md) 0 0; }
 .fan { width: 100%; height: auto; display: block; }
+.fan-phone { display: none; }
+@media (max-width: 560px) { .fan { display: none; } .fan-phone { display: block; } }
 .fan .grid { stroke: var(--color-rule); }
 .fan .tick, .fan .label { fill: var(--color-text-muted); font: 12px var(--num); }
 .fan .ref { stroke: var(--color-country); opacity: .6; }
@@ -161,7 +163,7 @@ table.static caption { text-align: left; font-family: var(--body); color: var(--
 .g-fill { position: absolute; inset: 0 auto 0 0; background: var(--color-data-centres); border-radius: var(--rounded-sm); }
 .g-fill.ai { background: var(--color-ai); }
 .g-v { text-align: right; font-weight: 600; }
-@media (max-width: 420px) { .g-row { grid-template-columns: 7.5rem minmax(0, 1fr) 3.5rem; } .g-name { font-size: .85rem; } }
+@media (max-width: 420px) { .g-row { grid-template-columns: 7.5rem minmax(0, 1fr) 4.2rem; } .g-name { font-size: .85rem; } }
 
 /* What it does to the world: ruled rows with a badge column (DESIGN.md: not a card grid) */
 .impacts { display: grid; margin-top: var(--space-md); }

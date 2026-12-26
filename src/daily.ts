@@ -25,12 +25,12 @@ async function getJson<T>(name: string): Promise<T> {
 function resultHtml(q: Question, day: number, right: boolean, rec: DailyRecord): string {
   const streak = currentStreak(rec, day);
   return `<p class="dq-a">${esc(statement(q))}</p>
-<p class="dq-verdict ${right ? 'right' : 'wrong'}"><span aria-hidden="true">${right ? '✓' : '✗'}</span> ${right ? 'Right' : 'Not quite'}. It's ${esc(q.answer)}.</p>
+<p class="dq-verdict ${right ? 'right' : 'wrong'}"><span aria-hidden="true">${right ? '✓' : '✗'}</span> ${right ? 'Right' : 'Not quite'}. It’s ${esc(q.answer)}.</p>
 <p class="dq-reveal">${esc(revealB(q))}</p>
 <p class="dq-src">Every figure with its range and source: <a href="${esc(q.source.href)}">${esc(q.source.label)}</a>.</p>
 <div class="dq-stats"><span><b class="num">${streak}</b> in a row</span><span><b class="num">${rec.best}</b> best</span><span><b class="num">${Object.keys(rec.played).length}</b> played</span></div>
 <div class="dq-actions"><button type="button" class="btn solid" id="dq-share">Share your result</button><span class="dq-shared" id="dq-shared" role="status"></span></div>
-<p class="dq-next">A new question tomorrow. Your answers and streak stay on this device; they're never sent to us.</p>`;
+<p class="dq-next">A new question tomorrow. Your answers and streak stay on this device; they’re never sent to us.</p>`;
 }
 
 function start(d: PoolData) {
@@ -74,5 +74,5 @@ function start(d: PoolData) {
 Promise.all([getJson<PoolData['series']>('series'), getJson<PoolData['countries']>('countries'), getJson<PoolData['constants']>('constants'), getJson<PoolData['grids']>('grids'), getJson<PoolData['hubs']>('hubs')])
   .then(([series, countries, constants, grids, hubs]) => start({ series, countries, constants, grids, hubs }))
   .catch(() => {
-    $('dq').innerHTML = "<p>Today's question couldn't load. Try again in a moment.</p>";
+    $('dq').innerHTML = "<p>Today’s question couldn’t load. Try again in a moment.</p>";
   });

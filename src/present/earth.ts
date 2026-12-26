@@ -75,11 +75,11 @@ export function passedShort(d: HeroData, year: number): string {
 /** Tooltip for a tapped country. Countries outside the comparison set say so instead of guessing. */
 export function countryNote(d: HeroData, name: string): string {
   const c = d.countries.countries.find((x) => x.name === name);
-  if (!c) return `<b>${esc(name)}</b>: not in Hum's comparison set yet.`;
+  if (!c) return `<b>${esc(name)}</b>: not in Hum’s comparison set yet.`;
   const m = d.series.metrics.electricity;
   const when = firstPassed(m, c.demandTWh);
   const head = `<b>${esc(c.name)}</b> uses ${formatNumber(c.demandTWh)} TWh of electricity a year (Ember, ${d.countries.year}).`;
-  if (!when) return `${head} Data centres aren't expected to pass it by ${m.years[m.years.length - 1]!.year} (middle forecast).`;
+  if (!when) return `${head} Data centres aren’t expected to pass it by ${m.years[m.years.length - 1]!.year} (middle forecast).`;
   const calc = when.kind === 'derived' ? ' (a calculated year)' : '';
   if (when.year <= m.latestMeasuredYear) return `${head} Data centres passed it ${when.year === m.years[0]!.year ? 'by' : 'in'} ${when.year}${calc}.`;
   return `${head} Data centres are expected to pass it around ${when.year}${calc}.`;

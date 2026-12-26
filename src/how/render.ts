@@ -46,7 +46,7 @@ function sourceListBody(sources: Source[]): string {
 
 function valueRow(v: RangeValue): string {
   // On phones the unit column folds into the label (CSS), so the numbers get the room.
-  return `<tr><th scope="row">${esc(v.label)}<span class="unit-inline muted"> · ${unitCell(v.unit)}</span></th><td class="num">${num(v.low)}</td><td class="num">${num(v.mid)}</td><td class="num">${num(v.high)}</td><td class="unit-col">${unitCell(v.unit)}</td></tr>
+  return `<tr><th scope="row">${esc(nice(v.label))}<span class="unit-inline muted"> · ${unitCell(v.unit)}</span></th><td class="num">${num(v.low)}</td><td class="num">${num(v.mid)}</td><td class="num">${num(v.high)}</td><td class="unit-col">${unitCell(v.unit)}</td></tr>
 <tr class="src"><td colspan="5">${sourceList(v.sources)}</td></tr>`;
 }
 
@@ -59,7 +59,7 @@ export function renderValues(c: Constants): string {
 <thead><tr><th scope="col">What</th><th scope="col">Low</th><th scope="col"><abbr title="Middle">Mid</abbr></th><th scope="col">High</th><th scope="col" class="unit-col">Unit</th></tr></thead>
 <tbody>${VALUE_KEYS.map((k) => valueRow(c.values[k])).join('')}</tbody>
 </table></div>
-<p>AI's share of all data-centre electricity is the United States' 2024 share, ${num(c.values.aiShareOfDataCentres.low * 100)}–${num(c.values.aiShareOfDataCentres.high * 100)}%, used as our estimate for the world: nobody publishes a world figure in words. The real world share is probably lower.</p>
+<p>AI’s share of all data-centre electricity is the United States’ 2024 share, ${num(c.values.aiShareOfDataCentres.low * 100)}–${num(c.values.aiShareOfDataCentres.high * 100)}%, used as our estimate for the world: nobody publishes a world figure in words. The real world share is probably lower.</p>
 <p class="muted">Constants version ${c.constantsVersion} · ${esc(c.contentHash)} · built ${esc(c.builtAt)}</p>`;
 }
 
@@ -129,11 +129,11 @@ export function renderPrivacy(): string {
 <h2 id="privacy">Your privacy</h2>
 <ul>
   <li>No accounts, no cookies, no ads, and no tracking across sites.</li>
-  <li>We count visits with Cloudflare Web Analytics, run by Cloudflare, which already hosts this site. It sets no cookies and doesn't fingerprint you; it records the page, where you came from, your country and your kind of device, and only as totals. It is the one thing that loads from outside this site.</li>
-  <li>The calculators run in your browser. We never see what you enter. A shared “Your year of AI” link keeps your answers after the #, which browsers don't send to any server.</li>
-  <li>What you type in the search stays in your browser. The address shows it after a #, so you can send a search as a link; browsers don't send that part to any server. Only if nothing matches, and you press “Send this question”, is that question sent to Hum: exactly the text shown to you, with emails, web addresses, @handles and long numbers taken out. We keep the text and the day for 90 days. Not your IP address, country, browser or anything else.</li>
-  <li>Hum Daily keeps your answers and streak on your device only (in your browser's storage). Clear your site data and they're gone; nothing is sent to us.</li>
-  <li>Hum's first version saved a "world" on your device; the current site removes it the next time you visit.</li>
+  <li>We count visits with Cloudflare Web Analytics, run by Cloudflare, which already hosts this site. It sets no cookies and doesn’t fingerprint you; it records the page, where you came from, your country and your kind of device, and only as totals. It is the one thing that loads from outside this site.</li>
+  <li>The calculators run in your browser. We never see what you enter. A shared “Your year of AI” link keeps your answers after the #, which browsers don’t send to any server.</li>
+  <li>What you type in the search stays in your browser. The address shows it after a #, so you can send a search as a link; browsers don’t send that part to any server. Only if nothing matches, and you press “Send this question”, is that question sent to Hum: exactly the text shown to you, with emails, web addresses, @handles and long numbers taken out. We keep the text and the day for 90 days. Not your IP address, country, browser or anything else.</li>
+  <li>The daily “More or less?” page keeps your answers and streak on your device only (in your browser’s storage). Clear your site data and they’re gone; nothing is sent to us.</li>
+  <li>Hum’s first version saved a "world" on your device; the current site removes it the next time you visit.</li>
 </ul>`;
 }
 
@@ -170,7 +170,7 @@ function metricTable(m: MetricSeries, caption: string): string {
   const how = ruleGroups(m.years)
     .map((g) => `<li><strong>${g.from === g.to ? g.from : `${g.from}–${g.to}`}</strong>: ${esc(g.rule)}</li>`)
     .join('');
-  return `<h3>${esc(caption)} <span class="muted">(${esc(m.unit)})</span></h3>
+  return `<h3>${esc(caption)} <span class="muted">(${esc(nice(m.unit))})</span></h3>
 <div class="table-wrap" tabindex="0" role="region" aria-label="${esc(caption)}, by year"><table class="series">
 <thead><tr><th scope="col">Year</th><th scope="col">Low</th><th scope="col"><abbr title="Middle">Mid</abbr></th><th scope="col">High</th></tr></thead>
 <tbody>${rows}</tbody>
@@ -197,7 +197,7 @@ export function renderCountries(c: CountriesFile): string {
     .join('');
   return `
 <h2 id="countries">The countries we compare with</h2>
-<p>Each country's total electricity use in ${c.year} (demand, not generation), copied from one dataset file. A check on every build downloads the file again, confirms it is the same file, and compares every number.</p>
+<p>Each country’s total electricity use in ${c.year} (demand, not generation), copied from one dataset file. A check on every build downloads the file again, confirms it is the same file, and compares every number.</p>
 <ul class="sources"><li><a href="${esc(d.page)}" rel="noopener noreferrer">${esc(d.name)}</a> <span class="muted">· ${esc(d.licence)} · retrieved ${esc(d.retrieved)}</span></li>
 <li><span class="muted">File: <a href="${esc(d.url)}" rel="noopener noreferrer">${esc(d.url.split('/').pop()!)}</a> · sha256 <code>${esc(d.sha256.slice(0, 16))}…</code> · rows where "${esc(d.filter.sourceColumn)}" is "${esc(d.filter.sourceValue)}"</span></li></ul>
 <div class="table-wrap"><table>
@@ -213,9 +213,9 @@ export function renderGrids(g: GridsFile): string {
     .join('');
   return `
 <h2 id="grids">Grids in the 2030 game</h2>
-<p>On the 2030 page you choose which grids power the world's data centres. Each grid's carbon intensity is a published figure for one year; real grids keep changing, mostly getting cleaner.</p>
+<p>On the 2030 page you choose which grids power the world’s data centres. Each grid’s carbon intensity is a published figure for one year; real grids keep changing, mostly getting cleaner.</p>
 <div class="table-wrap"><table>
-<thead><tr><th scope="col">Grid</th><th scope="col">g CO2 per kWh</th><th scope="col">Year</th></tr></thead>
+<thead><tr><th scope="col">Grid</th><th scope="col">g CO₂ per kWh</th><th scope="col">Year</th></tr></thead>
 <tbody>${rows}</tbody>
 </table></div>`;
 }
@@ -238,4 +238,6 @@ export function renderPage(c: Constants, hubs: Hub[], changelog: ChangelogEntry[
 }
 
 /** Long units like gCO2/kWh may wrap after the slash on small phones, never inside a word. */
-const unitCell = (unit: string) => esc(unit).replaceAll('/', '/<wbr>');
+/** Hum's own labels as the rest of the site sets them. Never used on a source's words. */
+const nice = (t: string) => t.replaceAll('CO2', 'CO₂').replace(/([A-Za-z])'(?=[a-z])/g, '$1’');
+const unitCell = (unit: string) => esc(nice(unit)).replaceAll('/', '/<wbr>');

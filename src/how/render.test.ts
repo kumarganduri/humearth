@@ -28,7 +28,7 @@ describe('How We Know page', () => {
   it('lists every value with low / middle / high and every source link', () => {
     const h = renderValues(c);
     for (const k of VALUE_KEYS) {
-      expect(h).toContain(esc(c.values[k].label));
+      expect(h).toContain(esc(c.values[k].label.replaceAll('CO2', 'CO₂').replace(/([A-Za-z])'(?=[a-z])/g, '$1’'))); // Hum's own label, typeset
       for (const s of c.values[k].sources) expect(h).toContain(`href="${esc(s.url)}"`);
     }
   });

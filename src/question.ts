@@ -148,6 +148,6 @@ function start(c: Constants, s: SeriesFile) {
 Promise.all([getJson<Constants>('constants'), getJson<SeriesFile>('series')])
   .then(([c, s]) => start(c, s))
   .catch(() => {
-    $('q-end').textContent = "The animation couldn't load. The table below has every figure.";
+    $('q-end').textContent = "The animation couldn’t load. The table below has every figure.";
   });
 

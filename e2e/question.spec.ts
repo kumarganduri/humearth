@@ -70,6 +70,6 @@ test('choosing another kind mid-trip cancels it and starts clean (animations sta
   await expect(page.locator('#q-send')).toBeEnabled();
   await expect(page.locator('#m-e')).toHaveText('0');
   await page.waitForTimeout(600);
-  await expect(page.locator('#m-e')).toHaveText('0'); // the cancelled trip doesn't keep filling the meters
+  await expect(page.locator('#m-e')).toHaveText('0'); // the cancelled trip doesn’t keep filling the meters
   await expect(page.locator('#q-end')).toHaveText('');
 });

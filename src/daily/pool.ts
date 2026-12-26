@@ -68,7 +68,7 @@ export function buildPool(d: PoolData): Question[] {
 
   // Data centres (published years only) vs each country.
   for (const y of m.years.filter((x) => x.mid.kind === 'published' && x.mid.value !== null)) {
-    const dc: Side = { label: `The world's data centres in ${y.year}${y.phase === 'future' ? ' (forecast)' : ''}`, plural: true, mid: y.mid.value!, low: y.low.value ?? y.mid.value!, high: y.high.value ?? y.mid.value!, unit: 'TWh a year' };
+    const dc: Side = { label: `The world’s data centres in ${y.year}${y.phase === 'future' ? ' (forecast)' : ''}`, plural: true, mid: y.mid.value!, low: y.low.value ?? y.mid.value!, high: y.high.value ?? y.mid.value!, unit: 'TWh a year' };
     for (const c of cs) {
       push(out, { id: `dc${y.year}-vs-${c.name}`, topic: 'countries', measure: 'electricity', a: country(c), b: dc, source: countriesSrc });
     }

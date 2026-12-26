@@ -39,7 +39,7 @@ export function sparkline(points: GridPoint[], calculated: boolean): string {
   const y = (g: number) => (hi === lo ? H / 2 : H - 6 - ((g - lo) / (hi - lo)) * (H - 12));
   const d = points.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.g).toFixed(1)}`).join('');
   const last = points[points.length - 1]!;
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Last 24 hours: from ${formatNumber(lo)} to ${formatNumber(hi)} g CO2 per kWh"><path d="${d}" fill="none" stroke-width="2"${calculated ? ' stroke-dasharray="5 4"' : ''}/><circle cx="${x(last.t).toFixed(1)}" cy="${y(last.g).toFixed(1)}" r="4"/></svg>`;
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Last 24 hours: from ${formatNumber(lo)} to ${formatNumber(hi)} g CO₂ per kWh"><path d="${d}" fill="none" stroke-width="2"${calculated ? ' stroke-dasharray="5 4"' : ''}/><circle cx="${x(last.t).toFixed(1)}" cy="${y(last.g).toFixed(1)}" r="4"/></svg>`;
 }
 
 export function regionHtml(r: GridRegion, c: GridViewContext): string {
@@ -58,12 +58,12 @@ export function regionHtml(r: GridRegion, c: GridViewContext): string {
   const num = calc ? `<span class="derived">${formatNumber(now.g)}</span>` : formatNumber(now.g);
   const vsWorld = now.g / c.worldG;
   const compare = vsWorld < 0.9 ? `${Math.round(vsWorld * 100)}% of the world average` : vsWorld <= 1.1 ? 'about the world average' : `${formatNumber(vsWorld)} times the world average`;
-  const what = calc ? 'calculated by Hum from the grid operator\'s fuel mix (dotted)' : "NESO's estimate for the London region";
+  const what = calc ? 'calculated by Hum from the grid operator’s fuel mix (dotted)' : "NESO’s estimate for the London region";
   return `<div class="g-card" data-key="${r.key}">${head}
-  <p class="g-now"><span class="num g-big">${num}</span> <span class="g-unit">g CO2 per kWh</span></p>
+  <p class="g-now"><span class="num g-big">${num}</span> <span class="g-unit">g CO₂ per kWh</span></p>
   <p class="g-cmp">${esc(compare)} (${formatNumber(c.worldG)}). ${esc(asOf)}, ${what}.</p>
   ${sparkline(r.points, calc)}
-  <p class="g-answer">If one AI answer ran on this grid's average electricity ${fresh ? 'right now' : 'in that hour'}: about <b class="derived">${formatNumber(answerMg(now.g, c.whPerAnswer))} mg</b> of CO2.</p>
+  <p class="g-answer">If one AI answer ran on this grid’s average electricity ${fresh ? 'right now' : 'in that hour'}: about <b class="derived">${formatNumber(answerMg(now.g, c.whPerAnswer))} mg</b> of CO₂.</p>
   ${src}
 </div>`;
 }

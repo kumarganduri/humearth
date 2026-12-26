@@ -19,14 +19,14 @@ test('London shows its live figure, the answer in mg and a 24 h line; Virginia s
   const l = page.locator('.g-card[data-key="london"]');
   await expect(l.locator('.g-big')).toHaveText(String(london[london.length - 1]!.g));
   await expect(l.locator('.spark')).toBeVisible();
-  await expect(l).toContainText('mg of CO2');
+  await expect(l).toContainText('mg of CO₂');
   await expect(page.locator('.g-card[data-key="virginia"]')).toContainText('being connected');
 });
 
 test('if /api/grid fails, the section says so instead of showing zeros', async ({ page }) => {
   await page.route('**/api/grid', (r) => r.fulfill({ status: 502, body: '' }));
   await page.goto('/live');
-  await expect(page.locator('#grid-now')).toContainText("couldn't load just now");
+  await expect(page.locator('#grid-now')).toContainText("couldn’t load just now");
   await expect(page.locator('.g-big')).toHaveCount(0);
 });
 

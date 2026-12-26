@@ -1,12 +1,12 @@
 {
-  "contentHash": "1ebb6985ea0459b6",
-  "builtAt": "2026-12-25",
+  "contentHash": "5ca851078c334a94",
+  "builtAt": "2026-12-26",
   "tiles": [
     {
       "key": "grid",
       "title": "Strain on the grid",
       "place": "Ireland and the eastern United States",
-      "summary": "In Ireland, data centres used 22% of all metered electricity in 2024, up from 5% in 2015. In the eastern US, a 5,250 MW increase in the PJM grid's demand forecast, almost entirely from data centres, helped drive the results of its latest capacity auction.",
+      "summary": "In Ireland, data centres used 22% of all metered electricity in 2024, up from 5% in 2015. In the eastern US, a 5,250 MW increase in the PJM grid’s demand forecast, almost entirely from data centres, helped drive the results of its latest capacity auction.",
       "sources": [
         {
           "label": "Central Statistics Office Ireland, 10 June 2025: \"The percentage share of metered electricity consumption used by data centres rose to 22% in 2024 from 5% in 2015\"",
@@ -28,7 +28,7 @@
       "key": "air",
       "title": "Local air",
       "place": "Memphis, Tennessee",
-      "summary": "In Memphis, the county's permit lets xAI operate 15 generators at its data centre, up to 247 megawatts; TechCrunch describes them as natural gas generators. According to their manufacturer, the turbines emit nitrogen oxides, a key contributor to smog, and formaldehyde.",
+      "summary": "In Memphis, the county’s permit lets xAI operate 15 generators at its data centre, up to 247 megawatts; TechCrunch describes them as natural gas generators. According to their manufacturer, the turbines emit nitrogen oxides, a key contributor to smog, and formaldehyde.",
       "sources": [
         {
           "label": "TechCrunch, 3 July 2025, ‘xAI gets permits for 15 natural gas generators at Memphis data center’: \"The permit issued by the Shelby County Health Department says that xAI can operate 15 Solar SMT-130 generators with certain emissions controls, which can generate up to 247 megawatts.\"",
@@ -50,7 +50,7 @@
       "key": "chips",
       "title": "Chips and e-waste",
       "place": "Worldwide",
-      "summary": "A peer-reviewed study of generative AI's e-waste finds it could potentially reach 1.2 to 5.0 million tons in total over 2020 to 2030.",
+      "summary": "A peer-reviewed study of generative AI’s e-waste finds it could potentially reach 1.2 to 5.0 million tons in total over 2020 to 2030.",
       "sources": [
         {
           "label": "Nature Computational Science, 28 October 2024, ‘E-waste challenges of generative artificial intelligence’: \"this e-waste stream could increase, potentially reaching a total accumulation of 1.2–5.0 million tons during 2020–2030\"",
@@ -65,7 +65,7 @@
       "key": "land",
       "title": "Land",
       "place": "Prince William County, Virginia",
-      "summary": "The planned Digital Gateway would span 34 buildings and 1.7 gigawatts of data-centre capacity on 2,139 acres near Manassas National Battlefield; WTOP reported it would be the largest data-centre corridor in the world. A court found the county's advertised notice did not comply with either the state or county code.",
+      "summary": "The planned Digital Gateway would span 34 buildings and 1.7 gigawatts of data-centre capacity on 2,139 acres near Manassas National Battlefield; WTOP reported it would be the largest data-centre corridor in the world. A court found the county’s advertised notice did not comply with either the state or county code.",
       "sources": [
         {
           "label": "Bisnow, 8 April 2026: \"Within the 2,139-acre Digital Gateway, Blackstone subsidiary QTS and Compass Datacenters have planned to develop large data center campuses that at full build-out would span 34 buildings, 22M SF and 1.7 gigawatts of capacity.\"",
@@ -95,7 +95,7 @@
       "key": "noise",
       "title": "Noise",
       "place": "Chandler, Arizona and Prince William County, Virginia",
-      "summary": "Residents near data centres in Prince William County say the constant drone, especially at night, causes anxiety and deprives them of sleep. Chandler, Arizona requires data centres to be built so their sound doesn't exceed the background level measured in a baseline study.",
+      "summary": "Residents near data centres in Prince William County say the constant drone, especially at night, causes anxiety and deprives them of sleep. Chandler, Arizona requires data centres to be built so their sound doesn’t exceed the background level measured in a baseline study.",
       "sources": [
         {
           "label": "Prince William Times, 27 February 2023: \"But residents say the constant drone, especially at night, causes anxiety and deprives them of sleep.\"",
@@ -140,7 +140,7 @@
     {
       "key": "annual",
       "title": "Matching over a year, not hour by hour",
-      "summary": "A peer-reviewed model found that matching a year's electricity use with clean power has minimal impact on long-run emissions. Matching it hour by hour keeps contributing significantly to cutting them, even as grids get cleaner.",
+      "summary": "A peer-reviewed model found that matching a year’s electricity use with clean power has minimal impact on long-run emissions. Matching it hour by hour keeps contributing significantly to cutting them, even as grids get cleaner.",
       "sources": [
         {
           "label": "Joule, 21 February 2024 (Princeton): \"procurement strategies that match participants' demand with carbon-free generation on an annual basis have minimal impact on long-run system-level CO2 emissions\"",
@@ -183,7 +183,7 @@
     {
       "key": "water",
       "title": "\"Water positive\"",
-      "summary": "One company's water stewardship goal left out the water consumed by the power plants that supply its data centres. And as a former water sustainability manager put it, carbon is a global problem, but water is more localised.",
+      "summary": "One company’s water stewardship goal left out the water consumed by the power plants that supply its data centres. And as a former water sustainability manager put it, carbon is a global problem, but water is more localised.",
       "sources": [
         {
           "label": "Grist, 29 August 2024: \"the company's water stewardship goal doesn't include the water consumed by the power plants that supply its data centers\"",
@@ -204,7 +204,7 @@
     {
       "key": "embodied",
       "title": "Leaving out the chips and the buildings",
-      "summary": "Embodied emissions can exceed 40% of a data centre's total greenhouse gas emissions, so a footprint that leaves them out can miss a large part.",
+      "summary": "Embodied emissions can exceed 40% of a data centre’s total greenhouse gas emissions, so a footprint that leaves them out can miss a large part.",
       "sources": [
         {
           "label": "ICEF Sustainable Data Centers Roadmap, October 2025: \"embodied emissions can exceed 40% of a data center’s total greenhouse gas emissions and may dominate the lifetime greenhouse gas emissions footprint\"",
@@ -218,7 +218,7 @@
     {
       "key": "efficiency",
       "title": "Efficiency, not the total",
-      "summary": "Researchers warn that because of rebound effects, efficiency alone won't ensure lower total harm. US data-centre electricity use climbed from 58 TWh in 2014 to 176 TWh in 2023.",
+      "summary": "Researchers warn that because of rebound effects, efficiency alone won’t ensure lower total harm. US data-centre electricity use climbed from 58 TWh in 2014 to 176 TWh in 2023.",
       "sources": [
         {
           "label": "Luccioni, Strubell and Crawford, arXiv January 2025: \"Rebound effects undermine the assumption that improved technical efficiency alone will ensure net reductions in environmental harm.\"",

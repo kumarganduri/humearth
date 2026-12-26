@@ -41,7 +41,7 @@ test('"What actually reduces it" ranks your own week and follows the sliders', a
   await expect(page.locator('#cuts .cut').first()).toHaveAttribute('data-key', 'videos'); // default: 1 video is the biggest saving
   await page.locator('#u-videosPerWeek').fill('0');
   await expect(page.locator('#cuts .cut[data-key="videos"]')).toHaveClass(/none/);
-  await expect(page.locator('#cuts .cut[data-key="videos"]')).toContainText("You don't make any videos");
+  await expect(page.locator('#cuts .cut[data-key="videos"]')).toContainText("You don’t make any videos");
   await page.locator('#u-picturesPerWeek').fill('40');
   await expect(page.locator('#cuts .cut').first()).toHaveAttribute('data-key', 'pictures'); // 20 fewer pictures now beats the rest
   const w = await page.locator('#cuts .cut').first().locator('.cut-fill').evaluate((e) => e.getBoundingClientRect().width / e.parentElement!.getBoundingClientRect().width);

@@ -268,7 +268,7 @@ export function answerPage(a: Answer, src: AnswersSource): string {
 ${a.type === 'claim' ? `<p class="claimline">The claim: ${esc(a.heard!)}</p>` : ''}
 ${verdict}
 <p class="short"><span class="k">In plain words</span>${esc(a.plain)}</p>
-<div class="full">${paragraphs(afterPlain(a)).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+<div class="full"><p class="k">In more detail</p>${paragraphs(afterPlain(a)).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 <p class="dates muted">${datesLine(a, src)}</p>
 ${correctionNote(a.slug, src)}
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>

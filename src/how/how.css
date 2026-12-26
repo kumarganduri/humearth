@@ -4,7 +4,7 @@
 body.read { height: auto; }
 /* Jumped-to sections clear the sticky header; on phones the header (two lines there) scrolls away instead. */
 .read-col [id] { scroll-margin-top: 96px; }
-.nav-read { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; background: var(--color-surface); border-bottom: 1px solid var(--color-rule); }
+.nav-read { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; background: var(--color-night); border-bottom: 1px solid var(--color-rule); }
 .read-col { display: block; height: auto; max-width: 70ch; margin: 0 auto; padding: var(--space-2xl) var(--space-lg) var(--space-3xl); }
 .read-col h1 { font: 400 2.4rem/1.1 var(--display); margin: 0 0 var(--space-md); }
 .read-col h2 { font: 400 1.7rem/1.15 var(--display); margin: var(--space-3xl) 0 var(--space-md); scroll-margin-top: 80px; }
@@ -38,7 +38,6 @@ tr.src td { padding-top: 0; }
 .changelog { list-style: none; padding: 0; }
 .changelog > li { margin: var(--space-lg) 0; }
 code { font-family: var(--num); background: var(--color-surface); padding: 1px 5px; border-radius: 4px; }
-.foot { margin-top: var(--space-3xl); border-top: 1px solid var(--color-rule); padding-top: var(--space-lg); }
 
 /* Phones: let the numbers wrap so the table fits and the source lines below each row can be read without side-scrolling. */
 @media (max-width: 560px) {
@@ -60,7 +59,7 @@ ul.rules { font-size: 0.92rem; padding-left: 1.1em; margin: var(--space-sm) 0; }
 .table-wrap:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 /* Phones: the header is two lines tall there, so it scrolls away instead of staying stuck on top. (After the
    .nav-read rule on purpose: the later rule wins.) */
-@media (max-width: 560px) { .nav-read { position: static; } .read-col [id] { scroll-margin-top: 16px; } }
+@media (max-width: 560px) { .nav-read { position: static; border-bottom: 0; } .read-col { padding: var(--space-lg) 20px var(--space-3xl); } .read-col [id] { scroll-margin-top: 16px; } }
 
 /* v4 verdict guide */
 .guide dt { font: 600 .95rem/1.2 var(--num); letter-spacing: .08em; color: var(--color-ai); margin-top: 12px; }

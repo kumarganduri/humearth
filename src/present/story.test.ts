@@ -29,12 +29,12 @@ describe('what it does to the world (measured)', () => {
   it('three MEASURED rows: electricity, CO2, water', () => {
     expect((h.match(/class="badge m">MEASURED</g) ?? []).length).toBe(3);
     expect(h).toContain('485 TWh a year');
-    expect(h).toContain('180 Mt CO2 a year');
-    expect(h).toContain('0.12 · 2.54 · 5.48 litres per kWh');
+    expect(h).toContain('180 Mt CO₂ a year');
+    expect(h).toContain('2.54 litres per kWh (0.12 to 5.48)');
   });
   it('says so when no low case was published, and marks the calculated water total', () => {
-    expect(h).toContain('(no low case published)');
-    expect(h).toMatch(/<span class="derived" title="calculated: 2025 electricity x litres per kWh">58.2 · 1,232 · 2,658 billion litres<\/span> \(calculated\)/);
+    expect(h).toContain('; no low case published');
+    expect(h).toMatch(/<span class="derived" title="calculated: 2025 electricity x litres per kWh">1,232 billion litres \(58.2 to 2,658\)<\/span> \(calculated\)/);
   });
   it('without the stage 1b cases there are no EXPLAINED tiles, and no invented totals for place-by-place effects', () => {
     expect(h).not.toContain('badge e">EXPLAINED');

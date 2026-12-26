@@ -7,7 +7,7 @@ import type { CountriesFile, CountryRow, MetricSeries, SeriesFile, SeriesYear } 
 import type { Constants, ImpactsFile } from '../footprint/types';
 import { crossing } from '../footprint/series';
 import { raceHtml, raceRows } from '../charts/race';
-import { fanSvg } from '../charts/fan';
+import { FAN_PHONE, FAN_WIDE, fanSvg } from '../charts/fan';
 import { niceMax } from '../charts/scale';
 import { esc, formatNumber, readingHtml } from './format';
 import { calculatorHtml, DEFAULT_USAGE } from './calculator';
@@ -70,7 +70,7 @@ export function ledeFor(d: HeroData): string {
     : undefined;
   const first = `In ${today.year} they used about ${formatNumber(today.mid.value!)} TWh${passed ? `, more than ${passed.name} uses in a year` : ''}.`;
   const second = forecast
-    ? ` The ${SOURCE} expects about ${formatNumber(forecast.mid.value!)} TWh by ${forecast.year}${near ? `, close to ${near.name}'s ${formatNumber(near.demandTWh)}` : ''}.`
+    ? ` The ${SOURCE} expects about ${formatNumber(forecast.mid.value!)} TWh by ${forecast.year}${near ? `, close to ${near.name}’s ${formatNumber(near.demandTWh)}` : ''}.`
     : '';
   return first + second;
 }
@@ -80,7 +80,7 @@ export function futureSentence(m: MetricSeries): string {
   const today = yearOf(m, m.latestMeasuredYear);
   const next = m.years.find((y) => y.phase === 'future' && y.mid.kind === 'published');
   const end = m.years[m.years.length - 1]!;
-  const a = next ? `The ${SOURCE}'s main forecast ${growthWords(today.mid.value!, next.mid.value!)} data-centre electricity by ${next.year}.` : '';
+  const a = next ? `The ${SOURCE}’s main forecast ${growthWords(today.mid.value!, next.mid.value!)} data-centre electricity by ${next.year}.` : '';
   const b =
     end.low.value !== null && end.high.value !== null
       ? ` Its scenarios for ${end.year} span ${formatNumber(end.low.value)} to ${formatNumber(end.high.value)} TWh, so we show all of it.`
@@ -120,11 +120,11 @@ export function renderHero(d: HeroData): string {
   const m = d.series.metrics.electricity;
   const latest = m.latestMeasuredYear;
   const share = `${formatNumber(aiShareOf(d).low * 100)}–${formatNumber(aiShareOf(d).high * 100)}%`;
-  const fan = fanSvg(m, { unit: 'TWh', title: "Data-centre electricity, measured and forecast", references: pick(d.countries.countries, FAN_COUNTRIES) });
+  const fan = [FAN_WIDE, FAN_PHONE].map((size) => fanSvg(m, { ...size, unit: 'TWh', title: 'Data-centre electricity, measured and forecast', references: pick(d.countries.countries, FAN_COUNTRIES) })).join('');
   return `<section class="earth" aria-labelledby="headline">
   <div class="globe" id="globe"><div class="tip" id="tip" role="status" hidden></div><div class="globe-ctrls" id="globe-ctrls" role="group" aria-label="Turn the globe" hidden><button type="button" class="icon-btn" id="globe-west" aria-label="Turn west"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="icon-btn" id="globe-spin" aria-label="Stop turning"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg></button><button type="button" class="icon-btn" id="globe-east" aria-label="Turn east"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
   <div class="earth-text">
-    <h1 id="headline">The world's <span class="dc">data centres</span> already use as much electricity as a country. <span class="ai">AI</span> is the <span class="nowrap">fastest-growing</span> part.</h1>
+    <h1 id="headline">The world’s <span class="dc">data centres</span> already use as much electricity as a country. <span class="ai">AI</span> is the <span class="nowrap">fastest-growing</span> part.</h1>
     <div id="reading">${readingFor(d, latest)}</div>
     <p class="lede">${esc(ledeFor(d))}</p>
   </div>
@@ -141,7 +141,7 @@ export function renderHero(d: HeroData): string {
   </aside>
   <div class="earth-foot">
     <a class="scroll-cue" href="#heading-side">See the data<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-    <p class="note" id="slider-note" hidden>The year slider couldn't load. The numbers above are for ${latest}.</p>
+    <p class="note" id="slider-note" hidden>The year slider couldn’t load. The numbers above are for ${latest}.</p>
     ${noscriptTable(m)}
     <p class="src">A country lights up when data centres use more electricity in a year than it does (middle figure). The speaker button plays the hum: louder as they use more, wavering in forecast years. Glows are the biggest data-centre hubs, sized by power capacity. Data centres: ${esc(SOURCE)}, Energy and AI (2025) and its 2026 update. Countries: Ember (${d.countries.year}). <a href="/how-we-know#growth">How we know</a></p>
   </div>
@@ -150,13 +150,13 @@ export function renderHero(d: HeroData): string {
   <h2 id="heading-side">Side by side in <span class="num" id="side-year">${latest}</span></h2>
   <p>Data centres against whole countries, in electricity a year. The year above moves this too. Dashed means calculated; dim means forecast.</p>
   <div id="race">${raceFor(d, latest)}</div>
-  <p class="ai-note"><span class="ai-key" aria-hidden="true"></span>AI's part, about ${share}: the United States' share, used as a world estimate.</p>
+  <p class="ai-note"><span class="ai-key" aria-hidden="true"></span>AI’s part, about ${share}: the United States’ share, used as a world estimate.</p>
 </section>
 <section class="col" aria-labelledby="heading-future">
-  <h2 id="heading-future">Where it's heading</h2>
-  <p>${esc(futureSentence(m))} The bright line is measured; the dim range hasn't happened yet.</p>
+  <h2 id="heading-future">Where it’s heading</h2>
+  <p>${esc(futureSentence(m))} The bright line is measured; the dim range hasn’t happened yet.</p>
 </section>
-<figure class="fanwrap">${fan}<figcaption class="src">${esc(historyNote(m))} Country lines show each country's electricity use in ${d.countries.year}. <a href="/how-we-know#growth">Every year, and how we got it</a></figcaption></figure>
+<figure class="fanwrap">${fan}<figcaption class="src">${esc(historyNote(m))} Country lines show each country’s electricity use in ${d.countries.year}. <a href="/how-we-know#growth">Every year, and how we got it</a></figcaption></figure>
 ${whereItGoesHtml(d)}
 ${impactsHtml(d)}
 ${calculatorHtml(d.constants)}

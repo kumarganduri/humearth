@@ -81,7 +81,7 @@ test('if the data fails to load, the prebuilt hero stays and the slider says why
   await page.route('**/data/series.json', (r) => r.fulfill({ status: 404, body: '' }));
   await page.goto('/earth');
   await expect(page.locator('#slider-note')).toBeVisible();
-  await expect(page.locator('#slider-note')).toContainText("couldn't load");
+  await expect(page.locator('#slider-note')).toContainText("couldn’t load");
   await expect(page.locator(slider)).toBeDisabled();
   await expect(page.locator('#reading .mid')).toHaveText('485');
   await expect(page.locator('.race li')).toHaveCount(8);

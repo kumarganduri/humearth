@@ -27,7 +27,7 @@ type Channel = keyof ChannelTotals;
 /** Readable unit per channel, chosen from the middle figure so low/mid/high share one unit. */
 const UNITS: Record<Channel, { small: [string, number]; big: [string, number] }> = {
   energy: { small: ['Wh', 1], big: ['kWh', 1000] },
-  co2: { small: ['g CO2', 1], big: ['kg CO2', 1000] },
+  co2: { small: ['g CO₂', 1], big: ['kg CO₂', 1000] },
   water: { small: ['litres', 1000], big: ['litres', 1000] }, // litres at every size reads better than mL
 };
 
@@ -78,7 +78,7 @@ export function calculatorOutputs(u: Usage, c: Constants): CalculatorOutputs {
   };
 }
 
-const OUT_LABELS: Record<Channel, string> = { energy: 'Electricity', co2: 'CO2', water: 'Water' };
+const OUT_LABELS: Record<Channel, string> = { energy: 'Electricity', co2: 'CO₂', water: 'Water' };
 
 /** The outputs block: one line per channel, a range reading each (DESIGN.md: never a lone number). */
 export function outputsHtml(o: CalculatorOutputs): string {
@@ -97,7 +97,7 @@ export function calculatorHtml(c: Constants): string {
     `<div class="ctrl"><label for="u-${k}">${esc(LIMITS[k].label)} ${esc(LIMITS[k].per)} <output class="num" id="v-${k}" for="u-${k}">${DEFAULT_USAGE[k]}</output></label><input type="range" id="u-${k}" data-k="${k}" min="0" max="${LIMITS[k].max}" step="1" value="${DEFAULT_USAGE[k]}" disabled></div>`;
   return `<section class="col calc" id="your-part" aria-labelledby="heading-you">
   <h2 id="heading-you">Your part</h2>
-  <p class="say-big">Your typing is small. Your video isn't. And your voice is the big one.</p>
+  <p class="say-big">Your typing is small. Your video isn’t. And your voice is the big one.</p>
   <div class="calc-grid">
     <div class="ctrls">${ctrl('questionsPerDay')}${ctrl('picturesPerWeek')}${ctrl('videosPerWeek')}</div>
     <div class="outs" id="calc-out">${outputsHtml(o)}</div>

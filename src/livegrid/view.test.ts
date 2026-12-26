@@ -17,9 +17,9 @@ describe('live grid cards', () => {
     const h = regionHtml(london, at(london));
     expect(h).toContain(`<span class="num g-big">${last.g}</span>`);
     expect(h).toContain('As of ');
-    expect(h).toContain("If one AI answer ran on this grid's average electricity right now: about");
+    expect(h).toContain("If one AI answer ran on this grid’s average electricity right now: about");
     expect(h).toMatch(/(\d+% of the world average|about the world average|[\d.]+ times the world average) \(473\)/);
-    expect(h).toContain(`about <b class="derived">${Number((last.g * 0.34).toPrecision(3))} mg</b> of CO2`);
+    expect(h).toContain(`about <b class="derived">${Number((last.g * 0.34).toPrecision(3))} mg</b> of CO₂`);
     expect(h).toContain('<svg class="spark"');
     expect(h).toContain('(CC BY 4.0)');
     expect(h).not.toMatch(/\sstyle="/); // CSP
@@ -38,7 +38,7 @@ describe('live grid cards', () => {
     const h = regionHtml(v, at(v));
     expect(h).toMatch(/<span class="derived">\d+<\/span>/);
     expect(h).toContain('stroke-dasharray="5 4"');
-    expect(h).toContain("calculated by Hum from the grid operator's fuel mix");
+    expect(h).toContain("calculated by Hum from the grid operator’s fuel mix");
   });
   it('not connected yet, or a source down: says so plainly, never a zero', () => {
     const off: GridRegion = { ...london, points: [], unavailable: 'not connected yet' };
@@ -49,7 +49,7 @@ describe('live grid cards', () => {
   });
   it('the sparkline needs two points; its label gives the 24 h range', () => {
     expect(sparkline(london.points.slice(0, 1), false)).toBe('');
-    expect(sparkline(london.points, false)).toMatch(/aria-label="Last 24 hours: from \d+ to \d+ g CO2 per kWh"/);
+    expect(sparkline(london.points, false)).toMatch(/aria-label="Last 24 hours: from \d+ to \d+ g CO₂ per kWh"/);
   });
   it('renders every region in order', () => {
     const h = gridHtml({ fetchedAt: '', regions: [london, { ...london, key: 'virginia', hub: 'Northern Virginia', points: [], unavailable: 'not connected yet' }] }, ctx);

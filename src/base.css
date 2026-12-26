@@ -79,3 +79,11 @@ main:focus { outline: none; }
   .btn, .kind, .icon-btn { transition-property: color, background-color, border-color, transform; transition-duration: .12s; }
   .btn:active:not(:disabled), .kind:active:not(:disabled), .icon-btn:active { transform: scale(.97); }
 }
+
+/* The footer: the same seven links under every page, as wide as the page above it. */
+.foot { max-width: 640px; margin: 0 auto; padding: var(--space-lg) 20px var(--space-2xl); border-top: 1px solid var(--color-rule); font-size: .875rem; color: var(--color-text-muted); display: flex; flex-direction: column; gap: 8px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.foot a { color: var(--color-text-muted); display: inline-flex; min-height: 44px; align-items: center; }
+.live ~ .foot, .question ~ .foot, .y2030 ~ .foot, .home ~ .foot { max-width: 1120px; }
+.daily ~ .foot { max-width: 760px; }
+.read-col ~ .foot { max-width: 70ch; }

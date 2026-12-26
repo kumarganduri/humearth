@@ -25,5 +25,7 @@
 .cv-in { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
 .cv-in label { display: block; font-weight: 700; margin-bottom: 6px; }
 .cv-in input, .cv-in select { width: 100%; min-height: 48px; padding: 8px 12px; background: var(--color-surface); color: var(--color-text); border: 1px solid #5C6573; border-radius: var(--rounded-md); font: 600 1.125rem/1.2 var(--num); }
+/* Safari draws a select at its own height unless it's told not to: the arrow is drawn here instead. */
+.cv-in select { appearance: none; -webkit-appearance: none; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-size: 6px 6px; background-position: right 18px center, right 12px center; background-repeat: no-repeat; }
 .cv-in input:disabled, .cv-in select:disabled { opacity: .45; }
 .convert .y-line .mid { font-size: 1.6rem; }

@@ -14,7 +14,7 @@ test('today: a question, two answers; answering reveals both figures, the source
   await expect(page.locator('#dq-n')).toHaveText(' #3');
   await expect(page.locator('.dq-ask')).toContainText('more or less?');
   await page.click('[data-pick="more"]');
-  await expect(page.locator('.dq-verdict')).toContainText(/^. (Right|Not quite)\. It's (more|less)\.$/);
+  await expect(page.locator('.dq-verdict')).toContainText(/^. (Right|Not quite)\. It’s (more|less)\.$/);
   await expect(page.locator('.dq-reveal')).not.toBeEmpty();
   await expect(page.locator('.dq-src a')).toHaveAttribute('href', /^\/how-we-know#/);
   await expect(page.locator('.dq-stats')).toContainText('1 played');
@@ -42,7 +42,7 @@ test('right two days running is a streak of 2; the share text has no spoiler', a
   await expect(page.locator('.dq-stats')).toContainText('2 in a row');
   await page.click('#dq-share');
   const copied = await page.evaluate(() => navigator.clipboard.readText()).catch(() => '');
-  if (copied) expect(copied).toBe('Hum Daily #4 ✅ · 2 in a row\nhumearth.org/daily');
+  if (copied) expect(copied).toBe('Hum, more or less? #4 ✅ · 2 in a row\nhumearth.org/daily');
 });
 
 test('blocked storage (private browsing) still lets you play', async ({ page }) => {
@@ -59,7 +59,7 @@ test('with scripts off: it explains why it needs them', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('/daily');
-  await expect(page.locator('main')).toContainText('the question depends on today', { useInnerText: true }); // what's visible
+  await expect(page.locator('main')).toContainText('the question depends on today', { useInnerText: true }); // what’s visible
   await expect(page.locator('#dq')).toBeHidden();
   await ctx.close();
 });

@@ -24,7 +24,7 @@ describe('what actually reduces it', () => {
   });
   it('things you don\'t do say so instead of drawing a zero bar; fewer questions never exceeds what you ask', () => {
     const a = actionsFor({ questionsPerDay: 2, picturesPerWeek: 0, videosPerWeek: 0 }, c);
-    expect(a.find((x) => x.key === 'videos')!.none).toBe("You don't make any videos");
+    expect(a.find((x) => x.key === 'videos')!.none).toBe("You don’t make any videos");
     expect(a.find((x) => x.key === 'questions')!.label).toBe('Ask 2 fewer questions a day');
     expect(reduceBarsHtml({ questionsPerDay: 0, picturesPerWeek: 0, videosPerWeek: 0 }, c)).not.toContain('cut-fill');
   });

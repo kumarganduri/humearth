@@ -95,5 +95,5 @@ function start(c: Constants, s: SeriesFile, g: GridsFile) {
 Promise.all([getJson<Constants>('constants'), getJson<SeriesFile>('series'), getJson<GridsFile>('grids')])
   .then(([c, s, g]) => start(c, s, g))
   .catch(() => {
-    $('s-verdict').textContent = "The sliders couldn't load. The table below shows every grid on its own.";
+    $('s-verdict').textContent = "The sliders couldn’t load. The table below shows every grid on its own.";
   });

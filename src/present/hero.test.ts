@@ -39,11 +39,11 @@ describe('renderHero: the first screen, prebuilt from the shipped data', () => {
 
 describe('sentences come from the data, never typed-in numbers', () => {
   it('lede: passed France, near Japan by 2030', () => {
-    expect(ledeFor(data())).toBe("In 2025 they used about 485 TWh, more than France uses in a year. The IEA expects about 950 TWh by 2030, close to Japan's 1,027.");
+    expect(ledeFor(data())).toBe("In 2025 they used about 485 TWh, more than France uses in a year. The IEA expects about 950 TWh by 2030, close to Japan’s 1,027.");
   });
   it('future sentence and growth words', () => {
     expect(futureSentence(data().series.metrics.electricity)).toBe(
-      "The IEA's main forecast almost doubles data-centre electricity by 2030. Its scenarios for 2035 span 700 to 1,700 TWh, so we show all of it.",
+      "The IEA’s main forecast almost doubles data-centre electricity by 2030. Its scenarios for 2035 span 700 to 1,700 TWh, so we show all of it.",
     );
     expect(growthWords(485, 950)).toBe('almost doubles');
     expect(growthWords(400, 820)).toBe('more than doubles');

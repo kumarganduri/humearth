@@ -94,7 +94,7 @@ function staticTable(c: Constants): string {
     const cell = (t: Triple) => `${formatNumber(t[1])} <span class="rng">(${formatNumber(t[0])}–${formatNumber(t[2])})</span>`;
     return `<tr><th scope="row">${label}</th><td>${cell(f.wh)}</td><td>${cell(f.waterMl)}</td><td>${cell(f.co2g)}</td></tr>`;
   }).join('');
-  return `<div class="table-scroll"><table class="per-req"><caption>One request, at the data centre (middle, then the range)</caption><thead><tr><th scope="col">Request</th><th scope="col">Electricity (Wh)</th><th scope="col">Water (mL)</th><th scope="col">CO2 (g)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="table-scroll"><table class="per-req"><caption>One request, at the data centre (middle, then the range)</caption><thead><tr><th scope="col">Request</th><th scope="col">Electricity (Wh)</th><th scope="col">Water (mL)</th><th scope="col">CO₂ (g)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 export function questionPageHtml(c: Constants, s: SeriesFile): string {
@@ -111,16 +111,16 @@ export function questionPageHtml(c: Constants, s: SeriesFile): string {
     <button type="submit" class="btn solid" id="q-send" disabled>Send</button>
   </form>
 </section>
-<div class="trip" role="img" aria-label="Your request travels from your phone, across the internet, to a data centre and its servers. The servers draw electricity from a power plant, which makes CO2, and the data centre uses water for cooling.">${journeySvg('wide')}${journeySvg('tall')}</div>
+<div class="trip" role="img" aria-label="Your request travels from your phone, across the internet, to a data centre and its servers. The servers draw electricity from a power plant, which makes CO₂, and the data centre uses water for cooling.">${journeySvg('wide')}${journeySvg('tall')}</div>
 <section class="meters-wrap js-only" id="meters" aria-labelledby="m-h">
   <h2 id="m-h" class="sr-only">What it used</h2>
-  <div class="meters">${meter('e', 'Electricity')}${meter('c', 'CO2')}${meter('w', 'Water')}</div>
+  <div class="meters">${meter('e', 'Electricity')}${meter('c', 'CO₂')}${meter('w', 'Water')}</div>
   <p class="sr-only" id="trip-status" aria-live="polite"></p>
   <p class="q-end" id="q-end" aria-live="polite"></p>
 </section>
 <section class="col" aria-labelledby="t-h">
   <h2 id="t-h">All three, side by side</h2>
   ${staticTable(c)}
-  <p class="src">Per request, counted at the data centre (not your phone). Electricity: Google, OpenAI and MIT Technology Review (questions); MIT Technology Review and Hugging Face researchers (pictures, short videos). Water: on-site cooling plus water used at power plants. CO2: from a very clean grid to the world average (middle) and China's grid (Ember, Google). Real requests vary a lot, so every figure has a range. <a href="/how-we-know#numbers">How we know</a></p>
+  <p class="src">Per request, counted at the data centre (not your phone). Electricity: Google, OpenAI and MIT Technology Review (questions); MIT Technology Review and Hugging Face researchers (pictures, short videos). Water: on-site cooling plus water used at power plants. CO₂: from a very clean grid to the world average (middle) and China’s grid (Ember, Google). Real requests vary a lot, so every figure has a range. <a href="/how-we-know#numbers">How we know</a></p>
 </section>`;
 }

@@ -37,19 +37,19 @@ export function actionsFor(u: Usage, c: Constants): Action[] {
       key: 'videos',
       label: u.videosPerWeek === 1 ? 'Skip your one short AI video' : `Skip your ${u.videosPerWeek} short AI videos`,
       saved: each((l) => u.videosPerWeek * vid(l)),
-      none: u.videosPerWeek ? undefined : "You don't make any videos",
+      none: u.videosPerWeek ? undefined : "You don’t make any videos",
     },
     {
       key: 'pictures',
       label: halfPics === 1 ? 'Make 1 fewer AI picture a week' : `Make ${halfPics} fewer AI pictures a week`, // about half of yours
       saved: each((l) => halfPics * img(l)),
-      none: u.picturesPerWeek ? undefined : "You don't make any pictures",
+      none: u.picturesPerWeek ? undefined : "You don’t make any pictures",
     },
     {
       key: 'questions',
       label: fewer === 1 ? 'Ask 1 fewer question a day' : `Ask ${fewer} fewer questions a day`,
       saved: each((l) => fewer * 7 * q(l)),
-      none: u.questionsPerDay ? undefined : "You don't ask any questions",
+      none: u.questionsPerDay ? undefined : "You don’t ask any questions",
     },
     {
       key: 'day-off',
@@ -88,9 +88,9 @@ export function reduceHtml(u: Usage, c: Constants, impacts?: ImpactsFile): strin
   <div id="cuts">${reduceBarsHtml(u, c)}</div>
   <p class="src">Middle figure, with the low to high range. Per-use figures from <a href="/how-we-know#numbers">How we know</a>, counted at the data centre.</p>
   <h3>Bigger than any of these</h3>
-  <p>Next to the world's total, one person's week is tiny. The biggest levers aren't in your chat window:</p>
+  <p>Next to the world’s total, one person’s week is tiny. The biggest levers aren’t in your chat window:</p>
   <ul class="civic">
-    <li><b>Where data centres are built.</b> The same electricity puts out several times more CO2 on a coal-heavy grid than on a clean one. <a href="/2030">Try it in 2030</a>.</li>
+    <li><b>Where data centres are built.</b> The same electricity puts out several times more CO₂ on a coal-heavy grid than on a clean one. <a href="/2030">Try it in 2030</a>.</li>
     <li><b>Whether companies publish what they use.</b> The per-question figures here come from a handful of company disclosures and outside estimates, which is why every one of them is a range.</li>
     <li><b>Local permits.</b> New data centres need grid connections, water and planning approval, decided in public meetings people can attend.</li>
   </ul>

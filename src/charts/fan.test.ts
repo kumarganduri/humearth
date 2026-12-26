@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { LABEL_GAP, fanSvg, spreadLabels } from './fan';
+import { FAN_PHONE, FAN_WIDE, LABEL_GAP, fanSvg, spreadLabels } from './fan';
 import type { MetricSeries, SeriesFile } from '../footprint/series-types';
 
 const series = JSON.parse(readFileSync('public/data/series.json', 'utf8')) as SeriesFile;
@@ -89,5 +89,14 @@ describe('spreadLabels: reference labels never overlap', () => {
     const c = fanSvg(co2, { unit: 'Mt', title: 'CO2' });
     expect(c).toContain('>2024<');
     expect(c).not.toContain('>2025<');
+  });
+});
+
+describe('two sizes, so the labels stay readable', () => {
+  it('each is drawn at about the size it is shown; the phone one has its own class', () => {
+    const wide = fanSvg(e, { ...FAN_WIDE, unit: 'TWh', title: 'x' });
+    const phone = fanSvg(e, { ...FAN_PHONE, unit: 'TWh', title: 'x' });
+    expect(wide).toContain('viewBox="0 0 640 330"');
+    expect(phone).toContain('class="fan fan-phone" viewBox="0 0 350 300"');
   });
 });

@@ -97,7 +97,7 @@ export function cardText(page: OgPage, d: OgData): CardText {
     }
     case 'daily':
       return {
-        headline: ['Hum Daily:', 'one question a day.', 'More or less?'],
+        headline: ['More or less?', 'One question a day.'],
         figure: 'Every answer sourced',
         caption: "Countries, data-centre hubs, grids and AI's electricity per use",
       };

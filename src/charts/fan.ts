@@ -16,6 +16,8 @@ import { linear, niceMax, ticks } from './scale';
 export interface FanOptions {
   width?: number;
   height?: number;
+  /** The phone's version: shown only on narrow screens, where the wide one is hidden (home.css). */
+  phone?: boolean;
   /** Horizontal reference lines (e.g. countries' yearly use). */
   references?: CountryRow[];
   /** Short unit for the top tick, e.g. "TWh". */
@@ -24,7 +26,10 @@ export interface FanOptions {
   title: string;
 }
 
-const M = { l: 56, r: 112, t: 30, b: 36 };
+/** Drawn at about the size it is shown, so 12px labels are 12px: one for the reading column, one for a phone. */
+export const FAN_WIDE = { width: 640, height: 330 };
+export const FAN_PHONE = { width: 350, height: 300, phone: true };
+const MARGIN = { l: 56, r: 90, t: 30, b: 36 };
 /** Reference labels closer than this (px) are pushed apart so they never overlap. */
 export const LABEL_GAP = 14;
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -56,10 +61,12 @@ export function spreadLabels(ys: number[], gap: number): number[] {
 }
 
 export function fanSvg(m: MetricSeries, o: FanOptions): string {
-  const W = o.width ?? 1080, H = o.height ?? 380;
+  const W = o.width ?? FAN_WIDE.width, H = o.height ?? FAN_WIDE.height;
+  const M = o.phone ? { ...MARGIN, l: 50, r: 62 } : MARGIN;
+  const cls = o.phone ? 'fan fan-phone' : 'fan';
   const refs = o.references ?? [];
   const years = m.years.filter((y) => y.mid.value !== null);
-  if (years.length < 2) return `<svg class="fan" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title)}: not enough data"></svg>`;
+  if (years.length < 2) return `<svg class="${cls}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title)}: not enough data"></svg>`;
   const first = years[0]!.year, last = years[years.length - 1]!.year;
   const peak = Math.max(...years.map((y) => y.high.value ?? y.mid.value!), ...refs.map((r) => r.demandTWh));
   const top = niceMax(peak);
@@ -108,12 +115,12 @@ export function fanSvg(m: MetricSeries, o: FanOptions): string {
     parts.push(`<circle class="${cls}" cx="${r1(x(yy.year))}" cy="${r1(y(yy.mid.value!))}" r="5"/>`);
   }
   const today = years.find((yy) => yy.year === m.latestMeasuredYear);
-  if (today) parts.push(`<text class="label today" x="${r1(x(today.year)) + 8}" y="${r1(y(today.mid.value!)) - 10}">today ${formatNumber(today.mid.value!)}</text>`);
+  if (today) parts.push(`<text class="label today" x="${r1(x(today.year))}" y="${r1(y(today.mid.value!)) - 24}" text-anchor="end">today ${formatNumber(today.mid.value!)}</text>`);
   const end = years[years.length - 1]!;
   const summary = `${o.title}. ${first} to ${last}. Today (${m.latestMeasuredYear}): ${today ? rangeText({ low: today.low.value, mid: today.mid.value!, high: today.high.value }, o.unit) : 'no figure'}. ${end.year}: ${rangeText(
     { low: end.low.value, mid: end.mid.value!, high: end.high.value },
     o.unit,
   )}. Dashed lines are calculated; the dim range is a forecast.`;
 
-  return `<svg class="fan" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(summary)}"><title>${esc(o.title)}</title>${parts.join('')}</svg>`;
+  return `<svg class="${cls}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(summary)}"><title>${esc(o.title)}</title>${parts.join('')}</svg>`;
 }

@@ -96,23 +96,23 @@ export function livePageHtml(c: Constants, s: SeriesFile, hubs: Hub[]): string {
     <div class="pool" aria-hidden="true"><div class="water" id="pool-fill"></div><span class="pool-label">one Olympic pool</span></div>
     <div class="count w"><div class="k">Water</div><div class="v"><span class="num" id="l-w">0</span> <small id="l-wu">litres</small></div><div class="sub" id="l-pools">0 Olympic pools filled</div></div>
   </div>
-  <div class="counts">${counter('e', 'Electricity')}${counter('c', 'CO2')}</div>
+  <div class="counts">${counter('e', 'Electricity')}${counter('c', 'CO₂')}</div>
 </div>
 <p class="col muted js-only">These count at the middle estimate. The real total could be far lower or higher, water most of all: <a href="#ps-h">the range, every second</a>.</p>
 <section class="col grid-now js-only" aria-labelledby="gn-h">
   <h2 id="gn-h">Right now on the grid</h2>
-  <p>The same electricity can be clean or dirty depending on where and when it's made. The latest figures from two of the biggest data-centre hubs, in grams of CO2 per kWh generated:</p>
+  <p>The same electricity can be clean or dirty depending on where and when it’s made. The latest figures from two of the biggest data-centre hubs, in grams of CO₂ per kWh generated:</p>
   <div class="g-cards" id="grid-now">${gridSkeleton(['London', 'Northern Virginia'])}</div>
-  <p class="src">Both count CO2 from generating the electricity on that grid (NESO also counts imports). They're the grid's average, not a measurement of any data centre: a data centre may buy cleaner (or dirtier) power, or run at different times. Northern Virginia is calculated by Hum from EIA's hourly fuel mix for the PJM grid and EIA's CO2 per kWh by fuel. Hum checks about every 15 minutes; NESO publishes every half hour, EIA about a day late. <a href="/how-we-know#numbers">How we know</a></p>
+  <p class="src">Both count CO₂ from generating the electricity on that grid (NESO also counts imports). They’re the grid’s average, not a measurement of any data centre: a data centre may buy cleaner (or dirtier) power, or run at different times. Northern Virginia is calculated by Hum from EIA’s hourly fuel mix for the PJM grid and EIA’s CO₂ per kWh by fuel. Hum checks about every 15 minutes; NESO publishes every half hour, EIA about a day late. <a href="/how-we-know#numbers">How we know</a></p>
 </section>
 <section class="col" aria-labelledby="ps-h">
   <h2 id="ps-h">Every second</h2>
   <ul class="per-sec">
     <li class="e"><span class="k">Electricity</span> ${per(r.whPerSecond, energyWords)}</li>
     <li class="w"><span class="k">Water</span> ${per(r.litresPerSecond, waterWords)}</li>
-    <li class="c"><span class="k">CO2</span> ${per(r.gramsCO2PerSecond, co2Words)}</li>
+    <li class="c"><span class="k">CO₂</span> ${per(r.gramsCO2PerSecond, co2Words)}</li>
   </ul>
   <p>${powerLine(r, hubs)} At this rate AI fills an Olympic pool (${formatNumber(pool / 1e6)} million litres) with the water it uses about every <span class="derived">${formatNumber(secondsPerPool / 60)} minutes</span>.</p>
-  <p class="src">A model, not a live meter: the world's data-centre electricity in ${year} (IEA) times AI's share (${formatNumber(c.values.aiShareOfDataCentres.low * 100)}–${formatNumber(c.values.aiShareOfDataCentres.high * 100)}%, a United States figure used as a world estimate), spread evenly over the year. Water: on-site cooling plus power-plant water per kWh. CO2: world-average grid (middle). Dotted numbers are calculated. <a href="/how-we-know#numbers">How we know</a></p>
+  <p class="src">A model, not a live meter: the world’s data-centre electricity in ${year} (IEA) times AI’s share (${formatNumber(c.values.aiShareOfDataCentres.low * 100)}–${formatNumber(c.values.aiShareOfDataCentres.high * 100)}%, a United States figure used as a world estimate), spread evenly over the year. Water: on-site cooling plus power-plant water per kWh. CO₂: world-average grid (middle). Dotted numbers are calculated. <a href="/how-we-know#numbers">How we know</a></p>
 </section>`;
 }

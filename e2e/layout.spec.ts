@@ -59,3 +59,34 @@ test('How We Know on a phone: the two-line header scrolls away; on desktop it st
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(page.locator('.nav-read')).toHaveCSS('position', 'sticky');
 });
+
+// One hand set the whole site: curly apostrophes and CO₂ everywhere in Hum's own words. (Pages made of
+// sources' own quotes are left out: those stay as published.)
+for (const path of ['/', '/today', '/guess', '/read', '/earth', '/live', '/question', '/2030', '/daily', '/your-ai-year', '/convert', '/quiz', '/about']) {
+  test(`${path} is typeset like the rest: no straight apostrophes, no plain CO2`, async ({ page }) => {
+    await page.goto(path);
+    const text = await page.evaluate(() => {
+      document.querySelectorAll('blockquote, cite').forEach((q) => q.remove()); // a source's words stay as published
+      return document.title + ' ' + document.body.innerText;
+    });
+    expect(text.match(/.{0,30}[A-Za-z]'[A-Za-z].{0,20}|.{0,30}\bCO2\b.{0,20}/g) ?? []).toEqual([]);
+  });
+}
+
+// Until 2026-12-26 this chart was drawn 1080 wide and shrunk to fit: its labels were 4px on a phone, 7px on a desktop.
+test('the forecast chart’s labels are readable at any width, and only one version shows', async ({ page }) => {
+  await page.goto('/earth');
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const px = await page.locator('.fan:visible .tick').first().evaluate((t: SVGTextElement) => parseFloat(getComputedStyle(t).fontSize) * t.getScreenCTM()!.a);
+    expect(px, `at ${width}`).toBeGreaterThan(9.4);
+    await expect(page.locator('.fan:visible')).toHaveCount(1);
+  }
+});
+
+test('every page ends with the same footer, so none is a dead end', async ({ page }) => {
+  for (const path of ['/', '/today', '/earth', '/live', '/question', '/2030', '/daily', '/how-we-know.html', '/q/flight', '/topics', '/guess', '/read']) {
+    await page.goto(path);
+    await expect(page.locator('footer.foot nav a'), path).toHaveCount(7);
+  }
+});

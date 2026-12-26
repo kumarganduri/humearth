@@ -48,6 +48,16 @@ export function rangeText(r: Range, unit: string): string {
   return `${edge(r.low)} · ${formatNumber(r.mid)} · ${edge(r.high)} ${unit}`;
 }
 
+/** In a sentence: "1,200 TWh (700 to 1,700)"; "350 Mt (up to 500)" when no low was published. */
+export function rangeProse(r: Range, unit: string): string {
+  const mid = `${formatNumber(r.mid)} ${unit}`;
+  if (isSingle(r)) return mid;
+  if (r.low !== null && r.high !== null) return `${mid} (${formatNumber(r.low)} to ${formatNumber(r.high)})`;
+  if (r.high !== null) return `${mid} (up to ${formatNumber(r.high)})`;
+  if (r.low !== null) return `${mid} (at least ${formatNumber(r.low)})`;
+  return mid;
+}
+
 /** For screen readers and aria-valuetext: "about 945 terawatt-hours, between 700 and 1,700". */
 export function rangeWords(r: Range, unitWords: string): string {
   const mid = `about ${formatNumber(r.mid)} ${unitWords}`;

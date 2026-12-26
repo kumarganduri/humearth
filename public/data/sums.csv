@@ -39,7 +39,7 @@ ai_rung_wh,485 TWh × 32% ≈ 156 TWh (the middle of 26.5 to 38%),485*1e12*32.25
 dc_wh,485 TWh = 485 million million Wh,485*1e12,485000000000000,,
 ten_x,"2.9 Wh ÷ 0.3 Wh ≈ 9.7, which became “10 times”",2.9/0.3,9.67,,https://humearth.org/q/google-search
 bte_ms_mt,"Microsoft’s fiscal 2025 total, 20,290,000 tonnes of CO₂e, is 20.29 million tonnes.",20290000/1e6,20.29,,https://humearth.org/q/big-tech-emissions
-bills_73,"The monitor's $7,271,197,971 is about $7.3 billion.",7271197971/1e9,7.3,,https://humearth.org/q/bills
+bills_73,"The monitor’s $7,271,197,971 is about $7.3 billion.",7271197971/1e9,7.3,,https://humearth.org/q/bills
 bills_9,$10.48 of the $116.53 per MWh wholesale cost is about 9%.,10.48/116.53*100,9,,https://humearth.org/q/bills
 dw_total_l,"9,866 million US gallons × 3.785 litres a gallon ≈ 37 billion litres",9866*1e6*3785/1000/1e9,37.34,,https://humearth.org/q/drinking-water
 dw_potable_l,"7,699 million US gallons × 3.785 litres a gallon ≈ 29 billion litres",7699*1e6*3785/1000/1e9,29.14,,https://humearth.org/q/drinking-water
@@ -146,9 +146,9 @@ ae_5gw,"5 GW × 24 hours × 365 days ÷ 1,000 = 43.8 TWh a year, if a 5 GW campu
 ae_5gw_share,43.8 TWh ÷ 173 TWh ≈ 25% of the UAE’s electricity demand in 2025,43.8/173*100,25,,https://humearth.org/q/uae
 ae_world,3 TWh in the UAE ÷ 485 TWh in the world ≈ 0.62% of the world’s data-centre electricity in 2025. Rough: the two figures come from different sources,3/485*100,0.62,,https://humearth.org/q/uae
 ae_gap,"3 TWh (UAE, 2025, Wood Mackenzie) + 2.8 TWh (Saudi Arabia, 2024, KAPSARC) = 5.8 TWh. 5.8 ÷ 1.7 TWh (IEA, whole Middle East, 2025) ≈ 3.4 times. Rough: the years and methods differ",(3+2.8)/1.7,3.4,,https://humearth.org/q/uae
-home_fr_calc,"Annualised electricity consumption of France's residential sites, 146.42 TWh (CRE writes 146,42 with a French decimal comma), divided by the 35.02 million residential sites (written 35,02) at 31 December 2025: about 4,181 kWh a site. A residential site is a meter of under 36 kVA, so second homes count as sites.",(146 + 42/100) * 1e9 / ((35 + 2/100) * 1e6),4181,,
+home_fr_calc,"Annualised electricity consumption of France’s residential sites, 146.42 TWh (CRE writes 146,42 with a French decimal comma), divided by the 35.02 million residential sites (written 35,02) at 31 December 2025: about 4,181 kWh a site. A residential site is a meter of under 36 kVA, so second homes count as sites.",(146 + 42/100) * 1e9 / ((35 + 2/100) * 1e6),4181,,
 home_es_calc,"Domestic electricity sold in 2025, 78,411,181 MWh (CNMC writes 78.411.181, with full stops between thousands), divided by the 29,729,865 domestic supply points (written 29.729.865): about 2,637 kWh a supply point. A supply point is a meter, so second homes count.",(78.411 * 1e6 + 181) * 1000 / (29.729 * 1e6 + 865),2637,,
-home_ca_calc,"Energy per household in 2021 (85.4 GJ) times electricity's share of household energy (45.8%) gives about 39.1 GJ of electricity per household, converted at 277.7778 kWh per GJ. The survey counts only electricity, natural gas and heating oil. Cross-check: NRCan's 2019 survey gives 39.8 GJ (about 11,056 kWh) of electricity per household.",85.4 * 45.8 / 100 * 277.7778,10865,,
+home_ca_calc,"Energy per household in 2021 (85.4 GJ) times electricity’s share of household energy (45.8%) gives about 39.1 GJ of electricity per household, converted at 277.7778 kWh per GJ. The survey counts only electricity, natural gas and heating oil. Cross-check: NRCan’s 2019 survey gives 39.8 GJ (about 11,056 kWh) of electricity per household.",85.4 * 45.8 / 100 * 277.7778,10865,,
 home_br_calc,"Average monthly consumption per residential consumer unit (meter) in 2025, 176 kWh, times 12 months.",176 * 12,2112,,
 hw_q,"10 questions × 190 school days = 1,900 questions a year",10*190,1900,a child asks 10 homework questions each school day; 190 school days a year,https://humearth.org/q/homework
 hw_wh,"1,900 questions × 0.34 Wh = 646 Wh, about 0.65 kWh a year",1900*0.34,646,,https://humearth.org/q/homework

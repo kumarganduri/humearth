@@ -87,7 +87,7 @@ async function startGrid(c: Constants) {
     if (!r.ok) throw new Error(String(r.status));
     box.innerHTML = gridHtml((await r.json()) as GridFile, ctx);
   } catch {
-    box.innerHTML = '<p class="g-none">The live grid figures couldn\'t load just now. Try again in a few minutes.</p>';
+    box.innerHTML = '<p class="g-none">The live grid figures couldn’t load just now. Try again in a few minutes.</p>';
   }
 }
 

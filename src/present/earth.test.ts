@@ -69,8 +69,8 @@ describe('the words', () => {
   it('the tooltip: past, expected, never, and not compared', () => {
     expect(countryNote(d, 'France')).toMatch(/^<b>France<\/b> uses [\d,]+ TWh of electricity a year \(Ember, \d{4}\)\. Data centres passed it (in|by) \d{4}/);
     expect(countryNote(d, 'Japan')).toMatch(/Data centres are expected to pass it around 20\d\d/);
-    expect(countryNote(d, 'India')).toContain("aren't expected to pass it by 2035");
-    expect(countryNote(d, 'Chad')).toBe("<b>Chad</b>: not in Hum's comparison set yet.");
+    expect(countryNote(d, 'India')).toContain("aren’t expected to pass it by 2035");
+    expect(countryNote(d, 'Chad')).toBe("<b>Chad</b>: not in Hum’s comparison set yet.");
     expect(countryNote(d, '<x>')).toContain('&lt;x&gt;');
   });
 });

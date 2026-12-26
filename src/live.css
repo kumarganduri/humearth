@@ -11,7 +11,7 @@
 .pool-col { display: grid; gap: 14px; }
 .pool { position: relative; height: clamp(200px, 38vh, 380px); border: 2px solid var(--color-rule); border-top: 0; border-radius: 0 0 14px 14px; overflow: hidden; background: #070910; }
 .pool .water { position: absolute; inset: 0; background: linear-gradient(to top, #1f4c58, var(--water)); transform: scaleY(0); transform-origin: bottom; transition: transform .1s linear; } /* transform, not height: no layout work, no layout shift */
-.pool-label { position: absolute; left: 10px; top: 8px; font: .8rem var(--num); color: var(--color-text-muted); }
+.pool-label { position: absolute; left: 10px; top: 8px; padding: 3px 8px; border-radius: var(--rounded-sm); background: rgb(11 13 18 / .82); font: .8rem var(--num); color: var(--color-text); } /* its own dark plate: the water rises behind it */
 .counts { display: grid; gap: 22px; }
 .count .k { font-size: .9rem; color: var(--color-text-muted); }
 .count .v { font: 600 clamp(2rem, 5vw, 3.4rem)/1.05 var(--num); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
