@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { esc, sourcesLabel, renderChangelog, renderCountries, renderGrowth, renderHubs, renderPage, renderValues, type ChangelogEntry } from './render';
+import { esc, sourcesLabel, renderChangelog, renderCountries, renderGrowth, renderHubs, renderPage, renderPrivacy, renderValues, type ChangelogEntry } from './render';
 import { realConstants } from '../footprint/testing';
 import { VALUE_KEYS, type Hub } from '../footprint/types';
 
@@ -77,6 +77,16 @@ describe('How We Know page', () => {
 
   it('uses the shared number format (e.g. the video low 25.3 is not rounded to 25)', () => {
     expect(renderValues(c)).toContain('>25.3<');
+  });
+});
+
+describe('the privacy words', () => {
+  it('say Hum tries to take personal details out, not that it always does', () => {
+    const h = renderPrivacy();
+    expect(h).toContain('Hum tries to take out emails, web addresses, @handles and long numbers');
+    expect(h).toContain('please don’t include names or other personal details');
+    expect(h).not.toContain('taken out');
+    expect(h).not.toMatch(/—|\w'\w/);
   });
 });
 

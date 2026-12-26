@@ -10,6 +10,11 @@ export const CF_ANALYTICS_TOKEN = 'e57c910a04784d82a8a18c6bcd95e3e6';
 export const COUNTED_HOSTS = ['humearth.org', 'www.humearth.org'];
 export const BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
 
+/** `spa: false`: only a page load is a visit. Without it the beacon also counts address changes within a page,
+ *  and the search writes its words after the # at each pause. Cloudflare documents it for this attribute:
+ *  https://developers.cloudflare.com/web-analytics/get-started/web-analytics-spa/ */
+export const beaconConfig = (token: string) => JSON.stringify({ token, spa: false });
+
 /** Automated browsers (test agents, Playwright, Lighthouse) say so; their page loads aren't visits. */
 export function shouldCount(hostname: string, token: string, automated = false): boolean {
   return Boolean(token) && COUNTED_HOSTS.includes(hostname) && !automated;
@@ -20,7 +25,7 @@ export function startAnalytics(doc: Document = document, hostname = location.hos
   const s = doc.createElement('script');
   s.defer = true;
   s.src = BEACON_SRC;
-  s.dataset.cfBeacon = JSON.stringify({ token });
+  s.dataset.cfBeacon = beaconConfig(token);
   doc.head.append(s);
 }
 

@@ -14,20 +14,43 @@ interface Env { ASKED?: KV }
 interface Ctx { request: Request; env: Env }
 
 const MAX_BODY = 2048;
-const reply = (status: number, body: object) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const reply = (status: number, body: object) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
+const notKept = () => reply(503, { ok: false, error: 'not set up' });
+
+/** The body as text, or null once it is past the limit: the rest is never read. */
+async function readBody(request: Request): Promise<string | null> {
+  if (Number(request.headers.get('content-length')) > MAX_BODY) return null;
+  const reader = request.body?.getReader();
+  if (!reader) return '';
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > MAX_BODY) {
+      reader.cancel().catch(() => {});
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
 
 export async function onRequest({ request, env }: Ctx): Promise<Response> {
   if (request.method !== 'POST') return reply(405, { ok: false, error: 'POST only' });
   const origin = request.headers.get('origin');
   if (origin !== new URL(request.url).origin) return reply(403, { ok: false, error: 'same site only' });
   if (!(request.headers.get('content-type') ?? '').startsWith('application/json')) return reply(415, { ok: false, error: 'JSON only' });
-  const raw = await request.text();
-  if (raw.length > MAX_BODY) return reply(413, { ok: false, error: 'too long' });
+  const raw = await readBody(request);
+  if (raw === null) return reply(413, { ok: false, error: 'too long' });
   let text = '';
   try { text = cleanAsk((JSON.parse(raw) as { text?: unknown }).text); } catch { return reply(400, { ok: false, error: 'not JSON' }); }
   if (!text) return reply(400, { ok: false, error: 'nothing to keep' });
-  if (!env.ASKED) return reply(503, { ok: false, error: 'not set up' });
+  if (!env.ASKED) return notKept();
   const day = new Date().toISOString().slice(0, 10);
-  await env.ASKED.put(`${day}:${crypto.randomUUID()}`, text, { expirationTtl: ASK_TTL_DAYS * 86400, metadata: { text, day } });
+  try {
+    await env.ASKED.put(`${day}:${crypto.randomUUID()}`, text, { expirationTtl: ASK_TTL_DAYS * 86400, metadata: { text, day } });
+  } catch { return notKept(); }
   return reply(200, { ok: true });
 }
