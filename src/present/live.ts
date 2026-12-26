@@ -43,14 +43,14 @@ export function co2Words(g: number): { n: string; unit: string } {
   return { n: formatNumber(g / 1e3), unit: 'kg' };
 }
 
-/** Ticking counters: whole numbers in a fixed unit, so the last digits visibly move every tick. The middle rate
- *  only; the ranges are in "Every second" below. */
+/** Ticking counters: four figures at most, and millions in words. Nine digits on a rough model ("246,200,281
+ *  litres") claimed a precision nobody has; the pool still moves. The middle rate only; ranges are in "Every second". */
 export function counterWords(t: Totals): { e: { n: string; unit: string }; w: { n: string; unit: string }; c: { n: string; unit: string } } {
-  const whole = (n: number) => Math.floor(n).toLocaleString('en-US');
+  const four = (n: number) => { const step = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 3); return (Math.floor(n / step) * step).toLocaleString('en-US'); };
   return {
-    e: t.wh >= 1e6 ? { n: whole(t.wh / 1e6), unit: 'MWh' } : { n: whole(t.wh / 1e3), unit: 'kWh' },
-    w: { n: whole(t.litres), unit: 'litres' },
-    c: t.grams >= 1e6 ? { n: whole(t.grams / 1e6), unit: 'tonnes' } : { n: whole(t.grams / 1e3), unit: 'kg' },
+    e: t.wh >= 1e6 ? { n: four(t.wh / 1e6), unit: 'MWh' } : { n: four(t.wh / 1e3), unit: 'kWh' },
+    w: t.litres >= 1e6 ? { n: (Math.floor(t.litres / 1e5) / 10).toLocaleString('en-US', { minimumFractionDigits: 1 }), unit: 'million litres' } : { n: four(t.litres), unit: 'litres' },
+    c: t.grams >= 1e6 ? { n: four(t.grams / 1e6), unit: 'tonnes' } : { n: four(t.grams / 1e3), unit: 'kg' },
   };
 }
 

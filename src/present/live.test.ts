@@ -34,9 +34,9 @@ describe('counting', () => {
 
   it('counters tick in whole numbers so the last digits move', () => {
     expect(counterWords({ wh: 310_452_123_456, litres: 787_123_456.7, grams: 146_559_900_000 })).toEqual({
-      e: { n: '310,452', unit: 'MWh' },
-      w: { n: '787,123,456', unit: 'litres' },
-      c: { n: '146,559', unit: 'tonnes' },
+      e: { n: '310,400', unit: 'MWh' },
+      w: { n: '787.1', unit: 'million litres' },
+      c: { n: '146,500', unit: 'tonnes' },
     });
     expect(counterWords({ wh: 500_000, litres: 3, grams: 900_000 }).e).toEqual({ n: '500', unit: 'kWh' });
     expect(counterWords({ wh: 500_000, litres: 3, grams: 900_000 }).c).toEqual({ n: '900', unit: 'kg' });
