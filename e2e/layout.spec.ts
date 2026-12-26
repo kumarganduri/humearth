@@ -55,7 +55,7 @@ test('How We Know on a phone: the two-line header scrolls away; on desktop it st
   await page.goto('/how-we-know.html');
   await expect(page.locator('.nav-read')).toHaveCSS('position', 'static');
   await page.evaluate(() => scrollTo(0, 1500));
-  expect((await page.locator('.nav-read').boundingBox())!.y).toBeLessThan(0);
+  await expect.poll(async () => (await page.locator('.nav-read').boundingBox())!.y).toBeLessThan(0); // the scroll is smooth: give it a moment
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(page.locator('.nav-read')).toHaveCSS('position', 'sticky');
 });

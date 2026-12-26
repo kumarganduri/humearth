@@ -87,3 +87,9 @@ main:focus { outline: none; }
 .live ~ .foot, .question ~ .foot, .y2030 ~ .foot, .home ~ .foot { max-width: 1120px; }
 .daily ~ .foot { max-width: 760px; }
 .read-col ~ .foot { max-width: 70ch; }
+
+/* Firefox draws the empty part of a slider near-white beside our amber, so it outshines the part you've filled. */
+@supports (-moz-appearance: none) { input[type="range"] { background: transparent; } } /* or it draws a grey box behind the lot */
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: #3B414C; }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--color-data-centres); }
+input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #FFF; }
