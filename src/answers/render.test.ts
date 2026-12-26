@@ -16,6 +16,7 @@ describe('words for numbers', () => {
   it('writes energy without thousands separators', () => {
     expect(energy(0.34)).toBe('0.34 Wh');
     expect(energy(28000)).toBe('28 kWh');
+    expect(energy(10_500_000)).toBe('10.5 MWh'); // beside "about 10,500 kWh", 11 looked like a mistake
     expect(energy(4.85e14)).toBe('485 TWh');
   });
   it('says how much bigger a rung is in words', () => {

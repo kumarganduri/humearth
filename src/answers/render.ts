@@ -30,7 +30,7 @@ export function dateWords(iso: string): string {
 
 /** Energy in the unit that keeps it short, without thousands separators ("28 kWh", not "28,000 Wh"). */
 export function energy(wh: number): string {
-  const f = (v: number) => String(v >= 10 ? Math.round(v) : Math.round(v * 100) / 100);
+  const f = (v: number) => String(v >= 20 ? Math.round(v) : v >= 10 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100);
   if (wh >= 1e12) return `${f(wh / 1e12)} TWh`;
   if (wh >= 1e9) return `${f(wh / 1e9)} GWh`;
   if (wh >= 1e6) return `${f(wh / 1e6)} MWh`;

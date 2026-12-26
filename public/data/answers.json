@@ -1,5 +1,5 @@
 {
-  "contentHash": "212c76ec11546e10",
+  "contentHash": "7253e3638ef10074",
   "builtAt": "2026-12-26",
   "launch": "2026-10-18",
   "deck": [
@@ -231,6 +231,12 @@
       "q": "Watt-hour (Wh): in plain words",
       "sub": "An amount of electricity: one watt used for one hour, like the distance a car has gone.",
       "keys": "watt hour"
+    },
+    {
+      "href": "/glossary#typical",
+      "q": "Typical (median) and average: in plain words",
+      "sub": "Line up every question from the smallest to the biggest.",
+      "keys": "typical"
     },
     {
       "href": "/glossary#kwh",

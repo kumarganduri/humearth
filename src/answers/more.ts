@@ -35,10 +35,13 @@ export function glossaryFindables(terms: GlossaryTerm[] = []): Findable[] {
 
 export function pressBody(src: AnswersSource, o: { claims: string[]; repo: string }): string {
   const bySlug = new Map(src.answers.map((a) => [a.slug, a]));
+  // A reporter who takes only the typical question gets half the picture: OpenAI's average is shown right after it.
+  const mean = bySlug.get('one-question')?.points?.items.find((x) => x.source === 'oai_mean'), from = src.sources.oai_mean;
+  const average = mean && from ? `\n<li><b>The average question to ChatGPT or Codex, OpenAI’s coding tool:</b> <span class="num">${esc(energy(mean.value))}</span>. A few long, hard jobs pull it up, so say which of the two you mean: <a href="/glossary#typical">typical or average</a>. Source: <a href="${esc(from.url)}" rel="noopener noreferrer">OpenAI</a>, quote checked ${dateWords(from.retrieved)}.</li>` : '';
   const facts = src.ladder.map((r) => {
     const s = src.sources[r.source]!;
     const note = r.note.replace(/^./, (c) => c.toUpperCase());
-    return `<li><b>${esc(r.label)}:</b> <span class="num">${esc(energy(r.wh))}</span>. ${esc(note)}. Source: <a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.publisher.split(/[,(]/)[0]!.trim())}</a>, ${s.kind === 'dataset' ? 'row' : 'quote'} checked ${dateWords(s.retrieved)}.</li>`;
+    return `<li><b>${esc(r.label)}:</b> <span class="num">${esc(energy(r.wh))}</span>. ${esc(note)}. Source: <a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.publisher.split(/[,(]/)[0]!.trim())}</a>, ${s.kind === 'dataset' ? 'row' : 'quote'} checked ${dateWords(s.retrieved)}.</li>${r.key === 'question' ? average : ''}`;
   }).join('\n');
   const claims = o.claims.map((s) => bySlug.get(s)).filter((a): a is Answer => !!a);
   const stamped = src.answers.filter((a) => a.stamp).length;
