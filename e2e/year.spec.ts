@@ -74,3 +74,21 @@ test('the front door and answers about you link to it', async ({ page }) => {
   await page.fill('#q', 'footprint calculator');
   await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/your-ai-year');
 });
+
+test('what would change it most: switch changes on, and the year next to one burger', async ({ page }) => {
+  await page.goto('/your-ai-year#q=20&p=4&v=2');
+  const first = page.locator('.chg').first();
+  await expect(first).toContainText('Skip your 2 short AI videos a week');
+  await expect(page.locator('#y-after')).toHaveText('Switch one on to see what it changes.');
+  await first.focus();
+  await page.keyboard.press('Space');
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  await expect(first).toBeFocused(); // the keyboard keeps its place
+  await expect(page.locator('#y-after')).toHaveText(/^Your year would be [\d.]+ kWh instead of [\d.]+ kWh: \d+% less\.$/);
+  await expect(page.locator('.chg-scale')).toContainText('The beef in one burger makes about 6.8 kg of CO₂e');
+  // It stays on while the sliders move, and goes when there is nothing left to skip.
+  await page.locator('#u-questionsPerDay').fill('5');
+  await expect(page.locator('.chg[data-change="videos"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#u-videosPerWeek').fill('0');
+  await expect(page.locator('.chg[data-change="videos"]')).toHaveCount(0);
+});

@@ -12,6 +12,7 @@ import { cardSays, sayer } from './answers/say';
 import { bindShares } from './answers/share';
 import { homeFor, type LocalHome } from './answers/pure';
 import { breakdown, shareHash, shareText, usageFromHash, yearCardHtml, yearResult, YEAR_PATH, type YearCompare } from './present/year';
+import { afterLine, changeHtml, type ChangeKey } from './present/change';
 import { formatNumber, esc } from './present/format';
 import type { Constants, Usage } from './footprint/types';
 
@@ -35,12 +36,26 @@ function start() {
   const share = $('y-share');
   const read = (): Usage => Object.fromEntries(inputs.map((i) => [i.dataset.k!, Number(i.value)])) as unknown as Usage;
   const say = sayer('y-live');
+  /** The changes switched on. They stay on while the sliders move, as long as they still make sense. */
+  const on = new Set<ChangeKey>();
+  const box = $('y-change');
+  box?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.chg');
+    if (!b) return;
+    const k = b.dataset.change as ChangeKey;
+    if (!on.delete(k)) on.add(k);
+    b.setAttribute('aria-pressed', String(on.has(k)));
+    const line = afterLine(read(), [...on], c); // only the line changes, so the keyboard keeps its place
+    $('y-after')!.textContent = line;
+    say(line);
+  });
   const update = (aloud = true) => {
     const y = yearResult(read(), c);
     for (const i of inputs) $(`v-${i.dataset.k}`)!.textContent = i.value;
     $('y-card')!.innerHTML = yearCardHtml(y, cmp);
     if (aloud) say(cardSays($('y-card')!));
     $('y-say')!.textContent = breakdown(y, c);
+    if (box) box.innerHTML = changeHtml(y.usage, [...on], c, cmp.burgerKg);
     for (const b of presets) b.setAttribute('aria-pressed', String(Number(b.dataset.q) === y.usage.questionsPerDay && Number(b.dataset.p) === y.usage.picturesPerWeek && Number(b.dataset.v) === y.usage.videosPerWeek));
     if (share) {
       share.dataset.shareText = shareText(y, cmp);

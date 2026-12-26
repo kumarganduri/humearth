@@ -32,6 +32,8 @@ export interface YearCompare {
   flightGPerKm: number;
   /** An average person's fossil CO2 a year, kg. */
   personKg: number;
+  /** The beef in one burger, kg of CO2e. */
+  burgerKg: number;
 }
 
 /** The yardsticks, from the answers file: the ladder's phone and US home, and the sums behind "my year". */
@@ -52,6 +54,7 @@ export function yearCompare(src: AnswersSource): YearCompare {
     home: { label: 'a US home', kwh: rung('homeyear').wh / 1000, basis: 'Epoch AI from US data' },
     flightGPerKm: calc('flight_kg').result, // 246 kg over 1,000 km = 246 g a km
     personKg: calc('person_t').result * 1000,
+    burgerKg: calc('et_burger').result,
   };
 }
 
@@ -160,7 +163,7 @@ export function yearValues(c: Constants): Pick<Constants, 'values'> {
 export const YEAR_PATH = '/your-ai-year';
 
 /** The page body (inside pageShell). */
-export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string): string {
+export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string, change: (u: Usage) => string): string {
   const start: Usage = { questionsPerDay: cmp.typicalPerDay, picturesPerWeek: 0, videosPerWeek: 0 };
   const y = yearResult(start, c);
   const ctrl = (k: keyof Usage) =>
@@ -182,6 +185,8 @@ export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string):
 <p class="say" id="y-say">${esc(breakdown(y, c))}</p>
 <div class="share js-only" id="y-share" data-share-text="${esc(shareText(y, cmp))}" data-share-url="https://humearth.org${YEAR_PATH}${shareHash(start)}"><button type="button" class="btn solid">Share my year</button> <span class="share-done muted" aria-live="polite"></span></div>
 <p class="muted">Your answers stay on this page. A shared link carries them after a #, the part of a link browsers never send to a server.</p>
+<section aria-labelledby="y-c-h" class="js-only"><h2 id="y-c-h">What would change it most</h2>
+<div id="y-change">${change(start)}</div></section>
 <h2>How Hum adds it up</h2>
 <p>Each use is counted at the data centre, then the week is multiplied by ${WEEKS}.</p>
 <ul class="plain">${per('textPromptWh', 'One text answer')}${per('imageWh', 'One AI picture')}${per('videoClipWh', 'One short AI video (about 5 seconds)')}

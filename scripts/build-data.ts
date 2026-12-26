@@ -8,6 +8,7 @@ import type { Constants, GridsFile, HubsFile, ImpactsFile } from '../src/footpri
 import type { CountriesFile, SeriesFile } from '../src/footprint/series-types';
 import { renderPage } from '../src/how/render';
 import { renderHero } from '../src/present/hero';
+import { changeHtml } from '../src/present/change';
 import { questionPageHtml } from '../src/present/question';
 import { livePageHtml } from '../src/present/live';
 import { simPageHtml } from '../src/present/sim';
@@ -181,7 +182,7 @@ try {
   }));
   writeFileSync('your-ai-year.html', pageShell({
     title: 'Your year of AI · Hum', description: 'How much electricity, CO₂ and water does your own AI use add up to in a year? Set the sliders; every figure is a range with its sources.',
-    path: YEAR_PATH, ogImage: '/og/year.png', ogAlt: 'The night globe beside: Your year of AI: electricity, CO₂ and water, with the yearly electricity of a typical ChatGPT user.', body: yearPageHtml(readJson<Constants>(OUT)!, yearCompare(src), homesData(src)), script: '/src/year.ts',
+    path: YEAR_PATH, ogImage: '/og/year.png', ogAlt: 'The night globe beside: Your year of AI: electricity, CO₂ and water, with the yearly electricity of a typical ChatGPT user.', body: yearPageHtml(readJson<Constants>(OUT)!, yearCompare(src), homesData(src), (u) => changeHtml(u, [], readJson<Constants>(OUT)!, yearCompare(src).burgerKg)), script: '/src/year.ts',
   }));
   writeFileSync('public/sitemap.xml', sitemapXml(src));
   writeFileSync('public/feed.xml', feedXml(src));
