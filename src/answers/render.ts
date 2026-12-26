@@ -184,7 +184,7 @@ export function cardHtml(a: CardAnswer, progress?: { at: number; of: number }): 
 export const isRightChoice = (a: CardAnswer, choice: { k?: string; i?: number }) =>
   a.type === 'claim' ? choice.k === a.stamp : choice.i === a.guess!.right;
 
-const FOR_YOU = `<p class="foryou">What this means for you: your own use barely registers. What adds up is billions of questions, heavier uses like <a href="${answerUrl('reasoning')}">thinking modes</a> and video, and the data centres being built for them. <a href="/your-ai-year">Work out your own year</a>.</p>`;
+const FOR_YOU = `<p class="foryou">What this means for you: everyday questions barely register. What weighs more is <a href="${answerUrl('reasoning')}">thinking modes</a>, video and long, hard jobs, and how many data centres are built and what powers them. <a href="/your-ai-year">Work out your own year</a>.</p>`;
 
 type RevealAnswer = Pick<Answer, 'slug' | 'type' | 'stamp' | 'result' | 'reveal' | 'world' | 'you' | 'share' | 'points' | 'range'>;
 

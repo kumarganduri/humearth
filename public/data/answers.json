@@ -1,5 +1,5 @@
 {
-  "contentHash": "fb1e9f434393bc64",
+  "contentHash": "7a6052743d022f07",
   "builtAt": "2026-12-26",
   "launch": "2026-10-18",
   "deck": [
@@ -1047,7 +1047,7 @@
       },
       "result": "Probably using it, but little is published",
       "reveal": "At Google, about three fifths of machine-learning energy went on use and two fifths on training, in the three years before 2022.",
-      "world": "Use adds up fast: ChatGPT alone got about 2.6 billion messages a day by July 2025, by Hum’s sums from OpenAI’s count. All the world’s data centres together used about 485 TWh in 2025.",
+      "world": "ChatGPT alone got about 2.6 billion messages a day by July 2025, by Hum’s sums from OpenAI’s count. All the world’s data centres together used about 485 TWh in 2025.",
       "you": false,
       "share": "Using AI probably takes more energy than training it, but little is published: about three fifths of Google’s machine-learning energy went on use, in figures from before 2022."
     },

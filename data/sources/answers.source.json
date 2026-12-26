@@ -7175,7 +7175,7 @@
       "answer": "Partly. One person’s share is small. A year of typical ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. An average US car makes that much in about 0.8 km (US EPA). At OpenAI’s average, which long, hard jobs pull up, it is about 1.8 kg, or 7 km. Even 50 typical questions a day for a year is like driving about 11 km. Some uses weigh more. One short AI video used about 90 Wh in a Hugging Face test, as much as about 270 typical questions. What is large is the total for everyone, and it’s growing fast.",
       "world": "All the world’s data centres consumed about 485 TWh of electricity in 2025, and the IEA expects about 950 TWh by 2030. Electricity use by AI-focused data centres grew 50% in 2025. How much CO₂ that makes depends on where the power comes from: the IEA expects renewables to meet half of the growth.",
       "you": true,
-      "why": "It’s true of the total, not of one person’s text questions. The total depends on billions of users, heavy uses like video, and the power behind the data centres.",
+      "why": "It’s true of the total, not of one person’s text questions. The total depends on heavy uses like video, on everything else data centres do, and on the power behind them.",
       "dontknow": [
         "OpenAI measured its own service, and nobody outside has checked the data.",
         "Nobody publishes how use is spread across people. A few people use far more than the rest.",
@@ -7236,7 +7236,7 @@
       "plain": "Probably people using it, but little is published. At Google, before chatbots took off, about three fifths of the energy for AI went on use and two fifths on training.",
       "reveal": "At Google, about three fifths of machine-learning energy went on use and two fifths on training, in the three years before 2022.",
       "answer": "Probably using it, but the evidence is thin. Training a model is one big job. Using it repeats with every question. Google published a split: in each of the three years before 2022, about three fifths of its machine-learning energy went on use and two fifths on training. OpenAI has published a clue, not a split. For one recent model, the main training run came to 2.43 Wh for each question answered by early October 2026, and that falls with every new question. Its average question, across its models, uses 2.9 Wh. The two are counted differently, so they can’t be compared exactly. Meta put only about one-third of its machine-learning carbon on use, but it counted data and storage too. Researchers also tested open models. Most had to give hundreds of millions to tens of billions of answers before using them took more energy than training them.",
-      "world": "Use adds up fast: ChatGPT alone got about 2.6 billion messages a day by July 2025, by Hum’s sums from OpenAI’s count. All the world’s data centres together used about 485 TWh in 2025.",
+      "world": "ChatGPT alone got about 2.6 billion messages a day by July 2025, by Hum’s sums from OpenAI’s count. All the world’s data centres together used about 485 TWh in 2025.",
       "you": false,
       "why": "Training is paid once per model, though each new model is trained again. Use keeps going for as long as people keep asking.",
       "dontknow": [
