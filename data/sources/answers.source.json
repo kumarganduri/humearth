@@ -284,6 +284,14 @@
     }
   ],
   "sources": {
+    "iea_weo_eb": {
+      "publisher": "Eco-Business, reporting the IEA’s World Energy Outlook 2026 (published 19 November 2026)",
+      "quote": "their demand will double from about 500 TWh today to 1,000 TWh by 2030, and reach 1,500 TWh by 2035",
+      "url": "https://eco-business.com/news/global-electricity-demand-to-rise-about-37-per-cent-by-2035-with-heatwaves-and-ai-pushing-projections-higher-iea",
+      "retrieved": "2026-12-26",
+      "kind": "forecast",
+      "checked": "page"
+    },
     "ap_650": {
       "publisher": "Chen and others (MIT, UC Irvine, Yale), Environmental Research Letters, 19 November 2026 (peer-reviewed; a computer-model study of all US data centres in 2023)",
       "quote": "Using 2023 as an empirically grounded baseline, we estimate 650 (95% CI: 559–740) attributable premature deaths annually. Although data centers account for 3.8% of US electricity generation, these deaths represent 5.3% of total power-sector air pollution mortality.",
@@ -7154,7 +7162,7 @@
       "plain": "About 1.5% in 2024. By 2025 the world’s data centres used about as much electricity as all of France uses in a year.",
       "reveal": "About 415 TWh in 2024, and 485 TWh in 2025: about as much as France uses in a year.",
       "answer": "About 415 TWh in 2024, by the estimate of the International Energy Agency (IEA), and about 485 TWh in 2025. AI is only one part of that. In the US, servers built for AI used about 26.5% to 38% of data centres’ electricity in 2024. Data centres are not spread evenly around the world. Of all the electricity they used in 2024, the US had 45%, China 25% and Europe 15%. So in a few places, like Ireland or Northern Virginia, they use a much bigger share of the local electricity.",
-      "world": "The IEA expects data centres to use about 950 TWh by 2030, roughly double 2025.",
+      "world": "In April 2026 the IEA expected data centres to use about 950 TWh by 2030, roughly double 2025. Its newest outlook, from November, puts it at about 1,000 TWh by 2030 and 1,500 TWh by 2035, as Eco-Business reports it.",
       "you": false,
       "rung": "all",
       "dontknow": [
@@ -7168,6 +7176,7 @@
       },
       "share": "Data centres used about 1.5% of the world’s electricity in 2024 (IEA). By 2025 that was about as much as France uses in a year, and the IEA expects it to roughly double by 2030.",
       "cites": [
+        "iea_weo_eb",
         "iea_15",
         "iea_485",
         "ember_fr",
