@@ -1,5 +1,5 @@
 {
-  "contentHash": "74e1e68cc2c9b0df",
+  "contentHash": "3ded181d475c9bee",
   "builtAt": "2026-12-26",
   "launch": "2026-10-18",
   "deck": [
@@ -619,7 +619,7 @@
       "heard": "“One ChatGPT question uses more energy than an hour of Netflix.”",
       "heardFrom": "a common worry in comment threads",
       "stamp": "NO",
-      "result": "No: an hour of streaming is about 27 to 230 questions",
+      "result": "No: an hour of streaming uses as much electricity as about 27 to 230 questions",
       "reveal": "An hour of Netflix, about 77 Wh in 2019 by the IEA’s estimate, is about 230 typical questions, or 27 at OpenAI’s average.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
@@ -935,7 +935,7 @@
         ],
         "right": 2
       },
-      "result": "About 90 Wh: like boiling a litre of water",
+      "result": "About 90 Wh for one short video clip, like boiling a litre of water. A picture takes far less",
       "reveal": "In one lab test, a short clip from an open video model used about 90 Wh (Hugging Face). Boiling a litre of water takes about 99 Wh.",
       "world": "Nobody publishes how many AI pictures and videos are made, or what they use in total. All the world’s data centres, of which AI is one part, used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030.",
       "you": true,
@@ -1662,7 +1662,7 @@
         ],
         "right": 1
       },
-      "result": "About $9 to $11 a month in the eastern US grid. Most places have no figure.",
+      "result": "About $9 to $11 a month in the eastern US grid. Most places have no figure",
       "reveal": "Three estimates for the PJM grid land between $9 and $11 a month. They are estimates, not measured bills, and most places have none.",
       "world": "Virginia has a forecast, not a bill: the state’s audit commission said data-centre growth could add $14 to $37 a month to a typical Dominion Energy home’s generation and transmission costs by 2040, before inflation. It found today’s rates charge data centres their share. Outside PJM, Hum found no published dollars-a-month figure. Across US states, Berkeley Lab found prices generally fell where demand grew most, and says data-centre load doesn’t appear to change that.",
       "you": false,
@@ -2215,7 +2215,7 @@
       "reveal": "One short AI video clip used about 90 Wh in a lab test, as much as about 270 typical questions. A whole year of typical ChatGPT questions makes about 0.2 kg of CO₂.",
       "world": "What gets built, where, and on what power shapes the total far more than one person’s questions. All the world’s data centres used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030. Even where EU rules require data centres to report their energy use, about 36% of the estimated number covered did so in the first round, by the European Commission’s count.",
       "you": true,
-      "share": "What can you do about AI’s energy use? Skip the heavy uses: one short AI video clip used about 90 Wh in a lab test, as much as about 270 typical questions. Then push the big levers: ask companies to publish figures, and speak up when a data centre is planned near you."
+      "share": "What can you do about AI’s energy use? Skip AI videos you don’t need: one short clip used about 90 Wh in a lab test, as much as about 270 typical questions. And speak up when a data centre is planned near you."
     },
     {
       "slug": "phoenix-water",
@@ -2325,7 +2325,7 @@
         ],
         "right": 3
       },
-      "result": "Nobody official knows yet. It depends on who pays for the grid they need, and those rules are still being written",
+      "result": "Nobody official knows yet. The rules on who pays are still being written",
       "reveal": "Ofgem and the government have no £-per-household figure. Estimates run from £35 a year less (Boston Consulting Group, quoted by the tech industry) to £317 a year more (the Scottish Greens).",
       "world": "What is moving bills now is the price of energy itself. From January 2027 the price cap for a typical home rises from £1,723 to £2,166 a year, and wholesale costs make up 56% of it. Network costs were £463 of the £1,641 cap in April 2026.",
       "you": false,
@@ -2415,7 +2415,7 @@
         ],
         "right": 2
       },
-      "result": "They pay about 39% of the county’s budget. Neighbours live with the noise, the power lines and the substations",
+      "result": "They pay about 39% of the county’s budget. Neighbours live with the noise",
       "reveal": "$1.2 billion in property tax in fiscal year 2026: 39% of the county’s overall budget. The adopted budget for 2027 counts on $1.3 billion, 40%.",
       "world": "Northern Virginia holds 13 percent of the world’s reported data-centre capacity, and data centres used about a quarter of Virginia’s electricity in 2023, by EPRI’s estimate.",
       "you": false,

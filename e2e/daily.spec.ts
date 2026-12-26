@@ -42,7 +42,7 @@ test('right two days running is a streak of 2; the share text has no spoiler', a
   await expect(page.locator('.dq-stats')).toContainText('2 in a row');
   await page.click('#dq-share');
   const copied = await page.evaluate(() => navigator.clipboard.readText()).catch(() => '');
-  if (copied) expect(copied).toBe('Hum, more or less? #4 ✅ · 2 in a row\nhumearth.org/daily');
+  if (copied) expect(copied).toBe('Hum, more or less? #4 ✅ · 2 in a row\nhttps://humearth.org/daily');
 });
 
 test('blocked storage (private browsing) still lets you play', async ({ page }) => {

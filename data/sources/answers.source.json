@@ -6810,7 +6810,7 @@
       "heard": "“One ChatGPT question uses more energy than an hour of Netflix.”",
       "heardFrom": "a common worry in comment threads",
       "stamp": "NO",
-      "result": "No: an hour of streaming is about 27 to 230 questions",
+      "result": "No: an hour of streaming uses as much electricity as about 27 to 230 questions",
       "plain": "No. One hour of Netflix used about as much electricity as 230 typical ChatGPT questions, or 27 at OpenAI’s average. So one question uses far less.",
       "reveal": "An hour of Netflix, about 77 Wh in 2019 by the IEA’s estimate, is about 230 typical questions, or 27 at OpenAI’s average.",
       "answer": "No. The IEA estimated an hour of Netflix in 2019 used about 77 Wh across data centres, networks and your screen. That’s about 230 typical questions at OpenAI’s median of 0.33 Wh, and about 27 at its average of 2.9 Wh, which long, hard jobs pull up. It’s a rough comparison: the streaming figure is from 2019 and includes your device, while the question figures cover only the data centre.",
@@ -7599,7 +7599,7 @@
         ],
         "right": 2
       },
-      "result": "About 90 Wh: like boiling a litre of water",
+      "result": "About 90 Wh for one short video clip, like boiling a litre of water. A picture takes far less",
       "plain": "An AI picture uses about as much as a few text questions. One short video clip used about 5 phone charges in a lab test, and far more on another model.",
       "reveal": "In one lab test, a short clip from an open video model used about 90 Wh (Hugging Face). Boiling a litre of water takes about 99 Wh.",
       "answer": "In lab tests on specific open models, one AI picture used about 0.63 to 1.22 Wh, a few typical text questions’ worth (MIT Technology Review estimates). One short video clip used about 90 Wh on one open model (Hugging Face), about 5 phone charges, and about 940 Wh on another (MIT Technology Review). The models and settings differ, so they can’t be ranked. Apps like Sora and Veo don’t publish per-video figures.",
@@ -9008,7 +9008,7 @@
         ],
         "right": 1
       },
-      "result": "About $9 to $11 a month in the eastern US grid. Most places have no figure.",
+      "result": "About $9 to $11 a month in the eastern US grid. Most places have no figure",
       "plain": "In the eastern US grid, estimates say about $9 to $11 a month. For most places, nobody has published a figure.",
       "reveal": "Three estimates for the PJM grid land between $9 and $11 a month. They are estimates, not measured bills, and most places have none.",
       "answer": "It depends where you live, and for most places nobody has published a figure. The best evidence is from PJM, the eastern US grid that covers all or parts of Ohio, Virginia, Maryland, Pennsylvania, New Jersey, Illinois and other states. PJM’s market monitor estimates data centres added $9.95 per MWh to wholesale power costs in the first nine months of 2026. For a home buying 899 kWh a month, the US average, that is about $9 a month by Hum’s sum, if the cost passes straight through. A University of Pennsylvania researcher told FactCheck.org that higher capacity costs added about $16 a month in Ohio and $18 in western Maryland, with 63% of that due to data centres: about $10 and $11. Maryland’s consumer advocate put the whole capacity increase over two auctions at $10.43 to $20.81 a month, depending on the utility, and says most of the new demand came from data centres.",
@@ -10139,7 +10139,7 @@
         "bigger": "big-tech-emissions",
         "closer": "homework"
       },
-      "share": "What can you do about AI’s energy use? Skip the heavy uses: one short AI video clip used about 90 Wh in a lab test, as much as about 270 typical questions. Then push the big levers: ask companies to publish figures, and speak up when a data centre is planned near you.",
+      "share": "What can you do about AI’s energy use? Skip AI videos you don’t need: one short clip used about 90 Wh in a lab test, as much as about 270 typical questions. And speak up when a data centre is planned near you.",
       "cites": [
         "oai_use",
         "nber",
@@ -10360,7 +10360,7 @@
         ],
         "right": 3
       },
-      "result": "Nobody official knows yet. It depends on who pays for the grid they need, and those rules are still being written",
+      "result": "Nobody official knows yet. The rules on who pays are still being written",
       "plain": "Nobody official has put a figure on it. Estimates point both ways: one for the tech industry says £35 a year off bills by 2035, one by the Scottish Greens says £317 a year more.",
       "reveal": "Ofgem and the government have no £-per-household figure. Estimates run from £35 a year less (Boston Consulting Group, quoted by the tech industry) to £317 a year more (the Scottish Greens).",
       "answer": "Nobody official knows yet. Ofgem, the government and the grid operator NESO have not published what data centres add to a household’s bill. It depends on who pays for the grid they need, and Ofgem is still writing those rules: it says it wants “a fair allocation of the cost of connecting new large-scale demand”. Under today’s rules, homes do share some of the cost. A business connecting to the local network no longer pays towards upgrading the wider network: 100% of those reinforcement costs are recovered through network charges that every bill payer pays. Even techUK, the tech industry’s trade body, says data centres’ need for more grid increases network charges on consumer bills. The queue is huge. Requests to connect new demand surged from 41 gigawatts to 125GW in under a year. Data centres make up 75.8GW of it, across 373 projects, though only 8.2GW is due to connect by 2030. For scale, Britain’s whole peak demand was 45 GW. Ofgem says the costs of speculative projects holding a place in the queue are borne by consumers, and has proposed a refundable fee of £237,500 to £712,500 per megawatt to weed them out. The government is also cutting electricity costs for data centres in its AI Growth Zones from April 2027: up to £24 per MWh off in Scotland, £16 in Cumbria and £14 in the North East, worth up to £80 million a year to a 500 MW data centre. It says this will cost other billpayers nothing, but hasn’t published how. If taxes cover it instead, ordinary people still pay, The Register points out. The two £ estimates point opposite ways. Boston Consulting Group, quoted by techUK, estimated that connecting 14 GW of data centres would cut £35 from every household’s yearly bill by 2035, by spreading grid costs over more users. The Scottish Greens, who oppose the projects, calculated that bills would rise by £317 a year if all 30 hyperscale data centres proposed for Scotland were built.",
@@ -10582,7 +10582,7 @@
         ],
         "right": 2
       },
-      "result": "They pay about 39% of the county’s budget. Neighbours live with the noise, the power lines and the substations",
+      "result": "They pay about 39% of the county’s budget. Neighbours live with the noise",
       "plain": "Data centres pay about 39% of Loudoun County’s budget, and the home tax rate has generally been cut each year for ten years. Neighbours live with the noise, power lines and substations.",
       "reveal": "$1.2 billion in property tax in fiscal year 2026: 39% of the county’s overall budget. The adopted budget for 2027 counts on $1.3 billion, 40%.",
       "answer": "A lot of money, and a lot of building. Loudoun County, in Northern Virginia, has about half of the state’s data-centre industry. In fiscal year 2026, data centres paid $1.2 billion in property tax, 39% of the county’s overall budget, and the adopted budget for 2027 counts on $1.3 billion, 40%. Over the past ten years, the county has generally lowered its real property tax rate every year, from $1.145 per $100 of value in 2016 to $0.805 in 2026. It also warns that when this revenue stops growing, it may have to raise property or vehicle tax rates unless spending is held back. The building goes on. 58.3 million square feet of data centres, in 245 buildings, are built or under construction. Another 33.8 million square feet (114 buildings) are approved, and 21 million (54 buildings) are going through approval. Together they use at least 3 gigawatts at any moment, according to PJM, the regional grid operator, and more than 4,000 backup generators are permitted to serve more than 200 data centres. For neighbours, the costs are local. Noise complaints are among the most persistent issues residents raise with the county, often about a constant tone; the limit at a home’s property line is 55 dBA. New power lines run on steel towers typically 150 to 180 feet tall, and the county had 95 existing and proposed substations as of March 2026. Data centres use 9% of the county’s drinking water on an average day. Loudoun Water also delivered more than 750 million gallons of treated wastewater for reuse, to roughly 40 customers, in 2025. The Piedmont Environmental Council, a conservation group, says data centres’ drinking-water use tripled over four years, to nearly 952 million gallons in 2025. The county has slowed things down. Since March 18, 2025, a new data centre needs special approval instead of being allowed by right, and on November 17, 2026 the board paused decisions on new data-centre and substation applications for up to 12 months.",
