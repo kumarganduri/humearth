@@ -20,6 +20,7 @@ describe('the size', () => {
     expect(readSize(' 1,200 ', 'MW')).toEqual({ n: 1200, u: 'MW' });
     expect(readSize('1.5', 'GW')).toEqual({ n: 1.5, u: 'GW' });
     expect(readSize('1,5', 'GW')).toEqual({ n: 1.5, u: 'GW' });
+    expect(readSize('0,125', 'GW')).toEqual({ n: 0.125, u: 'GW' });
     expect(readSize('1 GW', 'MW')).toEqual({ n: 1, u: 'GW' });
     expect(readSize('300mw', 'GW')).toEqual({ n: 300, u: 'MW' });
     for (const bad of ['', ' ', 'abc', '0', '-3', '1.2.3', '.', ',', 'Infinity', 'NaN', '1e9', null, undefined]) expect(readSize(bad, 'MW'), String(bad)).toBeNull();

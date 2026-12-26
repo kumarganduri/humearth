@@ -68,6 +68,8 @@ function startHold() {
   let since = 0, timer = 0, lastPress = -Infinity;
   /** Started by a tap: it runs until the next press, for hands, switches and screen readers that can't hold. */
   let latched = false;
+  /** The finger (or mouse) that is holding: another one touching the button changes nothing. */
+  let finger = -1;
   const TAP = .3; // seconds; shorter than this is a tap, not a hold
   const seconds = () => (performance.now() - since) / 1000;
   const light = () => {
@@ -93,9 +95,10 @@ function startHold() {
   const latch = () => { latched = true; btn.textContent = 'Press again to stop'; };
   const press = () => { if (latched) up(); else down(); };
   const letGo = () => { if (!since || latched) return; if (seconds() < TAP) latch(); else up(); };
-  btn.addEventListener('pointerdown', (e) => { if (e.button) return; lastPress = performance.now(); btn.setPointerCapture(e.pointerId); press(); });
-  for (const t of ['pointerup', 'lostpointercapture'] as const) btn.addEventListener(t, letGo);
-  for (const t of ['pointercancel', 'blur'] as const) btn.addEventListener(t, up);
+  btn.addEventListener('pointerdown', (e) => { if (e.button || (since && !latched)) return; finger = e.pointerId; lastPress = performance.now(); btn.setPointerCapture(e.pointerId); press(); });
+  for (const t of ['pointerup', 'lostpointercapture'] as const) btn.addEventListener(t, (e) => { if (e.pointerId === finger) letGo(); });
+  btn.addEventListener('pointercancel', (e) => { if (e.pointerId === finger) up(); });
+  btn.addEventListener('blur', up);
   btn.addEventListener('contextmenu', (e) => { if (since) e.preventDefault(); }); // a long press isn't a right click here
   const key = (e: KeyboardEvent) => e.key === ' ' || e.key === 'Enter';
   btn.addEventListener('keydown', (e) => { if (key(e)) { e.preventDefault(); if (!e.repeat) press(); } });
@@ -211,6 +214,7 @@ function startLookup() {
   const input = $<HTMLInputElement>('q'), list = $('picks'), note = $('q-note');
   if (!input || !list || !note) return;
   let data: Data | null = null;
+  const first = note.textContent ?? '';
   const ask = askBox();
   // The count changes with every letter: a screen reader hears it once, when the typing stops.
   const say = sayer('q-say');
@@ -257,7 +261,7 @@ function startLookup() {
     const d = await load().catch(() => null);
     if (input.value.trim() !== v) return;
     if (!d) {
-      if (!v) return;
+      if (!v) return tell(first, false);
       const sorry = 'Couldn’t load Hum’s answers just now. Type again in a moment, or see all topics.';
       tell(sorry);
       note.innerHTML = sorry.replace('all topics', '<a href="/topics">$&</a>');
@@ -291,22 +295,28 @@ function startLookup() {
 /** "Send this question": nothing leaves the page until the visitor presses it, and only the text shown is sent. */
 function askBox() {
   const box = $('ask'), quote = $('ask-text'), send = $<HTMLButtonElement>('ask-send'), done = $('ask-done');
-  const sent = new Set<string>();
+  const sent = new Set<string>(), sending = new Set<string>();
   let text = '';
   const off = (on: boolean) => send?.setAttribute('aria-disabled', String(on)); // not `disabled`: that throws the keyboard off the button
   if (box && quote && send && done) {
     send.addEventListener('click', async () => {
       if (!text || sent.has(text) || send.getAttribute('aria-disabled') === 'true') return;
+      const asked = text; // the box may hold another question by the time this one is answered
+      sending.add(asked);
       off(true);
       done.textContent = 'Sending…';
       try {
-        const r = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) });
+        const r = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: asked }) });
         if (!r.ok) throw new Error(String(r.status));
-        sent.add(text);
+        sent.add(asked);
+        if (text !== asked) return;
         done.textContent = 'Sent. Thank you: the questions people send decide what Hum checks next.';
       } catch {
+        if (text !== asked) return;
         off(false);
         done.innerHTML = `Couldn’t send it just now. You can <a href="${REPO}/issues/new" rel="noopener noreferrer">ask on GitHub</a> instead.`;
+      } finally {
+        sending.delete(asked);
       }
     });
   }
@@ -316,8 +326,8 @@ function askBox() {
       text = cleanAsk(v);
       if (!text) return void (box.hidden = true);
       quote.textContent = `“${text}”`;
-      off(sent.has(text));
-      done.textContent = sent.has(text) ? 'Sent. Thank you.' : '';
+      off(sent.has(text) || sending.has(text));
+      done.textContent = sent.has(text) ? 'Sent. Thank you.' : sending.has(text) ? 'Sending…' : '';
       box.hidden = false;
     },
     hide() { if (box) box.hidden = true; },

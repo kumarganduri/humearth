@@ -4,7 +4,7 @@
 //   words              -> matches -> (nothing? typing slips put right) -> (still nothing? the closest Hum has)
 //   the visitor's country, from the browser's languages, puts its own answer above the same kind for elsewhere
 
-import { amountText, CONVERT_PATH, convertHash, readAmount, toWh, UNITS, type Amount, type Unit } from './convert';
+import { amountText, CONVERT_PATH, convertHash, readAmount, toWh, typedNumber, UNITS, type Amount, type Unit } from './convert';
 import { closest, matches, withoutSlips } from './pure';
 import type { Findable } from './types';
 
@@ -15,7 +15,7 @@ export const FOUND_SHOWN = 5;
 
 const TIMES: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
 // The digits are capped, and must not start in the middle of a longer number.
-const AMOUNT = /(^|[^\d.,a-z])(\d{1,3}(?:,\d{3})+(?:\.\d{1,6})?|\d{1,12}(?:[.,]\d{1,6})?)\s*-?(?:(thousand|million|billion|trillion)\s+)?((?:kilo|mega|giga|tera)?watt[ -]?h(?:ou)?rs?|(?:kilo|mega|giga)watts?|[kmgt]?wh|[kmg]w)(?![a-z\d])/i;
+const AMOUNT = /(^|[^\d.,a-z])(\d{1,3}(?:,\d{3})+(?:\.\d{1,6})?|\d{1,3}(?: \d{3})+(?:[.,]\d{1,6})?|\d{1,12}(?:[.,]\d{1,6})?)\s*-?(?:(thousand|million|billion|trillion)\s+)?((?:kilo|mega|giga|tera)?watt[ -]?h(?:ou)?rs?|(?:kilo|mega|giga)watts?|[kmgt]?wh|[kmg]w)(?![a-z\d])/i;
 const LETTER: Record<string, string> = { kilo: 'k', mega: 'M', giga: 'G', tera: 'T', k: 'k', m: 'M', g: 'G', t: 'T' };
 
 function unitTyped(w: string): Unit | null {
@@ -29,15 +29,15 @@ export function amountIn(q: string): { amount: Amount; said: string; unit: Unit;
   const m = AMOUNT.exec(q);
   const u = m && unitTyped(m[4]!);
   if (!m || !u) return null;
-  const digits = /^\d{1,3}(?:,\d{3})+/.test(m[2]!) ? m[2]!.replace(/,/g, '') : m[2]!.replace(',', '.'); // "1,200" is twelve hundred, "1,2" is one and a fifth
-  let n = Number(digits) * (m[3] ? TIMES[m[3].toLowerCase()]! : 1), unit = u;
+  const digits = typedNumber(m[2]!); // "1,200" and "1 200" are twelve hundred, "1,2" is one and a fifth
+  let n = digits * (m[3] ? TIMES[m[3].toLowerCase()]! : 1), unit = u;
   // The converter's box stops at a million: a bigger number moves up to the next unit.
   const same = UNITS.filter((x) => x.endsWith('h') === u.endsWith('h'));
   while (n > 1e6 && unit !== same.at(-1)) { n /= 1000; unit = same[same.indexOf(unit) + 1]!; }
   if (n > 1e6) return null;
   const amount = readAmount(Number(n.toPrecision(12)), unit);
   if (!amount) return null;
-  const typed = amountText({ n: Number(digits), u });
+  const typed = amountText({ n: digits, u });
   return { amount, said: m[3] ? typed.replace(/ (?=\S+$)/, ` ${m[3].toLowerCase()} `) : typed, unit: u, rest: `${q.slice(0, m.index)}${m[1]} ${u} ${q.slice(m.index + m[0].length)}`.replace(/\s+/g, ' ').trim() };
 }
 

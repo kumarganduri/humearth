@@ -31,9 +31,17 @@ export interface Amount { n: number; u: Unit }
 
 export const isPower = (u: Unit): u is keyof typeof POWER_UNITS => u in POWER_UNITS;
 
+/** A typed number. A comma can mark the decimals ("1,5", "0,125", "1.200,5") or the thousands ("1,200"), and a space the thousands ("1 200"). */
+export function typedNumber(typed: string): number {
+  const t = typed.replace(/\s/g, '');
+  if (/^(?:\d+,(?:\d{1,2}|\d{4,})|0+,\d+)$/.test(t)) return Number(t.replace(',', '.'));
+  if (/^\d{1,3}(?:\.\d{3})+,\d+$/.test(t)) return Number(t.replace(/\./g, '').replace(',', '.'));
+  return Number(t.replace(/,/g, '') || NaN);
+}
+
 /** A typed amount, or null when it isn't a number above zero in a unit Hum knows. */
 export function readAmount(n: unknown, u: unknown): Amount | null {
-  const v = typeof n === 'number' ? n : Number(String(n ?? '').replace(/,/g, '').trim() || NaN);
+  const v = typeof n === 'number' ? n : typedNumber(String(n ?? ''));
   if (!Number.isFinite(v) || v <= 0 || !UNITS.includes(u as Unit)) return null;
   return { n: Math.min(v, MAX_AMOUNT), u: u as Unit };
 }

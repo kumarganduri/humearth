@@ -181,3 +181,19 @@ describe('heavy uses are not “one question”', () => {
     expect(slugs('One ChatGPT question uses more energy than an hour of Netflix.')).toContain('netflix');
   });
 });
+
+describe('numbers and hours that could be misread', () => {
+  const notes = (s: string) => read(s, d).paragraphs.flatMap((p) => p.notes).filter((n) => n.kind === 'size' || n.kind === 'slip');
+  it('reads "1,5 GW" as one and a half, not fifteen', () => {
+    expect(notes('The data centre needs 1,5 GW.')[0]!.text).toBe(notes('The data centre needs 1.5 GW.')[0]!.text);
+    expect(notes('The data centre needs 1,500 MW.')[0]!.text).toBe(notes('The data centre needs 1.5 GW.')[0]!.text);
+  });
+  it('gives "1 200 MW" no note rather than one about 200 MW', () => {
+    expect(notes('The data centre will draw 1 200 MW at its peak.')).toEqual([]);
+    expect(notes('It hopes to add by 2030 200 MW more.')).toHaveLength(1);
+  });
+  it('doesn’t call "20 MW an hour ago" or "a 500 MW hourly average" a slip', () => {
+    for (const s of ['The data centre drew 20 MW an hour ago.', 'The site has a 500 MW hourly average.']) expect(notes(s).map((n) => n.kind), s).toEqual(['size']);
+    for (const s of ['It draws 20 MW an hour.', 'It uses 50 MW hourly.', 'It takes 5 kW per hour of electricity.']) expect(notes(s).map((n) => n.kind), s).toEqual(['slip']);
+  });
+});

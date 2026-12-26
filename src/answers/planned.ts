@@ -44,7 +44,7 @@ export function readSize(raw: unknown, unit: unknown): Amount | null {
   const m = /^([\d.,\s]+?)\s*(mw|gw)?$/i.exec(String(raw ?? '').trim());
   if (!m) return null;
   const u = (m[2]?.toUpperCase() ?? unit) as Unit;
-  return SIZE_UNITS.includes(u) ? readAmount(m[1]!.replace(/\s/g, '').replace(/^(\d+),(\d{1,2})$/, '$1.$2'), u) : null;
+  return SIZE_UNITS.includes(u) ? readAmount(m[1], u) : null;
 }
 
 /** The size a shared link carries, or null when it carries none this page can use. */
