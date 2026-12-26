@@ -3,7 +3,7 @@
 //   src/home.generated.html, src/today.generated.html      (bodies inlined into index.html and today.html)
 
 import { CATEGORIES, type Answer, type AnswersFile, type AnswersSource, type Findable } from './types';
-import { answerPage, answerRow, cardHtml, dateWords, energy, esc, homesData, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
+import { answerPage, answerRow, cardHtml, dateWords, energy, esc, fitSentences, homesData, resultLine, sentencesOf, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
 import { teachBody } from './teach';
 import { correctionsBody } from './data';
 import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
@@ -74,7 +74,7 @@ export function pageShell(p: Shell): string {
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Hum" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:title" content="${esc(p.title)}" />
+    <meta property="og:title" content="${esc(p.title.replace(/ · Hum$/, ''))}" />
     <meta property="og:description" content="${esc(p.description)}" />
     <meta property="og:image" content="${SITE}${p.ogImage}" />
     <meta property="og:image:width" content="1200" />
@@ -99,26 +99,26 @@ ${p.body}
 export function answerPages(src: AnswersSource): Record<string, string> {
   const out: Record<string, string> = {};
   for (const a of src.answers) {
-    const verdict = a.stamp ? `Hum’s verdict: ${a.stamp}. ` : '';
     out[`q/${a.slug}.html`] = pageShell({
       title: `${a.q} · Hum`,
-      description: `${verdict}${a.result}. ${a.reveal}`,
+      description: fitSentences(resultLine(a), sentencesOf(a.reveal)),
       path: `/q/${a.slug}`,
       ogImage: `/og/q/${a.slug}.png`,
-      ogAlt: `${a.q} ${verdict}${a.result}.`,
+      ogAlt: `${a.q} ${resultLine(a)}`,
       body: answerPage(a, src),
       ld: answerLd(a, src),
     });
   }
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   for (const c of used) {
+    const inIt = src.answers.filter((a) => a.cat === c);
     out[`topics/${topicSlug(c)}.html`] = pageShell({
-      title: `${c} · Hum`, description: `Straight answers about AI’s electricity, water and CO₂: ${c.toLowerCase()}. Every number sourced.`,
+      title: `${c}: AI and data centres, answered · Hum`, description: fitSentences(`${inIt.length} ${inIt.length === 1 ? 'answer' : 'answers'}, every number sourced.`, inIt.map((a) => a.q)),
       path: `/topics/${topicSlug(c)}`, ...topicCard(c, src), body: topicPage(c, src.answers), nav: '/topics',
     });
   }
   out['topics.html'] = pageShell({
-    title: 'All topics · Hum', description: 'Every reviewed answer about AI’s electricity, water and CO₂, by topic.',
+    title: 'All topics: AI’s electricity, water and CO₂ · Hum', description: `${src.answers.length} reviewed answers about AI and data centres, by topic, with every number sourced.`,
     path: '/topics', ...pageCard('topics', src), nav: '/topics',
     body: `<section class="topic"><h1>All topics</h1><p class="muted">${src.answers.length} reviewed answers. More are being checked.</p>${used.map((c) => `<h2><a href="/topics/${topicSlug(c)}">${esc(c)}</a></h2><ul class="rows">${src.answers.filter((a) => a.cat === c).map(answerRow).join('')}</ul>`).join('')}</section>`,
   });
@@ -131,15 +131,15 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     body: `<article class="answer about"><h1>That page isn’t here</h1><p class="lede">The link may be old or mistyped. Hum has ${src.answers.length} answers about the electricity, water and CO₂ of AI and data centres.</p><p id="try-search" hidden></p><p><a class="btn" href="/">Ask Hum a question</a></p><p><a href="/topics">Browse every answer</a> · <a href="/in-brief">Every answer in plain words</a></p></article>`,
   });
   out['new.html'] = pageShell({
-    title: 'What’s new · Hum', description: 'Every answer on Hum in the order it was added, newest first, and a feed to follow.',
+    title: 'What’s new on Hum', description: 'Every answer on Hum in the order it was added, newest first, and a feed to follow.',
     path: '/new', ...pageCard('new', src), body: newBody(src),
   });
   out['for-teachers.html'] = pageShell({
-    title: 'Hum in the classroom · Hum', description: 'One lesson on checking a claim against its source, using what people say about AI’s electricity, water and CO₂. Free to print and copy.',
+    title: 'Hum in the classroom: check a claim at its source', description: 'One lesson on checking a claim against its source, using what people say about AI’s electricity, water and CO₂. Free to print and copy.',
     path: '/for-teachers', ...pageCard('for-teachers', src), body: teachBody(src, { claims: FRONT_CLAIMS, repo: REPO }),
   });
   out['corrections.html'] = pageShell({
-    title: 'Corrections · Hum', description: 'When Hum gets something wrong, it is fixed and listed here: the day, what was wrong, and what the site says now.',
+    title: 'Corrections: what Hum got wrong, and fixed', description: 'When Hum gets something wrong, it is fixed and listed here: the day, what was wrong, and what the site says now.',
     path: '/corrections', ...pageCard('corrections', src), body: correctionsBody(src, REPO),
   });
   out['glossary.html'] = pageShell({
@@ -147,11 +147,11 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     path: '/glossary', ...pageCard('glossary', src), body: glossaryBody(src, REPO), ld: glossaryLd(src),
   });
   out['press.html'] = pageShell({
-    title: 'For journalists · Hum', description: 'The numbers and verdicts journalists ask for about AI’s electricity, water and CO₂, each with its source, and how to quote Hum.',
+    title: 'For journalists: AI’s energy numbers and sources · Hum', description: 'The numbers and verdicts journalists ask for about AI’s electricity, water and CO₂, each with its source, and how to quote Hum.',
     path: '/press', ...pageCard('press', src), body: pressBody(src, { claims: FRONT_CLAIMS, repo: REPO }),
   });
   out['quiz.html'] = pageShell({
-    title: 'Test yourself · Hum', description: 'Ten guesses about AI’s electricity, water and CO₂. After each one you see the answer and where it comes from.',
+    title: 'Test yourself: ten guesses about AI’s footprint · Hum', description: 'Ten guesses about AI’s electricity, water and CO₂. After each one you see the answer and where it comes from.',
     path: '/quiz', ...pageCard('quiz', src), body: quizBody(src), script: '/src/quiz.ts',
   });
   out['convert.html'] = pageShell({
@@ -163,11 +163,11 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     path: PLANNED_PATH, ...pageCard('planned', src), body: plannedBody(src), script: '/src/planned.ts',
   });
   out['read.html'] = pageShell({
-    title: 'Read a news story with Hum · Hum', description: 'Paste a story about AI and energy. Hum marks the claims it has checked, puts the numbers in everyday terms and explains the jargon. The text stays in your browser.',
+    title: 'Read a news story with Hum', description: 'Paste a story about AI and energy. Hum marks claims it has checked, sizes up the numbers and explains the jargon. The text stays in your browser.',
     path: READ_PATH, ...pageCard('read', src), nav: READ_PATH, body: readBody(src), script: '/src/read.ts',
   });
   out['claims.html'] = pageShell({
-    title: 'Claims, checked · Hum', description: 'What people say about AI’s electricity, water and CO₂, sorted by verdict: false, partly true, true, and nobody knows. Every verdict links to its sources.',
+    title: 'Claims about AI and data centres, checked · Hum', description: 'What people say about AI’s electricity, water and CO₂, sorted by verdict: false, partly true, true, and nobody knows. Every verdict links to its sources.',
     path: '/claims', ...pageCard('claims', src), body: claimsBody(src), ld: claimsLd(src), nav: '/topics',
   });
   out['in-brief.html'] = pageShell({
@@ -175,11 +175,11 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     path: '/in-brief', ...pageCard('in-brief', src), body: briefBody(src), nav: '/topics',
   });
   out['sums.html'] = pageShell({
-    title: 'Check Hum’s sums · Hum', description: 'Every sum Hum does, written out with arithmetic you can type into a calculator, and the answer each one belongs to.',
+    title: 'Check Hum’s sums', description: 'Every sum Hum does, written out with arithmetic you can type into a calculator, and the answer each one belongs to.',
     path: '/sums', ...pageCard('sums', src), body: sumsBody(src),
   });
   out['about.html'] = pageShell({
-    title: 'Who makes Hum · Hum', description: 'Hum is an independent, open-source project made and paid for by Kumar Ganduri. No AI company, energy company or advertiser funds it.',
+    title: 'Who makes Hum, and who pays for it?', description: 'Hum is an independent, open-source project made and paid for by Kumar Ganduri. No AI company, energy company or advertiser funds it.',
     path: '/about', ...pageCard('about', src), body: aboutBody(src),
   });
   return out;

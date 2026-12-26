@@ -140,9 +140,9 @@ export function yearCardHtml(y: YearResult, cmp: YearCompare): string {
 }
 
 /** What Share sends: the middle figures with their range, and a link that opens the same sliders. */
-export function shareText(y: YearResult): string {
-  const e = energyOf(y.wh), c = co2Of(y.co2g);
-  return `My year of AI, by Hum’s sums: about ${formatNumber(e.r.mid)} ${e.unit} of electricity and ${formatNumber(c.r.mid)} ${c.unit} of CO₂ (from ${formatNumber(c.r.low)} to ${formatNumber(c.r.high)} ${c.unit}). Every number is sourced. Work out yours:`;
+export function shareText(y: YearResult, cmp: YearCompare): string {
+  const e = energyOf(y.wh), c = co2Of(y.co2g), charges = y.wh.mid / cmp.phoneWh;
+  return `My year of AI, by Hum’s sums: about ${formatNumber(e.r.mid)} ${e.unit} of electricity${charges >= 1.05 ? ` (${about(charges)} phone charges)` : ''} and ${formatNumber(c.r.mid)} ${c.unit} of CO₂ (from ${formatNumber(c.r.low)} to ${formatNumber(c.r.high)} ${c.unit}). Every number is sourced. Work out yours:`;
 }
 /** The sliders live in the #fragment, so nobody's usage is ever sent to a server (not even to Hum's). */
 export const shareHash = (u: Usage) => `#q=${u.questionsPerDay}&p=${u.picturesPerWeek}&v=${u.videosPerWeek}`;
@@ -178,7 +178,7 @@ export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string):
 <noscript><p class="muted">With scripts off this shows about ${cmp.typicalPerDay} typical questions a day: OpenAI’s paper counts about ${formatNumber(Math.round(cmp.typicalPerWeek))} messages a week for each user.</p></noscript>
 <section class="y-card" id="y-card" aria-live="polite" aria-label="Your year">${yearCardHtml(y, cmp)}</section>
 <p class="say" id="y-say">${esc(breakdown(y, c))}</p>
-<div class="share js-only" id="y-share" data-share-text="${esc(shareText(y))}" data-share-url="https://humearth.org${YEAR_PATH}${shareHash(start)}"><button type="button" class="btn solid">Share my year</button> <span class="share-done muted" aria-live="polite"></span></div>
+<div class="share js-only" id="y-share" data-share-text="${esc(shareText(y, cmp))}" data-share-url="https://humearth.org${YEAR_PATH}${shareHash(start)}"><button type="button" class="btn solid">Share my year</button> <span class="share-done muted" aria-live="polite"></span></div>
 <p class="muted">Your answers stay on this page. A shared link carries them after a #, the part of a link browsers never send to a server.</p>
 <h2>How Hum adds it up</h2>
 <p>Each use is counted at the data centre, then the week is multiplied by ${WEEKS}.</p>

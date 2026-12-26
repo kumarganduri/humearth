@@ -79,6 +79,8 @@ export function storyText(a: Amount, rungs: Rung[], home?: LocalHome | null): st
   return `${sheetTitle(a)} running at full power every hour of the year would use ${energyText(toWh(a))} of electricity. That is as much as about ${h.big} ${h.rest.replace(/ for a year$/, '')} ${/\bhomes\b/.test(h.rest) ? 'use' : 'uses'} in a year${all ? `, or ${all.big} ${all.rest.replace(/ in a year$/, '')}` : ''}. It is a ceiling, not a forecast: real data centres run below full power for much of the year.`;
 }
 export const storyCredit = 'Sums and sources, by Hum:';
+/** What Share sends. The link follows it, so it ends by saying what the link is. */
+export const sheetShare = (a: Amount, rungs: Rung[], home?: LocalHome | null) => `${storyText(a, rungs, home)} ${storyCredit}`;
 
 /** Where the two yardsticks come from: `homes` by the home's label, for the visitor's own country. */
 export interface PlannedData { rungs: Rung[]; from: { us: Link; all: Link; homes: Record<string, Link> } }
@@ -138,7 +140,7 @@ ${KNOWN.map(get).map((x) => `<div><dt><a href="${answerUrl(x.slug)}">${esc(x.q)}
 
 <section class="pl-take" id="pl-take" aria-labelledby="take"><h2 id="take">Copy it, send it, print it</h2>
 <p class="pl-story" id="pl-story">${storyHtml(a, data.rungs)}</p>
-<div class="pl-do js-only"><button type="button" class="btn solid" id="pl-copy">Copy for my story</button><div class="share" id="pl-share" data-share-text="${esc(storyText(a, data.rungs))}" data-share-url="${esc(sizeUrl(a))}"><button type="button" class="btn">Share</button> <span class="share-done muted" aria-live="polite"></span></div><button type="button" class="btn" id="pl-print">Print this sheet</button><span class="muted" id="pl-done" aria-live="polite"></span></div>
+<div class="pl-do js-only"><button type="button" class="btn solid" id="pl-copy">Copy for my story</button><div class="share" id="pl-share" data-share-text="${esc(sheetShare(a, data.rungs))}" data-share-url="${esc(sizeUrl(a))}"><button type="button" class="btn">Share</button> <span class="share-done muted" aria-live="polite"></span></div><button type="button" class="btn" id="pl-print">Print this sheet</button><span class="muted" id="pl-done" aria-live="polite"></span></div>
 <p class="muted no-print">A shared link carries the number after a #, the part of a link browsers never send to a server.</p></section>
 <p class="src no-print">More: <a href="/near-a-data-centre">Living near a data centre</a>, <a href="/convert">any other number</a>, <a href="/press">for journalists</a>.</p>
 <p class="pl-paper">This sheet, with links: <b id="pl-url">${esc(sizeUrl(a))}</b>. Every answer’s sources are on its page, and the places above have pages of their own: humearth.org/topics. Hum is independent, and no company funds it.</p>

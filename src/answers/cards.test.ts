@@ -1,14 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { answerCardSvg, answerLayout, needsClaim } from './og';
 import { CARD_PAGES, pageCard, pageCardSvg, QUIZ_CARD_CLAIM, topicCardSvg } from './cards';
 import { lines, START, toWh } from './convert';
 import { checkedClaims } from './extra';
 import { answerPages } from './pages';
-import { topicSlug } from './render';
+import { fitSentences, resultLine, topicSlug } from './render';
 import { CATEGORIES, type AnswersSource } from './types';
 
 const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource;
-const texts = (svg: string) => [...svg.matchAll(/<text x="([\d.]+)"([^>]*)>([^<]*)<\/text>/g)].map((m) => ({ x: Number(m[1]), attrs: m[2]!, size: Number(/font-size="(\d+)"/.exec(m[2]!)![1]), t: m[3]! }));
+const texts = (svg: string) => [...svg.matchAll(/<text x="([\d.]+)"([^>]*)>(.*?)<\/text>/g)].map((m) => ({ x: Number(m[1]), attrs: m[2]!, size: Number(/font-size="(\d+)"/.exec(m[2]!)![1]), t: m[3]!.replace(/<[^>]+>/g, '') }));
 
 describe('cards for the generated pages', () => {
   it('each page points at its own card, with words for people who can’t see it', () => {
@@ -29,6 +30,11 @@ describe('cards for the generated pages', () => {
       expect(svg).not.toContain('₂'); // not in the card fonts
       for (const t of texts(svg)) if (t.attrs.includes('Mono')) expect(t.x + t.t.length * t.size * 0.63, `${p}: ${t.t}`).toBeLessThan(1140);
       for (const m of svg.matchAll(/<rect x="([\d.]+)"[^>]*? width="([\d.]+)"/g)) expect(Number(m[1]) + Number(m[2]), p).toBeLessThanOrEqual(1140);
+    }
+  });
+  it('body text stays inside the picture too', () => {
+    for (const svg of [...CARD_PAGES.map((p) => pageCardSvg(p, src)), ...CATEGORIES.filter((x) => src.answers.some((a) => a.cat === x)).map((c) => topicCardSvg(c, src))]) {
+      for (const t of texts(svg)) if (t.attrs.includes('Next')) expect(t.x + t.t.length * t.size * 0.47, t.t).toBeLessThan(1140);
     }
   });
   it('a topic page has its own card too, with its count of answers', () => {
@@ -61,5 +67,57 @@ describe('cards for the generated pages', () => {
     const svg = pageCardSvg('convert', src);
     for (const l of lines(toWh(START), src.ladder).filter((x) => ['home', 'ai', 'all'].includes(x.key))) expect(svg).toContain(`>${l.big}</text>`);
     expect(svg).toContain('a ceiling');
+  });
+});
+
+describe('answer cards', () => {
+  const words = (svg: string) => texts(svg).map((t) => t.t).join(' ').replace(/CO2/g, 'CO₂').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  it('shows every question and every result whole, inside the picture, in type big enough for a chat', () => {
+    for (const a of src.answers) {
+      const svg = answerCardSvg(a), said = words(svg);
+      expect(said, a.slug).toContain(a.q);
+      expect(said, a.slug).toContain(a.result);
+      expect(svg, a.slug).not.toMatch(/₂|undefined|NaN/); // the card fonts have no subscript two: it drew as an empty box
+      const ys = [...svg.matchAll(/<text x="72" y="(\d+)"/g)].map((m) => Number(m[1])).filter((y) => y !== 594);
+      expect(Math.max(...ys), a.slug).toBeLessThanOrEqual(526);
+      expect(answerLayout(a).r, a.slug).toBeGreaterThanOrEqual(38);
+    }
+  });
+  it('stops the build rather than cut a result', () => {
+    expect(() => answerCardSvg({ slug: 'x', q: 'How much?', result: 'far too many words '.repeat(40) })).toThrow(/shorten the result/);
+  });
+  it('shows the claim when the question isn’t the thing the verdict judges', () => {
+    const a = src.answers.find((x) => x.slug === 'what-can-i-do')!;
+    expect(needsClaim(a)).toBe(true);
+    expect(words(answerCardSvg(a))).toContain(a.heard!);
+    expect(needsClaim(src.answers.find((x) => x.slug === 'flight')!)).toBe(false);
+  });
+});
+
+describe('what a chat or a search result shows', () => {
+  it('says the verdict once and ends each result with one stop', () => {
+    const a = { q: 'Is it?', stamp: 'NO' as const, heard: '“It is.”' };
+    expect(resultLine({ ...a, result: 'No: an hour is about 27 questions' })).toBe('Hum’s verdict: NO. An hour is about 27 questions.');
+    expect(resultLine({ ...a, result: 'No, for ordinary chatting' })).toBe('Hum’s verdict: NO, for ordinary chatting.');
+    expect(resultLine({ ...a, result: 'Not on their own' })).toBe('Hum’s verdict: NO. Not on their own.');
+    expect(resultLine({ q: 'How much?', result: 'Most places have no figure.' })).toBe('Most places have no figure.');
+  });
+  it('adds whole sentences until they no longer fit', () => {
+    expect(fitSentences('One.', ['Two.', 'Three is far too long.', 'Four.'], 12)).toBe('One. Two.');
+  });
+  it('every page has its own title and a description that isn’t cut', () => {
+    const seen = new Map<string, string>();
+    for (const [file, html] of Object.entries(answerPages(src))) {
+      const at = (re: RegExp) => re.exec(html)![1]!;
+      for (const t of [at(/<title>([^<]*)</), at(/name="description" content="([^"]*)"/)]) { expect(seen.get(t), `${file}: ${t}`).toBeUndefined(); seen.set(t, file); }
+      const description = at(/og:description" content="([^"]*)"/).replace(/&[^;]+;/g, "'");
+      expect(description.length, `${file}: ${description}`).toBeLessThanOrEqual(160);
+      expect(description, file).toMatch(/[.?!]$/);
+      expect(description, file).not.toMatch(/\.\.|(?:YES|NO)[.:,] (?:Yes|No)\b/);
+    }
+    for (const f of ['index', '2030', 'daily', 'earth', 'how-we-know', 'live', 'question', 'today']) {
+      const html = readFileSync(`${f}.html`, 'utf8');
+      for (const m of html.matchAll(/description" content="([^"]*)"/g)) expect(m[1]!.length, `${f}: ${m[1]}`).toBeLessThanOrEqual(160);
+    }
   });
 });

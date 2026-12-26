@@ -9,6 +9,7 @@
 //   figureHtml(a)        published figures as points (not comparable) or one study's range against the claim
 
 import { esc } from '../present/format';
+import { needsClaim } from './og';
 import type { Answer, AnswerSource, AnswersSource, Calc, Category, Correction, Points, Range, Rung, Stamp } from './types';
 
 export { esc };
@@ -146,9 +147,26 @@ export function citeText(a: Answer, sources: Record<string, AnswerSource>): stri
   return `${first.publisher}, as quoted in Hum, “${a.q}”, ${SITE}${answerUrl(a.slug)} (quote checked ${dateWords(first.retrieved)}).`;
 }
 
+/** A sentence with one stop at its end, whether or not the text already has it. */
+export const endStop = (s: string) => (/[.!?][”"’)]?$/.test(s) ? s : `${s}.`);
+/** The result in words, for link previews and pictures' alt text: the claim where the question isn't it, Hum's verdict,
+ *  the result. "NO. No, for ordinary chatting" says no twice, so a result that opens with its own verdict carries on from it. */
+export function resultLine(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'heard'>): string {
+  if (!a.stamp) return endStop(a.result);
+  const said = /^(Yes|No)\b/.exec(a.result)?.[1];
+  const rest = said?.toUpperCase() !== a.stamp ? `. ${a.result}` : a.result.slice(said.length).replace(/^: (.)/, (_, c: string) => `. ${c.toUpperCase()}`);
+  return `${needsClaim(a) ? `The claim: ${a.heard} ` : ''}Hum’s verdict: ${a.stamp}${endStop(rest)}`;
+}
+/** Whole sentences only, as many as fit where search results and chats cut a description (about 155 characters). */
+export function fitSentences(first: string, more: string[], max = 155): string {
+  let out = first;
+  for (const s of more) { if (out.length + 1 + s.length > max) break; out += ` ${s}`; }
+  return out;
+}
+
 /** HTML that shows an answer's card on another site: a picture and a link, nothing that runs. */
-export function embedCode(a: Pick<Answer, 'slug' | 'q' | 'result' | 'stamp'>): string {
-  const alt = `${a.q} ${a.stamp ? `Hum’s verdict: ${a.stamp}. ` : ''}${a.result}.`;
+export function embedCode(a: Pick<Answer, 'slug' | 'q' | 'result' | 'stamp' | 'heard'>): string {
+  const alt = `${a.q} ${resultLine(a)}`;
   return `<a href="${SITE}${answerUrl(a.slug)}"><img src="${SITE}/og/q/${a.slug}.png" alt="${esc(alt)}" width="600" height="315"></a>`;
 }
 
@@ -191,7 +209,7 @@ type RevealAnswer = Pick<Answer, 'slug' | 'type' | 'stamp' | 'result' | 'reveal'
 /** After a guess: the answer in one line, Next and the full answer within reach, then the bigger picture. The
  *  figures chart and the unit detail live on the answer page (the phone test: they buried the Next button). */
 export function revealHtml(a: RevealAnswer, right: boolean, next?: { label: string }): string {
-  return `${a.type === 'claim' && a.stamp ? stampHtml(a.stamp) : ''}<h3 id="rv-h" tabindex="-1">${right ? 'You got it.' : 'Not quite.'} ${esc(a.result)}.</h3>
+  return `${a.type === 'claim' && a.stamp ? stampHtml(a.stamp) : ''}<h3 id="rv-h" tabindex="-1">${right ? 'You got it.' : 'Not quite.'} ${esc(endStop(a.result))}</h3>
 <p>${esc(a.reveal)}</p>
 <div class="cardnav">${next ? `<button type="button" class="btn solid" id="next-card">${esc(next.label)}</button>` : ''}<a class="btn" href="${answerUrl(a.slug)}">Read the full answer</a></div>
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
@@ -225,9 +243,8 @@ export function wordsLine(a: Answer, src: AnswersSource): string {
   return words.length ? `<p class="words muted">Words explained: ${words.map((g) => `<a href="/glossary#${g.id}">${esc(g.term)}</a>`).join(' · ')}</p>` : '';
 }
 
-/** An answer's text in paragraphs of two or three sentences. Nothing is dropped or reworded: joined with spaces it is
- *  the text again. A stop after a single capital ("D.C.", "U.S.") doesn't end a sentence. */
-export function paragraphs(text: string, max = 260): string[] {
+/** A text's sentences. A stop after a single capital ("D.C.", "U.S.") doesn't end one. */
+export function sentencesOf(text: string): string[] {
   const sentences: string[] = [];
   let from = 0;
   for (const m of text.matchAll(/[.!?][”")]?\s+(?=[A-Z“"(])/g)) {
@@ -237,9 +254,15 @@ export function paragraphs(text: string, max = 260): string[] {
     from = end;
   }
   sentences.push(text.slice(from));
+  return sentences;
+}
+
+/** An answer's text in paragraphs of two or three sentences. Nothing is dropped or reworded: joined with spaces it is
+ *  the text again. */
+export function paragraphs(text: string, max = 260): string[] {
   const out: string[] = [];
   let last = '';
-  for (const s of sentences) {
+  for (const s of sentencesOf(text)) {
     // A short sentence that doesn't lean on the one before opens a thought ("The second risk is sudden."), so it starts a paragraph.
     const opens = s.length <= 42 && !/^(?:It|That|This|They|These|Those|He|She|So|But|And|Some|Each|Both|Then|Not|No|Yes)\b/.test(s);
     if (last && ((last.length + s.length > max && last.length > 60) || (opens && last.length >= 90))) { out.push(last); last = s; } else last = last ? `${last} ${s}` : s;
