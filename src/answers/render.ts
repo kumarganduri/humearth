@@ -204,6 +204,8 @@ export const isRightChoice = (a: CardAnswer, choice: { k?: string; i?: number })
 
 /** Answers about what one request uses: /question shows the same figures as heat in a litre of water. */
 const AS_HEAT = ['one-question', 'pictures-and-video'];
+/** Answers that say speaking up counts: a link to the page that writes the letter. */
+const TO_WRITE = ['what-can-i-do'];
 const FOR_YOU = `<p class="foryou">What this means for you: everyday questions barely register. What weighs more is <a href="${answerUrl('reasoning')}">thinking modes</a>, video and long, hard jobs, and how many data centres are built and what powers them. <a href="/your-ai-year">Work out your own year</a>.</p>`;
 
 type RevealAnswer = Pick<Answer, 'slug' | 'type' | 'stamp' | 'result' | 'reveal' | 'world' | 'you' | 'share' | 'points' | 'range'>;
@@ -300,6 +302,7 @@ ${correctionNote(a.slug, src)}
 ${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
 ${a.you ? FOR_YOU : ''}
 ${AS_HEAT.includes(a.slug) ? `<p class="all-heat"><a href="/question#w-h">See it as heat: how warm a question, a picture and a video would make a litre of water</a></p>` : ''}
+${TO_WRITE.includes(a.slug) ? `<p class="no-print"><a class="all-topic" href="/letter">Write to the people who decide: a short letter in three taps</a></p>` : ''}
 ${/\b[kMGT]?Wh\b/.test(`${a.answer} ${a.world}`) ? UNITS_NOTE : ''}
 ${figureHtml(a, companies)}
 <div class="folds">

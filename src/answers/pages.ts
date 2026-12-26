@@ -10,6 +10,7 @@ import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
 import { pageCard, topicCard } from './cards';
 import { CONVERT_PATH, convertBody } from './convert';
 import { PLANNED_PATH, plannedBody } from './planned';
+import { LETTER_PATH, letterBody } from './letter';
 import { READ_PATH, readBody } from './read';
 import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, sumsBody } from './extra';
 import { holdHtml } from './hold';
@@ -40,7 +41,7 @@ export const EVERYTHING: [heading: string, links: [href: string, name: string, w
   ['Look it up', [['/topics', 'All topics', 'Every answer, by topic'], ['/claims', 'Claims, checked', 'Every verdict in one list'], ['/in-brief', 'In brief', 'Every answer in a line or two'], ['/near-a-data-centre', 'Living near a data centre', 'Noise, water, bills, jobs'], ['/planned', 'A data centre is planned near you', 'One sheet for its size, with questions for the meeting'], ['/glossary', 'Glossary', 'The words and units'], ['/new', 'What’s new', 'The latest answers, and a feed']]],
   ['See it', [['/earth', 'The Earth', 'Data centres next to countries'], ['/live', 'Live', 'What AI uses while you watch'], ['/question', 'One question', 'Follow it from your phone and back'], ['/2030', '2030', 'Choose the power, see the CO₂'], ['/daily', 'More or less?', 'A daily pair to compare']]],
   ['Check Hum', [['/how-we-know', 'How we know', 'The method and every source'], ['/sources', 'Source check', 'What a weekly script found, and couldn’t read'], ['/sums', 'Hum’s sums', 'Every sum, to retype'], ['/corrections', 'Corrections', 'What Hum got wrong and fixed']]],
-  ['Use it', [['/for-teachers', 'For teachers', 'A lesson to print'], ['/press', 'For journalists', 'Key figures and how to quote them'], ['/open-data', 'Open data', 'Everything as files']]],
+  ['Use it', [['/letter', 'Write a letter', 'To your council, your power company or an AI company'], ['/for-teachers', 'For teachers', 'A lesson to print'], ['/press', 'For journalists', 'Key figures and how to quote them'], ['/open-data', 'Open data', 'Everything as files']]],
 ];
 
 const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-latin-400-normal', 'atkinson-hyperlegible-next-latin-700-normal', 'atkinson-hyperlegible-mono-latin-600-normal']
@@ -166,6 +167,10 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     title: 'A data centre is planned near you · Hum', description: 'Type its size in MW or GW and get one sheet: how many homes that is, what is known about water, noise, bills and jobs, and questions to ask at the meeting.',
     path: PLANNED_PATH, ...pageCard('planned', src), body: plannedBody(src), script: '/src/planned.ts',
   });
+  out['letter.html'] = pageShell({
+    title: 'Write to the people who decide · Hum', description: 'A short, polite letter to your council, electricity company or an AI company, with questions and sourced facts. Nothing you type leaves the page.',
+    path: LETTER_PATH, ...pageCard('letter', src), body: letterBody(src), script: '/src/letter.ts',
+  });
   out['read.html'] = pageShell({
     title: 'Read a news story with Hum', description: 'Paste a story about AI and energy. Hum marks claims it has checked, sizes up the numbers and explains the jargon. The text stays in your browser.',
     path: READ_PATH, ...pageCard('read', src), nav: READ_PATH, body: readBody(src), script: '/src/read.ts',
@@ -208,7 +213,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/planned'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -315,6 +320,7 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
     { href: '/earth', q: 'The Earth: data centres next to countries and cities', sub: 'How the world’s data centres compare with a country’s electricity use, and where the biggest hubs are', keys: `country countries map globe city cities hub hubs where ${places.join(' ')}` },
     { href: '/near-a-data-centre', q: 'Living near a data centre', sub: 'Noise, water, your bill, power plants, jobs and heat, with every source', keys: 'near living live neighbour neighbor neighbours local town county planning permission proposed planned build building nearby next door house home' },
     { href: '/planned', q: 'A data centre is planned near you: a sheet for its size', sub: 'Type the MW: how many homes that is, what is known, and questions to ask at the meeting', keys: 'planned proposed proposal coming meeting council hearing question questions ask resident residents objection sheet handout print town village size megawatts mw gw; questions to ask; what should i ask; what to ask at the meeting' },
+    { href: '/letter', q: 'Write to the people who decide: a letter to your council, power company or an AI company', sub: 'Three taps, then a short, polite letter with questions and sourced facts, to copy, email or print', keys: 'write letter email official officials council councillor planner regulator utility complain complaint object objection contact template sample ask company publish figures; write a letter; letter to my council; write to my council; email my council; who do i write to' },
     { href: '/your-ai-year', q: 'Your year of AI: a calculator', sub: 'Your own electricity, CO₂ and water for a year, from how much you use AI', keys: 'calculator calculate footprint personal mine me my year yearly annual own usage habit habits estimate work out; usage; my usage; ai usage; my ai usage' },
     { href: '/2030', q: '2030: what could data centres’ CO₂ be?', sub: 'Mix the power sources and see the total change', keys: 'future forecast forecasts prediction projection scenario 2035' },
     { href: '/about', q: 'Who makes Hum, and who pays for it?', sub: 'Made and paid for by Kumar Ganduri. No company funds it', keys: 'about site website behind made maker owner author funded funding funds money pays sponsor trust bias contact error hum' },
