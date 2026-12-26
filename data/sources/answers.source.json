@@ -6819,7 +6819,7 @@
       "rung": "question",
       "why": "It compares one question with an hour of video, and the two figures count different things.",
       "dontknow": [
-        "The IEA hasn’t updated its streaming figure since 2019."
+        "The IEA hasn’t updated its streaming figure since 2019.", "This is about chat questions. One task for an AI coding agent, about 150 Wh by one heavy user’s estimate, uses more than an hour of Netflix."
       ],
       "next": {
         "deeper": "one-question",
@@ -6828,6 +6828,7 @@
       },
       "share": "An hour of Netflix used about as much electricity as 230 typical ChatGPT questions, or 27 at OpenAI’s average (IEA, 2019; OpenAI, 2026).",
       "cites": [
+        "ca_h_prompt",
         "oai_use",
         "oai_mean",
         "oai_skew",
