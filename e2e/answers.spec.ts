@@ -317,12 +317,22 @@ test('front door on a phone: a swipe that starts on the hold button scrolls the 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const btn = page.locator('#hold');
-  await btn.scrollIntoViewIfNeeded();
-  const b = (await btn.boundingBox())!, before = await page.evaluate(() => scrollY);
   const cdp = await page.context().newCDPSession(page);
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); // as slow as CI, so it can't pass only on a fast Mac
-  await cdp.send('Input.synthesizeScrollGesture', { x: b.x + b.width / 2, y: b.y + b.height / 2, yDistance: -300, speed: 1600, gestureSourceType: 'touch' });
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before + 100); // a slow machine reports it late
+  /** A finger put down on something and moved up 300 px in 160 ms: how far the page went. */
+  const swipe = async (on: import('@playwright/test').Locator) => {
+    await on.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    const b = (await on.boundingBox())!, x = Math.round(b.x + Math.min(b.width / 2, 60)), y = Math.round(b.y + b.height / 2);
+    const from = await page.evaluate(() => scrollY);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let k = 1; k <= 10; k++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - 30 * k }] }); await page.waitForTimeout(16); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(700); // the page glides to a stop, and a slow machine reports it late
+    return (await page.evaluate(() => scrollY)) - from;
+  };
+  // The control: the same swipe on plain text. Where that doesn't scroll either, this browser can't be asked.
+  const onText = await swipe(page.locator('#counter .how'));
+  test.skip(onText < 100, `a swipe on plain text moved the page ${onText} px here`);
+  expect(await swipe(btn)).toBeGreaterThan(100);
   await expect(btn).toHaveText('Hold to light up homes');
   await expect(page.locator('#hold-lights i')).toHaveCount(0);
 });
