@@ -66,7 +66,7 @@ describe('the text to copy', () => {
     for (const l of own.filter((x) => x.key !== 'ai')) expect(s).toContain(l.big);
     expect(s).toContain(energyText(toWh(START_SIZE)));
     expect(s).toContain('US homes use in a year');
-    expect(s).toContain('a ceiling, not a forecast');
+    expect(s).toContain('a rough upper size, not a forecast');
     expect(s.match(/[.](?= |$)/g)).toHaveLength(3);
   });
   it('uses the visitor’s own country’s home, and names where it comes from', () => {

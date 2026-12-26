@@ -35,7 +35,7 @@ test('since midnight: a far bigger total, the heading says so, pools are counted
   await expect(page.locator('#board')).toBeVisible();
   await page.click('[data-since="midnight"]');
   await expect(page.locator('[data-since="midnight"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('h1')).toHaveText('Since midnight today, AI around the world has used:');
+  await expect(page.locator('h1')).toHaveText('Since midnight today, AI around the world has used, very roughly:');
   await expect(page.locator('#l-eu')).toHaveText('MWh');
   // 6 h x 4.92 MWh/s = about 106,000 MWh
   expect(num(await page.locator('#l-e').textContent())).toBeGreaterThan(100_000);
@@ -69,8 +69,8 @@ test('opens on today: since midnight is chosen and the counters start big', asyn
   await page.clock.setFixedTime(new Date(2026, 9, 3, 9, 0, 0));
   await page.goto('/live');
   await expect(page.locator('[data-since="midnight"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('h1')).toHaveText('Since midnight today, AI around the world has used:');
+  await expect(page.locator('h1')).toHaveText('Since midnight today, AI around the world has used, very roughly:');
   await expect(page.locator('#l-pools')).toHaveText(/^1\d\d Olympic pools filled$/); // 9 h of water
   await page.click('[data-since="open"]');
-  await expect(page.locator('h1')).toHaveText('Since you opened this page, AI around the world has used:');
+  await expect(page.locator('h1')).toHaveText('Since you opened this page, AI around the world has used, very roughly:');
 });

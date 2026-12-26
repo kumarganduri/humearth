@@ -1,4 +1,6 @@
 id,sum,arithmetic,result,assumptions,used_in
+agent_kg,1.1 MWh × 473 g/kWh ≈ 520 kg of CO₂ a year,1.1*1000*473/1000,520.3,,https://humearth.org/q/flight
+agent_flights,520 kg ÷ 246 kg ≈ 2 of those flights,520.3/246,2.115,,https://humearth.org/q/flight
 ap_day,650 deaths a year ÷ 365 days ≈ 1.8 a day,650/365,1.78,,https://humearth.org/q/air-pollution
 ca_low,41 Wh ÷ 19 Wh ≈ 2 phone charges,41/19,2.158,,https://humearth.org/q/coding-agents
 ca_high,600 Wh ÷ 19 Wh ≈ 32 phone charges,600/19,31.58,,https://humearth.org/q/coding-agents

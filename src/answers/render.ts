@@ -281,7 +281,7 @@ ${/\b[kMGT]?Wh\b/.test(`${a.answer} ${a.world}`) ? UNITS_NOTE : ''}
 ${figureHtml(a, companies)}
 <div class="folds">
 ${a.rung ? `<details><summary>How big is that?</summary><div>${ladderHtml(src.ladder, a.rung)}</div></details>` : ''}
-${a.why ? `<details><summary>Why the claim misleads</summary><div><p>${esc(a.why)}</p></div></details>` : ''}
+${a.why ? `<details><summary>${a.stamp === 'NO' || a.stamp === 'PARTLY' ? 'Why the claim misleads' : 'Behind the answer'}</summary><div><p>${esc(a.why)}</p></div></details>` : ''}
 <details><summary>What nobody knows yet</summary><div><ul class="plain">${a.dontknow.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
 <details><summary>Sources (${a.cites.length})</summary><div>${sourcesHtml(a.cites, src.sources)}${calcsHtml(a.calcs, src.calcs)}</div></details>
 <details><summary>Cite this</summary><div><p>${esc(citeText(a, src.sources))}</p><p class="muted">Cite the original source first; Hum is where you found it.</p></div></details>

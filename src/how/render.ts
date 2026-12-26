@@ -120,7 +120,7 @@ export function renderVerdicts(): string {
 </dl>
 <p><b>Labels on every figure:</b> Measured · Estimated · Calculated by Hum (our arithmetic, shown under “Hum’s sums”, and checked by the build) · Company says so (not independently checked) · Forecast · Data row (copied from a published dataset and checked against the file).</p>
 <p><b>Both sides:</b> every answer that says your own use is small also gives the total, because one question is tiny and all of them together are not. Figures that measure different things are never ranked against each other.</p>
-<p><b>Kept fresh:</b> every Monday a script tries to open each page Hum quotes and looks for the quote again. Many sites refuse it; those quotes are re-read by a person instead, once their last read is ${HAND_DAYS} days old. A quote that changed or vanished is flagged for a person to re-read, and the answers that use it are updated. <a href="/sources">This week’s check, with what it couldn’t read</a>.</p>
+<p><b>Kept fresh:</b> every Monday a script tries to open each page Hum quotes and looks for the quote again. Many sites refuse it; those quotes are read again on the page itself instead, once their last read is ${HAND_DAYS} days old. A quote that changed or vanished is flagged to be read again, and the answers that use it are updated. <a href="/sources">This week’s check, with what it couldn’t read</a>.</p>
 <p><b>Your privacy on the cards:</b> your guesses and score stay on your device. Nothing you choose is sent to us.</p>`;
 }
 

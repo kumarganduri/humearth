@@ -49,8 +49,8 @@ describe('/sources: the weekly source check', () => {
     expect(html).toContain('<b>The site refused the check</b> (2 of the 3)');
     expect(html).toContain('once it was last read more than 90 days ago. 1 is due this week.');
     expect(html).toContain('<b>The page was down, gone or too slow</b> (1)');
-    expect(html).toContain('The site refused the automated check (HTTP 403). Last read by hand on 1 Aug 2026.');
-    expect(html).toContain('Last read by hand on 10 Dec 2026.');
+    expect(html).toContain('The site refused the automated check (HTTP 403). Last read on the page itself on 1 Aug 2026.');
+    expect(html).toContain('Last read on the page itself on 10 Dec 2026.');
     const none = sourcesBody(quoteRows(files, week), week); // one refused quote, read within 90 days
     expect(none).toMatch(/\(1 of the 1\)[^<]*(None is due this week\.|1 is due this week\.)/);
   });

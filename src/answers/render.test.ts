@@ -33,7 +33,7 @@ describe('cards', () => {
     expect(cardHtml(get('one-question')).match(/data-i="/g)).toHaveLength(4);
   });
   it('knows the right choice', () => {
-    expect(isRightChoice(get('flight'), { k: 'NO' })).toBe(true);
+    expect(isRightChoice(get('flight'), { k: 'PARTLY' })).toBe(true);
     expect(isRightChoice(get('flight'), { k: 'YES' })).toBe(false);
     expect(isRightChoice(get('one-question'), { i: 0 })).toBe(true);
   });
@@ -103,7 +103,7 @@ describe('answer pages', () => {
 describe('preview cards', () => {
   it('wrap long questions and show the verdict', () => {
     expect(wrap('one two three four five', 9)).toEqual(['one two', 'three', 'four five']);
-    expect(answerCardSvg(get('flight'))).toContain('>NO<');
+    expect(answerCardSvg(get('flight'))).toContain('>PARTLY<');
   });
 });
 

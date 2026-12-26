@@ -126,7 +126,7 @@ test('search engines get a sitemap, robots.txt and a fact-check record on a clai
 test('an answer page has its verdict, the total, sources with check dates, and next questions', async ({ page }) => {
   await page.goto('/q/flight');
   await expect(page.locator('h1')).toHaveText('Is using AI worse for the climate than taking a flight?');
-  await expect(page.locator('.verdict-row .stamp')).toContainText('NO');
+  await expect(page.locator('.verdict-row .stamp')).toContainText('PARTLY');
   await expect(page.locator('.answer > .world')).toContainText('485 TWh');
   await page.locator('summary', { hasText: 'Sources' }).click();
   await expect(page.locator('.sources .checked').first()).toContainText(/Quote checked on the page, \d+ \w+ 20\d\d/);

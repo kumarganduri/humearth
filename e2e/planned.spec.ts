@@ -51,7 +51,7 @@ test('A shared link opens with its size, in homes where the visitor lives, and t
   await page.locator('#pl-copy').click();
   await expect(page.locator('#pl-done')).toHaveText('Copied, with the link.');
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toMatch(/^A 100 MW data centre running at full power .* typical homes in Great Britain use in a year, .* It is a ceiling, not a forecast.* Sums and sources, by Hum: https:\/\/humearth\.org\/planned#n=100&u=MW$/);
+  expect(copied).toMatch(/^A 100 MW data centre running at full power .* typical homes in Great Britain use in a year, .* It is a rough upper size, not a forecast.* Sums and sources, by Hum: https:\/\/humearth\.org\/planned#n=100&u=MW$/);
   await ctx.close();
 });
 

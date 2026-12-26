@@ -18,6 +18,7 @@ In QA mode, flag any code that doesn't match DESIGN.md.
 - `npm run build:data` validates everything and writes `public/data/*.json` plus the prerendered How We Know body. The build fails on any unsourced or out-of-order value.
 - Years between published figures are derived by `src/footprint/series.ts` and tagged `published` / `derived` / `none`. The UI must draw derived values differently (dashed, hatched or dotted, per DESIGN.md).
 - **Typical is not average.** OpenAI's report of 9 December 2026 gives a median of 0.33 Wh a question and a mean of 2.9 Wh (ChatGPT and Codex, July 2026; nine in ten use 2.7 Wh or less). `textPromptWh` is low = Google's median, mid = OpenAI's median, high = OpenAI's mean. In text, "typical" always means the median and "average" the mean; anything that adds up everyone's use must use the mean. Never write that people's questions add up to what all data centres use: by Hum's sums ChatGPT's would come to under 1% of it.
+- Never write that "a person" read or re-reads a quote unless one did: say it was read on the page itself.
 - Say consumption vs generation explicitly. The IEA quotes both, and Hum uses consumption.
 
 ## Testing

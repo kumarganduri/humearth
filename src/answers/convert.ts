@@ -126,7 +126,7 @@ export function convertCardHtml(a: Amount | null, rungs: Rung[], home?: LocalHom
 }
 
 /** Why a size is not an amount, shown under the card when the unit is one. */
-export const POWER_NOTE = 'A ceiling, not an estimate: MW and GW say how much power a site can draw at once. Real data centres run below full power for much of the year, so they use less than this.';
+export const POWER_NOTE = 'Usually a ceiling: MW and GW say how much power a site can draw at once, and real data centres run below full power for much of the year. But some companies count only the computers, and cooling comes on top.';
 
 export function shareText(a: Amount, rungs: Rung[]): string {
   const wh = toWh(a);

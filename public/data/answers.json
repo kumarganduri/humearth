@@ -1,5 +1,5 @@
 {
-  "contentHash": "9014e82372078a0c",
+  "contentHash": "d800ca5fb54a45ec",
   "builtAt": "2026-12-26",
   "launch": "2026-10-18",
   "deck": [
@@ -633,8 +633,8 @@
       "type": "claim",
       "heard": "“Using AI is as bad for the climate as flying.”",
       "heardFrom": "social media",
-      "stamp": "NO",
-      "result": "No, for ordinary chatting",
+      "stamp": "PARTLY",
+      "result": "Not for ordinary chatting. A year of heavy AI coding can be more",
       "reveal": "One passenger’s 1,000 km domestic flight is about 1.6 million typical questions.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,

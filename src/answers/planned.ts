@@ -24,6 +24,7 @@ export const KNOWN = ['jobs', 'drinking-water', 'data-centre-noise', 'bills', 'h
 export const PLACES: [slug: string, name: string][] = [
   ['loudoun', 'Loudoun County'], ['virginia', 'Virginia'], ['texas', 'Texas'], ['oregon', 'Oregon'], ['georgia-bills', 'Georgia: bills'], ['phoenix-water', 'Phoenix: water'],
   ['queretaro', 'Querétaro'], ['ireland', 'Ireland'], ['ireland-bills', 'Ireland: bills'], ['uk', 'Great Britain'], ['uk-bills', 'Great Britain: bills'],
+  ['germany', 'Germany'], ['spain', 'Spain'], ['canada', 'Canada'], ['india', 'India'], ['singapore', 'Singapore'], ['australia', 'Australia'], ['brazil', 'Brazil'], ['africa', 'Africa'], ['uae', 'The Gulf'],
 ];
 
 /** Questions, not claims: they hold no figures. */
@@ -76,7 +77,7 @@ export function sizeCardHtml(a: Amount | null, rungs: Rung[], home?: LocalHome |
 /** "Copy for my story": three sentences a reporter can print. The link goes after them. */
 export function storyText(a: Amount, rungs: Rung[], home?: LocalHome | null): string {
   const h = homeLine(a, rungs, home), all = lines(toWh(a), rungs).find((l) => l.key === 'all');
-  return `${sheetTitle(a)} running at full power every hour of the year would use ${energyText(toWh(a))} of electricity. That is as much as about ${h.big} ${h.rest.replace(/ for a year$/, '')} ${/\bhomes\b/.test(h.rest) ? 'use' : 'uses'} in a year${all ? `, or ${all.big} ${all.rest.replace(/ in a year$/, '')}` : ''}. It is a ceiling, not a forecast: real data centres run below full power for much of the year.`;
+  return `${sheetTitle(a)} running at full power every hour of the year would use ${energyText(toWh(a))} of electricity. That is as much as about ${h.big} ${h.rest.replace(/ for a year$/, '')} ${/\bhomes\b/.test(h.rest) ? 'use' : 'uses'} in a year${all ? `, or ${all.big} ${all.rest.replace(/ in a year$/, '')}` : ''}. It is a rough upper size, not a forecast: real data centres run below full power for much of the year.`;
 }
 export const storyCredit = 'Sums and sources, by Hum:';
 

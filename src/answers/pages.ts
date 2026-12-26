@@ -431,7 +431,7 @@ export function homeBody(src: AnswersSource): string {
   <div class="take" id="take">
     <div><p class="who">You</p><div><p class="big">One question is tiny.</p><p class="src">${esc(one.share)}</p><p class="src"><a href="/your-ai-year">Work out your own year of AI →</a></p></div></div>
     <div><p class="who">Everyone</p><div><p class="big">All the world’s data centres together use as much as a country.</p><p class="src">${esc(world.share)}</p></div></div>
-    <div><p class="who">The claims</p><div><p class="big">Most claims Hum has checked are false or only partly true.</p><p class="src">Of ${stamped.length} checked claims: ${n('NO')} false, ${n('PARTLY')} partly true, ${n('YES')} true, and for ${n('NOBODY KNOWS')} nobody knows yet.</p></div></div>
+    <div><p class="who">The claims</p><div><p class="big">Most claims Hum has checked are partly true.</p><p class="src">Of ${stamped.length} checked claims: ${n('NO')} false, ${n('PARTLY')} partly true, ${n('YES')} true, and for ${n('NOBODY KNOWS')} nobody knows yet.</p></div></div>
   </div>
   <div class="share-row js-only"><button type="button" class="btn solid" id="copy-take">Copy these three</button><span class="muted" id="copied" aria-live="polite"></span></div>
 </section>

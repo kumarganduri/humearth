@@ -103,7 +103,7 @@ export function whyDown(note = ''): string {
 
 function quoteItem(r: QuoteRow): string {
   const q = r.quote.length > 220 ? `${r.quote.slice(0, 220)}…` : r.quote;
-  return `<li class="fq">${badge(r.status)}<p><a href="${esc(r.url)}" rel="noopener noreferrer">${esc(r.title)}</a> <span class="muted">(${esc(host(r.url))})</span></p><blockquote>“${esc(q)}”</blockquote>${r.status === 'down' ? `<p class="muted">${esc(whyDown(r.note))}${r.retrieved ? ` Last read by hand on ${esc(day(r.retrieved))}.` : ''}</p>` : r.note ? `<p class="muted">${esc(r.note)}</p>` : ''}${usedHtml(r.used)}</li>`;
+  return `<li class="fq">${badge(r.status)}<p><a href="${esc(r.url)}" rel="noopener noreferrer">${esc(r.title)}</a> <span class="muted">(${esc(host(r.url))})</span></p><blockquote>“${esc(q)}”</blockquote>${r.status === 'down' ? `<p class="muted">${esc(whyDown(r.note))}${r.retrieved ? ` Last read on the page itself on ${esc(day(r.retrieved))}.` : ''}</p>` : r.note ? `<p class="muted">${esc(r.note)}</p>` : ''}${usedHtml(r.used)}</li>`;
 }
 
 /** The page body (inside pageShell). */
@@ -146,13 +146,13 @@ ${needs.length ? `<p>These are the pages to re-read. If the source changed its f
 <h2>Couldn’t be read this week (${down.length})</h2>
 <p>Some sites refuse automated checks, and some were down when it ran. The check then asks the Internet Archive for a recent copy. If the Archive refuses too, the check stops asking for the rest of that run.</p>
 <ul class="plain">
-<li><b>The site refused the check</b> (${refused.length} of the ${down.length}): that says nothing about the quote, so a person re-reads it on the page instead. A quote goes on the list to re-read once it was last read more than ${HAND_DAYS} days ago. ${due.length === 0 ? 'None is due this week.' : `${due.length} ${due.length === 1 ? 'is' : 'are'} due this week.`}</li>
-<li><b>The page was down, gone or too slow</b> (${down.length - refused.length}): if that lasts ${DOWN_WEEKS} weeks in a row, it goes on the list to look at by hand. Some pages fail only for the script and open in a browser: once a person has read the quote there, it stays off the list for ${HAND_DAYS} days.</li>
+<li><b>The site refused the check</b> (${refused.length} of the ${down.length}): that says nothing about the quote, so the quote is read again on the page itself instead. A quote goes on the list to re-read once it was last read more than ${HAND_DAYS} days ago. ${due.length === 0 ? 'None is due this week.' : `${due.length} ${due.length === 1 ? 'is' : 'are'} due this week.`}</li>
+<li><b>The page was down, gone or too slow</b> (${down.length - refused.length}): if that lasts ${DOWN_WEEKS} weeks in a row, it goes on the list to look at again. Some pages fail only for the script and open in a browser: once the quote has been read there, it stays off the list for ${HAND_DAYS} days.</li>
 </ul>
 ${down.length ? `<details><summary>Show the ${down.length} quotes</summary><ul class="fresh-list">${down.map(quoteItem).join('')}</ul></details>` : ''}
 
 <h2>Every page Hum quotes (${pages.size})</h2>
-<p class="muted">The worst result on each page, how many of Hum’s quotes it holds, and when they were added or last re-checked by hand.</p>
+<p class="muted">The worst result on each page, how many of Hum’s quotes it holds, and when they were added or last read on the page.</p>
 <details class="fresh-pages"><summary>Show all ${pages.size} pages</summary><ul class="fresh-list">${pageRows}</ul></details>
 
 ` : `<p>The list of every page is below; each quote’s status appears after the first weekly check.</p>
@@ -165,7 +165,7 @@ ${down.length ? `<details><summary>Show the ${down.length} quotes</summary><ul c
 <li><b>Found</b>: the quote is on the page, letter for letter (spacing, curly quotes and dashes aside).</li>
 <li><b>Reworded</b>: not word for word, but most of its words are there together, or every number in it is. It gets another look before Hum calls it gone.</li>
 <li><b>Not found</b>: neither. The source may have changed or removed the figure.</li>
-<li><b>Couldn’t read</b>: the page was down, blocked the download, or showed a cookie or bot page instead of the article. Each of these quotes shows the day a person last read it on the page.</li>
+<li><b>Couldn’t read</b>: the page was down, blocked the download, or showed a cookie or bot page instead of the article. Each of these quotes shows the day it was last read on the page.</li>
 <li><b>Saved copy</b>: Hum quotes the Internet Archive’s copy of the page, captured on a fixed date. The quote was checked on it when it went in, and the script doesn’t download it again.</li>
 <li>The country figures are checked a different way: every build downloads the dataset again and compares every row.</li>
 </ul>

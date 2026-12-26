@@ -64,7 +64,7 @@ export const RULES: [slug: string, ...all: RegExp[]][] = [
   ['bottle-of-water', AI, BOTTLE, ONE_ASK, SWALLOWS, NOT_A_PERSON, NOT_MANY_ASKS],
   ['bottle-of-water', AI, BOTTLE, /(?:\bA\.?I\b|chat ?gpt|chatbots?|gemini|copilot|language models?)\W+(?:\w+\W+){0,3}(?:drink|guzzl|consum|swallow|us(?:e|es|ing)\b)/i, NOT_MANY_ASKS],
   ['google-search', AI, /\bsearch(?:es)?\b/i, /\b(?:ten|\d+)[ -]?(?:x|times|fold)\b|tenfold/i],
-  ['netflix', AI, /\b(?:netflix|streaming|youtube)\b/i, /electric|energy|power|watt|emission|carbon/i],
+  ['netflix', AI, /^(?!.*\b(?:agents?|agentic|coding|AI videos?|video clips?)\b)/i, /\b(?:netflix|streaming|youtube)\b/i, /electric|energy|power|watt|emission|carbon/i],
   ['flight', AI, /\b(?:flights?|flying|aviation|airlines?|air travel)\b/i, /carbon|emission|climate|co2|co₂|footprint/i],
   ['world-share', DC, WORLD_SHARE, NOT_ANOTHERS_SHARE],
   ['nuclear-restarts', /three mile island|crane clean energy|\bnuclear\b/i, /restart|reopen|reviv|bring(?:ing)? back/i],

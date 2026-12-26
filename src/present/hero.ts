@@ -154,7 +154,7 @@ export function renderHero(d: HeroData): string {
 </section>
 <section class="col" aria-labelledby="heading-future">
   <h2 id="heading-future">Where it’s heading</h2>
-  <p>${esc(futureSentence(m))} The bright line is measured; the dim range hasn’t happened yet.</p>
+  <p>${esc(futureSentence(m))} The bright line is estimated from what the IEA published; the dim range hasn’t happened yet.</p>
 </section>
 <figure class="fanwrap">${fan}<figcaption class="src">${esc(historyNote(m))} Country lines show each country’s electricity use in ${d.countries.year}. <a href="/how-we-know#growth">Every year, and how we got it</a></figcaption></figure>
 ${whereItGoesHtml(d)}

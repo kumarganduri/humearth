@@ -173,3 +173,11 @@ describe('air pollution and home values', () => {
     }
   });
 });
+
+describe('heavy uses are not “one question”', () => {
+  it('no Netflix note for coding agents or AI videos: those can use more than an hour of streaming', () => {
+    const slugs = (s: string) => read(s, d).paragraphs.flatMap((p) => p.notes).map((n) => n.slug);
+    for (const s of ['One prompt to an AI coding agent uses more electricity than an hour of Netflix.', 'Making one short AI video uses more electricity than an hour of Netflix.']) expect(slugs(s), s).not.toContain('netflix');
+    expect(slugs('One ChatGPT question uses more energy than an hour of Netflix.')).toContain('netflix');
+  });
+});

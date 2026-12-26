@@ -4,6 +4,11 @@
   "corrections": [
     {
       "date": "2026-12-26",
+      "slug": "flight",
+      "text": "The verdict was “No”. That is right for chatting, but not for all AI use: one heavy user’s own estimate for a year of AI coding comes to about twice one passenger’s share of a 1,000 km flight. The verdict is now “Partly”."
+    },
+    {
+      "date": "2026-12-26",
       "slug": "georgia-bills",
       "text": "The page said Georgia Power agreed that data centres’ payments “will push a typical home bill down”. What it agreed is at least $15.00 a month of “downward pressure”, with no starting point named, so it is not a promise that bills will fall. The page now says that."
     },
@@ -5518,6 +5523,16 @@
     }
   },
   "calcs": {
+    "agent_kg": {
+      "text": "1.1 MWh × 473 g/kWh ≈ 520 kg of CO₂ a year",
+      "expr": "1.1*1000*473/1000",
+      "result": 520.3
+    },
+    "agent_flights": {
+      "text": "520 kg ÷ 246 kg ≈ 2 of those flights",
+      "expr": "520.3/246",
+      "result": 2.115
+    },
     "ap_day": {
       "text": "650 deaths a year ÷ 365 days ≈ 1.8 a day",
       "expr": "650/365",
@@ -6599,7 +6614,8 @@
       "rung": "question",
       "dontknow": [
         "OpenAI measured its own service. An outside reviewer read the method but not the data. It covers just over 27% of the computing OpenAI uses for answers, and leaves out other companies’ apps that run on its models.",
-        "No company publishes a figure for each of its newest models, or for long, document-heavy chats."
+        "No company publishes a figure for each of its newest models, or for long, document-heavy chats.",
+        "Training isn’t counted. OpenAI puts one recent model’s main training run at 2.43 Wh for each question answered by October 2026, and that falls as more are asked."
       ],
       "next": {
         "deeper": "reasoning",
@@ -6608,6 +6624,7 @@
       },
       "share": "One typical ChatGPT question uses about 2% of a phone charge (0.33 Wh, OpenAI’s median). All the world’s data centres, which do much more than AI, used about 485 TWh in 2025.",
       "cites": [
+        "oai_train",
         "oai_p90",
         "oai_use",
         "oai_mean",
@@ -6692,7 +6709,8 @@
       "rung": "question",
       "why": "It treats every question as the same, when a few use far more than the rest. And it sets them against a search figure from 2009.",
       "dontknow": [
-        "Google hasn’t published what a search uses today, with or without AI Overviews."
+        "Google hasn’t published what a search uses today, with or without AI Overviews.",
+        "Google’s 2009 figure is for “a search”, not a typical one. Set against OpenAI’s average instead of its median, the claim roughly holds."
       ],
       "next": {
         "deeper": "one-question",
@@ -6817,7 +6835,7 @@
         "netflix_q_mid",
         "netflix_q_high"
       ],
-      "chips": [],
+      "chips": ["company figures"],
       "keys": "streaming youtube video tv watching"
     },
     {
@@ -6828,14 +6846,14 @@
       "q": "Is using AI worse for the climate than taking a flight?",
       "heard": "“Using AI is as bad for the climate as flying.”",
       "heardFrom": "social media",
-      "stamp": "NO",
-      "result": "No, for ordinary chatting",
-      "plain": "No, for ordinary chatting. One passenger’s share of a 1,000 km flight warms the climate about as much as 1.6 million typical AI questions. AI videos and long, hard jobs use far more.",
+      "stamp": "PARTLY",
+      "result": "Not for ordinary chatting. A year of heavy AI coding can be more",
+      "plain": "Partly. Not for ordinary chatting: one passenger’s share of a 1,000 km flight warms the climate as much as about 1.6 million typical questions. But a year of heavy AI coding can pass it.",
       "reveal": "One passenger’s 1,000 km domestic flight is about 1.6 million typical questions.",
-      "answer": "No, for ordinary chatting. A 1,000 km domestic flight emits about 246 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.16 g of CO₂. So the flight equals about 1.6 million questions, or about 0.8 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.6 g a question, it’s about 80,000. AI videos and long, hard jobs use far more each.",
+      "answer": "Not for ordinary chatting. A 1,000 km domestic flight emits about 246 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.16 g of CO₂. So the flight equals about 1.6 million questions, or about 0.8 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.6 g a question, it’s about 80,000. Heavy coding is different. One heavy user of a coding agent, a climate scientist, estimates it takes about 1.1 MWh a year. On the world-average grid that is about 520 kg of CO₂, about as much as two of those flights.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
-      "why": "It sets one person’s chatting against one person’s flight. The comparison that matters is the total.",
+      "why": "It treats all AI use as the same. Chatting is tiny next to a flight; coding agents running most days are not.",
       "dontknow": [
         "No AI company publishes a figure for coding agents running all day. The only ones are users’ own estimates."
       ],
@@ -6846,6 +6864,7 @@
       },
       "share": "One passenger’s 1,000 km domestic flight is about 0.8 to 1.6 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid).",
       "cites": [
+        "ca_h_year",
         "oai_use",
         "oai_mean",
         "oai_skew",
@@ -6858,6 +6877,8 @@
         "iea_15"
       ],
       "calcs": [
+        "agent_kg",
+        "agent_flights",
         "flight_kg",
         "q_co2",
         "flight_q",
@@ -6866,7 +6887,7 @@
         "q_co2_high",
         "flight_q_high"
       ],
-      "chips": [],
+      "chips": ["company figures"],
       "keys": "flying plane fly airplane travel"
     },
     {
@@ -6928,7 +6949,8 @@
       "dontknow": [
         "Use is very uneven. OpenAI gives a median and an average for one question, but not for one person’s year.",
         "The grids behind ChatGPT’s data centres aren’t published, so the world average stands in.",
-        "Training, chips and buildings aren’t counted here."
+        "Training, chips and buildings aren’t counted here.",
+        "This uses the grid’s average. Extra demand is often met by dirtier power plants, so the real figure could be higher."
       ],
       "next": {
         "deeper": "reasoning",
@@ -6957,7 +6979,7 @@
         "person_t",
         "flight_kg"
       ],
-      "chips": [],
+      "chips": ["company figures"],
       "keys": "footprint personal me guilty carbon year co2 emissions; how many people use chatgpt; chatgpt users"
     },
     {
@@ -7926,7 +7948,7 @@
       },
       "dontknow": [
         "Companies publish capacity, the most power a campus can draw. None of them publishes how much electricity these campuses actually use in a year.",
-        "Meta says “compute capacity”. Its page doesn’t say whether the 5 GW includes cooling and the rest of the site.",
+        "Meta says “compute capacity”. Louisiana’s economic agency calls the 5 GW “IT capacity”, so cooling and the rest of the site may come on top.",
         "The IEA’s summary doesn’t say which country’s households it means, so its 100,000 isn’t quite the same as Hum’s US homes.",
         "Crusoe expected Abilene’s second phase to be finished in mid-2026. Hum hasn’t checked that it is."
       ],
@@ -7940,6 +7962,7 @@
         "company figures"
       ],
       "cites": [
+        "jobs_led_meta_invest",
         "bigdc_iea_homes",
         "bigdc_crusoe",
         "bigdc_crusoe_p1",
