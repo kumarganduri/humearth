@@ -221,3 +221,21 @@ test('when sending fails, it says so and offers GitHub instead', async ({ page }
   await expect(page.locator('#ask-done a')).toHaveAttribute('href', /github\.com\/kumarganduri\/humearth\/issues\/new/);
   await expect(page.locator('#ask-send')).toBeEnabled();
 });
+
+test('front door: press and hold counts in homes until you let go; the keyboard and screen readers can too', async ({ page }) => {
+  await page.goto('/');
+  const btn = page.locator('#hold');
+  await btn.scrollIntoViewIfNeeded();
+  await btn.focus();
+  await page.keyboard.down('Space');
+  await expect.poll(() => page.locator('#hold-lights i').count()).toBeGreaterThan(1);
+  await page.keyboard.up('Space');
+  await expect(page.locator('#hold-said')).toContainText(/seconds?\. In that time the world’s data centres used as much electricity as [\d.]+ US homes use in a year\./);
+  await expect(page.locator('#hold-share')).toHaveAttribute('data-share-text', /not only AI/);
+  // A screen reader's press: one click starts it, the next stops it.
+  await btn.evaluate((b) => (b as HTMLButtonElement).click());
+  await expect(btn).toHaveText('Let go whenever you like');
+  await page.waitForTimeout(400);
+  await btn.evaluate((b) => (b as HTMLButtonElement).click());
+  await expect(btn).toHaveText('Hold it again');
+});

@@ -15,6 +15,8 @@ import './front.css';
 import { energy, esc } from './answers/render';
 import { closest, homeFor, matches, searchFromHash, searchHash, timesFit, withoutSlips, type LocalHome } from './answers/pure';
 import { findRow, FIND_SHOWN, FIND_START, REPO } from './answers/pages';
+import { holdShare, holdWords, homesIn, MAX_LIGHTS } from './answers/hold';
+import { bindShares } from './answers/share';
 import { cleanAsk } from './ask/clean';
 import type { AnswersFile, Findable } from './answers/types';
 import type { HubsFile } from './footprint/types';
@@ -43,6 +45,49 @@ function startCounter() {
   const tick = () => { out.textContent = Math.round(((performance.now() - t0) / 1000) * kwhPerSecond).toLocaleString('en-US'); };
   tick();
   setInterval(tick, reduceMotion() ? 1000 : 100);
+}
+
+/* ---------- press and hold ---------- */
+
+/** One light for each home's year the world's data centres get through while the button is down. */
+function startHold() {
+  const btn = $<HTMLButtonElement>('hold'), box = $('hold-box'), lights = $('hold-lights'), said = $('hold-said'), more = $('hold-more'), share = $('hold-share');
+  const allWh = Number($('counter')?.dataset.whYear), data = $('homes-data')?.textContent;
+  if (!btn || !box || !lights || !said || !more || !share || !allWh) return;
+  const local = data ? homeFor(JSON.parse(data) as LocalHome[], navigator.languages ?? [navigator.language]) : null;
+  const home = local ? { label: local.label, wh: local.kwh * 1000 } : { label: box.dataset.home!, wh: Number(box.dataset.homeWh) };
+  let since = 0, timer = 0;
+  const seconds = () => (performance.now() - since) / 1000;
+  const light = () => {
+    const n = Math.min(MAX_LIGHTS, Math.floor(homesIn(seconds(), allWh, home)));
+    while (lights.childElementCount < n) lights.append(document.createElement('i'));
+  };
+  const down = () => {
+    if (since) return;
+    since = performance.now();
+    lights.replaceChildren(); said.textContent = ''; more.hidden = true;
+    btn.classList.add('held'); btn.textContent = 'Let go whenever you like';
+    timer = window.setInterval(light, 50);
+  };
+  const up = () => {
+    if (!since) return;
+    const s = seconds();
+    light(); clearInterval(timer); since = 0;
+    btn.classList.remove('held'); btn.textContent = 'Hold it again';
+    said.textContent = holdWords(s, allWh, home);
+    share.dataset.shareText = holdShare(s, allWh, home);
+    more.hidden = false;
+  };
+  btn.addEventListener('pointerdown', (e) => { if (e.button) return; btn.setPointerCapture(e.pointerId); down(); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'] as const) btn.addEventListener(t, up);
+  btn.addEventListener('contextmenu', (e) => { if (since) e.preventDefault(); }); // a long press isn't a right click here
+  const key = (e: KeyboardEvent) => e.key === ' ' || e.key === 'Enter';
+  btn.addEventListener('keydown', (e) => { if (key(e)) { e.preventDefault(); if (!e.repeat) down(); } });
+  btn.addEventListener('keyup', (e) => { if (key(e)) { e.preventDefault(); up(); } });
+  // Screen readers and switches press without holding: once starts it, once more stops it.
+  btn.addEventListener('click', (e) => { if (e.detail === 0) (since ? up : down)(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) up(); });
+  bindShares(box);
 }
 
 /* ---------- the globe ---------- */
@@ -250,6 +295,7 @@ function askBox() {
 
 if (typeof document !== 'undefined') {
   startCounter();
+startHold();
   localizeHomes();
   startClaims();
   startTakeaway();

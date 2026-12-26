@@ -135,7 +135,15 @@ function start() {
     });
     x.fillStyle = col('--color-rule'); x.fillRect(72, 546, 1056, 2);
     text('How far off are you?  humearth.org/guess', 72, 592, `700 24px ${body}`, col('--color-text-muted'));
-    c.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'hum-three-guesses.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); end!.querySelector('.share-done')!.textContent = 'Saved.'; }, 'image/png');
+    c.toBlob(async (b) => {
+      if (!b) return;
+      const file = new File([b], 'hum-three-guesses.png', { type: 'image/png' });
+      // On a phone, the share sheet: it can save the picture or put it straight into a chat.
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; }
+      }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'hum-three-guesses.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); end!.querySelector('.share-done')!.textContent = 'Saved.';
+    }, 'image/png');
   }
   new ResizeObserver(() => { measure(); draw(); }).observe(stage);
   measure();

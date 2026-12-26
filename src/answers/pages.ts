@@ -11,7 +11,8 @@ import { pageCard, topicCard } from './cards';
 import { CONVERT_PATH, convertBody } from './convert';
 import { READ_PATH, readBody } from './read';
 import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, sumsBody } from './extra';
-import { timesFit, todaySlug } from './pure';
+import { holdHtml } from './hold';
+import { dotLine, timesFit, todaySlug } from './pure';
 
 export const NAV_LINKS: [href: string, label: string][] = [
   ['/guess', 'Guess'],
@@ -393,6 +394,7 @@ export function homeBody(src: AnswersSource): string {
   <div class="counter js-only" id="counter" data-wh-year="${all.wh}">
     <p class="k">Since you opened this page, the world’s data centres have used</p>
     <p class="v num"><span id="ctr" class="derived">0</span> <small>kWh</small></p>
+    ${holdHtml({ label: 'a US home', wh: src.ladder.find((r) => r.key === 'homeyear')!.wh })}
     <p class="how">Every second, about ${perSecondCharges} phone charges. Hum’s sum: ${esc(energy(all.wh))} a year (${esc(all.note.replace(/^about [^ ]+ TWh /, '').replace(/^in /, ''))}) spread over the seconds in a year.</p>
   </div>
 </section>
@@ -409,6 +411,7 @@ export function homeBody(src: AnswersSource): string {
 <section class="fd-band" id="zoom" aria-labelledby="zoom-h">
   <h2 id="zoom-h">From one question to the planet</h2>
   <ol class="zoom-steps" id="zoom-steps">${zoomSteps}</ol>
+  ${dotLine(src.ladder.find((r) => r.key === 'question')!.wh, all.wh)}
   ${UNITS_NOTE}
   ${homesData(src)}
 </section>

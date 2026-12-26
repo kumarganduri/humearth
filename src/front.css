@@ -27,8 +27,18 @@
 .fd-globe, .fd-legend, .counter { grid-column: 2; }
 .counter { justify-self: center; width: 100%; padding: 16px 18px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); max-width: 460px; }
 .counter .k, .counter .how { font-size: .875rem; color: var(--color-text-muted); }
+.hold-note { font-size: .8125rem; color: var(--color-text-muted); }
 .counter .how { margin-top: 6px !important; font-size: .8125rem; }
 .counter .v { font: 600 clamp(1.8rem, 4.6vw, 2.4rem)/1.15 var(--num); color: var(--color-data-centres); font-variant-numeric: tabular-nums; }
+/* Press and hold: a light for each home's year. */
+.hold { margin-top: 12px; display: grid; gap: 8px; }
+.hold-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: .875rem; }
+#hold { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#hold.held { background: var(--color-data-centres); color: var(--color-night); }
+.lights { display: flex; flex-wrap: wrap; gap: 5px; min-height: 9px; }
+.lights i { width: 9px; height: 9px; border-radius: 1px; background: var(--color-ai); box-shadow: 0 0 6px 1px var(--color-data-centres); }
+.hold-said:not(:empty) { font: 400 1.3rem/1.25 var(--display); }
+.hold-more .share { display: flex; align-items: center; gap: 12px; }
 .counter .v small { font-size: 1rem; color: var(--color-text-muted); font-weight: 400; }
 .fd-go { margin-top: 18px !important; display: flex; flex-wrap: wrap; gap: 10px; }
 .go.quiet { background: none; border: 1px solid var(--color-data-centres); color: var(--color-data-centres); }

@@ -208,3 +208,16 @@ export function wordsFromPath(path: string): string {
   const words = p.replace(/\.html?$/i, '').replace(/^\/(?:q|topics)\//, '/').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().slice(0, 60).trim();
   return /^\d*$/.test(words) ? '' : words;
 }
+
+/**
+ * One question and every data centre at one scale: how wide the big circle is, in km and miles, when one question
+ * is a dot 1 mm wide. Area is electricity, as in every circle Hum draws, so the width goes with the square root.
+ */
+export function dotScale(oneWh: number, allWh: number): { km: number; miles: number } {
+  const km = Math.sqrt(allWh / oneWh) / 1e6; // 1 mm times the ratio, in km
+  return { km: Number(km.toPrecision(2)), miles: Number((km / 1.609344).toPrecision(2)) };
+}
+export function dotLine(oneWh: number, allWh: number): string {
+  const { km, miles } = dotScale(oneWh, allWh);
+  return `<p class="dot-line"><i class="dot" aria-hidden="true"></i>If one question were a dot 1 mm wide, a year of every data centre in the world would be a circle ${km.toLocaleString('en-US')} km (${miles.toLocaleString('en-US')} miles) across.</p>`;
+}

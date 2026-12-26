@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { afterHtml, endHtml, ending, endingMine, friendFromHash, fromStep, guessBody, guessHash, guessData, guessRounds, guessShare, guessWords, judge, missWords, radius, R_MAX, STEPS, toStep, waiting } from './guess';
+import { dotScale } from './pure';
 import type { AnswersSource } from './types';
 
 const read = <T>(p: string) => JSON.parse(readFileSync(p, 'utf8')) as T;
@@ -82,5 +83,16 @@ describe('three guesses: the words', () => {
     expect(html).toContain('<noscript>');
     for (const r of rounds) expect(html).toContain(r.title);
     expect(html).not.toMatch(/\sstyle=/);
+  });
+});
+
+describe('one scale', () => {
+  it('a 1 mm dot against a circle: area is electricity, so the width goes with the square root', () => {
+    expect(dotScale(1, 1e12)).toEqual({ km: 1, miles: 0.62 });
+    expect(dotScale(0.34, 485e12)).toEqual({ km: 38, miles: 23 });
+  });
+  it('closes the game with this game’s own two figures', () => {
+    const { km } = dotScale(rounds[0]!.truth, rounds[1]!.truth);
+    expect(endHtml(rounds, rounds.map((r) => r.truth))).toContain(`a circle ${km} km (`);
   });
 });

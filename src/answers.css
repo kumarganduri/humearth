@@ -1,3 +1,7 @@
+/* One question and the world at one scale (the front door, and the end of Three guesses). */
+.dot-line { font: 400 1.35rem/1.3 var(--display); max-width: 34ch; margin: var(--space-md) 0 0; text-wrap: pretty; }
+.dot-line .dot { display: inline-block; width: 4px; height: 4px; margin: 0 10px .25em 0; border-radius: 50%; background: var(--color-ai); box-shadow: 0 0 8px 2px var(--color-data-centres); }
+
 /* Hum v4: the front door, answer pages, topics and Today (DESIGN.md "Lights at Night").
    One 640px column; the card is the only raised object. No inline styles anywhere (CSP style-src 'self'). */
 

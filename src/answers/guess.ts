@@ -7,7 +7,7 @@
 // bright (a forecast stays dim): brightness means certainty (DESIGN.md). Every size comes from the data files.
 // The page never says how other people do: Hum doesn't know, and stores nothing.
 
-import { timesFit } from './pure';
+import { dotLine, timesFit } from './pure';
 import { energy, esc, SITE } from './render';
 import type { AnswersSource } from './types';
 
@@ -167,7 +167,8 @@ export function endHtml(rounds: Round[], guesses: number[], friend?: number[] | 
   }).join('');
   return `<h2 id="g-done" tabindex="-1">${esc(ending(rounds, guesses))}</h2>
 <ol class="g-score">${rows}</ol>
-<p class="g-moral">Your own question is tiny. All of them together are a country, and it’s growing. Both are true.</p>
+<p class="g-moral">Your own question is tiny. All the world’s data centres together are a country, and growing. Both are true.</p>
+${dotLine(rounds[0]!.truth, rounds[1]!.truth)}
 <div class="share" data-share-text="${esc(guessShare(rounds, guesses))}" data-share-url="${SITE}${GUESS_PATH}${guessHash(rounds, guesses)}"><button type="button" class="btn solid">Challenge a friend</button><button type="button" class="btn" id="g-save">Save as a picture</button><span class="share-done" aria-live="polite"></span></div>
 <p class="more-links"><a href="/">Look up something you’ve heard</a><a href="/claims">True or false?</a><button type="button" class="linkish" id="g-again">Guess again</button></p>`;
 }

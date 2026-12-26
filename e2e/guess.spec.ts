@@ -6,6 +6,7 @@ const set = (page: import('@playwright/test').Page, v: number) => page.locator('
 const r = (page: import('@playwright/test').Page, id: string) => page.locator(id).evaluate((c) => Number(c.getAttribute('r')));
 
 test('Three guesses: the real circle is hidden until you lock yours in, then the score', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: undefined })); // no share sheet: the picture downloads
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.locator('a.go[href="/guess"]').click();
@@ -31,6 +32,7 @@ test('Three guesses: the real circle is hidden until you lock yours in, then the
   await page.locator('#g-next').click();
   await expect(page.locator('#g-done')).toHaveText('You blamed yourself too much, and the whole too little.');
   await expect(page.locator('.g-score li')).toHaveCount(3);
+  await expect(page.locator('#g-end .dot-line')).toContainText('a circle 38 km (23 miles) across');
   await expect(page.locator('#g-end .share')).toHaveAttribute('data-share-url', /^https:\/\/humearth\.org\/guess#vs=\d+\.\d+\.\d+$/);
   const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#g-save').click()]);
   expect(file.suggestedFilename()).toBe('hum-three-guesses.png');
@@ -72,3 +74,25 @@ for (const [w, h] of [[320, 568], [375, 667], [390, 844], [1280, 720]] as const)
     expect(px).toBeGreaterThan(11);
   });
 }
+
+test('on a phone, the score picture goes to the share sheet, so it can go straight into a chat', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.addInitScript(() => {
+    const seen: string[] = [];
+    Object.assign(window, { seen });
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (q: string) => (q === '(pointer: coarse)' ? ({ matches: true } as MediaQueryList) : real(q));
+    Object.defineProperty(navigator, 'canShare', { value: () => true });
+    Object.defineProperty(navigator, 'share', { value: async (d: ShareData) => { seen.push(`${d.files![0]!.name} ${d.files![0]!.type}`); } });
+  });
+  await page.goto('/guess');
+  for (const step of [300, 300, 200]) {
+    await set(page, step);
+    await page.locator('#g-lock').click();
+    await page.locator('#g-next').click();
+  }
+  await page.locator('#g-save').click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(['hum-three-guesses.png image/png']);
+  await ctx.close();
+});
