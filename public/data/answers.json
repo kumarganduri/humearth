@@ -98,6 +98,12 @@
       "keys": "near living live neighbour neighbor neighbours local town county planning permission proposed planned build building nearby next door house home"
     },
     {
+      "href": "/planned",
+      "q": "A data centre is planned near you: a sheet for its size",
+      "sub": "Type the MW: how many homes that is, what is known, and questions to ask at the meeting",
+      "keys": "planned proposed proposal coming meeting council hearing question questions ask resident residents objection sheet handout print town village size megawatts mw gw; questions to ask; what should i ask; what to ask at the meeting"
+    },
+    {
       "href": "/your-ai-year",
       "q": "Your year of AI: a calculator",
       "sub": "Your own electricity, CO₂ and water for a year, from how much you use AI",

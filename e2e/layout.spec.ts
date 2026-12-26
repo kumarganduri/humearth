@@ -62,7 +62,7 @@ test('How We Know on a phone: the two-line header scrolls away; on desktop it st
 
 // One hand set the whole site: curly apostrophes and CO₂ everywhere in Hum's own words. (Pages made of
 // sources' own quotes are left out: those stay as published.)
-for (const path of ['/', '/today', '/guess', '/read', '/earth', '/live', '/question', '/2030', '/daily', '/your-ai-year', '/convert', '/quiz', '/about']) {
+for (const path of ['/', '/today', '/guess', '/read', '/earth', '/live', '/question', '/2030', '/daily', '/your-ai-year', '/convert', '/planned', '/quiz', '/about']) {
   test(`${path} is typeset like the rest: no straight apostrophes, no plain CO2`, async ({ page }) => {
     await page.goto(path);
     const text = await page.evaluate(() => {
