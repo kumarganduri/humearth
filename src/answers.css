@@ -159,8 +159,10 @@ ul.plain { margin: 0; padding-left: 20px; }
 .corrections li { border-top: 1px solid var(--color-rule); padding: 14px 0; display: flex; flex-direction: column; gap: 6px; }
 .corrections li:last-child { border-bottom: 1px solid var(--color-rule); }
 .corrections .when { font-size: .875rem; color: var(--color-text-muted); }
-.corrected { font-size: .95rem; border-left: 3px solid var(--color-warning); padding: 4px 0 4px 14px; }
-.corrected .k { display: block; font-size: .8125rem; font-weight: 700; color: var(--color-text-muted); letter-spacing: .04em; }
+/* A correction: always there in a line, its story one tap away. */
+.corrected { font-size: .95rem; border-left: 3px solid var(--color-rule); padding-left: 14px; }
+.corrected summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--color-text-muted); }
+.corrected p { margin: 0 0 8px; }
 .foot-tools { flex-basis: 100%; }
 
 /* /for-teachers: a lesson that prints as a worksheet. The verdicts stay shut on paper unless the teacher opens them. */

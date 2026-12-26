@@ -239,3 +239,24 @@ test('front door: press and hold counts in homes until you let go; the keyboard 
   await btn.evaluate((b) => (b as HTMLButtonElement).click());
   await expect(btn).toHaveText('Hold it again');
 });
+
+test('front door on a laptop: the first results are in sight, and a question Hum doesn’t cover is told so', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.fill('#q', 'homework');
+  await expect(page.locator('#picks a').first()).toBeInViewport({ ratio: 1 });
+  await page.fill('#q', 'is chatgpt safe for kids');
+  await expect(page.locator('#q-note')).toContainText('Hum checks only AI’s electricity, water and CO₂, not other effects on people.');
+  await page.fill('#q', 'water');
+  await expect(page.locator('#q-note')).not.toContainText('other effects');
+});
+
+test('a correction is one line on the answer, with its story a tap away', async ({ page }) => {
+  await page.goto('/q/bottle-of-water');
+  const c = page.locator('details.corrected').first();
+  await expect(c.locator('summary')).toHaveText('Corrected 26 Dec 2026: what changed');
+  await expect(c.locator('p')).toBeHidden();
+  await c.locator('summary').click();
+  await expect(c.locator('p')).toContainText('The verdict was “No”');
+});

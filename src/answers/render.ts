@@ -228,7 +228,7 @@ export function correctionsSorted(src: AnswersSource): Correction[] {
 /** On an answer's own page: its corrections, newest first ('' when it has none). */
 export function correctionNote(slug: string, src: AnswersSource): string {
   const mine = correctionsSorted(src).filter((c) => c.slug === slug);
-  return mine.map((c) => `<p class="corrected"><span class="k">Corrected ${dateWords(c.date)}</span>${esc(c.text)} <a href="/corrections">All corrections</a></p>`).join('\n');
+  return mine.map((c) => `<details class="corrected"><summary>Corrected ${dateWords(c.date)}: what changed</summary><p>${esc(c.text)} <a href="/corrections">All corrections</a></p></details>`).join('\n');
 }
 
 /** When an answer was added and when its quotes were read on their pages: one day, or the first and the last. */

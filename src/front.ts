@@ -221,6 +221,8 @@ function startLookup() {
   input.addEventListener('focus', () => {
     if (matchMedia('(max-width: 760px)').matches) input.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
   });
+  // On a laptop the results can land below the fold too: once there are some, the box goes to the top.
+  const inSight = () => { if (list.getBoundingClientRect().top > innerHeight - 200) input.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' }); };
   // The address follows the search ("#q=water"), so a search can be sent as a link. It is after the #: never sent to a server.
   let linkTimer = 0;
   const keepLink = (v: string) => {
@@ -278,6 +280,7 @@ function startLookup() {
         $('q-all')?.addEventListener('click', () => { show(hits.length); list.querySelectorAll('a')[n]?.focus(); }); // the first new one, so the keyboard keeps its place
       };
       show(FOUND_SHOWN);
+      inSight();
       if (found.near) ask.offer(v); else ask.hide();
     } else {
       list.innerHTML = start.slice(0, FIND_SHOWN).map(findRow).join('');

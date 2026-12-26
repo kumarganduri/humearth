@@ -6759,7 +6759,7 @@
       "result": "Only by one 2024 estimate, for an older model",
       "plain": "Partly. One 2024 estimate did say so, for an older model. The researcher behind it now says not to use it for today’s ChatGPT. The newer estimate: one bottle for 40 to 75 questions.",
       "reveal": "The bottle comes from a 2024 estimate for GPT-4: 519 ml for a 100-word email. The same researcher now estimates roughly 7 to 12 ml for an average question.",
-      "answer": "It comes from one estimate, for an older model. In 2024 the Washington Post and researchers at the University of California, Riverside worked out that GPT-4 used 519 ml of water to write a 100-word email. Shaolei Ren, the researcher, now says that estimate “should not be used to describe general AI/ChatGPT or today’s optimized systems”. In December 2026 OpenAI published its own measurements. From its averages, Ren estimated roughly 7 to 12 ml a question, counting the water used at power plants. That is about 40 to 75 questions to a half-litre bottle. A typical question uses less: 0.002 ml at the data centre and 0.91 ml at the power plants, by OpenAI’s medians. Google gives 0.26 ml for a typical question, at the data centre only. Mistral gives 45 ml for an answer, but it also counts making the servers. An earlier study from the same Riverside group put one 500 ml bottle at 10 to 50 answers, for GPT-3.",
+      "answer": "It comes from one estimate, for an older model. In 2024 the Washington Post and researchers at the University of California, Riverside worked out that GPT-4 used 519 ml of water to write a 100-word email. Shaolei Ren, the researcher, now says that estimate “should not be used to describe general AI/ChatGPT or today’s optimized systems”. In December 2026 OpenAI published its own measurements. From its averages, Ren estimated roughly 7 to 12 ml a question, counting the water used at power plants. That is about 40 to 75 questions to a half-litre bottle.",
       "world": "Water is felt locally. In a recent year, US data centres used about 17 billion US gallons (about 64 billion litres) on site, and about 211 billion gallons (800 billion litres) more through the power plants that supplied them (Berkeley Lab estimates).",
       "you": true,
       "range": {
@@ -6775,7 +6775,8 @@
       "dontknow": [
         "Nobody outside the companies has measured it. The 7 to 12 ml is a researcher’s estimate from OpenAI’s own averages.",
         "OpenAI’s figure for water at power plants covers its US sites only.",
-        "Hum read the 2024 figure in Fortune, which credits the Washington Post. The Post’s own article didn’t open."
+        "Hum read the 2024 figure in Fortune, which credits the Washington Post. The Post’s own article didn’t open.",
+        "Which estimate is best: they count different things. OpenAI’s typical (median) question uses 0.002 ml at the data centre and 0.91 ml at the power plants. Google gives 0.26 ml, at the data centre only. Mistral gives 45 ml for an answer, but it also counts making the servers. An earlier Riverside study, on GPT-3, gave one 500 ml bottle for 10 to 50 answers."
       ],
       "next": {
         "deeper": "one-question",
@@ -7049,7 +7050,7 @@
         "what-if estimates"
       ],
       "result": "It depends where you live. In the eastern US, the grid’s monitor says they raised some prices",
-      "plain": "Partly. In part of the eastern US, estimates say data centres add about $9 to $11 a month to a home’s bill. For most places, nobody has published a figure.",
+      "plain": "Partly. On the grid that covers parts of Ohio, Virginia, Pennsylvania and other states, estimates say data centres add about $9 to $11 a month to a home’s bill. Most places have no figure.",
       "reveal": "In the PJM grid of the eastern US, the independent market monitor calls data-centre load growth the primary reason capacity prices jumped.",
       "answer": "It depends on where you live. The clearest evidence is from PJM, the grid for part of the eastern US. PJM holds auctions that pay power plants to be ready when demand is highest. Prices in those auctions jumped, and the grid’s independent monitor says the growth of data centres is the main reason. It estimates that data centres, existing and planned, added $7.3 billion to the 2026/2027 auction. In the first nine months of 2026, it says, they made up about 9% of the wholesale cost of power, the price paid before electricity is sold on to homes. For a home using the US average of 899 kWh a month, that is about $9 a month, if the cost passes straight through. In all, it said before December’s auction, data centres had added $29.4 billion to the cost of these auctions, some of it for years still to come. These are “what if” estimates, not measured bills. How much reaches your bill depends on your state and your electricity company.",
       "world": "Across US states from 2019 to 2025, Berkeley Lab found those with the highest demand growth generally saw average prices fall after inflation, and says data-centre load doesn’t appear to change that. In PJM, the market monitor’s estimates point to data centres pushing capacity costs up.",
@@ -7069,6 +7070,7 @@
       },
       "share": "PJM’s independent market monitor estimates data-centre load raised the eastern US grid’s 2026/2027 capacity auction revenue by $7.3 billion (82.1%). What reaches your bill depends on your utility and state.",
       "cites": [
+        "bd_pjm_states",
         "bills_imm_294",
         "bd_eia_899",
         "bd_fc_10",
@@ -10732,7 +10734,7 @@
       "reveal": "One user puts a task at about 150 Wh, or 8 phone charges. That is about 455 typical ChatGPT questions. It is that user’s own estimate, not a measurement.",
       "answer": "Far more than a chat question, but nobody has published a measurement. The best figures come from two people who looked at the records of their own work with Claude Code, a coding agent, and worked out the energy. Simon Couch, who works in software, puts a typical session at about 41 Wh. Zeke Hausfather, a climate scientist, puts it at about 600 Wh. That is about 2 to 32 phone charges. The gap is wide because they work in different ways and made different assumptions. Hausfather estimates about 150 Wh for each task typed in. That is as much as about 455 typical ChatGPT questions. An agent uses more because it works in many steps, and goes back over all its earlier work at each step. OpenAI’s own figure for an average question, 2.9 Wh, includes its coding tool, Codex. It gives no separate figure for Codex.",
       "world": "For a heavy user it adds up. Hausfather’s average day came to about 3 kWh, about 11% of what a US home uses in a day. A full year would be about 1.1 MWh, about a tenth of a US home’s electricity. Hausfather says people who work this way probably use AI far more than most.",
-      "you": true,
+      "you": false,
       "points": {
         "title": "Published estimates, worked out in different ways (not comparable)",
         "unit": "Wh",

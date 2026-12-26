@@ -175,6 +175,7 @@ export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string):
 <p class="lede">How much electricity, CO₂ and water does your own AI use add up to in a year? Set the sliders to match how you use it. Every figure is a range. The middle is for typical questions; the high end is OpenAI’s average, which long, hard jobs pull up.</p>
 <div class="presets js-only" role="group" aria-label="Start from">${preset(`About ${cmp.typicalPerDay} typical questions a day`, start, true)}${preset(`A heavy user: ${cmp.heavyPerDay} a day`, { questionsPerDay: cmp.heavyPerDay, picturesPerWeek: 0, videosPerWeek: 0 })}</div>
 <div class="ctrls">${ctrl('questionsPerDay')}${ctrl('picturesPerWeek')}${ctrl('videosPerWeek')}</div>
+<p class="muted">Do you use a coding agent? This leaves it out, and it can use far more than everything here: <a href="/q/coding-agents">what coding agents use</a>.</p>
 <noscript><p class="muted">With scripts off this shows about ${cmp.typicalPerDay} typical questions a day: OpenAI’s paper counts about ${formatNumber(Math.round(cmp.typicalPerWeek))} messages a week for each user.</p></noscript>
 <section class="y-card" id="y-card" aria-label="Your year">${yearCardHtml(y, cmp)}</section>
 <p class="sr-only" id="y-live" role="status"></p>

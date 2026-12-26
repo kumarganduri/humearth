@@ -86,7 +86,7 @@ describe('the page', () => {
     for (const place of ['Fairfax County, Virginia', 'Chandler, Arizona']) expect(get('data-centre-noise').answer).toContain(place);
   });
   it('every number on it comes from the data or the converter', () => {
-    const allowed = [...KNOWN.map((s) => `${get(s).q} ${get(s).plain}`), get('big-data-centre').q, text(sizeCardHtml(START_SIZE, rungs)), storyText(START_SIZE, rungs), ...SIZE_EXAMPLES.map(amountText)].join(' ');
+    const allowed = [...[...KNOWN, 'loudoun'].map((s) => `${get(s).q} ${get(s).plain}`), get('big-data-centre').q, text(sizeCardHtml(START_SIZE, rungs)), storyText(START_SIZE, rungs), ...SIZE_EXAMPLES.map(amountText)].join(' ');
     const nums = (s: string) => s.match(/\d[\d,]*(?:\.\d+)?/g) ?? [];
     const known = new Set(nums(allowed));
     expect(nums(text(html).replace(/^.*?<main/s, '')).filter((n) => !known.has(n.replace(/,$/, '')) && !known.has(n))).toEqual([]);

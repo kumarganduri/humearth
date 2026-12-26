@@ -1,5 +1,5 @@
 {
-  "contentHash": "899c5bd51f5fd7fa",
+  "contentHash": "ae1b242d6a27bfd0",
   "builtAt": "2026-12-26",
   "launch": "2026-10-18",
   "deck": [
@@ -2479,7 +2479,7 @@
       "result": "About 2 to 32 phone charges a session, by two users’ estimates",
       "reveal": "One user puts a task at about 150 Wh, or 8 phone charges. That is about 455 typical ChatGPT questions. It is that user’s own estimate, not a measurement.",
       "world": "For a heavy user it adds up. Hausfather’s average day came to about 3 kWh, about 11% of what a US home uses in a day. A full year would be about 1.1 MWh, about a tenth of a US home’s electricity. Hausfather says people who work this way probably use AI far more than most.",
-      "you": true,
+      "you": false,
       "share": "How much electricity does an AI coding agent use? About 2 to 32 phone charges a session, by two users’ own estimates (41 and 600 Wh). No company has published a measurement.",
       "points": {
         "title": "Published estimates, worked out in different ways (not comparable)",

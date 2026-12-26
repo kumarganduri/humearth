@@ -405,7 +405,7 @@ export function homeBody(src: AnswersSource): string {
     </div>
   </div>
   <div class="fd-globe" id="globe" data-wh="${all.wh}"><div class="globe-ctrls" hidden><button type="button" class="icon-btn" id="globe-spin" aria-label="Stop turning"></button></div></div>
-  <p class="fd-legend" aria-hidden="true"><span><i class="sw-dc"></i>Countries that use less</span><span><i class="sw-hub"></i>The biggest hubs</span></p>
+  <p class="fd-legend" aria-hidden="true"><span><i class="sw-dc"></i>Countries that use less than data centres</span><span><i class="sw-hub"></i>The biggest hubs</span></p>
   <div class="counter js-only" id="counter" data-wh-year="${all.wh}">
     <p class="k">Since you opened this page, the world’s data centres have used</p>
     <p class="v num"><span id="ctr" class="derived">0</span> <small>kWh</small></p>

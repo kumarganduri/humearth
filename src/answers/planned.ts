@@ -126,8 +126,9 @@ export function plannedBody(src: AnswersSource): string {
 <p>From data centres already running or being built. Yours may be different.</p>
 <dl class="gloss brief">
 ${KNOWN.map(get).map((x) => `<div><dt><a href="${answerUrl(x.slug)}">${esc(x.q)}</a></dt><dd><p>${esc(x.plain)}</p></dd></div>`).join('\n')}
+<div><dt><a href="${answerUrl('loudoun')}">How much tax could it pay?</a></dt><dd><p>It depends on local rules and on the deal. One example, from a county with about half of Virginia’s data-centre industry: ${esc(get('loudoun').plain)}</p></dd></div>
 </dl>
-<div class="pl-places"><h3>Is it in one of these places?</h3>
+<div class="pl-places no-print"><h3>Is it in one of these places?</h3>
 <p class="jump">${PLACES.map(([slug, name]) => `<a href="${answerUrl(get(slug).slug)}">${esc(name)}</a>`).join('')}</p></div>
 
 <h2>What the size can’t tell you</h2>
@@ -145,7 +146,7 @@ ${KNOWN.map(get).map((x) => `<div><dt><a href="${answerUrl(x.slug)}">${esc(x.q)}
 <div class="pl-do js-only"><button type="button" class="btn solid" id="pl-copy">Copy for my story</button><div class="share" id="pl-share" data-share-text="${esc(sheetShare(a, data.rungs))}" data-share-url="${esc(sizeUrl(a))}"><button type="button" class="btn">Share</button> <span class="share-done muted" aria-live="polite"></span></div><button type="button" class="btn" id="pl-print">Print this sheet</button><span class="muted" id="pl-done" aria-live="polite"></span></div>
 <p class="muted no-print">A shared link carries the number after a #, the part of a link browsers never send to a server.</p></section>
 <p class="src no-print">More: <a href="/near-a-data-centre">Living near a data centre</a>, <a href="/convert">any other number</a>, <a href="/press">for journalists</a>.</p>
-<p class="pl-paper">This sheet, with links: <b id="pl-url">${esc(sizeUrl(a))}</b>. Every answer’s sources are on its page, and the places above have pages of their own: humearth.org/topics. Hum is independent, and no company funds it.</p>
+<p class="pl-paper">This sheet, with links: <b id="pl-url">${esc(sizeUrl(a))}</b>. Every answer’s sources are on its page, and single places have pages of their own: humearth.org/topics. Hum is independent, and no company funds it.</p>
 <script type="application/json" id="planned-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 ${homesData(src)}
 </article>`;

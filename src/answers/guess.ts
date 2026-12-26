@@ -170,7 +170,8 @@ export function endHtml(rounds: Round[], guesses: number[], friend?: number[] | 
 <p class="g-moral">Your own question is tiny. All the world’s data centres together are a country, and growing. Both are true.</p>
 ${dotLine(rounds[0]!.truth, rounds[1]!.truth)}
 <div class="share" data-share-text="${esc(guessShare(rounds, guesses))}" data-share-url="${SITE}${GUESS_PATH}${guessHash(rounds, guesses)}"><button type="button" class="btn solid">Challenge a friend</button><button type="button" class="btn" id="g-save">Save as a picture</button><span class="share-done" aria-live="polite"></span></div>
-<p class="more-links"><a href="/">Look up something you’ve heard</a><a href="/quiz">Test yourself on ten more</a><button type="button" class="linkish" id="g-again">Guess again</button></p>`;
+<p class="g-next-fun"><a class="btn" href="/earth">Watch data centres pass whole countries</a></p>
+<p class="more-links"><a href="/quiz">Test yourself on ten more</a><a href="/">Look up something you’ve heard</a><button type="button" class="linkish" id="g-again">Guess again</button></p>`;
 }
 
 /** The three guesses as slider steps, after the #, so a friend sees how they compare: "/guess#vs=390.260.200". Never sent to a server. */

@@ -110,10 +110,14 @@ export function find<T extends Findable>(q: string, items: T[], languages: reado
   return { hits: ownFirst(hits, instead ?? q, languages), instead, near };
 }
 
+/** Questions about AI that are not about electricity, water or CO₂: the results still show, but the line says what they cover. */
+const NOT_OURS = /\b(?:safe|safety|cheat\w*|addict\w*|plagiar\w*|privacy|mental|lonel\w*|brain|learning|intelligen\w*|(?:good|bad|harmful|dangerous) for (?:my |our |your |the )?(?:kids?|child(?:ren)?|teen\w*|students?|pupils?|you|me|people|health))\b/i;
+
 /** The line above the results. The count is of everything found, and it says so when only some are shown. */
 export function foundNote(q: string, f: Found<Findable>, shown: number): string {
   if (f.near) return `Nothing exactly on “${q}”. The closest Hum has:`;
   const n = f.hits.length, what = f.hits.every((h) => h.slug) ? 'answer' : 'result';
   const count = shown < n ? `Showing ${shown} of ${n} ${what}s` : `${n} ${n === 1 ? what : `${what}s`}`;
-  return `${f.instead ? `Nothing for “${q}”. ` : ''}${count} for “${f.instead ?? q}”.`;
+  const scope = NOT_OURS.test(q) ? 'Hum checks only AI’s electricity, water and CO₂, not other effects on people. ' : '';
+  return `${scope}${f.instead ? `Nothing for “${q}”. ` : ''}${count} for “${f.instead ?? q}”.`;
 }
