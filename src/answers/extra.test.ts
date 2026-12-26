@@ -229,7 +229,7 @@ describe('searching the way people type', () => {
     for (const [q, slug] of Object.entries(wanted)) expect(top(q), q).toBe(slug);
     for (const q of ['blackouts', 'will the grid fail', 'power outage', 'power cuts', 'rolling blackouts']) expect(top(q), q).toBe('blackouts');
     expect(matches('power bill', all).slice(0, 3).map((m) => m.slug)).not.toContain('blackouts');
-    for (const q of ['property values', 'vegan burger', 'run ai locally']) { expect(matches(q, all), q).toEqual([]); expect(withoutSlips(q, all), q).toBeNull(); }
+    for (const q of ['banana bread', 'vegan burger', 'run ai locally']) { expect(matches(q, all), q).toEqual([]); expect(withoutSlips(q, all), q).toBeNull(); }
   });
   it('puts a typing slip right only when nothing was found, and says what it looked for', () => {
     const fixed: Record<string, string> = { electrcity: 'electricity', enviroment: 'environment', chatgbt: 'chatgpt', 'teh water': 'the water', irland: 'ireland', nucler: 'nuclear' };
@@ -263,7 +263,7 @@ describe('natural questions, from a first-time visitor who found nothing', () =>
   it('a near miss gets the closest Hum has; something else entirely gets nothing', () => {
     expect(matches('tap water in reykjavik saunas', items)).toEqual([]);
     expect(closest('tap water in reykjavik saunas', items).map((m) => m.slug)).toContain('drinking-water');
-    for (const q of ['vegan burger', 'iceland', 'property values']) expect(closest(q, items), q).toEqual([]);
+    for (const q of ['vegan burger', 'iceland', 'banana bread']) expect(closest(q, items), q).toEqual([]);
   });
 });
 

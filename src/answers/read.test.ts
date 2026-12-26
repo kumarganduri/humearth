@@ -158,3 +158,18 @@ describe('reading a story: on the page', () => {
     expect(code).not.toMatch(/fetch\(|sendBeacon|localStorage|sessionStorage|XMLHttpRequest|history\.|location\.(hash|href|search)\s*=/);
   });
 });
+
+describe('air pollution and home values', () => {
+  const about = 'A data centre is planned on the edge of town. ';
+  const found = (s: string) => read(about + s, d).paragraphs.flatMap((p) => p.notes).filter((n) => n.kind === 'claim').map((n) => n.slug);
+  it('knows the claims as people say them', () => {
+    for (const s of ['Pollution from data centres is killing people.', 'Critics say the pollution will cause asthma and early deaths.', 'Doctors warned that smog from the site could harm children’s health.']) expect(found(s), s).toContain('air-pollution');
+    for (const s of ['Neighbours fear it will lower their property values.', 'House prices nearby could fall, one agent said.', 'It will hurt the value of our homes.']) expect(found(s), s).toContain('home-values');
+  });
+  it('stays quiet about other pollution, other deaths and other houses', () => {
+    for (const s of ['Noise pollution keeps residents awake and harms their health.', 'Water pollution in the river killed fish last year.', 'Two people died in a crash on the road beside the site.', 'The council will build 200 new homes next door.', 'House hunters have been busy this spring.', 'The company values its neighbours.', 'The mayor lives in a house near the site.']) {
+      expect(found(s), s).not.toContain('air-pollution');
+      expect(found(s), s).not.toContain('home-values');
+    }
+  });
+});

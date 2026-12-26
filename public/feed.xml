@@ -5,8 +5,40 @@
   <id>https://humearth.org/</id>
   <link rel="self" type="application/atom+xml" href="https://humearth.org/feed.xml" />
   <link rel="alternate" type="text/html" href="https://humearth.org/new" />
-  <updated>2026-12-25T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
   <author><name>Hum</name><uri>https://humearth.org/about</uri></author>
+  <entry>
+    <title>Does air pollution from data centres kill people?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/air-pollution" />
+    <id>https://humearth.org/q/air-pollution</id>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Yes, by the best estimates: about 650 early deaths in the US in 2023, nearly two a day. Most of the pollution comes from the power plants that supply them, often far away.</summary>
+  </entry>
+  <entry>
+    <title>How much electricity does an AI coding agent use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/coding-agents" />
+    <id>https://humearth.org/q/coding-agents</id>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Far more than a chat question: about 2 to 32 phone charges for one session. That comes from two people who checked their own logs. No company has published its own figure.</summary>
+  </entry>
+  <entry>
+    <title>Will a data centre nearby lower my home’s value?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/home-values" />
+    <id>https://humearth.org/q/home-values</id>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Partly. One US study found homes within a mile of a big new data centre lost about $7 in every $100 of value. Others found no loss, or even higher prices nearby.</summary>
+  </entry>
+  <entry>
+    <title>How often do data centres run their diesel generators, and does it matter?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/backup-generators" />
+    <id>https://humearth.org/q/backup-generators</id>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Rarely. In Virginia, tests add up to about 3 to 10 hours a year for each generator, less than half a day. A long power cut would be different, and few places measure the air next door.</summary>
+  </entry>
   <entry>
     <title>Will data centres cause blackouts?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/blackouts" />
@@ -374,37 +406,5 @@
     <published>2026-10-25T00:00:00Z</published>
     <updated>2026-10-25T00:00:00Z</updated>
     <summary>Probably people using it, but little is published. At Google, before chatbots took off, about three fifths of the energy for AI went on use and two fifths on training.</summary>
-  </entry>
-  <entry>
-    <title>How much electricity does one ChatGPT question use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/one-question" />
-    <id>https://humearth.org/q/one-question</id>
-    <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>About 2% of a phone charge for a typical question. The average is about 9 times as much, because a small number of long, hard jobs use far more.</summary>
-  </entry>
-  <entry>
-    <title>Does asking ChatGPT use 10 times more energy than a Google search?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/google-search" />
-    <id>https://humearth.org/q/google-search</id>
-    <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Partly. A typical question uses about as much as a Google search did in 2009. OpenAI’s average, pulled up by long, hard jobs, is about 10 times that. Google has published no newer search figure.</summary>
-  </entry>
-  <entry>
-    <title>Does ChatGPT use a bottle of water for every email it writes?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/bottle-of-water" />
-    <id>https://humearth.org/q/bottle-of-water</id>
-    <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Partly. One 2024 estimate did say so, for an older model. The researcher behind it now says not to use it for today’s ChatGPT. The newer estimate: one bottle for 40 to 75 questions.</summary>
-  </entry>
-  <entry>
-    <title>Is asking ChatGPT worse than streaming Netflix?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/netflix" />
-    <id>https://humearth.org/q/netflix</id>
-    <published>2026-10-18T00:00:00Z</published>
-    <updated>2026-10-18T00:00:00Z</updated>
-    <summary>No. One hour of Netflix used about as much electricity as 230 typical ChatGPT questions, or 27 at OpenAI’s average. So one question uses far less.</summary>
   </entry>
 </feed>

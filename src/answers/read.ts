@@ -69,6 +69,8 @@ export const RULES: [slug: string, ...all: RegExp[]][] = [
   ['world-share', DC, WORLD_SHARE, NOT_ANOTHERS_SHARE],
   ['nuclear-restarts', /three mile island|crane clean energy|\bnuclear\b/i, /restart|reopen|reviv|bring(?:ing)? back/i],
   ['coal-kept-open', /\bcoal\b/i, EITHER, /open|delay|retire|clos|extend|keep|kept|shut/i],
+  ['air-pollution', DC, /^(?!.*\b(?:water|rivers?|noise|light)\b).*(?:pollut|\bsmog\b|\bfumes\b|particulate|\bair quality\b)/is, /\b(?:kill\w*|deaths?|die|dies|died|dying|deadly|premature\w*|asthma|lungs?|cancer|sick\w*|health)\b/i],
+  ['home-values', DC, /\b(?:home|house|housing|property|real estate)(?:['’]?s)? (?:values?|prices?)\b|\bvalue of (?:[\w’']+ ){0,3}(?:homes?|houses?|propert(?:y|ies))\b/i, /\b(?:lower|drop|fall|fell|hurt|harm|reduc|declin|decreas|los(?:e|t|s|ing)|rais|ris(?:e|ing)|increas|plung|sink|tank|affect|impact|wip)\w*/i],
   ['new-gas-plants', /\b(?:natural gas|gas[ -]fired|gas (?:power )?(?:plants?|turbines?))\b/i, EITHER],
   ['blackouts', EITHER, /\b(?:blackouts?|brownouts?|power (?:cuts?|outages?)|outages|load[ -]shed\w*|grid (?:failures?|collapse))\b/i],
   ['bills', EITHER, /\b(?:(?:electric(?:ity)?|power|energy|utility|household) (?:bills?|rates?|prices?|costs?)|ratepayers?)\b/i, /rais|ris|high|increas|push|driv|surg|soar|jump|pay|climb|up\b/i],

@@ -70,7 +70,7 @@ A plainer second choice: "Show HN: Hum – Sourced answers to claims about AI's 
 >
 > **[once the question box is on]** If you search for something Hum hasn't checked, you can send the question. Hum keeps only the text and the day, for 90 days.
 >
-> There are 57 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth. The answers and all the quotes are also there as CSV files (https://humearth.org/open-data), and mistakes Hum has fixed are listed at https://humearth.org/corrections.
+> There are 61 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth. The answers and all the quotes are also there as CSV files (https://humearth.org/open-data), and mistakes Hum has fixed are listed at https://humearth.org/corrections.
 >
 > **[optional]** I built it with heavy use of an AI coding assistant, which is part of why I wanted the numbers checked by the build and not by trust.
 >

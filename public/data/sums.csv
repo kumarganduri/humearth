@@ -1,4 +1,16 @@
 id,sum,arithmetic,result,assumptions,used_in
+ap_day,650 deaths a year ÷ 365 days ≈ 1.8 a day,650/365,1.78,,https://humearth.org/q/air-pollution
+ca_low,41 Wh ÷ 19 Wh ≈ 2 phone charges,41/19,2.158,,https://humearth.org/q/coding-agents
+ca_high,600 Wh ÷ 19 Wh ≈ 32 phone charges,600/19,31.58,,https://humearth.org/q/coding-agents
+ca_task,150 Wh ÷ 19 Wh ≈ 8 phone charges,150/19,7.895,,https://humearth.org/q/coding-agents
+ca_q,150 Wh ÷ 0.33 Wh ≈ 455 typical ChatGPT questions,150/0.33,454.5,,https://humearth.org/q/coding-agents
+ca_day_home,3.0 kWh ÷ 28 kWh a day for a US home ≈ 11%,3.0*1000/28000*100,10.71,,https://humearth.org/q/coding-agents
+hv_100,7.2% of $100 ≈ $7,7.2/100*100,7.2,,https://humearth.org/q/home-values
+hv_km,1 mile × 1.609 ≈ 1.6 km,1*1.609,1.609,,https://humearth.org/q/home-values
+bg_low,12 monthly tests × 10 minutes ÷ 60 + 1 yearly test of 1 hour = 3 hours a year,12*10/60+1,3,,https://humearth.org/q/backup-generators
+bg_high,12 monthly tests × 30 minutes ÷ 60 + 1 yearly test of 4 hours = 10 hours a year,12*30/60+4,10,,https://humearth.org/q/backup-generators
+bg_ca,"1,877 engine-hours ÷ 288 engines ≈ 6.5 hours each",1877/288,6.517,,https://humearth.org/q/backup-generators
+bg_5pct,5% of the hours in a year (365 × 24) ≈ 438 hours,5/100*365*24,438,,https://humearth.org/q/backup-generators
 work_mean_homes,"14,500 kWh ÷ 10,500 kWh ≈ 1.4 average US homes",14500/10500,1.381,,https://humearth.org/q/ai-at-work
 work_mean,"5,000,000 questions × 2.9 Wh = 14,500 kWh a year, at OpenAI’s average",5000000*2.9/1000,14500,,https://humearth.org/q/ai-at-work
 stop_mean_km,1.8 kg ÷ 400 g a mile × 1.609 km a mile ≈ 7 km,1.833*1000/400*1.609,7.373,,https://humearth.org/q/should-i-stop
@@ -7,7 +19,7 @@ user_kwh_mean,"26 × 52 weeks × 2.9 Wh ≈ 3.9 kWh a year, at OpenAI’s averag
 q_per_charge_mid,19 Wh ÷ 0.33 Wh ≈ 58 typical questions per charge,19/0.33,57.58,,https://humearth.org/q/one-question
 q_mean_x,2.9 Wh ÷ 0.33 Wh ≈ 9: the average is about 9 times the typical question,2.9/0.33,8.788,,https://humearth.org/q/one-question
 llama_wh,"6,706 J ÷ 3,600 ≈ 1.86 Wh",6706/3600,1.86,,https://humearth.org/q/one-question https://humearth.org/q/google-search
-phone_wh,0.019 kWh = 19 Wh,0.019*1000,19,,https://humearth.org/q/one-question https://humearth.org/q/pictures-and-video https://humearth.org/q/delete-emails https://humearth.org/q/homework https://humearth.org/q/what-can-i-do
+phone_wh,0.019 kWh = 19 Wh,0.019*1000,19,,https://humearth.org/q/one-question https://humearth.org/q/pictures-and-video https://humearth.org/q/delete-emails https://humearth.org/q/homework https://humearth.org/q/what-can-i-do https://humearth.org/q/coding-agents
 q_share_phone,"0.33 Wh ÷ 19 Wh ≈ 0.017, about 2% of a phone charge",0.33/19,0.01737,,https://humearth.org/q/one-question
 q_per_charge_low,"19 Wh ÷ 2.9 Wh ≈ 7 questions per charge, at OpenAI’s average",19/2.9,6.552,,https://humearth.org/q/one-question
 long_x_low,2.5 Wh ÷ 0.33 Wh ≈ 8,2.5/0.33,7.576,,https://humearth.org/q/one-question
@@ -36,7 +48,7 @@ ai_total_high,"485 TWh × 38% ≈ 184 TWh (the US high share, used for the world
 ai_world_low,1.5% × 26.5% ≈ 0.4% of the world’s electricity (2024),1.5*26.5/100,0.3975,,https://humearth.org/q/ai-total
 ai_world_high,1.5% × 38% ≈ 0.6% of the world’s electricity (2024),1.5*38/100,0.57,,https://humearth.org/q/ai-total
 kettle_wh,"1,000 g × (100 − 15) °C × 4.184 J ÷ 3,600 ≈ 99 Wh to heat a litre of water from 15 °C to boiling",1000*(100-15)*4.184/3600,98.8,"tap water starts at about 15 °C; a litre of water weighs about 1,000 g",https://humearth.org/q/pictures-and-video https://humearth.org/q/homework
-home_day_wh,"28,000 Wh = 28 kWh",28000,28000,,
+home_day_wh,"28,000 Wh = 28 kWh",28000,28000,,https://humearth.org/q/coding-agents
 home_year_wh,"10,500 kWh = 10.5 MWh",10500*1000,10500000,,
 ai_rung_wh,485 TWh × 32% ≈ 156 TWh (the middle of 26.5 to 38%),485*1e12*32.25/100,156400000000000,,
 dc_wh,485 TWh = 485 million million Wh,485*1e12,485000000000000,,

@@ -81,8 +81,8 @@ describe('the page', () => {
   it('says what is known in the answers’ own plain words, each with its link', () => {
     for (const slug of KNOWN) { expect(text(html), slug).toContain(get(slug).plain); expect(html).toContain(`href="/q/${slug}"`); }
     for (const [slug] of PLACES) { expect(get(slug), slug).toBeTruthy(); expect(html).toContain(`href="/q/${slug}"`); }
-    // What it says about backup generators is in the noise answer, not on this page's word.
-    expect(get('data-centre-noise').answer).toContain('Both set daytime hours for routine tests of backup generators');
+    // Backup generators have an answer of their own since 2026-12-26.
+    expect(html).toContain('href="/q/backup-generators"');
     for (const place of ['Fairfax County, Virginia', 'Chandler, Arizona']) expect(get('data-centre-noise').answer).toContain(place);
   });
   it('every number on it comes from the data or the converter', () => {

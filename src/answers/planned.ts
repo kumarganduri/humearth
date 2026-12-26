@@ -19,9 +19,7 @@ export const SIZE_EXAMPLES: Amount[] = [{ n: 100, u: 'MW' }, START_SIZE, { n: 1,
 export const SIZE_UNITS: Unit[] = ['MW', 'GW'];
 
 /** What neighbours ask, each from an answer Hum already has. */
-export const KNOWN = ['jobs', 'drinking-water', 'data-centre-noise', 'bills', 'new-gas-plants', 'heat-reuse'];
-/** The answer that says what Hum has on backup generators: there is no answer of their own yet. */
-const GENERATORS = 'data-centre-noise';
+export const KNOWN = ['jobs', 'drinking-water', 'data-centre-noise', 'bills', 'home-values', 'backup-generators', 'air-pollution', 'new-gas-plants'];
 /** Places with an answer of their own, under a name short enough for a row of links. */
 export const PLACES: [slug: string, name: string][] = [
   ['loudoun', 'Loudoun County'], ['virginia', 'Virginia'], ['texas', 'Texas'], ['oregon', 'Oregon'], ['georgia-bills', 'Georgia: bills'], ['phoenix-water', 'Phoenix: water'],
@@ -124,7 +122,6 @@ export function plannedBody(src: AnswersSource): string {
 <p>From data centres already running or being built. Yours may be different.</p>
 <dl class="gloss brief">
 ${KNOWN.map(get).map((x) => `<div><dt><a href="${answerUrl(x.slug)}">${esc(x.q)}</a></dt><dd><p>${esc(x.plain)}</p></dd></div>`).join('\n')}
-<div><dt><b>What about backup generators?</b></dt><dd><p>Hum has no full answer on these yet. In Fairfax County, Virginia, and Chandler, Arizona, routine tests must be in the daytime. <a href="${answerUrl(GENERATORS)}">Where that comes from</a>.</p></dd></div>
 </dl>
 <div class="pl-places"><h3>Is it in one of these places?</h3>
 <p class="jump">${PLACES.map(([slug, name]) => `<a href="${answerUrl(get(slug).slug)}">${esc(name)}</a>`).join('')}</p></div>

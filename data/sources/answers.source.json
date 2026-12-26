@@ -145,7 +145,11 @@
     "homework",
     "what-can-i-do",
     "ai-total",
-    "blackouts"
+    "blackouts",
+    "coding-agents",
+    "backup-generators",
+    "home-values",
+    "air-pollution"
   ],
   "today": [
     "one-question",
@@ -174,7 +178,9 @@
     "how-many-data-centres",
     "ai-at-work",
     "homework",
-    "what-can-i-do"
+    "what-can-i-do",
+    "coding-agents",
+    "backup-generators"
   ],
   "homes": [
     {
@@ -278,6 +284,510 @@
     }
   ],
   "sources": {
+    "ap_650": {
+      "publisher": "Chen and others (MIT, UC Irvine, Yale), Environmental Research Letters, 19 November 2026 (peer-reviewed; a computer-model study of all US data centres in 2023)",
+      "quote": "Using 2023 as an empirically grounded baseline, we estimate 650 (95% CI: 559–740) attributable premature deaths annually. Although data centers account for 3.8% of US electricity generation, these deaths represent 5.3% of total power-sector air pollution mortality.",
+      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ap_fossil": {
+      "publisher": "Chen and others (MIT, UC Irvine, Yale), Environmental Research Letters, 19 November 2026 (peer-reviewed; a computer-model study of all US data centres in 2023)",
+      "quote": "electricity generation attributable to data center demand is largely supplied by fossil fuel units across multiple regions",
+      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ap_far": {
+      "publisher": "Chen and others (MIT, UC Irvine, Yale), Environmental Research Letters, 19 November 2026 (peer-reviewed; a computer-model study of all US data centres in 2023)",
+      "quote": "Mortality burdens are concentrated in densely populated regions of the Northeast, Mid-Atlantic, and Midwest, extending well beyond regions of high data center concentration due to atmospheric transport and electricity transmission.",
+      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ap_grid": {
+      "publisher": "Chen and others (MIT, UC Irvine, Yale), Environmental Research Letters, 19 November 2026 (peer-reviewed; a computer-model study of all US data centres in 2023)",
+      "quote": "Our estimates reflect grid-mediated emissions associated with continuous data center electricity demand and do not include on-site backup generator operation.",
+      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ap_under": {
+      "publisher": "Chen and others (MIT, UC Irvine, Yale), Environmental Research Letters, 19 November 2026 (peer-reviewed; a computer-model study of all US data centres in 2023)",
+      "quote": "Our findings therefore likely underestimate near-facility air quality and health impacts surrounding large data centers",
+      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ap_range": {
+      "publisher": "Chen and others (MIT, UC Irvine, Yale), Environmental Research Letters, 19 November 2026 (peer-reviewed; a computer-model study of all US data centres in 2023)",
+      "quote": "Reported uncertainty ranges are derived from CRF uncertainty and do not include uncertainties associated with emissions or air quality modeling.",
+      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ap_ucr_433": {
+      "publisher": "Han and others (UC Riverside, Caltech, RIT), Health-Informed Computing, version 4, 2026 (accepted by Communications of the ACM; a computer-model study of all US data centres), Table 1, deaths in 2023 (middle, low, high)",
+      "quote": "Total 433 (320, 546)",
+      "url": "https://arxiv.org/pdf/2412.06288v4",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ap_ucr_2028": {
+      "publisher": "Han and others (UC Riverside, Caltech, RIT), Health-Informed Computing, version 4, 2026 (accepted by Communications of the ACM; a computer-model study of all US data centres), if data centres grow fast (its high-growth case)",
+      "quote": "approximately 600,000 asthma symptom cases and 1,300 deaths in 2028",
+      "url": "https://arxiv.org/pdf/2412.06288v4",
+      "retrieved": "2026-12-26",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "ap_ucr_va": {
+      "publisher": "Han and others (UC Riverside, Caltech, RIT), Health-Informed Computing, version 4, 2026 (accepted by Communications of the ACM; a computer-model study of all US data centres), backup generators in Virginia",
+      "quote": "Assuming that the actual emissions are 10% of the permitted level (as of December, 2024) as a reference case, our estimates show that the backup generators could contribute to approximately 14,000 asthma symptom cases and 13–19 deaths each year",
+      "url": "https://arxiv.org/pdf/2412.06288v4",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ap_mem_1pct": {
+      "publisher": "University of Memphis public-health researchers, writing in The Conversation, republished by Space.com, 5 October 2025",
+      "quote": "The modeling estimated that fine particulate matter would increase about 1%",
+      "url": "https://www.space.com/astronomy/earth/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ap_mem_sat": {
+      "publisher": "University of Memphis public-health researchers, writing in The Conversation, republished by Space.com, 5 October 2025",
+      "quote": "we compared satellite measurements from before and after Sept. 1, 2024. The comparison showed no significant changes.",
+      "url": "https://www.space.com/astronomy/earth/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood",
+      "retrieved": "2026-12-26",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ap_mem_nomonitor": {
+      "publisher": "University of Memphis public-health researchers, writing in The Conversation, republished by Space.com, 5 October 2025",
+      "quote": "There were, and still are, no permanent air-quality monitors operating in the neighborhoods of southwest Memphis that are closest to the xAI data center.",
+      "url": "https://www.space.com/astronomy/earth/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ap_mem_company": {
+      "publisher": "University of Memphis public-health researchers, writing in The Conversation, republished by Space.com, 5 October 2025",
+      "quote": "Using company-provided technical details about the turbines and information about how many were running at any one time, we examined how emissions move through the air in the local area.",
+      "url": "https://www.space.com/astronomy/earth/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ap_nbc_turbines": {
+      "publisher": "NBC News, 17 June 2025",
+      "quote": "The turbines emit nitrogen oxides, a key contributor to smog, and formaldehyde, among other pollutants, according to their manufacturer.",
+      "url": "https://www.nbcnews.com/news/us-news/naacp-musk-xai-supercomputer-colossus-memphis-tennessee-rcna213490",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ap_selc_30m": {
+      "publisher": "WSMV (WMC), 16 February 2026, reporting a study by the Southern Environmental Law Center, which opposes xAI’s turbines",
+      "quote": "The report also found that the proposed turbines could cause over $30 million yearly health damages due to air pollution, including premature deaths, worsening asthma, heart attacks, hospital visits, and missed school days.",
+      "url": "https://www.wsmv.com/2026/02/16/xai-gas-plants-raises-potential-health-concerns-mid-south-study-shows/",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ap_selc_41": {
+      "publisher": "WSMV (WMC), 16 February 2026, reporting a study by the Southern Environmental Law Center, which opposes xAI’s turbines",
+      "quote": "It is also seeking approval to build a future gas plant with 41 permanent turbines.",
+      "url": "https://www.wsmv.com/2026/02/16/xai-gas-plants-raises-potential-health-concerns-mid-south-study-shows/",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ca_h_prompt": {
+      "publisher": "Zeke Hausfather, climate scientist, The Climate Brink, 5 August 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "That works out to around 150 Wh per prompt (60 to 290 Wh), which is roughly 600 times (250 to 1,200) the energy of a median chat prompt.",
+      "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ca_h_session": {
+      "publisher": "Zeke Hausfather, climate scientist, The Climate Brink, 5 August 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "My median session is ~600 Wh, involving a hundred-plus calls and around ten million tokens including numerous subagents for large data analyses projects.",
+      "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ca_h_day": {
+      "publisher": "Zeke Hausfather, climate scientist, The Climate Brink, 5 August 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "My average day of Claude Code (3.0 kWh, range 1.2 to 5.9 kWh) uses more electricity than running two refrigerators.",
+      "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ca_h_year": {
+      "publisher": "Zeke Hausfather, climate scientist, The Climate Brink, 5 August 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "a full year of my agentic Claude Code use would consume roughly 1.1 MWh of data center electricity (0.4 to 2.2 MWh), which is about a tenth of what an average US household uses",
+      "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ca_h_range": {
+      "publisher": "Zeke Hausfather, climate scientist, The Climate Brink, 5 August 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "Every one of these methodologies gives an answer between roughly 70 and 330 kilowatt-hours over 8 weeks.",
+      "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ca_h_reread": {
+      "publisher": "Zeke Hausfather, climate scientist, The Climate Brink, 5 August 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "Every time an agent takes a step (e.g. runs a command, reads a file, or calls a tool), the model re-processes its entire accumulated context.",
+      "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ca_h_tail": {
+      "publisher": "Zeke Hausfather, climate scientist, The Climate Brink, 5 August 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "Software engineers, researchers, and data analysts (e.g. folks like me) probably lie pretty far down the tail of the usage distribution.",
+      "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ca_h_anthropic": {
+      "publisher": "Zeke Hausfather, climate scientist, The Climate Brink, 5 August 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "Anthropic has published no per-prompt or per-token figures",
+      "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ca_c_41": {
+      "publisher": "Simon P. Couch, who works in software, blog post, 20 January 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "My estimate is that my median Claude Code session consumes 41 Wh, 138x more than the “typical query.”",
+      "url": "https://simonpcouch.com/blog/2026-01-20-cc-impact/",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ca_c_napkin": {
+      "publisher": "Simon P. Couch, who works in software, blog post, 20 January 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "please do understand this is still just Sunday afternoon napkin math from Some Guy",
+      "url": "https://simonpcouch.com/blog/2026-01-20-cc-impact/",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ca_t_134": {
+      "publisher": "TokWatt, an open database of published AI energy estimates, arXiv 2610.39846, October 2026 (not peer-reviewed)",
+      "quote": "We present TokWatt, an open database of 134 published estimates of AI inference energy",
+      "url": "https://arxiv.org/abs/2610.39846",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ca_t_least": {
+      "publisher": "TokWatt, an open database of published AI energy estimates, arXiv 2610.39846, October 2026 (not peer-reviewed)",
+      "quote": "These are the least certain values in the database. They describe two individuals’ usage, rely on per-token factors derived from other estimates rather than measured",
+      "url": "https://arxiv.org/pdf/2610.39846",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ca_t_none": {
+      "publisher": "TokWatt, an open database of published AI energy estimates, arXiv 2610.39846, October 2026 (not peer-reviewed)",
+      "quote": "No provider has published measurements for frontier closed video or agent systems.",
+      "url": "https://arxiv.org/pdf/2610.39846",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "hv_b_3": {
+      "publisher": "Garrison Schlauch and Simon Greenhill, Energy Institute at Haas, UC Berkeley, Working Paper 366, September 2026 (summary page of a working paper, US data)",
+      "quote": "Large data centers reduce housing values within 3 miles by 3% on average over the following 5 years.",
+      "url": "https://haas.berkeley.edu/energy-institute/research/abstracts/wp-366/",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_b_1": {
+      "publisher": "Garrison Schlauch and Simon Greenhill, Energy Institute at Haas, UC Berkeley, Working Paper 366, September 2026 (summary page of a working paper, US data)",
+      "quote": "prices within 1 mile fall by 7.2% on average, with smaller effects beyond 1 mile",
+      "url": "https://haas.berkeley.edu/energy-institute/research/abstracts/wp-366/",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_b_method": {
+      "publisher": "Garrison Schlauch and Simon Greenhill, Energy Institute at Haas, UC Berkeley, Working Paper 366, September 2026 (summary page of a working paper, US data)",
+      "quote": "compares housing transactions near newly announced large data centers with transactions in observably similar areas near data centers that are announced later",
+      "url": "https://haas.berkeley.edu/energy-institute/research/abstracts/wp-366/",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_b_larger": {
+      "publisher": "Garrison Schlauch and Simon Greenhill, Energy Institute at Haas, UC Berkeley, Working Paper 366, September 2026 (summary page of a working paper, US data)",
+      "quote": "are larger for hyperscale and high-capacity data centers, urban locations, and the first large data center in an area",
+      "url": "https://haas.berkeley.edu/energy-institute/research/abstracts/wp-366/",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_p_large": {
+      "publisher": "Helen Liu, Princeton University undergraduate senior thesis, 9 April 2026 (homes within 1.5 miles of data centres in Virginia and Texas; summary page)",
+      "quote": "Small facilities, typically co-location sites with limited physical footprint, show no detectable effect, whereas mid-size and large purpose-built facilities reduce nearby housing prices by about 1.3 to 1.8 percent.",
+      "url": "https://theses-dissertations.princeton.edu/entities/publication/f5612f3e-e79f-45b3-93f3-5f38e4c97f11",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_p_pooled": {
+      "publisher": "Helen Liu, Princeton University undergraduate senior thesis, 9 April 2026 (homes within 1.5 miles of data centres in Virginia and Texas; summary page)",
+      "quote": "The pooled average effect on housing prices is small and statistically indistinguishable from zero.",
+      "url": "https://theses-dissertations.princeton.edu/entities/publication/f5612f3e-e79f-45b3-93f3-5f38e4c97f11",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_r_43": {
+      "publisher": "Realtor.com, a US property listings company, press release of 11 August 2026 (PR Newswire, copied on Finviz)",
+      "quote": "the report compared 43 ZIP codes that gained a large data center between 2019 and 2025 against similar ZIP codes matched on pre-opening price levels and population density",
+      "url": "https://finviz.com/news/380327/americans-arent-moving-toward-data-centers-data-centers-are-coming-to-them-realtorcom-report-finds",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_r_line": {
+      "publisher": "Realtor.com, a US property listings company, press release of 11 August 2026 (PR Newswire, copied on Finviz)",
+      "quote": "In the two years following activation, home values in data center neighborhoods moved in line with their matched comparisons, with no gains or losses large enough to represent a meaningful difference.",
+      "url": "https://finviz.com/news/380327/americans-arent-moving-toward-data-centers-data-centers-are-coming-to-them-realtorcom-report-finds",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_r_next": {
+      "publisher": "Realtor.com, a US property listings company, press release of 11 August 2026 (PR Newswire, copied on Finviz)",
+      "quote": "the facilities coming online next are bigger, more remote and landing in communities with less experience managing an industrial neighbor, so that track record may not hold as a guide to what comes next",
+      "url": "https://finviz.com/news/380327/americans-arent-moving-toward-data-centers-data-centers-are-coming-to-them-realtorcom-report-finds",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "hv_g_higher": {
+      "publisher": "Keith Waters and Terry Clower, Center for Regional Analysis, George Mason University, Data Centers and 2023 Home Sales in Northern Virginia, August 2025",
+      "quote": "the closer a home was, holding all other variables equal, to a data center, the value was higher",
+      "url": "https://cra.gmu.edu/wp-content/uploads/2025/08/NoVa_DataCenters.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_g_none": {
+      "publisher": "Keith Waters and Terry Clower, Center for Regional Analysis, George Mason University, Data Centers and 2023 Home Sales in Northern Virginia, August 2025",
+      "quote": "there is no evidence that, on average, proximity to data centers negatively impact housing values in Northern Virginia",
+      "url": "https://cra.gmu.edu/wp-content/uploads/2025/08/NoVa_DataCenters.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_g_condition": {
+      "publisher": "Keith Waters and Terry Clower, Center for Regional Analysis, George Mason University, Data Centers and 2023 Home Sales in Northern Virginia, August 2025",
+      "quote": "the data used for this analysis has no measure for the condition of the home that is suitable for regression analysis",
+      "url": "https://cra.gmu.edu/wp-content/uploads/2025/08/NoVa_DataCenters.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_g_why": {
+      "publisher": "George Mason University, Schar School news, November 2025, quoting the study’s co-author Keith Waters",
+      "quote": "This is at least partially true due to the amenities, but it could also be due to reasonably good planning and a number of data centers being located in places that most people are not aware of.",
+      "url": "https://schar.gmu.edu/news/2025-11/study-home-prices-are-higher-when-house-near-data-center",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "hv_nber": {
+      "publisher": "Alvarez, Argente, Chow and Van Patten, NBER Working Paper 35194, May 2026 (US counties; working paper)",
+      "quote": "The estimates show persistent gains in employment and establishments, construction effects that are stronger at shorter horizons, sustained increases in house prices and public-supply withdrawals, and positive effects on electricity prices that emerge later.",
+      "url": "https://www.nber.org/papers/w35194",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_loch": {
+      "publisher": "IESE Business School, IESE Insight, 6 November 2026, describing a working paper by Ao, Cao, Loch, Wan and Xi (US data centres, 2015 to 2023)",
+      "quote": "At three years, it is 3.1 percentage points lower.",
+      "url": "https://www.iese.edu/insight/articles/data-centers-jobs-housing-economy/",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "hv_sabey": {
+      "publisher": "Bisnow, 2026, on a study by Integra Realty Resources of four data centres in Indiana",
+      "quote": "conducted at the behest of Sabey Data Centers as it sought approval for a 250-megawatt campus",
+      "url": "https://www.bisnow.com/national/news/data-center-community-relations/data-centers-may-not-be-a-drag-on-nearby-home-prices-135084",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_j_tests": {
+      "publisher": "Virginia Joint Legislative Audit and Review Commission (JLARC), Data Centers in Virginia, Report 598, December 2024 (what operators told it)",
+      "quote": "maintenance testing typically involves a short (10–30 minute) monthly test and one long (one- to four-hour) annual test",
+      "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_j_outages": {
+      "publisher": "Virginia Joint Legislative Audit and Review Commission (JLARC), Data Centers in Virginia, Report 598, December 2024 (what operators told it)",
+      "quote": "Most operators reported experiencing zero to two minor outages per site in the last two years, with nearly all outages being between one and five hours long.",
+      "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_j_7": {
+      "publisher": "Virginia Joint Legislative Audit and Review Commission (JLARC), Data Centers in Virginia, Report 598, December 2024",
+      "quote": "in 2023, the industry’s actual emissions were only 7 percent of what permits allowed, with most emissions coming from maintenance testing",
+      "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "bg_j_4": {
+      "publisher": "Virginia Joint Legislative Audit and Review Commission (JLARC), Data Centers in Virginia, Report 598, December 2024",
+      "quote": "data center emissions make up less than 4 percent of regional nitrogen oxides emissions and 0.1 percent or less of regional carbon monoxide and particulate matter emissions",
+      "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "bg_j_8000": {
+      "publisher": "Virginia Joint Legislative Audit and Review Commission (JLARC), Data Centers in Virginia, Report 598, December 2024",
+      "quote": "the industry has approximately 8,000 permitted generators throughout the state",
+      "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_j_9000": {
+      "publisher": "Virginia Joint Legislative Audit and Review Commission (JLARC), Data Centers in Virginia, Report 598, December 2024",
+      "quote": "data centers would emit over 9,000 tons of nitrogen oxides in the region. That is equal to about half of what has typically been emitted annually in Northern Virginia by all sources.",
+      "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "bg_j_local": {
+      "publisher": "Virginia Joint Legislative Audit and Review Commission (JLARC), Data Centers in Virginia, Report 598, December 2024",
+      "quote": "air quality monitoring occurs regionally and does not effectively capture localized effects",
+      "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_c_1877": {
+      "publisher": "California Energy Commission staff, CA3 Backup Generating Facility Draft Environmental Impact Report, January 2022, using Bay Area air-district data for September 2019 to September 2020",
+      "quote": "1,877 engine-hours of diesel genset engine use occurred at 20 data centers",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=241264",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_c_288": {
+      "publisher": "California Energy Commission staff, CA3 Backup Generating Facility Draft Environmental Impact Report, January 2022, using Bay Area air-district data for September 2019 to September 2020",
+      "quote": "BAAQMD’s review covered 288 individual diesel engines that operated over a 13-month record.",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=241264",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_c_45": {
+      "publisher": "California Energy Commission staff, CA3 Backup Generating Facility Draft Environmental Impact Report, January 2022, using Bay Area air-district data for September 2019 to September 2020 (non-testing use of generators)",
+      "quote": "less than half of the 45 facilities included in the review, and less than a third of such facilities under BAAQMD’s jurisdiction",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=241264",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_c_events": {
+      "publisher": "California Energy Commission staff, CA3 Backup Generating Facility Draft Environmental Impact Report, January 2022, using Bay Area air-district data for September 2019 to September 2020",
+      "quote": "This period included the expansion of PG&E’s PSPS program, severe wildfires, several California Independent System Operator (CAISO) declared emergencies, and winter storms. From August 14, to 19, 2020, California experienced excessive heat.",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=241264",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_c_heat": {
+      "publisher": "California Energy Commission staff, CA3 Backup Generating Facility Draft Environmental Impact Report, January 2022, using Bay Area air-district data for September 2019 to September 2020",
+      "quote": "Staff does not consider this a typical year, and the data is probably not representative or indicative of future years.",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=241264",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_w_24": {
+      "publisher": "WUSA9, 20 July 2026, on Yahoo News",
+      "quote": "a critical power failure at the on-site power plant that runs the facility knocked out its gas turbines, forcing the campus onto backup generators for nearly 24 hours",
+      "url": "https://www.yahoo.com/news/us/articles/virginia-couldnt-stop-sterling-data-192539891.html",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_w_never": {
+      "publisher": "WUSA9, 20 July 2026, on Yahoo News",
+      "quote": "PJM told WUSA9 the order never came",
+      "url": "https://www.yahoo.com/news/us/articles/virginia-couldnt-stop-sterling-data-192539891.html",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_v_5": {
+      "publisher": "Virginia Commonwealth University, VCU News, 12 February 2026",
+      "quote": "most data centers run their backup generators infrequently – about 5% of the time, including scheduled test runs",
+      "url": "https://news.vcu.edu/article/northern-virginia-data-center-air-pollution-rivals-power-plant-emissions",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bg_epa_limit": {
+      "publisher": "US rules for diesel engines, 40 CFR 60.4211(f)(1), on Cornell Law School’s site (ICE means engine)",
+      "quote": "There is no time limit on the use of emergency stationary ICE in emergency situations.",
+      "url": "https://www.law.cornell.edu/cfr/text/40/60.4211",
+      "retrieved": "2026-12-26",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "bg_epa_doe": {
+      "publisher": "US EPA, Clean Air Act Resources for Data Centers, read December 2026",
+      "quote": "to require data centers and other large load customers to operate their back-up generation (e.g., stationary engines) as a last resort before declaring an Energy Emergency Alert Level 3",
+      "url": "https://www.epa.gov/stationary-sources-air-pollution/clean-air-act-resources-data-centers",
+      "retrieved": "2026-12-26",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "bg_dck_tier4": {
+      "publisher": "Data Center Knowledge, 19 May 2026",
+      "quote": "requires data centers applying for air permits on or after July 1, 2026, to meet emissions limits at least as stringent as Tier 4 generator standards",
+      "url": "https://www.datacenterknowledge.com/build-design/virginia-deq-revises-data-center-generator-rules-as-community-pushback-builds",
+      "retrieved": "2026-12-26",
+      "kind": "rule",
+      "checked": "page"
+    },
     "oai_p90": {
       "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
       "quote": "The 90th-percentile energy use for a query is 2.7 Wh, of which 2.5 Wh is IT energy.",
@@ -4984,6 +5494,66 @@
     }
   },
   "calcs": {
+    "ap_day": {
+      "text": "650 deaths a year ÷ 365 days ≈ 1.8 a day",
+      "expr": "650/365",
+      "result": 1.78
+    },
+    "ca_low": {
+      "text": "41 Wh ÷ 19 Wh ≈ 2 phone charges",
+      "expr": "41/19",
+      "result": 2.158
+    },
+    "ca_high": {
+      "text": "600 Wh ÷ 19 Wh ≈ 32 phone charges",
+      "expr": "600/19",
+      "result": 31.58
+    },
+    "ca_task": {
+      "text": "150 Wh ÷ 19 Wh ≈ 8 phone charges",
+      "expr": "150/19",
+      "result": 7.895
+    },
+    "ca_q": {
+      "text": "150 Wh ÷ 0.33 Wh ≈ 455 typical ChatGPT questions",
+      "expr": "150/0.33",
+      "result": 454.5
+    },
+    "ca_day_home": {
+      "text": "3.0 kWh ÷ 28 kWh a day for a US home ≈ 11%",
+      "expr": "3.0*1000/28000*100",
+      "result": 10.71
+    },
+    "hv_100": {
+      "text": "7.2% of $100 ≈ $7",
+      "expr": "7.2/100*100",
+      "result": 7.2
+    },
+    "hv_km": {
+      "text": "1 mile × 1.609 ≈ 1.6 km",
+      "expr": "1*1.609",
+      "result": 1.609
+    },
+    "bg_low": {
+      "text": "12 monthly tests × 10 minutes ÷ 60 + 1 yearly test of 1 hour = 3 hours a year",
+      "expr": "12*10/60+1",
+      "result": 3
+    },
+    "bg_high": {
+      "text": "12 monthly tests × 30 minutes ÷ 60 + 1 yearly test of 4 hours = 10 hours a year",
+      "expr": "12*30/60+4",
+      "result": 10
+    },
+    "bg_ca": {
+      "text": "1,877 engine-hours ÷ 288 engines ≈ 6.5 hours each",
+      "expr": "1877/288",
+      "result": 6.517
+    },
+    "bg_5pct": {
+      "text": "5% of the hours in a year (365 × 24) ≈ 438 hours",
+      "expr": "5/100*365*24",
+      "result": 438
+    },
     "work_mean_homes": {
       "text": "14,500 kWh ÷ 10,500 kWh ≈ 1.4 average US homes",
       "expr": "14500/10500",
@@ -6243,7 +6813,7 @@
       "you": true,
       "why": "It sets one person’s chatting against one person’s flight. The comparison that matters is the total.",
       "dontknow": [
-        "There’s no solid public figure for heavy uses like coding agents running all day."
+        "No AI company publishes a figure for coding agents running all day. The only ones are users’ own estimates."
       ],
       "next": {
         "deeper": "reasoning",
@@ -6307,7 +6877,7 @@
       ],
       "calcs": [],
       "chips": [],
-      "keys": "thinking tokens token coding agent agents long deep research"
+      "keys": "thinking tokens token long deep research"
     },
     {
       "slug": "my-year",
@@ -10027,6 +10597,285 @@
         "local costs"
       ],
       "keys": "loudoun county ashburn sterling leesburg data center alley northern virginia nova tax taxes budget revenue noise substations substation power lines transmission generators loudoun water reclaimed"
+    },
+    {
+      "slug": "air-pollution",
+      "added": "2026-12-26",
+      "type": "claim",
+      "cat": "Power sources",
+      "q": "Does air pollution from data centres kill people?",
+      "heard": "“Pollution from data centres is killing people.”",
+      "heardFrom": "news stories and local campaigns against new data centres",
+      "stamp": "YES",
+      "chips": [
+        "US evidence",
+        "modelled, not counted",
+        "all data centres, not only AI"
+      ],
+      "result": "Yes, by the best estimates: about 650 early deaths in the US in 2023",
+      "plain": "Yes, by the best estimates: about 650 early deaths in the US in 2023, nearly two a day. Most of the pollution comes from the power plants that supply them, often far away.",
+      "reveal": "The newest study estimates about 650 early US deaths in 2023, from the power plants that supply data centres. It is a computer model, not a count.",
+      "answer": "Yes, by the best estimates. Nobody can point to each death: scientists work out the number with computer models. The newest study came out in November 2026. For 2023, it puts the number at about 650 early deaths in the US, in a range of 559 to 740. An earlier study, by UC Riverside, Caltech and others, got about 433 for the same year. Both count all data centres, not only AI. Most of this comes from the power plants that supply data centres, above all those burning gas and coal, not from the buildings themselves. The pollution travels, so people who live far from any data centre are affected too. Close to a data centre, less is known. In Memphis, xAI ran gas turbines beside its data centre, and they give off gases that help make smog. University of Memphis researchers worked out that fine-particle pollution nearby would rise by only about 1%. Satellite data showed no significant change. A law group that opposes xAI’s turbines disagrees about the wider area: it says 41 more turbines planned there could do over $30 million of harm to health a year.",
+      "world": "In the newest study, data centres used 3.8% of US electricity but caused 5.3% of the deaths from power-plant air pollution. That is because much of their extra electricity came from fossil fuels. The UC Riverside team’s forecast is about 1,300 deaths in 2028 if data centres grow fast.",
+      "you": false,
+      "why": "Separate research teams, using different models, both find hundreds of early deaths a year in the US. But people often picture the neighbours of a data centre. The estimates are mostly about power plants, and about people spread over many states.",
+      "dontknow": [
+        "These deaths are modelled, not counted. The range of 559 to 740 covers only how strongly pollution affects health. It leaves out doubts about how much pollution there was and where it went.",
+        "How many of these deaths are due to AI. The studies count everything data centres do.",
+        "What happens right beside a data centre. The 2026 study leaves out backup generators, and says it probably underestimates the harm close to large sites.",
+        "In Memphis, the researchers used figures from the company, and there are no permanent air monitors in the nearest neighbourhoods. Hum found no published count of deaths there.",
+        "Hum found no estimate like this for other countries. Where the electricity is cleaner, the harm should be smaller."
+      ],
+      "next": {
+        "deeper": "power-mix",
+        "bigger": "new-gas-plants",
+        "closer": "backup-generators"
+      },
+      "share": "Does air pollution from data centres kill people? Yes, by the best estimates: about 650 early deaths in the US in 2023 (range 559 to 740). It’s a model, not a count, and it covers all data centres, not only AI.",
+      "cites": [
+        "ap_650",
+        "ap_fossil",
+        "ap_far",
+        "ap_grid",
+        "ap_under",
+        "ap_range",
+        "ap_ucr_433",
+        "ap_ucr_2028",
+        "ap_mem_1pct",
+        "ap_mem_sat",
+        "ap_mem_nomonitor",
+        "ap_mem_company",
+        "ap_nbc_turbines",
+        "ap_selc_30m",
+        "ap_selc_41"
+      ],
+      "calcs": [
+        "ap_day"
+      ],
+      "keys": "air pollution polluting pollute smog fumes exhaust health sick illness asthma lungs breathe breathing deaths die dying killing cancer xai memphis colossus turbines musk; premature deaths; is it safe to live near a data centre"
+    },
+    {
+      "slug": "coding-agents",
+      "added": "2026-12-26",
+      "type": "how-much",
+      "cat": "About you",
+      "q": "How much electricity does an AI coding agent use?",
+      "guess": {
+        "prompt": "By one heavy user’s estimate, one task given to a coding agent uses about as much electricity as…",
+        "options": [
+          "2% of a phone charge",
+          "8 phone charges",
+          "A US home for a day",
+          "A US home for a month"
+        ],
+        "right": 1
+      },
+      "result": "About 2 to 32 phone charges a session, by two users’ estimates",
+      "plain": "Far more than a chat question: about 2 to 32 phone charges for one session. That comes from two people who checked their own logs. No company has published its own figure.",
+      "reveal": "One user puts a task at about 150 Wh, or 8 phone charges. That is about 455 typical ChatGPT questions. It is that user’s own estimate, not a measurement.",
+      "answer": "Far more than a chat question, but nobody has published a measurement. The best figures come from two people who looked at the records of their own work with Claude Code, a coding agent, and worked out the energy. Simon Couch, who works in software, puts a typical session at about 41 Wh. Zeke Hausfather, a climate scientist, puts it at about 600 Wh. That is about 2 to 32 phone charges. The gap is wide because they work in different ways and made different assumptions. Hausfather estimates about 150 Wh for each task typed in. That is as much as about 455 typical ChatGPT questions. An agent uses more because it works in many steps, and goes back over all its earlier work at each step. OpenAI’s own figure for an average question, 2.9 Wh, includes its coding tool, Codex. It gives no separate figure for Codex.",
+      "world": "For a heavy user it adds up. Hausfather’s average day came to about 3 kWh, about 11% of what a US home uses in a day. A full year would be about 1.1 MWh, about a tenth of a US home’s electricity. Hausfather says people who work this way probably use AI far more than most.",
+      "you": true,
+      "points": {
+        "title": "Published estimates, worked out in different ways (not comparable)",
+        "unit": "Wh",
+        "items": [
+          {
+            "value": 2.9,
+            "label": "OpenAI, average question",
+            "how": "its own measurements; ChatGPT and Codex together",
+            "source": "oai_mean"
+          },
+          {
+            "value": 41,
+            "label": "Simon Couch, one session",
+            "how": "that user’s own logs, energy estimated",
+            "source": "ca_c_41"
+          },
+          {
+            "value": 150,
+            "label": "Zeke Hausfather, one task",
+            "how": "that user’s own logs, energy estimated",
+            "source": "ca_h_prompt"
+          },
+          {
+            "value": 600,
+            "label": "Zeke Hausfather, one session",
+            "how": "that user’s own logs, energy estimated",
+            "source": "ca_h_session"
+          }
+        ]
+      },
+      "dontknow": [
+        "No company has published measurements for coding agents. Hausfather says Anthropic, which makes Claude Code, has published no figures per question.",
+        "These figures describe two people, and both use AI a lot. TokWatt, a database of 134 published estimates, calls them the least certain values it holds. Couch calls it “napkin math”.",
+        "The same records can give very different answers. Hausfather’s eight weeks came to between 70 and 330 kWh, depending on the method.",
+        "Training the models, making chips and building data centres aren’t counted."
+      ],
+      "next": {
+        "deeper": "reasoning",
+        "bigger": "ai-total",
+        "closer": "ai-at-work"
+      },
+      "share": "How much electricity does an AI coding agent use? About 2 to 32 phone charges a session, by two users’ own estimates (41 and 600 Wh). No company has published a measurement.",
+      "cites": [
+        "ca_h_prompt",
+        "ca_h_session",
+        "ca_h_day",
+        "ca_h_year",
+        "ca_h_range",
+        "ca_h_reread",
+        "ca_h_tail",
+        "ca_h_anthropic",
+        "ca_c_41",
+        "ca_c_napkin",
+        "ca_t_134",
+        "ca_t_least",
+        "ca_t_none",
+        "oai_use",
+        "oai_mean",
+        "epa_phone",
+        "epoch_home"
+      ],
+      "calcs": [
+        "ca_low",
+        "ca_high",
+        "ca_task",
+        "ca_q",
+        "ca_day_home",
+        "phone_wh",
+        "home_day_wh"
+      ],
+      "chips": [
+        "users’ own estimates",
+        "not measured"
+      ],
+      "keys": "coding code coder agent agents agentic claude codex cursor copilot programming programmer developer software engineer vibe token tokens session; claude code; ai agent; ai agents; vibe coding"
+    },
+    {
+      "slug": "home-values",
+      "added": "2026-12-26",
+      "type": "claim",
+      "cat": "Near you",
+      "q": "Will a data centre nearby lower my home’s value?",
+      "heard": "“A data centre nearby will lower your home’s value.”",
+      "heardFrom": "local meetings about new data centres",
+      "stamp": "PARTLY",
+      "chips": [
+        "US evidence",
+        "studies disagree"
+      ],
+      "result": "It may, if a big one is very close, but the studies disagree",
+      "plain": "Partly. One US study found homes within a mile of a big new data centre lost about $7 in every $100 of value. Others found no loss, or even higher prices nearby.",
+      "reveal": "One study found a 7.2% fall within a mile of big new data centres. Another found that homes nearer to data centres in Northern Virginia sold for more.",
+      "answer": "Partly. The studies disagree, and they look at different things. A UC Berkeley working paper looked at homes near large new data centres, and compared them with similar areas that got one later. Prices within a mile (about 1.6 km) fell by 7.2% on average, and within 3 miles by 3%. A Princeton student’s thesis on Virginia and Texas found a smaller fall, 1.3 to 1.8%, near mid-size and large sites. It found no clear effect near small ones. Other studies found no loss. Realtor.com, a property website, compared 43 US ZIP code areas that gained a large data centre with similar areas that didn’t. Home values moved in the same way in both. George Mason University studied 2023 home sales in Northern Virginia, which has many data centres. Homes closer to a data centre sold for more, even after allowing for things like size and age. One of its authors says useful things nearby, and good planning, may be part of the reason.",
+      "world": "Studies of wider areas disagree too. One US working paper found that house prices rose in counties where data centres grew, and electricity prices rose later. Another found that three years after a data centre was announced, growth in house prices was 3.1 percentage points lower than in places without one. Prices across a whole county can also rise while the nearest streets lose value.",
+      "you": false,
+      "why": "The word “will” is too sure. The clearest losses are close to large data centres, and the Berkeley paper found bigger ones around the first large site in an area. Small sites, and places that already have many, may see no loss at all.",
+      "dontknow": [
+        "No study can say what will happen to your home. These are averages, and all of them are from the US.",
+        "Most of these studies are recent working papers, so other experts may not have checked them yet. Hum read the summaries of the Berkeley and Princeton papers, not the full papers.",
+        "The George Mason study covers one year, 2023, and had no data on the condition of the homes. Realtor.com looked at whole ZIP code areas, not at the homes next door.",
+        "Newer data centres are bigger and in different kinds of places. Realtor.com says its own finding may not hold for them.",
+        "Who paid matters. A study in Indiana that found no real difference was ordered by a data-centre company, Sabey."
+      ],
+      "next": {
+        "deeper": "data-centre-noise",
+        "bigger": "how-many-data-centres",
+        "closer": "jobs"
+      },
+      "share": "Will a data centre nearby lower your home’s value? Partly: one US study found a 7.2% fall within a mile of big new ones. Others found no loss, or higher prices nearby.",
+      "cites": [
+        "hv_b_3",
+        "hv_b_1",
+        "hv_b_method",
+        "hv_b_larger",
+        "hv_p_large",
+        "hv_p_pooled",
+        "hv_r_43",
+        "hv_r_line",
+        "hv_r_next",
+        "hv_g_higher",
+        "hv_g_none",
+        "hv_g_condition",
+        "hv_g_why",
+        "hv_nber",
+        "hv_loch",
+        "hv_sabey"
+      ],
+      "calcs": [
+        "hv_100",
+        "hv_km"
+      ],
+      "keys": "home homes house houses property value values price prices sell selling resale real estate neighbour neighbor neighbourhood neighborhood nearby next door mile near living; house prices; property values; home prices"
+    },
+    {
+      "slug": "backup-generators",
+      "added": "2026-12-26",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How often do data centres run their diesel generators, and does it matter?",
+      "guess": {
+        "prompt": "In 2023, how much of the pollution their permits allow did the backup generators at Virginia’s data centres give off?",
+        "options": [
+          "7%",
+          "30%",
+          "60%",
+          "95%"
+        ],
+        "right": 0
+      },
+      "result": "Rarely: about 3 to 10 hours a year for tests in Virginia, plus power cuts",
+      "plain": "Rarely. In Virginia, tests add up to about 3 to 10 hours a year for each generator, less than half a day. A long power cut would be different, and few places measure the air next door.",
+      "reveal": "Virginia’s audit commission found the industry gave off 7% of what its permits allow in 2023, mostly from tests. The permits allow far more.",
+      "answer": "Rarely, as far as published figures show. Northern Virginia is the world’s largest data-centre market, and the state’s audit commission asked the companies there. They described a monthly test of 10 to 30 minutes, and one longer test a year of one to four hours. By Hum’s sums, that is about 3 to 10 hours a year. Power cuts add a little: most reported two at most in two years, usually lasting one to five hours. A bad year is different. California officials looked at 45 data centres over 13 months that included an extreme heatwave. At 20 of them, generators ran for reasons other than tests, an average of about 6.5 hours for each generator by Hum’s sum. In July 2026 one site in Virginia ran on its generators for nearly 24 hours, after its own gas power plant failed. Does it matter? For the region’s air, only a little so far. The generators gave off less than 4% of Northern Virginia’s nitrogen oxides, gases that help make smog. For the people next door, nobody has measured it well.",
+      "world": "The worry is what the permits allow. Virginia had about 8,000 of these generators in 2024. If all those in Northern Virginia reached their limits in a long power cut, they would give off over 9,000 tons of nitrogen oxides. That is about half of what everything in the region normally gives off in a year. In an emergency, US rules set no time limit. In 2026 the US government also let grid operators call on data centres’ generators as a last resort. PJM, the grid operator around Washington, D.C., says that order never came in July. Since July 2026, new data centres in Virginia must meet stricter limits.",
+      "you": false,
+      "dontknow": [
+        "Hum found no public count of the hours each generator runs. Virginia’s test times are what companies told the state, and its pollution figure is for 2023, before many newer sites.",
+        "One source doesn’t fit. Virginia Commonwealth University’s news page says most data centres run their generators about 5% of the time. That would be about 438 hours a year, and Hum couldn’t find how it was worked out.",
+        "California’s figures are from 2019 and 2020. Officials there said it was not a typical year.",
+        "How much harm it does. One model puts it at 13 to 19 deaths a year from Virginia’s generators. It assumes they give off 10% of what permits allow, a little more than the state found."
+      ],
+      "next": {
+        "deeper": "air-pollution",
+        "bigger": "blackouts",
+        "closer": "data-centre-noise"
+      },
+      "share": "How often do data centres run their diesel generators? Rarely: about 3 to 10 hours a year for tests in Virginia, plus power cuts. In 2023 they gave off 7% of the pollution their permits allow.",
+      "cites": [
+        "bg_j_tests",
+        "bg_j_outages",
+        "bg_j_7",
+        "bg_j_4",
+        "bg_j_8000",
+        "bg_j_9000",
+        "bg_j_local",
+        "jobs_jlarc_largest",
+        "bg_c_1877",
+        "bg_c_45",
+        "bg_c_events",
+        "bg_c_288",
+        "bg_c_heat",
+        "bg_w_24",
+        "bg_w_never",
+        "bg_v_5",
+        "bg_epa_limit",
+        "bg_epa_doe",
+        "bg_dck_tier4",
+        "ap_ucr_va"
+      ],
+      "calcs": [
+        "bg_low",
+        "bg_high",
+        "bg_ca",
+        "bg_5pct"
+      ],
+      "chips": [
+        "US evidence",
+        "mostly Virginia"
+      ],
+      "keys": "diesel generator generators backup back-up emergency engine engines fumes smoke exhaust test testing hours permit permits nitrogen virginia california; backup power; diesel fumes"
     }
   ]
 }

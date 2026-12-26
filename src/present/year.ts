@@ -187,7 +187,7 @@ export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string):
 <li>Water for each kWh, cooling at the data centre plus water used at power plants: <span class="num">${esc(rangeText({ low: v.onsiteWaterLPerKWh.low + v.offsiteWaterLPerKWh.low, mid: v.onsiteWaterLPerKWh.mid + v.offsiteWaterLPerKWh.mid, high: v.onsiteWaterLPerKWh.high + v.offsiteWaterLPerKWh.high }, 'litres'))}</span></li></ul>
 <p>The low end uses every low figure together and the high end every high one, so the truth for most people is well inside the range.</p>
 <h2>What this leaves out</h2>
-<ul class="plain"><li><b>“Thinking” modes, deep research and coding agents.</b> They can use far more than the high end here: <a href="/q/reasoning">how much more</a>.</li><li>Training the models, making the chips and building the data centres. <a href="/q/training-vs-using">Training against everyday use</a>.</li>
+<ul class="plain"><li><b>“Thinking” modes, deep research and coding agents.</b> They can use far more than the high end here: <a href="/q/reasoning">thinking modes</a>, <a href="/q/coding-agents">coding agents</a>.</li><li>Training the models, making the chips and building the data centres. <a href="/q/training-vs-using">Training against everyday use</a>.</li>
 <li>Your own phone or laptop, and the network in between.</li>
 <li>Which grid answers your questions: companies don’t publish it, so the range runs from Google’s figure after its clean-power deals to a coal-heavy grid.</li></ul>
 <p>For the world’s total, not just yours: <a href="/q/world-share">how much of the world’s electricity data centres use</a>. For what actually cuts it: <a href="/q/what-can-i-do">what you can do</a>.</p>

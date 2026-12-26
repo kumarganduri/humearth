@@ -1,5 +1,5 @@
 {
-  "contentHash": "7a6052743d022f07",
+  "contentHash": "45f6cb8ae8a414e6",
   "builtAt": "2026-12-26",
   "launch": "2026-10-18",
   "deck": [
@@ -53,7 +53,11 @@
     "homework",
     "what-can-i-do",
     "ai-total",
-    "blackouts"
+    "blackouts",
+    "coding-agents",
+    "backup-generators",
+    "home-values",
+    "air-pollution"
   ],
   "today": [
     "one-question",
@@ -82,7 +86,9 @@
     "how-many-data-centres",
     "ai-at-work",
     "homework",
-    "what-can-i-do"
+    "what-can-i-do",
+    "coding-agents",
+    "backup-generators"
   ],
   "pages": [
     {
@@ -638,7 +644,7 @@
       "slug": "reasoning",
       "q": "Do “thinking” modes use more energy than normal answers?",
       "cat": "About you",
-      "keys": "thinking tokens token coding agent agents long deep research",
+      "keys": "thinking tokens token long deep research",
       "type": "claim",
       "heard": "“Thinking modes use far more energy than a normal answer.”",
       "heardFrom": "tech forums",
@@ -2438,6 +2444,110 @@
           }
         ]
       }
+    },
+    {
+      "slug": "air-pollution",
+      "q": "Does air pollution from data centres kill people?",
+      "cat": "Power sources",
+      "keys": "air pollution polluting pollute smog fumes exhaust health sick illness asthma lungs breathe breathing deaths die dying killing cancer xai memphis colossus turbines musk; premature deaths; is it safe to live near a data centre",
+      "type": "claim",
+      "heard": "“Pollution from data centres is killing people.”",
+      "heardFrom": "news stories and local campaigns against new data centres",
+      "stamp": "YES",
+      "result": "Yes, by the best estimates: about 650 early deaths in the US in 2023",
+      "reveal": "The newest study estimates about 650 early US deaths in 2023, from the power plants that supply data centres. It is a computer model, not a count.",
+      "world": "In the newest study, data centres used 3.8% of US electricity but caused 5.3% of the deaths from power-plant air pollution. That is because much of their extra electricity came from fossil fuels. The UC Riverside team’s forecast is about 1,300 deaths in 2028 if data centres grow fast.",
+      "you": false,
+      "share": "Does air pollution from data centres kill people? Yes, by the best estimates: about 650 early deaths in the US in 2023 (range 559 to 740). It’s a model, not a count, and it covers all data centres, not only AI."
+    },
+    {
+      "slug": "coding-agents",
+      "q": "How much electricity does an AI coding agent use?",
+      "cat": "About you",
+      "keys": "coding code coder agent agents agentic claude codex cursor copilot programming programmer developer software engineer vibe token tokens session; claude code; ai agent; ai agents; vibe coding",
+      "type": "how-much",
+      "guess": {
+        "prompt": "By one heavy user’s estimate, one task given to a coding agent uses about as much electricity as…",
+        "options": [
+          "2% of a phone charge",
+          "8 phone charges",
+          "A US home for a day",
+          "A US home for a month"
+        ],
+        "right": 1
+      },
+      "result": "About 2 to 32 phone charges a session, by two users’ estimates",
+      "reveal": "One user puts a task at about 150 Wh, or 8 phone charges. That is about 455 typical ChatGPT questions. It is that user’s own estimate, not a measurement.",
+      "world": "For a heavy user it adds up. Hausfather’s average day came to about 3 kWh, about 11% of what a US home uses in a day. A full year would be about 1.1 MWh, about a tenth of a US home’s electricity. Hausfather says people who work this way probably use AI far more than most.",
+      "you": true,
+      "share": "How much electricity does an AI coding agent use? About 2 to 32 phone charges a session, by two users’ own estimates (41 and 600 Wh). No company has published a measurement.",
+      "points": {
+        "title": "Published estimates, worked out in different ways (not comparable)",
+        "unit": "Wh",
+        "items": [
+          {
+            "value": 2.9,
+            "label": "OpenAI, average question",
+            "how": "its own measurements; ChatGPT and Codex together",
+            "source": "oai_mean"
+          },
+          {
+            "value": 41,
+            "label": "Simon Couch, one session",
+            "how": "that user’s own logs, energy estimated",
+            "source": "ca_c_41"
+          },
+          {
+            "value": 150,
+            "label": "Zeke Hausfather, one task",
+            "how": "that user’s own logs, energy estimated",
+            "source": "ca_h_prompt"
+          },
+          {
+            "value": 600,
+            "label": "Zeke Hausfather, one session",
+            "how": "that user’s own logs, energy estimated",
+            "source": "ca_h_session"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "home-values",
+      "q": "Will a data centre nearby lower my home’s value?",
+      "cat": "Near you",
+      "keys": "home homes house houses property value values price prices sell selling resale real estate neighbour neighbor neighbourhood neighborhood nearby next door mile near living; house prices; property values; home prices",
+      "type": "claim",
+      "heard": "“A data centre nearby will lower your home’s value.”",
+      "heardFrom": "local meetings about new data centres",
+      "stamp": "PARTLY",
+      "result": "It may, if a big one is very close, but the studies disagree",
+      "reveal": "One study found a 7.2% fall within a mile of big new data centres. Another found that homes nearer to data centres in Northern Virginia sold for more.",
+      "world": "Studies of wider areas disagree too. One US working paper found that house prices rose in counties where data centres grew, and electricity prices rose later. Another found that three years after a data centre was announced, growth in house prices was 3.1 percentage points lower than in places without one. Prices across a whole county can also rise while the nearest streets lose value.",
+      "you": false,
+      "share": "Will a data centre nearby lower your home’s value? Partly: one US study found a 7.2% fall within a mile of big new ones. Others found no loss, or higher prices nearby."
+    },
+    {
+      "slug": "backup-generators",
+      "q": "How often do data centres run their diesel generators, and does it matter?",
+      "cat": "Near you",
+      "keys": "diesel generator generators backup back-up emergency engine engines fumes smoke exhaust test testing hours permit permits nitrogen virginia california; backup power; diesel fumes",
+      "type": "how-much",
+      "guess": {
+        "prompt": "In 2023, how much of the pollution their permits allow did the backup generators at Virginia’s data centres give off?",
+        "options": [
+          "7%",
+          "30%",
+          "60%",
+          "95%"
+        ],
+        "right": 0
+      },
+      "result": "Rarely: about 3 to 10 hours a year for tests in Virginia, plus power cuts",
+      "reveal": "Virginia’s audit commission found the industry gave off 7% of what its permits allow in 2023, mostly from tests. The permits allow far more.",
+      "world": "The worry is what the permits allow. Virginia had about 8,000 of these generators in 2024. If all those in Northern Virginia reached their limits in a long power cut, they would give off over 9,000 tons of nitrogen oxides. That is about half of what everything in the region normally gives off in a year. In an emergency, US rules set no time limit. In 2026 the US government also let grid operators call on data centres’ generators as a last resort. PJM, the grid operator around Washington, D.C., says that order never came in July. Since July 2026, new data centres in Virginia must meet stricter limits.",
+      "you": false,
+      "share": "How often do data centres run their diesel generators? Rarely: about 3 to 10 hours a year for tests in Virginia, plus power cuts. In 2023 they gave off 7% of the pollution their permits allow."
     }
   ]
 }
