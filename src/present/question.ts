@@ -6,6 +6,7 @@
 //   phone ── fibre ── data centre ── servers ──── power plant ──── cooling
 //                                      electricity    CO2             water      <- where each meter fills
 
+import { warmHtml } from './warm';
 import type { Constants } from '../footprint/types';
 import type { SeriesFile } from '../footprint/series-types';
 import { aiRates, perRequest, requestsPerSecond, type RequestFootprint, type RequestKind, type Triple } from '../footprint/rates';
@@ -79,7 +80,7 @@ const UNITS = { e: 'Wh', w: 'mL', c: 'g' } as const;
 export const figureOf = (f: RequestFootprint, m: 'e' | 'w' | 'c'): Triple => (m === 'e' ? f.wh : m === 'w' ? f.waterMl : f.co2g);
 export const rangeLine = (t: Triple, m: 'e' | 'w' | 'c') => `range ${formatNumber(t[0])} to ${formatNumber(t[2])} ${UNITS[m]}`;
 
-/** "That was one question: about 0.34 Wh. Right now AI around the world uses about 4.92 MWh every second, ..." */
+/** "That was one question: about 0.33 Wh. Right now AI around the world uses about 4.92 MWh every second, ..." */
 export function endSentence(kind: RequestKind, c: Constants, s: SeriesFile): string {
   const k = KINDS.find((x) => x.kind === kind)!;
   const f = perRequest(kind, c);
@@ -97,7 +98,7 @@ function staticTable(c: Constants): string {
   return `<div class="table-scroll"><table class="per-req"><caption>One request, at the data centre (middle, then the range)</caption><thead><tr><th scope="col">Request</th><th scope="col">Electricity (Wh)</th><th scope="col">Water (mL)</th><th scope="col">CO₂ (g)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
-export function questionPageHtml(c: Constants, s: SeriesFile): string {
+export function questionPageHtml(c: Constants, s: SeriesFile, boilWh: number): string {
   const kinds = KINDS.map((k, i) => `<button type="button" class="kind" data-kind="${k.kind}" aria-pressed="${i === 0}" disabled>${k.label}</button>`).join('');
   const meter = (m: 'e' | 'w' | 'c', name: string) =>
     `<div class="meter ${m}"><div class="k">${name}</div><div class="v"><span class="num" id="m-${m}">0</span> <small>${UNITS[m]}</small></div><div class="r" id="m-${m}r"></div></div>`;
@@ -118,6 +119,7 @@ export function questionPageHtml(c: Constants, s: SeriesFile): string {
   <p class="sr-only" id="trip-status" aria-live="polite"></p>
   <p class="q-end" id="q-end" aria-live="polite"></p>
 </section>
+${warmHtml(c, boilWh)}
 <section class="col" aria-labelledby="t-h">
   <h2 id="t-h">All three, side by side</h2>
   ${staticTable(c)}

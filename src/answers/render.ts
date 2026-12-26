@@ -184,6 +184,8 @@ export function cardHtml(a: CardAnswer, progress?: { at: number; of: number }): 
 export const isRightChoice = (a: CardAnswer, choice: { k?: string; i?: number }) =>
   a.type === 'claim' ? choice.k === a.stamp : choice.i === a.guess!.right;
 
+/** Answers about what one request uses: /question shows the same figures as heat in a litre of water. */
+const AS_HEAT = ['one-question', 'pictures-and-video'];
 const FOR_YOU = `<p class="foryou">What this means for you: everyday questions barely register. What weighs more is <a href="${answerUrl('reasoning')}">thinking modes</a>, video and long, hard jobs, and how many data centres are built and what powers them. <a href="/your-ai-year">Work out your own year</a>.</p>`;
 
 type RevealAnswer = Pick<Answer, 'slug' | 'type' | 'stamp' | 'result' | 'reveal' | 'world' | 'you' | 'share' | 'points' | 'range'>;
@@ -274,6 +276,7 @@ ${correctionNote(a.slug, src)}
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
 ${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
 ${a.you ? FOR_YOU : ''}
+${AS_HEAT.includes(a.slug) ? `<p class="all-heat"><a href="/question#w-h">See it as heat: how warm a question, a picture and a video would make a litre of water</a></p>` : ''}
 ${/\b[kMGT]?Wh\b/.test(`${a.answer} ${a.world}`) ? UNITS_NOTE : ''}
 ${figureHtml(a, companies)}
 <div class="folds">

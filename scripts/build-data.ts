@@ -129,7 +129,7 @@ try {
   for (const [file, body] of [
     [HERO_OUT, `<!-- ${banner} -->\n${prebuilt.html}\n`],
     [HERO_CSS_OUT, `/* ${banner} */\n${prebuilt.css}`],
-    [QUESTION_OUT, `<!-- ${banner} -->\n${questionPageHtml(constantsNow, readJson<SeriesFile>(SERIES_OUT)!)}\n`],
+    [QUESTION_OUT, `<!-- ${banner} -->\n${questionPageHtml(constantsNow, readJson<SeriesFile>(SERIES_OUT)!, readJson<AnswersSource>(ANSWERS_SOURCE)!.ladder.find((r) => r.key === 'kettle')!.wh)}\n`],
     [SIM_OUT, `<!-- ${banner} -->\n${sim.html}\n`],
     [SIM_CSS_OUT, `/* ${banner} */\n${sim.css}`],
     [LIVE_OUT, `<!-- ${banner} -->\n${livePageHtml(constantsNow, readJson<SeriesFile>(SERIES_OUT)!, readJson<HubsFile>(HUBS_OUT)!.hubs)}\n`],

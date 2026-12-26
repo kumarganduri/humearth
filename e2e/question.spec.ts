@@ -73,3 +73,16 @@ test('choosing another kind mid-trip cancels it and starts clean (animations sta
   await expect(page.locator('#m-e')).toHaveText('0'); // the cancelled trip doesn’t keep filling the meters
   await expect(page.locator('#q-end')).toHaveText('');
 });
+
+test('put the kettle on: what a question, a picture and a video would do to a litre of water', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/q/pictures-and-video');
+  await page.locator('a[href="/question#w-h"]').click();
+  await expect(page.locator('#w-h')).toBeInViewport();
+  await expect(page.locator('#warm .w-deg')).toHaveText(['15.3 °C', '16.0 °C', '92 °C']);
+  const lit = await page.locator('#warm .w-up').evaluateAll((b) => b.map((x) => x.getBoundingClientRect().width));
+  expect(lit[2]!).toBeGreaterThan(lit[0]! * 50); // drawn to scale
+  await page.locator('.kind[data-kind="video"]').click();
+  await page.locator('#q-send').click();
+  await expect(page.locator('#q-end')).toContainText('that one video would warm a litre of water from 15 °C to about 92 °C');
+});

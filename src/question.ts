@@ -12,6 +12,7 @@ import './question.css';
 import { cleanUpV1, safeLocalStorage } from './legacy';
 import { formatNumber } from './present/format';
 import { endSentence, figureOf, meterProgress, rangeLine, STATIONS, type Station } from './present/question';
+import { warmSentence } from './present/warm';
 import { perRequest, type RequestKind } from './footprint/rates';
 import { kindSearch, readKind } from './present/links';
 import { replaceSearch } from './present/url';
@@ -129,7 +130,7 @@ function start(c: Constants, s: SeriesFile) {
       setMeters(meterProgress(trip.at, along));
       if (k < 1) return void (frame = requestAnimationFrame(step));
       setMeters({ e: 1, c: 1, w: 1 });
-      $('q-end').innerHTML = endSentence(kind, c, s);
+      $('q-end').innerHTML = `${endSentence(kind, c, s)} ${warmSentence(kind, c, Number($('warm').dataset.boilWh))}`;
       running = false;
       send.disabled = false;
     };

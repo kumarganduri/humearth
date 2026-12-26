@@ -8,6 +8,8 @@ const read = <T>(p: string) => JSON.parse(readFileSync(p, 'utf8')) as T;
 const c = read<Constants>('public/data/constants.json');
 const s = read<SeriesFile>('public/data/series.json');
 
+const boilWh = (JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as { ladder: { key: string; wh: number }[] }).ladder.find((r) => r.key === 'kettle')!.wh;
+
 describe('the journey', () => {
   it('a smooth path starts at the phone and ends at cooling, passing every station', () => {
     const d = smoothPath(LAYOUTS.wide.pts);
@@ -47,7 +49,7 @@ describe('the words', () => {
   });
 
   it('the page works without scripts: a table of all three kinds, controls disabled until JS wakes them', () => {
-    const h = questionPageHtml(c, s);
+    const h = questionPageHtml(c, s, boilWh);
     expect(h).toContain('<th scope="row">Question</th><td>0.33 <span class="rng">(0.24–2.9)</span></td>');
     expect(h).toContain('<th scope="row">Short video</th><td>90 <span class="rng">(25.3–944)</span></td>');
     expect(h).toMatch(/id="q-send" disabled/);
@@ -57,6 +59,6 @@ describe('the words', () => {
 
 describe('prebuilt page', () => {
   it('src/question.generated.html is up to date with public/data (run `npm run build:data`)', () => {
-    expect(readFileSync('src/question.generated.html', 'utf8')).toContain(questionPageHtml(c, s));
+    expect(readFileSync('src/question.generated.html', 'utf8')).toContain(questionPageHtml(c, s, boilWh));
   });
 });
