@@ -48,7 +48,7 @@ describe('calculatorHtml: prebuilt with the default week', () => {
   it('sliders start disabled at the default values (JS wakes them), outputs already filled in', () => {
     expect(h).toMatch(/id="u-questionsPerDay" data-k="questionsPerDay" min="0" max="100" step="1" value="20" disabled/);
     expect(h).toContain(outputsHtml(calculatorOutputs(DEFAULT_USAGE, c)));
-    expect(h).toContain('aria-live="polite"');
+    expect(h).toContain('id="calc-live" role="status"');
     expect(h).toContain("Your typing is small. Your video isn’t. And your voice is the big one.");
   });
 });

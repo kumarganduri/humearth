@@ -6,7 +6,6 @@ test('The sheet follows the number, and the number travels only after the #', as
   await page.goto('/planned');
   await expect(page.locator('#pl-n')).toBeEnabled();
   await expect(page.locator('#pl-title')).toHaveText('A 300 MW data centre');
-  await expect(page.locator('#pl-card')).toHaveAttribute('aria-live', 'polite');
   await expect(page.locator('#pl-card')).toContainText('homes');
   const sent: string[] = [];
   page.on('request', (r) => sent.push(r.url()));

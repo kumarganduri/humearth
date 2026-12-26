@@ -130,7 +130,7 @@ export function renderHero(d: HeroData): string {
   </div>
   <p class="passed-short" id="passed-short" aria-hidden="true">${esc(passedShort(d, latest))}</p>
   <div class="controls">
-    <output class="year num" id="year" for="slider">${latest}</output>
+    <output class="year num" id="year" for="slider" aria-live="off">${latest}</output><span class="sr-only" id="year-live" role="status"></span>
     <input type="range" id="slider" min="${m.years[0]!.year}" max="${m.years[m.years.length - 1]!.year}" step="1" value="${latest}" aria-label="Year" aria-valuetext="${latest}" disabled>
     <button type="button" class="btn" id="play" disabled>Play ${m.years[0]!.year} to ${m.years[m.years.length - 1]!.year}</button>
     <button type="button" class="icon-btn hum-btn js-only" id="hum" aria-pressed="false" aria-label="Turn on the hum" title="The hum: louder with more electricity, wavering in forecast years"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>

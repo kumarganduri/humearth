@@ -234,7 +234,7 @@ test('front door: press and hold counts in homes until you let go; the keyboard 
   await expect(page.locator('#hold-share')).toHaveAttribute('data-share-text', /not only AI/);
   // A screen reader's press: one click starts it, the next stops it.
   await btn.evaluate((b) => (b as HTMLButtonElement).click());
-  await expect(btn).toHaveText('Let go whenever you like');
+  await expect(btn).toHaveText('Press again to stop');
   await page.waitForTimeout(400);
   await btn.evaluate((b) => (b as HTMLButtonElement).click());
   await expect(btn).toHaveText('Hold it again');

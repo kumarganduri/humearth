@@ -57,7 +57,7 @@ export function simPageHtml(c: Constants, s: SeriesFile, gridList: Grid[]): stri
   const rows = grids
     .map((g) => {
       const v = START.mix[g.key] ?? 0;
-      return `<div class="row"><label for="s-${g.key}">${esc(g.name)}<span class="g">${esc(gridSource(g))}</span></label><input type="range" id="s-${g.key}" data-grid="${g.key}" min="0" max="100" step="5" value="${v}" disabled><output class="num" id="s-${g.key}v" for="s-${g.key}">${pct(r.shares[g.key] ?? 0)}</output></div>`;
+      return `<div class="row"><label for="s-${g.key}">${esc(g.name)}<span class="g">${esc(gridSource(g))}</span></label><input type="range" id="s-${g.key}" data-grid="${g.key}" min="0" max="100" step="5" value="${v}" disabled><output class="num" aria-live="off" id="s-${g.key}v" for="s-${g.key}">${pct(r.shares[g.key] ?? 0)}</output></div>`;
     })
     .join('');
   const each = grids
@@ -75,13 +75,14 @@ export function simPageHtml(c: Constants, s: SeriesFile, gridList: Grid[]): stri
     <h2 id="mix-h" class="sr-only">Your choices</h2>
     <div class="stack" id="s-stack" aria-hidden="true">${stackHtml(r, grids)}</div>
     ${rows}
-    <div class="row eff"><label for="s-eff">Efficiency<span class="g">lighter models, better chips</span></label><input type="range" id="s-eff" min="0" max="100" step="5" value="0" disabled><output class="num" id="s-effv" for="s-eff">0%</output></div>
+    <div class="row eff"><label for="s-eff">Efficiency<span class="g">lighter models, better chips</span></label><input type="range" id="s-eff" min="0" max="100" step="5" value="0" disabled><output class="num" aria-live="off" id="s-effv" for="s-eff">0%</output></div>
     <div class="sim-actions"><button type="button" class="btn solid" id="s-share" disabled>Share your 2030</button><button type="button" class="btn" id="s-reset" disabled>Start again</button></div>
     <p class="shared" id="s-shared" role="status"></p>
   </form>
   <div class="out">
     <div id="s-out">${outputsHtml(r, grids, co2Year)}</div>
-    <p class="verdict" id="s-verdict" aria-live="polite">${esc(verdict(r, s))}</p>
+    <p class="verdict" id="s-verdict">${esc(verdict(r, s))}</p>
+    <p class="sr-only" id="s-live" role="status"></p>
   </div>
 </div>
 <section class="col" aria-labelledby="e-h">

@@ -15,8 +15,8 @@
 .counts { display: grid; gap: 22px; }
 .count .k { font-size: .9rem; color: var(--color-text-muted); }
 .count .v { font: 600 clamp(2rem, 5vw, 3.4rem)/1.05 var(--num); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.count .v .num { display: inline-block; min-width: 7ch; } /* room for a full day's total from the first paint: units never slide */
-.count.w .v .num { min-width: 13ch; }
+.count .v .num { display: inline-block; min-width: min(7ch, 100%); } /* room for a full day's total from the first paint: units never slide */
+.count.w .v .num { min-width: min(13ch, 100%); }
 .count .v small { font-size: .4em; color: var(--color-text-muted); font-weight: 400; }
 .count.e .v { color: var(--color-data-centres); }
 .count.w .v { color: var(--water); }

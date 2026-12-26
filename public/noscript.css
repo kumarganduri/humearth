@@ -3,3 +3,5 @@
 .js-only { display: none !important; }
 /* Front door: with scripts off the verdicts show as text under each claim. */
 .fd-claim .after { display: flex !important; }
+/* The page doesn't wait for a script that isn't coming. */
+.late { display: none !important; }

@@ -25,14 +25,14 @@ test('an empty week says so, and the maximum week switches to kWh', async ({ pag
   await expect(page.locator('#calc-out [data-ch="energy"]')).toContainText('kWh');
 });
 
-test('keyboard: arrow keys change a slider and the sentence is announced (aria-live)', async ({ page }) => {
+test('keyboard: arrow keys change a slider and the sentence is announced, once', async ({ page }) => {
   await page.goto('/earth');
   await expect(page.locator(v)).toBeEnabled({ timeout: 10_000 });
   await page.locator(v).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#v-videosPerWeek')).toHaveText('2');
   await expect(page.locator('#calc-say')).toContainText('Your videos: 180 Wh');
-  await expect(page.locator('#calc-say')).toHaveAttribute('aria-live', 'polite');
+  await expect(page.locator('#calc-live')).toContainText('Your videos: 180 Wh');
 });
 
 test('"What actually reduces it" ranks your own week and follows the sliders', async ({ page }) => {

@@ -17,7 +17,7 @@ cleanUpV1(safeLocalStorage(), globalThis.location, globalThis.history);
 
 const $ = (id: string) => document.getElementById(id)!;
 const openedAt = Date.now();
-const TICK_MS = 100;
+const TICK_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1000 : 100;
 
 async function getJson<T>(name: string): Promise<T> {
   const r = await fetch(`/data/${name}.json`);

@@ -11,6 +11,7 @@ import './planned.css';
 import { amountText, convertHash, type Amount } from './answers/convert';
 import { plannedData, readSize, sheetTitle, sizeCardHtml, sizeFromHash, sizeProblem, sizeUrl, storyHtml, storyText, yardstickLine } from './answers/planned';
 import { homeFor, type LocalHome } from './answers/pure';
+import { cardSays, sayer } from './answers/say';
 import { bindShares } from './answers/share';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -22,6 +23,7 @@ function start() {
   const homes = $('homes-data')?.textContent;
   const home = homes ? homeFor(JSON.parse(homes) as LocalHome[], navigator.languages ?? [navigator.language]) : null;
   const presets = [...document.querySelectorAll<HTMLButtonElement>('.planned .preset')];
+  const say = sayer('pl-say');
   let linkTimer = 0;
 
   const update = (keep = true) => {
@@ -30,6 +32,7 @@ function start() {
     if (a) unit.value = a.u; // "1 GW" typed whole
     const ok = !!a && !sizeProblem(a, data.rungs, home);
     card.innerHTML = sizeCardHtml(a, data.rungs, home);
+    if (keep) say(cardSays(card));
     title.textContent = ok ? sheetTitle(a) : 'How big is it?';
     notes.hidden = take.hidden = !ok;
     num.setAttribute('aria-invalid', String(!ok));

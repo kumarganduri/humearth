@@ -27,6 +27,8 @@
 .fd-globe, .fd-legend, .counter { grid-column: 2; }
 .counter { justify-self: center; width: 100%; padding: 16px 18px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); max-width: 460px; }
 .counter .k, .counter .how { font-size: .875rem; color: var(--color-text-muted); }
+.ctr-hold { min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-text-muted); font: 400 .8125rem/1 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ctr-hold:hover { color: var(--color-data-centres); }
 .hold-note { font-size: .8125rem; color: var(--color-text-muted); }
 .counter .how { margin-top: 6px !important; font-size: .8125rem; }
 .counter .v { font: 600 clamp(1.8rem, 4.6vw, 2.4rem)/1.15 var(--num); color: var(--color-data-centres); font-variant-numeric: tabular-nums; }
@@ -127,8 +129,8 @@
 /* 5. the lookup */
 .find label { display: block; font-weight: 700; margin: 12px 0 8px; }
 .find input { width: 100%; min-height: 52px; padding: 0 16px; border-radius: var(--rounded-md); border: 1.5px solid #5C6573; background: var(--color-surface); color: var(--color-text); font: inherit; }
-.find input:focus { border-color: var(--color-focus); outline: none; }
-.find .note { font-size: .9rem; min-height: 1.4em; }
+.find input:focus { border-color: var(--color-focus); }
+.find .note { font-size: .9rem; min-height: 1.4em; overflow-wrap: anywhere; }
 .picks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
 .picks li { border-bottom: 1px solid var(--color-rule); }
 .picks a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 12px 2px; color: var(--color-text); text-decoration: none; min-height: 48px; }

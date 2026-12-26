@@ -1,10 +1,11 @@
 // /2030: every slider re-runs the same model the page was prebuilt with (rates.ts simulate2030).
 //
-//   grid sliders + efficiency ──input──► simulate2030 ──► stack (shares), gauges, verdict (polite live region)
+//   grid sliders + efficiency ──input──► simulate2030 ──► stack (shares), gauges, verdict (said once the slider rests)
 import './analytics'; // visitor counts, real site only
 import './base.css';
 import './sim.css';
 import './sim.generated.css'; // the prebuilt starting point's widths (moved out of style="" for the CSP)
+import { sayer } from './answers/say';
 import { cleanUpV1, safeLocalStorage } from './legacy';
 import { simGrids, simulate2030, type SimInput } from './footprint/rates';
 import { outputsHtml, shareText, START, verdict } from './present/sim';
@@ -30,6 +31,7 @@ function start(c: Constants, s: SeriesFile, g: GridsFile) {
   const eff = $<HTMLInputElement>('s-eff');
   const co2Year = s.metrics.co2.latestMeasuredYear;
 
+  const say = sayer('s-live');
   let last: ReturnType<typeof simulate2030> | undefined;
   const update = () => {
     const r = (last = simulate2030(s, c, grids, {
@@ -46,7 +48,7 @@ function start(c: Constants, s: SeriesFile, g: GridsFile) {
     out.innerHTML = stylesToData(outputsHtml(r, grids, co2Year)); // never hand style="" to the parser
     applyStyleData(out);
     const v = verdict(r, s);
-    if ($('s-verdict').textContent !== v) $('s-verdict').textContent = v;
+    if ($('s-verdict').textContent !== v) { $('s-verdict').textContent = v; say(v); }
   };
   // Your choices live in the link (?mix=clean:60,world:40&eff=50), written when a slider is released.
   const mixNow = () => Object.fromEntries(sliders.map((i) => [i.dataset.grid!, Number(i.value)]));

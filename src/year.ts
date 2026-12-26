@@ -8,6 +8,7 @@ import './analytics';
 import './base.css';
 import './answers.css';
 import './year.css';
+import { cardSays, sayer } from './answers/say';
 import { bindShares } from './answers/share';
 import { homeFor, type LocalHome } from './answers/pure';
 import { breakdown, shareHash, shareText, usageFromHash, yearCardHtml, yearResult, YEAR_PATH, type YearCompare } from './present/year';
@@ -33,10 +34,12 @@ function start() {
   const presets = [...document.querySelectorAll<HTMLButtonElement>('.year .preset')];
   const share = $('y-share');
   const read = (): Usage => Object.fromEntries(inputs.map((i) => [i.dataset.k!, Number(i.value)])) as unknown as Usage;
-  const update = () => {
+  const say = sayer('y-live');
+  const update = (aloud = true) => {
     const y = yearResult(read(), c);
     for (const i of inputs) $(`v-${i.dataset.k}`)!.textContent = i.value;
     $('y-card')!.innerHTML = yearCardHtml(y, cmp);
+    if (aloud) say(cardSays($('y-card')!));
     $('y-say')!.textContent = breakdown(y, c);
     for (const b of presets) b.setAttribute('aria-pressed', String(Number(b.dataset.q) === y.usage.questionsPerDay && Number(b.dataset.p) === y.usage.picturesPerWeek && Number(b.dataset.v) === y.usage.videosPerWeek));
     if (share) {
@@ -45,18 +48,18 @@ function start() {
       share.querySelector('.share-done')!.textContent = '';
     }
   };
-  const set = (u: Usage) => {
+  const set = (u: Usage, aloud = true) => {
     for (const i of inputs) i.value = String(u[i.dataset.k as keyof Usage]);
-    update();
+    update(aloud);
   };
   for (const i of inputs) {
-    i.addEventListener('input', update);
+    i.addEventListener('input', () => update());
     i.disabled = false;
   }
   for (const b of presets) b.addEventListener('click', () => set({ questionsPerDay: Number(b.dataset.q), picturesPerWeek: Number(b.dataset.p), videosPerWeek: Number(b.dataset.v) }));
   const shared = usageFromHash(location.hash);
-  if (shared) set(shared);
-  else update(); // the visitor's own country's home, where Hum has one
+  if (shared) set(shared, false);
+  else update(false); // the visitor's own country's home, where Hum has one
   bindShares();
 }
 

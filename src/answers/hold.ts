@@ -33,7 +33,7 @@ export const holdShare = (seconds: number, allWh: number, home: HoldHome) => `I 
 
 export function holdHtml(home: HoldHome): string {
   return `<div class="hold" id="hold-box" data-home-wh="${home.wh}" data-home="${home.label}">
-    <p class="hold-do"><button type="button" class="btn" id="hold">Press and hold</button> <span class="muted" id="hold-hint">Each light is one home’s electricity for a whole year.</span></p>
+    <p class="hold-do"><button type="button" class="btn" id="hold" aria-describedby="hold-hint">Press and hold</button> <span class="muted" id="hold-hint">Each light is one home’s electricity for a whole year.</span></p>
     <p class="lights" id="hold-lights" aria-hidden="true"></p>
     <p class="hold-said" id="hold-said" aria-live="polite"></p>
     <div class="hold-more" id="hold-more" hidden><div class="share" id="hold-share" data-share-text="" data-share-url="https://humearth.org/"><button type="button" class="btn">Share</button><span class="share-done" aria-live="polite"></span></div><p class="hold-note">That’s every data centre, for everything online, not only AI. <a href="/q/world-share">What share of the world’s electricity is that?</a></p></div>

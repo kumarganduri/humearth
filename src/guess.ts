@@ -28,7 +28,7 @@ function start() {
 
   /** 12 screen pixels (DESIGN.md's floor for text), in the drawing's own units. */
   let unit = 12;
-  const measure = () => { unit = (12.5 * VIEW) / Math.max(200, stage.clientWidth); };
+  const measure = () => { unit = (12.5 * VIEW) / Math.max(140, stage.clientWidth); };
   const words = (y: number, cls: string, text: string) => `<text x="${CENTRE}" y="${y}" class="${cls}" font-size="${unit.toFixed(2)}">${text}</text>`;
   /** Text beside a circle: above it, or on a pointer from a circle too small to see. */
   const label = (text: string, rad: number, cls: string, side: 1 | -1) => {
@@ -97,7 +97,7 @@ function start() {
     $('g-ask')!.textContent = r().ask;
     $('g-hint')!.textContent = r().hint;
     now!.textContent = 'Drag the light';
-    size!.value = String(toStep(r(), wh)); size!.max = String(STEPS); size!.removeAttribute('aria-valuetext');
+    size!.value = String(toStep(r(), wh)); size!.max = String(STEPS); size!.setAttribute('aria-valuetext', `not set yet, waiting at ${guessWords(r(), wh)}`);
     lock!.disabled = true;
     doing!.hidden = false; after!.hidden = true; end!.hidden = true;
     draw();

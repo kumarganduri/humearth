@@ -23,6 +23,8 @@ export interface GlobeOptions {
   onPick: (name: string | null, at: { x: number; y: number }) => void;
   /** Always centre the globe in its box (the front door), instead of right of centre on wide screens (/earth). */
   centred?: boolean;
+  /** What a screen reader hears for the picture; /earth's points to the list beside it. */
+  label?: string;
   /** Called when turning starts or stops (including when a drag stops it), so controls stay in sync. */
   onSpinChange?: (spinning: boolean) => void;
 }
@@ -72,7 +74,7 @@ export function createGlobe(o: GlobeOptions): Globe {
   const canvas = document.createElement('canvas');
   canvas.className = 'globe-canvas';
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'A turning Earth at night. Countries light up when the world\'s data centres use more electricity than they do; the list beside it says which.');
+  canvas.setAttribute('aria-label', o.label ?? 'A turning Earth at night. Countries light up when the world’s data centres use more electricity than they do; the list beside it says which.');
   o.host.append(canvas);
   const ctx = canvas.getContext('2d')!;
 

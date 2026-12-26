@@ -25,6 +25,7 @@ import { countryNote, passedCount, passedFor, passedListHtml, passedShort } from
 import type { Constants, HubsFile } from './footprint/types';
 import type { Globe } from './globe/earth';
 import type { HumSynth } from './sound/synth';
+import { sayer } from './answers/say';
 import { humFor, type HumTone } from './sound/hum';
 
 cleanUpV1(safeLocalStorage(), globalThis.location, globalThis.history);
@@ -188,6 +189,7 @@ function start(d: HeroData) {
   const slider = $<HTMLInputElement>('slider');
   const play = $<HTMLButtonElement>('play');
   const playLabel = play.textContent ?? 'Play';
+  const say = sayer('year-live', 300);
   let timer: number | undefined;
 
   const setYear = (year: number) => {
@@ -207,22 +209,23 @@ function start(d: HeroData) {
   startHum(() => humFor(m, Number(slider.value)));
   // The year lives in the link (?year=2030), written when a choice settles: slider released, Play ended.
   const syncUrl = () => replaceSearch(yearSearch(Number(slider.value), m.latestMeasuredYear));
-  const stop = () => {
+  const stop = (aloud = true) => {
     if (timer !== undefined) clearInterval(timer);
     timer = undefined;
     play.textContent = playLabel;
     play.setAttribute('aria-pressed', 'false');
+    if (aloud) say(slider.getAttribute('aria-valuetext') ?? ''); // where Play ended; every year on the way would talk over itself
     syncUrl();
   };
 
   slider.addEventListener('input', () => {
-    if (timer !== undefined) stop();
+    if (timer !== undefined) stop(false); // the slider says its own year
     setYear(Number(slider.value));
   });
   slider.addEventListener('change', syncUrl);
   play.addEventListener('click', () => {
     if (timer !== undefined) return stop();
-    if (reduceMotion()) return (setYear(last), syncUrl()); // no animation: jump to the end
+    if (reduceMotion()) return (setYear(last), stop()); // no animation: jump to the end
     let year = Number(slider.value) >= last ? first : Number(slider.value);
     setYear(year);
     play.textContent = 'Pause';
@@ -261,12 +264,14 @@ function updatePassed(d: HeroData, year: number) {
 /** "Your part": every slider recomputes the week with the same engine the page was built with. */
 function startCalculator(c: Constants) {
   const inputs = [...document.querySelectorAll<HTMLInputElement>('#your-part input[type=range]')];
+  const say = sayer('calc-live');
   const update = () => {
     const usage = clampUsage(Object.fromEntries(inputs.map((i) => [i.dataset.k!, i.value])));
     for (const i of inputs) $(`v-${i.dataset.k}`).textContent = i.value;
     const o = calculatorOutputs(usage, c);
     $('calc-out').innerHTML = outputsHtml(o);
     $('calc-say').textContent = o.sentence;
+    say(o.sentence);
     // "What actually reduces it" follows your answers (bar widths go through the CSSOM: CSP).
     const cuts = $('cuts');
     cuts.innerHTML = stylesToData(reduceBarsHtml(usage, c));

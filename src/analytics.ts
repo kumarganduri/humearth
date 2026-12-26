@@ -29,4 +29,7 @@ export function startAnalytics(doc: Document = document, hostname = location.hos
   doc.head.append(s);
 }
 
-if (typeof document !== 'undefined') startAnalytics();
+if (typeof document !== 'undefined') {
+  document.documentElement.classList.add('awake'); // every page's script imports this file first: the page works, so no .late notice
+  startAnalytics();
+}
