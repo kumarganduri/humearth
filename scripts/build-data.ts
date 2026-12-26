@@ -158,8 +158,8 @@ try {
   const sourceFiles = Object.fromEntries(readdirSync('data/sources').filter((f) => f.endsWith('.source.json')).map((f) => [f.replace('.source.json', ''), JSON.parse(readFileSync(`data/sources/${f}`, 'utf8'))]));
   const fresh = readJson<FreshnessFile>('data/freshness.json');
   writeFileSync('sources.html', pageShell({
-    title: 'The weekly source check · Hum', description: 'Every number on Hum comes from a quote on its source’s own page. Every week a script tries to open each page again and looks for each quote. Here is what the check found.',
-    path: '/sources', ogImage: '/og/sources.png', ogAlt: 'Hum: the weekly source check.', body: sourcesBody(quoteRows(sourceFiles, fresh), fresh),
+    title: 'The weekly source check · Hum', description: 'Every number on Hum rests on a quote from its source’s own page. Every week a script looks for each quote again. This is what it found.',
+    path: '/sources', ogImage: '/og/sources.png', ogAlt: 'The night globe beside: The weekly source check, with how many quotes were found on their pages.', body: sourcesBody(quoteRows(sourceFiles, fresh), fresh),
   }));
   // Open data: the page, and the answers and every quote as spreadsheet files.
   const allQuotes = quoteRows(sourceFiles, null);
@@ -167,7 +167,7 @@ try {
   writeFileSync('public/data/sources.csv', sourcesCsv(allQuotes));
   writeFileSync('public/data/sums.csv', sumsCsv(src));
   writeFileSync('open-data.html', pageShell({
-    title: 'Use Hum’s data · Hum', description: 'Download every answer and every quote behind Hum as spreadsheet or JSON files. Free to use, with what to keep in mind.',
+    title: 'Use Hum’s data: free to download', description: 'Download every answer and every quote behind Hum as spreadsheet or JSON files. Free to use, with what to keep in mind.',
     path: '/open-data', ...pageCard('open-data', src), body: dataBody(src, { quotes: allQuotes.length, pages: new Set(allQuotes.map((q) => q.url)).size }, REPO), ld: dataLd(src, REPO),
   }));
   // Your year of AI: the calculator, prebuilt with an average user's year (the same engine as /earth's "Your part").
@@ -181,7 +181,7 @@ try {
   }));
   writeFileSync('your-ai-year.html', pageShell({
     title: 'Your year of AI · Hum', description: 'How much electricity, CO₂ and water does your own AI use add up to in a year? Set the sliders; every figure is a range with its sources.',
-    path: YEAR_PATH, ogImage: '/og/year.png', ogAlt: 'Hum: your year of AI, in electricity, CO₂ and water.', body: yearPageHtml(readJson<Constants>(OUT)!, yearCompare(src), homesData(src)), script: '/src/year.ts',
+    path: YEAR_PATH, ogImage: '/og/year.png', ogAlt: 'The night globe beside: Your year of AI: electricity, CO₂ and water, with the yearly electricity of a typical ChatGPT user.', body: yearPageHtml(readJson<Constants>(OUT)!, yearCompare(src), homesData(src)), script: '/src/year.ts',
   }));
   writeFileSync('public/sitemap.xml', sitemapXml(src));
   writeFileSync('public/feed.xml', feedXml(src));

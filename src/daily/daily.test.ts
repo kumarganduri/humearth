@@ -75,7 +75,7 @@ describe('your streak, on this device only', () => {
     expect(load({ getItem: () => '{"played":{"2":"right","x":"right","3":"maybe"},"streak":1,"lastDay":2}' }).played).toEqual({ 2: 'right' });
   });
   it('the share text has no spoiler', () => {
-    expect(shareText(12, true, 4)).toBe('Hum, more or less? #12 ✅ · 4 in a row\nhumearth.org/daily');
-    expect(shareText(12, false, 0)).toBe('Hum, more or less? #12 ❌\nhumearth.org/daily');
+    expect(shareText(12, true, 4)).toBe('Hum, more or less? #12 ✅ · 4 in a row\nhttps://humearth.org/daily');
+    expect(shareText(12, false, 0)).toBe('Hum, more or less? #12 ❌\nhttps://humearth.org/daily');
   });
 });

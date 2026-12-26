@@ -56,7 +56,7 @@ describe('Your year of AI', () => {
     const html = yearCardHtml(yearResult({ questionsPerDay: 20, picturesPerWeek: 5, videosPerWeek: 2 }, c), cmp);
     expect((html.match(/class="rng"/g) ?? []).length).toBe(3);
     expect((html.match(/class="mid num derived"/g) ?? []).length).toBe(3);
-    expect(shareText(yearResult({ questionsPerDay: 20, picturesPerWeek: 0, videosPerWeek: 0 }, c))).toMatch(/^My year of AI, by Hum’s sums: about [\d.,]+ k?Wh of electricity and [\d.,]+ k?g of CO₂ \(from [\d.,]+ to [\d.,]+ k?g\)/);
+    expect(shareText(yearResult({ questionsPerDay: 20, picturesPerWeek: 0, videosPerWeek: 0 }, c), cmp)).toMatch(/^My year of AI, by Hum’s sums: about [\d.,]+ k?Wh of electricity \([\d.,]+ phone charges\) and [\d.,]+ k?g of CO₂ \(from [\d.,]+ to [\d.,]+ k?g\)/);
   });
   it('prebuilds an average user’s year with the sliders off until the script wakes them', () => {
     const page = yearPageHtml(c, cmp, '');

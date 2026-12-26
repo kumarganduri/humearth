@@ -31,7 +31,7 @@
 .counter .how { margin-top: 6px !important; font-size: .8125rem; }
 .counter .v { font: 600 clamp(1.8rem, 4.6vw, 2.4rem)/1.15 var(--num); color: var(--color-data-centres); font-variant-numeric: tabular-nums; }
 /* Press and hold: a light for each home's year. */
-.hold { margin-top: 12px; display: grid; gap: 8px; }
+.hold { scroll-margin-top: 130px; /* a shared link opens here, with the counter above it */ margin-top: 12px; display: grid; gap: 8px; }
 .hold-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: .875rem; }
 #hold { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #hold.held { background: var(--color-data-centres); color: var(--color-night); }

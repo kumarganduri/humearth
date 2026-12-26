@@ -7,12 +7,12 @@
 //   convert  the page's own opening example, in homes and shares
 //   others   headline, one figure, one line
 //
-// Text uses "CO2": the card fonts have no subscript two.
+// The card fonts have no subscript two: `cardText` draws the 2 of CO₂ small and low.
 
 import { esc } from '../present/format';
 import { START, amountText, isPower, lines, toWh } from './convert';
 import { checkedClaims, VERDICT_ORDER } from './extra';
-import { wrap } from './og';
+import { cardText, wrap, wrapEven } from './og';
 import { QUIZ_SIZE } from './pure';
 import { CLAIM_CHOICES, topicSlug } from './render';
 import { START_SIZE } from './planned';
@@ -28,30 +28,30 @@ export const QUIZ_CARD_CLAIM = 'bottle-of-water';
 export const CARD_PAGES = ['guess', 'read', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'planned', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
 export type CardPage = (typeof CARD_PAGES)[number];
 
-const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${esc(s)}</text>`;
-const body = (x: number, y: number, size: number, s: string, fill = C.muted, weight = 400) => `<text x="${x}" y="${y}" font-family="Atkinson Hyperlegible Next" font-weight="${weight}" font-size="${size}" fill="${fill}">${esc(s)}</text>`;
-const mono = (x: number, y: number, size: number, s: string, fill = C.dc) => `<text x="${x}" y="${y}" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="${size}" fill="${fill}">${esc(s)}</text>`;
+const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${cardText(s)}</text>`;
+const body = (x: number, y: number, size: number, s: string, fill = C.muted, weight = 400) => `<text x="${x}" y="${y}" font-family="Atkinson Hyperlegible Next" font-weight="${weight}" font-size="${size}" fill="${fill}">${cardText(s)}</text>`;
+const mono = (x: number, y: number, size: number, s: string, fill = C.dc) => `<text x="${x}" y="${y}" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="${size}" fill="${fill}">${cardText(s)}</text>`;
 
 /** What a plain card says. */
-function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>, src: AnswersSource): { headline: string[]; figure: string; caption: string } {
+function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>, src: AnswersSource): Words {
   const n = src.answers.length, sums = Object.keys(src.calcs).length;
   switch (page) {
     case 'read': return { headline: ['Paste a news story.', 'Hum reads it with you.'], figure: 'Claims, sizes, jargon', caption: 'What has been checked, and how big the numbers are. The text stays with you' };
-    case 'in-brief': return { headline: ['Every answer,', 'in plain words.'], figure: `${n} answers, one page`, caption: "AI’s electricity, water and CO2, with no units to decode" };
+    case 'in-brief': return { headline: ['Every answer,', 'in plain words.'], figure: `${n} answers, one page`, caption: "AI’s electricity, water and CO₂, with no units to decode" };
     case 'sums': return { headline: ["Check Hum’s sums."], figure: `${sums} sums, all shown`, caption: 'Each with arithmetic you can type into a calculator' };
     case 'glossary': return { headline: ['MW, TWh, PUE, inference:', 'what do they mean?'], figure: `${src.glossary?.length ?? 0} terms, in plain words`, caption: 'The words and units in reports about AI and data centres' };
-    case 'topics': return { headline: ["AI’s electricity, water", 'and CO2: straight answers.'], figure: `${n} reviewed answers`, caption: 'By topic, every number sourced' };
+    case 'topics': return { headline: ["AI’s electricity, water", 'and CO₂: straight answers.'], figure: `${n} reviewed answers`, caption: 'By topic, every number sourced' };
     case 'new': return { headline: ["What’s new on Hum."], figure: `${n} answers so far`, caption: 'Newest first, with a feed to follow' };
     case 'near-a-data-centre': return { headline: ['A data centre is', 'planned near you?'], figure: 'Noise, water, bills, jobs', caption: 'What is known, what is not, and every source' };
     case 'planned': {
       const home = lines(toWh(START_SIZE), src.ladder).find((l) => l.key === 'home')!;
       return { headline: ['How big is the data', 'centre planned near you?'], figure: `${amountText(START_SIZE)}: ${home.big} ${home.rest}`, caption: 'At full power all year, a ceiling. What is known, and what to ask' };
     }
-    case 'for-teachers': return { headline: ['Teach a class to check', 'a claim at its source.'], figure: 'One lesson, free to print', caption: "Using what people say about AI’s electricity, water and CO2" };
-    case 'press': return { headline: ['For journalists:', 'the numbers and sources.'], figure: `${checkedClaims(src).length} checked claims`, caption: "On AI’s electricity, water and CO2, and how to quote Hum" };
+    case 'for-teachers': return { headline: ['Teach a class to check', 'a claim at its source.'], figure: 'One lesson, free to print', caption: "Using what people say about AI’s electricity, water and CO₂" };
+    case 'press': return { headline: ['For journalists:', 'the numbers and sources.'], figure: `${checkedClaims(src).length} checked claims`, caption: "On AI’s electricity, water and CO₂, and how to quote Hum" };
     case 'open-data': return { headline: ["Use Hum’s data.", 'It is free.'], figure: `${n} answers, ${sums} sums`, caption: 'And every quote behind them, with its link and check date' };
     case 'about': return { headline: ['Who makes Hum,', 'and who pays for it?'], figure: 'No company funds it', caption: 'Independent and open source' };
-    case 'today': return { headline: ['One question a day.', 'Guess before you look.'], figure: 'Then see the sources', caption: 'On AI’s electricity, water and CO2' };
+    case 'today': return { headline: ['One question a day.', 'Guess before you look.'], figure: 'Then see the sources', caption: 'On AI’s electricity, water and CO₂' };
     case 'corrections': return { headline: ['What Hum got wrong,', 'and fixed.'], figure: 'Every correction, listed', caption: 'The day, what was wrong, and what the site says now' };
   }
 }
@@ -59,10 +59,10 @@ function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>,
 /** One card's parts: what is drawn, and the same thing in words for people who can't see the picture. */
 function card(page: CardPage, src: AnswersSource): { art: string; alt: string } {
   if (page === 'guess') {
-    // A phone charge as the ring, and a guess that is plainly too big or too small for no one: just the question.
+    // A phone charge as the ring and a question mark in it: the card asks, and gives nothing away.
     return {
-      art: `${serif(72, 236, 74, 'How much electricity')}${serif(72, 312, 74, 'does one question use?')}${body(72, 378, 30, 'The ring is one phone charge. How big is the light?')}${mono(72, 462, 44, 'Three guesses')}<circle cx="930" cy="300" r="170" fill="none" stroke="#7D93B5" stroke-width="3"/><text x="930" y="322" text-anchor="middle" font-family="Instrument Serif" font-size="120" fill="${C.ai}">?</text>`,
-      alt: 'Three guesses: how much electricity does one ChatGPT question use? A ring the size of one phone charge, with a question mark inside.',
+      art: `${['How much electricity', 'does one ChatGPT', 'question use?'].map((l, i) => serif(72, 186 + i * 74, 72, l)).join('')}${body(72, 392, 32, 'The ring is one full phone charge.')}${body(72, 434, 32, 'How much of it would one question fill?')}${mono(72, 504, 42, 'Three guesses')}<circle cx="930" cy="300" r="180" fill="none" stroke="#7D93B5" stroke-width="3"/><text x="930" y="322" text-anchor="middle" font-family="Instrument Serif" font-size="120" fill="${C.ai}">?</text>`,
+      alt: 'Three guesses: how much electricity does one ChatGPT question use? A ring the size of one full phone charge, with a question mark inside.',
     };
   }
   if (page === 'quiz') {
@@ -97,27 +97,31 @@ function card(page: CardPage, src: AnswersSource): { art: string; alt: string } 
     const what: Record<string, string> = { ai: 'of AI’s yearly electricity', all: 'of all the world’s data centres' };
     const row = shown.map((l) => ({ big: l.big, rest: what[l.key] ?? l.rest }));
     return {
-      art: `${serif(72, 206, 66, `What does “${amountText(START)}” mean?`)}${row.map((r, i) => `${mono(72, 292 + i * 66, 44, r.big)}${body(330, 290 + i * 66, 30, r.rest, C.text)}`).join('')}${body(72, 292 + row.length * 66 - 8, 24, isPower(START.u) ? 'At full power every hour of a year: a ceiling. Now try your own number.' : 'Now try your own number.')}`,
+      art: `${serif(72, 206, 66, `What does “${amountText(START)}” mean?`)}${row.map((r, i) => `${mono(72, 292 + i * 66, 44, r.big)}${body(330, 290 + i * 66, 30, r.rest, C.text)}`).join('')}${body(72, 292 + row.length * 66 - 4, 30, isPower(START.u) ? 'At full power every hour of a year: a ceiling. Now try your own number.' : 'Now try your own number.')}`,
       alt: `What does ${amountText(START)} mean? At full power for a year, about ${row.map((r) => `${r.big} ${r.rest}`).join(', ')}.`,
     };
   }
   return plain(words(page, src));
 }
 
-function plain(w: { headline: string[]; figure: string; caption: string }): { art: string; alt: string } {
-  const figY = 226 + (w.headline.length - 1) * 74 + 100;
+interface Words { /** What the card is about, when the headline alone doesn't say ("Near you"). */ lead?: string; headline: string[]; figure: string; caption: string | string[] }
+function plain(w: Words): { art: string; alt: string } {
+  const top = w.lead ? 244 : 220;
+  const figY = top + (w.headline.length - 1) * 74 + 96;
+  const caption = Array.isArray(w.caption) ? w.caption : wrapEven(w.caption, 66);
+  const words = Array.isArray(w.caption) ? w.caption.join(' ') : w.caption;
   return {
-    art: `${w.headline.map((l, i) => serif(72, 226 + i * 74, 70, l)).join('')}${mono(72, figY, 46, w.figure)}${body(72, figY + 50, 28, w.caption)}`,
-    alt: `${w.headline.join(' ')} ${w.figure}. ${w.caption}`.replace(/([^.?!])$/, '$1.'),
+    art: `${w.lead ? body(72, 172, 32, w.lead) : ''}${w.headline.map((l, i) => serif(72, top + i * 74, 74, l)).join('')}${mono(72, figY, 46, w.figure)}${caption.map((l, i) => body(72, figY + 56 + i * 42, 32, l)).join('')}`,
+    alt: `${w.lead ? `${w.lead}: ` : ''}${w.headline.join(' ')}${/[.?!]$/.test(w.headline.at(-1)!) ? '' : '.'} ${w.figure}. ${words}`.replace(/([^.?!])$/, '$1.'),
   };
 }
 
 const frame = (art: string, path: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="${C.night}"/>
-${serif(72, 104, 52, 'Hum')}
+${serif(72, 96, 52, 'Hum')}
 ${art}
 <line x1="72" y1="548" x2="1128" y2="548" stroke="${C.rule}" stroke-width="2"/>
-${body(72, 592, 22, `humearth.org/${path} · every number sourced`, C.muted, 700)}
+${body(72, 594, 26, `humearth.org/${path} · every number sourced`, C.muted, 700)}
 </svg>`;
 
 export const pageCardSvg = (page: CardPage, src: AnswersSource) => frame(card(page, src).art, page);
@@ -125,10 +129,10 @@ export const pageCardSvg = (page: CardPage, src: AnswersSource) => frame(card(pa
 /** The two fields pageShell needs for a page that has its own card. */
 export const pageCard = (page: CardPage, src: AnswersSource) => ({ ogImage: `/og/${page}.png`, ogAlt: card(page, src).alt });
 
-/** A topic page's card: its name, how many answers it has, and its first question. */
-function topicWords(cat: Category, src: AnswersSource) {
+/** A topic page's card: its name, how many answers it has, and the first questions in it that fit on a line. */
+function topicWords(cat: Category, src: AnswersSource): Words {
   const list = src.answers.filter((a) => a.cat === cat);
-  return { headline: wrap(cat, 24), figure: `${list.length} reviewed ${list.length === 1 ? 'answer' : 'answers'}`, caption: list[0]!.q.replace(/₂/g, '2') };
+  return { lead: 'AI and data centres', headline: wrap(cat, 28), figure: `${list.length} reviewed ${list.length === 1 ? 'answer' : 'answers'}`, caption: list.map((a) => a.q).filter((q) => q.length <= 68).slice(0, 3) };
 }
 export const topicCardSvg = (cat: Category, src: AnswersSource) => frame(plain(topicWords(cat, src)).art, `topics/${topicSlug(cat)}`);
-export const topicCard = (cat: Category, src: AnswersSource) => ({ ogImage: `/og/topics/${topicSlug(cat)}.png`, ogAlt: plain({ ...topicWords(cat, src), headline: [`${cat}:`] }).alt });
+export const topicCard = (cat: Category, src: AnswersSource) => ({ ogImage: `/og/topics/${topicSlug(cat)}.png`, ogAlt: plain(topicWords(cat, src)).alt });

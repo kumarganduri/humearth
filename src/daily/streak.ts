@@ -50,5 +50,5 @@ export const currentStreak = (r: DailyRecord, today: number) => (r.lastDay >= to
 
 /** No spoilers: the day, right or wrong, the streak, the link. */
 export function shareText(day: number, right: boolean, streak: number): string {
-  return `Hum, more or less? #${day} ${right ? '✅' : '❌'}${streak > 1 ? ` · ${streak} in a row` : ''}\nhumearth.org/daily`;
+  return `Hum, more or less? #${day} ${right ? '✅' : '❌'}${streak > 1 ? ` · ${streak} in a row` : ''}\nhttps://humearth.org/daily`;
 }

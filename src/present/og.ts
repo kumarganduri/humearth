@@ -10,7 +10,8 @@ import type { GridsFile, HubsFile, ImpactsFile } from '../footprint/types';
 import { aiRates, perRequest, requestsPerSecond, simGrids, simulate2030, todayTWh } from '../footprint/rates';
 import { START_ROTATION } from '../globe/earth';
 import { esc, formatMt, formatNumber } from './format';
-import { wrapEven } from '../answers/og';
+import { cardText as drawn, wrapEven } from '../answers/og';
+import { dateWords } from '../answers/render';
 import { resultRange } from './share-preview';
 import { passedFor } from './earth';
 import type { HeroData } from './hero';
@@ -48,7 +49,7 @@ export function cardText(page: OgPage, d: OgData): CardText {
       const rows = passedFor(d, year);
       const on = rows.filter((r) => r.on);
       return {
-        headline: ["The world's data centres", 'already use as much', 'electricity as a country.'],
+        headline: ['The world’s data centres', 'already use as much', 'electricity as a country.'],
         figure: `${formatNumber(twh)} TWh a year`,
         caption: `Already past ${on.length} of the ${rows.length} countries compared, ${on[on.length - 1]?.name ?? 'none yet'} included`,
       };
@@ -58,7 +59,7 @@ export function cardText(page: OgPage, d: OgData): CardText {
       return {
         headline: ['Follow one AI question', 'out of your phone.'],
         figure: `${formatNumber(q.wh[1])} Wh each`,
-        caption: `AI uses about ${formatNumber(requestsPerSecond(q, rates))} questions' worth every second`,
+        caption: `AI uses about ${formatNumber(requestsPerSecond(q, rates))} questions’ worth every second`,
       };
     }
     case 'live': {
@@ -72,16 +73,16 @@ export function cardText(page: OgPage, d: OgData): CardText {
     case '2030': {
       const base = simulate2030(d.series, c, simGrids(d.grids.grids, c), { mix: { world: 1 }, efficiency: 0 });
       return {
-        headline: ["It's 2030. You decide", 'where data centres', 'get their power.'],
+        headline: ['It’s 2030. You decide', 'where data centres', 'get their power.'],
         figure: `${formatNumber(base.baseTWh)} TWh a year`,
-        caption: 'The IEA forecast. Now choose the grids and see the CO2.',
+        caption: 'The IEA forecast. Now choose the grids and see the CO₂.',
       };
     }
     case 'year': {
-      if (!d.year) return { headline: ['Your year of AI.'], figure: 'Electricity, CO2, water', caption: 'Set the sliders. Every number sourced.' };
+      if (!d.year) return { headline: ['Your year of AI.'], figure: 'Electricity, CO₂, water', caption: 'Set the sliders. Every number sourced.' };
       const e = energyOf(yearResult({ questionsPerDay: d.year.typicalPerDay, picturesPerWeek: 0, videosPerWeek: 0 }, c).wh);
       return {
-        headline: ['Your year of AI:', 'electricity, CO2', 'and water.'],
+        headline: ['Your year of AI:', 'electricity, CO₂', 'and water.'],
         figure: `${formatNumber(e.r.mid)} ${e.unit} a year`,
         caption: `About ${d.year.typicalPerDay} typical ChatGPT questions a day. And you?`,
       };
@@ -89,17 +90,19 @@ export function cardText(page: OgPage, d: OgData): CardText {
     case 'sources': {
       const f = d.freshness;
       const total = f ? Object.values(f.counts).reduce((a, b) => a + b, 0) : 0;
+      const lost = f ? (f.counts.changed ?? 0) + (f.counts.missing ?? 0) : 0;
       return {
         headline: ['The weekly', 'source check.'],
         figure: f ? `${formatNumber(f.counts.found ?? 0)} of ${formatNumber(total)} found` : 'Every quote re-read',
-        caption: f ? `Quotes still word for word on their pages, ${f.checkedOn}` : 'Each quote looked for on its own page',
+        // The rest are saved copies and pages that wouldn't open for the script, so say what became of the ones that did.
+        caption: f ? `Word for word, ${dateWords(f.checkedOn)}. ${lost ? `${formatNumber(lost)} changed or missing.` : 'No page that opened had lost its quote.'}` : 'Each quote looked for on its own page',
       };
     }
     case 'daily':
       return {
         headline: ['More or less?', 'One question a day.'],
         figure: 'Every answer sourced',
-        caption: "Countries, data-centre hubs, grids and AI's electricity per use",
+        caption: 'Countries, data-centre hubs, grids and AI’s electricity per use',
       };
     case 'how': {
       // Every quote How We Know lists: per-use figures, year-by-year series, grids, hubs, and the country dataset.
@@ -158,22 +161,26 @@ ${glows}`;
 }
 
 /** Characters in a caption line that stay clear of the globe. */
-export const CAPTION_MAX = 50;
+export const CAPTION_MAX = 42;
+/** The key figure's size: a long one is drawn smaller, so it stops short of the globe. */
+export const figureSize = (figure: string) => Math.min(46, Math.floor(570 / (figure.length * 0.66)));
+/** Each card's page, printed at its foot. */
+const PATH: Record<OgPage, string> = { home: '', question: '/question', live: '/live', '2030': '/2030', how: '/how-we-know', daily: '/daily', year: '/your-ai-year', sources: '/sources' };
 
 export function cardSvg(page: OgPage, d: OgData): string {
   const t = cardText(page, d);
   const lineH = 70;
-  const top = 214;
-  const head = t.headline.map((l, i) => `<text x="72" y="${top + i * lineH}" font-family="Instrument Serif" font-size="66" fill="${C.text}">${esc(l)}</text>`).join('');
+  const top = 200;
+  const head = t.headline.map((l, i) => `<text x="72" y="${top + i * lineH}" font-family="Instrument Serif" font-size="66" fill="${C.text}">${drawn(l)}</text>`).join('');
   const figY = top + (t.headline.length - 1) * lineH + 96;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}" viewBox="0 0 ${OG_W} ${OG_H}">
 <rect width="${OG_W}" height="${OG_H}" fill="${C.night}"/>
 ${globeSvg(d, 922, 330, 262)}
 <text x="72" y="104" font-family="Instrument Serif" font-size="52" fill="${C.text}">Hum</text>
 ${head}
-<text x="72" y="${figY}" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="46" fill="${C.dc}">${esc(t.figure)}</text>
-${wrapEven(t.caption, CAPTION_MAX).map((l, i) => `<text x="72" y="${figY + 46 + i * 30}" font-family="Atkinson Hyperlegible Next" font-size="24" fill="${C.muted}">${esc(l)}</text>`).join('')}
-<text x="72" y="584" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="22" fill="${C.muted}">humearth.org</text>
+<text x="72" y="${figY}" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="${figureSize(t.figure)}" fill="${C.dc}">${drawn(t.figure)}</text>
+${wrapEven(t.caption, CAPTION_MAX).map((l, i) => `<text x="72" y="${figY + 46 + i * 34}" font-family="Atkinson Hyperlegible Next" font-size="28" fill="${C.muted}">${drawn(l)}</text>`).join('')}
+<text x="72" y="594" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="26" fill="${C.muted}">humearth.org${PATH[page]}</text>
 </svg>`;
 }
 
@@ -189,20 +196,20 @@ export function personalCardSvg(mt: number, d: OgData): string {
   const fill = (Math.min(mt, scale) / scale) * w;
   const line = x0 + (today / scale) * w;
   const ratio = mt / today;
-  const verdict = ratio < 0.9 ? `${Math.round(ratio * 100)}% of ${year}'s` : ratio <= 1.1 ? `about the same as ${year}` : `${formatNumber(ratio)} times ${year}'s`;
+  const verdict = ratio < 0.9 ? `${Math.round(ratio * 100)}% of ${year}’s` : ratio <= 1.1 ? `about the same as ${year}` : `${formatNumber(ratio)} times ${year}’s`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}" viewBox="0 0 ${OG_W} ${OG_H}">
 <rect width="${OG_W}" height="${OG_H}" fill="${C.night}"/>
 <circle cx="1090" cy="110" r="250" fill="${C.sphere}" stroke="${C.dc}" stroke-opacity="0.35" stroke-width="2"/>
 <circle cx="1090" cy="110" r="190" fill="none" stroke="${C.rule}" stroke-width="1.5"/>
 <circle cx="1090" cy="110" r="120" fill="none" stroke="${C.rule}" stroke-width="1.5"/>
 <text x="72" y="104" font-family="Instrument Serif" font-size="52" fill="${C.text}">Hum</text>
-<text x="72" y="196" font-family="Instrument Serif" font-size="58" fill="${C.text}">My 2030 for the world's data centres</text>
+<text x="72" y="196" font-family="Instrument Serif" font-size="58" fill="${C.text}">My 2030 for the world’s data centres</text>
 <text x="72" y="330" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="120" fill="${C.co2}">${esc(formatMt(mt))}</text>
-<text x="72" y="374" font-family="Atkinson Hyperlegible Next" font-size="30" fill="${C.muted}">million tonnes of CO2 a year: ${esc(verdict)}</text>
+<text x="72" y="374" font-family="Atkinson Hyperlegible Next" font-size="30" fill="${C.muted}">${drawn(`million tonnes of CO₂ a year: ${verdict}`)}</text>
 <rect x="${x0}" y="${y}" width="${w}" height="18" rx="9" fill="${C.other}"/>
 <rect x="${x0}" y="${y}" width="${fill.toFixed(1)}" height="18" rx="9" fill="${C.co2}"/>
 <rect x="${(line - 1.5).toFixed(1)}" y="${y - 10}" width="3" height="38" fill="${C.text}"/>
-<text x="${line.toFixed(1)}" y="${y + 62}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-size="22" fill="${C.muted}">${year}: ${esc(formatMt(today))}</text>
-<text x="72" y="584" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="22" fill="${C.muted}">humearth.org/2030: choose the grids, see the CO2</text>
+<text x="${line.toFixed(1)}" y="${y + 64}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-size="26" fill="${C.muted}">${year}: ${esc(formatMt(today))}</text>
+<text x="72" y="584" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="26" fill="${C.muted}">${drawn('humearth.org/2030: choose the grids, see the CO₂')}</text>
 </svg>`;
 }

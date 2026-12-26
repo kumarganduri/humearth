@@ -40,7 +40,7 @@ function start() {
     $('y-say')!.textContent = breakdown(y, c);
     for (const b of presets) b.setAttribute('aria-pressed', String(Number(b.dataset.q) === y.usage.questionsPerDay && Number(b.dataset.p) === y.usage.picturesPerWeek && Number(b.dataset.v) === y.usage.videosPerWeek));
     if (share) {
-      share.dataset.shareText = shareText(y);
+      share.dataset.shareText = shareText(y, cmp);
       share.dataset.shareUrl = `https://humearth.org${YEAR_PATH}${shareHash(y.usage)}`;
       share.querySelector('.share-done')!.textContent = '';
     }

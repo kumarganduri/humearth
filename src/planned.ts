@@ -9,7 +9,7 @@ import './answers.css';
 import './year.css';
 import './planned.css';
 import { amountText, convertHash, type Amount } from './answers/convert';
-import { plannedData, readSize, sheetTitle, sizeCardHtml, sizeFromHash, sizeProblem, sizeUrl, storyHtml, storyText, yardstickLine } from './answers/planned';
+import { plannedData, readSize, sheetShare, sheetTitle, sizeCardHtml, sizeFromHash, sizeProblem, sizeUrl, storyHtml, yardstickLine } from './answers/planned';
 import { homeFor, type LocalHome } from './answers/pure';
 import { bindShares } from './answers/share';
 
@@ -37,7 +37,7 @@ function start() {
     if (!ok) return;
     from.innerHTML = yardstickLine(data.from, home);
     story.innerHTML = storyHtml(a, data.rungs, home);
-    share.dataset.shareText = storyText(a, data.rungs, home);
+    share.dataset.shareText = sheetShare(a, data.rungs, home);
     share.dataset.shareUrl = url.textContent = sizeUrl(a);
     share.querySelector('.share-done')!.textContent = done.textContent = '';
     if (keep) linkTimer = window.setTimeout(() => { try { history.replaceState(history.state, '', convertHash(a)); } catch { /* some browsers limit how often */ } }, 300);
