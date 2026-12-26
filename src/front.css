@@ -132,6 +132,7 @@
 .picks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
 .picks li { border-bottom: 1px solid var(--color-rule); }
 .picks a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 12px 2px; color: var(--color-text); text-decoration: none; min-height: 48px; }
+#q-all { margin: 12px 0; }
 .picks a:hover .q { text-decoration: underline; }
 .picks .r { grid-column: 1 / -1; font-size: .875rem; color: var(--color-text-muted); }
 .picks .st { font: 600 .75rem/1.6 var(--num); letter-spacing: .05em; }

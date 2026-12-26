@@ -17,17 +17,33 @@ export function todaySlug(d: { deck: string[]; today?: string[] }, day: number):
 }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/center/g, 'centre').replace(/\bdatacentre/g, 'data centre'); // US spelling, and one word for two, find UK text
-const STOP = new Set('a an the is are do does did i my me of to in on for and or it its be can how what why will with by from than that this ai use uses using really much one any about there who mean meaning true false run running lot lots going go our we you your us make makes making get gets need needs take takes have has had should would could so much still actually even just like tell worse better bad good compared versus vs than all whole'.split(' '));
+const STOP = new Set('a an the is are do does did i my me of to in on for and or it its be can how what why will with by from than that this ai use uses using really much one any about there who mean meaning true false run running lot lots going go our we you your us make makes making get gets need needs take takes have has had should would could so much still actually even just like tell went up worse better bad good compared versus vs than all whole'.split(' '));
 const stem = (w: string) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
-const tokens = (s: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 1).map(stem);
+/** One word for a few that mean the same here, so "water usage" and "water use" are the same search. */
+const SAME: Record<string, string> = { usage: 'use', uses: 'use', used: 'use', using: 'use', consume: 'use', consumes: 'use', consumed: 'use', consuming: 'use', consumption: 'use', reasoning: 'thinking', electric: 'electricity', electrical: 'electricity', harmful: 'harm', harming: 'harm' };
+const one = (w: string) => (Object.hasOwn(SAME, w) ? SAME[w]! : w);
+const split = (s: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 1).map(one);
+const tokens = (s: string) => split(s).map(stem);
 /** The words worth searching by. Small words go before stemming: "does" stems to "doe", which isn't one of them. */
-const telling = (s: string, keep?: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && (w === keep || (!STOP.has(w) && !STOP.has(stem(w))))).map(stem);
+const telling = (s: string, keep?: string) => split(s).filter((w) => (w === keep || (!STOP.has(w) && !STOP.has(stem(w))))).map(stem);
 
 /** The words of a phrase that names AI, without the small ones and in one order; '' when it doesn't name AI. */
 function aiWords(phrase: string): string {
   const w = telling(phrase, 'ai');
   return w.includes('ai') && w.length > 1 ? [...new Set(w)].sort().join(' ') : '';
 }
+/** The telling words of any other phrase, in one order; '' for fewer than two (one word is no phrase). */
+function bag(phrase: string): string {
+  const w = [...new Set(telling(phrase))].sort();
+  return w.length > 1 && !split(phrase).includes('ai') ? w.join(' ') : '';
+}
+
+/** "Is AI bad" is all small words, and "is ChatGPT bad" is one name: there the judging word is what was asked. */
+const JUDGING = new Set(['bad', 'good', 'better', 'worse']);
+const NAMES = new Set(['chatgpt', 'gpt', 'gemini', 'copilot', 'claude', 'chatbot', 'openai']);
+
+/** Electricity, energy and power: people use them for each other, so one counts for half of another, never for all. */
+const POWER = ['electricity', 'energy', 'power'];
 
 /** Letters to change, add, drop or swap with a neighbour to turn one word into the other. */
 function editDistance(a: string, b: string): number {
@@ -48,7 +64,7 @@ const NOT_SLIPS = new Set(['colombia', 'iceland', 'indiana', 'maine']);
  */
 export function closest<T extends Findable>(q: string, items: T[]): T[] {
   const words = [...new Set(telling(q))];
-  const hay = items.map((a) => tokens(`${a.q} ${a.cat ?? ''} ${(a.keys ?? '').split(';')[0]}`));
+  const hay = items.map((a) => [...indexed(a).hay]);
   const known = words.filter((w) => hay.some((h) => h.some((t) => t === w || (w.length >= 4 && t.startsWith(w)))));
   return known.length && known.length < words.length ? matches(known.join(' '), items) : [];
 }
@@ -78,38 +94,58 @@ export function withoutSlips<T extends Findable>(q: string, items: T[]): string 
   return changed && matches(fixed, items).length ? fixed : null;
 }
 
+const plainWords = (t: string) => norm(t).split(/[^a-z0-9]+/).filter(Boolean).map((w) => (w === 'usage' ? 'use' : w)).join(' ');
+interface Indexed { title: Set<string>; hay: Set<string>; phrases: { plain: string; ai: string; both: string }[] }
+const INDEX = new WeakMap<Findable, Indexed>();
+/** An item's words, worked out once: the box searches again at every letter typed. */
+function indexed(a: Findable): Indexed {
+  let x = INDEX.get(a);
+  if (!x) {
+    // Words come before the first ";" in keys. After it are whole phrases, whose words don't count one by one ("power cuts" isn't about "power").
+    x = {
+      title: new Set(tokens(a.q)),
+      hay: new Set(tokens(`${a.q} ${a.cat ?? ''} ${(a.keys ?? '').split(';')[0]}`)),
+      phrases: (a.keys ?? '').split(';').map((k) => ({ plain: plainWords(k), ai: aiWords(k), both: bag(k) })),
+    };
+    INDEX.set(a, x);
+  }
+  return x;
+}
+
 /**
  * Search answers and pages. Whole words (a plural or a longer form counts), accents ignored. A rare word counts
  * for more than a common one, and a result must cover at least half of what was asked by that measure: "Singapore
  * data centres" finds nothing rather than every answer that says "data centres".
  */
-export function matches<T extends Findable>(q: string, items: T[]): T[] {
+export function matches<T extends Findable>(q: string, items: T[], max = 6): T[] {
   // A whole phrase an answer lists in its keys ("what can i do") finds it even when every word is a small one.
-  const phrase = norm(q).replace(/[^a-z0-9]+/g, ' ').trim();
+  const phrase = plainWords(q), said = [...new Set(telling(q))], asked = split(q);
   // "ai" is in too many questions to search by, but "how much energy does ai use" is about AI as a whole: such a
   // phrase finds the answer that lists its words ("ai energy"), in any order and whatever small words are around them.
-  const ai = aiWords(phrase);
-  const exact = phrase.length > 3 ? items.filter((a) => a.keys && norm(a.keys).split(';').some((k) => k.trim() === phrase || (ai && aiWords(k) === ai))) : [];
-  const words = [...new Set(telling(q))];
-  if (!words.length) return exact.slice(0, 6);
-  // Words come before the first ";" in keys. After it are whole phrases, whose words don't count one by one ("power cuts" isn't about "power").
-  const hay = items.map((a) => new Set(tokens(`${a.q} ${a.cat ?? ''} ${(a.keys ?? '').split(';')[0]}`)));
-  const has = (set: Set<string>, w: string) => set.has(w) || (w.length >= 4 && [...set].some((t) => t.startsWith(w)));
+  // "Water usage" on its own means AI's too: this is what Hum is about.
+  const ai = aiWords(phrase) || (said.length === 1 && asked.includes('use') ? aiWords(`ai ${phrase}`) : ''), both = bag(phrase);
+  const exact = q.trim().length > 3 ? items.filter((a) => indexed(a).phrases.some((k) => k.plain === phrase || (ai && k.ai === ai) || (both && k.both === both))) : [];
+  const words = said.every((w) => NAMES.has(w)) ? [...said, ...asked.filter((w) => JUDGING.has(w) && asked.some((x) => x === 'ai' || NAMES.has(x)))] : said;
+  if (!words.length) return exact.slice(0, max);
+  const hay = items.map((a) => indexed(a).hay);
+  const has = (set: Set<string>, w: string) => set.has(w) || (w.length >= 4 && !JUDGING.has(w) && [...set].some((t) => t.startsWith(w)));
   // How rare a word is, is counted among the answers only, so adding pages (the glossary) can't make an answer's own word look common.
   const pool = items.some((a) => a.slug) ? hay.filter((_, i) => items[i]!.slug) : hay;
   const weight = new Map(words.map((w) => [w, Math.log((pool.length + 1) / (Math.max(1, pool.filter((h) => has(h, w)).length) + 1))])); // a word found nowhere weighs as much as the rarest found word
   const total = words.reduce((n, w) => n + weight.get(w)!, 0);
   return items
     .map((a, i) => {
-      const title = new Set(tokens(a.q));
-      return { a, s: words.reduce((n, w) => n + (has(hay[i]!, w) ? weight.get(w)! : 0), 0), t: words.filter((w) => has(title, w)).length };
+      const { title } = indexed(a);
+      const full = words.filter((w) => has(hay[i]!, w));
+      const near = full.length ? words.filter((w) => POWER.includes(w) && !full.includes(w) && POWER.some((p) => hay[i]!.has(p))) : [];
+      return { a, s: full.reduce((n, w) => n + weight.get(w)!, 0) + near.reduce((n, w) => n + weight.get(w)! / 2, 0), t: words.filter((w) => has(title, w)).length };
     })
     .filter((x) => x.s > 0 && x.s >= total / 2)
     .sort((x, y) => y.s - x.s || Number(!!y.a.slug) - Number(!!x.a.slug) || y.t - x.t) // on a tie, answers come before the site's pages, and the answer whose question names the words comes first
     .map((x) => x.a)
     .filter((a) => !exact.includes(a))
     .reduce((out, a) => [...out, a], exact)
-    .slice(0, 6);
+    .slice(0, max);
 }
 
 export interface LocalHome { langs: string[]; label: string; kwh: number; year: string; by: string }

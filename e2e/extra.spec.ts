@@ -120,3 +120,30 @@ test('search: the obvious question finds its answer, and a typing slip is put ri
   await page.locator('#q').fill('vegan burger');
   await expect(page.locator('#q-note')).toContainText('there’s nothing on “vegan burger” yet');
 });
+
+test('search: a number with a unit opens the converter with it filled in', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#q').fill('300mw');
+  const first = page.locator('#picks a').first();
+  await expect(first).toHaveAttribute('href', '/convert#n=300&u=MW');
+  await expect(first).toContainText('300 MW: what that means in homes');
+  await first.click();
+  await expect(page.locator('#cv-n')).toHaveValue('300');
+  await expect(page.locator('#cv-u')).toHaveValue('MW');
+});
+
+test.describe('with a British browser', () => {
+  test.use({ locale: 'en-GB' });
+  test('search puts Great Britain’s bills first, and the count matches what is shown', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#q').fill('electricity bill');
+    await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/q/uk-bills');
+    await expect(page.locator('#picks a')).toHaveCount(5);
+    await expect(page.locator('#q-note')).toHaveText(/^Showing 5 of \d+ answers for “electricity bill”\.$/);
+    const total = Number(/of (\d+)/.exec((await page.locator('#q-note').textContent())!)![1]);
+    await page.locator('#q-all').click();
+    await expect(page.locator('#picks a')).toHaveCount(total);
+    await expect(page.locator('#picks a').nth(5)).toBeFocused();
+    await expect(page.locator('#q-note')).toHaveText(`${total} answers for “electricity bill”.`);
+  });
+});

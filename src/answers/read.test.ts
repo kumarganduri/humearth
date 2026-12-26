@@ -55,6 +55,58 @@ describe('reading a story: claims', () => {
   });
 });
 
+describe('reading a story: what visitors pasted', () => {
+  const inStory = (t: string) => claims(`A company wants to build an AI data centre outside Millbrook.\n${t}`);
+  it('a bottle of water for one use of AI, in either order', () => {
+    for (const t of [
+      'Every ChatGPT question drinks half a litre of water.', 'Half a litre of water for every ChatGPT question.', 'Each AI prompt uses 500 ml of water.', 'ChatGPT uses 16 oz of water per query.',
+      'A bottle of water is what one ChatGPT message costs.', 'An AI answer consumes a bottle of water.', 'Every email written by AI guzzles a 500-millilitre bottle of water.', 'ChatGPT drinks bottles of water.',
+    ]) expect(claims(t), t).toEqual(['bottle-of-water']);
+  });
+  it('homes, bills and no water, in a story about a data centre', () => {
+    const said: [string, string][] = [
+      ['It would use as much electricity as 250,000 homes.', 'big-data-centre'], ['It would use as much power as about a quarter of a million homes.', 'big-data-centre'], ['The campus will draw enough power for 100,000 homes.', 'big-data-centre'], ['Its power demand is equivalent to 90,000 homes.', 'big-data-centre'],
+      ['“Our bills will go up to pay for it,” said one resident.', 'bills'], ['“They will raise our bills to pay for it.”', 'bills'], ['Residents say their monthly bills have doubled.', 'bills'],
+      ['The developer says the site uses no water.', 'drinking-water'], ['The cooling system uses almost no water.', 'drinking-water'], ['The data centre will not use any water, the firm said.', 'drinking-water'],
+    ];
+    for (const [t, slug] of said) { expect(inStory(t), t).toEqual([slug]); expect(claims(t.replace(/data centre/, 'mill')), `on its own: ${t}`).toEqual([]); }
+  });
+  it('two notes on one sentence when they are about different things', () => {
+    const share = 'Data centres already use 3% of the world’s electricity';
+    expect(claims(`${share}.`)).toEqual(['world-share']);
+    expect(claims(`${share}, and they are pushing up electricity bills.`)).toEqual(['world-share', 'bills']);
+    expect(claims(`${share}, bring few jobs and cause blackouts.`)).toEqual(['world-share', 'blackouts']); // two at most
+    expect(claims('AI already uses 3% of the world’s electricity, and each ChatGPT question drinks half a litre of water. The data centre is new.')).toEqual(['bottle-of-water', 'world-share']);
+    expect(claims('One ChatGPT question uses 10 times the energy of a Google search.')).toEqual(['google-search']); // one thing, one note
+    expect(claims(`Data centres push up electricity bills.\nData centres push up electricity bills, cause blackouts and bring jobs.`)).toEqual(['bills', 'blackouts', 'jobs']); // a claim noted before takes no place
+  });
+  it('says nothing about ordinary sentences, even in a story about an AI data centre', () => {
+    for (const t of [
+      'Volunteers handed out bottles of water at the meeting.', 'He drinks a bottle of water before every question-and-answer session.', 'Guests can email us to order a bottle of water.', 'She answered every question with a glass of water in her hand.',
+      'One study put it at one bottle of water for every 20 to 50 questions.', // what the study said
+      'The chatbot shows a photo of a water bottle in every answer.', 'A pint of water costs $2, and one question remained.',
+      'The storm cut power to 250,000 homes.', 'The town has enough power for 5,000 homes to be built by 2030.', 'The wind farm will generate enough electricity for 40,000 homes.', 'The firm paid as much as $2 million for 30 homes near the power line.', 'The insulation scheme saved as much energy as 10,000 homes use.',
+      '“Our bills will go up,” said a hospital manager, speaking of medical costs.', 'Senators said their bills would raise taxes.', 'Our water bills went up last year.', 'Their bills are paid on time.', 'They raised $5,000 to pay their monthly bills.', 'We paid our bills and watched the sun rise.', 'The company says our bills will not go up.',
+      'The recipe uses no water and no butter.', 'The car wash next door says it uses no water in winter.', 'The site uses no water heater.', 'The county does not use water from the river at the site.',
+      'Her pay went up 3% last year, more than the world average.', 'China generates 30% of the world’s electricity.', 'Global electricity demand rose 3% last year.', 'The AI firm has 40% of the global market for power chips.', 'About 5% of its customers worldwide use AI to manage energy bills.', 'Air conditioning uses about 10% of the world’s electricity.',
+    ]) expect(inStory(t), t).toEqual([]);
+  });
+  it('reads 40,000 letters of short sentences, or of digits, in well under 200 ms', () => {
+    for (const [what, t] of Object.entries({
+      'the same sentence': 'Data centres use power now. '.repeat(1500), 'short sentences': `An AI data centre. ${Array.from({ length: 2500 }, (_, i) => `It is ${i} today.`).join(' ')}`,
+      lines: 'AI uses power.\n'.repeat(3000), digits: `AI ${'1'.repeat(READ_MAX)}`, commas: `AI ${'1,'.repeat(READ_MAX / 2)}`,
+    })) {
+      const ms = Math.min(...[0, 1, 2].map(() => { const t0 = performance.now(); read(t, d); return performance.now() - t0; }));
+      expect(ms, what).toBeLessThan(200);
+    }
+  });
+  it('never reads a size out of the end of a longer number', () => {
+    expect(notes(`It draws ${'1'.repeat(40)} MW.`)).toEqual([]);
+    expect(notes('It draws 1,200 MW.')[0]!.quote).toBe('1,200 MW');
+    expect(notes('Sizes (300 MW/500 MW) vary.').map((n) => n.quote)).toEqual(['300 MW', '500 MW']);
+  });
+});
+
 describe('reading a story: sizes and slips', () => {
   it('reads units however they are written', () => {
     const u: Record<string, string> = { MW: 'MW', megawatts: 'MW', Gigawatt: 'GW', 'gigawatt-hours': 'GWh', 'kilowatt hours': 'kWh', kWh: 'kWh', 'watt-hours': 'Wh', 'terawatt-hour': 'TWh' };
