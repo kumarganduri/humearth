@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { EXAMPLE, markedHtml, notesText, PLACES, read, readBody, readData, READ_MAX, readingHtml, RULES, summary, unitOf, WORDS } from './read';
+import { EXAMPLE, markedHtml, notesText, PLACES, read, readBody, readData, READ_MAX, READ_MIN, readingHtml, RULES, summary, textFromHash, unitOf, WORDS } from './read';
 import type { AnswersSource } from './types';
 
 const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource;
@@ -154,8 +154,45 @@ describe('reading a story: on the page', () => {
     const html = readBody(src);
     expect(html).toContain('The text stays in your browser.');
     expect(html).not.toMatch(/<form|action=/);
-    const code = readFileSync('src/read.ts', 'utf8');
+    // The one address change allowed is the one that takes a story out of it.
+    const out = "history.replaceState(null, '', location.pathname + location.search);", source = readFileSync('src/read.ts', 'utf8');
+    expect(source.split(out)).toHaveLength(2);
+    const code = source.replace(out, '');
     expect(code).not.toMatch(/fetch\(|sendBeacon|localStorage|sessionStorage|XMLHttpRequest|history\.|location\.(hash|href|search)\s*=/);
+  });
+});
+
+describe('a story from the Hum button', () => {
+  const sent = (s: string) => textFromHash(`#t=${encodeURIComponent(s)}`)!.text;
+  it('comes out as it went in', () => {
+    for (const s of ['One & two = 3, 40% of “it” #1?\n\nCO₂ is here.', 'Überall Größe, 数据中心, 🌍 + 1', '']) expect(sent(s)).toBe(s);
+    expect(textFromHash('#t=abc')).toEqual({ text: 'abc', cut: false });
+    expect(textFromHash('#t=abc&cut')).toEqual({ text: 'abc', cut: true });
+  });
+  it('ignores every other address', () => {
+    for (const h of ['', '#', '#n3', '#q=water', '#x&t=abc', '#main']) expect(textFromHash(h), h).toBeNull();
+  });
+  it('survives broken codes', () => {
+    expect(textFromHash('#t=100%25%20%E2%80')!.text).toBe('100% \ufffd');
+    expect(textFromHash('#t=50%zz%2%')!.text).toBe('50%zz%2%');
+    expect(textFromHash('#t=%ff%fe ok')!.text).toContain(' ok');
+  });
+  it('stops at its limit, however long the address, and says so', () => {
+    const t0 = performance.now();
+    for (const h of [`#t=${'a'.repeat(5_000_000)}`, `#t=${'%E6%95%B0'.repeat(500_000)}`]) {
+      const r = textFromHash(h)!;
+      expect(r.text).toHaveLength(READ_MAX);
+      expect(r.cut).toBe(true);
+    }
+    expect(performance.now() - t0).toBeLessThan(1500);
+    expect(textFromHash(`#t=${'%E6%95%B0'.repeat(READ_MAX)}`)!.cut).toBe(false);
+  });
+  it('is shown as text, whatever is in it', () => {
+    const evil = '<img src=x onerror=alert(1)> <script>alert(2)</script> The data centre’s “300 MW” "><svg onload=alert(3)> plan means bills go up &lt;b&gt;.';
+    const html = readingHtml(read(sent(evil), d), d);
+    expect(html).not.toMatch(/<(img|script|svg)/i);
+    expect(html).toContain('&lt;script&gt;');
+    expect(evil.length).toBeGreaterThan(READ_MIN);
   });
 });
 

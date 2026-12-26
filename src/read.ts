@@ -1,13 +1,21 @@
-// /read: everything happens here, in the browser. The pasted text is never sent, stored or put in the address.
+// /read: everything happens here, in the browser. The text is never sent or stored. A pasted story is never put in the
+// address; one from the Hum button (/anywhere) arrives there, after the #, and is taken out before anything else runs.
 import './analytics';
 import './base.css';
 import './answers.css';
 import './front.css';
 import './read.css';
 import { homeFor, type LocalHome } from './answers/pure';
-import { EXAMPLE, notesText, read, READ_MAX, readingHtml, type ReadData, type Reading } from './answers/read';
+import { EXAMPLE, notesText, read, READ_MAX, READ_MIN, readingHtml, textFromHash, type ReadData, type Reading } from './answers/read';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
+
+const FROM = {
+  box: '',
+  example: '<p class="rd-care">An example, made up by Hum from things people say.</p>',
+  // Anyone can write a link that does the same, so the page says whose words these aren't.
+  button: '<p class="rd-care">Sent here by your Hum button. It hasn’t left your browser. <span class="muted">Didn’t press it? Then this text came in a link, and Hum didn’t write it.</span></p>',
+};
 
 function start() {
   const json = $('read-data')?.textContent, root = $('rd'), box = $<HTMLTextAreaElement>('rd-t'), inn = $('rd-in'), out = $('rd-out'), msg = $('rd-msg');
@@ -16,11 +24,11 @@ function start() {
   const homes = $('homes-data')?.textContent;
   const home = homes ? homeFor(JSON.parse(homes) as LocalHome[], navigator.languages ?? [navigator.language]) : null;
 
-  const show = (text: string, example = false) => {
-    if (text.trim().length < 20) { msg.textContent = 'Paste a sentence or more.'; box.focus(); return; }
+  const show = (text: string, from: 'box' | 'example' | 'button' = 'box', cut = text.length > READ_MAX) => {
+    if (text.trim().length < READ_MIN) { msg.textContent = 'Paste a sentence or more.'; box.focus(); return; }
     msg.textContent = '';
     const r: Reading = read(text, d, home);
-    out.innerHTML = (example ? '<p class="rd-care">An example, made up by Hum from things people say.</p>' : '') + readingHtml(r, d) + (text.length > READ_MAX ? '<p class="muted">Hum read the first 40,000 characters.</p>' : '');
+    out.innerHTML = FROM[from] + readingHtml(r, d) + (cut ? '<p class="muted">This story is very long. Hum read the first 40,000 characters.</p>' : '');
     out.hidden = false; inn.hidden = true;
     root.classList.add('open');
     scrollTo({ top: 0 });
@@ -43,7 +51,25 @@ function start() {
     out.querySelector('#rd-again')!.addEventListener('click', () => { out.hidden = true; out.replaceChildren(); inn.hidden = false; root.classList.remove('open'); box.value = ''; box.focus(); });
   };
   $('rd-go')!.addEventListener('click', () => show(box.value));
-  $('rd-ex')!.addEventListener('click', () => show(EXAMPLE, true));
+  $('rd-ex')!.addEventListener('click', () => show(EXAMPLE, 'example'));
+
+  // Only on a tap, and only where the browser can: some ask first, and "no" leaves the box to paste into by hand.
+  const paste = $('rd-paste')!;
+  if (!navigator.clipboard?.readText) paste.hidden = true;
+  paste.addEventListener('click', async () => {
+    try { box.value = await navigator.clipboard.readText(); } catch { msg.textContent = 'Your browser didn’t allow it. Paste into the box instead.'; box.focus(); return; }
+    show(box.value);
+  });
+
+  const arrive = () => {
+    const sent = textFromHash(location.hash);
+    if (!sent) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    box.value = sent.text;
+    show(sent.text, 'button', sent.cut);
+  };
+  arrive();
+  addEventListener('hashchange', arrive);
 }
 
 start();

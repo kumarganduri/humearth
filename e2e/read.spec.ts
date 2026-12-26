@@ -30,7 +30,7 @@ test('the pasted story never leaves the page', async ({ page }) => {
   page.on('request', (r) => {
     all.push(`${r.url()} ${r.postData() ?? ''} ${JSON.stringify(r.headers())}`);
     // Safari fetches a font the first time a letter needs it. The site's own font files, and nothing else, may load.
-    if (r.method() !== 'GET' || !/^http:\/\/127\.0\.0\.1:4191\/fonts\/[a-z0-9-]+\.woff2$/.test(r.url())) sent.push(r.url());
+    if (r.method() !== 'GET' || new URL(r.url()).origin !== new URL(page.url()).origin || !/^\/fonts\/[a-z0-9-]+\.woff2$/.test(new URL(r.url()).pathname)) sent.push(r.url());
   });
   await page.locator('#rd-t').fill('Secret draft: the data centre will push up electricity bills by 40 MW per hour.');
   await page.locator('#rd-go').click();

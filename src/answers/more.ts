@@ -56,6 +56,8 @@ ${facts}
 <h2>Claims Hum has checked</h2>
 <ul class="rows">${claims.map(answerRow).join('')}</ul>
 <p>There are ${stamped} checked claims among ${src.answers.length} answers. <a href="/topics">All of them, by topic</a>.</p>
+<h2>Checking a draft or a press release</h2>
+<p><a href="/read">Paste it into Hum’s reader</a>, or <a href="/anywhere">add a Hum button to your browser</a> and open any page in it. The text stays in your browser.</p>
 <h2>Quoting Hum</h2>
 <ul class="plain">
 <li>For a number, name the original source first. Hum is where you found it. Each answer has the wording under “Cite this”.</li>

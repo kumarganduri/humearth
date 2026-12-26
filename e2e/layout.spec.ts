@@ -62,7 +62,7 @@ test('How We Know on a phone: the two-line header scrolls away; on desktop it st
 
 // One hand set the whole site: curly apostrophes and CO₂ everywhere in Hum's own words. (Pages made of
 // sources' own quotes are left out: those stay as published.)
-for (const path of ['/', '/today', '/guess', '/read', '/earth', '/live', '/question', '/2030', '/daily', '/your-ai-year', '/convert', '/planned', '/quiz', '/about']) {
+for (const path of ['/', '/today', '/guess', '/read', '/anywhere', '/earth', '/live', '/question', '/2030', '/daily', '/your-ai-year', '/convert', '/planned', '/quiz', '/about']) {
   test(`${path} is typeset like the rest: no straight apostrophes, no plain CO2`, async ({ page }) => {
     await page.goto(path);
     const text = await page.evaluate(() => {
@@ -85,8 +85,18 @@ test('the forecast chart’s labels are readable at any width, and only one vers
 });
 
 test('every page ends with the same footer, so none is a dead end', async ({ page }) => {
-  for (const path of ['/', '/today', '/earth', '/live', '/question', '/2030', '/daily', '/how-we-know.html', '/q/flight', '/topics', '/guess', '/read']) {
+  for (const path of ['/', '/today', '/earth', '/live', '/question', '/2030', '/daily', '/how-we-know.html', '/q/flight', '/topics', '/guess', '/read', '/anywhere']) {
     await page.goto(path);
     await expect(page.locator('footer.foot nav a'), path).toHaveCount(7);
   }
 });
+
+// The built pages load base.css after answers.css, and the solid buttons (and more) count on it. The order comes from how
+// the build groups files: a new page that imported answers.css without answers/pure.ts once turned it round, and every
+// solid button's words went amber on amber.
+for (const path of ['/read', '/anywhere', '/quiz']) {
+  test(`${path}: the words on a solid button are dark, not the button’s own amber`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('main .btn.solid').first()).toHaveCSS('color', 'rgb(11, 13, 18)');
+  });
+}
