@@ -160,7 +160,9 @@
     "coding-agents",
     "backup-generators",
     "home-values",
-    "air-pollution"
+    "air-pollution",
+    "everyday-things",
+    "heat-island"
   ],
   "today": [
     "one-question",
@@ -191,7 +193,8 @@
     "homework",
     "what-can-i-do",
     "coding-agents",
-    "backup-generators"
+    "backup-generators",
+    "everyday-things"
   ],
   "homes": [
     {
@@ -295,6 +298,182 @@
     }
   ],
   "sources": {
+    "et_beef60": {
+      "publisher": "Our World in Data, Environmental Impacts of Food Production (updated 2022), from Poore & Nemecek (2018), Science; world average",
+      "quote": "Producing a kilogram of beef, for example, emits 60 kilograms of greenhouse gasses (CO2-equivalents).",
+      "url": "https://ourworldindata.org/environmental-impacts-of-food",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "et_beef36": {
+      "publisher": "Our World in Data, The carbon footprint of foods: are differences explained by the impacts of methane? (10 March 2020), from Poore & Nemecek (2018), Science",
+      "quote": "The average footprint of beef, excluding methane, is 36 kilograms of CO2eq per kilogram.",
+      "url": "https://ourworldindata.org/carbon-footprint-food-methane",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "et_farms": {
+      "publisher": "Our World in Data, The carbon footprint of foods: are differences explained by the impacts of methane? (10 March 2020), on the study by Poore & Nemecek (2018), Science",
+      "quote": "The study looks at the environmental impacts of foods across more than 38,000 commercially viable farms in 119 countries.",
+      "url": "https://ourworldindata.org/carbon-footprint-food-methane",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "et_beef_herds": {
+      "publisher": "Our World in Data, greenhouse gas emissions per kilogram of food (CSV), from Poore & Nemecek (2018), Science; world averages",
+      "quote": "Data rows: Beef (beef herd), 99.48 kg of CO2-equivalents per kilogram; Beef (dairy herd), 33.3 kg of CO2-equivalents per kilogram.",
+      "url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+      "retrieved": "2026-12-26",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "et_coffee_kg": {
+      "publisher": "Our World in Data, greenhouse gas emissions per kilogram of food (CSV), from Poore & Nemecek (2018), Science; world averages",
+      "quote": "Data row: Coffee, 28.53 kg of CO2-equivalents per kilogram.",
+      "url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+      "retrieved": "2026-12-26",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "et_coffee_cup": {
+      "publisher": "CDP, Brewing a Sustainable Future: The Carbon Footprint of Your Coffee, reporting research by Terrascope, a carbon-accounting company, with the coffee supplier ofi",
+      "quote": "A single 12 oz black coffee generates about 0.258 kg CO₂e",
+      "url": "https://www.cdp.net/en/insights/brewing-a-sustainable-future-the-carbon-footprint-of-your-coffee",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "et_shower": {
+      "publisher": "Alliance for Water Efficiency, Home Water Works, citing the 2016 Residential End Uses of Water Study (US and Canadian homes)",
+      "quote": "The average American shower uses approximately 15.8 gallons (59.8 liters) and lasts for 7.8 minutes",
+      "url": "https://home-water-works.org/indoor-use/showers",
+      "retrieved": "2026-12-26",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "et_shirt": {
+      "publisher": "Forfora and others, North Carolina State University, in the journal Sustainability (20 April 2026); a T-shirt made in China, up to the factory gate",
+      "quote": "A Chinese cotton T-shirt has been reported to have a GWP of 32 kg CO2eq/kg, while this study estimates that it is 14.1 kg CO2eq/kg",
+      "url": "https://mdpi-res.com/d_attachment/sustainability/sustainability-18-04070/article_deploy/sustainability-18-04070.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "et_shirt_g": {
+      "publisher": "Forfora and others, North Carolina State University, in the journal Sustainability (20 April 2026)",
+      "quote": "A basic weight of 250 g for a medium-size cotton shirt was used as a baseline",
+      "url": "https://mdpi-res.com/d_attachment/sustainability/sustainability-18-04070/article_deploy/sustainability-18-04070.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "et_rain": {
+      "publisher": "The Conversation (2023), by water researchers at Cranfield University",
+      "quote": "Green water on the other hand is rainfall that plants consume. In some countries, the plants which are ultimately fed to cows (grass for grazing, hay or silage and cereals) are mainly rain-fed, and green water accounts for a large part of the huge figures quoted for the water consumption of beef.",
+      "url": "https://theconversation.com/heres-how-much-water-it-takes-to-make-a-serving-of-beef-and-why-where-it-comes-from-is-so-important-208155",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "hi_avg": {
+      "publisher": "Arizona State University, ASU News (18 May 2026), on its own study in the Journal of Engineering for Sustainable Buildings and Cities",
+      "quote": "Temperatures downwind of data centers averaged 1.3 to 1.6 degrees F warmer than upwind temperatures and reached as high as 4 degrees F above upwind temperatures. The heat impact was detectable up to a third of a mile, or about five city blocks, distant from the perimeter of data centers.",
+      "url": "https://news.asu.edu/20260518-environment-and-sustainability-turning-down-heat-data-centers",
+      "retrieved": "2026-12-26",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "hi_four": {
+      "publisher": "Arizona State University, ASU News (18 May 2026), on its own study",
+      "quote": "the four selected facilities ranging from a 36-megawatt single-building data center in Mesa to a 169-megawatt co-location campus in Chandler",
+      "url": "https://news.asu.edu/20260518-environment-and-sustainability-turning-down-heat-data-centers",
+      "retrieved": "2026-12-26",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "hi_dates": {
+      "publisher": "Arizona State University, ASU News (18 May 2026), on its own study",
+      "quote": "sensors on cars that drove around Phoenix-area data centers and throughout nearby neighborhoods from June 18 to Oct. 25, 2025",
+      "url": "https://news.asu.edu/20260518-environment-and-sustainability-turning-down-heat-data-centers",
+      "retrieved": "2026-12-26",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "hi_ac": {
+      "publisher": "Arizona State University, ASU News (18 May 2026), on its own study",
+      "quote": "A 1-degree boost in air temperature, for example, is enough to drive higher use of air conditioning across entire neighborhoods. Those air conditioners, in turn, put even more heat into the surroundings.",
+      "url": "https://news.asu.edu/20260518-environment-and-sustainability-turning-down-heat-data-centers",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "hi_c": {
+      "publisher": "Utility Dive (2 June 2026), quoting the Arizona State University study",
+      "quote": "“Average downwind air temperatures [were] 0.7–0.9 °C warmer than corresponding upwind areas,” or 1.26 – 1.62 degrees F, the report states. Downwind air temperature warmed as high as 2.2 degrees Celsius, or about 4 degrees F.",
+      "url": "https://www.utilitydive.com/news/data-centers-raise-temperatures-4-degrees-ASU-Sailor-thermal-plume/821701/",
+      "retrieved": "2026-12-26",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "hi_anec": {
+      "publisher": "Utility Dive (2 June 2026), on an interview with David Sailor, who led the Arizona State University study",
+      "quote": "Although there was a measurable increase, the outcome remains anecdotal, Sailor said",
+      "url": "https://www.utilitydive.com/news/data-centers-raise-temperatures-4-degrees-ASU-Sailor-thermal-plume/821701/",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "hi_waste": {
+      "publisher": "KJZZ (24 August 2026), on the Arizona State University team’s work",
+      "quote": "for every megawatt of energy demand, there is almost the same amount of generated waste heat",
+      "url": "https://www.kjzz.org/education/2026-08-24/asu-researchers-seek-to-build-model-that-can-help-cities-plan-for-data-center-heat-waste",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "hi_pre": {
+      "publisher": "Marinoni and others, The Data Heat Island Effect, arXiv preprint (version 3, 21 April 2026; not peer-reviewed; satellite data)",
+      "quote": "We estimate that the land surface temperature increases by 2°C on average after the start of operations of an AI data centre",
+      "url": "https://arxiv.org/abs/2603.20897",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hi_pre10": {
+      "publisher": "Marinoni and others, The Data Heat Island Effect, arXiv preprint (version 3, 21 April 2026; not peer-reviewed; satellite data; LST is land surface temperature)",
+      "quote": "it is evident that the impact of LST increase reaches up to 10 km",
+      "url": "https://arxiv.org/pdf/2603.20897",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hi_pre_city": {
+      "publisher": "Marinoni and others, The Data Heat Island Effect, arXiv preprint (version 3, 21 April 2026; not peer-reviewed), citing earlier studies of cities",
+      "quote": "the urban heat island effect – has been estimated in the 4 and 6 °C interval",
+      "url": "https://arxiv.org/pdf/2603.20897",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hi_reg_ground": {
+      "publisher": "The Register (1 April 2026), on comments by Vlad Galabov of the research firm Omdia",
+      "quote": "The study also looks at changes in land surface temperature (how hot roofs, tarmac and ground surfaces get in the sun), not the near‑surface air temperature that people actually experience, he told The Register.",
+      "url": "https://www.theregister.com/2026/04/01/ai_datacenter_heat_islands/",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
+    "hi_reg_build": {
+      "publisher": "The Register (1 April 2026), quoting Vlad Galabov of the research firm Omdia",
+      "quote": "most of the observed effect is likely driven by land‑use and surface‑cover changes, not by AI compute itself",
+      "url": "https://www.theregister.com/2026/04/01/ai_datacenter_heat_islands/",
+      "retrieved": "2026-12-26",
+      "kind": "report",
+      "checked": "page"
+    },
     "tx_audit_177": {
       "publisher": "Utility Dive (11 December 2026), on ERCOT’s audit reports",
       "quote": "They are based on responses from the developers of 429 data centers and crypto-mining facilities that are collectively requesting about 177 GW of grid capacity",
@@ -5529,6 +5708,96 @@
     }
   },
   "calcs": {
+    "et_burger": {
+      "text": "113 g of raw beef (a quarter pound) × 60 kg of CO₂e per kg ≈ 6.8 kg of CO₂e, for the beef alone",
+      "expr": "113*60/1000",
+      "result": 6.78,
+      "assume": {
+        "113": "a quarter-pound burger has about 113 g of beef before cooking"
+      }
+    },
+    "et_burger_low": {
+      "text": "113 g of raw beef × 33.3 kg of CO₂e per kg (dairy herds) ≈ 3.8 kg of CO₂e",
+      "expr": "113*33.3/1000",
+      "result": 3.763,
+      "assume": {
+        "113": "a quarter-pound burger has about 113 g of beef before cooking"
+      }
+    },
+    "et_burger_high": {
+      "text": "113 g of raw beef × 99.48 kg of CO₂e per kg (beef herds) ≈ 11 kg of CO₂e",
+      "expr": "113*99.48/1000",
+      "result": 11.24,
+      "assume": {
+        "113": "a quarter-pound burger has about 113 g of beef before cooking"
+      }
+    },
+    "et_burger_nomethane": {
+      "text": "113 g of raw beef × 36 kg of CO₂e per kg, leaving out methane ≈ 4.1 kg of CO₂e",
+      "expr": "113*36/1000",
+      "result": 4.068,
+      "assume": {
+        "113": "a quarter-pound burger has about 113 g of beef before cooking"
+      }
+    },
+    "et_years": {
+      "text": "6.8 kg for the burger ÷ 0.21 kg for a typical year ≈ 32 years",
+      "expr": "6.78/0.2086",
+      "result": 32.5
+    },
+    "et_years_mean": {
+      "text": "6.8 kg for the burger ÷ 1.8 kg for a year at the average ≈ 3.7 years",
+      "expr": "6.78/1.833",
+      "result": 3.699
+    },
+    "et_agent": {
+      "text": "520 kg for a year of heavy AI coding ÷ 6.8 kg for a burger ≈ 77 burgers",
+      "expr": "520.3/6.78",
+      "result": 76.74
+    },
+    "et_video": {
+      "text": "One 90 Wh AI video a day × 365 days × 473 g/kWh ≈ 16 kg of CO₂ a year",
+      "expr": "90*365*473/1e6",
+      "result": 15.54
+    },
+    "et_coffee": {
+      "text": "15 g of ground coffee a cup × 28.53 kg of CO₂e per kg ≈ 0.4 kg of CO₂e",
+      "expr": "15*28.53/1000",
+      "result": 0.428,
+      "assume": {
+        "15": "a cup of black coffee takes about 15 g of ground coffee"
+      }
+    },
+    "et_shower_kwh": {
+      "text": "59.8 litres × (40 − 15) °C × 4.184 kJ ÷ 3,600 ≈ 1.7 kWh to heat the water for a shower, if electricity heats it and none is lost",
+      "expr": "59.8*(40-15)*4.184/3600",
+      "result": 1.7376,
+      "assume": {
+        "40": "shower water at about 40 °C",
+        "15": "tap water starts at about 15 °C",
+        "4.184": "heating a litre of water by 1 °C takes 4.184 kJ"
+      }
+    },
+    "et_shower_kg": {
+      "text": "1.7 kWh × 473 g/kWh ≈ 0.8 kg of CO₂",
+      "expr": "1.7376*473/1000",
+      "result": 0.8219
+    },
+    "et_shirt_kg": {
+      "text": "A 250 g T-shirt × 14.1 kg of CO₂e per kg ≈ 3.5 kg of CO₂e",
+      "expr": "250*14.1/1000",
+      "result": 3.525
+    },
+    "et_shirt_high": {
+      "text": "A 250 g T-shirt × 32 kg of CO₂e per kg ≈ 8 kg of CO₂e",
+      "expr": "250*32/1000",
+      "result": 8
+    },
+    "hi_km": {
+      "text": "A third of a mile: 1.609 km ÷ 3 ≈ 0.5 km",
+      "expr": "1.609/3",
+      "result": 0.5363
+    },
     "agent_kg": {
       "text": "1.1 MWh × 473 g/kWh ≈ 520 kg of CO₂ a year",
       "expr": "1.1*1000*473/1000",
@@ -10935,6 +11204,181 @@
         "mostly Virginia"
       ],
       "keys": "diesel generator generators backup back-up emergency engine engines fumes smoke exhaust test testing hours permit permits nitrogen virginia california; backup power; diesel fumes"
+    },
+    {
+      "slug": "everyday-things",
+      "added": "2026-12-26",
+      "type": "claim",
+      "cat": "Comparisons and myths",
+      "q": "Is one beef burger worse for the climate than a year of ChatGPT?",
+      "heard": "“One beef burger is worse for the climate than a year of ChatGPT.”",
+      "heardFrom": "arguments about AI on social media",
+      "stamp": "YES",
+      "result": "Yes, for ordinary chatting. A year of heavy AI coding is far worse than a burger",
+      "plain": "Yes, for ordinary chatting. The beef in one burger warms the climate as much as about 32 years of typical ChatGPT questions, or 3.7 at OpenAI’s average. But a year of heavy AI coding equals about 77 burgers.",
+      "reveal": "The beef in one burger makes about 6.8 kg of CO₂e. A year of typical questions makes about 0.2 kg of CO₂, or 1.8 kg at OpenAI’s average.",
+      "answer": "Yes, for ordinary chatting. A year of typical ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. At OpenAI’s average, which long, hard jobs pull up, it is about 1.8 kg. The beef in one quarter-pound burger makes about 6.8 kg of CO₂e, using the world average for beef from a study of farms in 119 countries. CO₂e counts other warming gases too, and cattle give off a lot of methane. Even without the methane, the burger is about 4.1 kg. Other everyday things are closer. A cup of black coffee makes about 0.4 kg. An average hot shower makes about 0.8 kg. Each is more than a typical year of questions, but less than a year at the average. Making a cotton T-shirt takes about 3.5 to 8 kg. Heavy use of AI is different. One short AI video a day comes to about 16 kg a year. One heavy user of an AI coding agent, a climate scientist, estimated the electricity for a year of it. That comes to about 520 kg of CO₂, or about 77 burgers.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "you": true,
+      "points": {
+        "title": "One year of ChatGPT beside everyday things (kg of CO₂ or CO₂e)",
+        "unit": "kg",
+        "items": [
+          {
+            "value": 0.2,
+            "label": "A year of typical questions",
+            "how": "CO₂; Hum’s sum from OpenAI’s median",
+            "source": "oai_use"
+          },
+          {
+            "value": 0.4,
+            "label": "A cup of black coffee",
+            "how": "CO₂e; world average, 15 g of coffee",
+            "source": "et_coffee_kg"
+          },
+          {
+            "value": 0.8,
+            "label": "A hot shower",
+            "how": "CO₂; heated with electricity",
+            "source": "et_shower"
+          },
+          {
+            "value": 1.8,
+            "label": "A year of questions at the average",
+            "how": "CO₂; Hum’s sum from OpenAI’s mean",
+            "source": "oai_mean"
+          },
+          {
+            "value": 3.5,
+            "label": "Making a cotton T-shirt",
+            "how": "CO₂e; made in China, lower of two estimates",
+            "source": "et_shirt"
+          },
+          {
+            "value": 6.8,
+            "label": "The beef in one burger",
+            "how": "CO₂e; world average for beef",
+            "source": "et_beef60"
+          }
+        ]
+      },
+      "why": "It’s true of questions typed into a chatbot. It isn’t true of all AI: coding agents that run most days, or a video every day, make more than a burger.",
+      "dontknow": [
+        "The two sides don’t count the same things. The question figures cover electricity for answers only, not training, chips or buildings. The figures for beef, coffee and T-shirts cover making the product, starting on the farm.",
+        "Hum doesn’t compare the water, because it wouldn’t be fair. In some countries, a large part of the water in figures for beef is rain that falls on grass and crops. ChatGPT’s figures count water used for cooling and at power plants.",
+        "Beef varies a lot. A burger comes to about 3.8 kg with average beef from dairy herds, and about 11 kg from beef herds. The bun, cheese and cooking aren’t counted.",
+        "A year here means about 26 questions a week, the average in July 2025. Nobody publishes how one person’s year varies.",
+        "The shower figure assumes electric heating on the world-average grid. Gas heating gives a different figure. Coffee varies too: another estimate for a large black coffee is 0.258 kg.",
+        "The T-shirt figures are for one made in China, up to the factory gate. Two studies gave very different answers."
+      ],
+      "next": {
+        "deeper": "my-year",
+        "bigger": "world-share",
+        "closer": "should-i-stop"
+      },
+      "share": "Is one beef burger worse for the climate than a year of ChatGPT? Yes, for ordinary chatting: about 6.8 kg of CO₂e against 0.2 to 1.8 kg of CO₂. A year of heavy AI coding, about 520 kg, is far worse (Hum’s sums).",
+      "cites": [
+        "oai_use",
+        "oai_mean",
+        "oai_skew",
+        "nber",
+        "ember_473",
+        "et_beef60",
+        "et_beef36",
+        "et_farms",
+        "et_beef_herds",
+        "et_coffee_kg",
+        "et_coffee_cup",
+        "et_shower",
+        "et_shirt",
+        "et_shirt_g",
+        "et_rain",
+        "stop_epa_car",
+        "hf_video",
+        "ca_h_year",
+        "iea_485",
+        "ember_fr",
+        "iea_15"
+      ],
+      "calcs": [
+        "msgs_per_user",
+        "user_kwh",
+        "user_kg",
+        "user_kwh_mean",
+        "user_kg_mean",
+        "et_burger",
+        "et_burger_nomethane",
+        "et_burger_low",
+        "et_burger_high",
+        "et_years",
+        "et_years_mean",
+        "et_coffee",
+        "et_shower_kwh",
+        "et_shower_kg",
+        "et_shirt_kg",
+        "et_shirt_high",
+        "stop_car_km",
+        "stop_mean_km",
+        "et_video",
+        "agent_kg",
+        "et_agent"
+      ],
+      "chips": [
+        "company figures",
+        "Hum’s sums"
+      ],
+      "keys": "burger burgers hamburger hamburgers cheeseburger beef meat steak food eating vegan vegetarian shower showers hot bath coffee cup latte t-shirt tshirt shirt cotton clothes clothing jeans everyday things compare compared comparison worse; beef burger; hot shower; cup of coffee"
+    },
+    {
+      "slug": "heat-island",
+      "added": "2026-12-26",
+      "type": "claim",
+      "cat": "Near you",
+      "q": "Do data centres heat up the neighbourhood around them?",
+      "heard": "“Data centres heat up the neighbourhoods around them.”",
+      "heardFrom": "news stories and local meetings",
+      "stamp": "PARTLY",
+      "result": "Close to some big ones, by about 1 °C. Claims of heat for miles are in doubt",
+      "plain": "Partly. Near four big data centres in the Phoenix area, the air just downwind was nearly 1 °C warmer on average, up to about five city blocks away. A claim of 2 °C, reaching for miles, is in doubt.",
+      "reveal": "Air just downwind of four data centres near Phoenix was 0.7 to 0.9 °C warmer on average than air upwind. The biggest difference was 2.2 °C.",
+      "answer": "Partly. It has been measured close to a few big ones. Researchers at Arizona State University drove cars with sensors around four data centres near Phoenix, from June to October 2025. The air downwind, on the side the wind blows towards, was 0.7 to 0.9 °C warmer on average than the air upwind. The biggest difference was 2.2 °C. They could detect the extra heat up to a third of a mile away, or about 0.5 km. The reason is simple: almost all the electricity a data centre uses turns into heat, and the heat has to go somewhere. A bigger claim is in doubt. A paper that other experts haven’t yet checked says the ground near AI data centres became 2 °C hotter on average. It says the effect reaches up to 10 km away. But it used satellites, which measure how hot roofs, roads and soil are, not the air people feel. One analyst says most of that rise probably comes from putting buildings on open land, not from the computers.",
+      "world": "Cities are already warmer than the land around them. The satellite paper puts that effect at 4 to 6 °C. Extra heat can also feed itself: a rise of 1 °F is enough to make whole neighbourhoods use more air conditioning, the Arizona team says, and that puts out more heat.",
+      "you": false,
+      "why": "The word “neighbourhood” is fair for the streets just downwind of a large, air-cooled site in a hot place. There is no good evidence yet of warmer air for miles around.",
+      "dontknow": [
+        "The air has been measured in this way at only four sites, all near Phoenix, in the hot months. Nobody knows how much of it applies in cooler places or in winter.",
+        "David Sailor, who led the study, said there was a measurable increase but that the result “remains anecdotal”. It depends on the wind and the time of day.",
+        "The four sites were large, from 36 to 169 MW, and mostly cooled with air. Sites that cool with water may heat the air less.",
+        "Hum read the university’s own summary and news reports of the Arizona study, not the full paper."
+      ],
+      "next": {
+        "deeper": "heat-reuse",
+        "bigger": "how-many-data-centres",
+        "closer": "data-centre-noise"
+      },
+      "share": "Do data centres heat up the neighbourhood? Partly: air just downwind of four big ones near Phoenix was 0.7 to 0.9 °C warmer on average, up to about 0.5 km away. A claim of 2 °C, with an effect up to 10 km away, is in doubt.",
+      "cites": [
+        "hi_avg",
+        "hi_c",
+        "hi_four",
+        "hi_dates",
+        "hi_waste",
+        "hi_ac",
+        "hi_anec",
+        "hi_pre",
+        "hi_pre10",
+        "hi_pre_city",
+        "hi_reg_ground",
+        "hi_reg_build"
+      ],
+      "calcs": [
+        "hi_km"
+      ],
+      "chips": [
+        "four sites measured",
+        "satellite paper not peer-reviewed"
+      ],
+      "keys": "heat hot hotter heating warm warmer warming temperature temperatures degrees island islands neighbourhood neighborhood nearby next door downwind phoenix arizona chandler mesa summer waste weather climate local; heat island; heat islands; data heat island; urban heat island"
     }
   ]
 }

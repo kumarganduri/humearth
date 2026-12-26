@@ -197,3 +197,15 @@ describe('numbers and hours that could be misread', () => {
     for (const s of ['It draws 20 MW an hour.', 'It uses 50 MW hourly.', 'It takes 5 kW per hour of electricity.']) expect(notes(s).map((n) => n.kind), s).toEqual(['slip']);
   });
 });
+
+describe('burgers and warm neighbourhoods', () => {
+  const slugs = (s: string) => read(s, d).paragraphs.flatMap((p) => p.notes).filter((n) => n.kind === 'claim').map((n) => n.slug);
+  it('knows both claims as people say them', () => {
+    for (const s of ['One burger has a bigger carbon footprint than a year of ChatGPT.', 'Your morning cup of coffee emits more carbon than a month of ChatGPT.']) expect(slugs(s), s).toContain('everyday-things');
+    for (const s of ['Data centres create heat islands, residents say.', 'The data centre has made the streets around it hotter, neighbours claim.']) expect(slugs(s), s).toContain('heat-island');
+  });
+  it('stays quiet about lunch, global warming and heated homes', () => {
+    for (const s of ['He asked ChatGPT for a burger recipe.', 'Staff at the AI firm get free coffee.']) expect(slugs(s), s).not.toContain('everyday-things');
+    for (const s of ['The data centre will heat 2,000 homes nearby.', 'Global warming will make data centres harder to cool.']) expect(slugs(s), s).not.toContain('heat-island');
+  });
+});

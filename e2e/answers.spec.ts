@@ -320,8 +320,9 @@ test('front door on a phone: a swipe that starts on the hold button scrolls the 
   await btn.scrollIntoViewIfNeeded();
   const b = (await btn.boundingBox())!, before = await page.evaluate(() => scrollY);
   const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); // as slow as CI, so it can't pass only on a fast Mac
   await cdp.send('Input.synthesizeScrollGesture', { x: b.x + b.width / 2, y: b.y + b.height / 2, yDistance: -300, speed: 1600, gestureSourceType: 'touch' });
-  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(before + 100);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before + 100); // a slow machine reports it late
   await expect(btn).toHaveText('Hold to light up homes');
   await expect(page.locator('#hold-lights i')).toHaveCount(0);
 });

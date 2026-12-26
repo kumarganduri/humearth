@@ -117,8 +117,8 @@ test('search: the obvious question finds its answer, and a typing slip is put ri
   await page.locator('#q').fill('enviroment');
   await expect(page.locator('#q-note')).toHaveText(/^Nothing for “enviroment”\. \d+ answers? for “environment”\.$/);
   await expect(page.locator('#picks a[href="/q/should-i-stop"]')).toBeVisible();
-  await page.locator('#q').fill('vegan burger');
-  await expect(page.locator('#q-note')).toContainText('there’s nothing on “vegan burger” yet');
+  await page.locator('#q').fill('pizza recipe');
+  await expect(page.locator('#q-note')).toContainText('there’s nothing on “pizza recipe” yet');
 });
 
 test('search: a number with a unit opens the converter with it filled in', async ({ page }) => {

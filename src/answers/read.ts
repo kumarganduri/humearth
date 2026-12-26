@@ -54,7 +54,7 @@ const NO_WATER = /\b(?:us(?:e|es|ing)|need(?:s|ing)?|consum(?:e|es|ing)|draws?|t
 const THE_SITE = /\b(?:site|campus|complex|data[ -]?cent(?:er|re)s?|server farms?|developers?|cooling)\b/i;
 
 /** Claims about the same thing: a sentence gets one note from each group, so two notes on it say two things. */
-const SAME_THING: string[][] = [['google-search', 'netflix', 'one-question'], ['ai-total', 'world-share', 'is-ai-the-reason'], ['big-tech-emissions', 'can-ai-cut-emissions', 'flight', 'should-i-stop'], ['bottle-of-water', 'drinking-water'], ['bottle-of-water', 'one-question']];
+const SAME_THING: string[][] = [['google-search', 'netflix', 'one-question'], ['ai-total', 'world-share', 'is-ai-the-reason'], ['big-tech-emissions', 'can-ai-cut-emissions', 'flight', 'should-i-stop', 'everyday-things'], ['bottle-of-water', 'drinking-water'], ['bottle-of-water', 'one-question']];
 
 /** In order of how surely each is meant; a sentence gets two at most. Each is tested against the claim as people say it.
  *  What the story is about may be said anywhere in it ("The data centre is huge." … "It will bring jobs."); the rest must be in the sentence. */
@@ -63,6 +63,8 @@ export const RULES: [slug: string, ...all: RegExp[]][] = [
   ['delete-emails', /\b(?:delet|clear)\w*/i, /\b(?:e-?mails?|photos?|pictures?|inbox)\b/i, /water|energy|electric|data/i],
   ['bottle-of-water', AI, BOTTLE, ONE_ASK, SWALLOWS, NOT_A_PERSON, NOT_MANY_ASKS],
   ['bottle-of-water', AI, BOTTLE, /(?:\bA\.?I\b|chat ?gpt|chatbots?|gemini|copilot|language models?)\W+(?:\w+\W+){0,3}(?:drink|guzzl|consum|swallow|us(?:e|es|ing)\b)/i, NOT_MANY_ASKS],
+  ['everyday-things', AI, /\b(?:(?:ham|cheese|beef)?burgers?|beef|steaks?|(?:hot|long|a|one|daily|your) showers?|showering|t-?shirts?|(?:cups?|mugs?) of (?:black )?coffee|lattes?)\b/i, /carbon|emission|emit|climate|co2|co₂|footprint|planet|pollut/i, /\b(?:worse|better|more|less|fewer|bigger|smaller|higher|lower|larger|dwarfs?|equals?|equivalent|same|as (?:much|bad|many|little)|than|compared)\b/i],
+  ['heat-island', DC, /\bheat[ -]islands?\b|\b(?:rais\w*|increas\w*|boost\w*|push\w*|driv\w*)\b.{0,40}\btemperatures?\b|\b(?:warm|heat)(?:s|ing|ed)?(?: up)?\b.{0,40}\b(?:neighbou?rhoods?|surrounding|nearby|streets|local (?:area|air)|air around|communit(?:y|ies)|land around)\b|\b(?:neighbou?rhoods?|streets|air|communit(?:y|ies)|areas?)\b.{0,60}\b(?:hotter|warmer)\b/i, /^(?!.*(?:global (?:warming|temperature|average)|\brivers?\b|\blakes?\b|\bwater temperature|server (?:room|hall)|inside the|\b(?:waste|district)[ -]heat(?:ing)?\b.{0,40}\b(?:homes|houses|pool)|heat(?:s|ing|ed)? (?:[\w,.]+ ){0,3}(?:homes|houses|pools?|swimming)))/i],
   ['google-search', AI, /\bsearch(?:es)?\b/i, /\b(?:ten|\d+)[ -]?(?:x|times|fold)\b|tenfold/i],
   ['netflix', AI, /^(?!.*\b(?:agents?|agentic|coding|AI videos?|video clips?)\b)/i, /\b(?:netflix|streaming|youtube)\b/i, /electric|energy|power|watt|emission|carbon/i],
   ['flight', AI, /\b(?:flights?|flying|aviation|airlines?|air travel)\b/i, /carbon|emission|climate|co2|co₂|footprint/i],

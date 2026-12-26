@@ -1,5 +1,19 @@
 id,sum,arithmetic,result,assumptions,used_in
-agent_kg,1.1 MWh × 473 g/kWh ≈ 520 kg of CO₂ a year,1.1*1000*473/1000,520.3,,https://humearth.org/q/flight
+et_burger,"113 g of raw beef (a quarter pound) × 60 kg of CO₂e per kg ≈ 6.8 kg of CO₂e, for the beef alone",113*60/1000,6.78,a quarter-pound burger has about 113 g of beef before cooking,https://humearth.org/q/everyday-things
+et_burger_low,113 g of raw beef × 33.3 kg of CO₂e per kg (dairy herds) ≈ 3.8 kg of CO₂e,113*33.3/1000,3.763,a quarter-pound burger has about 113 g of beef before cooking,https://humearth.org/q/everyday-things
+et_burger_high,113 g of raw beef × 99.48 kg of CO₂e per kg (beef herds) ≈ 11 kg of CO₂e,113*99.48/1000,11.24,a quarter-pound burger has about 113 g of beef before cooking,https://humearth.org/q/everyday-things
+et_burger_nomethane,"113 g of raw beef × 36 kg of CO₂e per kg, leaving out methane ≈ 4.1 kg of CO₂e",113*36/1000,4.068,a quarter-pound burger has about 113 g of beef before cooking,https://humearth.org/q/everyday-things
+et_years,6.8 kg for the burger ÷ 0.21 kg for a typical year ≈ 32 years,6.78/0.2086,32.5,,https://humearth.org/q/everyday-things
+et_years_mean,6.8 kg for the burger ÷ 1.8 kg for a year at the average ≈ 3.7 years,6.78/1.833,3.699,,https://humearth.org/q/everyday-things
+et_agent,520 kg for a year of heavy AI coding ÷ 6.8 kg for a burger ≈ 77 burgers,520.3/6.78,76.74,,https://humearth.org/q/everyday-things
+et_video,One 90 Wh AI video a day × 365 days × 473 g/kWh ≈ 16 kg of CO₂ a year,90*365*473/1e6,15.54,,https://humearth.org/q/everyday-things
+et_coffee,15 g of ground coffee a cup × 28.53 kg of CO₂e per kg ≈ 0.4 kg of CO₂e,15*28.53/1000,0.428,a cup of black coffee takes about 15 g of ground coffee,https://humearth.org/q/everyday-things
+et_shower_kwh,"59.8 litres × (40 − 15) °C × 4.184 kJ ÷ 3,600 ≈ 1.7 kWh to heat the water for a shower, if electricity heats it and none is lost",59.8*(40-15)*4.184/3600,1.7376,tap water starts at about 15 °C; shower water at about 40 °C; heating a litre of water by 1 °C takes 4.184 kJ,https://humearth.org/q/everyday-things
+et_shower_kg,1.7 kWh × 473 g/kWh ≈ 0.8 kg of CO₂,1.7376*473/1000,0.8219,,https://humearth.org/q/everyday-things
+et_shirt_kg,A 250 g T-shirt × 14.1 kg of CO₂e per kg ≈ 3.5 kg of CO₂e,250*14.1/1000,3.525,,https://humearth.org/q/everyday-things
+et_shirt_high,A 250 g T-shirt × 32 kg of CO₂e per kg ≈ 8 kg of CO₂e,250*32/1000,8,,https://humearth.org/q/everyday-things
+hi_km,A third of a mile: 1.609 km ÷ 3 ≈ 0.5 km,1.609/3,0.5363,,https://humearth.org/q/heat-island
+agent_kg,1.1 MWh × 473 g/kWh ≈ 520 kg of CO₂ a year,1.1*1000*473/1000,520.3,,https://humearth.org/q/flight https://humearth.org/q/everyday-things
 agent_flights,520 kg ÷ 246 kg ≈ 2 of those flights,520.3/246,2.115,,https://humearth.org/q/flight
 ap_day,650 deaths a year ÷ 365 days ≈ 1.8 a day,650/365,1.78,,https://humearth.org/q/air-pollution
 ca_low,41 Wh ÷ 19 Wh ≈ 2 phone charges,41/19,2.158,,https://humearth.org/q/coding-agents
@@ -15,9 +29,9 @@ bg_ca,"1,877 engine-hours ÷ 288 engines ≈ 6.5 hours each",1877/288,6.517,,htt
 bg_5pct,5% of the hours in a year (365 × 24) ≈ 438 hours,5/100*365*24,438,,https://humearth.org/q/backup-generators
 work_mean_homes,"14,500 kWh ÷ 10,500 kWh ≈ 1.4 average US homes",14500/10500,1.381,,https://humearth.org/q/ai-at-work
 work_mean,"5,000,000 questions × 2.9 Wh = 14,500 kWh a year, at OpenAI’s average",5000000*2.9/1000,14500,,https://humearth.org/q/ai-at-work
-stop_mean_km,1.8 kg ÷ 400 g a mile × 1.609 km a mile ≈ 7 km,1.833*1000/400*1.609,7.373,,https://humearth.org/q/should-i-stop
-user_kg_mean,3.9 kWh × 473 g/kWh ≈ 1.8 kg of CO₂ a year,3.876*473/1000,1.833,,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop
-user_kwh_mean,"26 × 52 weeks × 2.9 Wh ≈ 3.9 kWh a year, at OpenAI’s average",25.7*52*2.9/1000,3.876,,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop
+stop_mean_km,1.8 kg ÷ 400 g a mile × 1.609 km a mile ≈ 7 km,1.833*1000/400*1.609,7.373,,https://humearth.org/q/should-i-stop https://humearth.org/q/everyday-things
+user_kg_mean,3.9 kWh × 473 g/kWh ≈ 1.8 kg of CO₂ a year,3.876*473/1000,1.833,,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop https://humearth.org/q/everyday-things
+user_kwh_mean,"26 × 52 weeks × 2.9 Wh ≈ 3.9 kWh a year, at OpenAI’s average",25.7*52*2.9/1000,3.876,,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop https://humearth.org/q/everyday-things
 q_per_charge_mid,19 Wh ÷ 0.33 Wh ≈ 58 typical questions per charge,19/0.33,57.58,,https://humearth.org/q/one-question
 q_mean_x,2.9 Wh ÷ 0.33 Wh ≈ 9: the average is about 9 times the typical question,2.9/0.33,8.788,,https://humearth.org/q/one-question
 llama_wh,"6,706 J ÷ 3,600 ≈ 1.86 Wh",6706/3600,1.86,,https://humearth.org/q/one-question https://humearth.org/q/google-search
@@ -37,9 +51,9 @@ flight_q,246 kg ÷ 0.156 g ≈ 1.6 million questions,246*1000/0.1561,1576000,,ht
 flight_co2_only,"246 ÷ 1.9 ≈ 129 g of CO₂ alone per km, so about 129 kg for 1,000 km",246/1.9,129.5,,https://humearth.org/q/flight
 flight_q_co2_only,129 kg ÷ 0.156 g ≈ 0.8 million questions,129.5*1000/0.1561,829600,,https://humearth.org/q/flight
 flight_q_high,"129 kg ÷ 1.6 g ≈ 80,000 questions",129.5*1000/1.624,79740,,https://humearth.org/q/flight
-msgs_per_user,18 billion ÷ 700 million ≈ 26 messages each a week,18*1e9/(700*1e6),25.7,,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop https://humearth.org/q/what-can-i-do
-user_kwh,26 × 52 weeks × 0.33 Wh ≈ 0.44 kWh a year,25.7*52*0.33/1000,0.441,,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop https://humearth.org/q/what-can-i-do
-user_kg,0.44 kWh × 473 g/kWh ≈ 0.2 kg of CO₂ a year,0.441*473/1000,0.2086,,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop https://humearth.org/q/what-can-i-do
+msgs_per_user,18 billion ÷ 700 million ≈ 26 messages each a week,18*1e9/(700*1e6),25.7,,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop https://humearth.org/q/what-can-i-do https://humearth.org/q/everyday-things
+user_kwh,26 × 52 weeks × 0.33 Wh ≈ 0.44 kWh a year,25.7*52*0.33/1000,0.441,,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop https://humearth.org/q/what-can-i-do https://humearth.org/q/everyday-things
+user_kg,0.44 kWh × 473 g/kWh ≈ 0.2 kg of CO₂ a year,0.441*473/1000,0.2086,,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop https://humearth.org/q/what-can-i-do https://humearth.org/q/everyday-things
 heavy_kg,50 questions a day × 365 × 0.33 Wh × 473 g/kWh ≈ 3 kg of CO₂ a year,50*365*0.33*473/1e6,2.849,a heavy user asking 50 questions a day,https://humearth.org/q/my-year https://humearth.org/q/should-i-stop
 person_t,38.1 billion tonnes ÷ 8 billion people ≈ 4.8 tonnes each,38.1/8,4.76,,https://humearth.org/q/my-year
 search_wh,0.0003 kWh = 0.3 Wh,0.0003*1000,0.3,,https://humearth.org/q/google-search
@@ -104,7 +118,7 @@ jobs_build_ratio,"About 1,500 workers on site at the peak of building ÷ about 5
 jobs_meta_per_job,"More than $50 billion ÷ about 1,000 operational jobs = more than $50 million of investment per permanent job",50 * 1e9 / 1000,50000000,,https://humearth.org/q/jobs
 heat_fortum_twh,40% of 2 TWh a year = 0.8 TWh of heat a year,40 / 100 * 2,0.8,,https://humearth.org/q/heat-reuse
 water_17_l,17 billion US gallons × 3.785 litres a gallon ≈ 64 billion litres,17*3785/1000,64.345,,https://humearth.org/q/bottle-of-water https://humearth.org/q/drinking-water https://humearth.org/q/delete-emails
-stop_car_km,half a mile × 1.609 km a mile ≈ 0.8 km,0.5215*1.609,0.8391,,https://humearth.org/q/should-i-stop
+stop_car_km,half a mile × 1.609 km a mile ≈ 0.8 km,0.5215*1.609,0.8391,,https://humearth.org/q/should-i-stop https://humearth.org/q/everyday-things
 stop_heavy_km,7 miles × 1.609 km a mile ≈ 11 km,7.122*1.609,11.46,,https://humearth.org/q/should-i-stop
 jobs_sqm,"250,000 square feet × 0.0929 m² a square foot ≈ 23,000 m²",250000*0.0929,23225,,https://humearth.org/q/jobs
 ie_twh,"7,663 GWh ÷ 1,000 ≈ 7.7 TWh (Ireland’s data centres, metered consumption, 2025)",7663/1000,7.66,,https://humearth.org/q/ireland

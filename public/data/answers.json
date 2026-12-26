@@ -1,5 +1,5 @@
 {
-  "contentHash": "ae1b242d6a27bfd0",
+  "contentHash": "212c76ec11546e10",
   "builtAt": "2026-12-26",
   "launch": "2026-10-18",
   "deck": [
@@ -57,7 +57,9 @@
     "coding-agents",
     "backup-generators",
     "home-values",
-    "air-pollution"
+    "air-pollution",
+    "everyday-things",
+    "heat-island"
   ],
   "today": [
     "one-question",
@@ -88,7 +90,8 @@
     "homework",
     "what-can-i-do",
     "coding-agents",
-    "backup-generators"
+    "backup-generators",
+    "everyday-things"
   ],
   "pages": [
     {
@@ -2548,6 +2551,78 @@
       "world": "The worry is what the permits allow. Virginia had about 8,000 of these generators in 2024. If all those in Northern Virginia reached their limits in a long power cut, they would give off over 9,000 tons of nitrogen oxides. That is about half of what everything in the region normally gives off in a year. In an emergency, US rules set no time limit. In 2026 the US government also let grid operators call on data centres’ generators as a last resort. PJM, the grid operator around Washington, D.C., says that order never came in July. Since July 2026, new data centres in Virginia must meet stricter limits.",
       "you": false,
       "share": "How often do data centres run their diesel generators? Rarely: about 3 to 10 hours a year for tests in Virginia, plus power cuts. In 2023 they gave off 7% of the pollution their permits allow."
+    },
+    {
+      "slug": "everyday-things",
+      "q": "Is one beef burger worse for the climate than a year of ChatGPT?",
+      "cat": "Comparisons and myths",
+      "keys": "burger burgers hamburger hamburgers cheeseburger beef meat steak food eating vegan vegetarian shower showers hot bath coffee cup latte t-shirt tshirt shirt cotton clothes clothing jeans everyday things compare compared comparison worse; beef burger; hot shower; cup of coffee",
+      "type": "claim",
+      "heard": "“One beef burger is worse for the climate than a year of ChatGPT.”",
+      "heardFrom": "arguments about AI on social media",
+      "stamp": "YES",
+      "result": "Yes, for ordinary chatting. A year of heavy AI coding is far worse than a burger",
+      "reveal": "The beef in one burger makes about 6.8 kg of CO₂e. A year of typical questions makes about 0.2 kg of CO₂, or 1.8 kg at OpenAI’s average.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "you": true,
+      "share": "Is one beef burger worse for the climate than a year of ChatGPT? Yes, for ordinary chatting: about 6.8 kg of CO₂e against 0.2 to 1.8 kg of CO₂. A year of heavy AI coding, about 520 kg, is far worse (Hum’s sums).",
+      "points": {
+        "title": "One year of ChatGPT beside everyday things (kg of CO₂ or CO₂e)",
+        "unit": "kg",
+        "items": [
+          {
+            "value": 0.2,
+            "label": "A year of typical questions",
+            "how": "CO₂; Hum’s sum from OpenAI’s median",
+            "source": "oai_use"
+          },
+          {
+            "value": 0.4,
+            "label": "A cup of black coffee",
+            "how": "CO₂e; world average, 15 g of coffee",
+            "source": "et_coffee_kg"
+          },
+          {
+            "value": 0.8,
+            "label": "A hot shower",
+            "how": "CO₂; heated with electricity",
+            "source": "et_shower"
+          },
+          {
+            "value": 1.8,
+            "label": "A year of questions at the average",
+            "how": "CO₂; Hum’s sum from OpenAI’s mean",
+            "source": "oai_mean"
+          },
+          {
+            "value": 3.5,
+            "label": "Making a cotton T-shirt",
+            "how": "CO₂e; made in China, lower of two estimates",
+            "source": "et_shirt"
+          },
+          {
+            "value": 6.8,
+            "label": "The beef in one burger",
+            "how": "CO₂e; world average for beef",
+            "source": "et_beef60"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "heat-island",
+      "q": "Do data centres heat up the neighbourhood around them?",
+      "cat": "Near you",
+      "keys": "heat hot hotter heating warm warmer warming temperature temperatures degrees island islands neighbourhood neighborhood nearby next door downwind phoenix arizona chandler mesa summer waste weather climate local; heat island; heat islands; data heat island; urban heat island",
+      "type": "claim",
+      "heard": "“Data centres heat up the neighbourhoods around them.”",
+      "heardFrom": "news stories and local meetings",
+      "stamp": "PARTLY",
+      "result": "Close to some big ones, by about 1 °C. Claims of heat for miles are in doubt",
+      "reveal": "Air just downwind of four data centres near Phoenix was 0.7 to 0.9 °C warmer on average than air upwind. The biggest difference was 2.2 °C.",
+      "world": "Cities are already warmer than the land around them. The satellite paper puts that effect at 4 to 6 °C. Extra heat can also feed itself: a rise of 1 °F is enough to make whole neighbourhoods use more air conditioning, the Arizona team says, and that puts out more heat.",
+      "you": false,
+      "share": "Do data centres heat up the neighbourhood? Partly: air just downwind of four big ones near Phoenix was 0.7 to 0.9 °C warmer on average, up to about 0.5 km away. A claim of 2 °C, with an effect up to 10 km away, is in doubt."
     }
   ]
 }

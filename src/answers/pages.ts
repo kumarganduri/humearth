@@ -266,7 +266,7 @@ export const NEAR_GROUPS: [string, string[]][] = [
   ['Power plants', ['new-gas-plants', 'coal-kept-open']],
   ['The air', ['air-pollution', 'backup-generators']],
   ['Your home’s value', ['home-values']],
-  ['The heat', ['heat-reuse']],
+  ['The heat', ['heat-island', 'heat-reuse']],
   ['Where data centres cluster', ['loudoun', 'virginia', 'ireland', 'texas', 'oregon', 'queretaro', 'singapore']],
 ];
 

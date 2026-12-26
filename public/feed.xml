@@ -40,6 +40,22 @@
     <summary>Rarely. In Virginia, tests add up to about 3 to 10 hours a year for each generator, less than half a day. A long power cut would be different, and few places measure the air next door.</summary>
   </entry>
   <entry>
+    <title>Is one beef burger worse for the climate than a year of ChatGPT?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/everyday-things" />
+    <id>https://humearth.org/q/everyday-things</id>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Yes, for ordinary chatting. The beef in one burger warms the climate as much as about 32 years of typical ChatGPT questions, or 3.7 at OpenAI’s average. But a year of heavy AI coding equals about 77 burgers.</summary>
+  </entry>
+  <entry>
+    <title>Do data centres heat up the neighbourhood around them?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/heat-island" />
+    <id>https://humearth.org/q/heat-island</id>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Partly. Near four big data centres in the Phoenix area, the air just downwind was nearly 1 °C warmer on average, up to about five city blocks away. A claim of 2 °C, reaching for miles, is in doubt.</summary>
+  </entry>
+  <entry>
     <title>Will data centres cause blackouts?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/blackouts" />
     <id>https://humearth.org/q/blackouts</id>
@@ -390,21 +406,5 @@
     <published>2026-10-25T00:00:00Z</published>
     <updated>2026-10-25T00:00:00Z</updated>
     <summary>Partly. On paper, over a year, big tech buys as much clean power as it uses. Hour by hour, Google’s data centres and offices ran on about 65% carbon-free power.</summary>
-  </entry>
-  <entry>
-    <title>Should I stop using ChatGPT to help the planet?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/should-i-stop" />
-    <id>https://humearth.org/q/should-i-stop</id>
-    <published>2026-10-25T00:00:00Z</published>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <summary>Partly. Your own share is small: a year of typical questions makes about as much CO₂ as driving a car for 0.8 km. The total for everyone is big, and growing fast.</summary>
-  </entry>
-  <entry>
-    <title>Which uses more electricity: training AI, or people using it?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/training-vs-using" />
-    <id>https://humearth.org/q/training-vs-using</id>
-    <published>2026-10-25T00:00:00Z</published>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <summary>Probably people using it, but little is published. At Google, before chatbots took off, about three fifths of the energy for AI went on use and two fifths on training.</summary>
   </entry>
 </feed>

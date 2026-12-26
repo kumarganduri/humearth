@@ -27,8 +27,8 @@ export default defineConfig({
     { name: 'desktop', use: { browserName: 'chromium' } },
     { name: 'phone', use: { browserName: 'chromium', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 } },
     { name: 'iphone', testMatch: /(access|answers|csp|daily|guess|read|year)\.spec\.ts/, use: { ...devices['iPhone 14'], launchOptions: { args: [] } } },
-    // One retry and a short wait: about once in 100 pages Playwright never hears Firefox's load event, though the
+    // Three retries and a short wait: once in 15 to 100 pages (most often on CI) Playwright never hears Firefox's load event, though the
     // page is complete and answering (checked on 9 of them, globe pages and plain ones, 2026-12-26). Cause unknown.
-    { name: 'firefox', retries: 1, testMatch: /(access|answers|convert|csp|daily|guess|layout|read|sim|year)\.spec\.ts/, use: { browserName: 'firefox', navigationTimeout: 10_000, launchOptions: { args: [] } } },
+    { name: 'firefox', retries: 3, testMatch: /(access|answers|convert|csp|daily|guess|layout|read|sim|year)\.spec\.ts/, use: { browserName: 'firefox', navigationTimeout: 10_000, launchOptions: { args: [] } } },
   ],
 });
