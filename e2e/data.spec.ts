@@ -10,7 +10,7 @@ test('Use Hum’s data: every file it offers is there, and the spreadsheets have
   for (const h of hrefs) expect((await request.get(h)).status(), h).toBe(200);
   const answers = await (await request.get('/data/answers.csv')).text();
   expect(answers.split('\r\n')[0]).toBe('url,question,verdict,short_answer,in_plain_words,topic,added,sources_last_checked');
-  expect(answers).toContain('https://humearth.org/q/bottle-of-water,Does ChatGPT use a bottle of water for every email it writes?,False,');
+  expect(answers).toContain('https://humearth.org/q/bottle-of-water,Does ChatGPT use a bottle of water for every email it writes?,Partly true,');
   const sources = await (await request.get('/data/sources.csv')).text();
   expect(sources.split('\r\n')[0]).toBe('publisher,url,quote,last_checked,used_in');
   expect(sources.split('\r\n').length).toBeGreaterThan(600);

@@ -3,6 +3,31 @@
   "launch": "2026-10-18",
   "corrections": [
     {
+      "date": "2026-12-26",
+      "slug": "bottle-of-water",
+      "text": "The verdict was “No”, and the page said the study behind the claim gave one bottle per 10 to 50 answers. That left out a 2024 estimate that did give a bottle for each email, for GPT-4. Hum knew of it but hadn’t found a page it could read. The verdict is now “Partly”, the 2024 estimate comes first, and so does what the researcher behind it says today."
+    },
+    {
+      "date": "2026-12-26",
+      "slug": "one-question",
+      "text": "This page and others said an average ChatGPT question uses 0.34 Wh, from a 2025 statement by OpenAI’s chief executive. OpenAI’s own measurements, published on 9 December 2026, put the typical (median) question at 0.33 Wh and the average at 2.9 Wh. Every answer that used the old figure has been worked out again, and says which of the two it uses."
+    },
+    {
+      "date": "2026-12-26",
+      "slug": "one-question",
+      "text": "The short version to share, a line on the front page and the end of Three guesses suggested that people’s questions add up to what all data centres use. They don’t: by Hum’s own sums, all of ChatGPT’s questions come to under 1% of it. The lines now say so."
+    },
+    {
+      "date": "2026-12-26",
+      "slug": "data-centre-noise",
+      "text": "The short answer gave 55 decibels as how loud data centres can be. It is one Virginia county’s legal limit at night, not a measurement."
+    },
+    {
+      "date": "2026-12-26",
+      "slug": "coal-kept-open",
+      "text": "The page said the emergency orders for other coal plants don’t mention data centres. Hum had read only the government’s announcements of those orders, not the orders themselves, and now says that."
+    },
+    {
       "date": "2026-12-25",
       "slug": "flight",
       "text": "The short answer said “one 1,000 km flight” equals about 1.5 million AI questions. The figure is for one passenger’s share of that flight, not the whole plane. The full answer always said “per passenger”; now the short one does too."
@@ -243,6 +268,118 @@
     }
   ],
   "sources": {
+    "bo_auction": {
+      "publisher": "Data Center Knowledge (24 December 2026), on PJM’s latest capacity auction",
+      "quote": "fell 16.3 gigawatts short of the capacity needed to meet its reliability requirement",
+      "url": "https://www.datacenterknowledge.com/ai-data-centers/pjm-auction-falls-16-3-gw-short-of-needed-power-as-data-center-demand-grows",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "bills_imm_294": {
+      "publisher": "Monitoring Analytics, PJM's Independent Market Monitor: 2026 Quarterly State of the Market Report for PJM, January through September, Section 1",
+      "quote": "the inclusion of data center load in the capacity market auctions has resulted in an irreversible total increase in capacity costs of $29.4 billion.",
+      "url": "https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2026/2026q3-som-pjm-sec1.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "oai_use": {
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "quote": "median electricity use was 0.33 watt-hours per query, and median onsite water consumption was 0.002 milliliters per query",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "oai_mean": {
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "quote": "The mean query uses 2.9 Wh, of which 2.5 Wh is IT energy.",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "oai_skew": {
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "quote": "ChatGPT and Codex per-query means are heavily skewed by power users, who use many more tokens",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "oai_tv": {
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "quote": "the median energy use is 0.33 Wh or about 15 seconds of TV watching",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "oai_water_med": {
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "quote": "the median indirect water use for a query is 0.91 mL, about one-fifth of a teaspoon",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "oai_review": {
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "quote": "His review focused on the methodology and did not include access to the underlying data or code, or independent verification of the results.",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "oai_cover": {
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "quote": "Our energy and water dataset covers over 27% of our inference fleet capacity",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "oai_train": {
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "quote": "For this pretraining run, we estimate that as of October 7th, 2026, the amortized per-query energy use is 2.43 Wh.",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "w_fortune": {
+      "publisher": "Fortune, crediting the Washington Post and the University of California, Riverside (2024; GPT-4)",
+      "quote": "consumes 519 milliliters or just over one bottle of water, to write a 100-word email",
+      "url": "https://fortune.com/article/how-much-water-does-ai-use/",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "w_ren_old": {
+      "publisher": "Shaolei Ren (UC Riverside), by email to Sentient (10 August 2026)",
+      "quote": "The 2024 estimate for GPT-4 was time-specific, assumption-based, and should not be used to describe general AI/ChatGPT or today’s optimized systems",
+      "url": "https://sentientmedia.org/chatgpts-water-use-what-uses-more/",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "w_ren_new": {
+      "publisher": "TechTarget (14 December 2026), reporting an estimate by Shaolei Ren (UC Riverside) from OpenAI’s averages",
+      "quote": "Ren estimated total water consumption at roughly 7 to 12 milliliters per query, depending on whether water associated with hydropower is included. That translates to approximately 40 to 75 queries per half-liter bottle.",
+      "url": "https://www.techtarget.com/news/openai-details-water-and-energy-use-for-ai-inference/877186/",
+      "retrieved": "2026-12-26",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "w_mistral": {
+      "publisher": "Mistral AI, Our contribution to a global environmental standard for AI (22 July 2025; for a 400-token answer, counting the making of the servers too)",
+      "quote": "45 mL of water",
+      "url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai",
+      "retrieved": "2026-12-26",
+      "kind": "company_claim",
+      "checked": "page"
+    },
     "google": {
       "publisher": "Google Cloud (median Gemini text prompt, includes idle machines and data-centre cooling)",
       "quote": "we estimate the median Gemini Apps text prompt uses 0.24 watt-hours (Wh) of energy",
@@ -259,22 +396,6 @@
       "kind": "company_claim",
       "checked": "page"
     },
-    "altman": {
-      "publisher": "OpenAI (Sam Altman; average query, method not published)",
-      "quote": "the average query uses about 0.34 watt-hours, about what an oven would use in a little over one second",
-      "url": "https://blog.samaltman.com/the-gentle-singularity",
-      "retrieved": "2026-10-02",
-      "kind": "company_claim",
-      "checked": "page"
-    },
-    "altman_water": {
-      "publisher": "OpenAI (Sam Altman)",
-      "quote": "It also uses about 0.000085 gallons of water; roughly one fifteenth of a teaspoon.",
-      "url": "https://blog.samaltman.com/the-gentle-singularity",
-      "retrieved": "2026-10-18",
-      "kind": "company_claim",
-      "checked": "page"
-    },
     "mittr": {
       "publisher": "MIT Technology Review (one large open model, Llama 3.1 405B)",
       "quote": "an estimated 6,706 joules total, for each response",
@@ -287,14 +408,6 @@
       "publisher": "US EPA",
       "quote": "[28.446 Wh – (22 hours x 0.411 Watts)] x 1 kWh/1,000 Wh = 0.019 kWh/smartphone charged",
       "url": "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references",
-      "retrieved": "2026-10-18",
-      "kind": "estimate",
-      "checked": "page"
-    },
-    "epoch_03": {
-      "publisher": "Epoch AI",
-      "quote": "typical ChatGPT queries using GPT-4o likely consume roughly 0.3 watt-hours",
-      "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
       "retrieved": "2026-10-18",
       "kind": "estimate",
       "checked": "page"
@@ -764,10 +877,10 @@
       "checked": "page"
     },
     "bills_imm_wholesale": {
-      "publisher": "Monitoring Analytics, PJM's Independent Market Monitor: Market Monitor Report to the PJM Members Committee (19 August 2026), PJM wholesale power cost, January to July 2026",
-      "quote": "In the first seven months of 2026, the total cost per MWh of wholesale power increased by $10.48 (9.0 percent) from $106.05 without data center load impacts included in the total cost of wholesale power to $116.53 when the data center load impact is included.",
-      "url": "https://www.monitoringanalytics.com/reports/presentations/2026/IMM_MC_Market_Monitor_Report_20260819.pdf",
-      "retrieved": "2026-10-25",
+      "publisher": "Monitoring Analytics, PJM's Independent Market Monitor: 2026 Quarterly State of the Market Report for PJM, January through September, Section 1",
+      "quote": "In the first nine months of 2026, the total cost per MWh of wholesale power increased by $9.95 (9.8 percent) from $101.66 to $111.61 as a result of the inclusion of data center load in the PJM Capacity Market.",
+      "url": "https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2026/2026q3-som-pjm-sec1.pdf",
+      "retrieved": "2026-12-26",
       "kind": "estimate",
       "checked": "page"
     },
@@ -4853,6 +4966,41 @@
     }
   },
   "calcs": {
+    "work_mean_homes": {
+      "text": "14,500 kWh ÷ 10,500 kWh ≈ 1.4 average US homes",
+      "expr": "14500/10500",
+      "result": 1.381
+    },
+    "work_mean": {
+      "text": "5,000,000 questions × 2.9 Wh = 14,500 kWh a year, at OpenAI’s average",
+      "expr": "5000000*2.9/1000",
+      "result": 14500
+    },
+    "stop_mean_km": {
+      "text": "1.8 kg ÷ 400 g a mile × 1.609 km a mile ≈ 7 km",
+      "expr": "1.833*1000/400*1.609",
+      "result": 7.373
+    },
+    "user_kg_mean": {
+      "text": "3.9 kWh × 473 g/kWh ≈ 1.8 kg of CO₂ a year",
+      "expr": "3.876*473/1000",
+      "result": 1.833
+    },
+    "user_kwh_mean": {
+      "text": "26 × 52 weeks × 2.9 Wh ≈ 3.9 kWh a year, at OpenAI’s average",
+      "expr": "25.7*52*2.9/1000",
+      "result": 3.876
+    },
+    "q_per_charge_mid": {
+      "text": "19 Wh ÷ 0.33 Wh ≈ 58 typical questions per charge",
+      "expr": "19/0.33",
+      "result": 57.58
+    },
+    "q_mean_x": {
+      "text": "2.9 Wh ÷ 0.33 Wh ≈ 9: the average is about 9 times the typical question",
+      "expr": "2.9/0.33",
+      "result": 8.788
+    },
     "llama_wh": {
       "text": "6,706 J ÷ 3,600 ≈ 1.86 Wh",
       "expr": "6706/3600",
@@ -4864,34 +5012,29 @@
       "result": 19
     },
     "q_share_phone": {
-      "text": "0.34 Wh ÷ 19 Wh ≈ 0.018, about 2% of a phone charge",
-      "expr": "0.34/19",
-      "result": 0.0179
+      "text": "0.33 Wh ÷ 19 Wh ≈ 0.017, about 2% of a phone charge",
+      "expr": "0.33/19",
+      "result": 0.01737
     },
     "q_per_charge_low": {
-      "text": "19 Wh ÷ 1.86 Wh ≈ 10 questions per charge",
-      "expr": "19/1.86",
-      "result": 10.2
-    },
-    "q_per_charge_high": {
-      "text": "19 Wh ÷ 0.24 Wh ≈ 80 questions per charge",
-      "expr": "19/0.24",
-      "result": 79.2
+      "text": "19 Wh ÷ 2.9 Wh ≈ 7 questions per charge, at OpenAI’s average",
+      "expr": "19/2.9",
+      "result": 6.552
     },
     "long_x_low": {
-      "text": "2.5 Wh ÷ 0.34 Wh ≈ 7",
-      "expr": "2.5/0.34",
-      "result": 7.35
+      "text": "2.5 Wh ÷ 0.33 Wh ≈ 8",
+      "expr": "2.5/0.33",
+      "result": 7.576
     },
     "long_x_high": {
-      "text": "40 Wh ÷ 0.34 Wh ≈ 120",
-      "expr": "40/0.34",
-      "result": 117.6
+      "text": "40 Wh ÷ 0.33 Wh ≈ 120",
+      "expr": "40/0.33",
+      "result": 121.2
     },
     "chatgpt_year_twh": {
-      "text": "18 billion × 52 weeks × 0.34 Wh ≈ 0.32 TWh a year",
-      "expr": "18*1e9*52*0.34/1e12",
-      "result": 0.318
+      "text": "18 billion × 52 weeks × 2.9 Wh ≈ 2.7 TWh a year (July 2025’s messages at July 2026’s average, so a rough size)",
+      "expr": "18*1e9*52*2.9/1e12",
+      "result": 2.714
     },
     "netflix_wh": {
       "text": "0.077 kWh = 77 Wh",
@@ -4899,24 +5042,24 @@
       "result": 77
     },
     "netflix_q_mid": {
-      "text": "77 Wh ÷ 0.34 Wh ≈ 230 questions",
-      "expr": "77/0.34",
-      "result": 226
+      "text": "77 Wh ÷ 0.33 Wh ≈ 230 questions",
+      "expr": "77/0.33",
+      "result": 233.3
     },
     "netflix_q_high": {
-      "text": "77 Wh ÷ 1.86 Wh ≈ 41 questions",
-      "expr": "77/1.86",
-      "result": 41.4
+      "text": "77 Wh ÷ 2.9 Wh ≈ 27 questions",
+      "expr": "77/2.9",
+      "result": 26.55
     },
     "q_co2": {
-      "text": "0.34 Wh × 473 g/kWh ≈ 0.16 g of CO₂",
-      "expr": "0.34*473/1000",
-      "result": 0.161
+      "text": "0.33 Wh × 473 g/kWh ≈ 0.16 g of CO₂",
+      "expr": "0.33*473/1000",
+      "result": 0.1561
     },
     "q_co2_high": {
-      "text": "1.86 Wh × 560 g/kWh ≈ 1.04 g of CO₂",
-      "expr": "1.86*560/1000",
-      "result": 1.04
+      "text": "2.9 Wh × 560 g/kWh ≈ 1.6 g of CO₂",
+      "expr": "2.9*560/1000",
+      "result": 1.624
     },
     "flight_kg": {
       "text": "246 g × 1,000 km = 246 kg of CO₂e per passenger",
@@ -4927,9 +5070,9 @@
       }
     },
     "flight_q": {
-      "text": "246 kg ÷ 0.16 g ≈ 1.5 million questions",
-      "expr": "246*1000/0.161",
-      "result": 1530000
+      "text": "246 kg ÷ 0.156 g ≈ 1.6 million questions",
+      "expr": "246*1000/0.1561",
+      "result": 1576000
     },
     "flight_co2_only": {
       "text": "246 ÷ 1.9 ≈ 129 g of CO₂ alone per km, so about 129 kg for 1,000 km",
@@ -4937,14 +5080,14 @@
       "result": 129.5
     },
     "flight_q_co2_only": {
-      "text": "129 kg ÷ 0.16 g ≈ 0.8 million questions",
-      "expr": "129.5*1000/0.161",
-      "result": 804000
+      "text": "129 kg ÷ 0.156 g ≈ 0.8 million questions",
+      "expr": "129.5*1000/0.1561",
+      "result": 829600
     },
     "flight_q_high": {
-      "text": "129 kg ÷ 1.04 g ≈ 124,000 questions (over 100,000)",
-      "expr": "129.5*1000/1.04",
-      "result": 124500
+      "text": "129 kg ÷ 1.6 g ≈ 80,000 questions",
+      "expr": "129.5*1000/1.624",
+      "result": 79740
     },
     "msgs_per_user": {
       "text": "18 billion ÷ 700 million ≈ 26 messages each a week",
@@ -4952,19 +5095,19 @@
       "result": 25.7
     },
     "user_kwh": {
-      "text": "26 × 52 weeks × 0.34 Wh ≈ 0.46 kWh a year",
-      "expr": "25.7*52*0.34/1000",
-      "result": 0.454
+      "text": "26 × 52 weeks × 0.33 Wh ≈ 0.44 kWh a year",
+      "expr": "25.7*52*0.33/1000",
+      "result": 0.441
     },
     "user_kg": {
-      "text": "0.46 kWh × 473 g/kWh ≈ 0.2 kg of CO₂ a year",
-      "expr": "0.454*473/1000",
-      "result": 0.215
+      "text": "0.44 kWh × 473 g/kWh ≈ 0.2 kg of CO₂ a year",
+      "expr": "0.441*473/1000",
+      "result": 0.2086
     },
     "heavy_kg": {
-      "text": "50 questions a day × 365 × 0.34 Wh × 473 g/kWh ≈ 3 kg of CO₂ a year",
-      "expr": "50*365*0.34*473/1e6",
-      "result": 2.94,
+      "text": "50 questions a day × 365 × 0.33 Wh × 473 g/kWh ≈ 3 kg of CO₂ a year",
+      "expr": "50*365*0.33*473/1e6",
+      "result": 2.849,
       "assume": {
         "50": "a heavy user asking 50 questions a day"
       }
@@ -4973,21 +5116,6 @@
       "text": "38.1 billion tonnes ÷ 8 billion people ≈ 4.8 tonnes each",
       "expr": "38.1/8",
       "result": 4.76
-    },
-    "water_per_q_low": {
-      "text": "500 ml ÷ 50 answers = 10 ml",
-      "expr": "500/50",
-      "result": 10
-    },
-    "water_per_q_high": {
-      "text": "500 ml ÷ 10 answers = 50 ml",
-      "expr": "500/10",
-      "result": 50
-    },
-    "openai_ml": {
-      "text": "0.000085 gallons × 3,785 ml ≈ 0.32 ml",
-      "expr": "0.000085*3785",
-      "result": 0.322
     },
     "search_wh": {
       "text": "0.0003 kWh = 0.3 Wh",
@@ -5069,9 +5197,9 @@
       "result": 7.3
     },
     "bills_9": {
-      "text": "$10.48 of the $116.53 per MWh wholesale cost is about 9%.",
-      "expr": "10.48/116.53*100",
-      "result": 9
+      "text": "$9.95 of the $111.61 per MWh wholesale cost is about 9%.",
+      "expr": "9.95/111.61*100",
+      "result": 8.915
     },
     "dw_total_l": {
       "text": "9,866 million US gallons × 3.785 litres a gallon ≈ 37 billion litres",
@@ -5129,9 +5257,9 @@
       "result": 944.4
     },
     "pics_img_q": {
-      "text": "1.22 Wh ÷ 0.34 Wh ≈ 3.6, a few short questions at OpenAI’s figure",
-      "expr": "1.223/0.34",
-      "result": 3.6
+      "text": "1.22 Wh ÷ 0.33 Wh ≈ 3.7, a few typical questions at OpenAI’s figure",
+      "expr": "1.223/0.33",
+      "result": 3.706
     },
     "pics_vid_phones": {
       "text": "90 Wh ÷ 19 Wh ≈ 4.7, about 5 phone charges",
@@ -5145,18 +5273,18 @@
     },
     "stop_car_miles": {
       "text": "0.2 kg ÷ 400 g a mile ≈ half a mile of driving",
-      "expr": "0.215*1000/400",
-      "result": 0.5375
+      "expr": "0.2086*1000/400",
+      "result": 0.5215
     },
     "stop_heavy_miles": {
       "text": "3 kg ÷ 400 g a mile ≈ 7 miles of driving",
-      "expr": "2.94*1000/400",
-      "result": 7.35
+      "expr": "2.849*1000/400",
+      "result": 7.122
     },
     "stop_video_q": {
-      "text": "90 Wh ÷ 0.34 Wh ≈ 260 short questions",
-      "expr": "90/0.34",
-      "result": 264.7
+      "text": "90 Wh ÷ 0.33 Wh ≈ 270 typical questions",
+      "expr": "90/0.33",
+      "result": 272.7
     },
     "tvu_chatgpt_day": {
       "text": "18 billion messages a week × 52 ÷ 365 ≈ 2.6 billion a day",
@@ -5326,14 +5454,14 @@
       "result": 64.345
     },
     "stop_car_km": {
-      "text": "half a mile × 1.609 km a mile ≈ 0.9 km",
-      "expr": "0.5375*1.609",
-      "result": 0.865
+      "text": "half a mile × 1.609 km a mile ≈ 0.8 km",
+      "expr": "0.5215*1.609",
+      "result": 0.8391
     },
     "stop_heavy_km": {
-      "text": "7 miles × 1.609 km a mile ≈ 12 km",
-      "expr": "7.35*1.609",
-      "result": 11.83
+      "text": "7 miles × 1.609 km a mile ≈ 11 km",
+      "expr": "7.122*1.609",
+      "result": 11.46
     },
     "jobs_sqm": {
       "text": "250,000 square feet × 0.0929 m² a square foot ≈ 23,000 m²",
@@ -5391,9 +5519,9 @@
       "result": 8000
     },
     "bd_pjm_month": {
-      "text": "899 kWh a month × $10.48 per MWh ÷ 1,000 ≈ $9 a month",
-      "expr": "899*10.48/1000",
-      "result": 9.4
+      "text": "899 kWh a month × $9.95 per MWh ÷ 1,000 ≈ $9 a month",
+      "expr": "899*9.95/1000",
+      "result": 8.945
     },
     "bd_ohio": {
       "text": "$16 a month × 63% ≈ $10 a month",
@@ -5416,38 +5544,38 @@
       }
     },
     "work_kwh": {
-      "text": "5,000,000 questions × 0.34 Wh = 1,700 kWh a year",
-      "expr": "5000000*0.34/1000",
-      "result": 1700
+      "text": "5,000,000 questions × 0.33 Wh = 1,650 kWh a year",
+      "expr": "5000000*0.33/1000",
+      "result": 1650
     },
     "work_kg": {
-      "text": "1,700 kWh × 473 g/kWh ≈ 800 kg of CO₂ a year",
-      "expr": "1700*473/1000",
-      "result": 804
+      "text": "1,650 kWh × 473 g/kWh ≈ 780 kg of CO₂ a year",
+      "expr": "1650*473/1000",
+      "result": 780.5
     },
     "work_seat_kwh": {
-      "text": "20 questions × 250 working days × 0.34 Wh = 1,700 Wh, or 1.7 kWh per person a year",
-      "expr": "20*250*0.34/1000",
-      "result": 1.7,
+      "text": "20 questions × 250 working days × 0.33 Wh = 1,650 Wh, about 1.7 kWh per person a year",
+      "expr": "20*250*0.33/1000",
+      "result": 1.65,
       "assume": {
         "20": "each person asks 20 text questions per working day",
         "250": "250 working days a year"
       }
     },
     "work_seat_kg": {
-      "text": "1.7 kWh × 473 g/kWh ≈ 0.8 kg of CO₂ per person a year",
-      "expr": "1.7*473/1000",
-      "result": 0.8
+      "text": "1.65 kWh × 473 g/kWh ≈ 0.8 kg of CO₂ per person a year",
+      "expr": "1.65*473/1000",
+      "result": 0.7804
     },
     "work_homes": {
-      "text": "1,700 kWh ÷ 10,500 kWh ≈ 16% of one average US home’s yearly electricity",
-      "expr": "1700/10500*100",
-      "result": 16
+      "text": "1,650 kWh ÷ 10,500 kWh ≈ 16% of one average US home’s yearly electricity",
+      "expr": "1650/10500*100",
+      "result": 15.71
     },
     "work_flights": {
-      "text": "About 800 kg ÷ 246 kg per passenger on a 1,000 km flight ≈ 3 passengers",
-      "expr": "804/246",
-      "result": 3.3
+      "text": "About 780 kg ÷ 246 kg per passenger on a 1,000 km flight ≈ 3 passengers",
+      "expr": "780.5/246",
+      "result": 3.173
     },
     "work_low": {
       "text": "5,000,000 questions × 0.16 Wh = 800 kWh a year",
@@ -5671,9 +5799,9 @@
       }
     },
     "hw_wh": {
-      "text": "1,900 questions × 0.34 Wh = 646 Wh, about 0.65 kWh a year",
-      "expr": "1900*0.34",
-      "result": 646
+      "text": "1,900 questions × 0.33 Wh = 627 Wh, about 0.63 kWh a year",
+      "expr": "1900*0.33",
+      "result": 627
     },
     "hw_wh_google": {
       "text": "1,900 questions × 0.24 Wh = 456 Wh, about 0.46 kWh a year",
@@ -5681,42 +5809,42 @@
       "result": 456
     },
     "hw_phones": {
-      "text": "646 Wh ÷ 19 Wh per phone charge ≈ 34 phone charges",
-      "expr": "646/19",
-      "result": 34
+      "text": "627 Wh ÷ 19 Wh per phone charge ≈ 33 phone charges",
+      "expr": "627/19",
+      "result": 33
     },
     "hw_kettles": {
-      "text": "646 Wh ÷ 99 Wh per litre boiled ≈ 6.5: boiling a litre of water about 7 times",
-      "expr": "646/98.8",
-      "result": 6.54
+      "text": "627 Wh ÷ 99 Wh per litre boiled ≈ 6.3: boiling a litre of water about 6 times",
+      "expr": "627/98.8",
+      "result": 6.346
     },
     "hw_day": {
-      "text": "10 questions × 0.34 Wh = 3.4 Wh a school day",
-      "expr": "10*0.34",
-      "result": 3.4,
+      "text": "10 questions × 0.33 Wh = 3.3 Wh a school day",
+      "expr": "10*0.33",
+      "result": 3.3,
       "assume": {
         "10": "a child asks 10 homework questions each school day"
       }
     },
     "hw_day_phone": {
-      "text": "3.4 Wh ÷ 19 Wh ≈ 0.18, less than a fifth of one phone charge",
-      "expr": "3.4/19",
-      "result": 0.179
+      "text": "3.3 Wh ÷ 19 Wh ≈ 0.17, less than a fifth of one phone charge",
+      "expr": "3.3/19",
+      "result": 0.1737
     },
     "hw_video_days": {
-      "text": "90 Wh ÷ 3.4 Wh a school day ≈ 26 school days of homework questions",
-      "expr": "90/3.4",
-      "result": 26.47
+      "text": "90 Wh ÷ 3.3 Wh a school day ≈ 27 school days of homework questions",
+      "expr": "90/3.3",
+      "result": 27.27
     },
     "hw_kg": {
-      "text": "0.65 kWh × 473 g/kWh ≈ 0.31 kg of CO₂ a year",
-      "expr": "646*473/1e6",
-      "result": 0.3056
+      "text": "0.63 kWh × 473 g/kWh ≈ 0.3 kg of CO₂ a year",
+      "expr": "627*473/1e6",
+      "result": 0.2966
     },
     "hw_car_km": {
-      "text": "0.31 kg ÷ 400 g a mile × 1.609 km a mile ≈ 1.2 km of driving",
-      "expr": "0.3056*1000/400*1.609",
-      "result": 1.229
+      "text": "0.3 kg ÷ 400 g a mile × 1.609 km a mile ≈ 1.2 km of driving",
+      "expr": "0.2966*1000/400*1.609",
+      "result": 1.193
     },
     "phx_farm_ratio": {
       "text": "580,000 acre-feet ÷ (385 million gallons × 2,777 acre-feet ÷ 905 million gallons) ≈ 491",
@@ -5742,10 +5870,10 @@
   "ladder": [
     {
       "key": "question",
-      "wh": 0.34,
-      "label": "One short AI question",
-      "note": "OpenAI says 0.34 Wh; other published figures differ",
-      "source": "altman"
+      "wh": 0.33,
+      "label": "One typical AI question",
+      "note": "a typical one, by OpenAI’s own measurements",
+      "source": "oai_use"
     },
     {
       "key": "phone",
@@ -5811,7 +5939,7 @@
       "cat": "About you",
       "q": "How much electricity does one ChatGPT question use?",
       "guess": {
-        "prompt": "One short ChatGPT question uses about as much electricity as…",
+        "prompt": "One typical ChatGPT question uses about as much electricity as…",
         "options": [
           "2% of a phone charge",
           "A whole phone charge",
@@ -5820,15 +5948,15 @@
         ],
         "right": 0
       },
-      "result": "About 2% of a phone charge",
-      "plain": "About 2% of a phone charge. One full phone charge is enough for 10 to 80 short questions, depending on whose figure you use.",
-      "reveal": "One phone charge, about 19 Wh, is 10 to 80 short questions, depending on whose figure you use.",
-      "answer": "About 2% of a phone charge. OpenAI says an average question uses 0.34 Wh. Other published figures are 0.24 Wh (Google, for Gemini) and 1.86 Wh (one large open model, estimated by MIT Technology Review). They measure different things, so they can’t be ranked. Pasting in a long document can use about 7 to 120 times more (Epoch AI), and thinking modes about 30 times more on average (Hugging Face, open models).",
-      "world": "It adds up because there are so many: ChatGPT alone handled 18 billion messages a week by July 2025. At 0.34 Wh each, that’s about 0.32 TWh a year by Hum’s sums. All the world’s data centres together used about 485 TWh in 2025.",
+      "result": "About 2% of a phone charge, for a typical question",
+      "plain": "About 2% of a phone charge for a typical question. The average is about 9 times higher, because a small number of long, hard jobs use far more.",
+      "reveal": "A typical question uses 0.33 Wh, by OpenAI’s own measurements. One phone charge, about 19 Wh, is about 58 of those, or about 7 at OpenAI’s average.",
+      "answer": "About 2% of a phone charge for a typical question. In December 2026 OpenAI published its own measurements of ChatGPT and Codex, its coding tool: the median question used 0.33 Wh, so half used less and half used more. The average is much higher, 2.9 Wh, because heavy users give it long, hard jobs. Google’s median for Gemini is 0.24 Wh. MIT Technology Review estimated 1.86 Wh for one large open model. These count different things, so they can’t be ranked. Pasting in a long document can use about 8 to 120 times more than a typical question (Epoch AI). Thinking modes used about 30 times more on average (Hugging Face, open models).",
+      "world": "One question is tiny, and even all of ChatGPT’s are a small part of the whole. In July 2025 it handled 18 billion messages a week. At OpenAI’s average of 2.9 Wh, that would be about 2.7 TWh a year, by Hum’s sums. All the world’s data centres, for everything they do, used about 485 TWh in 2025.",
       "you": true,
       "points": {
         "title": "Published figures, measured different ways (not comparable)",
-        "unit": "Wh per short text question",
+        "unit": "Wh per question",
         "items": [
           {
             "value": 0.24,
@@ -5837,32 +5965,42 @@
             "source": "google"
           },
           {
-            "value": 0.34,
-            "label": "OpenAI, average ChatGPT question",
-            "how": "method not published",
-            "source": "altman"
+            "value": 0.33,
+            "label": "OpenAI, typical (median) question",
+            "how": "its own measurements, idle machines and cooling included",
+            "source": "oai_use"
           },
           {
             "value": 1.86,
             "label": "One large open model, MIT Technology Review",
             "how": "one model, estimated by the magazine",
             "source": "mittr"
+          },
+          {
+            "value": 2.9,
+            "label": "OpenAI, average question",
+            "how": "pulled up by long, hard jobs; includes coding",
+            "source": "oai_mean"
           }
         ]
       },
       "rung": "question",
       "dontknow": [
-        "OpenAI hasn’t published how its 0.34 Wh is measured or what it includes.",
-        "No company publishes figures for its newest models or for long, document-heavy chats."
+        "OpenAI measured its own service. An outside reviewer read the method but not the data, and it covers just over 27% of the computing OpenAI uses for answers.",
+        "No company publishes a figure for each of its newest models, or for long, document-heavy chats."
       ],
       "next": {
         "deeper": "reasoning",
         "bigger": "ai-total",
         "closer": "bills"
       },
-      "share": "One ChatGPT question uses about 2% of a phone charge (0.34 Wh, OpenAI’s figure). Billions of them add up: data centres used about 485 TWh in 2025.",
+      "share": "One typical ChatGPT question uses about 2% of a phone charge (0.33 Wh, OpenAI’s median). All the world’s data centres, which do much more than AI, used about 485 TWh in 2025.",
       "cites": [
-        "altman",
+        "oai_use",
+        "oai_mean",
+        "oai_skew",
+        "oai_cover",
+        "oai_review",
         "google",
         "mittr",
         "epa_phone",
@@ -5873,11 +6011,12 @@
         "iea_485"
       ],
       "calcs": [
+        "q_mean_x",
+        "q_per_charge_mid",
         "llama_wh",
         "phone_wh",
         "q_share_phone",
         "q_per_charge_low",
-        "q_per_charge_high",
         "long_x_low",
         "long_x_high",
         "chatgpt_year_twh"
@@ -5894,15 +6033,15 @@
       "heard": "“Asking ChatGPT uses 10 times the energy of a Google search.”",
       "heardFrom": "repeated widely since 2023",
       "stamp": "PARTLY",
-      "result": "Out of date",
-      "plain": "Partly. The 10 times came from old figures. Newer ones put a short question roughly level with Google’s 2009 search figure, about an oven running for one second.",
-      "reveal": "The 10× compared an early estimate with a figure from 2009. On today’s figures they’re roughly level.",
-      "answer": "Out of date. The 10× came from the IEA’s 2024 report: 2.9 Wh for a ChatGPT request against 0.3 Wh for a Google search. The ChatGPT number traces back to an estimate of around 3 Wh by de Vries (2023), and the search number is Google’s own, from 2009. Newer figures for a short question are about ten times lower: Epoch AI estimates roughly 0.3 Wh and OpenAI says 0.34 Wh. So on today’s figures they’re roughly level, though nobody has published what a search uses now.",
+      "result": "Not for a typical question. For the average one, about right",
+      "plain": "Partly. A typical question uses about as much as a Google search did in 2009. OpenAI’s average, pulled up by long, hard jobs, is about 10 times that. Google has published no newer search figure.",
+      "reveal": "A typical ChatGPT question is about level with Google’s 2009 figure for a search. OpenAI’s average, pulled up by long, hard jobs, is about 10 times it.",
+      "answer": "It depends which question you mean. The 10 times came from the IEA’s 2024 report: 2.9 Wh for a ChatGPT request against 0.3 Wh for a Google search. The ChatGPT number goes back to an estimate of around 3 Wh by de Vries (2023). The search number is Google’s own, from 2009. In December 2026 OpenAI published its own measurements. A typical question, the median, uses 0.33 Wh: about level with that old search figure. But the average is 2.9 Wh, because heavy users give it long, hard jobs. So the claim is wrong for a quick question, and about right for the average one. Nobody has published what a search uses now.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "points": {
         "title": "Published figures, measured different ways (not comparable)",
-        "unit": "Wh per short text question",
+        "unit": "Wh per question",
         "items": [
           {
             "value": 0.24,
@@ -5911,16 +6050,22 @@
             "source": "google"
           },
           {
-            "value": 0.34,
-            "label": "OpenAI, average ChatGPT question",
-            "how": "method not published",
-            "source": "altman"
+            "value": 0.33,
+            "label": "OpenAI, typical (median) question",
+            "how": "its own measurements, idle machines and cooling included",
+            "source": "oai_use"
           },
           {
             "value": 1.86,
             "label": "One large open model, MIT Technology Review",
             "how": "one model, estimated by the magazine",
             "source": "mittr"
+          },
+          {
+            "value": 2.9,
+            "label": "OpenAI, average question",
+            "how": "pulled up by long, hard jobs; includes coding",
+            "source": "oai_mean"
           },
           {
             "value": 2.9,
@@ -5932,7 +6077,7 @@
         ]
       },
       "rung": "question",
-      "why": "It compares an early estimate with a figure from 2009. Both have been replaced or not updated since.",
+      "why": "It treats every question as the same, when a few use far more than the rest. And it sets them against a search figure from 2009.",
       "dontknow": [
         "Google hasn’t published what a search uses today, with or without AI Overviews."
       ],
@@ -5941,14 +6086,15 @@
         "bigger": "world-share",
         "closer": "my-year"
       },
-      "share": "“ChatGPT uses 10× a Google search” is out of date: newer figures put a short question at roughly 0.3 Wh, level with Google’s 2009 search figure.",
+      "share": "“ChatGPT uses 10× a Google search”: not for a typical question, which is about level with Google’s 2009 search figure (0.33 Wh, OpenAI’s median). OpenAI’s average, 2.9 Wh, is about 10 times that.",
       "cites": [
+        "oai_use",
+        "oai_mean",
+        "oai_skew",
         "iea_2024",
         "epoch_3",
         "epoch_devries",
         "google_2009",
-        "epoch_03",
-        "altman",
         "google",
         "mittr",
         "iea_485",
@@ -5970,46 +6116,48 @@
       "cat": "Comparisons and myths",
       "q": "Does ChatGPT use a bottle of water for every email it writes?",
       "heard": "“ChatGPT drinks a bottle of water for every email it writes.”",
-      "heardFrom": "viral since 2023",
-      "stamp": "NO",
-      "result": "No. The study said one bottle per 10 to 50 answers, for an older model",
-      "plain": "No. The study behind it said one 500 ml bottle for every 10 to 50 answers, for an older model. Nobody has published an independent figure for today’s models.",
-      "reveal": "The peer-reviewed study said one 500 ml bottle per 10 to 50 answers, for GPT-3.",
-      "answer": "No, not a bottle per email. The best-known study (Li et al., UC Riverside) estimated GPT-3 used a 500 ml bottle for every 10 to 50 medium-length answers: 10 to 50 ml each. For today’s models, nobody has published an independent figure. Company figures are far lower: OpenAI says about 0.32 ml per average question and Google 0.26 ml per median prompt, and neither says clearly whether it counts water used at power plants. A newer figure for an AI-written email also circulates, but Hum couldn’t read it on its page, so it isn’t used.",
+      "heardFrom": "viral since 2024",
+      "stamp": "PARTLY",
+      "result": "Only by one 2024 estimate, for an older model",
+      "plain": "Partly. One 2024 estimate did say so, for an older model. The researcher behind it now says not to use it for today’s ChatGPT. The newer estimate: one bottle for 40 to 75 questions.",
+      "reveal": "The bottle comes from a 2024 estimate for GPT-4: 519 ml for a 100-word email. The same researcher now estimates roughly 7 to 12 ml for an average question.",
+      "answer": "It comes from one estimate, for an older model. In 2024 the Washington Post and researchers at the University of California, Riverside worked out that GPT-4 used 519 ml of water to write a 100-word email. Shaolei Ren, the researcher, now says that estimate “should not be used to describe general AI/ChatGPT or today’s optimized systems”. In December 2026 OpenAI published its own measurements. From its averages, Ren estimated roughly 7 to 12 ml a question, counting the water used at power plants. That is about 40 to 75 questions to a half-litre bottle. A typical question uses less: 0.002 ml at the data centre and 0.91 ml at the power plants, by OpenAI’s medians. Google gives 0.26 ml for a typical question, at the data centre only. Mistral gives 45 ml for an answer, but it also counts making the servers. An earlier study from the same Riverside group put one 500 ml bottle at 10 to 50 answers, for GPT-3.",
       "world": "Water is felt locally. In a recent year, US data centres used about 17 billion US gallons (about 64 billion litres) on site, and about 211 billion gallons (800 billion litres) more through the power plants that supplied them (Berkeley Lab estimates).",
       "you": true,
       "range": {
-        "low": 10,
-        "high": 50,
+        "low": 7,
+        "high": 12,
         "unit": "ml",
-        "what": "the study’s estimate per answer, GPT-3",
-        "source": "li",
+        "what": "an average question now, by the researcher behind the claim",
+        "source": "w_ren_new",
         "claim": 500,
         "claimWhat": "what the claim says: a whole bottle"
       },
-      "why": "The study measured an older model and spread one bottle over 10 to 50 answers. The retold version drops both. What today’s models use is still unpublished.",
+      "why": "It repeats one estimate for a 2024 model as if it were true of ChatGPT today. The researcher who made it says it shouldn’t be used that way.",
       "dontknow": [
-        "No independent per-question water figure exists for current ChatGPT models.",
-        "The companies don’t say clearly whether they count water used at power plants.",
-        "The newer email figure is in a news article Hum couldn’t open."
+        "Nobody outside the companies has measured it. The 7 to 12 ml is a researcher’s estimate from OpenAI’s own averages.",
+        "OpenAI’s figure for water at power plants covers its US sites only.",
+        "Hum read the 2024 figure in Fortune, which credits the Washington Post. The Post’s own article didn’t open."
       ],
       "next": {
         "deeper": "one-question",
         "bigger": "world-share",
         "closer": "bills"
       },
-      "share": "“A bottle of water per ChatGPT email”: the study behind it said one 500 ml bottle per 10 to 50 answers, for GPT-3. For today’s models, nobody has published it.",
+      "share": "“A bottle of water per ChatGPT email” was one 2024 estimate, for GPT-4. The researcher behind it now estimates roughly 7 to 12 ml for an average question: 40 to 75 questions to a bottle.",
       "cites": [
+        "w_fortune",
+        "w_ren_old",
+        "w_ren_new",
+        "oai_use",
+        "oai_water_med",
+        "w_mistral",
         "li",
-        "altman_water",
         "google_water",
         "lbnl_water",
         "lbnl_water2"
       ],
       "calcs": [
-        "water_per_q_low",
-        "water_per_q_high",
-        "openai_ml",
         "water_17_l"
       ],
       "chips": [],
@@ -6024,10 +6172,10 @@
       "heard": "“One ChatGPT question uses more energy than an hour of Netflix.”",
       "heardFrom": "a common worry in comment threads",
       "stamp": "NO",
-      "result": "No: an hour of streaming is about 41 to 230 questions",
-      "plain": "No. One hour of Netflix used about as much electricity as 41 to 230 short ChatGPT questions, so one question uses far less.",
-      "reveal": "An hour of Netflix, about 77 Wh in 2019 by the IEA’s estimate, is about 230 short questions at OpenAI’s figure.",
-      "answer": "No. The IEA estimated an hour of Netflix in 2019 used about 77 Wh across data centres, networks and your screen. That’s about 230 short questions at OpenAI’s 0.34 Wh, and about 41 even at the highest published figure (1.86 Wh). It’s a rough comparison: the streaming figure is from 2019 and includes your device, while the question figures cover only the data centre.",
+      "result": "No: an hour of streaming is about 27 to 230 questions",
+      "plain": "No. One hour of Netflix used about as much electricity as 230 typical ChatGPT questions, or 27 at OpenAI’s average. So one question uses far less.",
+      "reveal": "An hour of Netflix, about 77 Wh in 2019 by the IEA’s estimate, is about 230 typical questions, or 27 at OpenAI’s average.",
+      "answer": "No. The IEA estimated an hour of Netflix in 2019 used about 77 Wh across data centres, networks and your screen. That’s about 230 typical questions at OpenAI’s median of 0.33 Wh, and about 27 at its average of 2.9 Wh, which long, hard jobs pull up. It’s a rough comparison: the streaming figure is from 2019 and includes your device, while the question figures cover only the data centre.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "rung": "question",
@@ -6040,17 +6188,17 @@
         "bigger": "world-share",
         "closer": "my-year"
       },
-      "share": "An hour of Netflix used about as much electricity as 41 to 230 short ChatGPT questions (IEA, 2019; OpenAI and MIT Technology Review figures).",
+      "share": "An hour of Netflix used about as much electricity as 230 typical ChatGPT questions, or 27 at OpenAI’s average (IEA, 2019; OpenAI, 2026).",
       "cites": [
+        "oai_use",
+        "oai_mean",
+        "oai_skew",
         "iea_netflix",
-        "altman",
-        "mittr",
         "iea_485",
         "ember_fr",
         "iea_15"
       ],
       "calcs": [
-        "llama_wh",
         "netflix_wh",
         "netflix_q_mid",
         "netflix_q_high"
@@ -6068,9 +6216,9 @@
       "heardFrom": "social media",
       "stamp": "NO",
       "result": "No, for ordinary chatting",
-      "plain": "No, for ordinary chatting. One passenger’s share of a 1,000 km flight is as much CO₂ as about 1.5 million short AI questions. AI video and all-day coding agents use far more.",
-      "reveal": "One passenger’s 1,000 km domestic flight is roughly a million short questions.",
-      "answer": "No, for ordinary chatting. A 1,000 km domestic flight emits about 246 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A short question at OpenAI’s 0.34 Wh on the world-average grid is about 0.16 g of CO₂. So the flight equals about 1.5 million questions, or about 0.8 million counting the flight’s CO₂ alone. Even at the highest published figure on a coal-heavy grid, about 1.04 g a question, it’s over 100,000. AI video and all-day coding agents use far more per task.",
+      "plain": "No, for ordinary chatting. One passenger’s share of a 1,000 km flight warms the climate about as much as 1.6 million typical AI questions. AI videos and long, hard jobs use far more.",
+      "reveal": "One passenger’s 1,000 km domestic flight is roughly a million typical questions.",
+      "answer": "No, for ordinary chatting. A 1,000 km domestic flight emits about 246 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.16 g of CO₂. So the flight equals about 1.6 million questions, or about 0.8 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.6 g a question, it’s about 80,000. AI videos and long, hard jobs use far more each.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "why": "It sets one person’s chatting against one person’s flight. The comparison that matters is the total.",
@@ -6082,20 +6230,20 @@
         "bigger": "world-share",
         "closer": "my-year"
       },
-      "share": "One passenger’s 1,000 km domestic flight is about 0.8 to 1.5 million short AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s 0.34 Wh; world-average grid).",
+      "share": "One passenger’s 1,000 km domestic flight is about 0.8 to 1.6 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid).",
       "cites": [
+        "oai_use",
+        "oai_mean",
+        "oai_skew",
         "owid_flight",
         "owid_rf",
-        "altman",
         "ember_473",
-        "mittr",
         "ember_560",
         "iea_485",
         "ember_fr",
         "iea_15"
       ],
       "calcs": [
-        "llama_wh",
         "flight_kg",
         "q_co2",
         "flight_q",
@@ -6119,7 +6267,7 @@
       "result": "Yes, often far more",
       "plain": "Yes. In tests on open models, thinking modes used about 30 times more energy on average, mostly because the model writes a lot of hidden extra text.",
       "reveal": "Measured on open models: about 30 times more on average.",
-      "answer": "Yes. Hugging Face’s AI Energy Score team measured open models directly. Reasoning models used about 30 times more energy on average than models without reasoning, and the same model used 150 to 700 times more with reasoning switched on. Most of the difference is length: the hidden “thinking” is extra text the model writes. These are open models, not ChatGPT, whose company hasn’t published figures for its thinking modes.",
+      "answer": "Yes. Hugging Face tested open models, which anyone can download and measure. The ones that “think” before they answer used about 30 times more energy on average than the ones that don’t. When one model was tested both ways, it used 150 to 700 times more with thinking switched on. Most of the difference is length: the hidden “thinking” is extra text the model writes. ChatGPT is not an open model, and OpenAI hasn’t published figures for its thinking modes.",
       "world": "One person’s share is small, but the total keeps growing: electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate.",
       "you": true,
       "dontknow": [
@@ -6148,7 +6296,7 @@
       "cat": "About you",
       "q": "How much does my ChatGPT use add to my carbon footprint in a year?",
       "guess": {
-        "prompt": "A typical ChatGPT user’s year of questions makes about…",
+        "prompt": "A year of typical ChatGPT questions makes about…",
         "options": [
           "0.2 kg of CO₂",
           "3 kg of CO₂",
@@ -6157,14 +6305,14 @@
         ],
         "right": 0
       },
-      "result": "About 0.2 kg of CO₂ a year",
-      "plain": "About 0.2 kg of CO₂ a year for a typical user. One passenger on a 1,000 km flight makes about 246 kg.",
-      "reveal": "About 26 questions a week at 0.34 Wh each, on the world-average grid.",
-      "answer": "About 0.2 kg of CO₂ a year, by Hum’s sums. OpenAI’s own usage paper reports 18 billion messages a week from 700 million users, about 26 each a week. At 0.34 Wh each, that’s about 0.46 kWh a year, or about 0.2 kg on the world-average grid. Even 50 questions a day comes to about 3 kg. An average person’s fossil CO₂ is about 4.8 tonnes a year. This counts answering questions only, not training models, making chips or building data centres.",
+      "result": "About 0.2 kg of CO₂ for typical questions, or 1.8 kg at the average",
+      "plain": "About 0.2 kg of CO₂ a year if your questions are typical, or about 1.8 kg at OpenAI’s average, which long, hard jobs pull up. One passenger on a 1,000 km flight: about 246 kg.",
+      "reveal": "About 26 questions a week at 0.33 Wh each, OpenAI’s figure for a typical one, on the world-average grid.",
+      "answer": "About 0.2 kg of CO₂ a year for typical questions, by Hum’s sums. OpenAI’s own usage paper reports 18 billion messages a week from 700 million users, about 26 each a week. At OpenAI’s median of 0.33 Wh each, that’s about 0.44 kWh a year, or about 0.2 kg on the world-average grid. OpenAI’s average is much higher, 2.9 Wh, because heavy users give it long, hard jobs. At that rate the year comes to about 3.9 kWh, or 1.8 kg. Even 50 typical questions a day comes to about 3 kg. An average person’s fossil CO₂ is about 4.8 tonnes a year. This counts answering questions only, not training models, making chips or building data centres.",
       "world": "One person’s share is small, but the total keeps growing: electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate.",
       "you": true,
       "dontknow": [
-        "Use is very uneven, and OpenAI gives only an average.",
+        "Use is very uneven. OpenAI gives a median and an average for one question, but not for one person’s year.",
         "The grids behind ChatGPT’s data centres aren’t published, so the world average stands in.",
         "Training, chips and buildings aren’t counted here."
       ],
@@ -6173,10 +6321,12 @@
         "bigger": "world-share",
         "closer": "bills"
       },
-      "share": "A typical ChatGPT user’s year of questions: about 0.2 kg of CO₂ (Hum’s sums from OpenAI’s figures). The build-out behind it is growing fast: AI data centres used 50% more electricity in 2025.",
+      "share": "A year of typical ChatGPT questions makes about 0.2 kg of CO₂, or about 1.8 kg at OpenAI’s average (Hum’s sums). The build-out behind it is growing fast: AI data centres used 50% more electricity in 2025.",
       "cites": [
+        "oai_use",
+        "oai_mean",
+        "oai_skew",
         "nber",
-        "altman",
         "ember_473",
         "gcp",
         "un",
@@ -6184,6 +6334,8 @@
         "owid_flight"
       ],
       "calcs": [
+        "user_kwh_mean",
+        "user_kg_mean",
         "msgs_per_user",
         "user_kwh",
         "user_kg",
@@ -6253,10 +6405,10 @@
         "US evidence",
         "what-if estimates"
       ],
-      "result": "Partly: in the eastern US, the grid’s monitor says yes",
-      "plain": "Partly. In the eastern US grid, the market watchdog says data centres are the main reason some power prices jumped. What reaches your bill depends on where you live.",
+      "result": "It depends where you live. In the eastern US, the grid’s monitor says they raised some prices",
+      "plain": "Partly. In the eastern US, estimates say data centres add about $9 to $11 a month to a home’s bill. For most places, nobody has published a figure.",
       "reveal": "In the PJM grid of the eastern US, the independent market monitor calls data-centre load growth the primary reason capacity prices jumped.",
-      "answer": "Partly, depending on where you live. In the eastern US grid run by PJM, the independent market monitor calls data-centre load growth the primary reason capacity prices jumped. It estimates data-centre load raised revenue in the 2026/2027 capacity auction by $7.3 billion (82.1%), and made up about 9% ($10.48 per MWh) of the wholesale cost of power in the first seven months of 2026. These are what-if estimates, not measured bills: what reaches yours depends on your utility and state.",
+      "answer": "It depends on where you live. The clearest evidence is from PJM, the grid for part of the eastern US. PJM holds auctions that pay power plants to be ready when demand is highest. Prices in those auctions jumped, and the grid’s independent monitor says the growth of data centres is the main reason. It estimates that data centres, existing and planned, added $7.3 billion to the 2026/2027 auction. In the first nine months of 2026, it says, they made up about 9% of the wholesale cost of power, the price paid before electricity is sold on to homes. For a home using the US average of 899 kWh a month, that is about $9 a month, if the cost passes straight through. In all, it says, data centres have added $29.4 billion to the cost of these auctions so far. These are “what if” estimates, not measured bills. How much reaches your bill depends on your state and your electricity company.",
       "world": "Across US states from 2019 to 2025, Berkeley Lab found those with the highest demand growth generally saw average prices fall after inflation, and says data-centre load doesn’t appear to change that. In PJM, the market monitor’s estimates point to data centres pushing capacity costs up.",
       "you": false,
       "why": "True in some regions, stated as if it were true everywhere.",
@@ -6270,10 +6422,14 @@
       "next": {
         "deeper": "power-mix",
         "bigger": "world-share",
-        "closer": "my-year"
+        "closer": "bill-dollars"
       },
       "share": "PJM’s independent market monitor estimates data-centre load raised the eastern US grid’s 2026/2027 capacity auction revenue by $7.3 billion (82.1%). What reaches your bill depends on your utility and state.",
       "cites": [
+        "bills_imm_294",
+        "bd_eia_899",
+        "bd_fc_10",
+        "bd_fc_63",
         "bills_imm_primary",
         "bills_imm_2627",
         "bills_imm_wholesale",
@@ -6286,6 +6442,9 @@
         "bills_lbnl_future"
       ],
       "calcs": [
+        "bd_pjm_month",
+        "bd_ohio",
+        "bd_wmd",
         "bills_73",
         "bills_9"
       ],
@@ -6304,7 +6463,7 @@
       "result": "A real risk in some places, but not so far",
       "plain": "Partly. Hum found no power cut to homes blamed on them so far. But the grid operator around Washington, D.C. warns that short, planned power cuts could come as early as summer 2027.",
       "reveal": "PJM, the grid operator around Washington, D.C., warns of controlled power cuts from as early as summer 2027. It points to demand from data centres, and to power plants and lines being built too slowly.",
-      "answer": "Partly. There are two different risks. The first is running short. PJM runs the grid for 67 million people across 13 US states and Washington, D.C. It says demand is growing rapidly, driven by new data centres and other large users, and that power plants and lines aren’t being built fast enough. In December 2026 it warned that temporary, controlled power cuts could come as early as summer 2027, above all in parts of Maryland, Washington, D.C. and Northern Virginia. It calls them a last resort. The second risk is sudden. When a power line fails, many data centres can switch to their own backup at the same moment, which jolts the grid. In Northern Virginia about 1,500 MW dropped off like this in July 2024, and about 3,800 MW in July 2026, the most in PJM’s history. That time lights flickered in the area but there was no loss of power, according to the utility, Dominion Energy.",
+      "answer": "Partly. There are two different risks. The first is running short. PJM runs the grid for 67 million people across 13 US states and Washington, D.C. It says demand is growing rapidly, driven by new data centres and other large users, and that power plants and lines aren’t being built fast enough. In December 2026 it warned that temporary, controlled power cuts could come as early as summer 2027, above all in parts of Maryland, Washington, D.C. and Northern Virginia. It calls them a last resort. Later that month its latest auction for future power fell 16.3 gigawatts short of what it needs to keep the grid reliable. The second risk is sudden. When a power line fails, many data centres can switch to their own backup at the same moment, which jolts the grid. In Northern Virginia about 1,500 MW dropped off like this in July 2024, and about 3,800 MW in July 2026, the most in PJM’s history. That time lights flickered in the area but there was no loss of power, according to the utility, Dominion Energy.",
       "world": "NERC, which oversees the reliability of North America’s grids, says 13 of the 23 areas it studies could struggle to have enough power over the next 10 years. Grid Strategies, a consulting firm writing for four environmental groups, says NERC overstates the risk, partly by expecting too many data centres.",
       "you": false,
       "why": "It leaves out half the story. Data centres add the demand, but whether the lights stay on also depends on how fast power plants and lines are built, and on who is cut off first. PJM wants rules that cut data centres before homes. Texas already has a law making the largest users share the cuts in a shortage.",
@@ -6320,6 +6479,7 @@
       },
       "share": "Will data centres cause blackouts? Partly: Hum found none blamed on them so far, but the grid operator around Washington, D.C. warns of controlled power cuts as early as summer 2027.",
       "cites": [
+        "bo_auction",
         "bo_pjm_area",
         "bo_pjm_driver",
         "bo_pjm_build",
@@ -6403,7 +6563,7 @@
       "result": "About 1.5%",
       "plain": "About 1.5% in 2024. By 2025 the world’s data centres used about as much electricity as all of France uses in a year.",
       "reveal": "About 415 TWh in 2024, and 485 TWh in 2025: about as much as France uses in a year.",
-      "answer": "About 1.5% of the world’s electricity in 2024, or 415 TWh, by the IEA’s estimate. It grew to about 485 TWh in 2025, about as much as France uses in a year. AI is one part: in the US, AI servers used about 26.5% to 38% of data-centre electricity. Use is concentrated: the US used 45% of the world total, China 25% and Europe 15%. So in a few places, like Ireland or Northern Virginia, data centres are a much bigger share of local demand.",
+      "answer": "About 415 TWh in 2024, by the estimate of the International Energy Agency (IEA), and about 485 TWh in 2025. AI is only one part of that. In the US, servers built for AI used about 26.5% to 38% of data centres’ electricity in 2024. Data centres are not spread evenly around the world. Of all the electricity they used in 2024, the US had 45%, China 25% and Europe 15%. So in a few places, like Ireland or Northern Virginia, they use a much bigger share of the local electricity.",
       "world": "The IEA expects data centres to use about 950 TWh by 2030, roughly double 2025.",
       "you": false,
       "rung": "all",
@@ -6452,7 +6612,7 @@
       "result": "Roughly as much as Sweden",
       "plain": "Roughly as much as Sweden uses in a year. That is about a third of what all data centres use. It is an estimate: nobody publishes a world count for AI alone.",
       "reveal": "About 129 to 184 TWh in 2025, by Hum’s sums. Sweden’s electricity demand that year was 136.6 TWh.",
-      "answer": "Nobody publishes a world total for AI alone, so this is an estimate: about 129 to 184 TWh in 2025, by Hum’s sums. The world’s data centres used about 485 TWh that year (IEA). In the US in 2024, servers built for AI used about 26.5% to 38% of data-centre electricity, from Berkeley Lab figures reported by MIT Technology Review. Hum applies that US share to the world. The world’s real share is probably lower, so read this as a rough size, not a measurement. Sweden’s electricity demand in 2025, 136.6 TWh, falls inside that range.",
+      "answer": "About 129 to 184 TWh in 2025, by Hum’s own estimate. Sweden’s electricity demand that year was 136.6 TWh. Hum starts from all the world’s data centres, which used about 485 TWh in 2025 (IEA). In the US, servers built for AI used about 26.5% to 38% of data centres’ electricity in 2024, from Berkeley Lab figures reported by MIT Technology Review. Hum applies that US share to the whole world. The world’s real share is probably lower, so read this as a rough size, not a measurement.",
       "world": "In 2024 that was roughly 0.4% to 0.6% of all the electricity the world used, and it is growing fast. AI-focused data centres used 50% more in 2025, and the IEA expects their use to triple by 2030.",
       "you": false,
       "rung": "ai",
@@ -6503,7 +6663,7 @@
       "plain": "Nobody knows yet. One forecast says AI tools could cut about 5% of emissions from energy by 2035, but only if widely used. Nobody has measured it.",
       "reveal": "In the IEA’s wide-adoption scenario, AI tools cut around 5% of energy-related emissions in 2035. That depends on uptake the IEA says has no momentum yet.",
       "answer": "Nobody knows yet. The IEA estimates that if existing AI tools were widely used, for example in factories, buildings and transport, the cuts could equal around 5% of energy-related emissions in 2035: three to four times what data centres would emit. That is a scenario, not a measurement. The IEA says there is “currently no momentum” behind that uptake, that rebound effects could undercut the gains, and that AI is “not a silver bullet”. Data centres’ own emissions are already happening.",
-      "world": "Data centres’ own emissions, from the electricity they consume, were about 180 million tonnes of CO₂ in the IEA’s 2025 report, heading for 300 Mt by 2035 in its Base Case and up to 500 Mt in its Lift-Off Case. That stays below 1.5% of energy-sector emissions.",
+      "world": "Data centres’ own emissions, from the electricity they consume, were about 180 million tonnes of CO₂ in the IEA’s 2025 report, heading for 300 Mt by 2035 in that report’s Base Case and up to 500 Mt in its Lift-Off Case. Its newer report expects more. That stays below 1.5% of energy-sector emissions.",
       "you": false,
       "why": "It states a forecast as if it were a result. The savings depend on wide uptake that isn’t happening yet; the emissions from data centres are already real.",
       "dontknow": [
@@ -6548,7 +6708,7 @@
         ],
         "right": 1
       },
-      "result": "Up to 55 dBA at night, in one Virginia county",
+      "result": "Mostly cooling machines. One Virginia county allows up to 55 decibels at night",
       "plain": "Mostly cooling machines running day and night. One US county allows up to 55 decibels at night, about as loud as a conversation, but neighbours say it never stops.",
       "reveal": "A noise expert says people call 55 to 65 decibels no louder than conversation. The trouble, residents say, is that it never stops.",
       "answer": "Mostly cooling. Data centres run cooling machinery night and day, and in Chandler, Arizona, residents traced a high-pitched hum to one centre’s air conditioning. US limits are local. Fairfax County, Virginia, allows 60 dBA of steady noise in residential areas by day and 55 at night; since 2024 a new data centre must show, with a noise study at full cooling load, that it complies. Chandler requires new ones to be no louder than the area’s measured background. Both set daytime hours for routine tests of backup generators.",
@@ -6604,7 +6764,7 @@
       "result": "Mostly, at Google: about 78% of its data-centre water was drinking-quality",
       "plain": "Partly, and mostly yes where we know. About 78% of the water Google’s data centres took in during 2024 was drinking-quality. Some sites run on cleaned wastewater instead.",
       "reveal": "Google’s data centres took in about 37 billion litres of water in 2024, and about 29 billion of it was potable, by Google’s own report.",
-      "answer": "Partly, and mostly yes where it’s published. Google’s report says its data centres withdrew 9,866 million US gallons (about 37 billion litres) in 2024. Of that, 7,699 million gallons was potable, meaning drinking-quality: about 78%. About 9% was reclaimed wastewater and 13% other non-potable water (Hum’s arithmetic). Sites differ: in Douglas County, Georgia, almost all of it was reclaimed. Amazon says 26 of its facilities run on 100% reclaimed water but publishes no overall share. These are the companies’ own figures.",
+      "answer": "At Google, mostly yes. Amazon, Microsoft and Meta don’t publish the split. In 2024, Google’s data centres took in about 37 billion litres of water. About 29 billion litres of that, or 78%, was drinking-quality. Another 9% was cleaned wastewater, and the other 13% was water that isn’t drinking-quality. It differs from place to place. In Douglas County, Georgia, almost all of Google’s water was cleaned wastewater. Amazon says 26 of its sites use only cleaned wastewater, but it gives no figure for all its sites together. These are the companies’ own figures.",
       "world": "Across the US, data centres consumed about 17 billion US gallons (about 64 billion litres) of water on site in a recent year (a Berkeley Lab estimate). Nobody publishes how much of that was drinking water.",
       "you": false,
       "points": {
@@ -6798,7 +6958,7 @@
       "result": "About 90 Wh: like boiling a litre of water",
       "plain": "An AI picture uses about as much as a few text questions. One short video clip used about 5 phone charges in a lab test, and far more on another model.",
       "reveal": "In one lab test, a short clip from an open video model used about 90 Wh (Hugging Face). Boiling a litre of water takes about 99 Wh.",
-      "answer": "In lab tests on specific open models, one AI picture used about 0.63 to 1.22 Wh, a few short text questions’ worth (MIT Technology Review estimates). One short video clip used about 90 Wh on one open model (Hugging Face), about 5 phone charges, and about 940 Wh on another (MIT Technology Review). The models and settings differ, so they can’t be ranked. Apps like Sora and Veo don’t publish per-video figures.",
+      "answer": "In lab tests on specific open models, one AI picture used about 0.63 to 1.22 Wh, a few typical text questions’ worth (MIT Technology Review estimates). One short video clip used about 90 Wh on one open model (Hugging Face), about 5 phone charges, and about 940 Wh on another (MIT Technology Review). The models and settings differ, so they can’t be ranked. Apps like Sora and Veo don’t publish per-video figures.",
       "world": "Nobody publishes how many AI pictures and videos are made, or what they use in total. All the world’s data centres, of which AI is one part, used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030.",
       "you": true,
       "points": {
@@ -6843,11 +7003,11 @@
       },
       "share": "One short AI video clip used about 90 Wh in a lab test on an open model (Hugging Face), about as much as boiling a litre of water. One AI picture: about 0.63 to 1.22 Wh (MIT Technology Review).",
       "cites": [
+        "oai_use",
         "pics_mittr_image_std",
         "pics_mittr_image_hq",
         "pics_mittr_video",
         "hf_video",
-        "altman",
         "epa_phone",
         "nist",
         "iea_485"
@@ -6876,17 +7036,17 @@
       "chips": [
         "company figures"
       ],
-      "result": "A little. The “tens of millions” was a quip",
-      "plain": "Partly. A “thank you” uses as much as any short message: at most an oven running for about a second. The “tens of millions of dollars” was a joke, not a calculation.",
-      "reveal": "Altman’s “tens of millions of dollars” came with no calculation. A stand-alone thank-you costs about as much as any short message: 0.34 Wh or less, by OpenAI’s average.",
-      "answer": "Partly. Every message uses some electricity, but Sam Altman’s “tens of millions of dollars well spent” was an offhand reply on X, not a measurement: TechCrunch judged he didn’t do a precise calculation. Adding “please” to a question is a word or two more for the model to read, which barely changes it. A separate “thank you” is one more short message. OpenAI says an average question uses 0.34 Wh, about an oven running for a little over one second, and Epoch AI’s estimates shrink with shorter answers.",
-      "world": "ChatGPT handled 18 billion messages a week by July 2025: about 0.32 TWh a year at 0.34 Wh each, by Hum’s sums. All the world’s data centres used about 485 TWh in 2025.",
+      "result": "A little. The “tens of millions” was a joke",
+      "plain": "Partly. A “thank you” uses about as much as any short message: roughly 15 seconds of TV. The “tens of millions of dollars” was an offhand joke, not a sum anyone worked out.",
+      "reveal": "Altman’s “tens of millions of dollars” came with no calculation. A stand-alone thank-you is one more short message. A typical message uses 0.33 Wh, by OpenAI’s figure.",
+      "answer": "Partly. Every message uses some electricity, but Sam Altman’s “tens of millions of dollars well spent” was an offhand reply on X, not a measurement: TechCrunch judged that it probably wasn’t a precise calculation. Adding “please” to a question is a word or two more for the model to read, which barely changes it. A separate “thank you” is one more short message. OpenAI says a typical question uses 0.33 Wh, which it compares to about 15 seconds of TV, and Epoch AI’s estimates shrink with shorter answers.",
+      "world": "ChatGPT handled 18 billion messages a week by July 2025: about 2.7 TWh a year at OpenAI’s average of 2.9 Wh, by Hum’s sums. All the world’s data centres used about 485 TWh in 2025.",
       "you": true,
       "rung": "question",
       "why": "It treats an offhand reply from OpenAI’s CEO as if it were a measured bill.",
       "dontknow": [
         "Nobody has published how many ChatGPT messages are only pleasantries.",
-        "OpenAI hasn’t published how its 0.34 Wh is measured, or what a very short reply uses.",
+        "OpenAI hasn’t published what a very short reply uses.",
         "Hum read Altman’s reply as TechCrunch quoted it; the post on X can’t be opened without signing in."
       ],
       "next": {
@@ -6894,11 +7054,12 @@
         "bigger": "world-share",
         "closer": "should-i-stop"
       },
-      "share": "Saying “thank you” to ChatGPT costs about as much as any short message: 0.34 Wh or less, by OpenAI’s figure. Sam Altman’s “tens of millions of dollars” was a quip, not a calculation.",
+      "share": "Saying “thank you” to ChatGPT costs about as much as any short message: around 0.33 Wh, or 15 seconds of TV, by OpenAI’s figure. Sam Altman’s “tens of millions of dollars” was a joke, not a calculation.",
       "cites": [
+        "oai_tv",
+        "oai_mean",
         "please_techcrunch",
         "please_tc_tone",
-        "altman",
         "please_epoch_scale",
         "nber",
         "iea_485"
@@ -6924,7 +7085,7 @@
       "result": "On paper over a year, yes. Hour by hour, no",
       "plain": "Partly. On paper, over a year, big tech buys as much clean power as it uses. Hour by hour, Google’s data centres and offices ran on about 65% carbon-free power.",
       "reveal": "Google matched 100% of its 2025 electricity use with renewable purchases over the year, but hour by hour its data centres and offices ran on about 65% carbon-free energy, by its own figures.",
-      "answer": "Partly. The 100% is a yearly sum on paper: companies buy clean power or certificates equal to the electricity they use. Google says it matched 100% of its 2025 consumption this way. Counted hour by hour on each local grid, its data centres and offices ran on about 65% carbon-free energy. Google itself says firms with a 100% annual match still use fossil power when or where clean power isn’t available. Counted on the grids it drew from, its electricity emissions were about 5.4 times what it reports after purchases.",
+      "answer": "Partly. The 100% is a yearly sum. A company that says this buys, over a year, as much clean power, or certificates for it, as the electricity it uses. Google says it did this for all of its 2025 electricity. But clean power isn’t available at every hour in every place. Google itself says companies with a 100% yearly match still use fossil power at those times. Counted hour by hour on each local grid, about 65% of the power for its data centres and offices was carbon-free. The CO₂ shows the gap too. Counted on the grids it really drew from, Google’s electricity made about 5.4 times as much CO₂ as the figure it reports after its purchases.",
       "world": "Worldwide, the grids data centres draw from supply about 30% of their electricity from coal and 26% from gas, with about 27% from renewables, by the IEA’s estimate. A peer-reviewed Princeton study of the western US grid found that matching a year’s use has minimal impact on long-run emissions, while matching it hour by hour can cut them significantly.",
       "you": false,
       "why": "The purchases are real, and the yearly sum adds up. But it isn’t the electricity the data centres draw from the grid each hour. Another study estimates that if certificate use keeps its trend, 42% of companies’ promised cuts in electricity emissions won’t be real-world cuts.",
@@ -6988,16 +7149,16 @@
       "chips": [
         "company figures"
       ],
-      "result": "Small for you, big in total",
-      "plain": "Partly. Your own share is small: a typical user’s year of questions makes about as much CO₂ as a car driving 0.9 km. The total is what’s big, and growing fast.",
-      "reveal": "A typical user’s year of questions makes about 0.2 kg of CO₂, roughly half a mile (about 0.9 km) in a US car. The total is what’s large: data centres used about 485 TWh in 2025.",
-      "answer": "Partly. One person’s share is small: a typical user’s year of ChatGPT questions makes about 0.2 kg of CO₂ by Hum’s sums from OpenAI’s figures, roughly what an average US car emits in half a mile, about 0.9 km (US EPA). Even 50 questions a day is about 7 miles (12 km) of driving. Some uses weigh more: one short AI video clip used about 90 Wh in a Hugging Face test, as much as about 260 short questions. The large part is the total, and it’s growing fast.",
+      "result": "Not for everyday questions: your share is small. The total is big, and growing",
+      "plain": "Partly. Your own share is small: a year of typical questions makes about as much CO₂ as driving a car for 0.8 km. The total for everyone is big, and growing fast.",
+      "reveal": "A year of typical questions makes about 0.2 kg of CO₂, about 0.8 km in a US car. The total is what’s large: data centres used about 485 TWh in 2025.",
+      "answer": "Partly. One person’s share is small. A year of typical ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. An average US car makes that much in about 0.8 km (US EPA). At OpenAI’s average, which long, hard jobs pull up, it is about 1.8 kg, or 7 km. Even 50 typical questions a day for a year is like driving about 11 km. Some uses weigh more. One short AI video used about 90 Wh in a Hugging Face test, as much as about 270 typical questions. What is large is the total for everyone, and it’s growing fast.",
       "world": "All the world’s data centres consumed about 485 TWh of electricity in 2025, and the IEA expects about 950 TWh by 2030. Electricity use by AI-focused data centres grew 50% in 2025. How much CO₂ that makes depends on where the power comes from: the IEA expects renewables to meet half of the growth.",
       "you": true,
       "why": "It’s true of the total, not of one person’s text questions. The total depends on billions of users, heavy uses like video, and the power behind the data centres.",
       "dontknow": [
-        "OpenAI gives only an average per question and hasn’t published how it’s measured.",
-        "Nobody publishes how use is spread across people, so a typical user is an average.",
+        "OpenAI measured its own service, and nobody outside has checked the data.",
+        "Nobody publishes how use is spread across people. A few people use far more than the rest.",
         "The grids behind ChatGPT’s data centres aren’t published, so the world average stands in.",
         "Training, chips and buildings aren’t counted in one person’s share."
       ],
@@ -7006,10 +7167,12 @@
         "bigger": "world-share",
         "closer": "my-year"
       },
-      "share": "Is using ChatGPT bad for the planet? Partly: a typical user’s year of questions makes about 0.2 kg of CO₂, roughly half a mile (about 0.9 km) in a US car (Hum’s sums). The total is the big part: data centres used about 485 TWh in 2025 (IEA).",
+      "share": "Is using ChatGPT bad for the planet? Partly: a year of typical questions makes about 0.2 kg of CO₂, about 0.8 km in a US car (Hum’s sums). The total is the big part: data centres used about 485 TWh in 2025 (IEA).",
       "cites": [
+        "oai_use",
+        "oai_mean",
+        "oai_skew",
         "nber",
-        "altman",
         "ember_473",
         "stop_epa_car",
         "hf_video",
@@ -7018,6 +7181,9 @@
         "iea_half"
       ],
       "calcs": [
+        "user_kwh_mean",
+        "user_kg_mean",
+        "stop_mean_km",
         "msgs_per_user",
         "user_kwh",
         "user_kg",
@@ -7037,7 +7203,7 @@
       "cat": "About you",
       "q": "Which uses more electricity: training AI, or people using it?",
       "guess": {
-        "prompt": "Where a company has published the split, which took more of its machine-learning energy?",
+        "prompt": "At Google, before chatbots took off, which took more of its machine-learning energy?",
         "options": [
           "Training the models",
           "People using them",
@@ -7046,25 +7212,27 @@
         ],
         "right": 1
       },
-      "result": "Using it, where anyone has measured",
-      "plain": "Using it, where anyone has measured. At Google, about three fifths of the energy for AI went on people using it and two fifths on training.",
+      "result": "Probably using it, but little is published",
+      "plain": "Probably people using it, but little is published. At Google, before chatbots took off, about three fifths of the energy for AI went on use and two fifths on training.",
       "reveal": "At Google, about three fifths of machine-learning energy went on use and two fifths on training, in the three years before 2022.",
-      "answer": "Using it, in the little data there is. Training is a big one-off; use (called inference) repeats with every question. Google said machine learning was 10% to 15% of its energy, about three fifths of it for use and two fifths for training. AWS estimated inference at 80 to 90% of machine-learning cloud demand. Researchers measuring open models found use overtakes training after hundreds of millions to tens of billions of answers: 200 to 590 million for Hugging Face’s BLOOMz models.",
+      "answer": "Probably using it, but the evidence is thin. Training a model is one big job. Using it repeats with every question. Google published a split: in each of the three years before 2022, about three fifths of its machine-learning energy went on use and two fifths on training. OpenAI’s newest figures are closer. For one recent model, the main training run comes to 2.43 Wh for each question answered so far, against an average of 2.9 Wh to answer one, and the training share falls with every new question. Meta put only about one-third of its machine-learning carbon on use, but it counted data and storage too. Researchers also tested open models. Most had to give hundreds of millions to tens of billions of answers before using them took more energy than training them.",
       "world": "Use adds up fast: ChatGPT alone got about 2.6 billion messages a day by July 2025, by Hum’s sums from OpenAI’s count. All the world’s data centres together used about 485 TWh in 2025.",
       "you": false,
       "why": "Training is paid once per model, though each new model is trained again. Use keeps going for as long as people keep asking.",
       "dontknow": [
-        "No company has published a training versus use split since chatbots took off; Google’s is from before 2022.",
-        "OpenAI, Google and Anthropic don’t publish how much energy training their newest models took.",
-        "Splits are counted different ways: Meta put about one-third of its machine-learning carbon on use in a 2021 paper, counting data and storage alongside training."
+        "Only a few companies have published a split. Google’s is from before 2022, and OpenAI’s covers one model’s main training run.",
+        "Google and Anthropic don’t publish how much energy training their newest models took. OpenAI gives it only per question, for a model it doesn’t name.",
+        "Splits are counted different ways, so they can’t be compared exactly."
       ],
       "next": {
         "deeper": "one-question",
         "bigger": "world-share",
         "closer": "my-year"
       },
-      "share": "Where it’s been measured, using AI takes more energy than training it: about three fifths of Google’s machine-learning energy went on use (Google, 2022).",
+      "share": "Using AI probably takes more energy than training it, but little is published: about three fifths of Google’s machine-learning energy went on use, in figures from before 2022.",
       "cites": [
+        "oai_train",
+        "oai_mean",
         "tvu_google_split",
         "tvu_aws",
         "tvu_meta",
@@ -7097,10 +7265,10 @@
         ],
         "right": 2
       },
-      "result": "Up to millions of homes: about 4 million for Meta’s planned 5 GW campus",
+      "result": "A typical one: about 100,000 homes. The biggest planned could match about 4 million",
       "plain": "It depends on size. A typical AI data centre uses as much electricity as 100,000 homes; Meta’s planned campus could match about 4 million US homes, running flat out.",
       "reveal": "A typical AI data centre uses as much electricity as 100,000 households, the IEA says. The largest ones being built will use 20 times that.",
-      "answer": "It depends a lot on size. The IEA says a typical AI-focused data centre uses as much electricity as 100,000 households, and the largest ones being built will use 20 times as much: about 2,000,000 households. Companies give the size of a campus as power (how fast it can draw electricity), not as energy used in a year. An average US home bought 10,791 kWh in 2022, which is about 1.23 kW, all the time (Hum’s sum). Crusoe’s AI campus in Abilene, Texas is planned at 1.2 GW: at full power, that’s about 974,000 US homes. Meta says its Richland Parish campus in Louisiana will deliver 5 GW of compute capacity: about 4 million US homes, or about 3 million Louisiana homes, which use more. These are what the campuses would consume, not generate. They are the companies’ own plans, and real use is lower because sites don’t run flat out all the time.",
+      "answer": "A typical AI data centre uses as much electricity as 100,000 households, says the International Energy Agency (IEA). The largest ones being built will use 20 times as much. Meta plans one that is bigger still. It says its campus in Louisiana will have 5 GW of computing capacity. A GW, or gigawatt, measures how fast a site can draw electricity. At full power all year, 5 GW would match about 4 million average US homes. Crusoe’s campus in Abilene, Texas is planned at 1.2 GW, which would match about 974,000 homes. These are the companies’ own plans, and real use will be lower, because sites don’t run at full power all the time. Neither company publishes how much electricity its campus uses in a year.",
       "world": "All the world’s data centres consumed about 485 TWh of electricity in 2025 (IEA). Meta’s 5 GW campus, run flat out for a year, would use about 44 TWh: about 9% of that, from one site.",
       "you": false,
       "points": {
@@ -7496,8 +7664,8 @@
       ],
       "result": "Some are, and data centres are one of several reasons given",
       "plain": "Partly. Some US coal plants that were due to close are staying open, and data centres are one of the reasons given, usually alongside others such as old plants retiring.",
-      "reveal": "Georgia kept two big coal plants running as data centres grow. A US emergency order for a Michigan coal plant names data centres; the orders for other plants don’t.",
-      "answer": "Partly. Some US coal plants that were due to close are still open, and data centres are one of the reasons given, usually alongside others. In Georgia, regulators approved Georgia Power’s plan to keep its Bowen and Scherer coal plants running. Together they make 4,000 MW, and they had been due to shut in 2028 and 2035. Georgia Power points to about 8,500 MW of growth in electricity use over six years, and the regulators’ chairman linked the plan to data centre construction in Georgia. Separately, the US Department of Energy has used emergency orders to keep coal units open in Michigan, Washington, Colorado and Florida. Its order for Michigan’s 1,420 MW J.H. Campbell plant names rising demand from new data centres, together with old power plants retiring. Its announcements for the other plants talk about grid reliability and don’t mention data centres. In September 2026 a federal appeals court ruled the first Campbell order unlawful. A newer order runs to November 14, 2026.",
+      "reveal": "Georgia kept two big coal plants running as data centres grow. A US emergency order for a Michigan coal plant names data centres; the government’s announcements for the other plants don’t.",
+      "answer": "Partly. Some US coal plants that were due to close are still open, and data centres are one of the reasons given, usually alongside others. In Georgia, regulators approved Georgia Power’s plan to keep its Bowen and Scherer coal plants running. Together they make 4,000 MW, and they had been due to shut in 2028 and 2035. Georgia Power points to about 8,500 MW of growth in electricity use over six years, and the regulators’ chairman linked the plan to data centre construction in Georgia. Separately, the US Department of Energy has used emergency orders to keep coal units open in Michigan, Washington, Colorado and Florida. Its order for Michigan’s 1,420 MW J.H. Campbell plant names rising demand from new data centres, together with old power plants retiring. Its announcements for the other plants talk about grid reliability and don’t mention data centres. In September 2026 a federal appeals court ruled the first Campbell order unlawful. A newer order ran to November 14, 2026. Hum hasn’t yet checked what followed.",
       "world": "The Department of Energy says more than 17 gigawatts of US coal power were saved from going offline in 2025, for all its reasons, not only data centres. Worldwide, the IEA says coal supplies about 30% of the electricity data centres use, and nearly 70% in China.",
       "you": false,
       "why": "Data centres are named as a reason for keeping some coal plants open, but rarely the only one, and most of the emergency orders’ announcements don’t mention them.",
@@ -7512,7 +7680,7 @@
         "bigger": "world-share",
         "closer": "bills"
       },
-      "share": "Partly: Georgia kept two coal plants (4,000 MW) open as data centres grow, and a US emergency order for Michigan’s Campbell coal plant names data centres. The orders for other coal plants don’t mention them.",
+      "share": "Partly: Georgia kept two coal plants (4,000 MW) open as data centres grow, and a US emergency order for Michigan’s Campbell coal plant names data centres. The government’s announcements for the other coal plants don’t mention them.",
       "cites": [
         "coal_gp_bowen",
         "coal_gp_growth",
@@ -7544,7 +7712,7 @@
       "stamp": "NO",
       "chips": [],
       "result": "No. The saving is far too small to notice",
-      "plain": "No. Keeping 1,000 photos for a year uses less than half a litre of water. A leaky toilet can waste 200 to 400 litres a day.",
+      "plain": "No. Keeping 1,000 photos for a year uses roughly half a litre of water, by Hum’s sums. A leaky toilet can waste 200 to 400 litres a day.",
       "reveal": "Keeping 1,000 photos for a year uses about 160 to 470 ml of water, by Hum’s sums. A leaky loo can waste 200 to 400 litres a day.",
       "answer": "No. Data centres do use water to keep cool, but stored files are a small part of their work: storage systems use about 5% of data-centre electricity (IEA). Hum’s sums: one 18 TB data-centre drive idles at 5.3 W. So 1,000 photos of 5 MB, kept as 3 copies, use about 39 Wh a year, about 2 phone charges. At 1 to 9 litres of water per kWh at the data centre (Li et al.), plus 3.14 at US power stations, that’s about 160 to 470 ml a year. The same government advice says a leaky loo can waste 200 to 400 litres a day: about 426 times more, every single day. Andy Masley, an independent writer, worked out you’d need to delete 1.5 billion photos, or 127 billion emails, to match fixing one leaky toilet.",
       "world": "What did help: Yorkshire Water reported a 10% fall in home water use after its hosepipe ban, up to 80 million litres a day. Data-centre water is real but local: US data centres consumed about 17 billion US gallons (about 64 billion litres) on site in a recent year (a Berkeley Lab estimate).",
@@ -7773,9 +7941,9 @@
         "company figures"
       ],
       "result": "Yes, in a few places. Across the EU, about 1.8% of it is reused",
-      "plain": "Partly. In one Danish city a data centre heats more than 12,000 homes, but across the EU only about 1.8% of data centres’ heat is reused.",
+      "plain": "Partly. In one Danish city, a data centre’s heat goes into the pipes that warm homes. Across the EU, about 1.8% of the heat was reused, among the data centres that reported.",
       "reveal": "Of 770 data centres that reported to the EU, only 67 said they reuse any heat.",
-      "answer": "Yes, it can, but few do. Practically all the electricity a data centre uses turns into heat. In Odense, Denmark, heat pumps take heat from Meta’s data centre, warm it to 70-75°C and send it into the city’s district heating pipes. The engineers say it heats more than 12,000 homes. A Danish price cap on this kind of heat limited how much the local heat company used, until politicians decided to scrap it. Near Helsinki, Fortum says heat from two Microsoft data centres will start flowing step by step from next year, and once complete should cover about 40% of the 2 TWh a year of district heat used by 250,000 heat users. That’s about 0.8 TWh of heat a year (Hum’s arithmetic). But in the EU’s first reporting round, only 67 of 770 data centres reported reusing any heat, and about 1.8% of all the heat was reused. It needs heat pipes nearby and someone who wants heat, and demand is low in summer and in warm places. EU law now says data centres above 1 MW must use their waste heat unless they show it isn’t technically or economically feasible.",
+      "answer": "Yes, it can, but few do. Practically all the electricity a data centre uses turns into heat. In Odense, Denmark, heat pumps take heat from Meta’s data centre, warm it to 70-75°C and send it into the city’s district heating pipes. The engineers planned for it to heat more than 12,000 homes. A Danish price cap on this kind of heat limited how much the local heat company used, until politicians decided to scrap it. Near Helsinki, Fortum says heat from two Microsoft data centres will start flowing step by step from next year, and once complete should cover about 40% of the 2 TWh a year of district heat used by 250,000 heat users. That’s about 0.8 TWh of heat a year (Hum’s arithmetic). But in the EU’s first reporting round, only 67 of 770 data centres reported reusing any heat, and about 1.8% of their heat was reused. It needs heat pipes nearby and someone who wants heat, and demand is low in summer and in warm places. EU law now says data centres above 1 MW must use their waste heat unless they show it isn’t technically or economically feasible.",
       "world": "All the world’s data centres used about 485 TWh of electricity in 2025, the IEA estimates, and practically all of it ends up as heat. Nobody publishes how much of that is reused worldwide. In the EU, where it is measured, it’s about 1.8%.",
       "you": false,
       "why": "It works, and real homes are heated this way in Odense. But it needs district heating pipes and a cold climate, so most data centres don’t do it: about 1.8% of EU data centres’ heat is reused, and the biggest Nordic scheme hasn’t started taking heat yet.",
@@ -7790,7 +7958,7 @@
         "bigger": "world-share",
         "closer": "data-centre-noise"
       },
-      "share": "Can data centres heat homes? Yes: in Odense, Denmark, Meta’s heats more than 12,000 homes, the engineers say. But across the EU only about 1.8% of data centres’ heat is reused.",
+      "share": "Can data centres heat homes? Yes: in Odense, Denmark, Meta’s was planned to heat more than 12,000 homes. But across the EU only about 1.8% of the heat was reused, among the centres that reported.",
       "cites": [
         "heat_eed_rule",
         "heat_com_reported",
@@ -8198,7 +8366,7 @@
       "result": "About $9 to $11 a month in the eastern US grid. Most places have no figure.",
       "plain": "In the eastern US grid, estimates say about $9 to $11 a month. For most places, nobody has published a figure.",
       "reveal": "Three estimates for the PJM grid land between $9 and $11 a month. They are estimates, not measured bills, and most places have none.",
-      "answer": "It depends where you live, and for most places nobody has published a figure. The best evidence is from PJM, the eastern US grid that covers all or parts of Ohio, Virginia, Maryland, Pennsylvania, New Jersey, Illinois and other states. PJM’s market monitor estimates data centres added $10.48 per MWh to wholesale power costs in the first seven months of 2026. For a home buying 899 kWh a month, the US average, that is about $9 a month by Hum’s sum, if the cost passes straight through. A University of Pennsylvania researcher told FactCheck.org that higher capacity costs added about $16 a month in Ohio and $18 in western Maryland, with 63% of that due to data centres: about $10 and $11. Maryland’s consumer advocate put the whole capacity increase over two auctions at $10.43 to $20.81 a month, depending on the utility, and says most of the new demand came from data centres.",
+      "answer": "It depends where you live, and for most places nobody has published a figure. The best evidence is from PJM, the eastern US grid that covers all or parts of Ohio, Virginia, Maryland, Pennsylvania, New Jersey, Illinois and other states. PJM’s market monitor estimates data centres added $9.95 per MWh to wholesale power costs in the first nine months of 2026. For a home buying 899 kWh a month, the US average, that is about $9 a month by Hum’s sum, if the cost passes straight through. A University of Pennsylvania researcher told FactCheck.org that higher capacity costs added about $16 a month in Ohio and $18 in western Maryland, with 63% of that due to data centres: about $10 and $11. Maryland’s consumer advocate put the whole capacity increase over two auctions at $10.43 to $20.81 a month, depending on the utility, and says most of the new demand came from data centres.",
       "world": "Virginia has a forecast, not a bill: the state’s audit commission said data-centre growth could add $14 to $37 a month to a typical Dominion Energy home’s generation and transmission costs by 2040, before inflation. It found today’s rates charge data centres their share. Outside PJM, Hum found no published dollars-a-month figure. Across US states, Berkeley Lab found prices generally fell where demand grew most, and says data-centre load doesn’t appear to change that.",
       "you": false,
       "dontknow": [
@@ -8261,17 +8429,17 @@
         ],
         "right": 0
       },
-      "result": "For text questions, about 1.7 kWh and 0.8 kg of CO₂ per person a year",
+      "result": "For typical text questions, about 1.7 kWh and 0.8 kg of CO₂ per person a year",
       "plain": "Not much for text. A 1,000-person company asking 20 questions each per working day uses about 16% of one US home’s yearly electricity. Long documents and thinking modes add much more.",
-      "reveal": "That assumes 20 text questions per working day at 0.34 Wh each, OpenAI’s company figure. A 1,000-person company comes to about 1,700 kWh a year.",
-      "answer": "For plain text questions, not much. Take a company of 1,000 people, each asking 20 questions on 250 working days: 5,000,000 questions a year. At 0.34 Wh each, OpenAI’s company figure, that is about 1,700 kWh a year, about 16% of one average US home’s electricity. On the world-average grid it makes about 800 kg of CO₂, roughly 3 passengers on a 1,000 km flight. Other company figures give a similar size: Microsoft’s study says 0.16 to 0.60 Wh per question, which is 800 to 3,000 kWh, and Google’s 0.24 Wh sits inside that. Heavier work adds more. If every question carried a long document (about 2.5 Wh, by Epoch AI’s estimate), the year would come to 12,500 kWh, about 1.2 US homes. Thinking modes used about 30 times more energy on average in Hugging Face’s tests of open models.",
+      "reveal": "That assumes 20 text questions per working day at 0.33 Wh each, OpenAI’s figure for a typical one. A 1,000-person company comes to about 1,650 kWh a year.",
+      "answer": "For plain text questions, not much. Take a company of 1,000 people, each asking 20 questions on 250 working days: 5,000,000 questions a year. At 0.33 Wh each, OpenAI’s figure for a typical question, that is about 1,650 kWh a year, about 16% of one average US home’s electricity. On the world-average grid it makes about 780 kg of CO₂, roughly 3 passengers on a 1,000 km flight. Other company figures give a similar size: Microsoft’s study says 0.16 to 0.60 Wh per question, which is 800 to 3,000 kWh, and Google’s 0.24 Wh sits inside that. Heavier work adds more. At OpenAI’s average of 2.9 Wh, which long, hard jobs pull up, the year comes to 14,500 kWh, about 1.4 US homes. If every question carried a long document (about 2.5 Wh, by Epoch AI’s estimate), the year would come to 12,500 kWh, about 1.2 US homes. Thinking modes used about 30 times more energy on average in Hugging Face’s tests of open models.",
       "world": "One company’s share is small, but the total keeps growing: electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate.",
       "you": true,
       "dontknow": [
         "Microsoft, Google and OpenAI publish no figure per seat or per employee. Microsoft’s emissions dashboard for Microsoft 365 says Copilot isn’t currently included.",
-        "The per-question figures are company figures. OpenAI hasn’t published how its figure is measured, and Microsoft’s comes from a model, not a meter.",
+        "The per-question figures are company figures. OpenAI measured its own service, and Microsoft’s comes from a model, not a meter.",
         "20 questions a day is Hum’s assumption. Your company’s real count could be far lower or higher.",
-        "Coding agents, pictures and video use far more per task. No company publishes a figure for agents at work.",
+        "Coding agents, pictures and video use far more per task. OpenAI’s average includes its coding tool, but it gives no separate figure for it.",
         "The sum uses the world-average grid. Which data centres answer your company’s questions isn’t published.",
         "Training the models, making chips and building data centres aren’t counted."
       ],
@@ -8280,9 +8448,11 @@
         "bigger": "world-share",
         "closer": "my-year"
       },
-      "share": "A 1,000-person company asking an AI assistant 20 text questions each per working day: about 1,700 kWh and 800 kg of CO₂ a year (Hum’s sums from company figures). That’s about 16% of one US home’s electricity. Coding agents and video add far more.",
+      "share": "A 1,000-person company asking an AI assistant 20 typical text questions each per working day: about 1,650 kWh and 780 kg of CO₂ a year (Hum’s sums from company figures). That’s about 16% of one US home’s electricity. Coding agents and video add far more.",
       "cites": [
-        "altman",
+        "oai_use",
+        "oai_mean",
+        "oai_skew",
         "google",
         "work_ms_range",
         "work_ms_dash",
@@ -8294,6 +8464,8 @@
         "iea_ai50"
       ],
       "calcs": [
+        "work_mean",
+        "work_mean_homes",
         "work_q",
         "work_kwh",
         "work_kg",
@@ -9228,21 +9400,21 @@
         "prompt": "A child who asks ChatGPT 10 homework questions every school day uses, in a year, about as much electricity as…",
         "options": [
           "Charging a phone every day for a year",
-          "Boiling a litre of water about 7 times",
+          "Boiling a litre of water about 6 times",
           "Boiling a kettle every day for a year",
           "A month of a family home’s electricity"
         ],
         "right": 1
       },
-      "result": "Not much: about 34 phone charges a year for each child",
-      "plain": "Not much: about 34 phone charges a year for a child asking 10 questions every school day. AI videos and thinking modes use far more.",
-      "reveal": "That assumes 10 questions each school day for 190 school days, at 0.34 Wh each (OpenAI’s average): about 0.65 kWh a year. One short AI video clip used about 90 Wh in a lab test.",
-      "answer": "Not much, by Hum’s sums. Say a child asks 10 questions every school day, for 190 school days a year: 1,900 questions. At 0.34 Wh each, OpenAI’s average, that comes to about 0.65 kWh a year (about 0.46 kWh at Google’s 0.24 Wh). That’s about 34 phone charges, or boiling a litre of water about 7 times. On the world-average grid it makes about 0.31 kg of CO₂, roughly 1.2 km in an average car, by the US EPA’s figure. One day of homework, 3.4 Wh, is less than a fifth of one phone charge. The kind of use matters more than the habit. One short AI video clip used about 90 Wh in a Hugging Face test, as much as about 26 school days of homework questions. AI pictures used about 0.63 to 1.22 Wh each on one open model, by MIT Technology Review’s estimates, and thinking modes used about 30 times more energy on average in Hugging Face’s tests of open models. Plain questions are the light end.",
+      "result": "Not much: about 33 phone charges a year for each child",
+      "plain": "Not much: about 33 phone charges a year for a child asking 10 questions every school day. AI videos and thinking modes use far more.",
+      "reveal": "That assumes 10 questions each school day for 190 school days, at 0.33 Wh each (OpenAI’s figure for a typical question): about 0.63 kWh a year. One short AI video clip used about 90 Wh in a lab test.",
+      "answer": "Not much, by Hum’s sums. Say a child asks 10 questions every school day, for 190 school days a year: 1,900 questions. At 0.33 Wh each, OpenAI’s figure for a typical question, that comes to about 0.63 kWh a year (about 0.46 kWh at Google’s 0.24 Wh). That’s about 33 phone charges, or boiling a litre of water about 6 times. On the world-average grid it makes about 0.3 kg of CO₂, roughly 1.2 km in an average car, by the US EPA’s figure. One day of homework, 3.3 Wh, is less than a fifth of one phone charge. The kind of use matters more than the habit. One short AI video clip used about 90 Wh in a Hugging Face test, as much as about 27 school days of homework questions. AI pictures used about 0.63 to 1.22 Wh each on one open model, by MIT Technology Review’s estimates, and thinking modes used about 30 times more energy on average in Hugging Face’s tests of open models. Plain questions are the light end.",
       "world": "A family’s homework is a tiny part of the total. ChatGPT handled 18 billion messages a week by July 2025, and electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate. All the world’s data centres used about 485 TWh in 2025.",
       "you": true,
       "dontknow": [
         "10 questions a day and 190 school days are Hum’s assumptions. Your children’s real use could be far lower or higher.",
-        "OpenAI gives only an average per question and hasn’t published how it’s measured. A question with a long document attached costs more: about 2.5 Wh, by Epoch AI’s estimate.",
+        "OpenAI measured its own service. A question with a long document attached costs more: about 2.5 Wh, by Epoch AI’s estimate.",
         "Nobody publishes how much AI use is homework, or how much is by children.",
         "The grids behind ChatGPT’s data centres aren’t published, so the world average stands in.",
         "Training the models, making chips, building data centres and the water they use aren’t counted here."
@@ -9252,9 +9424,9 @@
         "bigger": "world-share",
         "closer": "what-can-i-do"
       },
-      "share": "A child asking ChatGPT 10 homework questions every school day uses about 0.65 kWh a year: about 34 phone charges, or boiling a litre of water about 7 times (Hum’s sums from OpenAI’s figure). One short AI video clip used about 90 Wh in a lab test.",
+      "share": "A child asking ChatGPT 10 homework questions every school day uses about 0.63 kWh a year: about 33 phone charges, or boiling a litre of water about 6 times (Hum’s sums from OpenAI’s figure). One short AI video clip used about 90 Wh in a lab test.",
       "cites": [
-        "altman",
+        "oai_use",
         "google",
         "epa_phone",
         "nist",
@@ -9303,9 +9475,9 @@
         "company figures"
       ],
       "result": "Skip the heavy uses. The biggest levers are shared",
-      "plain": "Partly. Everyday questions are small, but one short AI video can use as much as about 260 questions. The bigger levers are shared, like asking companies to publish figures.",
-      "reveal": "One short AI video clip used about 90 Wh in a lab test, as much as about 260 short questions. A typical user’s whole year of ChatGPT questions makes about 0.2 kg of CO₂.",
-      "answer": "Partly. Everyday questions are small: a typical user’s year of ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. What makes more difference for you: fewer AI videos (one short clip used about 90 Wh in a Hugging Face test, as much as about 260 short questions), thinking modes switched off when you don’t need them (they used about 30 times more energy on average in tests of open models), and a smaller model where it does the job. Mistral AI says a model 10 times bigger has impacts about one order of magnitude larger for the same amount of text, though a small model that thinks at length can use more than a big one. What barely matters: saying please and thank you, or deleting old emails and photos (keeping 1,000 photos for a year uses about 39 Wh, about 2 phone charges). The bigger levers are shared. Ask the AI companies you use to publish energy figures for each model: Mistral AI has published one for an answer from its Le Chat assistant, about 1.14 g of CO₂e. And speak up when a data centre is planned near you. In England, for example, anyone can respond to a planning consultation.",
+      "plain": "Partly. Skip AI videos you don’t need: one short clip can use as much as about 270 typical questions. Everyday questions are small. The biggest choices are made by companies and planners, but you have a say.",
+      "reveal": "One short AI video clip used about 90 Wh in a lab test, as much as about 270 typical questions. A whole year of typical ChatGPT questions makes about 0.2 kg of CO₂.",
+      "answer": "Partly. Everyday questions are small: a year of typical ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. Three things save more. Make fewer AI videos: one short clip used about 90 Wh in a Hugging Face test, as much as about 270 typical questions. Turn off thinking modes when you don’t need them: in tests of open models, they used about 30 times more energy on average. Use a smaller model when it is good enough: Mistral AI says a model 10 times bigger has about 10 times the impact for the same amount of text. But a small model that thinks for a long time can use more than a big one. Two things barely matter: saying please and thank you, and deleting old emails and photos. Keeping 1,000 photos for a year uses about as much electricity as 2 phone charges. The biggest choices are made by companies and planners, but you have a say. Ask the AI companies you use to publish figures for each model. Mistral AI has published one: about 1.14 g of CO₂e for an answer from its assistant, Le Chat. And speak up when a data centre is planned near you. In England, for example, anyone can respond to a planning consultation.",
       "world": "What gets built, where, and on what power shapes the total far more than one person’s questions. All the world’s data centres used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030. Even where EU rules require data centres to report their energy use, about 36% of the estimated number covered did so in the first round, by the European Commission’s count.",
       "you": true,
       "why": "It’s true of heavy uses like video and thinking modes, not of everyday questions. The largest choices, what is built, where, on what power and what gets published, are made by companies, regulators and local planners, and people can push on those.",
@@ -9320,10 +9492,10 @@
         "bigger": "big-tech-emissions",
         "closer": "homework"
       },
-      "share": "What can you do about AI’s energy use? Skip the heavy uses: one short AI video clip used about 90 Wh in a lab test, as much as about 260 short questions. Then push the big levers: ask companies to publish figures, and speak up when a data centre is planned near you.",
+      "share": "What can you do about AI’s energy use? Skip the heavy uses: one short AI video clip used about 90 Wh in a lab test, as much as about 270 typical questions. Then push the big levers: ask companies to publish figures, and speak up when a data centre is planned near you.",
       "cites": [
+        "oai_use",
         "nber",
-        "altman",
         "ember_473",
         "hf_video",
         "hf_30",
@@ -9369,9 +9541,9 @@
         "right": 3
       },
       "result": "No. Their share is small but growing, and farming uses hundreds of times more",
-      "plain": "No. Farming around Phoenix uses hundreds of times more water than its data centres. Even if their use grows tenfold, it would be about 1% of what the area’s homes use.",
+      "plain": "No. Farming there uses hundreds of times more water than data centres use on site. Even if they grow tenfold, and counting the power plants that feed them, farming would still use about 10 times as much.",
       "reveal": "Ceres estimates the area’s data centres used about 385 million gallons a year. Farming there uses about 580,000 acre-feet, about 491 times as much by Hum’s sum.",
-      "answer": "Not on the evidence published so far, but their use is growing, and much of their water is used out of sight at power plants. Ceres, a sustainability group, estimated that the data centres running in Phoenix used around 385 million gallons of water a year. Farming in the Phoenix area uses about 580,000 acre-feet a year, according to Sarah Porter of Arizona State University’s Kyl Center for Water Policy. That is about 491 times as much, by Hum’s sum. Across all of Arizona, Bluefield Research put data centres at roughly 905 million gallons in 2025, less than a tenth of one percent of the state’s water. Growth is the worry. Ceres projects the area’s data-centre water could grow tenfold, to around 3.8 billion gallons a year. Grist worked out that even this would be around 1% of the Phoenix area’s home water use, and less than half a percent of all the water the region used in 2024. Most of the extra water would be used not at data centres but at the power plants that make their electricity: Ceres puts that at 44,500 acre-feet a year, against 11,000 on site. Farming would still use about 10 times both together. Cities have set their own limits. Since 2024, Phoenix has required anyone who wants 250,000 gallons or more a day to apply with a plan to save water, and new users over 500,000 gallons a day must meet at least 30 percent of their demand with recycled or conserved water. Chandler has limited data centres since 2015 to 115 gallons a day for every thousand square feet, and in December its council unanimously rejected a 400,000-square-foot data centre. In Tucson, a data centre planning more than 7 million gallons a month must disclose its long-term water plans and agree conservation measures with the city.",
+      "answer": "No, not on the evidence published so far. Ceres, a sustainability group, estimated that the data centres in Phoenix used around 385 million gallons of water a year. Farming in the area uses about 491 times as much, by Hum’s sum. But data centres’ use is growing. Ceres says it could grow tenfold. Even then it would be around 1% of what the area’s homes use, the news site Grist worked out. The bigger use is out of sight, at the power plants that make the electricity. As data centres grow, Ceres expects those plants to use 44,500 acre-feet of water a year for them, against 11,000 at the data centres themselves. Farming would still use about 10 times both together. Cities have set limits. In Phoenix, the largest new users must meet at least 30 percent of their demand with recycled or conserved water. Chandler has limited data centres’ water since 2015, and its council rejected a new data centre in December 2025. In Tucson, large ones must tell the city how they plan to use water in the long term.",
       "world": "Electricity is the tighter limit. Data centres made up 7% of Salt River Project’s record summer peak in 2026, and APS says their share of its peak rose from about 5% to about 7% in a year. Data centres have asked Arizona’s three largest power companies for 40,000 megawatts.",
       "you": false,
       "points": {
@@ -9460,7 +9632,7 @@
       "plain": "Probably a little. One model, commissioned by campaign groups, says an average home paid about €360 extra from 2015 to 2023. No official body has put a figure on it.",
       "reveal": "Seán Fearon’s model for Friends of the Earth Ireland puts it at about €360 per home over 2015 to 2023, through higher wholesale prices. The regulator says data centres pay their fair proportion of network charges.",
       "answer": "Probably a little, through more than one route, but no official body has put a euro figure on it. Data centres used 23% of Ireland’s metered electricity in 2025, up from 5% in 2015, by the Central Statistics Office’s count. The first route is the wholesale price that every supplier pays. A study by Seán Fearon of the Autonomous University of Barcelona, commissioned by Friends of the Earth Ireland and Beyond Fossil Fuels, estimates that the average household paid about €360 more between 2015 and 2023 because data centres pushed prices up: up to €715 million across all homes. For 2025 to 2034 it projects a further €295 to €644 per home, depending on how fast data centres grow. The author says the results are model estimates, not predictions. A November 2024 memo from the Department of Public Expenditure, released to RTÉ under freedom of information, said the sector’s demand was “placing upward pressure on electricity prices”, but gave no number. The second route is the grid. The regulator, the CRU, says data centres carry their fair proportion of network charges. Most of those charges are billed per unit of electricity, so the biggest users pay the most, and spreading costs over more demand can lower the cost per unit. Even so, under the CRU’s plan for the next five years a typical home’s network charges rise from €384 to €442 a year by 2029-30, or €490 in its high case, while the largest energy users’ fall by 20%. Over the past few years it went the other way: from 2020 to 2026, network tariffs rose 175% for large energy users and 45% for homes, a CRU commissioner told an Oireachtas committee. A Trinity College Dublin report says it is not possible to tell how much households pay towards data centres through network charges, because the charges are not transparent enough.",
-      "world": "Ireland is an outlier: no other country Hum has checked comes close to data centres using 23% of its electricity. EirGrid expects their share of national demand to rise from 22% in 2024 to 31% by 2034.",
+      "world": "Ireland is an outlier: no other country Hum has checked comes close to data centres using 23% of its electricity. An EirGrid forecast had their share of national demand rising from 22% in 2024 to 31% by 2034. Its newer one, on Hum’s page about Ireland, has it rising sooner.",
       "you": false,
       "points": {
         "title": "A typical home’s yearly network charges in Ireland (€)",
@@ -9601,16 +9773,16 @@
         "prompt": "In December 2025, Georgia’s regulators let Georgia Power build new power plants, largely for data centres. What did they require for homes?",
         "options": [
           "Nothing",
-          "That data centres’ payments push home bills down from 2029",
+          "That data centres’ payments put “downward pressure” on home bills from 2029",
           "A permanent bill freeze",
           "A one-off rebate"
         ],
         "right": 1
       },
-      "result": "Not so far, on the official record. Base rates are frozen until the end of 2028, and what happens after is disputed",
-      "plain": "Not so far on the official record: base rates are frozen until the end of 2028. After that it is disputed. Regulators’ staff priced the new plants at about $20 a month a home, before data centres pay.",
-      "reveal": "Bills rose about $43 a month since 2023; $16 of that was fuel. Georgia Power has agreed that data centres’ payments will push a typical home bill down by at least $15.00 a month in 2029 to 2031.",
-      "answer": "Not so far, on the official record, but the real test comes after 2028. Rate increases approved by the Georgia Public Service Commission added an average of $43 a month to Georgia Power customers’ bills since 2023. Part of that was a $16-a-month rise for fuel from June 2023, after gas prices jumped. Base rates are now frozen through December 31, 2028. Only fuel costs and storm repairs, mostly from Hurricane Helene, were left outside the freeze, and a deal on those this year cut the average home bill by $4.03 a month. Data centres are why Georgia Power is building so much. Its forecast has peak demand growing by 9,354 MW, from 16,236 MW to 25,590 MW, and in December 2025 the commission voted 5-0 to let it add 9,885 megawatts of new power. The utility has signed contracts with data centres for 7,900 megawatts. Who pays is the open question. Since January 2025, new customers using more than 100 megawatts can be charged on special terms, including the cost of power plants and lines built for them as construction goes ahead. The commission ordered that their payments must put “downward pressure” of at least $8.50 a month on the bill of a typical home using 1,000 kWh a month in 2029, 2030 and 2031, and Georgia Power has since agreed to raise that to $15.00. The utility describes it as about $180 a year in savings. But the commission’s own staff put the cost of the new plants at $3.4 billion a year, about $20 a month for a typical home before counting what data centres pay, and warned that without signed contracts “there is no guarantee those costs will not be passed on to existing customers”.",
+      "result": "Nobody has worked it out. The main charges are frozen until the end of 2028",
+      "plain": "Nobody has worked it out. The main charges are frozen until the end of 2028. After that it is disputed: regulators’ staff say new power plants could cost a home about $20 a month.",
+      "reveal": "Bills rose about $43 a month since 2023; $16 of that was fuel. Georgia Power has agreed that data centres’ payments will put “downward pressure” of at least $15.00 a month on a typical bill in 2029 to 2031. That isn’t a promise that bills will fall.",
+      "answer": "Nobody has worked it out, and the real test comes after 2028. Rate increases approved by the Georgia Public Service Commission added an average of $43 a month to Georgia Power customers’ bills since 2023. Part of that was a $16-a-month rise for fuel from June 2023, after gas prices jumped. Base rates are now frozen through December 31, 2028. Only fuel costs and storm repairs, mostly from Hurricane Helene, were left outside the freeze, and a deal on those this year cut the average home bill by $4.03 a month. Data centres are why Georgia Power is building so much. Its forecast has peak demand growing by 9,354 MW, from 16,236 MW to 25,590 MW, and in December 2025 the commission voted 5-0 to let it add 9,885 megawatts of new power. The utility has signed contracts with data centres for 7,900 megawatts. Who pays is the open question. Since January 2025, new customers using more than 100 megawatts can be charged on special terms, including the cost of power plants and lines built for them as construction goes ahead. The commission ordered that their payments must put “downward pressure” of at least $8.50 a month on the bill of a typical home using 1,000 kWh a month in 2029, 2030 and 2031, and Georgia Power has since agreed to raise that to $15.00. The utility describes it as about $180 a year in savings. But the commission’s own staff put the cost of the new plants at $3.4 billion a year, about $20 a month for a typical home before counting what data centres pay, and warned that without signed contracts “there is no guarantee those costs will not be passed on to existing customers”.",
       "world": "Georgia isn’t part of PJM, the eastern US grid where estimates of data centres’ effect on bills already exist. Georgia Power plans and charges for its own power plants, so what homes pay depends on the commission’s decisions.",
       "you": false,
       "dontknow": [
@@ -9624,7 +9796,7 @@
         "bigger": "bills",
         "closer": "new-gas-plants"
       },
-      "share": "Are data centres pushing up Georgia Power bills? Not so far: base rates are frozen until the end of 2028. After that, regulators’ staff put the new plants at about $20 a month a home, before data centres pay their share.",
+      "share": "Are data centres pushing up Georgia Power bills? Nobody has worked it out. The main charges are frozen until the end of 2028. After that, regulators’ staff put the new plants at about $20 a month a home, before data centres pay their share.",
       "cites": [
         "gab_bills_43",
         "gab_fuel_16",

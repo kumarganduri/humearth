@@ -11,7 +11,7 @@ test('Read it with Hum: the example, a note, back again, and another story', asy
   await expect(page.locator('#rd-sum')).toContainText('10 notes');
   await page.locator('a.rd-n', { hasText: '5' }).first().click();
   await expect(page.locator('#n5')).toHaveClass(/rd-now/);
-  await expect(page.locator('#n5')).toContainText('NO');
+  await expect(page.locator('#n5')).toContainText('PARTLY');
   await page.locator('#n5 .rd-back').click();
   await expect(page.locator('#r5')).toBeFocused();
   await page.locator('#rd-again').click();

@@ -390,7 +390,7 @@ export function homeBody(src: AnswersSource): string {
     </div>
   </div>
   <div class="fd-globe" id="globe" data-wh="${all.wh}"><div class="globe-ctrls" hidden><button type="button" class="icon-btn" id="globe-spin" aria-label="Stop turning"></button></div></div>
-  <p class="fd-legend" aria-hidden="true"><span><i class="sw-dc"></i>Countries passed</span><span><i class="sw-hub"></i>The biggest hubs</span></p>
+  <p class="fd-legend" aria-hidden="true"><span><i class="sw-dc"></i>Countries that use less</span><span><i class="sw-hub"></i>The biggest hubs</span></p>
   <div class="counter js-only" id="counter" data-wh-year="${all.wh}">
     <p class="k">Since you opened this page, the world’s data centres have used</p>
     <p class="v num"><span id="ctr" class="derived">0</span> <small>kWh</small></p>
@@ -421,7 +421,7 @@ export function homeBody(src: AnswersSource): string {
   <h2 id="take-h">Three things to remember</h2>
   <div class="take" id="take">
     <div><p class="who">You</p><div><p class="big">One question is tiny.</p><p class="src">${esc(one.share)}</p><p class="src"><a href="/your-ai-year">Work out your own year of AI →</a></p></div></div>
-    <div><p class="who">Everyone</p><div><p class="big">All of it together is a country.</p><p class="src">${esc(world.share)}</p></div></div>
+    <div><p class="who">Everyone</p><div><p class="big">All the world’s data centres together use as much as a country.</p><p class="src">${esc(world.share)}</p></div></div>
     <div><p class="who">The claims</p><div><p class="big">Most claims Hum has checked are false or only partly true.</p><p class="src">Of ${stamped.length} checked claims: ${n('NO')} false, ${n('PARTLY')} partly true, ${n('YES')} true, and for ${n('NOBODY KNOWS')} nobody knows yet.</p></div></div>
   </div>
   <div class="share-row js-only"><button type="button" class="btn solid" id="copy-take">Copy these three</button><span class="muted" id="copied" aria-live="polite"></span></div>

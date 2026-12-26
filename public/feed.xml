@@ -29,7 +29,7 @@
     <id>https://humearth.org/q/homework</id>
     <published>2026-12-13T00:00:00Z</published>
     <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Not much: about 34 phone charges a year for a child asking 10 questions every school day. AI videos and thinking modes use far more.</summary>
+    <summary>Not much: about 33 phone charges a year for a child asking 10 questions every school day. AI videos and thinking modes use far more.</summary>
   </entry>
   <entry>
     <title>What can I actually do about AI’s energy use?</title>
@@ -37,7 +37,7 @@
     <id>https://humearth.org/q/what-can-i-do</id>
     <published>2026-12-13T00:00:00Z</published>
     <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Partly. Everyday questions are small, but one short AI video can use as much as about 260 questions. The bigger levers are shared, like asking companies to publish figures.</summary>
+    <summary>Partly. Skip AI videos you don’t need: one short clip can use as much as about 270 typical questions. Everyday questions are small. The biggest choices are made by companies and planners, but you have a say.</summary>
   </entry>
   <entry>
     <title>Are data centres using up the Phoenix area’s water?</title>
@@ -45,7 +45,7 @@
     <id>https://humearth.org/q/phoenix-water</id>
     <published>2026-12-13T00:00:00Z</published>
     <updated>2026-12-13T00:00:00Z</updated>
-    <summary>No. Farming around Phoenix uses hundreds of times more water than its data centres. Even if their use grows tenfold, it would be about 1% of what the area’s homes use.</summary>
+    <summary>No. Farming there uses hundreds of times more water than data centres use on site. Even if they grow tenfold, and counting the power plants that feed them, farming would still use about 10 times as much.</summary>
   </entry>
   <entry>
     <title>Are data centres pushing up electricity bills in Ireland?</title>
@@ -69,7 +69,7 @@
     <id>https://humearth.org/q/georgia-bills</id>
     <published>2026-12-13T00:00:00Z</published>
     <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Not so far on the official record: base rates are frozen until the end of 2028. After that it is disputed. Regulators’ staff priced the new plants at about $20 a month a home, before data centres pay.</summary>
+    <summary>Nobody has worked it out. The main charges are frozen until the end of 2028. After that it is disputed: regulators’ staff say new power plants could cost a home about $20 a month.</summary>
   </entry>
   <entry>
     <title>Are data centres taking Querétaro’s water and power?</title>
@@ -269,7 +269,7 @@
     <id>https://humearth.org/q/delete-emails</id>
     <published>2026-11-08T00:00:00Z</published>
     <updated>2026-11-08T00:00:00Z</updated>
-    <summary>No. Keeping 1,000 photos for a year uses less than half a litre of water. A leaky toilet can waste 200 to 400 litres a day.</summary>
+    <summary>No. Keeping 1,000 photos for a year uses roughly half a litre of water, by Hum’s sums. A leaky toilet can waste 200 to 400 litres a day.</summary>
   </entry>
   <entry>
     <title>Is it greener to use a smaller “mini” or “flash” AI model?</title>
@@ -293,7 +293,7 @@
     <id>https://humearth.org/q/heat-reuse</id>
     <published>2026-11-08T00:00:00Z</published>
     <updated>2026-11-08T00:00:00Z</updated>
-    <summary>Partly. In one Danish city a data centre heats more than 12,000 homes, but across the EU only about 1.8% of data centres’ heat is reused.</summary>
+    <summary>Partly. In one Danish city, a data centre’s heat goes into the pipes that warm homes. Across the EU, about 1.8% of the heat was reused, among the data centres that reported.</summary>
   </entry>
   <entry>
     <title>Will AI cut more emissions than it causes?</title>
@@ -349,7 +349,7 @@
     <id>https://humearth.org/q/please-thank-you</id>
     <published>2026-10-25T00:00:00Z</published>
     <updated>2026-10-25T00:00:00Z</updated>
-    <summary>Partly. A “thank you” uses as much as any short message: at most an oven running for about a second. The “tens of millions of dollars” was a joke, not a calculation.</summary>
+    <summary>Partly. A “thank you” uses about as much as any short message: roughly 15 seconds of TV. The “tens of millions of dollars” was an offhand joke, not a sum anyone worked out.</summary>
   </entry>
   <entry>
     <title>Does big tech really run on 100% renewable energy?</title>
@@ -365,7 +365,7 @@
     <id>https://humearth.org/q/should-i-stop</id>
     <published>2026-10-25T00:00:00Z</published>
     <updated>2026-10-25T00:00:00Z</updated>
-    <summary>Partly. Your own share is small: a typical user’s year of questions makes about as much CO₂ as a car driving 0.9 km. The total is what’s big, and growing fast.</summary>
+    <summary>Partly. Your own share is small: a year of typical questions makes about as much CO₂ as driving a car for 0.8 km. The total for everyone is big, and growing fast.</summary>
   </entry>
   <entry>
     <title>Which uses more electricity: training AI, or people using it?</title>
@@ -373,7 +373,7 @@
     <id>https://humearth.org/q/training-vs-using</id>
     <published>2026-10-25T00:00:00Z</published>
     <updated>2026-10-25T00:00:00Z</updated>
-    <summary>Using it, where anyone has measured. At Google, about three fifths of the energy for AI went on people using it and two fifths on training.</summary>
+    <summary>Probably people using it, but little is published. At Google, before chatbots took off, about three fifths of the energy for AI went on use and two fifths on training.</summary>
   </entry>
   <entry>
     <title>How much electricity does one ChatGPT question use?</title>
@@ -381,7 +381,7 @@
     <id>https://humearth.org/q/one-question</id>
     <published>2026-10-18T00:00:00Z</published>
     <updated>2026-10-18T00:00:00Z</updated>
-    <summary>About 2% of a phone charge. One full phone charge is enough for 10 to 80 short questions, depending on whose figure you use.</summary>
+    <summary>About 2% of a phone charge for a typical question. The average is about 9 times higher, because a small number of long, hard jobs use far more.</summary>
   </entry>
   <entry>
     <title>Does asking ChatGPT use 10 times more energy than a Google search?</title>
@@ -389,7 +389,7 @@
     <id>https://humearth.org/q/google-search</id>
     <published>2026-10-18T00:00:00Z</published>
     <updated>2026-10-18T00:00:00Z</updated>
-    <summary>Partly. The 10 times came from old figures. Newer ones put a short question roughly level with Google’s 2009 search figure, about an oven running for one second.</summary>
+    <summary>Partly. A typical question uses about as much as a Google search did in 2009. OpenAI’s average, pulled up by long, hard jobs, is about 10 times that. Google has published no newer search figure.</summary>
   </entry>
   <entry>
     <title>Does ChatGPT use a bottle of water for every email it writes?</title>
@@ -397,7 +397,7 @@
     <id>https://humearth.org/q/bottle-of-water</id>
     <published>2026-10-18T00:00:00Z</published>
     <updated>2026-10-18T00:00:00Z</updated>
-    <summary>No. The study behind it said one 500 ml bottle for every 10 to 50 answers, for an older model. Nobody has published an independent figure for today’s models.</summary>
+    <summary>Partly. One 2024 estimate did say so, for an older model. The researcher behind it now says not to use it for today’s ChatGPT. His newer estimate: one bottle for 40 to 75 questions.</summary>
   </entry>
   <entry>
     <title>Is asking ChatGPT worse than streaming Netflix?</title>
@@ -405,6 +405,6 @@
     <id>https://humearth.org/q/netflix</id>
     <published>2026-10-18T00:00:00Z</published>
     <updated>2026-10-18T00:00:00Z</updated>
-    <summary>No. One hour of Netflix used about as much electricity as 41 to 230 short ChatGPT questions, so one question uses far less.</summary>
+    <summary>No. One hour of Netflix used about as much electricity as 230 typical ChatGPT questions, or 27 at OpenAI’s average. So one question uses far less.</summary>
   </entry>
 </feed>

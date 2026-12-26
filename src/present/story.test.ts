@@ -26,8 +26,8 @@ describe('where the electricity goes', () => {
 
 describe('what it does to the world (measured)', () => {
   const h = impactsHtml(d());
-  it('three MEASURED rows: electricity, CO2, water', () => {
-    expect((h.match(/class="badge m">MEASURED</g) ?? []).length).toBe(3);
+  it('three ESTIMATED rows: electricity, CO2, water', () => {
+    expect((h.match(/class="badge m">ESTIMATED</g) ?? []).length).toBe(3);
     expect(h).toContain('485 TWh a year');
     expect(h).toContain('180 Mt CO₂ a year');
     expect(h).toContain('2.54 litres per kWh (0.12 to 5.48)');

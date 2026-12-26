@@ -57,7 +57,7 @@ export function whereItGoesHtml(d: StoryData): string {
 }
 
 function impact(title: string, body: string, figure: string): string {
-  return `<div class="imp"><span class="badge m">MEASURED</span><div><h3>${esc(title)}</h3><p class="figure num">${figure}</p><p>${body}</p></div></div>`;
+  return `<div class="imp"><span class="badge m">ESTIMATED</span><div><h3>${esc(title)}</h3><p class="figure num">${figure}</p><p>${body}</p></div></div>`;
 }
 
 export function impactsHtml(d: StoryData): string {
@@ -73,13 +73,13 @@ export function impactsHtml(d: StoryData): string {
   const val = (y: (typeof e.years)[number]) => r({ low: y.low.value, mid: y.mid.value, high: y.high.value });
   return `<section class="col" aria-labelledby="heading-impacts">
   <h2 id="heading-impacts">What it does to the world</h2>
-  <p>Three effects have published worldwide numbers (MEASURED). Others are real but only known place by place, so instead of inventing a total we explain them with named cases (EXPLAINED). Where estimates differ, the middle one comes first, with the lowest and highest in brackets.</p>
+  <p>Three effects can be put as one number for the world (ESTIMATED). Others are real but only known place by place, so instead of inventing a total we explain them with named cases (EXPLAINED). Where estimates differ, the middle one comes first, with the lowest and highest in brackets.</p>
   <div class="impacts">
     ${impact('Electricity', `Published for ${eToday.year} (IEA). Forecast for ${eEnd.year}: ${esc(rangeProse(val(eEnd), 'TWh'))}.`, esc(rangeProse(val(eToday), 'TWh a year')))}
     ${impact('CO₂ from that electricity', `Published for ${cToday.year} (IEA). Forecast for ${cEnd.year}: ${esc(rangeProse(val(cEnd), 'Mt'))}${cEnd.low.value === null ? '; no low case published' : ''}.`, esc(rangeProse(val(cToday), 'Mt CO₂ a year')))}
     ${impact(
       'Water',
-      `Cooling at the building uses ${esc(rangeProse(on, 'litres per kWh'))}; the power plants feeding it often use more: ${esc(rangeProse(off, 'litres per kWh'))}. For ${eToday.year}’s electricity that comes to <span class="derived" title="calculated: ${eToday.year} electricity x litres per kWh">${esc(rangeProse(litres, 'billion litres'))}</span> (calculated).`,
+      `Cooling at the building uses ${esc(rangeProse(on, 'litres per kWh'))}; the power plants feeding it often use more: ${esc(rangeProse(off, 'litres per kWh'))}. For ${eToday.year}’s electricity that comes to <span class="derived" title="calculated: ${eToday.year} electricity x litres per kWh">${esc(rangeProse(litres, 'billion litres'))}</span> (calculated). The litres per kWh are US averages; other countries’ differ.`,
       esc(rangeProse({ low: on.low + off.low, mid: on.mid + off.mid, high: on.high + off.high }, 'litres per kWh')),
     )}
     ${d.impacts ? explainedTilesHtml(d.impacts) : ''}

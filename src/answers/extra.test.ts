@@ -39,7 +39,7 @@ describe('/in-brief', () => {
   it('has every answer once, with its plain words and no energy units', () => {
     for (const a of src.answers) expect(count(html, `href="/q/${a.slug}"`), a.slug).toBe(1);
     expect(html).toContain(`All ${src.answers.length} of Hum’s answers`);
-    expect(html).toContain('One full phone charge is enough for 10 to 80 short questions');
+    expect(html).toContain('About 2% of a phone charge for a typical question');
     expect(html).not.toMatch(/\b[kMGT]?Wh\b|\b[MG]W\b/);
   });
 });

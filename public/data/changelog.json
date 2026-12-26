@@ -278,5 +278,24 @@
     "date": "2026-10-25",
     "constantsVersion": 11,
     "changes": []
+  },
+  {
+    "date": "2026-12-26",
+    "constantsVersion": 12,
+    "changes": [
+      {
+        "key": "textPromptWh",
+        "from": [
+          0.24,
+          0.34,
+          1.86
+        ],
+        "to": [
+          0.24,
+          0.33,
+          2.9
+        ]
+      }
+    ]
   }
 ]

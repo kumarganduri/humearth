@@ -51,9 +51,9 @@ describe('counting', () => {
 });
 
 describe('the words', () => {
-  it('power: about 17.7 GW, about 5.81 Northern Virginias, both marked calculated', () => {
-    expect(powerLine(r, hubs)).toBe(
-      'AI runs at about <span class="derived">17.7 GW</span>, day and night, about <span class="derived">5.81</span> times the data centres of Northern Virginia, the biggest hub Hum tracks (about 3,046 MW).',
+  it('power: about 17.7 GW, marked calculated, and set against nothing it can’t fairly be', () => {
+    expect(powerLine(r)).toBe(
+      'AI runs at about <span class="derived">17.7 GW</span>, day and night.',
     );
   });
 

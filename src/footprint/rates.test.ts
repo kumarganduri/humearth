@@ -23,15 +23,15 @@ describe('aiRates: AI worldwide, per second', () => {
 });
 
 describe('perRequest: one request at the data centre', () => {
-  it('a question: 0.34 Wh, about 0.86 mL of water, 0.16 g CO2 at the middle', () => {
+  it('a typical question: 0.33 Wh, about 0.84 mL of water, 0.16 g CO2 at the middle', () => {
     const q = perRequest('question', c);
-    expect(q.wh[1]).toBe(0.34);
-    expect(q.waterMl[1]).toBeCloseTo(0.34 * waterLPerKWh(c)[1], 6);
-    expect(q.co2g[1]).toBeCloseTo((0.34 / 1000) * 473, 6);
+    expect(q.wh[1]).toBe(0.33);
+    expect(q.waterMl[1]).toBeCloseTo(0.33 * waterLPerKWh(c)[1], 6);
+    expect(q.co2g[1]).toBeCloseTo((0.33 / 1000) * 473, 6);
   });
-  it('a short video uses far more than a question, and AI does ~14.5 million questions\' worth a second', () => {
+  it('a short video uses far more than a question, and AI does ~14.9 million questions\' worth a second', () => {
     expect(perRequest('video', c).wh[1] / perRequest('question', c).wh[1]).toBeGreaterThan(200);
-    expect(requestsPerSecond(perRequest('question', c), aiRates(s, c)) / 1e6).toBeCloseTo(14.5, 1);
+    expect(requestsPerSecond(perRequest('question', c), aiRates(s, c)) / 1e6).toBeCloseTo(14.9, 1);
   });
 });
 

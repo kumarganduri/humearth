@@ -8,7 +8,7 @@ test('with JavaScript off: the stations and the full table are there; no fake ze
   await page.goto('/question');
   await expect(page.locator('h1')).toHaveText('Follow one AI request out of your phone.');
   await expect(page.locator('.per-req tbody tr')).toHaveCount(3);
-  await expect(page.locator('.per-req')).toContainText('0.34');
+  await expect(page.locator('.per-req')).toContainText('0.33');
   await expect(page.locator('#meters')).toBeHidden();
   await expect(page.locator('#q-send')).toBeDisabled();
   await ctx.close();
@@ -24,11 +24,11 @@ test('Send: the dot travels, stations light, meters fill in order, then the rang
   await page.click('#q-send');
   await expect(page.locator('#q-send')).toBeDisabled();
   await expect(page.locator('.journey:visible .st.on')).not.toHaveCount(0);
-  await expect(page.locator('#q-end')).toContainText('That was one question: about 0.34 Wh', { timeout: 10_000 });
+  await expect(page.locator('#q-end')).toContainText('That was one question: about 0.33 Wh', { timeout: 10_000 });
   await expect(page.locator('.journey:visible .st.on')).toHaveCount(6);
   await expect(page.locator('#trip-status')).toHaveText('Reached: Cooling water.'); // screen readers hear each station
-  await expect(page.locator('#m-e')).toHaveText('0.34');
-  await expect(page.locator('#m-er')).toHaveText('range 0.24 to 1.86 Wh');
+  await expect(page.locator('#m-e')).toHaveText('0.33');
+  await expect(page.locator('#m-er')).toHaveText('range 0.24 to 2.9 Wh');
   await expect(page.locator('#m-c')).not.toHaveText('0');
   await expect(page.locator('#m-w')).not.toHaveText('0');
   await expect(page.locator('#q-send')).toBeEnabled();
@@ -40,7 +40,7 @@ test('switching to a short video resets the meters and the trip reports its own 
   await page.goto('/question');
   await expect(page.locator('#q-send')).toBeEnabled();
   await page.click('#q-send');
-  await expect(page.locator('#m-e')).toHaveText('0.34');
+  await expect(page.locator('#m-e')).toHaveText('0.33');
   await page.click('.kind[data-kind="video"]');
   await expect(page.locator('.kind[data-kind="video"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#m-e')).toHaveText('0');

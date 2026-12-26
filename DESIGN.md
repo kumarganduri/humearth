@@ -173,7 +173,7 @@ Small, quiet radii: 3px for bars and badges, 6px for buttons and panels. Bars ar
   - Rows reorder with a 350ms ease-in-out move.
   - Forecast years use `forecast` with the range band behind the bar. Calculated years are dashed.
 - **Fan chart:** the measured history is a solid, bright line with dots. Calculated history is a dashed amber line. The forecast is a dim dashed line inside a `band` cone with dashed edges. Country reference lines are labelled at the right end.
-- **Badges:** MEASURED is a solid amber fill with night text. EXPLAINED is a muted 1.5px outline. Fill versus outline carries the meaning, not colour alone.
+- **Badges:** ESTIMATED (one number for the world; it said MEASURED until 2026-12-26, but the sources call theirs estimates) is a solid amber fill with night text. EXPLAINED is a muted 1.5px outline. Fill versus outline carries the meaning, not colour alone.
 - **Button:** an outline in amber, filling with a 12% amber tint on hover and showing the white-hot outline on focus. The minimum target is 44px.
 - **States:**
   - **Loading:** the chart shows the latest published figure as static text first.

@@ -45,7 +45,7 @@ describe('validateAnswersSource', () => {
   it('fails a sum that does not add up', () => {
     const s = real();
     s.calcs.netflix_q_mid!.result = 300;
-    expect(validateAnswersSource(s).join('\n')).toMatch(/calcs\.netflix_q_mid: 77\/0\.34 = .* not 300/);
+    expect(validateAnswersSource(s).join('\n')).toMatch(/calcs\.netflix_q_mid: 77\/0\.33 = .* not 300/);
   });
 
   it('fails a sum that uses a number from nowhere', () => {
@@ -69,10 +69,10 @@ describe('validateAnswersSource', () => {
 
   it('requires quotes read on the page, over https', () => {
     const s = real();
-    s.sources.altman!.url = 'http://blog.samaltman.com/the-gentle-singularity';
+    s.sources.oai_use!.url = 'http://cdn.openai.com/pdf/inference-energy-and-water-use.pdf';
     (s.sources.google as { checked: string }).checked = 'search-summary';
     const errs = validateAnswersSource(s);
-    expect(errs).toContain('sources.altman.url: must be https');
+    expect(errs).toContain('sources.oai_use.url: must be https');
     expect(errs.join('\n')).toMatch(/sources\.google\.checked/);
   });
 

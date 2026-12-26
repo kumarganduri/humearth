@@ -11,7 +11,7 @@ describe('what actually reduces it', () => {
     const a = actionsFor(DEFAULT_USAGE, c);
     expect(a.map((x) => x.key)).toEqual(['videos', 'day-off', 'questions', 'pictures']);
     expect(a[0]!.saved.mid).toBe(90); // one 90 Wh video
-    expect(a.find((x) => x.key === 'questions')!.saved.mid).toBeCloseTo(5 * 7 * 0.34, 9);
+    expect(a.find((x) => x.key === 'questions')!.saved.mid).toBeCloseTo(5 * 7 * 0.33, 9);
     expect(a.find((x) => x.key === 'pictures')!.saved.mid).toBeCloseTo(2 * 1.22, 9); // half of 3, rounded: 2 whole pictures
   });
   it('a day off saves a seventh of your week; ranges keep low <= mid <= high', () => {
@@ -20,7 +20,7 @@ describe('what actually reduces it', () => {
       expect(x.saved.mid).toBeLessThanOrEqual(x.saved.high);
     }
     const u = { questionsPerDay: 10, picturesPerWeek: 0, videosPerWeek: 0 };
-    expect(actionsFor(u, c).find((x) => x.key === 'day-off')!.saved.mid).toBeCloseTo((10 * 7 * 0.34) / 7, 9);
+    expect(actionsFor(u, c).find((x) => x.key === 'day-off')!.saved.mid).toBeCloseTo((10 * 7 * 0.33) / 7, 9);
   });
   it('things you don\'t do say so instead of drawing a zero bar; fewer questions never exceeds what you ask', () => {
     const a = actionsFor({ questionsPerDay: 2, picturesPerWeek: 0, videosPerWeek: 0 }, c);

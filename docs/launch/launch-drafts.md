@@ -1,6 +1,6 @@
 # Hum: launch drafts
 
-Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country), and again the same day for the six local answers (Loudoun County, Phoenix, Querétaro, and bills in Ireland, Great Britain and Georgia). Refreshed 2026-12-20 for the calculator (Your year of AI), the weekly source check page and the question box, and 2026-12-21 for What's new, the lesson for teachers, the open data page, the corrections list, the converter, the quiz, the glossary and the page for journalists. Refreshed 2026-12-25 for Three guesses and Read it with Hum, which now lead. Every figure below is taken from a live answer or the calculator on humearth.org; if you change a number, check it against that page first.
+Drafts for Kumar to post under his own name. Nothing here has been posted. Refreshed 2026-12-13 for the new front door (globe, live counter, stamped claims, comparisons in your own country), and again the same day for the six local answers (Loudoun County, Phoenix, Querétaro, and bills in Ireland, Great Britain and Georgia). Refreshed 2026-12-20 for the calculator (Your year of AI), the weekly source check page and the question box, and 2026-12-21 for What's new, the lesson for teachers, the open data page, the corrections list, the converter, the quiz, the glossary and the page for journalists. Refreshed 2026-12-26: OpenAI published new per-question figures on 9 December, and the bottle-of-water answer changed from "No" to "Partly", so every draft that used either was rewritten. Refreshed 2026-12-25 for Three guesses and Read it with Hum, which now lead. Every figure below is taken from a live answer or the calculator on humearth.org; if you change a number, check it against that page first.
 
 **When: open on 31 December, post in January**
 
@@ -60,13 +60,13 @@ A plainer second choice: "Show HN: Hum – Sourced answers to claims about AI's 
 >
 > A few results that surprised me:
 >
-> - "A bottle of water per ChatGPT email": the study behind it said one 500 ml bottle per 10 to 50 answers, for GPT-3. Nobody has published an independent figure for today's models. https://humearth.org/q/bottle-of-water
-> - One ChatGPT question is about 2% of a phone charge, by OpenAI's own figure (0.34 Wh). The total is the big part: data centres used about 485 TWh in 2025, by the IEA's estimate.
+> - "A bottle of water per ChatGPT email" was one 2024 estimate, for GPT-4. The researcher behind it now says not to use it for today's ChatGPT, and estimates 40 to 75 questions to a bottle. https://humearth.org/q/bottle-of-water
+> - OpenAI's December report puts a typical (median) question at 0.33 Wh, about 2% of a phone charge, but its average at 2.9 Wh, about 9 times more, because heavy users give it long jobs. Both are on the page. Even so, all of ChatGPT comes to under 1% of the 485 TWh the world's data centres used in 2025 (IEA), by Hum's sums.
 > - Ireland's data centres used about 23% of the country's metered electricity in 2025, up from 5% in 2015, by its statistics office.
 >
 > If your browser is set to the UK, Ireland, Germany, France, Spain, India, Canada or Brazil, comparisons use a typical home in your country, from that country's own statistics.
 >
-> There's also a calculator for your own year: set how many questions, pictures and short videos you ask for, and it gives a year's electricity, CO₂ and water, each as a range from the lowest to the highest published estimate. An average ChatGPT user (about 4 questions a day) comes to about 495 Wh a year, around 26 phone charges, in a range from 349 to 2,708 Wh. At 50 questions a day it's about 6.19 kWh, around 5.2 hours of electricity for a US home. One short AI video uses about as much electricity as 260 questions. https://humearth.org/your-ai-year
+> There's also a calculator for your own year: set how many questions, pictures and short videos you ask for, and it gives a year's electricity, CO₂ and water, each as a range. About 4 typical questions a day comes to about 480 Wh a year, around 25 phone charges; at OpenAI's average, which long jobs pull up, the same number comes to about 4,220 Wh. One short AI video uses about as much electricity as 270 typical questions. https://humearth.org/your-ai-year
 >
 > **[once the question box is on]** If you search for something Hum hasn't checked, you can send the question. Hum keeps only the text and the day, for 90 days.
 >
@@ -90,7 +90,9 @@ Pick the subreddit that matches the answer you lead with. Check each one's rules
 
 **Body**
 
-> The claim comes from a UC Riverside study. What it actually estimated: one 500 ml bottle for every 10 to 50 medium-length answers, and that was for GPT-3. For today's models nobody has published an independent figure. OpenAI and Google each give a number well under a millilitre per question, but those are the companies' own figures.
+> The claim has a real source: a 2024 estimate by the Washington Post and UC Riverside, 519 ml for a 100-word email, for GPT-4. But the Riverside researcher behind it now says it "should not be used to describe general AI/ChatGPT or today's optimized systems". From the figures OpenAI published in December 2026, the same researcher estimates roughly 7 to 12 ml for an average question, power plants included. That's 40 to 75 questions to a bottle.
+>
+> OpenAI's own median is far lower still (under a millilitre), but those are a company's own measurements, and nobody outside has checked the data.
 >
 > I wrote this up with the quotes and links here: https://humearth.org/q/bottle-of-water
 >
@@ -128,7 +130,7 @@ Pick the subreddit that matches the answer you lead with. Check each one's rules
 
 > Three guesses, about a minute: https://humearth.org/guess. You lock yours in, then see the real one drawn to the same scale.
 >
-> The rest of the site checks what people say about AI's electricity and water. It opens on a globe with a counter of the electricity the world's data centres have used since you arrived. Tap a claim you've heard and it stamps a verdict, with the source underneath. For example: one ChatGPT question uses about as much electricity as 2% of a phone charge, by OpenAI's own figure.
+> The rest of the site checks what people say about AI's electricity and water. It opens on a globe with a counter of the electricity the world's data centres have used since you arrived. Tap a claim you've heard and it stamps a verdict, with the source underneath. For example: one typical ChatGPT question uses about as much electricity as 2% of a phone charge, by OpenAI's own figure.
 >
 > https://humearth.org
 >
@@ -148,13 +150,13 @@ Use this or 2a in one community, not both.
 
 > I made a calculator that adds up a year of AI use from the published figures.
 >
-> For an average ChatGPT user (about 4 questions a day, from OpenAI's usage paper), a year comes to:
+> For about 4 typical questions a day (OpenAI's usage paper gives about 26 a week for each user), a year comes to:
 >
-> - Electricity: about 495 Wh, around 26 phone charges.
-> - CO₂: about 234 g, about the same as flying 0.95 km on a domestic flight.
-> - Water: about 1.26 litres, counting the water power plants use.
+> - Electricity: about 480 Wh, around 25 phone charges.
+> - CO₂: about 227 g.
+> - Water: about 1.22 litres, counting the water power plants use.
 >
-> Each is the middle of a range, because the published figures differ a lot: electricity runs from 349 to 2,708 Wh. At 50 questions a day it's about 6.19 kWh, around 5.2 hours of electricity for a US home. Video changes the picture most: one short AI video uses about as much electricity as 260 questions.
+> That's for typical questions. OpenAI's average question uses about 9 times more, because heavy users give it long, hard jobs, so the range runs up to about 4,220 Wh. Video changes the picture most: one short AI video uses about as much electricity as 270 typical questions.
 >
 > Set your own numbers here: https://humearth.org/your-ai-year
 >
@@ -178,7 +180,7 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 >
 > I've built a small independent site that checks common claims about AI's electricity and water use against their sources. The one I think is most useful to you:
 >
-> "ChatGPT uses a bottle of water for every email." The study behind it estimated one 500 ml bottle per 10 to 50 answers, for GPT-3. Nobody has published an independent figure for today's models. The page has the quotes and links: https://humearth.org/q/bottle-of-water
+> "ChatGPT uses a bottle of water for every email." That was a 2024 estimate, for GPT-4. The researcher behind it now says not to use it for today's ChatGPT, and estimates 40 to 75 questions to a bottle. The page has the quotes and links: https://humearth.org/q/bottle-of-water
 >
 > Every number on the site links to the page it came from, and a weekly script looks for each quote again on every page that lets it in, with the results public at https://humearth.org/sources. It's self-funded, and no company is involved. You're welcome to use anything on it, and I'd be grateful to hear if you spot an error.
 >

@@ -5,8 +5,8 @@
       "label": "Electricity per text answer",
       "unit": "Wh",
       "low": 0.24,
-      "mid": 0.34,
-      "high": 1.86,
+      "mid": 0.33,
+      "high": 2.9,
       "sources": [
         {
           "label": "Google: \"the median Gemini Apps text prompt uses 0.24 watt-hours (Wh) of energy\" (Aug 2025; includes idle machines and data-centre overhead)",
@@ -16,19 +16,19 @@
           "checked": "page"
         },
         {
-          "label": "OpenAI (Sam Altman): \"the average query uses about 0.34 watt-hours\" (June 2025)",
-          "url": "https://blog.samaltman.com/the-gentle-singularity",
-          "retrieved": "2026-10-02",
+          "label": "OpenAI: \"median electricity use was 0.33 watt-hours per query\" (9 December 2026; its own measurements of ChatGPT and Codex in July 2026, not independently checked)",
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "retrieved": "2026-12-26",
           "supports": "mid",
           "checked": "page"
         },
         {
-          "label": "MIT Technology Review: Llama 3.1 405B, \"an estimated 6,706 joules total, for each response\"",
-          "url": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
-          "retrieved": "2026-10-02",
+          "label": "OpenAI, same report: \"The mean query uses 2.9 Wh, of which 2.5 Wh is IT energy.\"",
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "retrieved": "2026-12-26",
           "supports": "high",
           "checked": "page",
-          "note": "Article estimates totals by doubling measured GPU energy."
+          "note": "The average is far above the median because heavy users give it long, hard jobs."
         }
       ]
     },

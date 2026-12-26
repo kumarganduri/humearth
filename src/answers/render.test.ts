@@ -56,7 +56,7 @@ describe('cards', () => {
 describe('figures', () => {
   it('draws company figures hollow and labels them, and never as low / middle / high', () => {
     const html = figureHtml(get('one-question'), companies);
-    expect(html.match(/class="m-co"/g)).toHaveLength(2);
+    expect(html.match(/class="m-co"/g)).toHaveLength(3);
     expect(html).toContain('(company figure)');
     expect(html).toContain('not comparable');
     expect(html).not.toMatch(/\b(low|middle|high)\b/i);
@@ -112,7 +112,7 @@ describe('for search engines', () => {
     const claim = answerLd(get('bottle-of-water'), src) as Record<string, any>;
     expect(claim['@type']).toBe('ClaimReview');
     expect(claim.claimReviewed).toBe('ChatGPT drinks a bottle of water for every email it writes.');
-    expect(claim.reviewRating.alternateName).toBe('False');
+    expect(claim.reviewRating.alternateName).toBe('Partly true');
     expect(claim.datePublished).toMatch(/^20\d\d-\d\d-\d\d$/);
     expect((answerLd(get('world-share'), src) as Record<string, any>)['@type']).toBe('Article');
     const page = answerPages(src)['q/bottle-of-water.html']!;

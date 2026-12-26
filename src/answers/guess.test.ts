@@ -67,7 +67,7 @@ describe('three guesses: the words', () => {
   });
   it('sharing says how far off, and gives no answer away', () => {
     const s = guessShare(rounds, [one.truth * 180, all.truth / 9, future.truth * 2]);
-    expect(s).toBe('I guessed how much electricity AI uses. One question: 180 times too big. Every data centre: 9 times too small. In 2030: 2 times too big. How far off are you?');
+    expect(s).toBe('I guessed how much electricity AI and data centres use. One question: 180 times too big. Every data centre: 9 times too small. In 2030: 2 times too big. How far off are you?');
     expect(s).not.toMatch(/Wh|France|Sweden|phone/);
   });
   it('a friend’s link carries their guesses, and nothing else gets in', () => {

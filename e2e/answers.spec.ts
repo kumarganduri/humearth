@@ -24,7 +24,7 @@ for (const [w, h] of [[390, 664], [375, 667], [1280, 720]] as const) {
 test('front door: five sizes, from one question to all the world’s data centres', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#zoom-steps li')).toHaveCount(5);
-  await expect(page.locator('#zoom-steps .what').first()).toHaveText('One short AI question');
+  await expect(page.locator('#zoom-steps .what').first()).toHaveText('One typical AI question');
   await expect(page.locator('#zoom-steps .what').last()).toContainText('All the world’s data centres');
 });
 
@@ -79,7 +79,7 @@ test('front door: tapping a claim stamps Hum’s verdict and links to the source
   await page.goto('/');
   const card = page.locator('.fd-claim[data-slug="bottle-of-water"]');
   await card.locator('.tap').click();
-  await expect(card.locator('.stamp-big')).toHaveText('NO');
+  await expect(card.locator('.stamp-big')).toHaveText('PARTLY');
   await expect(card.locator('.more')).toHaveAttribute('href', '/q/bottle-of-water');
   await expect(page.locator('#score')).toContainText('1 of 6 checked');
 });
@@ -104,7 +104,7 @@ test('search sends a place to The Earth, "who makes Hum" to the About page, and 
   await page.fill('#q', 'who is behind Hum');
   await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/about');
   await page.fill('#q', 'bottle of water');
-  await expect(page.locator('#picks a').first()).toContainText('NO');
+  await expect(page.locator('#picks a').first()).toContainText('PARTLY');
   await page.fill('#q', 'tiktok');
   await expect(page.locator('#q-note')).toContainText('Hum checks claims about the electricity, water and CO₂');
   await page.goto('/about');
@@ -120,7 +120,7 @@ test('search engines get a sitemap, robots.txt and a fact-check record on a clai
   await page.goto('/q/bottle-of-water');
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
   expect(ld['@type']).toBe('ClaimReview');
-  expect(ld.reviewRating.alternateName).toBe('False');
+  expect(ld.reviewRating.alternateName).toBe('Partly true');
 });
 
 test('an answer page has its verdict, the total, sources with check dates, and next questions', async ({ page }) => {
@@ -138,7 +138,7 @@ test('an answer page has its verdict, the total, sources with check dates, and n
 test('company figures are drawn hollow and never ranked against independent ones', async ({ page }) => {
   await page.goto('/q/one-question');
   await expect(page.locator('.fig-t')).toContainText('not comparable');
-  await expect(page.locator('.fig .m-co')).toHaveCount(2);
+  await expect(page.locator('.fig .m-co')).toHaveCount(3);
   await expect(page.locator('.fig li', { hasText: 'OpenAI' })).toContainText('(company figure)');
 });
 
@@ -170,14 +170,14 @@ test.describe('with scripts off', () => {
   test.use({ javaScriptEnabled: false });
   test('answer pages and the front door read in full', async ({ page }) => {
     await page.goto('/q/bottle-of-water');
-    await expect(page.locator('.full')).toContainText('Li et al.');
+    await expect(page.locator('.full')).toContainText('University of California, Riverside');
     await expect(page.locator('.verdict-row .stamp')).toContainText('NO');
     await expect(page.locator('.short')).toContainText('In plain words');
-    await expect(page.locator('.short')).toContainText('one 500 ml bottle for every 10 to 50 answers');
+    await expect(page.locator('.short')).toContainText('One 2024 estimate did say so, for an older model');
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('#zoom-steps li')).toHaveCount(5);
-    await expect(page.locator('.fd-claim[data-slug="bottle-of-water"] .stamp-big')).toHaveText('NO'); // verdicts show
+    await expect(page.locator('.fd-claim[data-slug="bottle-of-water"] .stamp-big')).toHaveText('PARTLY'); // verdicts show
     await expect(page.locator('#picks a').first()).toHaveAttribute('href', /^\/q\//);
     await page.goto('/today');
     await expect(page.locator('#card-h')).toBeVisible();

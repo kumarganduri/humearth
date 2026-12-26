@@ -42,7 +42,7 @@ describe('the downloads', () => {
     for (const r of table) expect(r).toHaveLength(ANSWERS_CSV_HEAD.length);
     const bottle = table.find((r) => r[0] === 'https://humearth.org/q/bottle-of-water')!;
     const a = src.answers.find((x) => x.slug === 'bottle-of-water')!;
-    expect(bottle.slice(1)).toEqual([a.q, 'False', a.result, a.plain, a.cat, a.added, a.cites.map((k) => src.sources[k]!.retrieved).sort().at(-1)]);
+    expect(bottle.slice(1)).toEqual([a.q, 'Partly true', a.result, a.plain, a.cat, a.added, a.cites.map((k) => src.sources[k]!.retrieved).sort().at(-1)]);
     expect(table.find((r) => r[0] === 'https://humearth.org/q/one-question')![2]).toBe(''); // a how-much question has no verdict
   });
   it('sources.csv has one row for each quote Hum cites, word for word, with an https link', () => {

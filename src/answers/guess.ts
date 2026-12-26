@@ -39,9 +39,9 @@ export function guessRounds(d: GuessData): Round[] {
       key: 'one', anchor: d.phone, anchorName: 'one full phone charge',
       realName: 'one question', truth: d.question.mid, low: d.question.low, high: d.question.high, min: d.phone / 1000, max: d.phone * 1000,
       ask: 'How much electricity does one ChatGPT question use?',
-      hint: 'The ring is one full phone charge. Make the light as big as one question: twice the area is twice the electricity.',
+      hint: 'The ring is one full phone charge. Make the light as big as one typical question: twice the area is twice the electricity.',
       title: `About ${sig((d.question.mid / d.phone) * 100, 1)}% of a phone charge.`,
-      body: `OpenAI says an average question uses ${d.question.mid} Wh. Published figures for a short question run from ${d.question.low} to ${d.question.high} Wh.`,
+      body: `OpenAI measured its own service: a typical question uses ${d.question.mid} Wh. Google says ${d.question.low} Wh. OpenAI’s average is ${d.question.high} Wh, because heavy users give it long, hard jobs.`,
       href: '/q/one-question', link: 'Where that comes from',
     },
     {
@@ -99,8 +99,8 @@ export function ending(rounds: Round[], guesses: number[]): string {
   if (m.every((x) => x === 'right')) return 'You see it clearly.';
   if (m[0] === 'high' && m[1] === 'low') return 'You blamed yourself too much, and the whole too little.';
   if (m[0] === 'high') return 'One question is smaller than you thought.';
-  if (m[1] === 'low') return 'All of it together is bigger than you thought.';
-  if (m[1] === 'high') return 'All of it together is smaller than you thought.';
+  if (m[1] === 'low') return 'The world’s data centres use more than you thought.';
+  if (m[1] === 'high') return 'The world’s data centres use less than you thought.';
   if (m[0] === 'low') return 'One question is bigger than you thought.';
   return 'You know today. 2030 is the surprise.';
 }
@@ -113,7 +113,7 @@ const SHORT: Record<RoundKey, string> = { one: 'One question', all: 'Every data 
 export const roundShort = (k: RoundKey) => SHORT[k];
 /** Says how far off, never what the answers are, so it spoils nothing. */
 export function guessShare(rounds: Round[], guesses: number[]): string {
-  return `I guessed how much electricity AI uses. ${rounds.map((r, i) => `${SHORT[r.key]}: ${missWords(r, guesses[i]!)}.`).join(' ')} How far off are you?`;
+  return `I guessed how much electricity AI and data centres use. ${rounds.map((r, i) => `${SHORT[r.key]}: ${missWords(r, guesses[i]!)}.`).join(' ')} How far off are you?`;
 }
 
 /* ---------- the drawing ---------- */
@@ -157,7 +157,7 @@ export function afterHtml(r: Round, wh: number, last: boolean): string {
   const { miss } = judge(r, wh);
   const mine = guessWords(r, wh);
   const said = miss === 'right' ? `You said ${mine}. That’s ${r.key === 'one' ? 'inside the published range' : 'about right'}.` : `You said ${mine}: ${missWords(r, wh)}.`;
-  return `<h2 id="g-title" tabindex="-1">${esc(r.title)}</h2><p class="g-said">${esc(said)}</p><p class="g-body">${esc(r.body)} <a href="${r.href}">${esc(r.link)}</a></p><p><button type="button" class="btn solid" id="g-next">${last ? 'See how you did' : 'Next'}</button></p>`;
+  return `<h2 id="g-title" tabindex="-1">${esc(r.title)}</h2><p class="g-said">${esc(said)}</p><p><button type="button" class="btn solid" id="g-next">${last ? 'See how you did' : 'Next'}</button></p><p class="g-body">${esc(r.body)} <a href="${r.href}">${esc(r.link)}</a></p>`;
 }
 
 export function endHtml(rounds: Round[], guesses: number[], friend?: number[] | null): string {
@@ -170,7 +170,7 @@ export function endHtml(rounds: Round[], guesses: number[], friend?: number[] | 
 <p class="g-moral">Your own question is tiny. All the world’s data centres together are a country, and growing. Both are true.</p>
 ${dotLine(rounds[0]!.truth, rounds[1]!.truth)}
 <div class="share" data-share-text="${esc(guessShare(rounds, guesses))}" data-share-url="${SITE}${GUESS_PATH}${guessHash(rounds, guesses)}"><button type="button" class="btn solid">Challenge a friend</button><button type="button" class="btn" id="g-save">Save as a picture</button><span class="share-done" aria-live="polite"></span></div>
-<p class="more-links"><a href="/">Look up something you’ve heard</a><a href="/claims">True or false?</a><button type="button" class="linkish" id="g-again">Guess again</button></p>`;
+<p class="more-links"><a href="/">Look up something you’ve heard</a><a href="/quiz">Test yourself on ten more</a><button type="button" class="linkish" id="g-again">Guess again</button></p>`;
 }
 
 /** The three guesses as slider steps, after the #, so a friend sees how they compare: "/guess#vs=390.260.200". Never sent to a server. */

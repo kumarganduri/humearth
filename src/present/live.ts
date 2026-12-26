@@ -62,12 +62,9 @@ export function pools(litres: number, poolLitres: number): { full: number; frac:
 
 export const poolsWords = (full: number) => (full === 1 ? '1 Olympic pool filled' : `${formatNumber(full)} Olympic pools filled`);
 
-/** AI's continuous power, and how many of the biggest hub that is. */
-export function powerLine(r: Rates, hubs: Hub[]): string {
-  const nova = hubs.find((h) => h.name === 'Northern Virginia');
-  const gw = r.gigawatts[1];
-  const like = nova ? `, about <span class="derived">${formatNumber((gw * 1000) / nova.mw.mid)}</span> times the data centres of Northern Virginia, the biggest hub Hum tracks (about ${formatNumber(nova.mw.mid)} MW)` : '';
-  return `AI runs at about <span class="derived">${formatNumber(gw)} GW</span>, day and night${like}.`;
+/** AI's continuous power. (It was set against Northern Virginia's data centres until 2026-12-26, but that count left out the ones companies build for themselves.) */
+export function powerLine(r: Rates): string {
+  return `AI runs at about <span class="derived">${formatNumber(r.gigawatts[1])} GW</span>, day and night.`;
 }
 
 export function livePageHtml(c: Constants, s: SeriesFile, hubs: Hub[]): string {
@@ -112,7 +109,7 @@ export function livePageHtml(c: Constants, s: SeriesFile, hubs: Hub[]): string {
     <li class="w"><span class="k">Water</span> ${per(r.litresPerSecond, waterWords)}</li>
     <li class="c"><span class="k">CO₂</span> ${per(r.gramsCO2PerSecond, co2Words)}</li>
   </ul>
-  <p>${powerLine(r, hubs)} At this rate AI fills an Olympic pool (${formatNumber(pool / 1e6)} million litres) with the water it uses about every <span class="derived">${formatNumber(secondsPerPool / 60)} minutes</span>.</p>
+  <p>${powerLine(r)} At this rate AI fills an Olympic pool (${formatNumber(pool / 1e6)} million litres) with the water it uses about every <span class="derived">${formatNumber(secondsPerPool / 60)} minutes</span>.</p>
   <p class="src">A model, not a live meter: the world’s data-centre electricity in ${year} (IEA) times AI’s share (${formatNumber(c.values.aiShareOfDataCentres.low * 100)}–${formatNumber(c.values.aiShareOfDataCentres.high * 100)}%, a United States figure used as a world estimate), spread evenly over the year. Water: on-site cooling plus power-plant water per kWh. CO₂: world-average grid (middle). Dotted numbers are calculated. <a href="/how-we-know#numbers">How we know</a></p>
 </section>`;
 }

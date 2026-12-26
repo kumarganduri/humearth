@@ -41,14 +41,14 @@ describe('the journey', () => {
 describe('the words', () => {
   it('the end sentence: the request, then AI worldwide per second as calculated figures', () => {
     expect(endSentence('question', c, s)).toBe(
-      'That was one question: about <b>0.34 Wh</b> of electricity. Right now AI around the world uses about <b class="derived">4.92 MWh every second</b>: the same as <b class="derived">14.5 million</b> of your questions, every second.',
+      'That was one question: about <b>0.33 Wh</b> of electricity. Right now AI around the world uses about <b class="derived">4.92 MWh every second</b>: the same as <b class="derived">14.9 million</b> of your questions, every second.',
     );
     expect(endSentence('video', c, s)).toContain('one short video: about <b>90 Wh</b>');
   });
 
   it('the page works without scripts: a table of all three kinds, controls disabled until JS wakes them', () => {
     const h = questionPageHtml(c, s);
-    expect(h).toContain('<th scope="row">Question</th><td>0.34 <span class="rng">(0.24–1.86)</span></td>');
+    expect(h).toContain('<th scope="row">Question</th><td>0.33 <span class="rng">(0.24–2.9)</span></td>');
     expect(h).toContain('<th scope="row">Short video</th><td>90 <span class="rng">(25.3–944)</span></td>');
     expect(h).toMatch(/id="q-send" disabled/);
     expect(h).not.toMatch(/\sstyle="/); // CSP: style-src 'self'

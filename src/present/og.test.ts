@@ -24,7 +24,7 @@ describe('evening out a caption', () => {
 describe('link-preview cards', () => {
   it('every card\'s figure comes from the data', () => {
     expect(cardText('home', d).figure).toBe('485 TWh a year');
-    expect(cardText('question', d).figure).toBe('0.34 Wh each');
+    expect(cardText('question', d).figure).toBe('0.33 Wh each');
     expect(cardText('live', d).figure).toBe('4.92 MWh a second');
     expect(cardText('2030', d).figure).toBe('950 TWh a year');
     expect(cardText('home', d).caption).toMatch(/^Already past \d+ of the 15 countries compared, \w[\w ]* included$/);

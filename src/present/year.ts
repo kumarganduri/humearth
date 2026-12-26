@@ -172,7 +172,7 @@ export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string):
   const data = JSON.stringify({ ...yearValues(c), cmp }).replace(/</g, '\\u003c');
   return `<article class="answer year" aria-labelledby="y-h">
 <h1 id="y-h">Your year of AI</h1>
-<p class="lede">How much electricity, CO₂ and water does your own AI use add up to in a year? Set the sliders to match how you use it. Every figure is a range, from the lowest to the highest published estimate.</p>
+<p class="lede">How much electricity, CO₂ and water does your own AI use add up to in a year? Set the sliders to match how you use it. Every figure is a range. The middle is for typical questions; the high end is OpenAI’s average, which long, hard jobs pull up.</p>
 <div class="presets js-only" role="group" aria-label="Start from">${preset(`An average ChatGPT user (about ${cmp.typicalPerDay} a day)`, start, true)}${preset(`A heavy user (${cmp.heavyPerDay} a day)`, { questionsPerDay: cmp.heavyPerDay, picturesPerWeek: 0, videosPerWeek: 0 })}</div>
 <div class="ctrls">${ctrl('questionsPerDay')}${ctrl('picturesPerWeek')}${ctrl('videosPerWeek')}</div>
 <noscript><p class="muted">With scripts off this shows an average ChatGPT user’s year: OpenAI’s paper counts about ${formatNumber(Math.round(cmp.typicalPerWeek))} messages a week for each user.</p></noscript>
@@ -183,13 +183,13 @@ export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string):
 <h2>How Hum adds it up</h2>
 <p>Each use is counted at the data centre, then the week is multiplied by ${WEEKS}.</p>
 <ul class="plain">${per('textPromptWh', 'One text answer')}${per('imageWh', 'One AI picture')}${per('videoClipWh', 'One short AI video (about 5 seconds)')}
-<li>CO₂ for each kWh, from a very clean grid to China’s: <span class="num">${esc(rangeText(v.gridGCO2PerKWh, 'g'))}</span></li>
+<li>CO₂ for each kWh, from Google’s figure after its clean-power deals to China’s grid: <span class="num">${esc(rangeText(v.gridGCO2PerKWh, 'g'))}</span></li>
 <li>Water for each kWh, cooling at the data centre plus water used at power plants: <span class="num">${esc(rangeText({ low: v.onsiteWaterLPerKWh.low + v.offsiteWaterLPerKWh.low, mid: v.onsiteWaterLPerKWh.mid + v.offsiteWaterLPerKWh.mid, high: v.onsiteWaterLPerKWh.high + v.offsiteWaterLPerKWh.high }, 'litres'))}</span></li></ul>
 <p>The low end uses every low figure together and the high end every high one, so the truth for most people is well inside the range.</p>
 <h2>What this leaves out</h2>
 <ul class="plain"><li><b>“Thinking” modes, deep research and coding agents.</b> They can use far more than the high end here: <a href="/q/reasoning">how much more</a>.</li><li>Training the models, making the chips and building the data centres. <a href="/q/training-vs-using">Training against everyday use</a>.</li>
 <li>Your own phone or laptop, and the network in between.</li>
-<li>Which grid answers your questions: companies don’t publish it, so the range runs from a very clean grid to a coal-heavy one.</li></ul>
+<li>Which grid answers your questions: companies don’t publish it, so the range runs from Google’s figure after its clean-power deals to a coal-heavy grid.</li></ul>
 <p>For the world’s total, not just yours: <a href="/q/world-share">how much of the world’s electricity data centres use</a>. For what actually cuts it: <a href="/q/what-can-i-do">what you can do</a>.</p>
 <p class="src">Per-use figures, grid CO₂ and water: <a href="/how-we-know#numbers">How we know</a>, with every source and the date its quote was checked. The comparisons: a phone charge (US EPA, ${formatNumber(cmp.phoneWh)} Wh, from Hum’s size ladder), <span id="y-home-src">${esc(cmp.home.label)} (${formatNumber(cmp.home.kwh)} kWh a year, ${esc(cmp.home.basis)})</span>, a domestic flight (${formatNumber(cmp.flightGPerKm)} g of CO₂ a passenger-km, Our World in Data) and an average person’s fossil CO₂ (${formatNumber(cmp.personKg / 1000)} tonnes, Global Carbon Project and UN), from <a href="/q/my-year">the “my year” answer</a>, with its sources.</p>
 <script type="application/json" id="year-data">${data}</script>

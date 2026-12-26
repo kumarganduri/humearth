@@ -73,7 +73,7 @@ describe('buildConstants: versioning and the change log', () => {
     s.values.textPromptWh.mid = 0.3;
     const { constants, changelog } = buildConstants(s, first, '2026-11-01');
     expect(constants.constantsVersion).toBe(2);
-    expect(changelog?.changes).toEqual([{ key: 'textPromptWh', from: [0.24, 0.34, 1.86], to: [0.24, 0.3, 1.86] }]);
+    expect(changelog?.changes).toEqual([{ key: 'textPromptWh', from: [0.24, 0.33, 2.9], to: [0.24, 0.3, 2.9] }]);
     expect(changelog).not.toHaveProperty('mappingChanged'); // v1-only field, never written by v2
   });
 

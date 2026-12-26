@@ -32,7 +32,7 @@ test('Three guesses: the real circle is hidden until you lock yours in, then the
   await page.locator('#g-next').click();
   await expect(page.locator('#g-done')).toHaveText('You blamed yourself too much, and the whole too little.');
   await expect(page.locator('.g-score li')).toHaveCount(3);
-  await expect(page.locator('#g-end .dot-line')).toContainText('a circle 38 km (23 miles) across');
+  await expect(page.locator('#g-end .dot-line')).toContainText('a circle 38 km (24 miles) across');
   await expect(page.locator('#g-end .share')).toHaveAttribute('data-share-url', /^https:\/\/humearth\.org\/guess#vs=\d+\.\d+\.\d+$/);
   const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#g-save').click()]);
   expect(file.suggestedFilename()).toBe('hum-three-guesses.png');

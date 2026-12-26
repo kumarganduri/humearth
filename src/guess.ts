@@ -127,7 +127,7 @@ function start() {
     const serif = "'Instrument Serif', Georgia, serif", mono = "'Atkinson Hyperlegible Mono', monospace", body = "'Atkinson Hyperlegible Next', sans-serif";
     x.fillStyle = col('--color-night'); x.fillRect(0, 0, 1200, 630);
     text('Hum', 72, 104, `52px ${serif}`, col('--color-text'));
-    text('How much electricity does AI use? My three guesses', 190, 102, `26px ${body}`, col('--color-text-muted'));
+    text('AI and data centres: my three guesses at their electricity', 190, 102, `26px ${body}`, col('--color-text-muted'));
     wrapEven(endingMine(rounds, guesses), 38).forEach((l, i) => text(l, 72, 190 + i * 64, `60px ${serif}`, col('--color-text')));
     rounds.forEach((q, i) => {
       text(roundShort(q.key), 72, 340 + i * 62, `30px ${body}`, col('--color-text-muted'));
