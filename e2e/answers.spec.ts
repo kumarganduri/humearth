@@ -139,7 +139,7 @@ test('company figures are drawn hollow and never ranked against independent ones
   await page.goto('/q/one-question');
   await expect(page.locator('.fig-t')).toContainText('not comparable');
   await expect(page.locator('.fig .m-co')).toHaveCount(3);
-  await expect(page.locator('.fig li', { hasText: 'OpenAI' })).toContainText('(company figure)');
+  await expect(page.locator('.fig li', { hasText: 'OpenAI' }).first()).toContainText('(company figure)');
 });
 
 test('the Share button copies the answer where there is no share sheet', async ({ page, context, browserName }) => {
@@ -171,7 +171,7 @@ test.describe('with scripts off', () => {
   test('answer pages and the front door read in full', async ({ page }) => {
     await page.goto('/q/bottle-of-water');
     await expect(page.locator('.full')).toContainText('University of California, Riverside');
-    await expect(page.locator('.verdict-row .stamp')).toContainText('NO');
+    await expect(page.locator('.verdict-row .stamp')).toContainText('PARTLY');
     await expect(page.locator('.short')).toContainText('In plain words');
     await expect(page.locator('.short')).toContainText('One 2024 estimate did say so, for an older model');
     await page.goto('/');

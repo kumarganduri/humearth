@@ -173,9 +173,9 @@ export function yearPageHtml(c: Constants, cmp: YearCompare, homesJson: string):
   return `<article class="answer year" aria-labelledby="y-h">
 <h1 id="y-h">Your year of AI</h1>
 <p class="lede">How much electricity, CO₂ and water does your own AI use add up to in a year? Set the sliders to match how you use it. Every figure is a range. The middle is for typical questions; the high end is OpenAI’s average, which long, hard jobs pull up.</p>
-<div class="presets js-only" role="group" aria-label="Start from">${preset(`An average ChatGPT user (about ${cmp.typicalPerDay} a day)`, start, true)}${preset(`A heavy user (${cmp.heavyPerDay} a day)`, { questionsPerDay: cmp.heavyPerDay, picturesPerWeek: 0, videosPerWeek: 0 })}</div>
+<div class="presets js-only" role="group" aria-label="Start from">${preset(`About ${cmp.typicalPerDay} typical questions a day`, start, true)}${preset(`A heavy user: ${cmp.heavyPerDay} a day`, { questionsPerDay: cmp.heavyPerDay, picturesPerWeek: 0, videosPerWeek: 0 })}</div>
 <div class="ctrls">${ctrl('questionsPerDay')}${ctrl('picturesPerWeek')}${ctrl('videosPerWeek')}</div>
-<noscript><p class="muted">With scripts off this shows an average ChatGPT user’s year: OpenAI’s paper counts about ${formatNumber(Math.round(cmp.typicalPerWeek))} messages a week for each user.</p></noscript>
+<noscript><p class="muted">With scripts off this shows about ${cmp.typicalPerDay} typical questions a day: OpenAI’s paper counts about ${formatNumber(Math.round(cmp.typicalPerWeek))} messages a week for each user.</p></noscript>
 <section class="y-card" id="y-card" aria-live="polite" aria-label="Your year">${yearCardHtml(y, cmp)}</section>
 <p class="say" id="y-say">${esc(breakdown(y, c))}</p>
 <div class="share js-only" id="y-share" data-share-text="${esc(shareText(y))}" data-share-url="https://humearth.org${YEAR_PATH}${shareHash(start)}"><button type="button" class="btn solid">Share my year</button> <span class="share-done muted" aria-live="polite"></span></div>

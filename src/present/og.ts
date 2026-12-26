@@ -83,7 +83,7 @@ export function cardText(page: OgPage, d: OgData): CardText {
       return {
         headline: ['Your year of AI:', 'electricity, CO2', 'and water.'],
         figure: `${formatNumber(e.r.mid)} ${e.unit} a year`,
-        caption: `An average ChatGPT user, about ${d.year.typicalPerDay} questions a day. And you?`,
+        caption: `About ${d.year.typicalPerDay} typical ChatGPT questions a day. And you?`,
       };
     }
     case 'sources': {

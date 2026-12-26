@@ -12,8 +12,8 @@ const hubs = (JSON.parse(readFileSync('data/sources/hubs.source.json', 'utf8')) 
 const NOTES: Record<string, string> = {
   'https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference':
     'Find the median Gemini Apps text prompt: 0.24 Wh, 0.03 gCO2e, 0.26 mL water. Our 1.08 L/kWh (water) and 125 g/kWh (CO2) are DERIVED by dividing those, so check the three originals. Note whether the figures include data-centre overhead (we say they do).',
-  'https://blog.samaltman.com/the-gentle-singularity':
-    'Look for "about 0.34 watt-hours" per average query. It is a claim without published method; keep it only as the mid estimate.',
+  'https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf':
+    'Table 1: energy per query, median 0.33 Wh (our middle) and mean 2.9 Wh (our high). July 2026; ChatGPT and Codex, no API. Check for a newer edition.',
   'https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/':
     'Five figures come from this article: Llama 3.1 405B 6,706 J; SD3 Medium 1024px 2,282 J (and 4,402 J at more steps); older CogVideoX clip 109,000 J; newer 5-second clip 3.4 million J. Check whether these are GPU-only and whether the article doubles them for overhead; if our numbers should change, edit them. 1 Wh = 3,600 J.',
   'https://arxiv.org/abs/2311.16863':

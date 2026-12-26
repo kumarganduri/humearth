@@ -1,5 +1,5 @@
 {
-  "contentHash": "1dc08ed0e9e1e4e1",
+  "contentHash": "fb1e9f434393bc64",
   "builtAt": "2026-12-26",
   "launch": "2026-10-18",
   "deck": [
@@ -399,6 +399,7 @@
     }
   ],
   "companies": [
+    "oai_p90",
     "oai_use",
     "oai_mean",
     "oai_skew",
@@ -493,7 +494,7 @@
       },
       "result": "About 2% of a phone charge, for a typical question",
       "reveal": "A typical question uses 0.33 Wh, by OpenAI’s own measurements. One phone charge, about 19 Wh, is about 58 of those, or about 7 at OpenAI’s average.",
-      "world": "One question is tiny, and even all of ChatGPT’s are a small part of the whole. In July 2025 it handled 18 billion messages a week. At OpenAI’s average of 2.9 Wh, that would be about 2.7 TWh a year, by Hum’s sums. All the world’s data centres, for everything they do, used about 485 TWh in 2025.",
+      "world": "One question is tiny, and even all of ChatGPT’s are a small part of the whole. In July 2025 it handled 18 billion messages a week. At OpenAI’s average of 2.9 Wh, that would come to about 2.7 TWh a year, by Hum’s sums. All the world’s data centres, for everything they do, used about 485 TWh in 2025.",
       "you": true,
       "share": "One typical ChatGPT question uses about 2% of a phone charge (0.33 Wh, OpenAI’s median). All the world’s data centres, which do much more than AI, used about 485 TWh in 2025.",
       "points": {
@@ -536,7 +537,7 @@
       "heard": "“Asking ChatGPT uses 10 times the energy of a Google search.”",
       "heardFrom": "repeated widely since 2023",
       "stamp": "PARTLY",
-      "result": "Not for a typical question. For the average one, about right",
+      "result": "Not for a typical question. Only OpenAI’s average, coding included, comes close",
       "reveal": "A typical ChatGPT question is about level with Google’s 2009 figure for a search. OpenAI’s average, pulled up by long, hard jobs, is about 10 times it.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
@@ -628,7 +629,7 @@
       "heardFrom": "social media",
       "stamp": "NO",
       "result": "No, for ordinary chatting",
-      "reveal": "One passenger’s 1,000 km domestic flight is roughly a million typical questions.",
+      "reveal": "One passenger’s 1,000 km domestic flight is about 1.6 million typical questions.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "share": "One passenger’s 1,000 km domestic flight is about 0.8 to 1.6 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid)."
@@ -977,7 +978,7 @@
       "reveal": "Altman’s “tens of millions of dollars” came with no calculation. A stand-alone thank-you is one more short message. A typical message uses 0.33 Wh, by OpenAI’s figure.",
       "world": "ChatGPT handled 18 billion messages a week by July 2025: about 2.7 TWh a year at OpenAI’s average of 2.9 Wh, by Hum’s sums. All the world’s data centres used about 485 TWh in 2025.",
       "you": true,
-      "share": "Saying “thank you” to ChatGPT costs about as much as any short message: around 0.33 Wh, or 15 seconds of TV, by OpenAI’s figure. Sam Altman’s “tens of millions of dollars” was a joke, not a calculation."
+      "share": "Saying “thank you” to ChatGPT is one more short message. A typical one uses 0.33 Wh, or 15 seconds of TV, by OpenAI’s figure. Sam Altman’s “tens of millions of dollars” was a joke, not a calculation."
     },
     {
       "slug": "renewable-claims",

@@ -61,7 +61,7 @@ A plainer second choice: "Show HN: Hum – Sourced answers to claims about AI's 
 > A few results that surprised me:
 >
 > - "A bottle of water per ChatGPT email" was one 2024 estimate, for GPT-4. The researcher behind it now says not to use it for today's ChatGPT, and estimates 40 to 75 questions to a bottle. https://humearth.org/q/bottle-of-water
-> - OpenAI's December report puts a typical (median) question at 0.33 Wh, about 2% of a phone charge, but its average at 2.9 Wh, about 9 times more, because heavy users give it long jobs. Both are on the page. Even so, all of ChatGPT comes to under 1% of the 485 TWh the world's data centres used in 2025 (IEA), by Hum's sums.
+> - OpenAI's December report puts a typical (median) question at 0.33 Wh, about 2% of a phone charge, but its average at 2.9 Wh, about 9 times more, because heavy users give it long jobs. Both are on the page. Even so, all of ChatGPT would come to under 1% of the 485 TWh the world's data centres used in 2025 (IEA), by Hum's sums.
 > - Ireland's data centres used about 23% of the country's metered electricity in 2025, up from 5% in 2015, by its statistics office.
 >
 > If your browser is set to the UK, Ireland, Germany, France, Spain, India, Canada or Brazil, comparisons use a typical home in your country, from that country's own statistics.

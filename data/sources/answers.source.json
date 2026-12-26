@@ -4,6 +4,16 @@
   "corrections": [
     {
       "date": "2026-12-26",
+      "slug": "georgia-bills",
+      "text": "The page said Georgia Power agreed that data centres’ payments “will push a typical home bill down”. What it agreed is at least $15.00 a month of “downward pressure”, with no starting point named, so it is not a promise that bills will fall. The page now says that."
+    },
+    {
+      "date": "2026-12-26",
+      "slug": "heat-reuse",
+      "text": "The page said a data centre in Odense, Denmark, heats more than 12,000 homes. The source says it “will provide” that much heat: it was a plan. The page now says so."
+    },
+    {
+      "date": "2026-12-26",
       "slug": "bottle-of-water",
       "text": "The verdict was “No”, and the page said the study behind the claim gave one bottle per 10 to 50 answers. That left out a 2024 estimate that did give a bottle for each email, for GPT-4. Hum knew of it but hadn’t found a page it could read. The verdict is now “Partly”, the 2024 estimate comes first, and so does what the researcher behind it says today."
     },
@@ -15,7 +25,7 @@
     {
       "date": "2026-12-26",
       "slug": "one-question",
-      "text": "The short version to share, a line on the front page and the end of Three guesses suggested that people’s questions add up to what all data centres use. They don’t: by Hum’s own sums, all of ChatGPT’s questions come to under 1% of it. The lines now say so."
+      "text": "The short version to share, a line on the front page and the end of Three guesses suggested that people’s questions add up to what all data centres use. They don’t: by Hum’s own sums, all of ChatGPT’s questions would come to under 1% of it. The lines now say so."
     },
     {
       "date": "2026-12-26",
@@ -268,6 +278,14 @@
     }
   ],
   "sources": {
+    "oai_p90": {
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "quote": "The 90th-percentile energy use for a query is 2.7 Wh, of which 2.5 Wh is IT energy.",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-26",
+      "kind": "company_claim",
+      "checked": "page"
+    },
     "bo_auction": {
       "publisher": "Data Center Knowledge (24 December 2026), on PJM’s latest capacity auction",
       "quote": "fell 16.3 gigawatts short of the capacity needed to meet its reliability requirement",
@@ -317,7 +335,7 @@
       "checked": "page"
     },
     "oai_water_med": {
-      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own estimate, US sites only, July 2026)",
       "quote": "the median indirect water use for a query is 0.91 mL, about one-fifth of a teaspoon",
       "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
       "retrieved": "2026-12-26",
@@ -341,7 +359,7 @@
       "checked": "page"
     },
     "oai_train": {
-      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own estimate for one model’s main training run, spread over its ChatGPT, Codex and API questions to 7 October 2026)",
       "quote": "For this pretraining run, we estimate that as of October 7th, 2026, the amortized per-query energy use is 2.43 Wh.",
       "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
       "retrieved": "2026-12-26",
@@ -5949,10 +5967,10 @@
         "right": 0
       },
       "result": "About 2% of a phone charge, for a typical question",
-      "plain": "About 2% of a phone charge for a typical question. The average is about 9 times higher, because a small number of long, hard jobs use far more.",
+      "plain": "About 2% of a phone charge for a typical question. The average is about 9 times as much, because a small number of long, hard jobs use far more.",
       "reveal": "A typical question uses 0.33 Wh, by OpenAI’s own measurements. One phone charge, about 19 Wh, is about 58 of those, or about 7 at OpenAI’s average.",
-      "answer": "About 2% of a phone charge for a typical question. In December 2026 OpenAI published its own measurements of ChatGPT and Codex, its coding tool: the median question used 0.33 Wh, so half used less and half used more. The average is much higher, 2.9 Wh, because heavy users give it long, hard jobs. Google’s median for Gemini is 0.24 Wh. MIT Technology Review estimated 1.86 Wh for one large open model. These count different things, so they can’t be ranked. Pasting in a long document can use about 8 to 120 times more than a typical question (Epoch AI). Thinking modes used about 30 times more on average (Hugging Face, open models).",
-      "world": "One question is tiny, and even all of ChatGPT’s are a small part of the whole. In July 2025 it handled 18 billion messages a week. At OpenAI’s average of 2.9 Wh, that would be about 2.7 TWh a year, by Hum’s sums. All the world’s data centres, for everything they do, used about 485 TWh in 2025.",
+      "answer": "About 2% of a phone charge for a typical question. In December 2026 OpenAI published its own measurements of ChatGPT and Codex, its coding tool: the median question used 0.33 Wh, so half used less and half used more. Nine in ten used 2.7 Wh or less. The average is higher still, 2.9 Wh, because a few heavy users give it long, hard jobs. Google’s median for Gemini is 0.24 Wh. MIT Technology Review estimated 1.86 Wh for one large open model. These count different things, so they can’t be ranked. Pasting in a long document can use about 8 to 120 times more than a typical question (Epoch AI). Thinking modes used about 30 times more on average (Hugging Face, open models).",
+      "world": "One question is tiny, and even all of ChatGPT’s are a small part of the whole. In July 2025 it handled 18 billion messages a week. At OpenAI’s average of 2.9 Wh, that would come to about 2.7 TWh a year, by Hum’s sums. All the world’s data centres, for everything they do, used about 485 TWh in 2025.",
       "you": true,
       "points": {
         "title": "Published figures, measured different ways (not comparable)",
@@ -5986,7 +6004,7 @@
       },
       "rung": "question",
       "dontknow": [
-        "OpenAI measured its own service. An outside reviewer read the method but not the data, and it covers just over 27% of the computing OpenAI uses for answers.",
+        "OpenAI measured its own service. An outside reviewer read the method but not the data. It covers just over 27% of the computing OpenAI uses for answers, and leaves out other companies’ apps that run on its models.",
         "No company publishes a figure for each of its newest models, or for long, document-heavy chats."
       ],
       "next": {
@@ -5996,6 +6014,7 @@
       },
       "share": "One typical ChatGPT question uses about 2% of a phone charge (0.33 Wh, OpenAI’s median). All the world’s data centres, which do much more than AI, used about 485 TWh in 2025.",
       "cites": [
+        "oai_p90",
         "oai_use",
         "oai_mean",
         "oai_skew",
@@ -6033,10 +6052,10 @@
       "heard": "“Asking ChatGPT uses 10 times the energy of a Google search.”",
       "heardFrom": "repeated widely since 2023",
       "stamp": "PARTLY",
-      "result": "Not for a typical question. For the average one, about right",
+      "result": "Not for a typical question. Only OpenAI’s average, coding included, comes close",
       "plain": "Partly. A typical question uses about as much as a Google search did in 2009. OpenAI’s average, pulled up by long, hard jobs, is about 10 times that. Google has published no newer search figure.",
       "reveal": "A typical ChatGPT question is about level with Google’s 2009 figure for a search. OpenAI’s average, pulled up by long, hard jobs, is about 10 times it.",
-      "answer": "It depends which question you mean. The 10 times came from the IEA’s 2024 report: 2.9 Wh for a ChatGPT request against 0.3 Wh for a Google search. The ChatGPT number goes back to an estimate of around 3 Wh by de Vries (2023). The search number is Google’s own, from 2009. In December 2026 OpenAI published its own measurements. A typical question, the median, uses 0.33 Wh: about level with that old search figure. But the average is 2.9 Wh, because heavy users give it long, hard jobs. So the claim is wrong for a quick question, and about right for the average one. Nobody has published what a search uses now.",
+      "answer": "It depends which question you mean. The 10 times came from the IEA’s 2024 report: 2.9 Wh for a ChatGPT request against 0.3 Wh for a Google search. The ChatGPT number goes back to an estimate of around 3 Wh by de Vries (2023). The search number is Google’s own, from 2009. In December 2026 OpenAI published its own measurements. A typical question, the median, uses 0.33 Wh: about level with that old search figure. The average is 2.9 Wh, but it also counts OpenAI’s coding tool, and a few long, hard jobs pull it up: nine in ten questions use 2.7 Wh or less. So the claim is wrong for a typical question. Only the average comes close to it. Nobody has published what a search uses now.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "points": {
@@ -6088,6 +6107,7 @@
       },
       "share": "“ChatGPT uses 10× a Google search”: not for a typical question, which is about level with Google’s 2009 search figure (0.33 Wh, OpenAI’s median). OpenAI’s average, 2.9 Wh, is about 10 times that.",
       "cites": [
+        "oai_p90",
         "oai_use",
         "oai_mean",
         "oai_skew",
@@ -6133,7 +6153,7 @@
         "claim": 500,
         "claimWhat": "what the claim says: a whole bottle"
       },
-      "why": "It repeats one estimate for a 2024 model as if it were true of ChatGPT today. The researcher who made it says it shouldn’t be used that way.",
+      "why": "It repeats one 2024 estimate, for GPT-4, as if it were true of ChatGPT today. The researcher who made it says it shouldn’t be used that way.",
       "dontknow": [
         "Nobody outside the companies has measured it. The 7 to 12 ml is a researcher’s estimate from OpenAI’s own averages.",
         "OpenAI’s figure for water at power plants covers its US sites only.",
@@ -6217,7 +6237,7 @@
       "stamp": "NO",
       "result": "No, for ordinary chatting",
       "plain": "No, for ordinary chatting. One passenger’s share of a 1,000 km flight warms the climate about as much as 1.6 million typical AI questions. AI videos and long, hard jobs use far more.",
-      "reveal": "One passenger’s 1,000 km domestic flight is roughly a million typical questions.",
+      "reveal": "One passenger’s 1,000 km domestic flight is about 1.6 million typical questions.",
       "answer": "No, for ordinary chatting. A 1,000 km domestic flight emits about 246 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.16 g of CO₂. So the flight equals about 1.6 million questions, or about 0.8 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.6 g a question, it’s about 80,000. AI videos and long, hard jobs use far more each.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
@@ -6406,9 +6426,9 @@
         "what-if estimates"
       ],
       "result": "It depends where you live. In the eastern US, the grid’s monitor says they raised some prices",
-      "plain": "Partly. In the eastern US, estimates say data centres add about $9 to $11 a month to a home’s bill. For most places, nobody has published a figure.",
+      "plain": "Partly. In part of the eastern US, estimates say data centres add about $9 to $11 a month to a home’s bill. For most places, nobody has published a figure.",
       "reveal": "In the PJM grid of the eastern US, the independent market monitor calls data-centre load growth the primary reason capacity prices jumped.",
-      "answer": "It depends on where you live. The clearest evidence is from PJM, the grid for part of the eastern US. PJM holds auctions that pay power plants to be ready when demand is highest. Prices in those auctions jumped, and the grid’s independent monitor says the growth of data centres is the main reason. It estimates that data centres, existing and planned, added $7.3 billion to the 2026/2027 auction. In the first nine months of 2026, it says, they made up about 9% of the wholesale cost of power, the price paid before electricity is sold on to homes. For a home using the US average of 899 kWh a month, that is about $9 a month, if the cost passes straight through. In all, it says, data centres have added $29.4 billion to the cost of these auctions so far. These are “what if” estimates, not measured bills. How much reaches your bill depends on your state and your electricity company.",
+      "answer": "It depends on where you live. The clearest evidence is from PJM, the grid for part of the eastern US. PJM holds auctions that pay power plants to be ready when demand is highest. Prices in those auctions jumped, and the grid’s independent monitor says the growth of data centres is the main reason. It estimates that data centres, existing and planned, added $7.3 billion to the 2026/2027 auction. In the first nine months of 2026, it says, they made up about 9% of the wholesale cost of power, the price paid before electricity is sold on to homes. For a home using the US average of 899 kWh a month, that is about $9 a month, if the cost passes straight through. In all, it said before December’s auction, data centres had added $29.4 billion to the cost of these auctions, some of it for years still to come. These are “what if” estimates, not measured bills. How much reaches your bill depends on your state and your electricity company.",
       "world": "Across US states from 2019 to 2025, Berkeley Lab found those with the highest demand growth generally saw average prices fall after inflation, and says data-centre load doesn’t appear to change that. In PJM, the market monitor’s estimates point to data centres pushing capacity costs up.",
       "you": false,
       "why": "True in some regions, stated as if it were true everywhere.",
@@ -7037,7 +7057,7 @@
         "company figures"
       ],
       "result": "A little. The “tens of millions” was a joke",
-      "plain": "Partly. A “thank you” uses about as much as any short message: roughly 15 seconds of TV. The “tens of millions of dollars” was an offhand joke, not a sum anyone worked out.",
+      "plain": "Partly. A “thank you” is one more short message. A typical one uses about as much as 15 seconds of TV. The “tens of millions of dollars” was an offhand joke, not a sum anyone worked out.",
       "reveal": "Altman’s “tens of millions of dollars” came with no calculation. A stand-alone thank-you is one more short message. A typical message uses 0.33 Wh, by OpenAI’s figure.",
       "answer": "Partly. Every message uses some electricity, but Sam Altman’s “tens of millions of dollars well spent” was an offhand reply on X, not a measurement: TechCrunch judged that it probably wasn’t a precise calculation. Adding “please” to a question is a word or two more for the model to read, which barely changes it. A separate “thank you” is one more short message. OpenAI says a typical question uses 0.33 Wh, which it compares to about 15 seconds of TV, and Epoch AI’s estimates shrink with shorter answers.",
       "world": "ChatGPT handled 18 billion messages a week by July 2025: about 2.7 TWh a year at OpenAI’s average of 2.9 Wh, by Hum’s sums. All the world’s data centres used about 485 TWh in 2025.",
@@ -7054,7 +7074,7 @@
         "bigger": "world-share",
         "closer": "should-i-stop"
       },
-      "share": "Saying “thank you” to ChatGPT costs about as much as any short message: around 0.33 Wh, or 15 seconds of TV, by OpenAI’s figure. Sam Altman’s “tens of millions of dollars” was a joke, not a calculation.",
+      "share": "Saying “thank you” to ChatGPT is one more short message. A typical one uses 0.33 Wh, or 15 seconds of TV, by OpenAI’s figure. Sam Altman’s “tens of millions of dollars” was a joke, not a calculation.",
       "cites": [
         "oai_tv",
         "oai_mean",
@@ -7215,12 +7235,12 @@
       "result": "Probably using it, but little is published",
       "plain": "Probably people using it, but little is published. At Google, before chatbots took off, about three fifths of the energy for AI went on use and two fifths on training.",
       "reveal": "At Google, about three fifths of machine-learning energy went on use and two fifths on training, in the three years before 2022.",
-      "answer": "Probably using it, but the evidence is thin. Training a model is one big job. Using it repeats with every question. Google published a split: in each of the three years before 2022, about three fifths of its machine-learning energy went on use and two fifths on training. OpenAI’s newest figures are closer. For one recent model, the main training run comes to 2.43 Wh for each question answered so far, against an average of 2.9 Wh to answer one, and the training share falls with every new question. Meta put only about one-third of its machine-learning carbon on use, but it counted data and storage too. Researchers also tested open models. Most had to give hundreds of millions to tens of billions of answers before using them took more energy than training them.",
+      "answer": "Probably using it, but the evidence is thin. Training a model is one big job. Using it repeats with every question. Google published a split: in each of the three years before 2022, about three fifths of its machine-learning energy went on use and two fifths on training. OpenAI has published a clue, not a split. For one recent model, the main training run came to 2.43 Wh for each question answered by early October 2026, and that falls with every new question. Its average question, across its models, uses 2.9 Wh. The two are counted differently, so they can’t be compared exactly. Meta put only about one-third of its machine-learning carbon on use, but it counted data and storage too. Researchers also tested open models. Most had to give hundreds of millions to tens of billions of answers before using them took more energy than training them.",
       "world": "Use adds up fast: ChatGPT alone got about 2.6 billion messages a day by July 2025, by Hum’s sums from OpenAI’s count. All the world’s data centres together used about 485 TWh in 2025.",
       "you": false,
       "why": "Training is paid once per model, though each new model is trained again. Use keeps going for as long as people keep asking.",
       "dontknow": [
-        "Only a few companies have published a split. Google’s is from before 2022, and OpenAI’s covers one model’s main training run.",
+        "Few companies have published a split, and Google’s is from before 2022. OpenAI’s training figure covers one model’s main training run, not the later tuning.",
         "Google and Anthropic don’t publish how much energy training their newest models took. OpenAI gives it only per question, for a model it doesn’t name.",
         "Splits are counted different ways, so they can’t be compared exactly."
       ],
@@ -8437,7 +8457,7 @@
       "you": true,
       "dontknow": [
         "Microsoft, Google and OpenAI publish no figure per seat or per employee. Microsoft’s emissions dashboard for Microsoft 365 says Copilot isn’t currently included.",
-        "The per-question figures are company figures. OpenAI measured its own service, and Microsoft’s comes from a model, not a meter.",
+        "The per-question figures are company figures. OpenAI measured its own service, not companies that build on its models, and Microsoft’s comes from a model, not a meter.",
         "20 questions a day is Hum’s assumption. Your company’s real count could be far lower or higher.",
         "Coding agents, pictures and video use far more per task. OpenAI’s average includes its coding tool, but it gives no separate figure for it.",
         "The sum uses the world-average grid. Which data centres answer your company’s questions isn’t published.",

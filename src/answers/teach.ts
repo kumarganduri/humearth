@@ -48,7 +48,7 @@ export function teachBody(src: AnswersSource, o: { claims: string[]; repo: strin
 <ul class="rows no-print">${claims.map(answerRow).join('')}</ul>
 
 <h2>3. Work out a year <span class="mins">${m.year} minutes</span></h2>
-<p>Open <a href="/your-ai-year">Your year of AI</a>. It starts with an average ChatGPT user, about ${perDay} questions a day. Students set the sliders to their own week and write down the lowest, middle and highest figure for electricity.</p>
+<p>Open <a href="/your-ai-year">Your year of AI</a>. It starts with about ${perDay} typical ChatGPT questions a day. Students set the sliders to their own week and write down the lowest, middle and highest figure for electricity.</p>
 <ol class="plain">
 <li>Why is the highest figure so much bigger than the lowest? The page says, under “How Hum adds it up”.</li>
 <li>What does the calculator leave out?</li>
