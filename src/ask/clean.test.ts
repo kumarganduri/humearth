@@ -33,6 +33,15 @@ describe('a question search couldn’t answer, made safe to keep', () => {
     expect(cleanAsk('call ٠٥٥٥ ٠١٠ ٢٣٤٥ now')).toBe('call now');
     expect(cleanAsk('call ۰۵۵۵۰۱۰۲۳۴۵ now')).toBe('call now');
   });
+  it('takes out long numbers joined by commas or underscores, but not ordinary big numbers', () => {
+    expect(cleanAsk('card 4111,1111,1111,1111 please')).toBe('card please');
+    expect(cleanAsk('id 555_010_2345 please')).toBe('id please');
+    for (const q of ['is it 1,000,000,000 kWh', 'about 1,00,00,000 rupees', 'from 12,500 to 100,000 homes']) expect(cleanAsk(q)).toBe(q);
+  });
+  it('keeps a sentence whose full stop has no space after it', () => {
+    expect(cleanAsk('AI uses energy.In 2030 how much')).toBe('AI uses energy.In 2030 how much');
+    expect(cleanAsk('see shop.in please')).toBe('see please');
+  });
   it('leaves ordinary questions alone', () => {
     for (const q of [
       'Is 1.5% right?',

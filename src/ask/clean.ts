@@ -27,6 +27,7 @@ const KNOWN_ENDING = /^(?:com|org|net|io|ai|co|uk|de|fr|in|gov|edu|xyz|app|dev|i
 function isHost(name: string, next: string): boolean {
   const labels = name.split('.').filter(Boolean);
   const ending = labels[labels.length - 1] ?? '';
+  if (ending === 'In') return false; // "energy.In 2030": a missing space, not India's web ending
   return labels.length > 1 && (KNOWN_ENDING.test(ending) || (next === '/' && /^[a-z]{2,24}$/.test(ending)));
 }
 
@@ -48,6 +49,9 @@ function isYears(run: string): boolean {
   return /^\D*(?:19|20)\d\d ?[/-] ?(?:19|20)\d\d\D*$/.test(ascii);
 }
 
+/** "1,000,000,000" or India's "1,00,00,000". Card and phone numbers joined by commas don't group like that. */
+const isGrouped = (run: string) => /^(?:\p{Nd}{1,3}(?:,\p{Nd}{3})+|\p{Nd}{1,2}(?:,\p{Nd}{2})*,\p{Nd}{3})$/u.test(run);
+
 export function cleanAsk(raw: unknown): string {
   if (typeof raw !== 'string') return '';
   const text = cut(cut(raw, RAW_MAX).normalize('NFKC'), RAW_MAX) // one character can become 18 here, so cut again
@@ -58,6 +62,7 @@ export function cleanAsk(raw: unknown): string {
     .filter(Boolean)
     .join(' ')
     .replace(/[\p{Nd} ()+./-]+/gu, (run) => ((run.match(/\p{Nd}/gu) ?? []).length >= 7 && !isYears(run) ? ' ' : run))
+    .replace(/\p{Nd}+(?:[,_]\p{Nd}+)+/gu, (run) => ((run.match(/\p{Nd}/gu) ?? []).length >= 7 && !isGrouped(run) ? ' ' : run))
     .replace(/ +/g, ' ')
     .trim();
   return s.length >= 3 ? cut(s, ASK_MAX).trimEnd() : '';
