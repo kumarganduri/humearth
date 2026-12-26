@@ -1,0 +1,36 @@
+/* /planned: the converter's box and card (year.css), then a sheet that prints as black text on white paper. */
+.planned h2 { margin-top: var(--space-lg); margin-bottom: 0; scroll-margin-top: 24px; }
+.planned .src { margin-top: 10px; }
+.planned .pl-places h3 { margin: 0; }
+.pl-ask { margin: 0; padding-left: 28px; display: flex; flex-direction: column; gap: 10px; font-size: 1.125rem; line-height: 1.45; }
+.pl-ask li::marker { font: 600 1rem/1 var(--num); color: var(--color-text-muted); }
+.pl-take { display: flex; flex-direction: column; gap: var(--space-md); }
+.pl-story { border-left: 3px solid var(--color-data-centres); padding: 4px 0 4px 14px; }
+.pl-url { overflow-wrap: anywhere; }
+.pl-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pl-do .share { margin: 0; }
+.pl-paper { display: none; }
+
+/* On paper: two pages. The quotable text only repeats the card, so its place goes to the address of this sheet. */
+@page { margin: 14mm 18mm; }
+@media print {
+  :root { color-scheme: light; font-size: 10pt; }
+  body, .planned, .planned *, .planned li::marker { background: none !important; color: #000 !important; border-color: #999 !important; }
+  body { line-height: 1.45; }
+  .v4 { max-width: none; padding: 0; }
+  .planned { gap: 7pt; }
+  .planned .cv-in, .planned .presets, .pl-take { display: none !important; }
+  .planned h1 { font-size: 24pt; }
+  .planned h2 { font-size: 16pt; margin-top: 7pt; break-after: avoid; }
+  .planned .y-card { padding: 8pt 10pt; gap: 6pt; }
+  .planned .y-line { padding-top: 6pt; }
+  .planned .gloss > div { padding: 6pt 0; }
+  .planned .gloss dt a { padding: 0; }
+  .planned a { text-decoration: none; }
+  .planned .gloss a[href^="/q/"]::after { content: " humearth.org" attr(href); font: 400 8pt/1 var(--num); display: inline-block; margin-left: 6pt; }
+  .planned .jump { gap: 0 12pt; font-size: inherit; }
+  .planned .jump a { min-height: 0; }
+  .pl-ask { gap: 5pt; }
+  .planned .gloss > div, .planned li, .y-card, .pl-places { break-inside: avoid; }
+  .pl-paper { display: block; border-top: 1px solid; padding-top: 7pt; margin-top: 7pt !important; }
+}

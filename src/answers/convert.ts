@@ -57,6 +57,9 @@ export function energyText(wh: number): string {
 
 export const amountText = (a: Amount) => `${a.n.toLocaleString('en-US', { maximumFractionDigits: 6 })} ${a.u}`;
 
+/** "A 300 MW site" but "An 800 MW site": 8, 11 and 18 start with a vowel sound. */
+export const an = (a: Amount) => (/^(8|1[18](?!\d))/.test(amountText(a)) ? 'An' : 'A');
+
 /** A count this big means nothing to anyone ("26 trillion questions"), so that line is left out. */
 const TOO_MANY = 1e9;
 
@@ -110,7 +113,7 @@ export function lines(wh: number, rungs: Rung[], home?: LocalHome | null): Line[
 /** The sentence above the comparisons. For a size it carries the assumption. */
 export function lead(a: Amount): string {
   const wh = toWh(a);
-  if (isPower(a.u)) return `A ${amountText(a)} site drawing full power every hour of a year would use ${energyText(wh)}. That is about:`;
+  if (isPower(a.u)) return `${an(a)} ${amountText(a)} site drawing full power every hour of a year would use ${energyText(wh)}. That is about:`;
   return `${amountText(a)} of electricity${energyText(wh) === amountText(a) ? '' : ` (${energyText(wh)})`} is about:`;
 }
 
@@ -128,7 +131,7 @@ export const POWER_NOTE = 'A ceiling, not an estimate: MW and GW say how much po
 export function shareText(a: Amount, rungs: Rung[]): string {
   const wh = toWh(a);
   const pick = lines(wh, rungs).find((l) => l.key === 'home') ?? lines(wh, rungs)[0];
-  const head = isPower(a.u) ? `A ${amountText(a)} data centre at full power all year would use ${energyText(wh)}` : `${amountText(a)} of electricity`;
+  const head = isPower(a.u) ? `${an(a)} ${amountText(a)} data centre at full power all year would use ${energyText(wh)}` : `${amountText(a)} of electricity`;
   return `${head}${pick ? `: about ${pick.big} ${pick.rest}` : ''}, by Hum’s sums. Try your own number:`;
 }
 

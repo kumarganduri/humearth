@@ -15,6 +15,7 @@ import { checkedClaims, VERDICT_ORDER } from './extra';
 import { wrap } from './og';
 import { QUIZ_SIZE } from './pure';
 import { CLAIM_CHOICES, topicSlug } from './render';
+import { START_SIZE } from './planned';
 import type { AnswersSource, Category, Stamp } from './types';
 
 const C = { night: '#0B0D12', surface: '#161A23', text: '#F2EBDD', muted: '#9BA1AD', ai: '#FFF1C9', dc: '#FFA630', rule: '#2A3038' };
@@ -24,7 +25,7 @@ const VERDICT_COLOUR: Record<Stamp, string> = { NO: '#FF6B5B', PARTLY: '#FFA630'
 /** The claim on the quiz's card. Its verdict is not shown. */
 export const QUIZ_CARD_CLAIM = 'bottle-of-water';
 
-export const CARD_PAGES = ['guess', 'read', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
+export const CARD_PAGES = ['guess', 'read', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'planned', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
 export type CardPage = (typeof CARD_PAGES)[number];
 
 const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${esc(s)}</text>`;
@@ -42,6 +43,10 @@ function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>,
     case 'topics': return { headline: ["AI’s electricity, water", 'and CO2: straight answers.'], figure: `${n} reviewed answers`, caption: 'By topic, every number sourced' };
     case 'new': return { headline: ["What’s new on Hum."], figure: `${n} answers so far`, caption: 'Newest first, with a feed to follow' };
     case 'near-a-data-centre': return { headline: ['A data centre is', 'planned near you?'], figure: 'Noise, water, bills, jobs', caption: 'What is known, what is not, and every source' };
+    case 'planned': {
+      const home = lines(toWh(START_SIZE), src.ladder).find((l) => l.key === 'home')!;
+      return { headline: ['How big is the data', 'centre planned near you?'], figure: `${amountText(START_SIZE)}: ${home.big} ${home.rest}`, caption: 'At full power all year, a ceiling. What is known, and what to ask' };
+    }
     case 'for-teachers': return { headline: ['Teach a class to check', 'a claim at its source.'], figure: 'One lesson, free to print', caption: "Using what people say about AI’s electricity, water and CO2" };
     case 'press': return { headline: ['For journalists:', 'the numbers and sources.'], figure: `${checkedClaims(src).length} checked claims`, caption: "On AI’s electricity, water and CO2, and how to quote Hum" };
     case 'open-data': return { headline: ["Use Hum’s data.", 'It is free.'], figure: `${n} answers, ${sums} sums`, caption: 'And every quote behind them, with its link and check date' };
