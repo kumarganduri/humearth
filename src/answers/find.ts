@@ -1,0 +1,119 @@
+// The front door's lookup, start to finish (no DOM): what someone typed -> the rows to show and the line above them.
+//
+//   "300 MW", "5 TWh"  -> the converter first, with that number filled in, then what matches the other words
+//   words              -> matches -> (nothing? typing slips put right) -> (still nothing? the closest Hum has)
+//   the visitor's country, from the browser's languages, puts its own answer above the same kind for elsewhere
+
+import { amountText, CONVERT_PATH, convertHash, readAmount, toWh, UNITS, type Amount, type Unit } from './convert';
+import { closest, matches, withoutSlips } from './pure';
+import type { Findable } from './types';
+
+/** Rows shown before "Show all". */
+export const FOUND_SHOWN = 5;
+
+/* ---------- a number with a unit ---------- */
+
+const TIMES: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
+// The digits are capped, and must not start in the middle of a longer number.
+const AMOUNT = /(^|[^\d.,a-z])(\d{1,3}(?:,\d{3})+(?:\.\d{1,6})?|\d{1,12}(?:[.,]\d{1,6})?)\s*-?(?:(thousand|million|billion|trillion)\s+)?((?:kilo|mega|giga|tera)?watt[ -]?h(?:ou)?rs?|(?:kilo|mega|giga)watts?|[kmgt]?wh|[kmg]w)(?![a-z\d])/i;
+const LETTER: Record<string, string> = { kilo: 'k', mega: 'M', giga: 'G', tera: 'T', k: 'k', m: 'M', g: 'G', t: 'T' };
+
+function unitTyped(w: string): Unit | null {
+  const m = /^(kilo|mega|giga|tera|[kmgt])?w(?:att)?s?([ -]?h(?:(?:ou)?rs?)?)?$/i.exec(w);
+  const u = m && `${LETTER[(m[1] ?? '').toLowerCase()] ?? ''}W${m[2] ? 'h' : ''}`;
+  return u && UNITS.includes(u as Unit) ? (u as Unit) : null;
+}
+
+/** The first amount of electricity or power in a search, however it is typed ("300mw", "1.2 GW", "3 million kWh"), and the words left without its number. */
+export function amountIn(q: string): { amount: Amount; said: string; unit: Unit; rest: string } | null {
+  const m = AMOUNT.exec(q);
+  const u = m && unitTyped(m[4]!);
+  if (!m || !u) return null;
+  const digits = /^\d{1,3}(?:,\d{3})+/.test(m[2]!) ? m[2]!.replace(/,/g, '') : m[2]!.replace(',', '.'); // "1,200" is twelve hundred, "1,2" is one and a fifth
+  let n = Number(digits) * (m[3] ? TIMES[m[3].toLowerCase()]! : 1), unit = u;
+  // The converter's box stops at a million: a bigger number moves up to the next unit.
+  const same = UNITS.filter((x) => x.endsWith('h') === u.endsWith('h'));
+  while (n > 1e6 && unit !== same.at(-1)) { n /= 1000; unit = same[same.indexOf(unit) + 1]!; }
+  if (n > 1e6) return null;
+  const amount = readAmount(Number(n.toPrecision(12)), unit);
+  if (!amount) return null;
+  const typed = amountText({ n: Number(digits), u });
+  return { amount, said: m[3] ? typed.replace(/ (?=\S+$)/, ` ${m[3].toLowerCase()} `) : typed, unit: u, rest: `${q.slice(0, m.index)}${m[1]} ${u} ${q.slice(m.index + m[0].length)}`.replace(/\s+/g, ' ').trim() };
+}
+
+/** The converter, with the number filled in. A small amount says "everyday things": it is hours of one home, not homes. */
+export function amountRow(f: { amount: Amount; said: string }): Findable {
+  return {
+    href: `${CONVERT_PATH}${convertHash(f.amount)}`,
+    q: `${f.said}: what that means in ${toWh(f.amount) >= 1e7 ? 'homes' : 'everyday things'}`,
+    sub: 'Hum’s converter, with your number filled in',
+  };
+}
+
+/* ---------- the visitor's own country ---------- */
+
+/** Answers about one place, by the region in a browser's language ("en-GB"). The two bill answers rest on US figures. */
+const ABOUT: Record<string, string[]> = {
+  GB: ['uk', 'uk-bills'], IE: ['ireland', 'ireland-bills'], IN: ['india'], SG: ['singapore'], DE: ['germany'], ES: ['spain'], CA: ['canada'], AU: ['australia'], BR: ['brazil'], MX: ['queretaro'], AE: ['uae'], NG: ['africa'],
+  US: ['bills', 'bill-dollars', 'us-share', 'virginia', 'loudoun', 'texas', 'oregon', 'georgia-bills', 'phoenix-water'],
+};
+/** Someone who names a place wants that place, not their own. */
+const NAMED = /\b(?:u\.?k\.?|britain|england|scotland|wales|ireland|dublin|india|singapore|germany|spain|canada|ontario|quebec|alberta|australia|brazil|mexico|quer[eé]taro|uae|dubai|emirates|nigeria|kenya|africa|loudoun|ashburn|virginia|texas|ercot|oregon|georgia|atlanta|arizona|phoenix|ohio|maryland|pennsylvania|illinois|new jersey|california|louisiana|usa|america|united states|france|japan|china|europe)\b/i;
+const NAMED_US = /\bU\.?S\.?(?![a-z])/; // not "us"
+
+/** Where the visitor is, when Hum has answers about it: the first of the browser's languages that names such a place. */
+export function placeOf(languages: readonly string[]): string | null {
+  for (const tag of languages) {
+    const region = /-([a-z]{2})(?:-|$)/i.exec(tag)?.[1]?.toUpperCase();
+    if (region && ABOUT[region]) return region;
+  }
+  return null;
+}
+
+/** The same results, with the visitor's own country's answer above the same kind of answer (the same topic) for elsewhere. */
+export function ownFirst<T extends Findable>(hits: T[], q: string, languages: readonly string[]): T[] {
+  const here = placeOf(languages);
+  if (!here || NAMED.test(q) || NAMED_US.test(q)) return hits;
+  const own = new Set(ABOUT[here]), elsewhere = new Set(Object.values(ABOUT).flat().filter((s) => !own.has(s)));
+  const out = [...hits];
+  for (const h of hits) {
+    if (!h.slug || !own.has(h.slug)) continue;
+    const at = out.indexOf(h), to = out.findIndex((x) => !!x.slug && elsewhere.has(x.slug) && x.cat === h.cat);
+    if (to >= 0 && to < at) { out.splice(at, 1); out.splice(to, 0, h); }
+  }
+  return out;
+}
+
+/* ---------- all of it ---------- */
+
+export interface Found<T> {
+  hits: (T | Findable)[];
+  /** What was searched instead, when a typing slip was put right. */
+  instead: string | null;
+  /** These are only the closest: nothing matched what was asked. */
+  near: boolean;
+}
+
+export function find<T extends Findable>(q: string, items: T[], languages: readonly string[] = []): Found<T> {
+  const size = amountIn(q);
+  if (size) {
+    // "300 MW Virginia": the place's own answer too, which the unit would otherwise drown out.
+    const place = NAMED.test(size.rest) ? matches(size.rest.replace(new RegExp(`\\b${size.unit}\\b`), ' '), items, 2) : [];
+    const more = [...new Set([...place, ...matches(size.rest, items, Infinity)])].filter((x) => x.href !== CONVERT_PATH);
+    return { hits: [amountRow(size), ...ownFirst(more, q, languages)], instead: null, near: false };
+  }
+  let hits = matches(q, items, Infinity);
+  const instead = hits.length ? null : withoutSlips(q, items);
+  if (instead) hits = matches(instead, items, Infinity);
+  const near = !hits.length;
+  if (near) hits = closest(q, items);
+  return { hits: ownFirst(hits, instead ?? q, languages), instead, near };
+}
+
+/** The line above the results. The count is of everything found, and it says so when only some are shown. */
+export function foundNote(q: string, f: Found<Findable>, shown: number): string {
+  if (f.near) return `Nothing exactly on “${q}”. The closest Hum has:`;
+  const n = f.hits.length, what = f.hits.every((h) => h.slug) ? 'answer' : 'result';
+  const count = shown < n ? `Showing ${shown} of ${n} ${what}s` : `${n} ${n === 1 ? what : `${what}s`}`;
+  return `${f.instead ? `Nothing for “${q}”. ` : ''}${count} for “${f.instead ?? q}”.`;
+}

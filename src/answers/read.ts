@@ -28,15 +28,45 @@ const POWERISH = /electric|energy|power|watt/i;
 const PCT = /\d(?:\.\d+)?\s?(?:%|percent|per cent)/i;
 const TECH = /\b(?:google|microsoft|meta|amazon|big tech|tech (?:giants?|companies|firms))\b/i;
 
+/* One use of AI, and a bottle's worth of water. "One bottle for every 20 to 50 questions" is what the study said, so it gets no note. */
+const BOTTLE = /\b(?:(?:bottles?|bottlefuls?|half[ -](?:an? )?lit(?:er|re)|500[ -]?(?:ml|millilit(?:er|re)s?)|16(?:\.9)?[ -]?(?:fl\.? ?)?(?:oz|ounces?)|glass(?:es)?|cups?|pints?)(?:[’']s?)?(?: worth)?(?: of)?(?: (?:clean|fresh|drinking|tap|cooling))? water|water bottles?[’']s? worth)\b/i;
+const ASKS = 'questions?|quer(?:y|ies)|prompts?|answers?|messages?|e-?mails?|repl(?:y|ies)|responses?|requests?|conversations?';
+const ONE_ASK = new RegExp(`\\b(?:every|each|per|one|single|an?)\\s+(?:[\\w’'-]+\\s+){0,3}(?:${ASKS})\\b`, 'i');
+const SWALLOWS = /drink|drank|guzzl|consum|\bus(?:e|es|ed|ing)\b|\bcosts?\b|\bneed|requir|\bwast|swallow|gulp|evaporat|equivalent|worth|\bwater,? (?:for|per|every|each|with)\b/i;
+const NOT_A_PERSON = /^(?!.*[$£€]\d)(?!.*\b(?:he|she|they|we|I|staff|volunteers?|visitors?|students?|guests?|residents?|workers?|speakers?|attendees)\s+(?:\w+\s+)?(?:drinks?|drank|sips?|sipped)\b)/i;
+const NOT_MANY_ASKS = new RegExp(`^(?!.*\\b(?:\\d{2,}|ten|dozens?|twenty|thirty|forty|fifty|hundreds?)(?: (?:to|or|and|of) \\w+)? (?:\\w+ ){0,2}(?:questions|queries|prompts|answers|messages|e-?mails|replies|responses|requests|conversations)\\b)`, 'i');
+
+/* "3% of the world's electricity": a share, not a rise, and not one that belongs to a country, a fuel or another trade. */
+const WORLD_SHARE = /\d\s?(?:%|percent|per cent) of (?:(?:all|total|the) ){0,3}(?:(?:global|worldwide|world(?:[’']s)?) (?:(?:total|entire|annual|overall) )?(?:electricity|energy|power)(?! (?:engineers|market|chips?|bills?|workers|compan|sector|industry))|(?:electricity|energy|power) (?:[a-z]+ ){0,2}(?:worldwide|globally|(?:in|around|across) the world))/i;
+const NOT_ANOTHERS_SHARE = /^(?:(?!.*(?:solar|\bwind\b|nuclear|\bcoal\b|\bgas\b|hydro|renewable|clean|carbon-free|generat|produc|\bits (?:global|worldwide)\b|china|india\b|europe|air[ -]condition|steel|cement|alumini|crypto|bitcoin|shipping|farming|industry))|.*(?:data[ -]?cent(?:er|re)s?|server farms?|\bA\.?I\b)(?: [a-z]+){0,6} \d[\d.]*\s?(?:%|percent|per cent) of)/i;
+
+/* Homes as a yardstick for what a site uses. What a solar farm makes, or homes that lost power, is something else. */
+const AS_HOMES = /(?:as much (?:electricity|power|energy)(?: [\w’'-]+){0,4} as|(?:the same (?:amount of )?|more )(?:electricity|power|energy) (?:as|than)|enough (?:electricity |power |energy )?(?:to (?:power|supply|run|light)|for)|equivalent (?:electricity|power|energy) (?:to|of)|(?:equal|equivalent) (?:to|of)(?: (?:the )?(?:electricity|power|energy|demand|needs|use|consumption) (?:use )?(?:of|for|used by))?)(?: (?!homes)[a-z’'-]+){0,4}(?: \d[\d,.]{0,12}(?: (?:thousand|million))?| (?:thousand|million)s? of| (?:a |half a )?million)(?: [\w.-]+){0,3} (?:homes|households|houses)\b/i;
+const NOT_A_SUPPLY = /^(?!.*(?:to be built|new homes|solar|\bwind\b|turbine|reactor|nuclear|\bdam\b|batter|generat|produc|power (?:plant|station)|gas plant|smelter|steel|factory|hospital|crypto|bitcoin|mining|outage|storm|\bsav(?:e|es|ed|ing)\b))/i;
+
+/* "Our bills will go up" in a data-centre story. Other kinds of bill, and the kind parliaments pass, get no note. */
+const WHOSE_BILLS = "(?:our|my|your|their|people[’']s|everyone[’']s|(?:residents|customers|families|households|neighbou?rs)[’']|monthly|household)(?: monthly| home| household)? bills?";
+const BILLS_UP = new RegExp(`\\b${WHOSE_BILLS}(?:,?\\s+(?!and\\b|but\\b)[\\w’',-]+){0,5}\\s+(?:go(?:es|ing)? up|went up|gone up|ris(?:e|es|en|ing)|rose|increas\\w*|soar\\w*|jump\\w*|doubl\\w*|climb\\w*|surg\\w*|spik\\w*|higher)\\b|\\b(?:rais\\w*|increas\\w*|push(?:es|ed|ing)? up|driv(?:e|es|ing) up|drove up|doubl\\w*|hik\\w*|higher)(?:\\s+(?!pay\\b|cover\\b|meet\\b|settle\\b)[a-z]+){0,2}\\s+${WHOSE_BILLS}\\b`, 'i');
+const NOT_OTHER_BILLS = /^(?!.*(?:\bwater\b|\btax|medical|hospital|doctor|health|grocer|food|restaurant|phone|insurance|\brent\b|legal|lawyer|senat|lawmaker|legislat|congress|parliament|sponsor|committee|\bveto|\bMPs?\b|\bvot(?:e|es|ed|ing)\b|(?:won[’']t|will not|not|never) (?:go up|rise|increase|raise|push)))/i;
+
+/* "The site uses no water." The sentence has to name the site: a recipe or a car wash can do without water too. */
+const NO_WATER = /\b(?:us(?:e|es|ing)|need(?:s|ing)?|consum(?:e|es|ing)|draws?|tak(?:e|es|ing)|requir(?:e|es|ing))\s+(?:(?:almost|virtually|practically|next to|essentially|absolutely)\s+)?(?:no|zero)\s+(?:(?:drinking|fresh|potable|tap|extra|additional|local|any)\s+)?water\b(?![ -](?:pressure|heater|bottle|feature|slide|meter|rights)| from\b)|\b(?:won[’']t|will not|does not|doesn[’']t|do not|don[’']t) (?:use|need|consume|draw|take|require) (?:any )?(?:drinking |fresh |potable |tap |local )?water\b(?![ -](?:pressure|heater|bottle|feature|slide|meter|rights)| from\b)|\bwithout using (?:any )?(?:drinking |fresh )?water\b/i;
+const THE_SITE = /\b(?:site|campus|complex|data[ -]?cent(?:er|re)s?|server farms?|developers?|cooling)\b/i;
+
+/** Claims about the same thing: a sentence gets one note from each group, so two notes on it say two things. */
+const SAME_THING: string[][] = [['google-search', 'netflix', 'one-question'], ['ai-total', 'world-share', 'is-ai-the-reason'], ['big-tech-emissions', 'can-ai-cut-emissions', 'flight', 'should-i-stop'], ['bottle-of-water', 'drinking-water'], ['bottle-of-water', 'one-question']];
+
 /** In order of how surely each is meant; a sentence gets two at most. Each is tested against the claim as people say it.
  *  What the story is about may be said anywhere in it ("The data centre is huge." … "It will bring jobs."); the rest must be in the sentence. */
 export const RULES: [slug: string, ...all: RegExp[]][] = [
   ['please-thank-you', /\bplease\b/i, /\bthank(?:s| you)\b/i, /million|cost|energy|electric|water|power/i],
   ['delete-emails', /\b(?:delet|clear)\w*/i, /\b(?:e-?mails?|photos?|pictures?|inbox)\b/i, /water|energy|electric|data/i],
-  ['bottle-of-water', AI, /\b(?:bottles?|half[ -]lit(?:er|re)|500 ?ml|16[ -]?ounces?|(?:glass|cup)(?:es)? of water|pints?)\b/i, /\bwater\b/i],
+  ['bottle-of-water', AI, BOTTLE, ONE_ASK, SWALLOWS, NOT_A_PERSON, NOT_MANY_ASKS],
+  ['bottle-of-water', AI, BOTTLE, /(?:\bA\.?I\b|chat ?gpt|chatbots?|gemini|copilot|language models?)\W+(?:\w+\W+){0,3}(?:drink|guzzl|consum|swallow|us(?:e|es|ing)\b)/i, NOT_MANY_ASKS],
   ['google-search', AI, /\bsearch(?:es)?\b/i, /\b(?:ten|\d+)[ -]?(?:x|times|fold)\b|tenfold/i],
   ['netflix', AI, /\b(?:netflix|streaming|youtube)\b/i, /electric|energy|power|watt|emission|carbon/i],
   ['flight', AI, /\b(?:flights?|flying|aviation|airlines?|air travel)\b/i, /carbon|emission|climate|co2|co₂|footprint/i],
+  ['world-share', DC, WORLD_SHARE, NOT_ANOTHERS_SHARE],
   ['nuclear-restarts', /three mile island|crane clean energy|\bnuclear\b/i, /restart|reopen|reviv|bring(?:ing)? back/i],
   ['coal-kept-open', /\bcoal\b/i, EITHER, /open|delay|retire|clos|extend|keep|kept|shut/i],
   ['new-gas-plants', /\b(?:natural gas|gas[ -]fired|gas (?:power )?(?:plants?|turbines?))\b/i, EITHER],
@@ -49,12 +79,14 @@ export const RULES: [slug: string, ...all: RegExp[]][] = [
   ['can-ai-cut-emissions', AI, /\b(?:cut|reduc|lower|offset|sav)\w*/i, /emissions|carbon/i, /more\b.{0,40}\bthan|outweigh|offset|\bnet\b/i],
   ['data-centre-noise', DC, /\b(?:noise|noisy|hum|humming|loud|decibels?)\b/i],
   ['drinking-water', DC, /\b(?:drinking|potable|tap|municipal|fresh|gallons|lit(?:er|re)s)\b/i, /\bwater\b/i],
+  ['bills', DC, BILLS_UP, NOT_OTHER_BILLS],
+  ['drinking-water', DC, NO_WATER, THE_SITE],
+  ['big-data-centre', DC, AS_HOMES, POWERISH, NOT_A_SUPPLY],
   ['jobs', DC, /\bjobs?\b(?! (?:Act|Bill)\b)/i, /creat|bring|permanent|construction|full[- ]time|promis|hundreds|thousands|local|hire|\d/i],
   ['reasoning', /\b(?:reasoning|thinking) (?:models?|modes?)\b|deep research/i, POWERISH],
   ['pictures-and-video', AI, /\b(?:images?|pictures?|videos?)\b/i, /generat|creat|mak(?:e|ing)/i, POWERISH],
   ['training-vs-using', /\btrain(?:ing|ed)?\b/i, /\bmodels?\b|\bGPT\b|\bAI\b/, POWERISH],
   ['one-question', AI, /\b(?:one|single|each|every|average|per|a)\s+(?:[\w-]+\s+){0,2}(?:query|question|prompt|request|message|response|answer)\b/i, POWERISH],
-  ['world-share', DC, PCT, /\b(?:global|world|worldwide)\b|world['’]s/i, POWERISH],
   ['us-share', DC, PCT, /\bU\.?S\.?\b|United States|America|\bnational\b/, POWERISH],
   ['ai-total', AI, /\bas much (?:[\w-]+ ){0,4}as\b|\bmore (?:[\w-]+ ){0,3}than\b/i, /\b(?:countr(?:y|ies)|nations?|Sweden|Netherlands|Argentina|Ireland|Japan|France|Belgium|Austria)\b/i, POWERISH],
   ['efficiency-rebound', /efficien/i, /\bchips?\b|\bmodels?\b|hardware/i, /\bAI\b|data[ -]?cent/i, POWERISH],
@@ -80,7 +112,8 @@ export const WORDS: [id: string, word: RegExp][] = [
 
 const MULT: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
 const UNIT_WORD = '(?:[kMGT]Wh|Wh|[kMG]W|(?:kilo|mega|giga|tera)?watt[ -]?hours?|(?:kilo|mega|giga)watts?|(?:Kilo|Mega|Giga|Tera)watt[ -]?hours?|(?:Kilo|Mega|Giga)watts?)';
-const SIZE = new RegExp(`(\\d[\\d,]*(?:\\.\\d+)?)[ -]?(?:(thousand|million|billion|trillion)[ -])?(${UNIT_WORD})\\b`, 'g');
+/** The digits are capped, and a match can't start inside a longer number, so a page of digits is read once and not over and over. */
+const SIZE = new RegExp(`(^|[^\\d.,]|\\D,)(\\d[\\d,]{0,14}(?:\\.\\d{1,9})?)[ -]?(?:(thousand|million|billion|trillion)[ -])?(${UNIT_WORD})\\b`, 'g');
 /** "MW", "megawatt-hours", "gigawatts" -> the converter's unit. */
 export function unitOf(w: string): Unit | null {
   if (w in ENERGY_UNITS || w in POWER_UNITS) return w as Unit;
@@ -119,35 +152,51 @@ export function sizeWords(wh: number, power: boolean, ladder: Rung[], home?: Loc
   return `At that rate all year, about ${said}.${site ? ' A real site runs below its full size.' : ''}`;
 }
 
+interface Rule { slug: string; plain: string; all: RegExp[] }
+/** The rules that can match in this story: what it is about is worked out once, not again for every sentence. */
+function rulesFor(story: string, d: ReadData): Rule[] {
+  const by = new Map(d.answers.map((a) => [a.slug, a])), about = new Map([...ABOUT].map((re) => [re, re.test(story)]));
+  return RULES.flatMap(([slug, ...all]) => {
+    const a = by.get(slug);
+    return a && all.every((re) => about.get(re) ?? true) ? [{ slug, plain: a.plain, all: all.filter((re) => !ABOUT.has(re)) }] : [];
+  });
+}
+
 /** Everything Hum has to say about one paragraph, in reading order. `seen` spans the article: one note a claim, one a word. */
-function readParagraph(p: string, story: string, d: ReadData, seen: Set<string>, home?: LocalHome | null): Omit<Note, 'n'>[] {
+function readParagraph(p: string, rules: Rule[], d: ReadData, seen: Set<string>, home?: LocalHome | null): Omit<Note, 'n'>[] {
   const out: Omit<Note, 'n'>[] = [];
-  const by = new Map(d.answers.map((a) => [a.slug, a]));
   // Sentences: a full stop inside "U.S." or "1.2" doesn't end one.
   for (const m of p.matchAll(/(?:\b[A-Z][.](?=[A-Z ])|[.](?=\d)|[^.!?])+[.!?]*["”’)]*/g)) {
     const s = m[0], at = m.index + (s.length - s.trimStart().length), text = s.trim();
     if (text.length < 12 || text.length > 700) continue; // a "sentence" this long is a page's menus, not prose
-    const found = RULES.filter(([slug, ...all]) => by.has(slug) && all.every((re) => re.test(ABOUT.has(re) ? story : text))).slice(0, 2);
-    for (const [slug] of found) {
+    const taken: string[] = []; // a claim noted earlier in the story takes no place, but still speaks for its group
+    let added = 0;
+    for (const { slug, plain, all } of rules) {
+      if (added === 2) break;
+      if (taken.includes(slug) || SAME_THING.some((g) => g.includes(slug) && taken.some((t) => g.includes(t)))) continue;
+      if (!all.every((re) => re.test(text))) continue;
+      taken.push(slug);
       if (seen.has(slug)) continue;
       seen.add(slug);
-      out.push({ kind: 'claim', start: at, end: at + text.length, quote: text, slug, text: by.get(slug)!.plain });
+      added++;
+      out.push({ kind: 'claim', start: at, end: at + text.length, quote: text, slug, text: plain });
     }
   }
   for (const m of p.matchAll(SIZE)) {
-    const unit = unitOf(m[3]!), n = Number(m[1]!.replace(/,/g, '')) * (m[2] ? MULT[m[2]]! : 1);
+    const [all, before, digits, many, word] = m as unknown as [string, string, string, string | undefined, string];
+    const unit = unitOf(word), n = Number(digits.replace(/,/g, '')) * (many ? MULT[many]! : 1), start = m.index + before.length;
     if (!unit || !Number.isFinite(n) || n <= 0) continue;
-    const power = isPower(unit), end = m.index + m[0].length, rest = p.slice(end, end + 24);
+    const power = isPower(unit), end = m.index + all.length, rest = p.slice(end, end + 24);
     const hour = power && /^\s?(?:\/ ?h\b|per hour\b|an hour\b|each hour\b|hourly\b)/i.exec(rest);
     if (hour) {
-      out.push({ kind: 'slip', start: m.index, end: end + hour[0].length, quote: p.slice(m.index, end + hour[0].length), text: `“${m[3]}” already says how fast electricity is used, so “${hour[0].trim()}” doesn’t belong after it. Usually the writer means ${m[1]}${m[2] ? ` ${m[2]}` : ''} ${m[3]}, or an amount in ${unit}h.` });
+      out.push({ kind: 'slip', start, end: end + hour[0].length, quote: p.slice(start, end + hour[0].length), text: `“${word}” already says how fast electricity is used, so “${hour[0].trim()}” doesn’t belong after it. Usually the writer means ${digits}${many ? ` ${many}` : ''} ${word}, or an amount in ${unit}h.` });
       continue;
     }
     const wh = n * (power ? POWER_UNITS[unit as keyof typeof POWER_UNITS] * HOURS_A_YEAR : ENERGY_UNITS[unit as keyof typeof ENERGY_UNITS]);
     const key = `size:${energyText(wh)}`;
     if (seen.has(key)) continue;
     const said = sizeWords(wh, power, d.ladder, home);
-    if (said) { seen.add(key); out.push({ kind: 'size', start: m.index, end, quote: m[0], text: said }); }
+    if (said) { seen.add(key); out.push({ kind: 'size', start, end, quote: p.slice(start, end), text: said }); }
   }
   for (const [id, re] of WORDS) {
     const g = d.glossary.find((x) => x.id === id), m = re.exec(p);
@@ -166,8 +215,9 @@ export function read(input: string, d: ReadData, home?: LocalHome | null): Readi
   const text = input.slice(0, READ_MAX).replace(/\r/g, '').replace(/\u00a0/g, ' ');
   const seen = new Set<string>(), count: Record<Kind, number> = { claim: 0, size: 0, slip: 0, word: 0 };
   let n = 0;
+  const rules = rulesFor(text, d);
   const paragraphs = text.split(/\n+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean).map((p) => {
-    const notes = readParagraph(p, text, d, seen, home).map((x) => ({ ...x, n: ++n }));
+    const notes = readParagraph(p, rules, d, seen, home).map((x) => ({ ...x, n: ++n }));
     for (const x of notes) count[x.kind]++;
     return { text: p, notes };
   });
