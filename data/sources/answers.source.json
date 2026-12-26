@@ -7552,7 +7552,7 @@
         "company figures",
         "via trade press"
       ],
-      "result": "Unit 1, for Microsoft’s data centres, and not running yet",
+      "result": "One reactor there, for Microsoft’s data centres. It isn’t running yet",
       "plain": "Partly. A reactor there, not the one from the 1979 accident, is being restarted under a deal with Microsoft for its data centres. It isn’t running yet; its owner expects 2027.",
       "reveal": "It’s Unit 1, not Unit 2, the reactor in the 1979 accident. Constellation expects it online in 2027.",
       "answer": "Partly. Constellation is restarting Three Mile Island Unit 1, renamed the Crane Clean Energy Center, under a 20-year agreement for Microsoft to buy its energy. Constellation says that helps match what Microsoft’s data centres in the PJM region use, not AI alone, and the power goes onto the grid. It isn’t the 1979 accident reactor: that was Unit 2, now being decommissioned. Unit 1 shut in 2019 for economic reasons. It isn’t running yet: Constellation expects 2027, and the regulator’s final decision is expected in 2027.",
@@ -7680,7 +7680,7 @@
       "chips": [
         "company figures"
       ],
-      "result": "A little. The “tens of millions” was a joke",
+      "result": "A little. The “tens of millions of dollars” was a joke",
       "plain": "Partly. A “thank you” is one more short message. A typical one uses about as much as 15 seconds of TV. The “tens of millions of dollars” was an offhand joke, not a sum anyone worked out.",
       "reveal": "Altman’s “tens of millions of dollars” came with no calculation. A stand-alone thank-you is one more short message. A typical message uses 0.33 Wh, by OpenAI’s figure.",
       "answer": "Partly. Every message uses some electricity, but Sam Altman’s “tens of millions of dollars well spent” was an offhand reply on X, not a measurement: TechCrunch judged that it probably wasn’t a precise calculation. Adding “please” to a question is a word or two more for the model to read, which barely changes it. A separate “thank you” is one more short message. OpenAI says a typical question uses 0.33 Wh, which it compares to about 15 seconds of TV, and Epoch AI’s estimates shrink with shorter answers.",
@@ -7910,7 +7910,7 @@
         "right": 2
       },
       "result": "A typical one: about 100,000 homes. The biggest planned could match about 4 million",
-      "plain": "It depends on size. A typical AI data centre uses as much electricity as 100,000 homes; Meta’s planned campus could match about 4 million US homes, running flat out.",
+      "plain": "It depends on size. A typical AI data centre uses as much electricity as 100,000 homes; Meta’s planned campus could match about 4 million US homes, if it ran at full power all year.",
       "reveal": "A typical AI data centre uses as much electricity as 100,000 households, the IEA says. The largest ones being built will use 20 times that.",
       "answer": "A typical AI data centre uses as much electricity as 100,000 households, says the International Energy Agency (IEA). The largest ones being built will use 20 times as much. Meta plans one that is bigger still. It says its campus in Louisiana will have 5 GW of computing capacity. A GW, or gigawatt, measures how fast a site can draw electricity. At full power all year, 5 GW would match about 4 million average US homes. Crusoe’s campus in Abilene, Texas is planned at 1.2 GW, which would match about 974,000 homes. These are the companies’ own plans, and real use will be lower, because sites don’t run at full power all the time. Neither company publishes how much electricity its campus uses in a year.",
       "world": "All the world’s data centres consumed about 485 TWh of electricity in 2025 (IEA). Meta’s 5 GW campus, run flat out for a year, would use about 44 TWh: about 9% of that, from one site.",
@@ -8585,7 +8585,7 @@
         "EU evidence",
         "company figures"
       ],
-      "result": "Yes, in a few places. Across the EU, about 1.8% of it is reused",
+      "result": "Yes, in a few places. In the EU, about 1.8% of the reported heat is reused",
       "plain": "Partly. In one Danish city, a data centre’s heat goes into the pipes that warm homes. Across the EU, about 1.8% of the heat was reused, among the data centres that reported.",
       "reveal": "Of 770 data centres that reported to the EU, only 67 said they reuse any heat.",
       "answer": "Yes, it can, but few do. Practically all the electricity a data centre uses turns into heat. In Odense, Denmark, heat pumps take heat from Meta’s data centre, warm it to 70-75°C and send it into the city’s district heating pipes. The engineers planned for it to heat more than 12,000 homes. A Danish price cap on this kind of heat limited how much the local heat company used, until politicians decided to scrap it. Near Helsinki, Fortum says heat from two Microsoft data centres will start flowing step by step from next year, and once complete should cover about 40% of the 2 TWh a year of district heat used by 250,000 heat users. That’s about 0.8 TWh of heat a year (Hum’s arithmetic). But in the EU’s first reporting round, only 67 of 770 data centres reported reusing any heat, and about 1.8% of their heat was reused. It needs heat pipes nearby and someone who wants heat, and demand is low in summer and in warm places. EU law now says data centres above 1 MW must use their waste heat unless they show it isn’t technically or economically feasible.",
@@ -10121,7 +10121,7 @@
       "chips": [
         "company figures"
       ],
-      "result": "Skip the heavy uses. The biggest levers are shared",
+      "result": "Skip heavy uses like AI video. Companies and planners make the biggest choices",
       "plain": "Partly. Skip AI videos you don’t need: one short clip can use as much as about 270 typical questions. Everyday questions are small. The biggest choices are made by companies and planners, but you have a say.",
       "reveal": "One short AI video clip used about 90 Wh in a lab test, as much as about 270 typical questions. A whole year of typical ChatGPT questions makes about 0.2 kg of CO₂.",
       "answer": "Partly. Everyday questions are small: a year of typical ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. Three things save more. Make fewer AI videos: one short clip used about 90 Wh in a Hugging Face test, as much as about 270 typical questions. Turn off thinking modes when you don’t need them: in tests of open models, they used about 30 times more energy on average. Use a smaller model when it is good enough: Mistral AI says a model 10 times bigger has about 10 times the impact for the same amount of text. But a small model that thinks for a long time can use more than a big one. Two things barely matter: saying please and thank you, and deleting old emails and photos. Keeping 1,000 photos for a year uses about as much electricity as 2 phone charges. The biggest choices are made by companies and planners, but you have a say. Ask the AI companies you use to publish figures for each model. Mistral AI has published one: about 1.14 g of CO₂e for an answer from its assistant, Le Chat. And speak up when a data centre is planned near you. In England, for example, anyone can respond to a planning consultation.",
