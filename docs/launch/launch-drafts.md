@@ -17,7 +17,7 @@ Drafts for Kumar to post under his own name. Nothing here has been posted. Refre
 - The question box saves questions only once its storage is set up in Cloudflare. Until then it offers GitHub instead. Lines that mention it are marked **[once the question box is on]**; leave them out before that.
 - The lesson plan for teachers hasn't been tried in a classroom, and its page says so. Don't describe it as tested.
 - The source check page gets its first saved results after the next weekly run. Look at https://humearth.org/sources before you post a link to it.
-- One decision is yours: whether to say Hum was built with an AI coding assistant. People on Hacker News often ask. I recommend saying so plainly; the sentence is marked **[optional]** below.
+- The About page says since 26 December that Hum is built with heavy use of an AI coding assistant, Claude, which also read most of the quotes. The Hacker News comment says it too: keep that line in, because the public code history shows it anyway.
 
 ---
 
@@ -72,7 +72,7 @@ A plainer second choice: "Show HN: Hum – Sourced answers to claims about AI's 
 >
 > There are 61 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth. The answers and all the quotes are also there as CSV files (https://humearth.org/open-data), and mistakes Hum has fixed are listed at https://humearth.org/corrections.
 >
-> **[optional]** I built it with heavy use of an AI coding assistant, which is part of why I wanted the numbers checked by the build and not by trust.
+> I built it with heavy use of an AI coding assistant, Claude, which also read most of the quotes. That's part of why every quote links to its page, every sum is shown, and the build fails if they don't agree. Mistakes are listed at https://humearth.org/corrections.
 >
 > I'd most like to hear where an answer is wrong or a source is weak. There's a "report an error" link on the About page.
 

@@ -61,7 +61,7 @@ ${facts}
 <li>The answers and every quote are in <a href="/open-data">spreadsheet and JSON files</a>, under the MIT licence.</li>
 </ul>
 <h2>Who is behind it</h2>
-<p>Hum is made by Kumar Ganduri, as an independent project. He pays for it himself. No AI company, energy company, advertiser or sponsor funds it. <a href="/about">Who makes Hum</a>.</p>
+<p>Hum is made by Kumar Ganduri, as an independent, self-funded project. No AI company, energy company, advertiser or sponsor funds it. <a href="/about">Who makes Hum</a>.</p>
 <h2>Check Hum</h2>
 <ul class="plain">
 <li><a href="/how-we-know">How we know</a>: the method and every source.</li>

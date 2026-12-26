@@ -282,7 +282,8 @@ export const REPO = 'https://github.com/kumarganduri/humearth';
 export function aboutBody(src: AnswersSource): string {
   return `<article class="answer about">
 <h1>Who makes Hum</h1>
-<p class="lede">Hum is made by Kumar Ganduri, as an independent project. He pays for it himself. No AI company, energy company, advertiser or sponsor funds it, and nobody pays to appear in it or to be left out.</p>
+<p class="lede">Hum is made by Kumar Ganduri, as an independent, self-funded project. No AI company, energy company, advertiser or sponsor funds it, and nobody pays to appear in it or to be left out.</p>
+<p>Hum is built with heavy use of an AI coding assistant, Claude, which also read most of the quotes. That is one more reason every quote links to its page, every sum is shown, and mistakes are <a href="/corrections">listed</a>.</p>
 <h2>What it’s for</h2>
 <p>People hear a lot of claims about AI’s electricity, water and CO₂. Some are right, some are exaggerated, and some can’t be known yet. Hum gives a straight answer to each one and shows where every number comes from, so you can check it yourself.</p>
 <h2>How an answer is made</h2>

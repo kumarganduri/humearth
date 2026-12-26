@@ -4,6 +4,12 @@
   "corrections": [
     {
       "date": "2026-12-26",
+      "page": "/sources",
+      "pageName": "The weekly source check, and How we know",
+      "text": "Both pages said that “a person” reads a quote again when a site refuses the script. Mostly it was Claude, the AI assistant used to build Hum, reading the page itself. The pages now say the quotes are read again on the page, and Who makes Hum says who does the reading."
+    },
+    {
+      "date": "2026-12-26",
       "slug": "flight",
       "text": "The verdict was “No”. That is right for chatting, but not for all AI use: one heavy user’s own estimate for a year of AI coding comes to about twice one passenger’s share of a 1,000 km flight. The verdict is now “Partly”."
     },

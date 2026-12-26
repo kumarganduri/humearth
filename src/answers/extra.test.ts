@@ -283,3 +283,10 @@ describe('how much electricity AI uses', () => {
     expect(a.dontknow[0]).toContain('no published world figure');
   });
 });
+
+describe('saying who does the work', () => {
+  it('/about says an AI assistant helped build Hum and read most quotes, and no page claims a person re-reads them', () => {
+    expect(answerPages(src)['about.html']).toContain('Hum is built with heavy use of an AI coding assistant, Claude, which also read most of the quotes.');
+    for (const f of ['src/how/render.ts', 'src/how/sources.ts']) expect(readFileSync(f, 'utf8'), f).not.toMatch(/\b(?:a|by a) person (?:re-)?read/i);
+  });
+});
