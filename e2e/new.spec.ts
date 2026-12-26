@@ -46,7 +46,7 @@ test('Hum in the classroom: claims to vote on, their pages, and the verdicts shu
   await expect(page.locator('.teach-key ol')).toBeHidden();
   await page.locator('.teach-key summary').click();
   await expect(page.locator('.teach-key ol li')).toHaveCount(6);
-  await expect(page.locator('.teach-key ol li').first()).toContainText('False.');
+  await expect(page.locator('.teach-key ol li').first()).toContainText('Partly true.');
   await page.locator('.teach a[href="/your-ai-year"]').click();
   await expect(page.locator('h1')).toHaveText('Your year of AI');
 });

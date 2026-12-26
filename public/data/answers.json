@@ -1,5 +1,5 @@
 {
-  "contentHash": "e97e1b938e8ef836",
+  "contentHash": "1dc08ed0e9e1e4e1",
   "builtAt": "2026-12-26",
   "launch": "2026-10-18",
   "deck": [
@@ -763,7 +763,7 @@
       "slug": "ai-total",
       "q": "How much electricity does AI use?",
       "cat": "The world’s total",
-      "keys": "total world global artificial intelligence sweden country; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume; ai co2; ai co2 emissions; ai carbon; ai emissions; ai pollution",
+      "keys": "total world global artificial intelligence sweden country; ai use; ai usage; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume; ai co2; ai co2 emissions; ai carbon; ai emissions; ai pollution",
       "type": "how-much",
       "guess": {
         "prompt": "All the world’s AI together uses about as much electricity in a year as…",
@@ -1797,7 +1797,7 @@
       "slug": "texas",
       "q": "How much of Texas’s electricity do data centres use?",
       "cat": "Near you",
-      "keys": "texas ercot dallas fort worth houston austin san antonio abilene stargate oncor centerpoint puc sb 6 senate bill 6 large load crypto bitcoin mining queue interconnection state usa america",
+      "keys": "texas ercot dallas fort worth houston austin san antonio abilene stargate oncor centerpoint puc large load crypto bitcoin mining queue interconnection state usa america; senate bill 6; sb 6",
       "type": "how-much",
       "guess": {
         "prompt": "What share of Texas’s electricity did data centres use in 2023?",

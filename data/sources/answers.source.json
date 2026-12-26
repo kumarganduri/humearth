@@ -6645,7 +6645,7 @@
         "ai_world_high"
       ],
       "chips": [],
-      "keys": "total world global artificial intelligence sweden country; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume; ai co2; ai co2 emissions; ai carbon; ai emissions; ai pollution"
+      "keys": "total world global artificial intelligence sweden country; ai use; ai usage; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume; ai co2; ai co2 emissions; ai carbon; ai emissions; ai pollution"
     },
     {
       "slug": "can-ai-cut-emissions",
@@ -8771,7 +8771,7 @@
         "tx_queue_x"
       ],
       "chips": [],
-      "keys": "texas ercot dallas fort worth houston austin san antonio abilene stargate oncor centerpoint puc sb 6 senate bill 6 large load crypto bitcoin mining queue interconnection state usa america"
+      "keys": "texas ercot dallas fort worth houston austin san antonio abilene stargate oncor centerpoint puc large load crypto bitcoin mining queue interconnection state usa america; senate bill 6; sb 6"
     },
     {
       "slug": "oregon",

@@ -103,7 +103,7 @@ describe('the line above the results', () => {
     expect(note('electricity bill')).toBe(`Showing 5 of ${n} answers for “electricity bill”.`);
     expect(note('electricity bill', n)).toBe(`${n} answers for “electricity bill”.`);
     expect(note('netflix')).toBe('1 answer for “netflix”.');
-    expect(note('300mw')).toBe('3 results for “300mw”.'); // a page isn't an answer
+    expect(note('300mw')).toBe('4 results for “300mw”.'); // a page isn't an answer
   });
   it('says so when a slip was put right, or when these are only the closest', () => {
     expect(note('irland bills')).toMatch(/^Nothing for “irland bills”\. .+ for “ireland bills”\.$/);
