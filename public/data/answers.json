@@ -1,5 +1,5 @@
 {
-  "contentHash": "4945da7d026a3d51",
+  "contentHash": "899c5bd51f5fd7fa",
   "builtAt": "2026-12-26",
   "launch": "2026-10-18",
   "deck": [
@@ -2211,7 +2211,7 @@
       "heard": "“Cutting your own AI use is what matters most.”",
       "heardFrom": "said online and among friends",
       "stamp": "PARTLY",
-      "result": "Skip heavy uses like AI video. Companies and planners make the biggest choices",
+      "result": "Skip heavy uses like AI video. Companies and planners make the big choices",
       "reveal": "One short AI video clip used about 90 Wh in a lab test, as much as about 270 typical questions. A whole year of typical ChatGPT questions makes about 0.2 kg of CO₂.",
       "world": "What gets built, where, and on what power shapes the total far more than one person’s questions. All the world’s data centres used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030. Even where EU rules require data centres to report their energy use, about 36% of the estimated number covered did so in the first round, by the European Commission’s count.",
       "you": true,
