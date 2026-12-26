@@ -259,6 +259,7 @@ test('a correction is one line on the answer, with its story a tap away', async 
   await expect(c.locator('p')).toBeHidden();
   await c.locator('summary').click();
   await expect(c.locator('p')).toContainText('The verdict was “No”');
+});
 
 test('a question typed while another is being sent isn’t marked as sent', async ({ page }) => {
   const sent: string[] = [];
@@ -309,4 +310,18 @@ test('press and hold: a second finger coming and going doesn’t end the first o
   await expect(btn).toHaveText('Let go whenever you like');
   await at('pointerup', 11);
   await expect(btn).toHaveText('Hold it again');
+});
+
+test('front door on a phone: a swipe that starts on the hold button scrolls the page and counts nothing', async ({ page, isMobile, browserName }) => {
+  test.skip(!isMobile || browserName !== 'chromium');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const btn = page.locator('#hold');
+  await btn.scrollIntoViewIfNeeded();
+  const b = (await btn.boundingBox())!, before = await page.evaluate(() => scrollY);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.synthesizeScrollGesture', { x: b.x + b.width / 2, y: b.y + b.height / 2, yDistance: -300, speed: 1600, gestureSourceType: 'touch' });
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(before + 100);
+  await expect(btn).toHaveText('Hold to light up homes');
+  await expect(page.locator('#hold-lights i')).toHaveCount(0);
 });

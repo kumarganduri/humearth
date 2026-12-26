@@ -65,6 +65,7 @@ function startHold() {
   if (!btn || !box || !lights || !said || !more || !share || !allWh) return;
   const local = data ? homeFor(JSON.parse(data) as LocalHome[], navigator.languages ?? [navigator.language]) : null;
   const home = local ? { label: local.label, wh: local.kwh * 1000 } : { label: box.dataset.home!, wh: Number(box.dataset.homeWh) };
+  const first = btn.textContent;
   let since = 0, timer = 0, lastPress = -Infinity;
   /** Started by a tap: it runs until the next press, for hands, switches and screen readers that can't hold. */
   let latched = false;
@@ -92,12 +93,14 @@ function startHold() {
     share.dataset.shareText = holdShare(s, allWh, home);
     more.hidden = false;
   };
+  /** A swipe that began on the button: the page scrolls, and nothing was held. */
+  const forget = () => { clearInterval(timer); since = 0; latched = false; lights.replaceChildren(); btn.classList.remove('held'); btn.textContent = first; };
   const latch = () => { latched = true; btn.textContent = 'Press again to stop'; };
   const press = () => { if (latched) up(); else down(); };
   const letGo = () => { if (!since || latched) return; if (seconds() < TAP) latch(); else up(); };
   btn.addEventListener('pointerdown', (e) => { if (e.button || (since && !latched)) return; finger = e.pointerId; lastPress = performance.now(); btn.setPointerCapture(e.pointerId); press(); });
   for (const t of ['pointerup', 'lostpointercapture'] as const) btn.addEventListener(t, (e) => { if (e.pointerId === finger) letGo(); });
-  btn.addEventListener('pointercancel', (e) => { if (e.pointerId === finger) up(); });
+  btn.addEventListener('pointercancel', (e) => { if (e.pointerId === finger && since) (seconds() < TAP ? forget : up)(); });
   btn.addEventListener('blur', up);
   btn.addEventListener('contextmenu', (e) => { if (since) e.preventDefault(); }); // a long press isn't a right click here
   const key = (e: KeyboardEvent) => e.key === ' ' || e.key === 'Enter';
