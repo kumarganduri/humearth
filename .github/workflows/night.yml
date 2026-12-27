@@ -1,0 +1,42 @@
+name: Night floor
+
+# On the 4th of every month: work out the night floor of each US grid zone again from the energy agency's two newest hourly
+# files (npm run night, about 55 MB) and commit data/night/us.json. The next daily build deploys it.
+on:
+  schedule:
+    - cron: '0 7 4 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write # commits data/night/us.json, and nothing else
+
+concurrency:
+  group: night
+  cancel-in-progress: false
+
+jobs:
+  night:
+    name: Weigh the quietest nights again
+    runs-on: ubuntu-26.04 # pinned, like ci.yml
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run night
+      - run: npx vitest run src/night
+      - name: Save the result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git add data/night/us.json
+          if git diff --cached --quiet; then echo 'No change'; exit 0; fi
+          git commit -m "data(night): the night floor to $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1

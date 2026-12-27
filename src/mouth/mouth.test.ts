@@ -2,11 +2,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { onRequest, originAllowed } from '../../functions/mcp';
 import type { AnswersSource } from '../answers/types';
+import type { UsNight } from '../night/floor';
+import { nightData } from '../night/page';
 import { machineData } from './data';
 import { handle, headerValue, MAX_BODY, type Reply } from './server';
 import { INSTRUCTIONS, TOOLS } from './tools';
 
-const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource, d = machineData(src, '2026-12-27');
+const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource, d = machineData(src, '2026-12-27', nightData(JSON.parse(readFileSync('data/night/us.json', 'utf8')) as UsNight, src.ladder));
 const V = '2026-07-28', P = 'io.modelcontextprotocol/';
 type R = { jsonrpc: string; id?: unknown; result?: Record<string, any>; error?: { code: number; message: string; data?: any } };
 const post = (m: unknown, headers: Record<string, string> = {}) => handle({ body: typeof m === 'string' ? m : JSON.stringify(m), header: (n) => headers[n.toLowerCase()] ?? null }, d) as Reply & { body: R };
@@ -132,6 +134,12 @@ describe('the tools', () => {
     const slow = tool('check_text', { text: Array.from({ length: 5000 }, (_, i) => `${i + 1} MWh`).join(' ') });
     expect(slow.structuredContent.notes.length).toBeLessThanOrEqual(30);
     expect(slow.structuredContent.cut).toBe(true);
+  });
+  it('gives the night floor, and says it isn’t data centres', () => {
+    const r = tool('night_floor', { place: 'Omaha' });
+    expect(r.structuredContent.zones[0].name).toBe('Omaha, Nebraska');
+    expect(r.content[0].text).toContain('Don’t give the rise as data centres’ use');
+    expect(tool('night_floor', { place: 'Seattle' }).structuredContent.zones).toEqual([]);
   });
   it('says so when an argument has the wrong name', () => { const r = tool('missing_numbers', { place: 'Ireland' }); expect(r.isError).toBe(true); expect(r.content[0].text).toContain('no argument "place"'); });
   it('checks a draft answer: the claim, the size and the slip', () => {

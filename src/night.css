@@ -1,0 +1,24 @@
+/* /night: the floor of each year as columns, a note to hear, and the lists of zones. Not amber: this is all electricity, not only data centres'. */
+.nt-stage { padding: 22px 24px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); display: grid; gap: 16px; scroll-margin-top: 12px; }
+.nt-stage > *, #nt-zone > * { margin: 0; min-width: 0; }
+#nt-zone { display: grid; gap: 12px; scroll-margin-top: 20px; }
+.night #nt-zone h3 { font: 400 1.7rem/1.15 var(--display); }
+.nt-fig { margin: 0; }
+.nt-fig svg { display: block; width: 100%; height: auto; }
+.nt-fig rect { fill: var(--color-country); }
+.nt-bar.on rect { fill: var(--color-text); }
+.nt-fig text { fill: var(--color-text); font: 600 19px var(--num); text-anchor: middle; }
+.nt-fig text.y { fill: var(--color-text-muted); font-weight: 400; }
+.nt-fig line { stroke: #5C6573; stroke-width: 1.5; }
+.nt-fig figcaption { color: var(--color-text-muted); font-size: .9rem; margin-top: 4px; }
+.nt-do { display: grid; gap: 8px; justify-items: start; }
+.nt-find input { width: 100%; min-height: 44px; margin-top: 6px; background: var(--color-night); color: var(--color-text); border: 1.5px solid #5C6573; border-radius: var(--rounded-md); padding: 10px 12px; font: 400 1.05rem/1.4 var(--body); }
+.nt-list { list-style: none; margin: 0; padding: 0; }
+.nt-row { width: 100%; min-height: 48px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; text-align: left; padding: 11px 2px; background: none; border: 0; border-bottom: 1px solid var(--color-rule); color: var(--color-text); font: inherit; cursor: pointer; }
+.nt-row > span:first-child { flex: 1 1 12rem; }
+.nt-row:hover > span:first-child { text-decoration: underline; }
+.nt-test { border-left: 3px solid var(--color-text-muted); padding-left: 18px; display: grid; gap: 12px; }
+.nt-test p { margin: 0; display: grid; }
+.nt-test .num { font-size: 1.5rem; }
+@media (max-width: 480px) { .nt-fig text { font-size: 21px; } .nt-fig text.v { font-size: 17px; } }
+@media (forced-colors: active) { .nt-fig svg { forced-color-adjust: none; background: var(--color-night); } }

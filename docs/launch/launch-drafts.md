@@ -58,8 +58,9 @@ A plainer second choice: "Show HN: Hum – Sourced answers to claims about AI's 
 > - A company's own figure is labelled as the company's and never ranked against independent measurements.
 > - When nobody has published a number, the answer says so.
 >
-> Two parts for people who like to take things apart:
+> Three parts for people who like to take things apart:
 >
+> - https://humearth.org/night: I tried to weigh data centres from outside, by the electricity a grid still uses on its quietest nights. I fixed the recipe and a pass mark first, then tested it on Ireland, where data centres have their own meters. It failed: 35% too high. So the page doesn't use it to count data centres. The raw result is still striking: Virginia's quietest nights use 34% more than in 2022. You can hear it.
 > - https://humearth.org/witness is a log of what each quoted page said, week by week: a Merkle root per check, each check chained to the one before, and its id signed by an outside time-stamp service (RFC 3161). Your browser checks the proof itself. Change one letter in the box and watch it fail. It proves what Hum wrote down and when, not that a source is right, and the page says what else it can't show.
 > - https://humearth.org/mcp is an MCP server (no sign-up, read-only, nothing stored), so an assistant can look things up here instead of answering from memory: https://humearth.org/for-ai
 >

@@ -3,6 +3,8 @@
 import { amountText, lines, POWER_NOTE, readAmount, isPower, toWh, UNITS } from '../answers/convert';
 import { find } from '../answers/find';
 import { findPlaces } from '../answers/places';
+import { findZones } from '../night/find';
+import { sayZone } from '../night/page';
 import { KINDS, OUTCOMES } from '../answers/promises';
 import { askedWords, wordsOf } from '../answers/pure';
 import { read } from '../answers/read';
@@ -154,6 +156,17 @@ export const TOOLS: Tool[] = [
       if (!list.length) return { text: `Hum’s docket has nothing on “${words.join(' ')}”. All of it: ${HOME}/promises`, data: { promises: [] } };
       const promises = list.slice(0, 20).map((p) => ({ ...p, status: p.status === 'open' && p.due < today ? 'the day has come, not settled by Hum yet' : OUTCOMES[p.status][1], kind: KINDS[p.kind], url: `${HOME}/promises#${p.id}` }));
       return { text: `${promises.map((p) => `${p.who}: ${p.what}\n${p.kind}. By: ${p.dueWords}. ${p.status}.${p.outcome ? ` ${p.outcome}` : ''}\n${p.sources.map((s) => `“${s.quote}” ${s.publisher}, ${s.url}`).join('\n')}\n${p.url}`).join('\n\n')}${list.length > 20 ? `\n\n${list.length - 20} more: ${HOME}/promises` : ''}`, data: { promises, total: list.length } };
+    },
+  },
+  {
+    name: 'night_floor', title: 'What a US grid zone uses on its quietest nights',
+    description: 'How much electricity a part of the US grid still uses when almost everything is off, and how that has changed: Hum’s own measurement from the grids’ published hourly figures. A rising floor means more load that never stops, which includes data centres but also factories, oil pumps and bitcoin mining. It is NOT an amount of data-centre electricity: tested on Ireland’s meters, it came out 35% too high.',
+    inputSchema: object({ place: text('A US state, city or region, like “Virginia” or “Omaha”') }, ['place']),
+    run: (args, d) => {
+      const q = str(args.place, 100), n = d.night, found = n ? findZones(q, n.zones, 5) : [];
+      if (!n || !found.length) return { text: `Hum has no grid zone for “${q}”. Much of the US south-east and west isn’t split up in the published figures. The others: ${HOME}/night`, data: { zones: [] } };
+      const zones = found.map((z) => ({ name: z.name, covers: z.where, megawattsByYear: Object.fromEntries(z.years), changeSince: n.since, percent: Math.round(z.pct), url: `${HOME}/night#${z.id.toLowerCase().replace(' ', '-')}` }));
+      return { text: `${found.map((z, i) => `${sayZone(z, n)} It covers: ${z.where}.\n${zones[i]!.url}`).join('\n\n')}\n\nThis is all electricity on quiet nights, not only data centres. Don’t give the rise as data centres’ use.`, data: { zones, source: 'US Energy Information Administration, hourly grid data (EIA-930), worked out by Hum', to: n.to } };
     },
   },
   {

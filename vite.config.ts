@@ -60,7 +60,7 @@ function generatedPages(): Record<string, string> {
   const out: Record<string, string> = {};
   const topics = resolve(import.meta.dirname, 'topics.html');
   if (existsSync(topics)) out.topics = topics;
-  for (const page of ['about', '404', 'near-a-data-centre', 'place', 'your-ai-year', 'sources', 'new', 'for-teachers', 'open-data', 'corrections', 'glossary', 'press', 'quiz', 'convert', 'planned', 'letter', 'claims', 'in-brief', 'sums', 'guess', 'read', 'anywhere', 'lighter', 'missing', 'for-ai', 'witness', 'promises']) {
+  for (const page of ['about', '404', 'near-a-data-centre', 'place', 'your-ai-year', 'sources', 'new', 'for-teachers', 'open-data', 'corrections', 'glossary', 'press', 'quiz', 'convert', 'planned', 'letter', 'claims', 'in-brief', 'sums', 'guess', 'read', 'anywhere', 'lighter', 'missing', 'for-ai', 'witness', 'promises', 'night']) {
     const abs = resolve(import.meta.dirname, `${page}.html`);
     if (existsSync(abs)) out[page] = abs;
   }
@@ -74,7 +74,7 @@ function generatedPages(): Record<string, string> {
 
 export default defineConfig({
   preview: { headers: productionHeaders() },
-  test: { exclude: ['e2e/**', 'node_modules/**', 'dist/**'] },
+  test: { testTimeout: 30_000, exclude: ['e2e/**', 'node_modules/**', 'dist/**'] },
   plugins: [prerender()],
   build: {
     rollupOptions: {

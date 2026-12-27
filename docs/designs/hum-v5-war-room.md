@@ -6,11 +6,12 @@ Written 27 December 2026, four days before the public release. This is the plan,
 
 Hum v4 answers questions. Any good reference site does that. What nobody does for data centres and AI is **remember**: which figure an office keeps to itself, what a page said before it was reworded, what a company promised for a date that has now passed. And most people don't visit reference sites. They ask an assistant.
 
-So Hum becomes four machines that keep working after the page is closed.
+So Hum becomes five machines that keep working after the page is closed.
 
 | Machine | Question it answers | Where | What makes it hard to fake |
 |---|---|---|---|
 | **Ask** | Who has the number nobody publishes? | `/missing`, `npm run dig` | A card needs an office, a law and a quote; answers count only from the office's own page or a public request site |
+| **Weigh** | What can be measured without asking anybody? | `/night`, `npm run night` | The grids' own hourly figures; a recipe and a pass mark written down first; tested where the truth is metered; the failure is on the page |
 | **Witness** | Did the source change its words? | `/witness`, `data/witness/` | Merkle root per check (RFC 6962), each check chained to the last, id signed by an outside clock (RFC 3161), checked in the reader's browser |
 | **Promises** | Did it happen by the date they gave? | `/promises`, `/promises.ics` | No entry without the exact words and a date; no outcome without a second quote |
 | **Mouth** | Can an assistant answer from sources? | `/mcp`, `/for-ai`, `llms.txt` | It can only say what is on the site: one file, built with the pages |
@@ -34,15 +35,22 @@ So Hum becomes four machines that keep working after the page is closed.
 | 2 | Dates on which each answer was checked for news; weekly list of overdue ones | Built |
 | 3 | Merkle tree, chained checkpoints, outside time stamps, audit command | Built; first check covers 1,199 quotes |
 | 4 | `/witness` with "Try to cheat" | Built |
-| 5 | Assistant server, current protocol and the three before it, seven tools | Built; tried with Claude Code's own client |
+| 5 | Assistant server, current protocol and the three before it, eight tools | Built; tried with Claude Code's own client |
 | 6 | `/for-ai`, `llms.txt`, one JSON file an answer | Built |
 | 7 | Promises: rules, page, calendar, weekly list | Built |
-| 8 | Promises: the entries, each quote read on its page | See the data file |
+| 8 | Promises: 44 entries, each quote read on its page | Built |
+| 8b | The night floor: 65 zones, the Irish test, a monthly run | Built |
 | 9 | Front page, search, sitemap, link pictures | Built |
 | 10 | Rate limit on `/mcp` in Cloudflare | **Owner** |
 | 11 | First records request sent in a real person's name | **Owner** |
 
 ## How each one fails, and what stops it
+
+**Weigh**
+- *People read the floor as data centres.* The method failed its own test, and the page, the assistant tool and a unit test all say it isn't that.
+- *A quiet night that wasn't ordinary.* Blackouts and lockdowns: zones are compared from 2022. Broken readings are left out.
+- *The agency changes its files.* The script stops when the columns or the number of zones look wrong, and the page keeps the last good result.
+- *Next experiment:* use nearby zones and the weather to take away the growth that isn't data centres, write the recipe down first, and test it on Ireland again. Publish it either way.
 
 **Witness**
 - *Hum rewrites the past.* The chain breaks, and the signed ids don't match. Tests forge it every way we could think of. A review found that rebuilding the whole log with Hum's own tools passed the first audit; now the audit also fails when no outside signature falls within 14 days of a check, and the authority's certificate is pinned.

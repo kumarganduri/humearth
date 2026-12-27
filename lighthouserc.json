@@ -15,7 +15,9 @@
         "/your-ai-year.html",
         "/sources.html",
         "/convert.html",
-        "/guess.html"
+        "/guess.html",
+        "/promises.html",
+        "/witness.html"
       ],
       "numberOfRuns": 3,
       "settings": {

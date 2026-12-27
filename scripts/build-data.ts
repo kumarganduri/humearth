@@ -33,6 +33,8 @@ import { audit, fingerprint } from '../src/witness/log';
 import { witnessBody, witnessFile, WITNESS_PATH } from '../src/witness/page';
 import { loadWitness, stampedAt } from './lib/witness-files';
 import { calendarIcs, promisesBody, PROMISES_PATH } from '../src/answers/promises';
+import type { IrelandNight, UsNight } from '../src/night/floor';
+import { nightBody, nightData, NIGHT_PATH } from '../src/night/page';
 import { machineData } from '../src/mouth/data';
 import { llmsTxt } from '../src/mouth/page';
 import { mkdirSync, rmSync } from 'node:fs';
@@ -183,6 +185,13 @@ try {
     title: 'What the sources said, and when: a record that can’t be quietly changed · Hum', description: 'Every week Hum checks whether its sources still say what it quotes, and writes the result in a record that can only grow. Check it in your own browser.',
     path: WITNESS_PATH, ...pageCard('witness', src), body: witnessBody(wfile, record.events, words, firstTry, new Date().toISOString().slice(0, 10)), script: '/src/witness.ts',
   }));
+  // The night floor: worked out by `npm run night` from the grids' own hourly figures (data/night/).
+  const us = readJson<UsNight>('data/night/us.json')!, ie = readJson<IrelandNight>('data/night/ireland.json')!;
+  writeFileSync('public/data/night.json', JSON.stringify({ ...nightData(us, src.ladder), ireland: ie }));
+  writeFileSync('night.html', pageShell({
+    title: 'What never sleeps: the electricity a place uses at four in the morning · Hum', description: 'On a quiet night almost everything is off. See what each part of the US grid still uses, how fast it is rising, and hear it. Worked out from the grids’ own figures.',
+    path: NIGHT_PATH, ...pageCard('night', src), body: nightBody(us, ie, src.ladder), script: '/src/night.ts',
+  }));
   // The docket is built with today's date: a day that has come moves to the top by itself, because the site is built every day.
   const now = new Date().toISOString().slice(0, 10);
   writeFileSync('promises.html', pageShell({
@@ -193,7 +202,7 @@ try {
   // Open data: the page, and the answers and every quote as spreadsheet files.
   const allQuotes = quoteRows(sourceFiles, null);
   // For AI assistants: one file the server at /mcp reads, one file an answer, and llms.txt.
-  const machine = machineData(src, today);
+  const machine = machineData(src, today, nightData(readJson<UsNight>('data/night/us.json')!, src.ladder));
   writeFileSync('public/data/machine.json', JSON.stringify(machine));
   rmSync('public/data/q', { recursive: true, force: true }); mkdirSync('public/data/q', { recursive: true });
   for (const a of machine.answers) writeFileSync(`public/data/q/${a.slug}.json`, `${JSON.stringify(a, null, 1)}\n`);

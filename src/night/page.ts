@@ -1,0 +1,100 @@
+// /night ("What never sleeps"): the night floor of US grid zones, the test on Ireland that it failed, and what may be read into it.
+// Every figure is worked out from data/night/ (scripts/night.ts). It must never be called an amount of data-centre electricity.
+import { dateWords, esc } from '../answers/render';
+import { change, LIMIT, MIN_MW, note, SINCE, testIreland, type IrelandNight, type UsNight, type Years } from './floor';
+import { ZONES } from './zones';
+
+export const NIGHT_PATH = '/night';
+export const START_ZONE = 'PJM DOM';
+export interface ZoneRow { id: string; name: string; where: string; states: string; slug?: string; years: [year: number, mw: number][]; mw: number; pct: number }
+export interface NightData { since: number; last: number; to: string; /** A typical US home's steady use, in MW (the size ladder's home). */ home: number; zones: ZoneRow[] }
+
+/** The zones worth showing: a name, every year since `SINCE` complete, and big enough that one factory isn't the whole story. */
+export function nightData(us: UsNight, ladder: { key: string; wh: number }[]): NightData {
+  const last = Number(us.to.slice(0, 4)) - (us.to.slice(5) < '12-01' ? 1 : 0); // a year counts once its quiet spring and autumn are in
+  const zones = Object.entries(us.zones).flatMap(([id, y]): ZoneRow[] => {
+    const z = ZONES[id], c = change(y, SINCE, last);
+    if (!z || !c || y[SINCE]!.mw < MIN_MW) return [];
+    return [{ id, name: z.name, where: z.where, states: z.states, ...(z.slug ? { slug: z.slug } : {}), years: years(y, last), mw: c.mw, pct: c.pct }];
+  });
+  return { since: SINCE, last, to: us.to, home: ladder.find((r) => r.key === 'homeyear')!.wh / 8760 / 1e6, zones: zones.sort((a, b) => b.pct - a.pct) };
+}
+/** From the first year that is complete, and without a gap. */
+function years(y: Years, last: number): [number, number][] {
+  const out: [number, number][] = [];
+  for (let k = last; y[k] && y[k]!.nights >= 330; k--) out.unshift([k, y[k]!.mw]);
+  return out;
+}
+const n0 = (x: number) => Math.round(x).toLocaleString('en-US');
+const pct = (p: number) => `${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(Math.round(p))}%`;
+const rose = (p: number) => (Math.abs(p) < 2.5 ? 'hardly changed' : `${p > 0 ? 'rose' : 'fell'} ${Math.abs(Math.round(p))}%`);
+
+/** The floor, year by year: columns from zero, so their heights can be compared. */
+export function chartHtml(z: ZoneRow): string {
+  const W = 640, H = 260, top = 34, base = 224, max = Math.max(...z.years.map(([, v]) => v)), step = W / z.years.length, w = Math.min(64, step - 10);
+  const h = (v: number) => ((base - top) * v) / max;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${z.name}, the quietest nights of each year in megawatts: ${z.years.map(([y, v]) => `${y}, ${n0(v)}`).join('; ')}.`)}">${z.years.map(([y, v], i) => { const x = i * step + (step - w) / 2; return `<g class="nt-bar" data-i="${i}"><rect x="${x.toFixed(1)}" y="${(base - h(v)).toFixed(1)}" width="${w.toFixed(1)}" height="${h(v).toFixed(1)}" rx="3"/><text x="${(x + w / 2).toFixed(1)}" y="${(base - h(v) - 9).toFixed(1)}" class="v">${n0(v)}</text><text x="${(x + w / 2).toFixed(1)}" y="${base + 22}" class="y">${y}</text></g>`; }).join('')}<line x1="0" x2="${W}" y1="${base}" y2="${base}"/></svg>`;
+}
+const aboutHomes = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(/\.0$/, '')} million` : n0(Number(n.toPrecision(2))));
+/** What the chart says, in a sentence or two. */
+export function sayZone(z: ZoneRow, d: Pick<NightData, 'since' | 'home'>): string {
+  const [y0, v0] = z.years[0]!, [, v1] = z.years.at(-1)!;
+  const p = (x: number) => (Math.abs(x) < 2.5 ? 'about the same as' : `${Math.abs(Math.round(x))}% ${x > 0 ? 'more' : 'less'} than`), longer = y0 < d.since ? `, and ${p((v1 / v0 - 1) * 100)} in ${y0}` : '';
+  const homes = z.mw >= 50 ? ` The rise since ${d.since} is as much as about ${aboutHomes(z.mw / d.home)} US homes use on average.` : '';
+  return `On its quietest nights ${z.name} uses ${n0(v1)} MW. That is ${p(z.pct)} in ${d.since}${longer}.${homes}`;
+}
+export function zoneHtml(z: ZoneRow, d: NightData): string {
+  return `<h3 id="nt-name">${esc(z.name)}</h3><p class="muted">${esc(z.where)}.</p><figure class="nt-fig">${chartHtml(z)}<figcaption>Megawatts, average of the 20 quietest nights of each year</figcaption></figure><p id="nt-said">${esc(sayZone(z, d))}</p>${z.slug ? `<p><a href="/q/${z.slug}">What Hum knows about data centres there</a></p>` : ''}`;
+}
+/** The note goes from 60 Hz up as the load does. */
+export const notesOf = (z: ZoneRow): number[] => z.years.map(([, v]) => note(v, z.years[0]![1]));
+
+const rowHtml = (z: ZoneRow) => `<li><button type="button" class="nt-row" data-zone="${esc(z.id)}"><span>${esc(z.name)}</span> <b class="num">${pct(z.pct)}</b> <span class="muted">${n0(z.years.at(-1)![1])} MW</span></button></li>`;
+
+export function nightBody(us: UsNight, ie: IrelandNight, ladder: { key: string; wh: number }[]): string {
+  const d = nightData(us, ladder), z = d.zones.find((x) => x.id === START_ZONE)!, t = testIreland(ie), up = d.zones.filter((x) => x.pct >= 2.5), down = d.zones.filter((x) => x.pct <= -2.5).reverse(), flat = d.zones.length - up.length - down.length;
+  const all = d.zones.reduce((s, x) => s + x.mw, 0), f = ie.floors.IE, ni = ie.floors.NI, share = t.meters / t.floor;
+  return `<article class="answer about night">
+<h1>What never sleeps</h1>
+<p class="lede">At four in the morning on a mild night, almost everything is off. No heating, no air conditioning, shops shut, people asleep. The electricity a place still uses then is its night floor. In Virginia, the world’s busiest place for data centres, the floor ${rose(z.pct)} from ${d.since} to ${d.last}.</p>
+<section class="nt-stage" aria-labelledby="nt-name">
+<div id="nt-zone">${zoneHtml(z, d)}</div>
+<p class="nt-do js-only"><button type="button" class="btn solid" id="nt-play">Hear it rise</button> <span class="muted">Mains electricity in America hums at 60 Hz. The note starts there and goes up as the floor does: twice the power would be one octave.</span></p>
+<p class="nt-find js-only"><label for="nt-q">Another place</label> <input id="nt-q" type="search" autocomplete="off" placeholder="A US state or city, like Omaha" /></p>
+<ul id="nt-hits" class="nt-list" hidden></ul>
+<p class="sr-only" id="nt-say" role="status"></p>
+</section>
+
+<h2>Where the night got heavier</h2>
+<p>Hum worked this out for ${d.zones.length} parts of the US grid, from the figures the grids themselves publish every hour. From ${d.since} to ${d.last} the floor rose in ${up.length}, fell in ${down.length} and hardly changed in ${flat}. Virginia’s zone alone makes up ${Math.round((z.mw / all) * 100)}% of the whole rise.</p>
+<ol class="nt-list">${up.slice(0, 12).map(rowHtml).join('')}</ol>
+<details><summary>All ${d.zones.length} zones</summary><ol class="nt-list">${d.zones.map(rowHtml).join('')}</ol></details>
+
+<h2 id="test">Is it data centres?</h2>
+<p>Partly, and nobody can say how much from this alone. Hum tried to find out, and <b>${t.passed ? 'the method passed its test' : 'the method failed its own test'}</b>.</p>
+<p>Data centres run day and night, so a rising floor should show them. Ireland can check that, because its statistics office reads data centres’ own meters. Before looking, Hum wrote down the rule: if the rise in the floor is more than ${LIMIT * 100}% away from what the meters say, don’t use it to count data centres.</p>
+<div class="nt-test">
+<p><b class="num">+${n0(t.floor)} MW</b> <span>how much Ireland’s night floor rose, ${t.from} to ${t.to}</span></p>
+<p><b class="num">+${n0(t.meters)} MW</b> <span>what the meters say data centres added, as a steady load</span></p>
+<p><b class="num">${Math.round(Math.abs(t.off) * 100)}% ${t.off > 0 ? 'too high' : 'too low'}</b> <span>so Hum doesn’t use the floor to count data centres anywhere</span></p>
+</div>
+<p>Something else grew at night too. Still, in Ireland data centres added as much as ${Math.round(share * 100)}% of the rise. And in Northern Ireland, on the same island with the same weather, the floor went from ${n0(ni[t.from]!.mw)} to ${n0(ni[t.to]!.mw)} MW while Ireland’s went from ${n0(f[t.from]!.mw)} to ${n0(f[t.to]!.mw)}.</p>
+
+<h2>What else never sleeps</h2>
+<ul class="plain">
+<li><b>Factories and mines on night shift, oil and gas pumps, and Bitcoin mining.</b> Far West Texas has a lot of oil and gas.</li>
+<li><b>Electric cars that charge overnight,</b> and heat pumps on a cool night.</li>
+<li><b>More people.</b> Every home has a fridge.</li>
+<li><b>Things that got better.</b> Better bulbs and fridges pull the floor down, so new loads can hide behind them.</li></ul>
+<h2>What to keep in mind</h2>
+<ul class="plain">
+<li><b>Zones follow power companies, not state lines.</b> Some states have several, and much of the south-east and the west isn’t split up in these figures at all.</li>
+<li><b>Hum compares from ${d.since}.</b> Lockdowns and long blackouts before that made some nights too quiet. The charts show the years before where they are complete.</li>
+<li><b>One thing changed after the test was written down.</b> “The quietest hours” first meant any time of day. With many solar roofs, that can be noon. So only midnight to six counts now. The Irish result was the same either way.</li>
+<li><b>Small zones are left out:</b> under ${n0(MIN_MW)} MW, one factory can be the whole story.</li></ul>
+<h2>Check it yourself</h2>
+<p>The figures come from <a href="${esc(us.source.replace('/sixMonthFiles', '/about'))}" rel="noopener noreferrer">the US Energy Information Administration’s hourly grid data</a> (to ${dateWords(us.to)}), <a href="https://www.eirgrid.ie/grid/system-and-renewable-data-reports" rel="noopener noreferrer">EirGrid’s system data</a> and <a href="https://data.cso.ie/table/MEC02" rel="noopener noreferrer">Ireland’s Central Statistics Office, table MEC02</a>. In a copy of <a href="https://github.com/kumarganduri/humearth" rel="noopener noreferrer">Hum’s code</a>, <code>npm run night -- --all</code> works everything out again from the raw files. <a href="/data/night.json">The results as a file</a>.</p>
+<p>See also <a href="/missing">the missing numbers</a>: what you can do when an office has the real figure.</p>
+<script type="application/json" id="nt-data">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>
+</article>`;
+}

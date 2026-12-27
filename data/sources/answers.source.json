@@ -321,13 +321,16 @@
       "said": "2025-07",
       "due": "2026-12-31",
       "dueWords": "by the end of 2026",
-      "status": "open",
+      "status": "changed",
       "slug": "big-data-centre",
       "cites": [
         "pr_nor_said",
+        "pr_nor_no",
+        "pr_nor_now",
         "pr_nor_oai"
       ],
-      "watch": "How many chips are running in Narvik, from OpenAI, Nscale or Aker"
+      "outcome": "In April 2026 IT Pro reported that OpenAI would not rent directly from Nscale there. Nscale said it would add more than 30,000 chips, rented by Microsoft from 2027. OpenAI said it was moving ahead with its plans in Norway.",
+      "outcomeDate": "2026-04"
     },
     {
       "id": "stargate-uk-first-quarter-2026",
@@ -418,17 +421,19 @@
       "id": "palisades-restart-2026",
       "who": "Holtec, owner of the Palisades nuclear plant",
       "what": "The closed reactor in Michigan would restart.",
-      "kind": "forecast",
+      "kind": "promise",
       "said": "2026-07",
       "due": "2026-12-31",
       "dueWords": "in 2026",
-      "status": "open",
+      "status": "changed",
       "slug": "nuclear-restarts",
       "cites": [
-        "pr_pal_year",
+        "pr_pal_s1",
+        "pr_pal_early",
         "pr_pal_fuel"
       ],
-      "watch": "The Nuclear Regulatory Commission’s daily reactor status list, where a running Palisades would appear"
+      "outcome": "By September 2026 its owner spoke of 2026 or early 2027. Fuel loading had begun in August 2026.",
+      "outcomeDate": "2026-09-21"
     },
     {
       "id": "iea-forecast-2026",
@@ -814,6 +819,22 @@
         "gab_gp_180"
       ],
       "watch": "Georgia Power’s next base rate case, which it says it will file in 2028"
+    },
+    {
+      "id": "palisades-power-march-2027",
+      "who": "Holtec, owner of the Palisades nuclear plant",
+      "what": "It has to be supplying power to its customers from the restarted reactor.",
+      "kind": "promise",
+      "said": "2026",
+      "due": "2027-03-31",
+      "dueWords": "by March 2027",
+      "status": "open",
+      "slug": "nuclear-restarts",
+      "cites": [
+        "pr_pal_march",
+        "pr_pal_year"
+      ],
+      "watch": "The Nuclear Regulatory Commission’s daily reactor status list, where a running Palisades would appear"
     }
   ],
   "missing": {
@@ -1555,6 +1576,46 @@
     }
   ],
   "sources": {
+    "pr_nor_now": {
+      "publisher": "IT Pro, April 2026",
+      "quote": "it will add more than 30,000 Nvidia Rubin GPUs to its 230MW campus in Narvik, northern Norway. These will then be rented by Microsoft, starting in 2027.",
+      "url": "https://www.itpro.com/infrastructure/has-another-openai-stargate-project-hit-the-rocks",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_pal_early": {
+      "publisher": "The National (UAE newspaper), 21 September 2026",
+      "quote": "previously indicated that it hopes to restart the plant this year or early in 2027",
+      "url": "https://www.thenationalnews.com/future/technology/2026/09/21/palisades-nuclear-incident-restart-nrc/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_pal_march": {
+      "publisher": "Holtec Nuclear Corp, filing for its stock-market listing (Form S-1), 2026",
+      "quote": "in advance of our commitment date with our counterparties of March 2027",
+      "url": "https://www.sec.gov/Archives/edgar/data/0002104277/000119312526301023/d40440ds1.htm",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_pal_s1": {
+      "publisher": "Holtec Nuclear Corp, filing for its stock-market listing (Form S-1), 2026",
+      "quote": "We are on track to restart the Palisades Nuclear Power Plant in Covert, Michigan in 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0002104277/000119312526301023/d40440ds1.htm",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_nor_no": {
+      "publisher": "IT Pro, April 2026",
+      "quote": "OpenAI won’t be directly renting capacity from Nscale in Norway",
+      "url": "https://www.itpro.com/uk/infrastructure/has-another-openai-stargate-project-hit-the-rocks",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
     "pr_iea_2026": {
       "publisher": "The Register, 24 January 2024, on the International Energy Agency’s report",
       "quote": "the IEA thinks that the global electricity consumption from datacenters will range between 620-1,050 TWh in 2026, with the base level of demand at just over 800 TWh",

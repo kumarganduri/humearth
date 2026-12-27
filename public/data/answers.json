@@ -1,5 +1,5 @@
 {
-  "contentHash": "f5f479c0d36db309",
+  "contentHash": "8d252933ae9dabcd",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -384,6 +384,12 @@
       "keys": "convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt"
     },
     {
+      "href": "/night",
+      "q": "What never sleeps: how much electricity a place uses at four in the morning",
+      "sub": "The night floor of 65 parts of the US grid, year by year",
+      "keys": "night floor baseload base load minimum demand grid zone overnight four in the morning hum hear sound weigh measure rising virginia texas ohio omaha"
+    },
+    {
       "href": "/promises",
       "q": "Promises, with dates",
       "sub": "What companies and governments said would happen, by when, and what did",
@@ -661,6 +667,8 @@
     }
   ],
   "companies": [
+    "pr_pal_march",
+    "pr_pal_s1",
     "pr_aws_goal",
     "pr_aws_water",
     "pr_duane",

@@ -21,6 +21,7 @@
     "build:og": "tsx scripts/build-og.ts",
     "check:quotes": "tsx scripts/check-quotes.ts",
     "dig": "tsx scripts/dig.ts",
+    "night": "tsx scripts/night.ts",
     "witness:check": "tsx scripts/witness-check.ts",
     "asked": "tsx scripts/asked.ts"
   },
