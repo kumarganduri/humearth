@@ -1,5 +1,5 @@
 {
-  "contentHash": "e58d1bd12d87bf5a",
+  "contentHash": "6b98e4efb26f3b1d",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -140,7 +140,7 @@
       "href": "/place/india",
       "q": "Data centres in India: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
-      "keys": "place India Bharat Mumbai Chennai Hyderabad Bengaluru Bangalore Delhi Noida Pune Maharashtra"
+      "keys": "place India Bharat Mumbai Chennai Hyderabad Bengaluru Bangalore Delhi Noida Pune Maharashtra Visakhapatnam Vizag Andhra Pradesh Karnataka Tamil Nadu Telangana"
     },
     {
       "href": "/place/singapore",
@@ -564,6 +564,7 @@
     }
   ],
   "companies": [
+    "inw_viz_air",
     "cl_under1",
     "cl_g_replenish",
     "cl_g_2024",
@@ -2824,6 +2825,46 @@
             "label": "2025",
             "how": "143.0 million US gallons",
             "source": "cl_g_2025"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "india-water",
+      "q": "Are data centres in India taking water that people need?",
+      "cat": "Water",
+      "keys": "india indian water paani bengaluru bangalore whitefield karnataka visakhapatnam vizag andhra pradesh google adani chennai mumbai hyderabad noida groundwater borewell tanker court drinking",
+      "type": "how-much",
+      "guess": {
+        "prompt": "By an industry estimate, how much water did all of India’s data centres use in 2025?",
+        "options": [
+          "About 1.5 billion litres",
+          "About 15 billion litres",
+          "About 150 billion litres",
+          "About 1,500 billion litres"
+        ],
+        "right": 2
+      },
+      "result": "Nobody measures it. One estimate: about 150 billion litres in 2025",
+      "reveal": "About 150 billion litres, by one industry estimate. It could be about 358 billion by 2030. Nobody has measured either.",
+      "world": "India’s data centres used electricity equal to less than 1% of what the country generated in 2024, by one research firm’s estimate. Worldwide, data centres used about 1.5% of electricity (IEA).",
+      "you": false,
+      "share": "Are data centres in India taking water that people need? Nobody measures it. One industry estimate is about 150 billion litres in 2025, and more than half the sites are in places already short of water.",
+      "points": {
+        "title": "Two estimates of data centres’ water, far apart",
+        "unit": "million litres a day",
+        "items": [
+          {
+            "value": 4,
+            "label": "Karnataka, all 32 sites",
+            "how": "the state’s IT department",
+            "source": "inw_blr_state"
+          },
+          {
+            "value": 20,
+            "label": "Bengaluru",
+            "how": "a hydrologist at WELL Labs",
+            "source": "inw_blr_20"
           }
         ]
       }

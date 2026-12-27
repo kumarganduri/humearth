@@ -299,6 +299,126 @@
     }
   ],
   "sources": {
+    "inw_hc_rural": {
+      "publisher": "Hello Vizag, 6 October 2026, reporting The Times of India",
+      "quote": "the required water would be supplied through the rural water supply scheme",
+      "url": "https://news.hellovizag.in/andhra-pradesh-hc-allows-google-adani-data-centre-work-in-vizag-subject-to-pil-outcome",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_hc_oct": {
+      "publisher": "Hello Vizag, 6 October 2026, reporting Mint",
+      "quote": "has cautioned that the developer will undertake the work at its own risk and cost",
+      "url": "https://news.hellovizag.in/andhra-pradesh-hc-allows-google-adani-data-centre-work-in-vizag-subject-to-pil-outcome",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_hc": {
+      "publisher": "LawBeat, 24 August 2026",
+      "quote": "The Andhra Pradesh High Court has refused to stay the construction of Google-Adani’s proposed $15 billion data centre in Visakhapatnam, even as it questioned the State government over the approvals",
+      "url": "https://lawbeat.in/news-updates/andhra-pradesh-hc-refuses-to-halt-google-adanis-15-billion-data-centre-1625372",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_viz_doubt": {
+      "publisher": "The Federal, 27 October 2026",
+      "quote": "citing a lack of clarity in water-use estimates and delays in the completion of the Polavaram project",
+      "url": "https://thefederal.com/category/states/south/andhra-pradesh/visakhapatnam-google-adani-data-centres-water-security-concerns-260880",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_viz_air": {
+      "publisher": "The Federal, 27 October 2026",
+      "quote": "Google and AdaniConneX have said they would use air-cooling technology to reduce water consumption.",
+      "url": "https://thefederal.com/category/states/south/andhra-pradesh/visakhapatnam-google-adani-data-centres-water-security-concerns-260880",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "inw_viz_pipe": {
+      "publisher": "The Federal, 27 October 2026, reporting the state’s IT minister",
+      "quote": "would be supplied from Polavaram through dedicated pipelines, using the allocation earmarked for industrial purposes",
+      "url": "https://thefederal.com/category/states/south/andhra-pradesh/visakhapatnam-google-adani-data-centres-water-security-concerns-260880",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_viz_state": {
+      "publisher": "The Federal, 27 October 2026, reporting the state’s IT minister",
+      "quote": "the city’s drinking water supply would not be touched",
+      "url": "https://thefederal.com/category/states/south/andhra-pradesh/visakhapatnam-google-adani-data-centres-water-security-concerns-260880",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_viz": {
+      "publisher": "The Federal, 27 October 2026",
+      "quote": "Visakhapatnam currently receives around 410 million litres of water a day, against an estimated requirement of 480 million litres.",
+      "url": "https://thefederal.com/category/states/south/andhra-pradesh/visakhapatnam-google-adani-data-centres-water-security-concerns-260880",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_ground": {
+      "publisher": "The News Minute, published by Newslaundry, 16 April 2026, quoting the same hydrologist",
+      "quote": "Right now, data centres mostly consume groundwater.",
+      "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_blr_track": {
+      "publisher": "The News Minute, published by Newslaundry, 16 April 2026",
+      "quote": "officials confirmed the board has not tracked the water supplied to data centres as a separate category",
+      "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_blr_20": {
+      "publisher": "The News Minute, published by Newslaundry, 16 April 2026, reporting a hydrologist at WELL Labs",
+      "quote": "Bengaluru's data centres consume approximately 20 million litres per day",
+      "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "inw_blr_state": {
+      "publisher": "The News Minute, published by Newslaundry, 16 April 2026, reporting Karnataka’s IT department",
+      "quote": "an estimate of roughly 4,000 kilolitres per day across all 32 facilities in the state",
+      "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "inw_pib": {
+      "publisher": "Government of India, Ministry of Jal Shakti, written reply in the Rajya Sabha, 30 March 2026",
+      "quote": "no concerns have been received regarding water consumption in Data Centres",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246886&reg=6&lang=1",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_half": {
+      "publisher": "ETV Bharat, 7 August 2026",
+      "quote": "more than half of the country's current and planned data centres located in regions facing high to extremely high baseline water stress",
+      "url": "https://www.etvbharat.com/en/bharat/india-ai-data-centre-boom-heads-for-water-stressed-regions-raising-fresh-concerns-over-resource-security-enn26080706691",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "inw_150": {
+      "publisher": "ETV Bharat, 7 August 2026 (an industry estimate)",
+      "quote": "around 150 billion litres in 2025, which could rise to nearly 358 billion litres by 2030",
+      "url": "https://www.etvbharat.com/en/bharat/india-ai-data-centre-boom-heads-for-water-stressed-regions-raising-fresh-concerns-over-resource-security-enn26080706691",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
     "cl_rights": {
       "publisher": "Inter Press Service (IPS), published by Havana Times, 2026",
       "quote": "Google still holds the water rights it intended to use for the previous project",
@@ -5925,6 +6045,31 @@
     }
   },
   "calcs": {
+    "inw_grow": {
+      "text": "358 ÷ 150 = about 2.4 times as much by 2030",
+      "expr": "358/150",
+      "result": 2.39
+    },
+    "inw_gap": {
+      "text": "480 − 410 = 70 million litres a day short in Visakhapatnam",
+      "expr": "480-410",
+      "result": 70
+    },
+    "inw_blr_x": {
+      "text": "20 million ÷ 4 million litres a day = 5 times",
+      "expr": "20/(4000/1000)",
+      "result": 5
+    },
+    "inw_blr_m": {
+      "text": "4,000 kilolitres = 4 million litres a day",
+      "expr": "4000/1000",
+      "result": 4
+    },
+    "inw_day": {
+      "text": "150 billion litres ÷ 365 days = about 411 million litres a day",
+      "expr": "150*1000/365",
+      "result": 411
+    },
     "cl_tonnes": {
       "text": "Spanish writes 1,000 as 1.000, so the new limit is 1,000 tonnes: 80 × 12.5 = 1,000",
       "expr": "80*(12+5*100/1000)",
@@ -11713,6 +11858,88 @@
       ],
       "chips": [],
       "keys": "chile chilean santiago quilicura cerrillos google agua acuífero aquifer drought sequía mosacat centros de datos latin america south america"
+    },
+    {
+      "slug": "india-water",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Water",
+      "q": "Are data centres in India taking water that people need?",
+      "guess": {
+        "prompt": "By an industry estimate, how much water did all of India’s data centres use in 2025?",
+        "options": [
+          "About 1.5 billion litres",
+          "About 15 billion litres",
+          "About 150 billion litres",
+          "About 1,500 billion litres"
+        ],
+        "right": 2
+      },
+      "result": "Nobody measures it. One estimate: about 150 billion litres in 2025",
+      "plain": "Nobody measures it. One industry estimate for all of India comes to about as much a day as the city of Visakhapatnam receives. More than half the sites are in places already short of water.",
+      "reveal": "About 150 billion litres, by one industry estimate. It could be about 358 billion by 2030. Nobody has measured either.",
+      "answer": "Nobody measures it, so nobody can say for sure. An industry estimate puts all of India’s data centres at about 150 billion litres of water in 2025, and about 358 billion by 2030. That is about 411 million litres a day in 2025, close to the 410 million that the city of Visakhapatnam receives. In March 2026 the government told Parliament that it had received no concerns about data centres’ water. In Bengaluru, the water board says it has not tracked the water it supplies to data centres. The state’s IT department estimates about 4 million litres a day for the 32 sites in Karnataka. A hydrologist at WELL Labs puts Bengaluru’s alone at about 20 million, five times as much. He says they mostly use groundwater. The biggest argument is in Visakhapatnam, where Google and Adani are building a $15 billion site. The city receives about 410 million litres a day and needs about 480 million, so it is already short of about 70 million. Google and its partner say they will cool with air to use less water. The state’s IT minister says the city’s drinking water won’t be touched, and that the water will come by pipeline from an industrial allocation. But local news reports that the state told the High Court it would come through the rural water supply scheme. Hum couldn’t find out which is right. In August 2026 the court refused to stop the building work, but questioned the approvals. In October it let the work go on at the developer’s own risk while the case continues.",
+      "world": "India’s data centres used electricity equal to less than 1% of what the country generated in 2024, by one research firm’s estimate. Worldwide, data centres used about 1.5% of electricity (IEA).",
+      "you": false,
+      "why": "More than half of India’s data centres, running or planned, are in places where water is already under high stress. And no public body counts what they use, so residents, companies and officials argue with different numbers.",
+      "points": {
+        "title": "Two estimates of data centres’ water, far apart",
+        "unit": "million litres a day",
+        "items": [
+          {
+            "value": 4,
+            "label": "Karnataka, all 32 sites",
+            "how": "the state’s IT department",
+            "source": "inw_blr_state"
+          },
+          {
+            "value": 20,
+            "label": "Bengaluru",
+            "how": "a hydrologist at WELL Labs",
+            "source": "inw_blr_20"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much water India’s data centres really use. The national figure is an industry estimate, reported by the news, and Hum couldn’t find how it was worked out.",
+        "How much of Bengaluru’s figure is groundwater. The hydrologist says most of it is, but no public body has published a count.",
+        "How much water the Visakhapatnam site will need, and where it will come from. The published accounts don’t agree.",
+        "How the court case about the Visakhapatnam site will end. The latest order Hum found is from October 2026."
+      ],
+      "next": {
+        "deeper": "drinking-water",
+        "bigger": "india",
+        "closer": "chile"
+      },
+      "share": "Are data centres in India taking water that people need? Nobody measures it. One industry estimate is about 150 billion litres in 2025, and more than half the sites are in places already short of water.",
+      "cites": [
+        "inw_150",
+        "inw_half",
+        "inw_pib",
+        "inw_blr_state",
+        "inw_blr_20",
+        "inw_blr_track",
+        "inw_ground",
+        "inw_viz",
+        "inw_viz_state",
+        "inw_viz_pipe",
+        "inw_viz_air",
+        "inw_viz_doubt",
+        "inw_hc",
+        "inw_hc_oct",
+        "inw_hc_rural",
+        "in_share",
+        "iea_15"
+      ],
+      "calcs": [
+        "inw_day",
+        "inw_blr_m",
+        "inw_blr_x",
+        "inw_gap",
+        "inw_grow"
+      ],
+      "chips": [],
+      "keys": "india indian water paani bengaluru bangalore whitefield karnataka visakhapatnam vizag andhra pradesh google adani chennai mumbai hyderabad noida groundwater borewell tanker court drinking"
     }
   ]
 }
