@@ -35,6 +35,7 @@ function start() {
     for (const r of rows) r.hidden = !slugs.includes(r.dataset.place!);
     for (const g of groups) g.hidden = !g.querySelector('li:not([hidden])');
     own.hidden = !!typed;
+    $('pf-key')!.hidden = !slugs.length;
     const said: (string | Node)[][] = [], missing = country ? withThe(country.name) : within ?? typed;
     if (typed && (country || within || !slugs.length)) {
       said.push([slugs.length && !within ? `Hum has no answer about all of ${missing} yet, only the place below.` : within ? `Hum has no answer about ${within} alone yet. The closest is below.` : country ? `Hum has no answer about ${missing} yet.` : `Hum has nothing on “${typed}” yet.`]);

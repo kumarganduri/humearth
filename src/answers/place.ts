@@ -185,7 +185,7 @@ export function placesBody(src: AnswersSource, f: PlaceFiles): string {
 <div class="js-only pf-own" id="pf-own"><p class="muted">Type a place, or choose one below. What you type stays on this page.</p></div>
 <p class="sr-only" id="pf-say" role="status"></p>
 <div class="pf-note" id="pf-note" hidden></div>
-<p class="muted">Unless a line says otherwise, its figure is data centres’ share of the electricity there.</p>
+<p class="muted" id="pf-key">Unless a line says otherwise, its figure is data centres’ share of the electricity there.</p>
 <div id="pf-list" class="pf-list">${REGIONS.map((r) => `<div data-region><h2>${esc(r)}</h2><ul class="rows">${PLACES.filter((p) => p.region === r).map(row).join('')}</ul></div>`).join('\n')}</div>
 <h2>Your place isn’t here?</h2>
 <p>Hum has answers about ${PLACES.length} places so far. That is where someone has published a figure, or where Hum looked and found none. <a href="/">Ask on the front page</a>, or <a href="${REPO}/issues/new" rel="noopener noreferrer">tell Hum on GitHub</a>.</p>

@@ -8,7 +8,7 @@ import type { Answer, AnswersSource } from './types';
 export const PLACE_PATH = '/place';
 export const placeUrl = (slug: string) => `${PLACE_PATH}/${slug}`;
 
-export const REGIONS = ['Europe', 'Asia and the Middle East', 'Africa', 'Australia', 'The Americas', 'Inside the United States'] as const;
+export const REGIONS = ['Europe', 'Asia and the Middle East', 'Africa', 'Oceania', 'The Americas', 'Inside the United States'] as const;
 
 /** What people ask about any place. The page says which of these Hum hasn't checked there. */
 export const ASKED = { bills: 'Electricity bills', water: 'Water', cuts: 'Power cuts', noise: 'Noise', plants: 'Gas or coal plants', clean: 'How clean the electricity is' } as const;
@@ -95,7 +95,7 @@ export const PLACES: Place[] = [
     near: ['Algeria', 'Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cameroon', 'Cape Verde', 'Chad', 'Congo', 'Djibouti', 'Egypt', 'Cairo', 'Eritrea', 'Eswatini', 'Ethiopia', 'Gabon', 'Gambia', 'Ghana', 'Accra', 'Guinea', 'Ivory Coast', 'Côte d’Ivoire', 'Kenya', 'Nairobi', 'Lesotho', 'Liberia', 'Libya', 'Madagascar', 'Malawi', 'Mali', 'Mauritania', 'Mauritius', 'Morocco', 'Mozambique', 'Namibia', 'Niger', 'Rwanda', 'Senegal', 'Seychelles', 'Sierra Leone', 'Somalia', 'Sudan', 'Tanzania', 'Togo', 'Tunisia', 'Uganda', 'Zambia', 'Zimbabwe'],
     regions: ['NG', 'ZA', 'KE', 'GH', 'EG', 'MA', 'ET', 'TZ', 'UG', 'DZ', 'TN', 'SN', 'CI', 'CM', 'RW', 'ZM', 'ZW', 'BW', 'NA', 'MZ', 'AO', 'MU', 'MW', 'SL', 'GM', 'LR'] },
 
-  { slug: 'australia', name: 'Australia', where: 'in Australia', region: 'Australia', main: 'australia', share: PLAIN_SHARE, of: 'the main grid', country: 'Australia', letter: 'Australia',
+  { slug: 'australia', name: 'Australia', where: 'in Australia', region: 'Oceania', main: 'australia', share: PLAIN_SHARE, of: 'the main grid', country: 'Australia', letter: 'Australia',
     rows: [['Where they are', 'australia', 'The figure is from the Australian Energy', 'AEMO counts around 165', 'Nearly all of it is in two states'], ['What is expected next', 'australia', 'AEMO’s main forecast', 'By 2035-36 it reaches', 'These are forecasts, and'], ['What is planned', 'australia', 'The queue is far bigger', 'There are 225 projects']],
     names: ['Australia', 'Sydney', 'New South Wales', 'NSW', 'Melbourne', 'Victoria', 'Queensland', 'Brisbane', 'South Australia', 'Adelaide', 'Tasmania', 'Canberra', 'Western Australia', 'Perth'], regions: ['AU'] },
 
