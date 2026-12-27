@@ -304,6 +304,38 @@
     }
   ],
   "sources": {
+    "gab_fuel_who": {
+      "publisher": "Inside Climate News, republished by Mother Jones, 21 December 2026",
+      "quote": "Those expenses were instead covered by small commercial and residential customers.",
+      "url": "https://www.motherjones.com/environment/2026/12/georgia-public-utility-commission-regulators-data-center-vote-moratorium-governor-pushback/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "gab_fuel_329": {
+      "publisher": "Inside Climate News, republished by Mother Jones, 21 December 2026, reporting the commission’s staff",
+      "quote": "PSC staff estimated that this amounted to nearly $329 million between 2023 and 2025.",
+      "url": "https://www.motherjones.com/environment/2026/12/georgia-public-utility-commission-regulators-data-center-vote-moratorium-governor-pushback/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "gab_fuel_vote": {
+      "publisher": "Inside Climate News, republished by Mother Jones, 21 December 2026",
+      "quote": "The PSC voted unanimously on Tuesday to require Georgia Power’s largest customers to pay their share of fuel costs.",
+      "url": "https://www.motherjones.com/environment/2026/12/georgia-public-utility-commission-regulators-data-center-vote-moratorium-governor-pushback/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "iebill_dept": {
+      "publisher": "Ireland’s Department of Climate, Energy and the Environment, quoted by Energy Live News, 15 December 2026, on the Friends of the Earth report",
+      "quote": "Outside of the 2021-2022 energy crisis, the estimated household bill impact presented in the [Friends of the Earth] report is less than 2% per annum.",
+      "url": "https://www.energylivenews.com/2026/12/15/datacentres-blamed-for-irelands-high-electricity-bills/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
     "my_joh_55": {
       "publisher": "Deputy Minister of Energy Transition and Water Transformation Abdul Rahman Mohamad, in parliament, reported by Bernama, 8 December 2026 (projects at any stage)",
       "quote": "Johor recording the highest number at 55 projects",
@@ -12091,7 +12123,7 @@
       "result": "Probably a little, but no official body has put a figure on it",
       "plain": "Probably a little. One model, commissioned by campaign groups, says an average home paid about €360 extra from 2015 to 2023. No official body has put a figure on it.",
       "reveal": "Seán Fearon’s model for Friends of the Earth Ireland puts it at about €360 per home over 2015 to 2023, through higher wholesale prices. The regulator says data centres pay their fair proportion of network charges.",
-      "answer": "Probably a little, through more than one route, but no official body has put a euro figure on it. Data centres used 23% of Ireland’s metered electricity in 2025, up from 5% in 2015, by the Central Statistics Office’s count. The first route is the wholesale price that every supplier pays. A study by Seán Fearon of the Autonomous University of Barcelona, commissioned by Friends of the Earth Ireland and Beyond Fossil Fuels, estimates that the average household paid about €360 more between 2015 and 2023 because data centres pushed prices up: up to €715 million across all homes. For 2025 to 2034 it projects a further €295 to €644 per home, depending on how fast data centres grow. The author says the results are model estimates, not predictions. A November 2024 memo from the Department of Public Expenditure, released to RTÉ under freedom of information, said the sector’s demand was “placing upward pressure on electricity prices”, but gave no number. The second route is the grid. The regulator, the CRU, says data centres carry their fair proportion of network charges. Most of those charges are billed per unit of electricity, so the biggest users pay the most, and spreading costs over more demand can lower the cost per unit. Even so, under the CRU’s plan for the next five years a typical home’s network charges rise from €384 to €442 a year by 2029-30, or €490 in its high case, while the largest energy users’ fall by 20%. Over the past few years it went the other way: from 2020 to 2026, network tariffs rose 175% for large energy users and 45% for homes, a CRU commissioner told an Oireachtas committee. A Trinity College Dublin report says it is not possible to tell how much households pay towards data centres through network charges, because the charges are not transparent enough.",
+      "answer": "Probably a little, through more than one route, but no official body has put a euro figure on it. Data centres used 23% of Ireland’s metered electricity in 2025, up from 5% in 2015, by the Central Statistics Office’s count. The first route is the wholesale price that every supplier pays. A study by Seán Fearon of the Autonomous University of Barcelona, commissioned by Friends of the Earth Ireland and Beyond Fossil Fuels, estimates that the average household paid about €360 more between 2015 and 2023 because data centres pushed prices up: up to €715 million across all homes. For 2025 to 2034 it projects a further €295 to €644 per home, depending on how fast data centres grow. The author says the results are model estimates, not predictions. In December 2026 the government’s energy department said the effect in that report, outside the energy crisis of 2021 and 2022, is less than 2% a year. A November 2024 memo from the Department of Public Expenditure, released to RTÉ under freedom of information, said the sector’s demand was “placing upward pressure on electricity prices”, but gave no number. The second route is the grid. The regulator, the CRU, says data centres carry their fair proportion of network charges. Most of those charges are billed per unit of electricity, so the biggest users pay the most, and spreading costs over more demand can lower the cost per unit. Even so, under the CRU’s plan for the next five years a typical home’s network charges rise from €384 to €442 a year by 2029-30, or €490 in its high case, while the largest energy users’ fall by 20%. Over the past few years it went the other way: from 2020 to 2026, network tariffs rose 175% for large energy users and 45% for homes, a CRU commissioner told an Oireachtas committee. A Trinity College Dublin report says it is not possible to tell how much households pay towards data centres through network charges, because the charges are not transparent enough.",
       "world": "Ireland is an outlier: no other country Hum has checked comes close to data centres using 23% of its electricity. An EirGrid forecast had their share of national demand rising from 22% in 2024 to 31% by 2034. Its newer one, on Hum’s page about Ireland, has it rising sooner.",
       "you": false,
       "points": {
@@ -12131,6 +12163,7 @@
       },
       "share": "Are data centres pushing up Irish electricity bills? Probably a little, but no official body has put a figure on it. One model says about €360 per home over 2015 to 2023.",
       "cites": [
+        "iebill_dept",
         "ieb_cso_share",
         "ieb_fearon_past",
         "ieb_fearon_total",
@@ -12242,7 +12275,7 @@
       "result": "Nobody has worked it out. The main charges are frozen until the end of 2028",
       "plain": "Nobody has worked it out. The main charges are frozen until the end of 2028. After that it is disputed: regulators’ staff say new power plants could cost a home about $20 a month.",
       "reveal": "Bills rose about $43 a month since 2023; $16 of that was fuel. Georgia Power has agreed that data centres’ payments will put “downward pressure” of at least $15.00 a month on a typical bill in 2029 to 2031. That isn’t a promise that bills will fall.",
-      "answer": "Nobody has worked it out, and the real test comes after 2028. Rate increases approved by the Georgia Public Service Commission added an average of $43 a month to Georgia Power customers’ bills since 2023. Part of that was a $16-a-month rise for fuel from June 2023, after gas prices jumped. Base rates are now frozen through December 31, 2028. Only fuel costs and storm repairs, mostly from Hurricane Helene, were left outside the freeze, and a deal on those this year cut the average home bill by $4.03 a month. Data centres are why Georgia Power is building so much. Its forecast has peak demand growing by 9,354 MW, from 16,236 MW to 25,590 MW, and in December 2025 the commission voted 5-0 to let it add 9,885 megawatts of new power. The utility has signed contracts with data centres for 7,900 megawatts. Who pays is the open question. Since January 2025, new customers using more than 100 megawatts can be charged on special terms, including the cost of power plants and lines built for them as construction goes ahead. The commission ordered that their payments must put “downward pressure” of at least $8.50 a month on the bill of a typical home using 1,000 kWh a month in 2029, 2030 and 2031, and Georgia Power has since agreed to raise that to $15.00. The utility describes it as about $180 a year in savings. But the commission’s own staff put the cost of the new plants at $3.4 billion a year, about $20 a month for a typical home before counting what data centres pay, and warned that without signed contracts “there is no guarantee those costs will not be passed on to existing customers”.",
+      "answer": "Nobody has worked it out, and the real test comes after 2028. Rate increases approved by the Georgia Public Service Commission added an average of $43 a month to Georgia Power customers’ bills since 2023. Part of that was a $16-a-month rise for fuel from June 2023, after gas prices jumped. Base rates are now frozen through December 31, 2028. Only fuel costs and storm repairs, mostly from Hurricane Helene, were left outside the freeze, and a deal on those this year cut the average home bill by $4.03 a month. In December 2026 the commission ordered the utility’s largest customers, data centres among them, to pay their share of fuel costs. Homes and small businesses had been covering part of it: nearly $329 million from 2023 to 2025, by the commission staff’s estimate. Data centres are why Georgia Power is building so much. Its forecast has peak demand growing by 9,354 MW, from 16,236 MW to 25,590 MW, and in December 2025 the commission voted 5-0 to let it add 9,885 megawatts of new power. The utility has signed contracts with data centres for 7,900 megawatts. Who pays is the open question. Since January 2025, new customers using more than 100 megawatts can be charged on special terms, including the cost of power plants and lines built for them as construction goes ahead. The commission ordered that their payments must put “downward pressure” of at least $8.50 a month on the bill of a typical home using 1,000 kWh a month in 2029, 2030 and 2031, and Georgia Power has since agreed to raise that to $15.00. The utility describes it as about $180 a year in savings. But the commission’s own staff put the cost of the new plants at $3.4 billion a year, about $20 a month for a typical home before counting what data centres pay, and warned that without signed contracts “there is no guarantee those costs will not be passed on to existing customers”.",
       "world": "Georgia isn’t part of PJM, the eastern US grid where estimates of data centres’ effect on bills already exist. Georgia Power plans and charges for its own power plants, so what homes pay depends on the commission’s decisions.",
       "you": false,
       "dontknow": [
@@ -12258,6 +12291,9 @@
       },
       "share": "Are data centres pushing up Georgia Power bills? Nobody has worked it out. The main charges are frozen until the end of 2028. After that, regulators’ staff put the new plants at about $20 a month a home, before data centres pay their share.",
       "cites": [
+        "gab_fuel_vote",
+        "gab_fuel_329",
+        "gab_fuel_who",
         "gab_bills_43",
         "gab_fuel_16",
         "gab_freeze",
