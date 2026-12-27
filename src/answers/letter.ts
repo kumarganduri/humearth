@@ -99,15 +99,39 @@ const PLACES: [id: string, is: RegExp, not?: RegExp][] = [
   ['ireland', ends('ireland'), /northern ireland/i], ['uk', ends('england|scotland|wales|great britain|united kingdom|uk'), /new (england|south wales)/i], ['india', ends('india')],
   ['virginia', ends('virginia', 'VA'), /west virginia/i], ['texas', ends('texas', 'TX')], ['oregon', ends('oregon', 'OR')], ['phoenix', ends('phoenix|phoenix, arizona|phoenix, az')],
   ['canada', ends('canada')], ['australia', ends('australia')], ['germany', ends('germany')], ['spain', ends('spain'), /port of spain/i], ['singapore', ends('singapore')], ['brazil', ends('brazil')],
+  ['uae', ends('uae|united arab emirates')], ['queretaro', ends('quer[eé]taro|quer[eé]taro, mexico')], ['georgia', /(?:^|[\s,])georgia,? (?:USA?|United States)$|, GA$/i], // Georgia is a country too
 ];
 export const placeId = (place = '') => { const p = tidy(place); return PLACES.find(([, is, not]) => is.test(p) && !not?.test(p))?.[0] ?? ''; };
 const LOCAL: Record<string, From> = {
   'council.bills@ireland': { slug: 'ireland-bills', lead: 'Bills in Ireland', skip: 1 }, 'power.bills@ireland': { slug: 'ireland-bills', lead: 'Bills in Ireland', skip: 1 },
   'council.bills@uk': { slug: 'uk-bills', lead: 'Bills in Great Britain' }, 'power.bills@uk': { slug: 'uk-bills', lead: 'Bills in Great Britain' },
   'council.water@phoenix': { slug: 'phoenix-water', lead: 'Water around Phoenix', skip: 1 },
+  'council.bills@georgia': { slug: 'georgia-bills', lead: 'Bills in Georgia' }, 'power.bills@georgia': { slug: 'georgia-bills', lead: 'Bills in Georgia' },
+  'council.water@queretaro': { slug: 'queretaro', lead: 'Water and power in Querétaro' },
+  'council.electricity@uae': { slug: 'uae', lead: 'What data centres use in the UAE' },
   'council.electricity@india': { slug: 'india', lead: 'What data centres use in India' },
   ...Object.fromEntries((['ireland', 'uk', 'virginia', 'texas', 'oregon', 'canada', 'australia', 'germany', 'spain', 'singapore', 'brazil'] as const).map((id) => [`council.electricity@${id}`, { slug: id, lead: '' }])),
 };
+
+/* ---------- a letter that starts with a place ---------- */
+
+/** "/letter#place=Ireland". After the #, so browsers never send it to a server. */
+export const letterHash = (place: string) => `#place=${encodeURIComponent(place)}`;
+/** The place a link carries, or '' when it carries none, or something that isn't a place's name. */
+export function placeFromHash(hash: string): string {
+  const m = /^#place=([^&]*)/.exec(hash);
+  if (!m) return '';
+  try {
+    const p = tidy(decodeURIComponent(m[1]!.replace(/\+/g, ' ')));
+    return /^\p{L}[\p{L}\p{M} ,.’'()-]*$/u.test(p) ? p : '';
+  } catch { return ''; }
+}
+/** What to tick for a place: what Hum has a fact on there, then the usual two, so there are always at least two. */
+export function aboutFor(to: To, place: string, d: Pick<LetterData, 'facts'>): string[] {
+  const id = placeId(place), own = id ? TOPICS[to].map((t) => t.key).filter((k) => d.facts[`${to}.${k}@${id}`]) : [];
+  return [...own, ...START_ABOUT[to].filter((k) => !own.includes(k)).slice(0, Math.max(0, 2 - own.length))];
+}
+export const hasLocalFacts = (place: string, d: Pick<LetterData, 'facts'>) => { const id = placeId(place); return !!id && Object.keys(d.facts).some((k) => k.endsWith(`@${id}`)); };
 
 /* ---------- facts, from the data ---------- */
 

@@ -107,6 +107,132 @@
       "keys": "near living live neighbour neighbor neighbours local town county planning permission proposed planned build building nearby next door house home"
     },
     {
+      "href": "/place",
+      "q": "Your place: data centres in your country, state or county",
+      "sub": "Everything Hum knows about one place, on one page, and what you can do there",
+      "keys": "place places country countries region state county area where live my country; my country; my state; my area; where i live; in my country; in my state"
+    },
+    {
+      "href": "/place/ireland",
+      "q": "Data centres in Ireland: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Ireland Republic of Ireland Dublin Cork Eire"
+    },
+    {
+      "href": "/place/great-britain",
+      "q": "Data centres in Great Britain: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Great Britain United Kingdom UK Britain England Scotland Wales London Slough"
+    },
+    {
+      "href": "/place/germany",
+      "q": "Data centres in Germany: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Germany Deutschland Frankfurt Berlin"
+    },
+    {
+      "href": "/place/spain",
+      "q": "Data centres in Spain: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Spain España Madrid Barcelona Aragón Zaragoza"
+    },
+    {
+      "href": "/place/india",
+      "q": "Data centres in India: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place India Bharat Mumbai Chennai Hyderabad Bengaluru Bangalore Delhi Noida Pune Maharashtra"
+    },
+    {
+      "href": "/place/singapore",
+      "q": "Data centres in Singapore: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Singapore"
+    },
+    {
+      "href": "/place/uae",
+      "q": "Data centres in the UAE and the Gulf: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place UAE United Arab Emirates Emirates Dubai Abu Dhabi Saudi Arabia Riyadh Gulf Middle East"
+    },
+    {
+      "href": "/place/africa",
+      "q": "Data centres in Nigeria and the rest of Africa: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Nigeria Lagos Abuja Africa South Africa Johannesburg Cape Town"
+    },
+    {
+      "href": "/place/australia",
+      "q": "Data centres in Australia: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Australia Sydney New South Wales NSW Melbourne Victoria Queensland Brisbane South Australia Adelaide Tasmania Canberra Western Australia Perth"
+    },
+    {
+      "href": "/place/united-states",
+      "q": "Data centres in the United States: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place United States USA US America"
+    },
+    {
+      "href": "/place/canada",
+      "q": "Data centres in Canada: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Canada Ontario Toronto Quebec Montreal Alberta Calgary Edmonton British Columbia Vancouver"
+    },
+    {
+      "href": "/place/queretaro",
+      "q": "Data centres in Querétaro, Mexico: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Querétaro Mexico México"
+    },
+    {
+      "href": "/place/brazil",
+      "q": "Data centres in Brazil: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Brazil Brasil São Paulo Rio de Janeiro Ceará Fortaleza"
+    },
+    {
+      "href": "/place/virginia",
+      "q": "Data centres in Virginia: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Virginia Northern Virginia Fairfax Prince William County Richmond"
+    },
+    {
+      "href": "/place/loudoun-county",
+      "q": "Data centres in Loudoun County, Virginia: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Loudoun County Ashburn Sterling Leesburg Virginia Northern Virginia"
+    },
+    {
+      "href": "/place/pjm",
+      "q": "Data centres in Ohio, Pennsylvania and nearby states: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place PJM Delaware Illinois Indiana Kentucky Maryland Michigan New Jersey North Carolina Ohio Pennsylvania Tennessee Virginia West Virginia District of Columbia Washington DC Columbus Cleveland Philadelphia Pittsburgh Chicago Baltimore"
+    },
+    {
+      "href": "/place/texas",
+      "q": "Data centres in Texas: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Texas Dallas Fort Worth Houston Austin San Antonio Abilene ERCOT"
+    },
+    {
+      "href": "/place/oregon",
+      "q": "Data centres in Oregon: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Oregon The Dalles Hillsboro Prineville Portland Umatilla Morrow County"
+    },
+    {
+      "href": "/place/georgia",
+      "q": "Data centres in Georgia, USA: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Georgia Atlanta Douglas County Fayette County"
+    },
+    {
+      "href": "/place/phoenix",
+      "q": "Data centres around Phoenix, Arizona: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Phoenix Arizona Mesa Chandler Tempe Goodyear Scottsdale Tucson"
+    },
+    {
       "href": "/planned",
       "q": "A data centre is planned near you: a sheet for its size",
       "sub": "Type the MW: how many homes that is, what is known, and questions to ask at the meeting",

@@ -11,6 +11,8 @@ playwright-report/
 .gstack/
 q/
 topics/
+/place/
+/place.html
 topics.html
 about.html
 404.html

@@ -150,8 +150,8 @@ export function matches<T extends Findable>(q: string, items: T[], max = 6): T[]
 
 export interface LocalHome { langs: string[]; label: string; kwh: number; year: string; by: string }
 
-/** The visitor's country, from the browser's languages (en-GB, de-DE ...): only the region counts. */
-export function homeFor(homes: LocalHome[], languages: readonly string[]): LocalHome | null {
+/** The visitor's country, from the browser's languages (en-GB, de-DE ...): only the region counts. For homes, and for places. */
+export function homeFor<T extends { langs: string[] } = LocalHome>(homes: T[], languages: readonly string[]): T | null {
   for (const tag of languages) {
     const region = tag.split('-')[1]?.toUpperCase();
     if (!region) continue;

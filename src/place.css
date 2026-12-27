@@ -1,0 +1,30 @@
+/* /place: a filter over a plain list. /place/{slug}: one place, its share of electricity as part of a whole bar. */
+.pf label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+.pf input { width: 100%; min-height: 52px; padding: 0 16px; border-radius: var(--rounded-md); border: 1.5px solid #5C6573; background: var(--color-surface); color: var(--color-text); font: inherit; }
+.pf input:focus { border-color: var(--color-focus); }
+/* Room for the visitor's own country before the script puts it there, so the list below doesn't move. */
+.pf-own:not([hidden]) { min-height: 116px; display: flex; flex-direction: column; gap: 6px; }
+.pf-own .rows a { padding-top: 12px; }
+.pf-own .rows li { border-color: var(--color-data-centres); }
+.pf-note:not([hidden]) { display: flex; flex-direction: column; gap: 8px; border-left: 3px solid var(--color-data-centres); padding: 4px 0 4px 14px; overflow-wrap: anywhere; }
+.pf-list { display: flex; flex-direction: column; gap: var(--space-lg); }
+.pf-list [hidden] { display: none; }
+.places .rows span:first-child { font-weight: 700; }
+.places .rows .sub { font-weight: 400; }
+
+.place > section { display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-md); }
+.place h2 { margin: 0; }
+.place h3 { margin: 0; }
+.pc-fig .pc-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.pc-fig ul { gap: 14px; }
+.pc-fig li { display: block; }
+.pc-fig svg { height: 14px; margin-top: 6px; }
+.pc-all { fill: var(--color-surface); }
+.pc-dc { fill: var(--color-data-centres); }
+@media (forced-colors: active) { .pc-all { fill: Canvas; stroke: CanvasText; stroke-width: .4; } .pc-dc { fill: CanvasText; } }
+.pc-gaps { display: flex; flex-direction: column; gap: 10px; }
+.place .see a { display: inline-flex; align-items: center; min-height: 44px; }
+.place .gloss dd { gap: 0; }
+.place .gloss dt a { display: inline-block; padding-block: 10px; }
+.pc-do span:first-child { font-weight: 700; }
+.pc-do .sub { font-weight: 400; }

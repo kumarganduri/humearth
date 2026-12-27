@@ -16,6 +16,7 @@ import { cardText, wrap, wrapEven } from './og';
 import { QUIZ_SIZE } from './pure';
 import { CLAIM_CHOICES, topicSlug } from './render';
 import { START_SIZE } from './planned';
+import { PLACES, shareOf, type Place } from './places';
 import type { AnswersSource, Category, Stamp } from './types';
 
 const C = { night: '#0B0D12', surface: '#161A23', text: '#F2EBDD', muted: '#9BA1AD', ai: '#FFF1C9', dc: '#FFA630', rule: '#2A3038' };
@@ -25,7 +26,7 @@ const VERDICT_COLOUR: Record<Stamp, string> = { NO: '#FF6B5B', PARTLY: '#FFA630'
 /** The claim on the quiz's card. Its verdict is not shown. */
 export const QUIZ_CARD_CLAIM = 'bottle-of-water';
 
-export const CARD_PAGES = ['guess', 'read', 'anywhere', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'planned', 'letter', 'lighter', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
+export const CARD_PAGES = ['guess', 'read', 'anywhere', 'lighter', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'place', 'planned', 'letter', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
 export type CardPage = (typeof CARD_PAGES)[number];
 
 const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${cardText(s)}</text>`;
@@ -45,6 +46,7 @@ function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>,
     case 'topics': return { headline: ["AI’s electricity, water", 'and CO₂: straight answers.'], figure: `${n} reviewed answers`, caption: 'By topic, every number sourced' };
     case 'new': return { headline: ["What’s new on Hum."], figure: `${n} answers so far`, caption: 'Newest first, with a feed to follow' };
     case 'near-a-data-centre': return { headline: ['A data centre is', 'planned near you?'], figure: 'Noise, water, bills, jobs', caption: 'What is known, what is not, and every source' };
+    case 'place': return { headline: ['Data centres', 'in your place.'], figure: `${PLACES.length} places, a page each`, caption: 'Countries, US states and a county: what is known, what is not, and what you can do' };
     case 'planned': {
       const home = lines(toWh(START_SIZE), src.ladder).find((l) => l.key === 'home')!;
       return { headline: ['How big is the data', 'centre planned near you?'], figure: `${amountText(START_SIZE)}: ${home.big} ${home.rest}`, caption: 'At full power all year, a ceiling. What is known, and what to ask' };
@@ -139,3 +141,11 @@ function topicWords(cat: Category, src: AnswersSource): Words {
 }
 export const topicCardSvg = (cat: Category, src: AnswersSource) => frame(plain(topicWords(cat, src)).art, `topics/${topicSlug(cat)}`);
 export const topicCard = (cat: Category, src: AnswersSource) => ({ ogImage: `/og/topics/${topicSlug(cat)}.png`, ogAlt: plain(topicWords(cat, src)).alt });
+
+/** A place's card: its share of electricity where Hum has one, else what its opening answer is about, and the opening answer's result. */
+function placeWords(p: Place, src: AnswersSource): Words {
+  const s = shareOf(p, src);
+  return { lead: 'Data centres', headline: wrap(p.where, 30), figure: s ? `${s.text} of electricity, ${s.year}` : `${p.lead}: what is known`, caption: src.answers.find((a) => a.slug === p.main)!.result };
+}
+export const placeCardSvg = (p: Place, src: AnswersSource) => frame(plain(placeWords(p, src)).art, `place/${p.slug}`);
+export const placeCard = (p: Place, src: AnswersSource) => ({ ogImage: `/og/place/${p.slug}.png`, ogAlt: plain(placeWords(p, src)).alt });

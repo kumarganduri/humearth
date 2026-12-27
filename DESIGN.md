@@ -226,3 +226,6 @@ Small, quiet radii: 3px for bars and badges, 6px for buttons and panels. Bars ar
 | 2026-12-26 | "Press and hold" in the front door's counter card: one small light for each home's whole year | A number in kWh ticking up means nothing to most people; how long you held a button does |
 | 2026-12-26 | /earth's MEASURED badges became ESTIMATED | The sources call their own world totals estimates |
 | 2026-12-26 | "What you can do" on the front door: change your own year, write to the people who decide, check any story | The founder asked for features with an impact on people's lives. Hum told people what is true and left them there; these are for the moment after |
+| 2026-12-27 | Tips on /lighter are numbered only where there are figures to rank them by; the coding tips are a plain list | A number in front of a tip says "this one matters more", and nobody has compared the coding tips |
+| 2026-12-27 | /place: bars compare a place's share with the world's, and gaps come in two lists: what nobody has published, and what Hum hasn't checked | Reviewers outside the US said Hum felt American. A short page that says what is missing is more use than a padded one |
+| 2026-12-27 | "Reply to someone who said this" on every claim starts with what is right in the claim | A verdict stamp sent to a friend feels like a slap |

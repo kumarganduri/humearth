@@ -190,7 +190,9 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 >
 > **[for reporters]** Paste a draft or a press release into https://humearth.org/read, or add the button at https://humearth.org/anywhere and open any story with one click. It puts notes beside it: claims already checked, sizes in everyday terms, and unit slips. The text stays in your browser; nothing is sent. The figures people ask for, each with its source, and how to quote Hum: https://humearth.org/press. To turn a headline's MW, GW or TWh into homes and a share of the world's data centres: https://humearth.org/convert (1 GW at full power all year is 8.76 TWh, about 830,000 US homes; real sites run below full power, and the page says so).
 >
-> **[for local reporters and residents]** Type a planned data centre's size into https://humearth.org/planned and get one sheet: homes, what is known about bills, water, noise and jobs, and eight questions for the meeting. https://humearth.org/letter turns the same questions into a polite letter to a council, an electricity company or an AI company. Hum takes no side, and nothing you type is sent to it.
+> **[for local reporters and residents]** Type a planned data centre's size into https://humearth.org/planned and get one sheet: homes, what is known about bills, water, noise and jobs, and eight questions for the meeting. https://humearth.org/letter turns the same questions into a polite letter to a council, an electricity company or an AI company. Hum takes no side, and nothing you type is sent to it. For twenty countries, states and counties, everything Hum knows is on one page: https://humearth.org/place.
+>
+> **[for people who code with AI agents]** Agents are where one person's use adds up. https://humearth.org/lighter has habits that use less, each with its source, and text to paste into AGENTS.md or CLAUDE.md. Nobody has measured what they save in the big apps, and the page says so.
 >
 > **[for sceptics]** Every claim Hum has checked, sorted by verdict: https://humearth.org/claims. Every sum Hum does, with arithmetic you can type into a calculator: https://humearth.org/sums.
 >

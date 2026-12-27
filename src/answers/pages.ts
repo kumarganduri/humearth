@@ -17,6 +17,7 @@ import { LIGHTER_PATH, lighterBody } from './lighter';
 import { replyLink } from './reply';
 import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, sumsBody } from './extra';
 import { holdHtml } from './hold';
+import { PLACE_PATH, PLACES, placeUrl } from './places';
 import { dotLine, timesFit, todaySlug } from './pure';
 
 export const NAV_LINKS: [href: string, label: string][] = [
@@ -41,7 +42,7 @@ export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href=
 /** Everything else, once, on /about: what it is in a line, so nobody has to guess from a name. */
 export const EVERYTHING: [heading: string, links: [href: string, name: string, what: string][]][] = [
   ['Try it', [['/guess', 'Three guesses', 'Drag a circle, then see the real size'], ['/read', 'Read a story with Hum', 'Paste a news story and get notes beside it'], ['/anywhere', 'Hum on any page', 'A button that opens the story you’re reading in Hum'], ['/quiz', 'True or false?', 'Ten guesses, and a link that deals a friend the same ten'], ['/your-ai-year', 'Your year of AI', 'Your own use, added up'], ['/lighter', 'Use AI with less energy', 'Settings, habits and text to paste'], ['/convert', 'Converter', 'What does 1 GW mean?'], ['/today', 'Today', 'One question a day']]],
-  ['Look it up', [['/topics', 'All topics', 'Every answer, by topic'], ['/claims', 'Claims, checked', 'Every verdict in one list'], ['/in-brief', 'In brief', 'Every answer in a line or two'], ['/near-a-data-centre', 'Living near a data centre', 'Noise, water, bills, jobs'], ['/planned', 'A data centre is planned near you', 'One sheet for its size, with questions for the meeting'], ['/glossary', 'Glossary', 'The words and units'], ['/new', 'What’s new', 'The latest answers, and a feed']]],
+  ['Look it up', [['/topics', 'All topics', 'Every answer, by topic'], ['/claims', 'Claims, checked', 'Every verdict in one list'], ['/in-brief', 'In brief', 'Every answer in a line or two'], ['/near-a-data-centre', 'Living near a data centre', 'Noise, water, bills, jobs'], ['/place', 'Your place', 'Your country, state or county on one page'], ['/planned', 'A data centre is planned near you', 'One sheet for its size, with questions for the meeting'], ['/glossary', 'Glossary', 'The words and units'], ['/new', 'What’s new', 'The latest answers, and a feed']]],
   ['See it', [['/earth', 'The Earth', 'Data centres next to countries'], ['/live', 'Live', 'What AI uses while you watch'], ['/question', 'One question', 'Follow it from your phone and back'], ['/2030', '2030', 'Choose the power, see the CO₂'], ['/daily', 'More or less?', 'A daily pair to compare']]],
   ['Check Hum', [['/how-we-know', 'How we know', 'The method and every source'], ['/sources', 'Source check', 'What a weekly script found, and couldn’t read'], ['/sums', 'Hum’s sums', 'Every sum, to retype'], ['/corrections', 'Corrections', 'What Hum got wrong and fixed']]],
   ['Use it', [['/letter', 'Write a letter', 'To your council, your power company or an AI company'], ['/for-teachers', 'For teachers', 'A lesson to print'], ['/press', 'For journalists', 'Key figures and how to quote them'], ['/open-data', 'Open data', 'Everything as files']]],
@@ -224,7 +225,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/your-ai-year'], ['/lighter'], ['/sources'], ['/near-a-data-centre'], ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/anywhere'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], ['/your-ai-year'], ['/lighter'], ['/sources'], ['/near-a-data-centre'], [PLACE_PATH], ...PLACES.map((p): [string] => [placeUrl(p.slug)]), ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/anywhere'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -292,6 +293,9 @@ export function nearBody(src: AnswersSource): string {
 <p class="lede">If a data centre is planned near you, these are the questions people ask first. Each answer says what is measured, what is only estimated, and what nobody has published yet.</p>
 <p><a class="all-topic" href="/planned">Know how big it is? Get one sheet to print, with questions for the meeting</a></p>
 ${NEAR_GROUPS.map(([h, slugs]) => `<h2>${esc(h)}</h2><ul class="rows">${slugs.map((s) => bySlug.get(s)).filter((a): a is Answer => !!a).map(answerRow).join('')}</ul>`).join('\n')}
+<h2>Your country or state</h2><p>Each of these has a page with all Hum knows about it, and what you can do there.</p>
+<p class="jump">${PLACES.map((p) => `<a href="${placeUrl(p.slug)}">${esc(p.name)}</a>`).join('')}</p>
+<p><a class="all-topic" href="${PLACE_PATH}">Find your place</a></p>
 <p class="muted">Missing a question about your area? <a href="${REPO}/issues/new" rel="noopener noreferrer">Tell Hum what to check next</a>.</p></section>`;
 }
 
@@ -330,6 +334,8 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
   return [
     { href: '/earth', q: 'The Earth: data centres next to countries and cities', sub: 'How the world’s data centres compare with a country’s electricity use, and where the biggest hubs are', keys: `country countries map globe city cities hub hubs where ${places.join(' ')}` },
     { href: '/near-a-data-centre', q: 'Living near a data centre', sub: 'Noise, water, your bill, power plants, jobs and heat, with every source', keys: 'near living live neighbour neighbor neighbours local town county planning permission proposed planned build building nearby next door house home' },
+    { href: PLACE_PATH, q: 'Your place: data centres in your country, state or county', sub: 'Everything Hum knows about one place, on one page, and what you can do there', keys: 'place places country countries region state county area where live my country; my country; my state; my area; where i live; in my country; in my state' },
+    ...PLACES.map((p) => ({ href: placeUrl(p.slug), q: `Data centres ${p.where}: everything Hum knows`, sub: 'On one page, with what nobody has published and what you can do', keys: `place ${p.names.join(' ')}` })),
     { href: '/planned', q: 'A data centre is planned near you: a sheet for its size', sub: 'Type the MW: how many homes that is, what is known, and questions to ask at the meeting', keys: 'planned proposed proposal coming meeting council hearing question questions ask resident residents objection sheet handout print town village size megawatts mw gw; questions to ask; what should i ask; what to ask at the meeting' },
     { href: '/letter', q: 'Write to the people who decide: a letter to your council, power company or an AI company', sub: 'Three taps, then a short, polite letter with questions and sourced facts, to copy, email or print', keys: 'write letter email official officials council councillor planner regulator utility complain complaint object objection contact template sample ask company publish figures; write a letter; letter to my council; write to my council; email my council; who do i write to' },
     { href: '/your-ai-year', q: 'Your year of AI: a calculator', sub: 'Your own electricity, CO₂ and water for a year, from how much you use AI', keys: 'calculator calculate footprint personal mine me my year yearly annual own usage habit habits estimate work out; usage; my usage; ai usage; my ai usage' },
@@ -473,7 +479,7 @@ export function homeBody(src: AnswersSource): string {
 </section>
 
 <section class="fd-band" aria-labelledby="topics-h"><h2 id="topics-h">Browse by topic</h2><div class="shelves">${counts.map(([c, k]) => `<a href="/topics/${topicSlug(c)}"><span>${esc(c)}</span><span class="num muted">${k}</span></a>`).join('')}</div>
-<p class="more-links"><a href="/today">Today’s question</a><a href="/earth">The Earth</a><a href="/convert">Convert a number</a><a href="/your-ai-year">Your year of AI</a><a href="/topics" id="lucky">A random answer</a></p>
+<p class="more-links"><a href="/today">Today’s question</a><a href="/earth">The Earth</a><a href="/place">Your place</a><a href="/convert">Convert a number</a><a href="/your-ai-year">Your year of AI</a><a href="/topics" id="lucky">A random answer</a></p>
 <p class="status">${src.answers.length} reviewed answers. Each source shows the date its quote was checked on its page.</p></section>`;
 }
 

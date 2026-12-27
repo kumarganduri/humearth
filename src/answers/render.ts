@@ -11,6 +11,7 @@
 import { esc } from '../present/format';
 import { needsClaim } from './og';
 import { replySection } from './reply';
+import { placesOf, placeUrl } from './places';
 import type { Answer, AnswerSource, AnswersSource, Calc, Category, Correction, Points, Range, Rung, Stamp } from './types';
 
 export { esc };
@@ -250,6 +251,11 @@ export function wordsLine(a: Answer, src: AnswersSource): string {
   return words.length ? `<p class="words muted">Words explained: ${words.map((g) => `<a href="/glossary#${g.id}">${esc(g.term)}</a>`).join(' · ')}</p>` : '';
 }
 
+/** Links to the pages of the places this answer is about ('' for an answer about no one place). */
+export function placeLine(slug: string): string {
+  return placesOf(slug).map((p) => `<p class="no-print"><a class="all-topic" href="${placeUrl(p.slug)}">Everything Hum knows about data centres ${esc(p.where)}</a></p>`).join('\n');
+}
+
 /** A text's sentences. A stop after a single capital ("D.C.", "U.S.") doesn't end one. */
 export function sentencesOf(text: string): string[] {
   const sentences: string[] = [];
@@ -303,6 +309,7 @@ ${verdict}
 ${correctionNote(a.slug, src)}
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
 ${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
+${placeLine(a.slug)}
 ${a.you ? FOR_YOU : ''}
 ${USE_LESS.includes(a.slug) ? `<p class="all-heat"><a href="/lighter">Use AI with less energy: habits, and settings to copy</a></p>` : ''}
 ${AS_HEAT.includes(a.slug) ? `<p class="all-heat"><a href="/question#w-h">See it as heat: how warm a question, a picture and a video would make a litre of water</a></p>` : ''}

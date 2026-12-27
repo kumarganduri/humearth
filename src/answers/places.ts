@@ -1,0 +1,214 @@
+// The places Hum has an answer on, for /place and /place/{slug} (src/answers/place.ts). Pure: no DOM, no files.
+//
+// No figure is typed here. A row names an answer and, when only part of it is about the place, how the sentences to
+// show begin; the build stops when an answer no longer has that sentence. Names are only for finding a place.
+
+import type { Answer, AnswersSource } from './types';
+
+export const PLACE_PATH = '/place';
+export const placeUrl = (slug: string) => `${PLACE_PATH}/${slug}`;
+
+export const REGIONS = ['Europe', 'Asia and the Middle East', 'Africa', 'Oceania', 'The Americas', 'Inside the United States'] as const;
+
+/** What people ask about any place. The page says which of these Hum hasn't checked there. */
+export const ASKED = { bills: 'Electricity bills', water: 'Water', cuts: 'Power cuts', noise: 'Noise', plants: 'Gas or coal plants', clean: 'How clean the electricity is' } as const;
+export type Asked = keyof typeof ASKED;
+const isAsked = (k: string): k is Asked => Object.hasOwn(ASKED, k);
+/** "plants|New gas plants" is about gas or coal plants, under a label of its own. */
+export const aboutOf = (k: string) => k.split('|')[0]!;
+export const labelOf = (k: string) => k.split('|')[1] ?? (isAsked(k) ? ASKED[k] : k);
+
+/** [what it is about, the answer, how its sentences begin]. With no sentences it is the answer's plain line. */
+export type Row = [about: Asked | (string & {}), from: string, ...starts: string[]];
+
+export interface Place {
+  slug: string;
+  name: string;
+  /** "in Ireland", "around Phoenix" */
+  where: string;
+  region: (typeof REGIONS)[number];
+  /** The answer the page opens with, and the others that are about this place. */
+  main: string;
+  also?: string[];
+  /** The source of its headline figure, when that isn't the first one the answer cites. */
+  source?: string;
+  /** What the opening answer is about, when it isn't data centres' share of the electricity. */
+  lead?: string;
+  /** Finds that share and its year in the opening answer. */
+  share?: RegExp;
+  /** What the share is of, when it isn't all the electricity used there. */
+  of?: string;
+  rows: Row[];
+  /** Gaps noted in answers about something else: [the answer, how the line begins]. */
+  gaps?: [from: string, start: string][];
+  /** Only those, when the answers' own gaps are about something else. */
+  gapsOnly?: true;
+  /** Its name in countries.source.json and in `homes`. */
+  country?: string;
+  /** Its key in grids.source.json. */
+  grid?: string;
+  /** What to write as the place in the letter. */
+  letter?: string;
+  /** Other places on Hum that are part of it, or that it is part of. */
+  see?: string[];
+  /** What people type to find it. */
+  names: string[];
+  /** Places Hum has nothing on alone, for which this page is the closest. */
+  near?: string[];
+  /** The regions in a browser's language tags ("IE" in en-IE). */
+  regions?: string[];
+}
+
+const PLAIN_SHARE = /^About (?<pct>[\d.]+)%.*? in (?<year>\d{4}(?:-\d\d)?)/;
+const EPRI_SHARE = /used (?<pct>[\d.]+)% of the electricity consumed in \w+ in (?<year>\d{4})/;
+
+export const PJM_STATES = ['Delaware', 'Illinois', 'Indiana', 'Kentucky', 'Maryland', 'Michigan', 'New Jersey', 'North Carolina', 'Ohio', 'Pennsylvania', 'Tennessee', 'Virginia', 'West Virginia', 'District of Columbia'];
+
+export const PLACES: Place[] = [
+  { slug: 'ireland', name: 'Ireland', where: 'in Ireland', region: 'Europe', main: 'ireland', also: ['ireland-bills'], share: PLAIN_SHARE, country: 'Ireland', letter: 'Ireland',
+    rows: [['bills', 'ireland-bills'], ['What is expected next', 'ireland', 'The grid operator, EirGrid', 'Almost all the extra demand'], ['Rules for new data centres', 'ireland', 'Since December 2025 the energy regulator', 'It must also match']],
+    names: ['Ireland', 'Republic of Ireland', 'Dublin', 'Cork', 'Eire'], regions: ['IE'] },
+  { slug: 'great-britain', name: 'Great Britain', where: 'in Great Britain', region: 'Europe', main: 'uk', also: ['uk-bills'], share: PLAIN_SHARE, country: 'United Kingdom', letter: 'Great Britain',
+    rows: [['bills', 'uk-bills'], ['What is planned', 'uk', 'The queue is far bigger', 'Requests to connect data centres', 'NESO expects about 5.2 GW'], ['What is expected next', 'uk', 'The grid operator, NESO', 'The meters showed', 'NESO’s forecast was', 'In 2026 it lowered'], ['Having your say', 'what-can-i-do', 'In England, for example']],
+    gaps: [['delete-emails', 'Hum found no published total for the water UK']],
+    names: ['Great Britain', 'United Kingdom', 'UK', 'Britain', 'England', 'Scotland', 'Wales', 'London', 'Slough'], near: ['Northern Ireland'], regions: ['GB'] },
+  { slug: 'germany', name: 'Germany', where: 'in Germany', region: 'Europe', main: 'germany', share: PLAIN_SHARE, country: 'Germany', letter: 'Germany',
+    rows: [['Rules for data centres', 'germany', 'Under its Energy Efficiency Act', 'Data centres that open from July 2026', 'That rises to'], ['What is expected next', 'germany', 'A study for the economy ministry', 'The grid regulator plans']],
+    names: ['Germany', 'Deutschland', 'Frankfurt', 'Berlin'], regions: ['DE'] },
+  { slug: 'spain', name: 'Spain', where: 'in Spain', region: 'Europe', main: 'spain', share: PLAIN_SHARE, country: 'Spain', letter: 'Spain',
+    rows: [['What is planned', 'spain', 'The government says data-centre projects', 'That is capacity, not energy', 'For scale, the highest demand', 'So the permits add up'], ['Rules for new data centres', 'spain', 'In August 2026 the government published', 'Data centres above 1 MW']],
+    names: ['Spain', 'España', 'Madrid', 'Barcelona', 'Aragón', 'Zaragoza'], regions: ['ES'] },
+
+  { slug: 'india', name: 'India', where: 'in India', region: 'Asia and the Middle East', main: 'india', source: 'in_share', share: /in (?<year>\d{4})\. That is an estimate by S&P[^]*?about (?<pct>[\d.]+)% of all the electricity generated/, of: 'share of generation', country: 'India', grid: 'india', letter: 'India',
+    rows: [['clean', 'india', 'Most of India’s electricity comes from fossil fuels', 'Ember says emissions'], ['Today, and what is expected', 'india', 'About 13 TWh in 2024', 'That is an estimate by S&P', 'S&P expects', 'The government expects', 'Capacity (MW or GW) is not the same']],
+    names: ['India', 'Bharat', 'Mumbai', 'Chennai', 'Hyderabad', 'Bengaluru', 'Bangalore', 'Delhi', 'Noida', 'Pune', 'Maharashtra'], regions: ['IN'] },
+  { slug: 'singapore', name: 'Singapore', where: 'in Singapore', region: 'Asia and the Middle East', main: 'singapore', share: PLAIN_SHARE, country: 'Singapore', letter: 'Singapore',
+    rows: [['clean', 'singapore', 'About 94% of Singapore', 'The country relies heavily'], ['Rules for new data centres', 'singapore', 'Singapore is small and short of land', 'So in 2019 the government paused', 'It lifted the pause', 'A new law will license']],
+    names: ['Singapore'], regions: ['SG'] },
+  { slug: 'uae', name: 'The UAE and the Gulf', where: 'in the UAE and the Gulf', region: 'Asia and the Middle East', main: 'uae', share: PLAIN_SHARE, of: 'the UAE only', letter: 'the UAE',
+    rows: [['What is planned', 'uae', 'What is planned is far bigger', 'In Abu Dhabi, G42 and OpenAI', 'These are announcements'], ['plants', 'uae', 'Abu Dhabi is also building'], ['clean', 'uae', 'Today 68% of the UAE'], ['Saudi Arabia', 'uae', 'In Saudi Arabia, the research centre', 'It says that could reach']],
+    names: ['UAE', 'United Arab Emirates', 'Emirates', 'Dubai', 'Abu Dhabi', 'Saudi Arabia', 'Riyadh', 'Gulf', 'Middle East'], near: ['Qatar', 'Doha', 'Kuwait', 'Bahrain', 'Oman'], regions: ['AE', 'SA', 'QA', 'KW', 'BH', 'OM'] },
+
+  { slug: 'africa', name: 'Nigeria and the rest of Africa', where: 'in Nigeria and the rest of Africa', region: 'Africa', main: 'africa', lead: 'Electricity', country: 'Nigeria',
+    rows: [['What Nigeria has', 'africa', 'Estate Intel, a research firm', 'Capacity (MW) is not energy'], ['cuts', 'africa', 'In Nigeria, a lot of the power', 'Aggreko, a company', 'It later switched'], ['South Africa', 'africa', 'South Africa is far ahead', 'The IEA expects it to pass'], ['Today, and what is expected', 'africa', 'About 1.6 TWh in 2025', 'That is an estimate by the International', 'The IEA expects 2.9 TWh', 'That is a projection']],
+    names: ['Nigeria', 'Lagos', 'Abuja', 'Africa', 'South Africa', 'Johannesburg', 'Cape Town'],
+    near: ['Algeria', 'Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cameroon', 'Cape Verde', 'Chad', 'Congo', 'Djibouti', 'Egypt', 'Cairo', 'Eritrea', 'Eswatini', 'Ethiopia', 'Gabon', 'Gambia', 'Ghana', 'Accra', 'Guinea', 'Ivory Coast', 'Côte d’Ivoire', 'Kenya', 'Nairobi', 'Lesotho', 'Liberia', 'Libya', 'Madagascar', 'Malawi', 'Mali', 'Mauritania', 'Mauritius', 'Morocco', 'Mozambique', 'Namibia', 'Niger', 'Rwanda', 'Senegal', 'Seychelles', 'Sierra Leone', 'Somalia', 'Sudan', 'Tanzania', 'Togo', 'Tunisia', 'Uganda', 'Zambia', 'Zimbabwe'],
+    regions: ['NG', 'ZA', 'KE', 'GH', 'EG', 'MA', 'ET', 'TZ', 'UG', 'DZ', 'TN', 'SN', 'CI', 'CM', 'RW', 'ZM', 'ZW', 'BW', 'NA', 'MZ', 'AO', 'MU', 'MW', 'SL', 'GM', 'LR'] },
+
+  { slug: 'australia', name: 'Australia', where: 'in Australia', region: 'Oceania', main: 'australia', share: PLAIN_SHARE, of: 'the main grid', country: 'Australia', letter: 'Australia',
+    rows: [['Where they are', 'australia', 'The figure is from the Australian Energy', 'AEMO counts around 165', 'Nearly all of it is in two states'], ['What is expected next', 'australia', 'AEMO’s main forecast', 'By 2035-36 it reaches', 'These are forecasts, and'], ['What is planned', 'australia', 'The queue is far bigger', 'There are 225 projects']],
+    names: ['Australia', 'Sydney', 'New South Wales', 'NSW', 'Melbourne', 'Victoria', 'Queensland', 'Brisbane', 'South Australia', 'Adelaide', 'Tasmania', 'Canberra', 'Western Australia', 'Perth'], regions: ['AU'] },
+
+  { slug: 'united-states', name: 'United States', where: 'in the United States', region: 'The Americas', main: 'us-share', share: PLAIN_SHARE, country: 'United States', grid: 'us',
+    rows: [['bills', 'bills'], ['cuts', 'blackouts'], ['water', 'drinking-water', 'Across the US, data centres consumed', 'Nobody publishes how much of that'], ['noise', 'data-centre-noise'], ['plants', 'new-gas-plants'], ['plants', 'coal-kept-open'], ['Home values', 'home-values'], ['clean', 'us-share']],
+    see: ['virginia', 'loudoun-county', 'pjm', 'texas', 'oregon', 'georgia', 'phoenix'],
+    names: ['United States', 'USA', 'US', 'America'],
+    near: ['Alabama', 'Alaska', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Florida', 'Hawaii', 'Idaho', 'Iowa', 'Kansas', 'Louisiana', 'Maine', 'Massachusetts', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Mexico', 'New York', 'North Dakota', 'Oklahoma', 'Rhode Island', 'South Carolina', 'South Dakota', 'Utah', 'Vermont', 'Washington State', 'Wisconsin', 'Wyoming'], regions: ['US'] },
+  { slug: 'canada', name: 'Canada', where: 'in Canada', region: 'The Americas', main: 'canada', share: PLAIN_SHARE, country: 'Canada', letter: 'Canada',
+    rows: [['clean', 'canada', 'Canada draws data-centre builders', 'Over 80% of its electricity'], ['Where they are', 'canada', 'Most data centres are in a few cities', 'In 2024 the Canada Energy Regulator reported'], ['What is planned', 'canada', 'In Alberta, companies have asked', 'That is more than the most power', 'A request to connect in Alberta']],
+    names: ['Canada', 'Ontario', 'Toronto', 'Quebec', 'Montreal', 'Alberta', 'Calgary', 'Edmonton', 'British Columbia', 'Vancouver'], near: ['Manitoba', 'Saskatchewan', 'Nova Scotia', 'New Brunswick', 'Newfoundland'], regions: ['CA'] },
+  { slug: 'queretaro', name: 'Querétaro, Mexico', where: 'in Querétaro, Mexico', region: 'The Americas', main: 'queretaro', source: 'qro_publish_2027', lead: 'Water and the grid', letter: 'Querétaro, Mexico',
+    rows: [['Next to the rest of Mexico', 'queretaro', 'By industry figures, Mexico has'], ['water', 'queretaro', 'Water was short before', 'CONAGUA’s official figures', 'Microsoft holds a permit'], ['cuts', 'queretaro', 'The ageing grid']],
+    names: ['Querétaro', 'Mexico', 'México'], regions: ['MX'] },
+  { slug: 'brazil', name: 'Brazil', where: 'in Brazil', region: 'The Americas', main: 'brazil', share: PLAIN_SHARE, country: 'Brazil', letter: 'Brazil',
+    rows: [['What is expected next', 'brazil', 'Brazil’s Energy Research Office', 'In its plan to 2036', 'That would be about'], ['clean', 'brazil', 'EPE says Brazil’s electricity'], ['Rules for tax breaks', 'brazil', 'In September 2026 Brazil passed', 'To qualify, a data centre', 'It must also use no more']],
+    names: ['Brazil', 'Brasil', 'São Paulo', 'Rio de Janeiro', 'Ceará', 'Fortaleza'], regions: ['BR'] },
+
+  { slug: 'virginia', name: 'Virginia', where: 'in Virginia', region: 'Inside the United States', main: 'virginia', share: EPRI_SHARE, letter: 'Virginia', see: ['loudoun-county', 'pjm', 'united-states'],
+    rows: [['bills', 'bill-dollars', 'Virginia has a forecast, not a bill', 'It found today’s rates'], ['cuts', 'blackouts', 'PJM runs the grid for 67 million', 'When a power line fails', 'In Northern Virginia about', 'That time lights flickered'], ['noise', 'data-centre-noise', 'Fairfax County, Virginia', 'Near a cluster of Amazon', 'Residents still said'], ['Diesel generators', 'backup-generators'], ['Jobs', 'jobs', 'Virginia’s legislative watchdog', 'Northern Virginia is the world', 'There, data centre staff'], ['Home values', 'home-values'], ['What is expected next', 'virginia', 'A forecast made for the state’s auditors']],
+    names: ['Virginia', 'Northern Virginia', 'Fairfax', 'Prince William County', 'Richmond'] },
+  { slug: 'loudoun-county', name: 'Loudoun County, Virginia', where: 'in Loudoun County, Virginia', region: 'Inside the United States', main: 'loudoun', source: 'ldn_budget_fy26', lead: 'Tax', letter: 'Loudoun County, Virginia', see: ['virginia', 'pjm'],
+    rows: [['How much there is', 'loudoun', 'Loudoun County, in Northern Virginia', 'The building goes on', 'Together they use at least'], ['noise', 'loudoun', 'Noise complaints are among'], ['Power lines', 'loudoun', 'New power lines run on'], ['water', 'loudoun', 'Data centres use 9% of the county', 'The Piedmont Environmental Council'], ['Rules for new data centres', 'loudoun', 'Since March 18, 2025']],
+    names: ['Loudoun County', 'Ashburn', 'Sterling', 'Leesburg', 'Virginia', 'Northern Virginia'] },
+  { slug: 'pjm', name: 'Ohio, Pennsylvania and nearby states', where: 'in Ohio, Pennsylvania and nearby states', region: 'Inside the United States', main: 'bills', source: 'bills_imm_wholesale', also: ['bill-dollars'], lead: 'Bills', see: ['virginia', 'loudoun-county', 'united-states'],
+    rows: [['bills', 'bill-dollars', 'A University of Pennsylvania researcher', 'Maryland’s consumer advocate put'], ['cuts', 'blackouts', 'PJM runs the grid for 67 million', 'In December 2026 it warned', 'It calls them a last resort'], ['A nuclear plant restarting', 'nuclear-restarts', 'Constellation is restarting', 'Constellation says that helps', 'It isn’t running yet: Constellation']],
+    gaps: [['bill-dollars', 'Nobody has measured the data-centre share'], ['bill-dollars', 'The Ohio and western Maryland figures'], ['bill-dollars', 'The Maryland figures are rough'], ['blackouts', 'Hum found no official report blaming']], gapsOnly: true,
+    names: ['PJM', ...PJM_STATES, 'Washington DC', 'Columbus', 'Cleveland', 'Philadelphia', 'Pittsburgh', 'Chicago', 'Baltimore'] },
+  { slug: 'texas', name: 'Texas', where: 'in Texas', region: 'Inside the United States', main: 'texas', source: 'tx_epri_row', share: EPRI_SHARE, letter: 'Texas', see: ['united-states'],
+    rows: [['What is planned', 'texas', 'ERCOT, the main Texas grid', 'By September 2026, big users', 'That is about 5.5 times', 'A GW measures power'], ['cuts|A law for the biggest users', 'texas', 'Texas passed a law in 2025', 'It covers sites asking', 'They must pay towards'], ['One big campus', 'big-data-centre', 'Crusoe’s campus in Abilene', 'These are the companies’ own plans']],
+    gaps: [['texas', 'Nobody meters every data centre in Texas'], ['texas', 'Nobody publishes how much']], gapsOnly: true,
+    names: ['Texas', 'Dallas', 'Fort Worth', 'Houston', 'Austin', 'San Antonio', 'Abilene', 'ERCOT'] },
+  { slug: 'oregon', name: 'Oregon', where: 'in Oregon', region: 'Inside the United States', main: 'oregon', share: EPRI_SHARE, letter: 'Oregon', see: ['united-states'],
+    rows: [['Two estimates, far apart', 'oregon', 'EPRI, a US electricity', 'A newer study, by the consultancy', 'OPB, Oregon’s public'], ['bills', 'oregon', 'The Oregon Public Utility Commission', 'Oregon passed a law in 2025', 'It puts data centres over', 'After the PUC applied it'], ['water', 'oregon', 'In The Dalles, Google used', 'That was a third'], ['Rules for new data centres', 'oregon', 'In July 2026 Hillsboro'], ['What is expected next', 'oregon', 'Looking ahead, ECOnorthwest', 'EPRI’s 2026 update says Oregon']],
+    names: ['Oregon', 'The Dalles', 'Hillsboro', 'Prineville', 'Portland', 'Umatilla', 'Morrow County'] },
+  { slug: 'georgia', name: 'Georgia, USA', where: 'in Georgia, USA', region: 'Inside the United States', main: 'georgia-bills', source: 'gab_freeze', lead: 'Bills', letter: 'Georgia, USA', see: ['united-states'],
+    rows: [['plants|New gas plants', 'new-gas-plants', 'In Georgia, Georgia Power asked'], ['plants|Coal plants kept open', 'coal-kept-open', 'In Georgia, regulators approved', 'Together they make 4,000 MW', 'Georgia Power points to'], ['water', 'drinking-water', 'In Douglas County, Georgia']],
+    names: ['Georgia', 'Atlanta', 'Douglas County', 'Fayette County'] },
+  { slug: 'phoenix', name: 'The Phoenix area, Arizona', where: 'around Phoenix, Arizona', region: 'Inside the United States', main: 'phoenix-water', source: 'phx_kyl_ag', also: ['heat-island'], lead: 'Water', letter: 'Phoenix, Arizona', see: ['united-states'],
+    rows: [['The heat', 'heat-island'], ['The power grid', 'phoenix-water', 'Electricity is the tighter limit', 'Data centres made up 7%', 'Data centres have asked Arizona'], ['noise', 'data-centre-noise', 'Data centres run cooling machinery', 'Chandler requires new ones'], ['Rules on water', 'phoenix-water', 'In Phoenix, the largest', 'Chandler has limited']],
+    names: ['Phoenix', 'Arizona', 'Mesa', 'Chandler', 'Tempe', 'Goodyear', 'Scottsdale', 'Tucson'] },
+];
+
+export const placeBySlug = (slug: string): Place => { const p = PLACES.find((x) => x.slug === slug); if (!p) throw new Error(`/place: no place "${slug}"`); return p; };
+/** The answers about a place: the one its page opens with, then the others. */
+export const answersOf = (p: Place): string[] => [p.main, ...(p.also ?? [])];
+/** The places an answer is about, for the link on its page. */
+export const placesOf = (slug: string): Place[] => PLACES.filter((p) => answersOf(p).includes(slug));
+
+/** Data centres' share of a place's electricity, as its answer gives it, or null when Hum has none. */
+export function shareIn(texts: string[], re: RegExp): { pct: number; text: string; year: string } | null {
+  for (const t of texts) { const g = re.exec(t)?.groups; if (g) return { pct: Number(g.pct), text: `${g.pct}%`, year: g.year! }; }
+  return null;
+}
+export function shareOf(p: Place, src: Pick<AnswersSource, 'answers'>) {
+  if (!p.share) return null;
+  const a = src.answers.find((x) => x.slug === p.main) as Answer, s = shareIn([a.plain, a.answer], p.share);
+  if (!s) throw new Error(`/place/${p.slug}: the share isn't in "${p.main}" any more`);
+  return s;
+}
+export const worldShare = (src: Pick<AnswersSource, 'answers'>) => shareIn([src.answers.find((x) => x.slug === 'world-share')!.plain], PLAIN_SHARE)!;
+
+/* ---------- the filter on /place ---------- */
+
+export interface CountryUse { name: string; twh: number }
+/** What /place's script needs: names to look through, and the countries Hum has only an electricity total for. */
+export interface PlaceData { places: { slug: string; names: string[]; near: string[]; langs: string[] }[]; countries: CountryUse[]; year: number; world: number }
+
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.’']/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+/** Every word typed starts a word of the name, in order: "north car" is North Carolina, and "northern ireland" isn't Ireland. */
+function fits(typed: string[], name: string): boolean {
+  let at = 0;
+  const words = fold(name);
+  for (const t of typed) { while (at < words.length && !words[at]!.startsWith(t)) at++; if (at++ >= words.length) return false; }
+  return true;
+}
+
+export interface PlaceHits {
+  /** Places with a page. */
+  slugs: string[];
+  /** The place typed is only in the bigger place these pages are about ("Kenya"), by the name Hum knows it by. */
+  within: string | null;
+  /** A whole country Hum has no answer for, with its yearly electricity. */
+  country: CountryUse | null;
+}
+
+export function findPlaces(typed: string, d: PlaceData): PlaceHits {
+  const words = fold(typed.replace(/^\s*the\s+(?=\S)/i, ''));
+  const all = d.places.map((p) => p.slug);
+  if (!words.length) return { slugs: typed.trim() ? [] : all, within: null, country: null };
+  const long = words.join('').length >= 3;
+  const country = (long && d.countries.find((c) => fits(words, c.name))) || null;
+  const whole = (n: string) => fold(n).join(' ') === words.join(' ');
+  // A whole name comes before the start of another: "India" isn't Indiana, and "Niger" isn't Nigeria.
+  for (const is of [whole, (n: string) => fits(words, n)]) {
+    const slugs = d.places.filter((p) => p.names.some(is)).map((p) => p.slug);
+    if (slugs.length) return { slugs, within: null, country };
+    for (const p of long ? d.places : []) { const n = p.near.find(is); if (n) return { slugs: [p.slug], within: n, country }; }
+  }
+  return { slugs: [], within: null, country };
+}
+
+export const withThe = (name: string) => (/^(United|Netherlands)/.test(name) ? `the ${name}` : name);
+const twh = (v: number) => `${Math.round(v).toLocaleString('en-US')} TWh`;
+/** The world's data centres next to everything one country uses: "about 3.6 times as much as Sweden uses for everything". */
+export function nextToWorld(c: CountryUse, world: number, year: number): string {
+  const r = world / c.twh, name = withThe(c.name);
+  const size = r >= 1.1 ? `about ${Number(r.toPrecision(2))} times as much as ${name} uses for everything`
+    : r > 0.9 ? `about as much as ${name} uses for everything` : `about ${Math.round(r * 100)}% of what ${name} uses for everything`;
+  return `All the world’s data centres together use ${size}: ${twh(world)}, next to ${twh(c.twh)} (${year}).`;
+}
+
+/** What the front page's question box opens with: for a place Hum has nothing on, and for one it has a page on. Worded so
+ *  that the box finds no answer and offers to send it (tested); the visitor can change every word first. */
+export const askToAdd = (place: string) => `Please check data centres in ${place} next: Hum has nothing on them yet`;
+export const askMissing = (place: string) => `Something is missing on ${place}. Please add: `;

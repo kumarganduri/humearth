@@ -11,7 +11,8 @@ import { decompress } from 'wawoff2';
 import { cardSvg, OG_PAGES, OG_W, personalCardSvg, type OgData } from '../src/present/og';
 import { resultRange } from '../src/present/share-preview';
 import { answerCardSvg } from '../src/answers/og';
-import { CARD_PAGES, pageCardSvg, topicCardSvg } from '../src/answers/cards';
+import { CARD_PAGES, pageCardSvg, placeCardSvg, topicCardSvg } from '../src/answers/cards';
+import { PLACES } from '../src/answers/places';
 import { topicSlug } from '../src/answers/render';
 import { CATEGORIES } from '../src/answers/types';
 import { yearCompare } from '../src/present/year';
@@ -85,8 +86,9 @@ console.log(`wrote dist/og/q/*.png (${answers.length} answer cards)`);
 
 // The generated pages that aren't answers (/quiz, /convert, /claims…): one card each.
 mkdirSync('dist/og/topics', { recursive: true });
+mkdirSync('dist/og/place', { recursive: true });
 const topics = CATEGORIES.filter((c) => answers.some((a) => a.cat === c));
-const cards: [string, string][] = [...CARD_PAGES.map((p): [string, string] => [p, pageCardSvg(p, answersSource)]), ...topics.map((c): [string, string] => [`topics/${topicSlug(c)}`, topicCardSvg(c, answersSource)])];
+const cards: [string, string][] = [...CARD_PAGES.map((p): [string, string] => [p, pageCardSvg(p, answersSource)]), ...topics.map((c): [string, string] => [`topics/${topicSlug(c)}`, topicCardSvg(c, answersSource)]), ...PLACES.map((p): [string, string] => [`place/${p.slug}`, placeCardSvg(p, answersSource)])];
 for (const [page, svg] of cards) {
   const img = draw(svg).render();
   writeFileSync(`dist/og/${page}.png`, Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256)));

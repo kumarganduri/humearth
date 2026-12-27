@@ -17,6 +17,7 @@ import { validateAnswersSource } from '../src/answers/schema';
 import { answerPages, answersFile, feedXml, FOOTER_HTML, homeBody, pageShell, REPO, sitemapXml, todayBody } from '../src/answers/pages';
 import { answersCsv, dataBody, sourcesCsv } from '../src/answers/data';
 import { pageCard } from '../src/answers/cards';
+import { placePages } from '../src/answers/place';
 import { GUESS_PATH, guessBody, guessData, guessRounds } from '../src/answers/guess';
 import { dataLd, sumsCsv } from '../src/answers/extra';
 import { homesData } from '../src/answers/render';
@@ -151,9 +152,9 @@ try {
   // Place names search can send to The Earth: the countries and hubs that page actually shows.
   const places = [...readJson<CountriesFile>(COUNTRIES_OUT)!.countries.map((c) => c.name), ...readJson<HubsFile>(HUBS_OUT)!.hubs.flatMap((h) => [h.name, h.country])];
   const answersJson = `${JSON.stringify(answersFile(src, answersHash, prevAnswers?.contentHash === answersHash ? prevAnswers.builtAt : today, places), null, 2)}\n`;
-  const pages = answerPages(src);
+  const pages = { ...answerPages(src), ...placePages(src, { countries: readJson<CountriesFile>(COUNTRIES_OUT)!, grids: readJson<GridsFile>(GRIDS_OUT)! }) };
   // Generated pages are rebuilt from scratch, so a removed answer can't leave an old page behind.
-  for (const dir of ['q', 'topics']) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); }
+  for (const dir of ['q', 'topics', 'place']) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); }
   for (const [file, body] of Object.entries(pages)) writeFileSync(file, body);
   // The weekly source check: its results (data/freshness.json) joined with the source files.
   const sourceFiles = Object.fromEntries(readdirSync('data/sources').filter((f) => f.endsWith('.source.json')).map((f) => [f.replace('.source.json', ''), JSON.parse(readFileSync(`data/sources/${f}`, 'utf8'))]));
@@ -186,7 +187,7 @@ try {
   }));
   writeFileSync('public/sitemap.xml', sitemapXml(src));
   writeFileSync('public/feed.xml', feedXml(src));
-  console.log(`wrote ${Object.keys(pages).length} answer and topic pages (${src.answers.length} answers)`);
+  console.log(`wrote ${Object.keys(pages).length} answer, topic and place pages (${src.answers.length} answers)`);
   for (const [file, body] of [
     [ANSWERS_OUT, answersJson],
     [HOME_OUT, `<!-- ${banner} -->\n${homeBody(src)}\n`],
