@@ -127,7 +127,7 @@ describe('the pages are wired in', () => {
     expect((FOOTER_HTML.match(/<a /g) ?? []).length).toBeLessThanOrEqual(8);
     const listed = EVERYTHING.flatMap(([, l]) => l.map(([href]) => href));
     expect(new Set(listed).size).toBe(listed.length);
-    const own = [...sitemapXml(src).matchAll(/humearth\.org(\/[^<]*)</g)].map((m) => m[1]!).filter((u) => u !== '/' && u !== '/about' && !/^\/(q|topics)\//.test(u));
+    const own = [...sitemapXml(src).matchAll(/humearth\.org(\/[^<]*)</g)].map((m) => m[1]!).filter((u) => u !== '/' && u !== '/about' && !/^\/(q|topics|place)\//.test(u));
     expect([...listed].sort()).toEqual(own.sort());
   });
   it('no link goes through a redirect: page addresses never end in .html', () => {

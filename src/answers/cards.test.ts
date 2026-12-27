@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { answerCardSvg, answerLayout, needsClaim } from './og';
-import { CARD_PAGES, pageCard, pageCardSvg, QUIZ_CARD_CLAIM, topicCardSvg } from './cards';
+import { CARD_PAGES, pageCard, pageCardSvg, placeCard, placeCardSvg, QUIZ_CARD_CLAIM, topicCardSvg } from './cards';
+import { PLACES } from './places';
 import { lines, START, toWh } from './convert';
 import { checkedClaims } from './extra';
 import { answerPages } from './pages';
@@ -14,17 +15,16 @@ const texts = (svg: string) => [...svg.matchAll(/<text x="([\d.]+)"([^>]*)>(.*?)
 describe('cards for the generated pages', () => {
   it('each page points at its own card, with words for people who can’t see it', () => {
     const pages = answerPages(src);
-    for (const p of CARD_PAGES.filter((x) => !['open-data', 'today', 'guess'].includes(x))) { // written by build-data; a page of its own
+    for (const p of CARD_PAGES.filter((x) => !['open-data', 'today', 'guess', 'place'].includes(x))) { // written by build-data, a page of its own; /place in place.test.ts
       expect(pages[`${p}.html`], p).toContain(`content="https://humearth.org/og/${p}.png"`);
       expect(pages[`${p}.html`], p).not.toContain('/og/home.png');
     }
-    const alts = CARD_PAGES.map((p) => pageCard(p, src).ogAlt);
+    const alts = [...CARD_PAGES.map((p) => pageCard(p, src).ogAlt), ...PLACES.map((p) => placeCard(p, src).ogAlt)];
     expect(new Set(alts).size).toBe(alts.length);
     for (const a of alts) expect(a).not.toMatch(/undefined|NaN/);
   });
   it('is a 1200x630 SVG with escaped text that stays inside the picture', () => {
-    for (const p of CARD_PAGES) {
-      const svg = pageCardSvg(p, src);
+    for (const [p, svg] of [...CARD_PAGES.map((x) => [x, pageCardSvg(x, src)] as const), ...PLACES.map((x) => [x.slug, placeCardSvg(x, src)] as const)]) {
       expect(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"')).toBe(true);
       expect(svg).not.toMatch(/&(?!amp;|lt;|gt;|quot;|#39;)|undefined|NaN/);
       expect(svg).not.toContain('₂'); // not in the card fonts
@@ -33,7 +33,7 @@ describe('cards for the generated pages', () => {
     }
   });
   it('body text stays inside the picture too', () => {
-    for (const svg of [...CARD_PAGES.map((p) => pageCardSvg(p, src)), ...CATEGORIES.filter((x) => src.answers.some((a) => a.cat === x)).map((c) => topicCardSvg(c, src))]) {
+    for (const svg of [...CARD_PAGES.map((p) => pageCardSvg(p, src)), ...CATEGORIES.filter((x) => src.answers.some((a) => a.cat === x)).map((c) => topicCardSvg(c, src)), ...PLACES.map((p) => placeCardSvg(p, src))]) {
       for (const t of texts(svg)) if (t.attrs.includes('Next')) expect(t.x + t.t.length * t.size * 0.47, t.t).toBeLessThan(1140);
     }
   });

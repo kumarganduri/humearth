@@ -55,16 +55,16 @@ export function productionHeaders(file = resolve(import.meta.dirname, 'public/_h
   return out;
 }
 
-/** Answer and topic pages written by `npm run build:data` (q/*.html, topics/*.html, topics.html), one rollup input each. */
+/** Answer, topic and place pages written by `npm run build:data` (q/*.html, topics/*.html, place/*.html, topics.html), one rollup input each. */
 function generatedPages(): Record<string, string> {
   const out: Record<string, string> = {};
   const topics = resolve(import.meta.dirname, 'topics.html');
   if (existsSync(topics)) out.topics = topics;
-  for (const page of ['about', '404', 'near-a-data-centre', 'your-ai-year', 'sources', 'new', 'for-teachers', 'open-data', 'corrections', 'glossary', 'press', 'quiz', 'convert', 'planned', 'letter', 'claims', 'in-brief', 'sums', 'guess', 'read', 'anywhere']) {
+  for (const page of ['about', '404', 'near-a-data-centre', 'place', 'your-ai-year', 'sources', 'new', 'for-teachers', 'open-data', 'corrections', 'glossary', 'press', 'quiz', 'convert', 'planned', 'letter', 'claims', 'in-brief', 'sums', 'guess', 'read', 'anywhere']) {
     const abs = resolve(import.meta.dirname, `${page}.html`);
     if (existsSync(abs)) out[page] = abs;
   }
-  for (const dir of ['q', 'topics']) {
+  for (const dir of ['q', 'topics', 'place']) {
     const abs = resolve(import.meta.dirname, dir);
     if (!existsSync(abs)) continue;
     for (const f of readdirSync(abs)) if (f.endsWith('.html')) out[`${dir}/${f.slice(0, -5)}`] = resolve(abs, f);

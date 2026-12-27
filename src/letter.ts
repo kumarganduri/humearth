@@ -2,13 +2,14 @@
 //
 //   a choice / a typed detail ──► the same pure functions ──► the letter in the box, unless the visitor has edited it:
 //                                                              then Hum asks first, and leaves their words alone
+//   /letter#place=Ireland (from /place) ──► the place filled in, and what Hum has facts on there ticked
 //
 // Nothing here is sent, stored or put in the address.
 import './analytics';
 import './base.css';
 import './answers.css';
 import './letter.css';
-import { letter, mailLink, NO_NAME, paperHtml, questionsOf, sizeOf, WHO, type Choices, type Letter, type LetterData, type To } from './answers/letter';
+import { aboutFor, letter, mailLink, NO_NAME, paperHtml, placeFromHash, questionsOf, sizeOf, WHO, type Choices, type Letter, type LetterData, type To } from './answers/letter';
 import { homeFor, type LocalHome } from './answers/pure';
 import { sayer } from './answers/say';
 
@@ -64,7 +65,20 @@ function start() {
     say(problem && c.to !== 'ai' ? sizeSay.textContent! : `The letter has changed. It asks ${n} ${n === 1 ? 'question' : 'questions'}.`);
   };
 
+  /** A link from a place's page: its name in the box, and what Hum has facts on there ticked. */
+  const fromLink = () => {
+    const place = placeFromHash(location.hash);
+    if (!place) return false;
+    $<HTMLInputElement>('lt-place').value = place;
+    for (const to of ['council', 'power'] as const) {
+      const about = aboutFor(to, place, data);
+      for (const i of form.querySelectorAll<HTMLInputElement>(`input[name="${to}"]`)) i.checked = about.includes(i.value);
+    }
+    return true;
+  };
+
   form.addEventListener('input', change);
+  addEventListener('hashchange', () => { if (fromLink()) change(); });
   form.addEventListener('submit', (e) => e.preventDefault());
   box.addEventListener('input', () => { if (box.value === written) ask.hidden = true; follow(); });
   $('lt-new').addEventListener('click', () => { write(); box.focus(); say('This is a new letter from your choices.'); });
@@ -85,7 +99,7 @@ function start() {
   for (const f of form.querySelectorAll('fieldset')) f.disabled = false;
   box.disabled = false;
   box.rows = 8; // from here on its height follows the text
-  follow();
+  if (fromLink()) write(); else follow();
   let width = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; const said = done.textContent; follow(); done.textContent = said; } });
 }
