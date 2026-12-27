@@ -41,3 +41,19 @@ test('the pasted story never leaves the page', async ({ page }) => {
   expect(page.url()).toMatch(/\/read$/);
   expect(await page.evaluate(() => Object.keys(localStorage).concat(Object.keys(sessionStorage)).filter((k) => /read|text|story/i.test(k)))).toEqual([]);
 });
+
+test('back from an answer: the notes are still there, and so is where the story came from', async ({ page }) => {
+  const story = 'A 400 MW data centre could be built here. One resident said ChatGPT drinks a bottle of water for every email it writes.';
+  await page.goto(`/read#t=${encodeURIComponent(story)}`);
+  await expect(page.locator('#rd-out')).toContainText('Didn’t press it?');
+  const notes = await page.locator('.rd-note').count();
+  await page.locator('.rd-note a[href="/q/bottle-of-water#reply"]').click();
+  await expect(page.locator('#reply')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('.rd-note')).toHaveCount(notes);
+  await expect(page.locator('#rd-out')).toContainText('Didn’t press it?');
+  expect(await page.evaluate(() => JSON.stringify(history.state) + location.href)).not.toContain('resident');
+  await page.locator('#rd-again').click();
+  await page.reload();
+  await expect(page.locator('#rd-out')).toBeHidden();
+});

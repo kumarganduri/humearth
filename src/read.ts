@@ -17,6 +17,8 @@ const FROM = {
   button: '<p class="rd-care">Sent here by your Hum button. It hasn’t left your browser. <span class="muted">Didn’t press it? Then this text came in a link, and Hum didn’t write it.</span></p>',
 };
 
+interface Came { from: keyof typeof FROM; y: number }
+
 function start() {
   const json = $('read-data')?.textContent, root = $('rd'), box = $<HTMLTextAreaElement>('rd-t'), inn = $('rd-in'), out = $('rd-out'), msg = $('rd-msg');
   if (!json || !root || !box || !inn || !out || !msg) return;
@@ -24,19 +26,24 @@ function start() {
   const homes = $('homes-data')?.textContent;
   const home = homes ? homeFor(JSON.parse(homes) as LocalHome[], navigator.languages ?? [navigator.language]) : null;
 
+  // Kept with this page's place in the browser's history, for coming back to it: never the text itself.
+  const remember = (from: keyof typeof FROM, y = 0) => history.replaceState({ from, y } satisfies Came, '');
+
   const show = (text: string, from: 'box' | 'example' | 'button' = 'box', cut = text.length > READ_MAX) => {
     if (text.trim().length < READ_MIN) { msg.textContent = 'Paste a sentence or more.'; box.focus(); return; }
     msg.textContent = '';
     const r: Reading = read(text, d, home);
     out.innerHTML = FROM[from] + readingHtml(r, d) + (cut ? '<p class="muted">This story is very long. Hum read the first 40,000 characters.</p>' : '');
+    remember(from);
     out.hidden = false; inn.hidden = true;
     root.classList.add('open');
     scrollTo({ top: 0 });
     out.querySelector<HTMLElement>('#rd-sum')!.focus({ preventScroll: true });
     // A tapped number lights its note for a moment's reading, and the note's number leads back.
     out.addEventListener('click', (e) => {
-      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.rd-n, a.rd-back');
-      if (!a) return;
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a');
+      if (a && !a.matches('.rd-n, .rd-back')) remember(from, scrollY);
+      if (!a?.matches('.rd-n, .rd-back')) return;
       e.preventDefault();
       const to = document.getElementById(a.hash.slice(1));
       out.querySelector('.rd-now')?.classList.remove('rd-now');
@@ -48,7 +55,7 @@ function start() {
       const done = out.querySelector('#rd-done')!;
       try { await navigator.clipboard.writeText(notesText(r, d)); done.textContent = 'Copied.'; } catch { done.textContent = 'Couldn’t copy here.'; }
     });
-    out.querySelector('#rd-again')!.addEventListener('click', () => { out.hidden = true; out.replaceChildren(); inn.hidden = false; root.classList.remove('open'); box.value = ''; box.focus(); });
+    out.querySelector('#rd-again')!.addEventListener('click', () => { out.hidden = true; out.replaceChildren(); inn.hidden = false; root.classList.remove('open'); history.replaceState(null, ''); box.value = ''; box.focus(); });
   };
   $('rd-go')!.addEventListener('click', () => show(box.value));
   $('rd-ex')!.addEventListener('click', () => show(EXAMPLE, 'example'));
@@ -70,6 +77,17 @@ function start() {
   };
   arrive();
   addEventListener('hashchange', arrive);
+
+  // Back from an answer: the browser puts the text back in the box, and the notes come back with it.
+  addEventListener('pageshow', () => {
+    const came = history.state as Partial<Came> | null;
+    if (!out.hidden || !came?.from || !(came.from in FROM)) return;
+    const text = came.from === 'example' ? EXAMPLE : box.value;
+    if (text.trim().length < READ_MIN) return;
+    const y = came.y ?? 0;
+    show(text, came.from);
+    if (y) requestAnimationFrame(() => scrollTo({ top: y }));
+  });
 }
 
 start();

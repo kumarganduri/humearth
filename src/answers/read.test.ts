@@ -157,7 +157,11 @@ describe('reading a story: on the page', () => {
     // The one address change allowed is the one that takes a story out of it.
     const out = "history.replaceState(null, '', location.pathname + location.search);", source = readFileSync('src/read.ts', 'utf8');
     expect(source.split(out)).toHaveLength(2);
-    const code = source.replace(out, '');
+    // The browser's history may keep where a story came from and how far down the page was, never its words: these lines only.
+    const kept = ["history.replaceState({ from, y } satisfies Came, '');", "history.replaceState(null, ''); box.value = '';", 'const came = history.state as Partial<Came> | null;'];
+    for (const line of kept) expect(source.split(line), line).toHaveLength(2);
+    expect(source).toContain('interface Came { from: keyof typeof FROM; y: number }');
+    const code = [out, ...kept].reduce((c, line) => c.replace(line, ''), source);
     expect(code).not.toMatch(/fetch\(|sendBeacon|localStorage|sessionStorage|XMLHttpRequest|history\.|location\.(hash|href|search)\s*=/);
   });
 });
