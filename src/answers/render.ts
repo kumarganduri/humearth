@@ -10,6 +10,7 @@
 
 import { esc } from '../present/format';
 import { needsClaim } from './og';
+import { replySection } from './reply';
 import type { Answer, AnswerSource, AnswersSource, Calc, Category, Correction, Points, Range, Rung, Stamp } from './types';
 
 export { esc };
@@ -315,6 +316,7 @@ ${a.why ? `<details><summary>${a.stamp === 'NO' || a.stamp === 'PARTLY' ? 'Why t
 ${UNITS_HTML}
 </div>
 ${wordsLine(a, src)}
+${replySection(a)}
 <section aria-labelledby="send-h"><h2 id="send-h">Send this answer</h2><p class="muted">${esc(a.share)}</p>${shareHtml(a.share, SITE + answerUrl(a.slug))}</section>
 <section aria-labelledby="next-h"><h2 id="next-h">Next questions</h2><ul class="next">${nexts}</ul>${inTopic > 1 ? `<p class="words"><a class="all-topic" href="/topics/${topicSlug(a.cat)}">All ${inTopic} answers about “${esc(a.cat)}”</a></p>` : ''}</section>
 </article>`;

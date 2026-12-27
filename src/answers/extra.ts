@@ -8,6 +8,7 @@
 
 import { csv } from './data';
 import { answerUrl, esc, ICON, SITE } from './render';
+import { replyLink } from './reply';
 import { CATEGORIES, type Answer, type AnswersSource, type Stamp } from './types';
 
 /* ---------- /claims ---------- */
@@ -25,7 +26,7 @@ export const checkedClaims = (src: AnswersSource) => src.answers.filter((a) => a
 export function claimsBody(src: AnswersSource): string {
   const claims = checkedClaims(src);
   const groups = VERDICT_ORDER.map(([stamp, label, id]) => ({ stamp, label, id, list: claims.filter((a) => a.stamp === stamp) })).filter((g) => g.list.length);
-  const row = (a: Answer) => `<li><a href="${answerUrl(a.slug)}"><span>${esc(a.heard!)}</span><span class="s"><span aria-hidden="true">${ICON[a.stamp!]}</span> ${a.stamp}</span><span class="sub">${esc(a.plain)}</span></a></li>`;
+  const row = (a: Answer) => `<li><a href="${answerUrl(a.slug)}"><span>${esc(a.heard!)}</span><span class="s"><span aria-hidden="true">${ICON[a.stamp!]}</span> ${a.stamp}</span><span class="sub">${esc(a.plain)}</span></a>${replyLink(a.slug, a.heard!, 'row-reply no-print')}</li>`;
   return `<article class="answer about">
 <h1>Claims, checked</h1>
 <p class="lede">${claims.length} things people say about the electricity, water and CO₂ of AI and data centres, and what the sources say about each.</p>

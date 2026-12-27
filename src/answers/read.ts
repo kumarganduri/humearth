@@ -13,6 +13,7 @@
 import { ENERGY_UNITS, energyText, HOURS_A_YEAR, isPower, lines, POWER_UNITS, typedNumber, type Unit } from './convert';
 import { READ_MAX, READ_MIN, READ_PATH, type LocalHome } from './pure';
 import { esc, homesData, SITE } from './render';
+import { replyLink } from './reply';
 import type { AnswersSource, GlossaryTerm, Rung, Stamp } from './types';
 
 export { READ_MAX, READ_MIN, READ_PATH };
@@ -279,7 +280,8 @@ export function noteHtml(x: Note, d: ReadData): string {
   const g = x.id ? d.glossary.find((y) => y.id === x.id) : undefined;
   const lead = x.kind === 'claim' && !a?.stamp ? 'Hum has a page on this' : g ? g.term : LEAD[x.kind];
   const more = a ? `<a href="/q/${a.slug}">See the sources</a>` : x.kind === 'size' ? '<a href="/convert">Convert another</a>' : g ? `<a href="/glossary#${g.id}">Glossary</a>` : '';
-  return `<li id="n${x.n}" class="rd-note k-${x.kind}"><p class="rd-lead"><a href="#r${x.n}" class="rd-back num" aria-label="Back to the text, note ${x.n}">${x.n}</a> ${esc(lead)}${a?.stamp ? ` <span class="rd-stamp s-${a.stamp === 'NOBODY KNOWS' ? 'nobody' : a.stamp.toLowerCase()}">${esc(a.stamp)}</span>` : ''}</p><p>${esc(x.text)} ${more}</p></li>`;
+  const reply = a?.stamp ? `<p class="rd-links">${more}${replyLink(a.slug, `this, note ${x.n}`)}</p>` : '';
+  return `<li id="n${x.n}" class="rd-note k-${x.kind}"><p class="rd-lead"><a href="#r${x.n}" class="rd-back num" aria-label="Back to the text, note ${x.n}">${x.n}</a> ${esc(lead)}${a?.stamp ? ` <span class="rd-stamp s-${a.stamp === 'NOBODY KNOWS' ? 'nobody' : a.stamp.toLowerCase()}">${esc(a.stamp)}</span>` : ''}</p><p>${esc(x.text)}${reply ? '' : ` ${more}`}</p>${reply}</li>`;
 }
 
 export function readingHtml(r: Reading, d: ReadData): string {

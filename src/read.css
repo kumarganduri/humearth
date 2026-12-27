@@ -22,6 +22,8 @@ main.v4:has(.rd.open) { max-width: 1120px; }
 .rd-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
 .rd-note { font-size: .95rem; display: flex; flex-direction: column; gap: 4px; scroll-margin: 80px; }
 .rd-note a:not(.rd-back) { color: var(--color-data-centres); }
+.rd-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.rd-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .rd-lead { font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .rd-stamp { font: 600 .75rem/1 var(--num); letter-spacing: .06em; padding: 4px 6px; border: 1.5px solid currentColor; border-radius: var(--rounded-sm); }
 .rd-h { font: 400 1.6rem/1.15 var(--display); margin: 12px 0 0; }

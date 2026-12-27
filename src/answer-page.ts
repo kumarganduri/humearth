@@ -4,9 +4,11 @@ import './analytics';
 import './base.css';
 import './answers.css';
 import { bindShares } from './answers/share';
+import { startReply } from './reply';
 import { homeFor, localLine, searchHash, wordsFromPath, type LocalHome } from './answers/pure';
 
 bindShares();
+startReply();
 
 const line = document.getElementById('local');
 const homes = document.getElementById('homes-data')?.textContent;

@@ -13,6 +13,7 @@ import { PLANNED_PATH, plannedBody } from './planned';
 import { LETTER_PATH, letterBody } from './letter';
 import { READ_PATH, readBody } from './read';
 import { ANYWHERE_PATH, anywhereBody } from './anywhere';
+import { replyLink } from './reply';
 import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, sumsBody } from './extra';
 import { holdHtml } from './hold';
 import { dotLine, timesFit, todaySlug } from './pure';
@@ -400,7 +401,7 @@ export function homeBody(src: AnswersSource): string {
 
   const claimCards = claims.map((a) => `<article class="fd-claim" data-slug="${a.slug}"><p class="heard">You’ve probably heard</p><p class="said">${esc(a.heard!.replace(/^“|”$/g, ''))}</p>
 <button type="button" class="tap js-only" aria-expanded="false" aria-controls="v-${a.slug}">Tap for Hum’s verdict</button>
-<div class="after" id="v-${a.slug}"><span class="stamp-big ${stampClass(a.stamp!)}">${esc(a.stamp!)}</span><p class="result" id="r-${a.slug}">${esc(a.plain)}</p><a class="more" href="/q/${a.slug}" aria-describedby="r-${a.slug}">See the sources →</a></div></article>`).join('');
+<div class="after" id="v-${a.slug}"><span class="stamp-big ${stampClass(a.stamp!)}">${esc(a.stamp!)}</span><p class="result" id="r-${a.slug}">${esc(a.plain)}</p><div class="fd-links"><a class="more" href="/q/${a.slug}" aria-describedby="r-${a.slug}">See the sources →</a>${replyLink(a.slug, a.heard!)}</div></div></article>`).join('');
 
   return `<section class="fd-hero" aria-labelledby="front-h">
   <div class="fd-text">
