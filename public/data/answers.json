@@ -384,6 +384,12 @@
       "keys": "convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt"
     },
     {
+      "href": "/forecasts",
+      "q": "Forecasts, marked: how good were the old predictions?",
+      "sub": "What people said data centres would use by a year that has come, next to what came",
+      "keys": "forecast forecasts prediction predictions predicted wrong right accurate accuracy projection projections history hype overestimate underestimate old"
+    },
+    {
       "href": "/night",
       "q": "What never sleeps: how much electricity a place uses at four in the morning",
       "sub": "The night floor of 65 parts of the US grid, year by year",

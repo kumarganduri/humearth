@@ -159,6 +159,42 @@ function validateAnswer(a: Answer, src: AnswersSource, slugs: Set<string>, rungs
 }
 
 /** /missing: each card names an office and a source, says what came back with a date, and shows no number without a quote. */
+/** Old forecasts: every number in one of its quotes, or in `scope`'s conversion written out in full. */
+export function validateForecasts(src: AnswersSource): string[] {
+  const list = src.forecasts as unknown;
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) return ['forecasts: a list'];
+  const errs: string[] = [], ids = new Set<string>();
+  list.forEach((x, i) => {
+    const key = `forecasts[${isObj(x) && str(x.id) ? x.id : i}]`;
+    if (!isObj(x) || !isObj(x.actual)) return errs.push(`${key}: must be an object with an actual`);
+    if (!str(x.id) || !SLUG.test(x.id)) errs.push(`${key}.id: lower-case words joined by hyphens`);
+    else if (ids.has(x.id)) errs.push(`${key}.id: used twice`);
+    else ids.add(x.id);
+    for (const f of ['who', 'place', 'what'] as const) if (!str(x[f])) errs.push(`${key}.${f}: required`);
+    if (!str(x.actual.by)) errs.push(`${key}.actual.by: who measured or estimated it`);
+    if (!['TWh', 'GWh', 'MW', '%'].includes(x.unit as string)) errs.push(`${key}.unit: TWh, GWh, MW or %`);
+    if (!str(x.said) || !/^\d{4}(-\d{2}){0,2}$/.test(x.said)) errs.push(`${key}.said: when, YYYY-MM-DD, YYYY-MM or YYYY`);
+    if (!(typeof x.for === 'number' && Number.isInteger(x.for) && x.for >= Number(String(x.said).slice(0, 4)))) errs.push(`${key}.for: a year, not before it was said`);
+    const cites = Array.isArray(x.cites) ? (x.cites as string[]) : [];
+    if (cites.length < 2) errs.push(`${key}.cites: the forecast and the outcome each need a quote`);
+    for (const k of cites) if (!src.sources?.[k]) errs.push(`${key}.cites: unknown source "${k}"`);
+    if (x.saidSo !== undefined && !(isObj(x.saidSo) && ['high', 'low'].includes(x.saidSo.mark as string) && cites.includes(x.saidSo.source as string))) errs.push(`${key}.saidSo: high or low, and one of its own quotes`);
+    const pool = [1, x.for as number, ...numbersIn(String(x.said).replaceAll('-', ' ')), ...cites.flatMap((k) => { const s = src.sources?.[k]; return s ? [...numbersIn(s.quote), ...numbersIn(s.publisher)] : []; })];
+    const sums = str(x.scope) ? numbersIn(x.scope) : [];
+    const has = (n: number) => [...pool, ...sums].some((p) => close(p, n, 1e-9));
+    for (const [name, o] of [['', x], ['actual.', x.actual]] as const) {
+      const v = ['low', 'mid', 'value', 'high'].map((f) => o[f]).filter((n) => n !== undefined);
+      if (!v.length || v.some((n) => typeof n !== 'number' || !(n > 0))) errs.push(`${key}.${name}low/mid/high: numbers above zero`);
+      else if (v.some((n, j) => j > 0 && (n as number) < (v[j - 1] as number))) errs.push(`${key}.${name}low, mid, high: in order`);
+      for (const n of v) if (typeof n === 'number' && !has(n)) errs.push(`${key}.${name}${n} is not in any of its quotes, nor worked out in scope`);
+    }
+    // A conversion in scope has to start from a number in a quote.
+    if (sums.length && !sums.some((n) => pool.some((p) => close(p, n, 1e-9)))) errs.push(`${key}.scope: starts from no number in its quotes`);
+    for (const f of ['what', 'why'] as const) for (const n of str(x[f]) ? numbersIn(x[f] as string) : []) if (!has(n)) errs.push(`${key}.${f}: ${n} is not in any of its quotes`);
+  });
+  return errs;
+}
 const PROMISE_KINDS = ['promise', 'goal', 'rule', 'order', 'forecast'], PROMISE_STATUS = ['open', 'kept', 'late', 'missed', 'changed', 'dropped', 'no-word'];
 const realDay = (d: string) => DATE.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 /** The docket: no date, no quote or no evidence for an outcome, no build. */
@@ -269,6 +305,7 @@ export function validateAnswersSource(input: unknown): string[] {
   });
   errs.push(...validateMissing(src, slugs));
   errs.push(...validatePromises(src, slugs));
+  errs.push(...validateForecasts(src));
   if (src.glossary !== undefined && !Array.isArray(src.glossary)) errs.push('glossary: must be a list');
   const termIds = new Set<string>();
   (Array.isArray(src.glossary) ? src.glossary : []).forEach((g, i) => {

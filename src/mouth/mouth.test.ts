@@ -2,13 +2,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { onRequest, originAllowed } from '../../functions/mcp';
 import type { AnswersSource } from '../answers/types';
-import type { UsNight } from '../night/floor';
+import { nightFiles } from '../night/files';
 import { nightData } from '../night/page';
 import { machineData } from './data';
 import { handle, headerValue, MAX_BODY, type Reply } from './server';
 import { INSTRUCTIONS, TOOLS } from './tools';
 
-const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource, d = machineData(src, '2026-12-27', nightData(JSON.parse(readFileSync('data/night/us.json', 'utf8')) as UsNight, src.ladder));
+const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource, d = machineData(src, '2026-12-27', nightData(nightFiles(src)));
 const V = '2026-07-28', P = 'io.modelcontextprotocol/';
 type R = { jsonrpc: string; id?: unknown; result?: Record<string, any>; error?: { code: number; message: string; data?: any } };
 const post = (m: unknown, headers: Record<string, string> = {}) => handle({ body: typeof m === 'string' ? m : JSON.stringify(m), header: (n) => headers[n.toLowerCase()] ?? null }, d) as Reply & { body: R };

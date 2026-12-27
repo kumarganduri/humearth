@@ -1,12 +1,14 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { change, LIMIT, nightFloor, note, steady, testIreland, yearFloor, type IrelandNight, type Night, type UsNight } from './floor';
+import { change, LIMIT, nightFloor, note, shiftOf, spreadOf, steady, testIreland, testShift, yearFloor, type Night } from './floor';
 import type { AnswersSource } from '../answers/types';
+import { nightFiles } from './files';
 import { findZones } from './find';
 import { chartHtml, nightBody, nightData, sayZone, START_ZONE } from './page';
 import { ZONES } from './zones';
 
-const us = JSON.parse(readFileSync('data/night/us.json', 'utf8')) as UsNight, ie = JSON.parse(readFileSync('data/night/ireland.json', 'utf8')) as IrelandNight, ladder = (JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource).ladder, d = nightData(us, ladder);
+const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource, files = nightFiles(src), { us, ie } = files, d = nightData(files);
 const year = (mw: (i: number) => number, n = 365): Night[] => Array.from({ length: n }, (_, i) => ({ day: new Date(Date.UTC(2025, 0, 1 + i)).toISOString().slice(0, 10), hours: Array(6).fill(mw(i)) as number[] }));
 
 describe('the recipe', () => {
@@ -38,9 +40,25 @@ describe('the test on Ireland', () => {
   it('failed, and the page says so', () => {
     expect(t.off).toBeGreaterThan(LIMIT);
     expect(t.passed).toBe(false);
-    expect(nightBody(us, ie, ladder)).toContain('the method failed its own test');
+    expect(nightBody(files)).toContain('the method failed its own test');
   });
   it('has a control: Northern Ireland, with the same weather, went down', () => { expect(t.control).toBeLessThan(0); expect(t.floor).toBeGreaterThan(500); });
+});
+
+describe('the second attempt', () => {
+  it('finds flat load added to waves, and tells it from waves that grew', () => {
+    const hours = (add: number, k: number) => [1, 2, 11, 12].flatMap((month) => Array.from({ length: 30 * 24 }, (_, i) => ({ month, hour: i % 24, mw: add + k * (3000 + 1000 * Math.sin((i % 24) / 3.8) + (i % 7) * 40) })));
+    const b = spreadOf(hours(0, 1))!, s = shiftOf(b, spreadOf(hours(700, 1.1))!);
+    expect(s.shift).toBeCloseTo(700, 6); expect(s.stretch).toBeCloseTo(1.1, 6);
+    expect(spreadOf(hours(0, 1).filter((h) => h.month !== 12))).toBeNull();
+  });
+  it('failed on Ireland, by more than the first, and the page says so', () => {
+    const t = testShift(ie)!; expect(t.off).toBeGreaterThan(testIreland(ie).off);
+    expect(nightBody(files)).toContain('it failed, and by more');
+  });
+  it('the sealed recipe is the one that was signed', () => {
+    expect(createHash('sha256').update(readFileSync('docs/sources/night-method-2.md')).digest('hex')).toBe(ie.shift!.print);
+  });
 });
 
 describe('the page', () => {
@@ -50,14 +68,17 @@ describe('the page', () => {
     for (const id of Object.keys(ZONES)) expect(us.zones[id], id).toBeDefined();
     for (const [id, y] of Object.entries(us.zones)) if (y[d.since] && y[d.last] && y[d.since]!.mw >= 500 && y[d.since]!.nights >= 330) expect(ZONES[id], `${id} has no name`).toBeDefined();
     expect(d.zones.some((z) => z.id === START_ZONE)).toBe(true);
+    expect(d.isles.map((z) => z.id)).toEqual(['IE', 'GB', 'NI']);
   });
   it('puts the rise in homes, at the size of a real home', () => {
-    expect(d.home * 1e6).toBeGreaterThan(1000); expect(d.home * 1e6).toBeLessThan(1500); // watts, day and night
+    const w = (id: string) => [...d.zones, ...d.isles].find((x) => x.id === id)!.home.mw * 1e6; // watts, day and night
+    expect(w(START_ZONE)).toBeGreaterThan(1000); expect(w(START_ZONE)).toBeLessThan(1500);
+    expect(w('GB')).toBeGreaterThan(250); expect(w('IE')).toBeLessThan(450);
     expect(sayZone(d.zones.find((x) => x.id === START_ZONE)!, d)).toMatch(/as much as about \d(\.\d)? million US homes use on average/);
   });
   it('never calls the floor an amount of data-centre electricity', () => {
     for (const z of d.zones) expect(sayZone(z, d)).not.toMatch(/data cent/i);
-    expect(nightBody(us, ie, ladder)).toContain('doesn’t use the floor to count data centres anywhere');
+    expect(nightBody(files)).toContain('doesn’t use the floor to count data centres anywhere');
   });
   it('draws columns from zero, so twice the height is twice the power', () => {
     const z = d.zones.find((x) => x.id === START_ZONE)!, h = [...chartHtml(z).matchAll(/height="([\d.]+)"/g)].map((m) => Number(m[1]));

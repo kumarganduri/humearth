@@ -7,6 +7,7 @@
 //
 // A quote added since the last check shows as "added since the check", never as found.
 
+import { forecastCites, FORECASTS_PATH } from '../answers/forecasts';
 import { promiseCites, PROMISES_PATH } from '../answers/promises';
 import { ARCHIVE_REFUSED, collectQuotes, DOWN_WEEKS, HAND_DAYS, handDue, refusesScript, type FreshnessFile, type Status } from '../../scripts/lib/freshness';
 import { LIGHTER_CITES, LIGHTER_PATH } from '../answers/lighter';
@@ -43,6 +44,7 @@ export function describe(where: string, files: Record<string, unknown>): { title
     const used: Used[] = a.answers.filter((x) => x.cites.includes(id)).map((x) => ({ href: `/q/${x.slug}`, label: x.q }));
     if (a.ladder.some((r) => r.source === id)) used.push({ href: '/#zoom', label: 'The size ladder on the front page' });
     if (missingCites(a).has(id)) used.push({ href: MISSING_PATH, label: 'The missing numbers' });
+    if (forecastCites(a).has(id)) used.push({ href: FORECASTS_PATH, label: 'Forecasts, marked' });
     if (promiseCites(a).has(id)) used.push({ href: PROMISES_PATH, label: 'Promises, with dates' });
     if (LIGHTER_CITES.has(id)) used.push({ href: LIGHTER_PATH, label: 'Use AI with less energy' });
     // A home's second source (the conversion table behind its sum) is named after the first: home_ca, home_ca_2.

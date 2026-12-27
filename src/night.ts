@@ -10,7 +10,7 @@ import { notesOf, sayZone, zoneHtml, type NightData, type ZoneRow } from './nigh
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const d = JSON.parse($('nt-data').textContent!) as NightData, stage = $('nt-zone'), play = $<HTMLButtonElement>('nt-play'), q = $<HTMLInputElement>('nt-q'), hits = $('nt-hits'), say = sayer('nt-say');
-const byId = new Map(d.zones.map((z) => [z.id, z])), slug = (id: string) => id.toLowerCase().replace(' ', '-');
+const places = [...d.isles, ...d.zones], byId = new Map(places.map((z) => [z.id, z])), slug = (id: string) => id.toLowerCase().replace(' ', '-');
 let now: ZoneRow = byId.get('PJM DOM')!, stop: (() => void) | null = null;
 
 function show(z: ZoneRow, move = true): void {
@@ -23,7 +23,7 @@ function show(z: ZoneRow, move = true): void {
 const row = (z: ZoneRow) => { const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'nt-row'; b.dataset.zone = z.id; s.textContent = z.name; b.append(s); li.append(b); return li; };
 document.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('.nt-row'); const z = b && byId.get(b.dataset.zone!); if (z) show(z); });
 q.addEventListener('input', () => {
-  const found = findZones(q.value, d.zones); hits.hidden = !q.value.trim();
+  const found = findZones(q.value, places); hits.hidden = !q.value.trim();
   if (found.length) hits.replaceChildren(...found.map(row)); else { const li = document.createElement('li'); li.className = 'muted'; li.textContent = 'No zone with that name. Much of the south-east and the west isn’t split up in these figures.'; hits.replaceChildren(li); }
   if (q.value.trim()) say(found.length ? `${found.length} places: ${found.slice(0, 3).map((z) => z.name).join(', ')}.` : 'No zone with that name.');
 });

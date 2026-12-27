@@ -183,6 +183,7 @@ export interface AnswersSource {
   glossary?: GlossaryTerm[];
   /** Figures nobody publishes, and what happened when somebody asked: /missing. */
   promises?: PromiseEntry[];
+  forecasts?: ForecastEntry[];
   missing?: { laws: Record<string, MissingLaw>; numbers: MissingNumber[] };
 }
 
@@ -215,6 +216,29 @@ export interface MissingAsk {
 }
 
 /** One missing number. Every figure a reader sees in it is in a cited quote or sum (the letters carry only years and units). */
+/** A forecast whose year has come (/forecasts), and what came. */
+export interface ForecastEntry {
+  id: string;
+  who: string;
+  place: string;
+  /** YYYY, YYYY-MM or YYYY-MM-DD. */
+  said: string;
+  for: number;
+  unit: 'TWh' | 'GWh' | 'MW' | '%';
+  low?: number;
+  mid?: number;
+  high?: number;
+  what: string;
+  actual: { low?: number; value?: number; high?: number; /** Who measured or estimated it. */ by: string };
+  /** What differs between the two. */
+  scope?: string;
+  /** The two differ too much to mark. */
+  unfair?: boolean;
+  /** When nobody gives a number for the year, but a source says outright which way it went: that way, and the key of the quote. */
+  saidSo?: { mark: 'high' | 'low'; source: string };
+  why?: string;
+  cites: string[];
+}
 export type PromiseKind = 'promise' | 'goal' | 'rule' | 'order' | 'forecast';
 export type PromiseStatus = 'open' | 'kept' | 'late' | 'missed' | 'changed' | 'dropped' | 'no-word';
 /** One line of the docket (/promises): what somebody said would happen, by when, and what happened. */

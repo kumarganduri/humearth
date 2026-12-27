@@ -39,7 +39,8 @@ export function yearFloor(nights: Night[]): YearFloor | null {
 
 export type Years = Record<string, YearFloor>;
 export interface UsNight { source: string; updated: string; to: string; zones: Record<string, Years> }
-export interface IrelandNight { updated: string; floors: { IE: Years; NI: Years }; /** Metered use of data centres, GWh a year (Central Statistics Office). */ meters: Record<string, number> }
+export interface BritainNight { source: string; updated: string; to: string; years: Years }
+export interface IrelandNight { updated: string; /** The second attempt (docs/sources/night-method-2.md), sealed by an outside clock before it was run. */ shift?: { sealed: string; print: string; from: number; mw: Record<string, number> }; floors: { IE: Years; NI: Years }; /** Metered use of data centres, GWh a year (Central Statistics Office). */ meters: Record<string, number> }
 
 /** The change between two years, or null when either is missing or incomplete. */
 export function change(y: Years, from: number, to: number): { mw: number; pct: number } | null {
@@ -57,6 +58,28 @@ export function testIreland(d: IrelandNight): Test {
   const ys = Object.keys(d.meters).map(Number).filter((y) => d.floors.IE[y]).sort((a, b) => a - b), from = ys[0]!, to = ys.at(-1)!;
   const floor = d.floors.IE[to]!.mw - d.floors.IE[from]!.mw, meters = steady(d.meters[to]!, to) - steady(d.meters[from]!, from), off = floor / meters - 1;
   return { from, to, floor, meters: Math.round(meters), off, passed: Math.abs(off) <= LIMIT, control: d.floors.NI[to]!.mw - d.floors.NI[from]!.mw };
+}
+
+// The second attempt, sealed before it was run (docs/sources/night-method-2.md): in dark winter hours, how far has the whole
+// spread of demand moved up, once its stretch is taken out? It failed too, by more. Kept so anybody can run it again.
+/** The 5th to 95th percentile of a year's dark winter hours. Null when a month or too many hours are missing. */
+export function spreadOf(hours: { month: number; hour: number; mw: number }[]): number[] | null {
+  const dark = hours.filter((h) => [1, 2, 11, 12].includes(h.month) && (h.hour >= 17 || h.hour < 6) && h.mw > 0);
+  if (new Set(dark.map((h) => h.month)).size < 4 || dark.length < 120 * 13 * 0.95) return null;
+  const v = dark.map((h) => h.mw).sort((a, b) => a - b), at = (p: number) => { const k = ((v.length - 1) * p) / 100, i = Math.floor(k); return v[i]! + (v[Math.min(i + 1, v.length - 1)]! - v[i]!) * (k - i); };
+  return Array.from({ length: 91 }, (_, i) => at(i + 5));
+}
+/** Least squares: this year = shift + stretch x the base year. */
+export function shiftOf(base: number[], year: number[]): { shift: number; stretch: number } {
+  const n = base.length, mx = base.reduce((a, b) => a + b, 0) / n, my = year.reduce((a, b) => a + b, 0) / n;
+  let xy = 0, xx = 0; base.forEach((x, i) => { xy += (x - mx) * (year[i]! - my); xx += (x - mx) ** 2; });
+  return { shift: my - (xy / xx) * mx, stretch: xy / xx };
+}
+/** How far the second attempt was off, against the same meters. */
+export function testShift(d: IrelandNight): { mw: number; meters: number; off: number } | null {
+  if (!d.shift) return null;
+  const to = Math.max(...Object.keys(d.shift.mw).map(Number)), mw = d.shift.mw[to]!, meters = steady(d.meters[to]!, to) - steady(d.meters[d.shift.from]!, d.shift.from);
+  return { mw, meters: Math.round(meters), off: mw / meters - 1 };
 }
 
 /** The note a floor makes: the mains hum of the first year, going up as the load does. Twice the power is one octave. */

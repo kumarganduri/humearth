@@ -1,6 +1,7 @@
 // npm run night: the night floor of every US grid zone, from the US energy agency's hourly files (EIA-930).
 //   npm run night                 reads the two newest half-year files and updates those years
 //   npm run night -- --all        reads every file since 2019 again (about 420 MB, nothing is kept but the floors)
+//   npm run night -- --gb         Great Britain, from its grid operator's half-hourly files (all years)
 //   npm run night -- --ireland    reads EirGrid's quarter-hourly files and the statistics office's meters: the test (needs `unzip`)
 // The recipe is src/night/floor.ts. Results go to data/night/. Nothing is estimated here: these are the grids' own figures.
 import { spawn } from 'node:child_process';
@@ -9,9 +10,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { Readable } from 'node:stream';
-import { yearFloor, type IrelandNight, type Night, type UsNight, type Years } from '../src/night/floor';
+import { shiftOf, spreadOf, yearFloor, type BritainNight, type IrelandNight, type Night, type UsNight, type Years } from '../src/night/floor';
 
-const EIA = 'https://www.eia.gov/electricity/gridmonitor/sixMonthFiles', US = 'data/night/us.json', IE = 'data/night/ireland.json';
+const EIA = 'https://www.eia.gov/electricity/gridmonitor/sixMonthFiles', US = 'data/night/us.json', IE = 'data/night/ireland.json', GB = 'data/night/gb.json';
 const today = new Date().toISOString().slice(0, 10), args = process.argv.slice(2);
 type Nights = Map<string, Map<string, Night>>; // zone -> day -> its first six hours
 const put = (n: Nights, zone: string, day: string, hour: number, mw: number) => {
@@ -54,7 +55,7 @@ async function us(): Promise<void> {
 }
 
 /** Demand by the hour from one of EirGrid's workbooks: the columns are found by name, because they move from year to year. */
-async function workbook(url: string, nights: Nights): Promise<void> {
+async function workbook(url: string, nights: Nights, dark: Map<string, { month: number; hour: number; mw: number }[]>): Promise<void> {
   const dir = mkdtempSync(join(tmpdir(), 'hum-night-')), f = join(dir, 'x.xlsx');
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(280_000) });
@@ -74,24 +75,51 @@ async function workbook(url: string, nights: Nights): Promise<void> {
       if (!cols) { cols = Object.fromEntries(Object.entries(cells).map(([c, v]) => [v.trim(), c])); if (!cols['IE Demand'] || !cols['NI Demand']) throw new Error(`${url}: no demand columns`); continue; }
       const t = Number(cells[cols.DateTime ?? 'A']); if (!(t > 40000)) continue;
       const min = Math.round((t - 25569) * 1440), at = new Date(min * 60_000), h = at.getUTCHours();
-      if (h >= 6) continue;
+      const winter = [0, 1, 10, 11].includes(at.getUTCMonth()) && h >= 17;
+      if (h >= 6 && !winter) continue;
       for (const k of ['IE', 'NI']) { const v = Number(cells[cols[`${k} Demand`]!]); if (!(v > 0)) continue; const id = `${k}|${at.toISOString().slice(0, 10)}|${h}`, s = sums.get(id) ?? { s: 0, n: 0 }; s.s += v; s.n++; sums.set(id, s); }
     }
-    for (const [id, { s, n }] of sums) if (n >= 3) { const [k, day, h] = id.split('|') as [string, string, string]; put(nights, k, day, Number(h), s / n); }
+    for (const [id, { s, n }] of sums) if (n >= 3) { const [k, day, h] = id.split('|') as [string, string, string]; if (Number(h) < 6) put(nights, k, day, Number(h), s / n); if (k === 'IE') { const y = day.slice(0, 4); dark.set(y, dark.get(y) ?? []); dark.get(y)!.push({ month: Number(day.slice(5, 7)), hour: Number(h), mw: s / n }); } }
     console.log(`${url.split('/').at(-1)}: ${sums.size} night hours`);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
 async function ireland(): Promise<void> {
-  const base = 'https://cms.eirgrid.ie/sites/default/files/publications/System-Data-Qtr-Hourly', nights: Nights = new Map();
-  for (const f of ['2014-2015', '2016-2017', '2018-2019', '2020-2021', '2022-2023_0', '2024', '2025-v13', '2026-V11']) await workbook(`${base}-${f}.xlsx`, nights);
+  const base = 'https://cms.eirgrid.ie/sites/default/files/publications/System-Data-Qtr-Hourly', nights: Nights = new Map(), dark = new Map<string, { month: number; hour: number; mw: number }[]>();
+  for (const f of ['2014-2015', '2016-2017', '2018-2019', '2020-2021', '2022-2023_0', '2024', '2025-v13', '2026-V11']) await workbook(`${base}-${f}.xlsx`, nights, dark);
   const r = await fetch('https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MEC02/JSON-stat/2.0/en'), d = (await r.json()) as { id: string[]; size: number[]; value: (number | null)[]; dimension: Record<string, { category: { index: string[]; label: Record<string, string> } }> };
   const q = d.dimension['TLIST(Q1)']!.category.index, kind = d.id.at(-1)!, c = d.dimension[kind]!.category, k = c.index.findIndex((x) => c.label[x] === 'Data centres'), meters: Record<string, number[]> = {};
   if (k < 0 || d.id.indexOf('TLIST(Q1)') !== 1) throw new Error('MEC02: its layout changed');
   q.forEach((t, i) => { const v = d.value[i * d.size[2]! + k]; if (v != null) (meters[t.slice(0, 4)] ??= []).push(v); });
+  const b = spreadOf(dark.get('2015') ?? [])!, moved = Object.fromEntries([...dark].filter(([y]) => y > '2015').sort().flatMap(([y, hs]) => { const v = spreadOf(hs); return v ? [[y, Math.round(shiftOf(b, v).shift)]] : []; })) as Record<string, number>;
   const out: IrelandNight = { updated: today, floors: { IE: floorsOf(nights.get('IE')!), NI: floorsOf(nights.get('NI')!) }, meters: Object.fromEntries(Object.entries(meters).filter(([, v]) => v.length === 4).map(([y, v]) => [y, v.reduce((a, b) => a + b, 0)])) };
+  out.shift = { sealed: '2026-12-27T10:59:13Z', print: 'c71ad58019b29b8b5330e8c1ffaa1dd15541c062efc6067596003eab5dd6b40a', from: 2015, mw: Object.fromEntries(Object.entries(moved).filter(([y]) => out.meters[y])) };
   writeFileSync(IE, `${JSON.stringify(out, null, 1)}\n`);
   console.log(IE, out.floors.IE, out.meters);
 }
 
-await (args.includes('--ireland') ? ireland() : us());
+/** Great Britain: the operator's demand, plus the small wind farms it can't meter and estimates (they hide demand from it). */
+async function britain(): Promise<void> {
+  const list = (await (await fetch('https://api.neso.energy/api/3/action/package_show?id=historic-demand-data')).json()) as { result: { resources: { name: string; url: string }[] } };
+  const nights: Nights = new Map(), half = new Map<string, number[]>(), MON = 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC';
+  // Three ways of writing a day, one a file: 01-JAN-2019, 01-Jan-23, 2026-01-01.
+  const dayOf = (x: string) => { const m = /^(\d{2})-([A-Za-z]{3})-(\d{2}|\d{4})$/.exec(x); return m ? `${m[3]!.length === 2 ? `20${m[3]}` : m[3]}-${String(MON.indexOf(m[2]!.toUpperCase()) / 3 + 1).padStart(2, '0')}-${m[1]}` : /^\d{4}-\d{2}-\d{2}/.test(x) ? x.slice(0, 10) : null; };
+  let to = '';
+  for (const { name, url } of list.result.resources.filter((x) => /^Historic Demand Data 20(?:19|[2-9]\d)$/.test(x.name))) {
+    const r = await fetch(url, { signal: AbortSignal.timeout(120_000) }); if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+    const [head, ...rows] = (await r.text()).replace(/"/g, '').trim().split(/\r?\n/), c = head!.split(','), at = (n: string) => c.indexOf(n), d = at('SETTLEMENT_DATE'), p = at('SETTLEMENT_PERIOD'), nd = at('ND'), w = at('EMBEDDED_WIND_GENERATION'), fa = at('FORECAST_ACTUAL_INDICATOR');
+    if ([d, p, nd, w].some((i) => i < 0)) throw new Error(`${name}: its columns changed`);
+    let n = 0;
+    for (const row of rows) {
+      const v = row.split(','), per = Number(v[p]); if (!(per >= 1 && per <= 12) || (fa >= 0 && v[fa] !== 'A')) continue; // this year's file ends in forecasts
+      const day = dayOf(v[d]!); if (!day) throw new Error(`${name}: a day written as "${v[d]}"`);
+      const k = `${day}|${Math.floor((per - 1) / 2)}`; half.set(k, [...(half.get(k) ?? []), Number(v[nd]) + Number(v[w])]); n++; if (day > to) to = day;
+    }
+    console.log(`${name}: ${n} half-hours of night`);
+  }
+  for (const [k, v] of half) if (v.length === 2) { const [day, h] = k.split('|') as [string, string]; put(nights, 'GB', day, Number(h), (v[0]! + v[1]!) / 2); }
+  const out: BritainNight = { source: 'https://www.neso.energy/data-portal/historic-demand-data', updated: today, to, years: floorsOf(nights.get('GB')!) };
+  writeFileSync(GB, `${JSON.stringify(out, null, 1)}\n`); console.log(GB, to, out.years);
+}
+
+await (args.includes('--ireland') ? ireland() : args.includes('--gb') ? britain() : us());

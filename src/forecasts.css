@@ -1,0 +1,27 @@
+/* /forecasts: what was said (the forecast colour) and what came (a light diamond), on one line from zero. */
+.fc-count { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.fc-count b { font-size: 1.6rem; }
+.fc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.fc { padding: 18px 20px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); display: grid; gap: 10px; scroll-margin-top: 16px; }
+.fc > * { margin: 0; min-width: 0; }
+.fc:target { border-color: var(--color-text); }
+.forecasts .fc h3 { font: 700 1.05rem/1.4 var(--body); }
+.fc-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: .9rem; color: var(--color-text-muted); }
+.fc-mark { font-weight: 700; color: var(--color-text); }
+.fc-line { display: block; width: 100%; height: auto; }
+.fc-line .axis { stroke: #5C6573; stroke-width: 2; }
+.fc-line .said { fill: var(--color-forecast); }
+.fc-line .mid { stroke: var(--color-data-centres); stroke-width: 4; }
+.fc-line .came, .fc-line .came-range { fill: var(--color-text); stroke: var(--color-text); }
+.fc-line .came { stroke: var(--color-surface); stroke-width: 2; }
+.fc-line .came-range { stroke-width: 5; }
+.fc-two { display: flex; flex-wrap: wrap; gap: 8px 36px; }
+.fc-two dt { font-size: .875rem; color: var(--color-text-muted); display: flex; align-items: center; gap: 8px; }
+.fc-two dd { margin: 0; }
+.fc-key { width: 12px; height: 12px; display: inline-block; background: var(--color-forecast); border-radius: 2px; }
+.fc-key.came { background: var(--color-text); transform: rotate(45deg) scale(.8); }
+.fc blockquote { margin: 0 0 12px; padding-left: 14px; border-left: 2px solid var(--color-rule); }
+.fc blockquote p { margin: 0 0 4px; }
+.fc blockquote footer { font-size: .9rem; color: var(--color-text-muted); }
+.fc details > div { padding-top: 12px; }
+@media (forced-colors: active) { .fc-line, .fc-key { forced-color-adjust: none; } .fc-line { background: var(--color-night); } }
