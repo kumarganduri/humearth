@@ -43,6 +43,7 @@ export function startReply() {
     catch (e) { if ((e as Error).name !== 'AbortError') done.textContent = 'Couldn’t share here. Copy it instead.'; }
   });
 
+  box.rows = 3; // from here on its height follows the text
   write();
   let width = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; fit(); } });
