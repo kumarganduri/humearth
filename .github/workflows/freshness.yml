@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # commits data/freshness.json, and nothing else
+  contents: write # commits data/freshness.json and data/witness (the log that only grows), and nothing else
   issues: write
 
 concurrency:
@@ -39,8 +39,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
-          git add data/freshness.json
+          git add data/freshness.json data/witness
           if git diff --cached --quiet; then echo 'No change in the results'; exit 0; fi
+          npm run witness:check
           git commit -m "data(freshness): weekly quote check $(date -u +%F)"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0

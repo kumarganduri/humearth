@@ -14,6 +14,8 @@
 //                           its quotes are re-read by hand instead. Each joins the issue only once the day it was
 //                           last read on its page (`retrieved`) is more than HAND_DAYS ago.
 
+import { normalise } from '../../src/witness/words';
+
 export type Status = 'found' | 'changed' | 'missing' | 'down' | 'saved';
 export interface Quote { key: string; url: string; quote: string; where: string; /** The day a person last read it on its page (YYYY-MM-DD). */ retrieved?: string }
 export interface Result extends Quote { status: Status; note?: string; /** The site refuses the script: read by hand instead. */ refused?: boolean }
@@ -54,19 +56,7 @@ export function collectQuotes(files: Record<string, unknown>): Quote[] {
   return [...out.values()];
 }
 
-/** Text as a reader sees it: quotes, dashes, spaces, ligatures and case evened out. */
-export function normalise(s: string): string {
-  return s
-    .normalize('NFKC')
-    .replace(/[‘’‛′`´]/g, "'")
-    .replace(/[“”„″]/g, '"')
-    .replace(/[‐-―−]/g, '-')
-    .replace(/­/g, '')
-    .replace(/(\w)-\s+(\w)/g, '$1$2') // words broken across PDF lines
-    .replace(/[\s   ]+/g, ' ')
-    .toLowerCase()
-    .trim();
-}
+export { normalise };
 
 /** Visible text of an HTML page (scripts, styles and tags removed, entities decoded). */
 export function htmlText(html: string): string {

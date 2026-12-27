@@ -81,7 +81,7 @@ export const TOOLS: Tool[] = [
   },
   {
     name: 'place', title: 'What is known about data centres in a place',
-    description: `Everything Hum has on data centres in a country, US state, county or city: electricity, bills, water, power cuts, noise, rules, and what nobody has published there..`,
+    description: `Everything Hum has on data centres in a country, US state, county or city: electricity, bills, water, power cuts, noise, rules, and what nobody has published there.`,
     inputSchema: object({ name: text('A place, like “Ireland”, “Ohio” or “Johannesburg”') }, ['name']),
     run: (args, d) => {
       const name = str(args.name, 100);

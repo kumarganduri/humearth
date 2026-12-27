@@ -29,6 +29,11 @@ import { dayNumber } from '../src/answers/pure';
 import { buildPool, dayNumber as dailyDay, questionFor } from '../src/daily/pool';
 import { cardHtml as dailyCardHtml } from '../src/daily/view';
 import type { AnswersSource } from '../src/answers/types';
+import { sha256 } from '../src/witness/merkle';
+import { audit } from '../src/witness/log';
+import { witnessBody, witnessFile, WITNESS_PATH } from '../src/witness/page';
+import { normalise } from '../src/witness/words';
+import { loadWitness, stampedAt } from './lib/witness-files';
 import { machineData } from '../src/mouth/data';
 import { llmsTxt } from '../src/mouth/page';
 import { mkdirSync, rmSync } from 'node:fs';
@@ -164,6 +169,20 @@ try {
   writeFileSync('sources.html', pageShell({
     title: 'The weekly source check · Hum', description: 'Every number on Hum rests on a quote from its source’s own page. Every week a script looks for each quote again. This is what it found.',
     path: '/sources', ogImage: '/og/sources.png', ogAlt: 'The night globe beside: The weekly source check, with how many quotes were found on their pages.', body: sourcesBody(quoteRows(sourceFiles, fresh), fresh),
+  }));
+  // The Witness: the record itself is written by the weekly check. A log that doesn't hold together stops the build.
+  const record = loadWitness(), broken = await audit(record);
+  const signed = record.checkpoints.map((c) => { const s = stampedAt(c.n, c.id); if (s && 'wrong' in s) broken.push(`checkpoint ${c.n}: ${s.wrong}`); return s && 'at' in s ? s.at : null; });
+  if (broken.length) throw new Error(`data/witness: ${broken.join('; ')}`);
+  const words = new Map<string, ReturnType<typeof quoteRows>[number]>();
+  for (const r of quoteRows(sourceFiles, null)) words.set(`${r.url}\n${await sha256(normalise(r.quote))}`, r);
+  const wfile = witnessFile(record, signed, words);
+  const firstTry = wfile.lines.findIndex((l) => l.where === 'answers:sources.oai_use'); // the median question: the figure most people come for
+  if (firstTry < 0) throw new Error('/witness: no quote to start with');
+  writeFileSync('public/data/witness.json', JSON.stringify(wfile));
+  writeFileSync('witness.html', pageShell({
+    title: 'What the sources said, and when: a record that can’t be quietly changed · Hum', description: 'Every week Hum checks whether its sources still say what it quotes, and writes the result in a record that can only grow. Check it in your own browser.',
+    path: WITNESS_PATH, ...pageCard('witness', src), body: witnessBody(wfile, record.events, words, firstTry), script: '/src/witness.ts',
   }));
   // Open data: the page, and the answers and every quote as spreadsheet files.
   const allQuotes = quoteRows(sourceFiles, null);

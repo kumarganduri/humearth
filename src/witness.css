@@ -1,0 +1,29 @@
+/* /witness: the record of what the sources said, and "Try to cheat". */
+.witness .wi-try { padding: 22px 24px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); }
+.witness .wi-try, .witness .wi-try > .js-only { display: grid; gap: 16px; }
+.witness .wi-try > *, .witness .wi-try > .js-only > * { margin: 0; min-width: 0; }
+.wi-label { font-weight: 700; display: block; }
+.witness .wi-try > .js-only > .wi-label + textarea { margin-top: -8px; }
+.witness textarea, .witness .wi-pick input { width: 100%; background: var(--color-night); color: var(--color-text); border: 1.5px solid #5C6573; border-radius: var(--rounded-md); padding: 10px 12px; font-family: inherit; font-size: 1.05rem; line-height: 1.5; }
+.witness textarea { resize: vertical; field-sizing: content; min-height: 6em; }
+.wi-pick input { min-height: 44px; margin-top: 6px; }
+.wi-hits { list-style: none; padding: 0; display: grid; gap: 2px; }
+.wi-hits button { width: 100%; min-height: 44px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--color-rule); color: var(--color-text); font: inherit; padding: 10px 4px; cursor: pointer; overflow-wrap: anywhere; }
+.wi-hits button:hover b { text-decoration: underline; }
+.wi-do { display: flex; flex-wrap: wrap; gap: 10px; }
+.wi-out { border-left: 3px solid var(--color-text-muted); padding-left: 16px; display: grid; gap: 8px; }
+.wi-out > * { margin: 0; }
+.wi-out[hidden], .wi-hits[hidden] { display: none; }
+.wi-head { font: 400 1.6rem/1.2 var(--display); }
+.wi-print { display: grid; gap: 2px; }
+.wi-print > span { color: var(--color-text-muted); }
+.wi-print code, .wi-id, .wi-code { font-family: var(--num); font-size: .9rem; overflow-wrap: anywhere; }
+.wi-print .off { text-decoration: underline wavy; text-underline-offset: 3px; }
+.wi-events { list-style: none; padding: 0; display: grid; gap: 18px; }
+.wi-event { border-top: 1px solid var(--color-rule); padding-top: 12px; }
+.wi-event > * { margin: 0 0 6px; }
+.wi-table { overflow-x: auto; }
+.wi-table table { border-collapse: collapse; min-width: 34rem; width: 100%; }
+.wi-table th, .wi-table td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--color-rule); }
+.wi-table code { font-family: var(--num); }
+.wi-code { background: var(--color-night); border: 1px solid var(--color-rule); border-radius: var(--rounded-md); padding: 12px 14px; overflow-x: auto; }

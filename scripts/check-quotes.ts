@@ -5,9 +5,13 @@
 // It never fails the build over a source: a changed page is news for a person, not a broken site.
 
 import type { AnswersSource } from '../src/answers/types';
+import { witness, type Look } from '../src/witness/log';
+import { sha256 } from '../src/witness/merkle';
+import { nearest } from './lib/nearest';
 import { NEWS_DAYS, newsMarkdown, overdue } from './lib/news';
+import { loadWitness, saveWitness, stamp } from './lib/witness-files';
 import { appendFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { archiveAgeDays, ARCHIVE_MAX_DAYS, ARCHIVE_REFUSED, freshnessFile, collectQuotes, decide, HAND_DAYS, dropRunningHeaders, htmlText, isSavedCopy, issueBody, lacksArticle, looksBlocked, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
+import { archiveAgeDays, ARCHIVE_MAX_DAYS, ARCHIVE_REFUSED, freshnessFile, collectQuotes, decide, HAND_DAYS, dropRunningHeaders, htmlText, isSavedCopy, issueBody, lacksArticle, looksBlocked, normalise, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
 
 const UA = 'Mozilla/5.0 (compatible; HumFreshnessWatch/1.0; +https://humearth.org/how-we-know)';
 const TIMEOUT_MS = 45_000;
@@ -114,6 +118,16 @@ for (const r of [...d.problems, ...d.downNotYet]) console.log(`  ${r.status.padE
 if (process.argv.includes('--write')) {
   writeFileSync('data/freshness.json', `${JSON.stringify(freshnessFile(results, today), null, 1)}\n`);
   console.log('wrote data/freshness.json');
+}
+// The Witness (src/witness/log.ts): what each page said today, added to a log that only grows.
+if (process.argv.includes('--write') || process.argv.includes('--witness')) {
+  const lines: Look[] = [], words = new Map<string, string>();
+  for (const r of results) { const q = await sha256(normalise(r.quote)); lines.push({ where: r.where, url: r.url, q, seen: r.status }); words.set(`${r.url}\n${q}`, r.quote); }
+  const textNow = (l: Look) => { const p = pages.get(l.url); return p && 'text' in p ? nearest(p.text, words.get(`${l.url}\n${l.q}`)!) ?? undefined : undefined; };
+  const before = loadWitness();
+  if (before.checkpoints.at(-1)?.date === today) console.log('witness: already written today');
+  else { const w = await witness(before, lines, today, textNow); saveWitness(w); console.log(`witness: checkpoint ${w.checkpoints.length}, root ${w.checkpoints.at(-1)!.root.slice(0, 16)}…`); }
+  for (const c of loadWitness().checkpoints) if (!(await stamp(c.n, c.id))) console.log(`witness: no time stamp yet for checkpoint ${c.n}`);
 }
 const old = overdue(files.answers as AnswersSource, today);
 if (old.length) console.log(`not checked for news in ${NEWS_DAYS} days: ${old.map((a) => a.slug).join(', ')}`);
