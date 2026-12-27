@@ -210,5 +210,5 @@ export function nextToWorld(c: CountryUse, world: number, year: number): string 
 
 /** What the front page's question box opens with: for a place Hum has nothing on, and for one it has a page on. Worded so
  *  that the box finds no answer and offers to send it (tested); the visitor can change every word first. */
-export const askToAdd = (place: string) => `Please add ${place} to Hum’s list of places`;
+export const askToAdd = (place: string) => `Please check data centres in ${place} next: Hum has nothing on them yet`;
 export const askMissing = (place: string) => `Something is missing on ${place}. Please add: `;
