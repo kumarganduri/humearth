@@ -25,7 +25,7 @@ const VERDICT_COLOUR: Record<Stamp, string> = { NO: '#FF6B5B', PARTLY: '#FFA630'
 /** The claim on the quiz's card. Its verdict is not shown. */
 export const QUIZ_CARD_CLAIM = 'bottle-of-water';
 
-export const CARD_PAGES = ['guess', 'read', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'planned', 'letter', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
+export const CARD_PAGES = ['guess', 'read', 'anywhere', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'planned', 'letter', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
 export type CardPage = (typeof CARD_PAGES)[number];
 
 const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${cardText(s)}</text>`;
@@ -37,6 +37,7 @@ function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>,
   const n = src.answers.length, sums = Object.keys(src.calcs).length;
   switch (page) {
     case 'read': return { headline: ['Paste a news story.', 'Hum reads it with you.'], figure: 'Claims, sizes, jargon', caption: 'What has been checked, and how big the numbers are. The text stays with you' };
+    case 'anywhere': return { headline: ['Hum on any page.', 'One button for the news.'], figure: 'Press it on a story', caption: 'It opens in Hum with notes beside it. The text stays in your browser' };
     case 'in-brief': return { headline: ['Every answer,', 'in plain words.'], figure: `${n} answers, one page`, caption: "AI’s electricity, water and CO₂, with no units to decode" };
     case 'sums': return { headline: ["Check Hum’s sums."], figure: `${sums} sums, all shown`, caption: 'Each with arithmetic you can type into a calculator' };
     case 'glossary': return { headline: ['MW, TWh, PUE, inference:', 'what do they mean?'], figure: `${src.glossary?.length ?? 0} terms, in plain words`, caption: 'The words and units in reports about AI and data centres' };

@@ -257,3 +257,19 @@ export function dotLine(oneWh: number, allWh: number): string {
   const { km, miles } = dotScale(oneWh, allWh);
   return `<p class="dot-line"><i class="dot" aria-hidden="true"></i>If one question were a dot 1 mm wide, a year of every data centre in the world would be a circle ${km.toLocaleString('en-US')} km (${miles.toLocaleString('en-US')} miles) across.</p>`;
 }
+
+/** /read, and the Hum button that sends stories to it (/anywhere). */
+export const READ_PATH = '/read';
+export const READ_MAX = 40_000;
+/** Shorter than this isn't a sentence. */
+export const READ_MIN = 20;
+
+/** Which browser instructions /anywhere opens first. */
+export type Browser = 'chrome' | 'firefox' | 'safari' | 'iphone' | 'android';
+/** Good enough to open the right instructions first; the others are one tap away. An iPad says it is a Mac, but Macs have no touch screen. */
+export function browserOf(ua: string, touchPoints = 0): Browser {
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1)) return 'iphone';
+  if (/Android/.test(ua)) return 'android';
+  if (/Firefox\//.test(ua)) return 'firefox';
+  return /Safari\//.test(ua) && !/Chrom(?:e|ium)\/|Edg\//.test(ua) ? 'safari' : 'chrome';
+}

@@ -1,7 +1,19 @@
-import { describe, expect, it } from 'vitest';
-import { beaconConfig, shouldCount } from './analytics';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { beaconConfig, carriesText, shouldCount, startAnalytics } from './analytics';
 
 describe('visitor counting', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('loads nothing beside a story sent by the Hum button', () => {
+    expect(carriesText('#t=A%20story')).toBe(true);
+    for (const h of ['', '#q=water', '#n=2.5&u=GW']) expect(carriesText(h), h).toBe(false);
+    const append = vi.fn(), doc = { querySelector: () => null, createElement: () => ({ dataset: {} }), head: { append } } as unknown as Document;
+    vi.stubGlobal('location', { hash: '#t=A%20story' });
+    startAnalytics(doc, 'humearth.org', 'abc');
+    expect(append).not.toHaveBeenCalled();
+    vi.stubGlobal('location', { hash: '' });
+    startAnalytics(doc, 'humearth.org', 'abc');
+    expect(append).toHaveBeenCalledTimes(1);
+  });
   it('only the real site counts, and only once a token is set', () => {
     expect(shouldCount('humearth.org', 'abc')).toBe(true);
     expect(shouldCount('www.humearth.org', 'abc')).toBe(true);

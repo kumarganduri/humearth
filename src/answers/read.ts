@@ -1,5 +1,6 @@
 // /read ("Read it with Hum"): paste an article, and Hum reads it with you. Pure (no DOM); src/read.ts runs it in the
-// browser, where the text stays: nothing is stored, sent or put in the address.
+// browser, where the text stays: nothing is stored or sent. A story from the Hum button (/anywhere) arrives in the
+// address after the #, which is never sent to a server, and src/read.ts takes it out at once.
 //
 //   text -> paragraphs -> sentences ─┬─ like a claim Hum has checked  -> its verdict, in plain words, and the sources
 //                                    ├─ a size ("1.2 GW", "90 kilowatt-hours") -> homes, phone charges, a share
@@ -10,12 +11,21 @@
 // that the article is wrong, and a sentence that doesn't clearly match gets no note at all.
 
 import { ENERGY_UNITS, energyText, HOURS_A_YEAR, isPower, lines, POWER_UNITS, typedNumber, type Unit } from './convert';
-import type { LocalHome } from './pure';
+import { READ_MAX, READ_MIN, READ_PATH, type LocalHome } from './pure';
 import { esc, homesData, SITE } from './render';
 import type { AnswersSource, GlossaryTerm, Rung, Stamp } from './types';
 
-export const READ_PATH = '/read';
-export const READ_MAX = 40_000;
+export { READ_MAX, READ_MIN, READ_PATH };
+
+/** The story in "#t=…", as the Hum button sends it, or null. Anyone can write such a link, so: any length is cut to
+ *  what /read takes, broken %-codes become "\ufffd" instead of an error, and the text is only ever shown escaped. */
+export function textFromHash(hash: string): { text: string; cut: boolean } | null {
+  const m = /^#t=([^&]*)(&cut)?/.exec(hash);
+  if (!m) return null;
+  // One character is at most nine in an address (three bytes, each written %XX).
+  const text = m[1]!.slice(0, READ_MAX * 9 + 9).replace(/(?:%[0-9a-f]{2})+/gi, (run) => new TextDecoder().decode(Uint8Array.from(run.slice(1).split('%'), (h) => parseInt(h, 16))));
+  return { text: text.slice(0, READ_MAX), cut: !!m[2] || text.length > READ_MAX };
+}
 
 /* ---------- claims: every pattern in a rule must be in the sentence ---------- */
 
@@ -302,8 +312,9 @@ export function readBody(src: AnswersSource): string {
 <div id="rd-in"><h1 id="rd-h">Read it with Hum</h1>
 <p class="lede">Paste a news story about AI and energy. Hum marks what it has checked, puts the numbers in everyday terms and explains the jargon.</p>
 <div class="js-only"><label for="rd-t">The story</label><textarea id="rd-t" rows="8" placeholder="Paste the text here" aria-describedby="rd-private"></textarea>
-<p class="rd-do"><button type="button" class="btn solid" id="rd-go">Read it</button><button type="button" class="btn" id="rd-ex">Try an example</button><span class="muted" id="rd-msg" aria-live="polite"></span></p></div>
+<p class="rd-do"><button type="button" class="btn solid" id="rd-go">Read it</button><button type="button" class="btn" id="rd-paste">Paste and read</button><button type="button" class="btn" id="rd-ex">Try an example</button><span class="muted" id="rd-msg" aria-live="polite"></span></p></div>
 <p class="muted" id="rd-private">The text stays in your browser. Nothing is sent, stored or put in a link.</p>
+<p>Reading news often? <a href="/anywhere">Add a Hum button to your browser</a>, and skip the copying.</p>
 <noscript><p>This page needs scripts to read the text. Without them, <a href="/claims">every claim Hum has checked</a> and <a href="/glossary">the words explained</a> are here.</p></noscript></div>
 <div id="rd-out" hidden></div></section>`;
 }

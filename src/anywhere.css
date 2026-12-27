@@ -1,0 +1,15 @@
+/* /anywhere: a small browser window with a made-up story in it, then the button and how to add it. */
+.any-demo { display: flex; flex-direction: column; gap: 12px; }
+.any-page { border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); }
+.any-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; border-bottom: 1px solid var(--color-rule); font-size: .875rem; }
+.any-news { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+.any-t { font: 400 1.5rem/1.15 var(--display); }
+.any-add { display: flex; flex-wrap: wrap; gap: 12px; }
+.any-drag { cursor: grab; }
+#any-said:empty { display: none; }
+#any-said { border-left: 3px solid var(--color-ai); padding-left: 14px; }
+.any ol.plain { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+.any ul.plain { display: flex; flex-direction: column; gap: 6px; }
+.any .folds label { font-weight: 700; }
+.any textarea { width: 100%; background: var(--color-surface); color: var(--color-text); border: 1.5px solid #5C6573; border-radius: var(--rounded-md); padding: 10px; font: 400 .8125rem/1.5 var(--num); overflow-wrap: anywhere; }
+.any .folds summary { padding-block: 8px; line-height: 1.35; gap: 12px; }
