@@ -125,7 +125,7 @@ export const PLACES: Place[] = [
     gaps: [['bill-dollars', 'Nobody has measured the data-centre share'], ['bill-dollars', 'The Ohio and western Maryland figures'], ['bill-dollars', 'The Maryland figures are rough'], ['blackouts', 'Hum found no official report blaming']], gapsOnly: true,
     names: ['PJM', ...PJM_STATES, 'Washington DC', 'Columbus', 'Cleveland', 'Philadelphia', 'Pittsburgh', 'Chicago', 'Baltimore'] },
   { slug: 'texas', name: 'Texas', where: 'in Texas', region: 'Inside the United States', main: 'texas', source: 'tx_epri_row', share: EPRI_SHARE, letter: 'Texas', see: ['united-states'],
-    rows: [['What is planned', 'texas', 'ERCOT, the main Texas grid', 'By September 2026, big users', 'That is about 5.5 times', 'A GW measures power'], ['cuts', 'texas', 'Texas passed a law in 2025', 'It covers sites asking', 'They must pay towards'], ['One big campus', 'big-data-centre', 'Crusoe’s campus in Abilene', 'These are the companies’ own plans']],
+    rows: [['What is planned', 'texas', 'ERCOT, the main Texas grid', 'By September 2026, big users', 'That is about 5.5 times', 'A GW measures power'], ['cuts|A law for the biggest users', 'texas', 'Texas passed a law in 2025', 'It covers sites asking', 'They must pay towards'], ['One big campus', 'big-data-centre', 'Crusoe’s campus in Abilene', 'These are the companies’ own plans']],
     gaps: [['texas', 'Nobody meters every data centre in Texas'], ['texas', 'Nobody publishes how much']], gapsOnly: true,
     names: ['Texas', 'Dallas', 'Fort Worth', 'Houston', 'Austin', 'San Antonio', 'Abilene', 'ERCOT'] },
   { slug: 'oregon', name: 'Oregon', where: 'in Oregon', region: 'Inside the United States', main: 'oregon', share: EPRI_SHARE, letter: 'Oregon', see: ['united-states'],

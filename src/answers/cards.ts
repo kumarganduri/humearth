@@ -16,7 +16,7 @@ import { cardText, wrap, wrapEven } from './og';
 import { QUIZ_SIZE } from './pure';
 import { CLAIM_CHOICES, topicSlug } from './render';
 import { START_SIZE } from './planned';
-import { labelOf, PLACES, shareOf, type Place } from './places';
+import { PLACES, shareOf, type Place } from './places';
 import type { AnswersSource, Category, Stamp } from './types';
 
 const C = { night: '#0B0D12', surface: '#161A23', text: '#F2EBDD', muted: '#9BA1AD', ai: '#FFF1C9', dc: '#FFA630', rule: '#2A3038' };
@@ -141,11 +141,10 @@ function topicWords(cat: Category, src: AnswersSource): Words {
 export const topicCardSvg = (cat: Category, src: AnswersSource) => frame(plain(topicWords(cat, src)).art, `topics/${topicSlug(cat)}`);
 export const topicCard = (cat: Category, src: AnswersSource) => ({ ogImage: `/og/topics/${topicSlug(cat)}.png`, ogAlt: plain(topicWords(cat, src)).alt });
 
-/** A place's card: its share of electricity where Hum has one, else what the page covers, and the opening answer's result. */
+/** A place's card: its share of electricity where Hum has one, else what its opening answer is about, and the opening answer's result. */
 function placeWords(p: Place, src: AnswersSource): Words {
-  const s = shareOf(p, src), about = [p.lead ?? '', ...p.rows.map((r) => labelOf(r[0]))].filter(Boolean);
-  const topics = about.filter((x, i) => about.indexOf(x) === i).reduce((t, x) => (`${t}, ${x}`.length <= 34 ? (t ? `${t}, ${x.toLowerCase()}` : x) : t), '');
-  return { lead: 'Data centres', headline: wrap(p.where, 30), figure: s ? `${s.text} of electricity, ${s.year}` : topics, caption: src.answers.find((a) => a.slug === p.main)!.result };
+  const s = shareOf(p, src);
+  return { lead: 'Data centres', headline: wrap(p.where, 30), figure: s ? `${s.text} of electricity, ${s.year}` : `${p.lead}: what is known`, caption: src.answers.find((a) => a.slug === p.main)!.result };
 }
 export const placeCardSvg = (p: Place, src: AnswersSource) => frame(plain(placeWords(p, src)).art, `place/${p.slug}`);
 export const placeCard = (p: Place, src: AnswersSource) => ({ ogImage: `/og/place/${p.slug}.png`, ogAlt: plain(placeWords(p, src)).alt });
