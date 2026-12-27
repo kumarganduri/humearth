@@ -1,5 +1,5 @@
 {
-  "contentHash": "952d05b4e0dd523e",
+  "contentHash": "f5f479c0d36db309",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -57,6 +57,7 @@
     "coding-agents",
     "backup-generators",
     "home-values",
+    "water-pollution",
     "air-pollution",
     "everyday-things",
     "heat-island"
@@ -660,6 +661,27 @@
     }
   ],
   "companies": [
+    "pr_aws_goal",
+    "pr_aws_water",
+    "pr_duane",
+    "pr_helion",
+    "pr_pact_audit",
+    "pr_pact_75b",
+    "pr_pact_75",
+    "pr_ken_said",
+    "pr_uk_said",
+    "pr_nor_oai",
+    "pr_nor_said",
+    "pr_meta_re",
+    "pr_meta_2030",
+    "pr_pal_oct",
+    "pr_ms_water",
+    "pr_ms_carbon",
+    "pr_ms_renew_done",
+    "pr_ms_diesel",
+    "pr_ms_renew_goal",
+    "wp_or_before",
+    "wp_ga_study",
     "ae_khazna_comm",
     "ae_khazna_done",
     "se_ms_air",
@@ -3623,6 +3645,21 @@
           }
         ]
       }
+    },
+    {
+      "slug": "water-pollution",
+      "q": "Do data centres pollute drinking water?",
+      "cat": "Water",
+      "keys": "water pollution polluted polluting pollute contaminated contamination contaminate poison poisoned toxic dirty muddy brown tap water well wells groundwater aquifer nitrate nitrates bacteria sewage sewer chemicals pfas meta georgia newton county morgan county mansfield amazon oregon morrow county boardman cheyenne wyoming; is it safe to drink",
+      "type": "claim",
+      "heard": "“Data centres are polluting our drinking water.”",
+      "heardFrom": "news stories and videos about brown tap water",
+      "stamp": "PARTLY",
+      "result": "In a few places people say so. One company settled for $20.5 million, and denies it",
+      "reveal": "There are real cases, but in none of them has it been shown who is to blame. In Oregon, Amazon paid $20.5 million over polluted wells, without admitting it was at fault.",
+      "world": "Hum found no country that publishes how often data centres pollute water. In Virginia, a state full of them, a news site found little tracking of the chemicals in the water they send away.",
+      "you": false,
+      "share": "Do data centres pollute drinking water? Partly: Amazon paid $20.5 million to settle one case in Oregon, and denies it was to blame. Hum found no case where a court or official study showed it."
     }
   ]
 }

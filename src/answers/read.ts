@@ -93,6 +93,7 @@ export const RULES: [slug: string, ...all: RegExp[]][] = [
   ['heat-reuse', DC, /waste heat|district heat|heat(?:ing)? (?:homes|houses|reuse)|\bheat\b.{0,60}\b(?:homes|houses)\b|warm(?:ing)? (?:\w+ )?(?:homes|houses)/i],
   ['can-ai-cut-emissions', AI, /\b(?:cut|reduc|lower|offset|sav)\w*/i, /emissions|carbon/i, /more\b.{0,40}\bthan|outweigh|offset|\bnet\b/i],
   ['data-centre-noise', DC, /\b(?:noise|noisy|hum|humming|loud|decibels?)\b/i],
+  ['water-pollution', DC, /\b(?:pollut|contaminat|poison|toxic|dirty|muddy|brown|sediment|nitrates?|bacteri)\w*/i, /\b(?:waters?|wells?|aquifers?|rivers?|groundwater)\b/i],
   ['drinking-water', DC, /\b(?:drinking|potable|tap|municipal|fresh|gallons|lit(?:er|re)s)\b/i, /\bwater\b/i],
   ['bills', DC, BILLS_UP, NOT_OTHER_BILLS],
   ['drinking-water', DC, NO_WATER, THE_SITE],

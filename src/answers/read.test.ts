@@ -207,6 +207,10 @@ describe('air pollution and home values', () => {
     for (const s of ['Pollution from data centres is killing people.', 'Critics say the pollution will cause asthma and early deaths.', 'Doctors warned that smog from the site could harm children’s health.']) expect(found(s), s).toContain('air-pollution');
     for (const s of ['Neighbours fear it will lower their property values.', 'House prices nearby could fall, one agent said.', 'It will hurt the value of our homes.']) expect(found(s), s).toContain('home-values');
   });
+  it('knows the claims about dirty water, however people say them', () => {
+    for (const s of ['Residents say it turned their well water brown.', 'It is contaminating the drinking water, campaigners claim.', 'Families blame it for sediment in their wells.', 'Bacteria got into the city’s recycled water.']) expect(found(s), s).toContain('water-pollution');
+    for (const s of ['It will use 2 million litres of drinking water a day.', 'The mayor wore a brown coat.', 'Air pollution is a worry too.']) expect(found(s), s).not.toContain('water-pollution');
+  });
   it('stays quiet about other pollution, other deaths and other houses', () => {
     for (const s of ['Noise pollution keeps residents awake and harms their health.', 'Water pollution in the river killed fish last year.', 'Two people died in a crash on the road beside the site.', 'The council will build 200 new homes next door.', 'House hunters have been busy this spring.', 'The company values its neighbours.', 'The mayor lives in a house near the site.']) {
       expect(found(s), s).not.toContain('air-pollution');

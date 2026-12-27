@@ -121,6 +121,701 @@
     {"id": "range", "term": "Range (low, middle, high)", "plain": "Most numbers about AI’s electricity are estimates, so Hum gives the lowest and the highest published figure, not just one in the middle.", "see": ["one-question"]},
     {"id": "hums-sum", "term": "Hum’s sum", "plain": "A number Hum worked out from published ones. The sum is always shown, and the site won’t build if it doesn’t add up.", "see": ["my-year"]}
   ],
+  "promises": [
+    {
+      "id": "microsoft-renewable-2025",
+      "who": "Microsoft",
+      "what": "It would match 100% of the electricity it uses in a year with renewable energy.",
+      "kind": "goal",
+      "said": "2020",
+      "due": "2025-12-31",
+      "dueWords": "by 2025",
+      "status": "kept",
+      "outcome": "In February 2026 Microsoft said it had reached this. The match is counted over a year, not hour by hour, and the figure is Microsoft’s own.",
+      "outcomeDate": "2026-02-18",
+      "slug": "renewable-claims",
+      "cites": [
+        "pr_ms_renew_goal",
+        "pr_ms_renew_done"
+      ]
+    },
+    {
+      "id": "crane-environment-review",
+      "who": "US Nuclear Regulatory Commission",
+      "what": "The final environmental review for restarting a reactor at Three Mile Island would be ready.",
+      "kind": "promise",
+      "said": "2026-06",
+      "due": "2026-09-30",
+      "dueWords": "in September",
+      "status": "kept",
+      "outcome": "The review was issued in September 2026 and found no significant impact. It is one step: the decision on the restart itself is still to come.",
+      "outcomeDate": "2026-09-28",
+      "slug": "nuclear-restarts",
+      "cites": [
+        "tmi_nrc",
+        "tmi_ea"
+      ]
+    },
+    {
+      "id": "ferc-large-users-june-2026",
+      "who": "US Federal Energy Regulatory Commission (FERC)",
+      "what": "It would act on a plan for how data centres and other very large users connect to the grid.",
+      "kind": "promise",
+      "said": "2026-04",
+      "due": "2026-06-30",
+      "dueWords": "by the end of June 2026",
+      "status": "kept",
+      "outcome": "On 18 June 2026 it ordered six regional grid operators to justify or change their rules. The energy department had asked for action by 30 April 2026.",
+      "outcomeDate": "2026-06-18",
+      "slug": "blackouts",
+      "cites": [
+        "pr_ferc_said",
+        "pr_ferc_done"
+      ]
+    },
+    {
+      "id": "germany-efficiency-law-2026",
+      "who": "German government",
+      "what": "It would put forward changes to the energy efficiency law that covers data centres.",
+      "kind": "promise",
+      "said": "2026-03",
+      "due": "2026-12-31",
+      "dueWords": "planned for 2026",
+      "status": "kept",
+      "outcome": "Parliament passed the change on 10 December 2026, and the Bundesrat, the states’ chamber, let it through on 18 December 2026.",
+      "outcomeDate": "2026-12-18",
+      "slug": "germany",
+      "cites": [
+        "de_strat_novelle",
+        "de_nov_heat",
+        "de_nov_br"
+      ]
+    },
+    {
+      "id": "stargate-uae-third-quarter-2026",
+      "who": "Mubadala, Abu Dhabi’s state investor",
+      "what": "The first 200 MW of Stargate UAE would be in place and ready.",
+      "kind": "promise",
+      "said": "2025-12-05",
+      "due": "2026-09-30",
+      "dueWords": "in the third quarter of 2026",
+      "status": "missed",
+      "outcome": "In December 2026 the developer said the two buildings for the first 200 MW were finished, and that testing before use was starting.",
+      "outcomeDate": "2026-12-08",
+      "slug": "uae",
+      "cites": [
+        "pr_uae_q3",
+        "pr_uae_dec"
+      ]
+    },
+    {
+      "id": "eu-rating-scheme-2026",
+      "who": "European Commission",
+      "what": "It would adopt a common rating scheme for data centres in the EU.",
+      "kind": "promise",
+      "said": "2026-03-27",
+      "due": "2026-06-30",
+      "dueWords": "in the second quarter of 2026",
+      "status": "missed",
+      "outcome": "On 21 September 2026 the Commission proposed the scheme. Hum has not found that it has been adopted.",
+      "outcomeDate": "2026-09-21",
+      "slug": "efficiency-rebound",
+      "cites": [
+        "pr_eu_q2",
+        "pr_eu_sept"
+      ]
+    },
+    {
+      "id": "palisades-restart-2025",
+      "who": "Holtec, owner of the Palisades nuclear plant",
+      "what": "The closed reactor in Michigan would be back online and making power.",
+      "kind": "goal",
+      "said": "2024",
+      "due": "2025-10-31",
+      "dueWords": "by October 2025",
+      "status": "missed",
+      "outcome": "By July 2026 it had not restarted, and a later date, the end of February 2026, had also passed. Staff began loading fuel in August 2026.",
+      "outcomeDate": "2026-07-08",
+      "slug": "nuclear-restarts",
+      "cites": [
+        "pr_pal_oct",
+        "pr_pal_feb",
+        "pr_pal_fuel"
+      ]
+    },
+    {
+      "id": "pjm-backstop-auction-september-2026",
+      "who": "PJM, the largest US grid operator",
+      "what": "It would hold a special auction for power supplies to help meet data centres’ demand.",
+      "kind": "promise",
+      "said": "2026-05-19",
+      "due": "2026-09-30",
+      "dueWords": "in September",
+      "status": "changed",
+      "outcome": "PJM delayed the auction on 30 September 2026, after the federal regulator approved only part of its plan. It now plans one in March, if the regulator agrees.",
+      "outcomeDate": "2026-09-30",
+      "slug": "blackouts",
+      "cites": [
+        "pr_pjm_sept",
+        "pr_pjm_delay",
+        "pr_pjm_march"
+      ]
+    },
+    {
+      "id": "hillsboro-pause-120-days",
+      "who": "Hillsboro City Council, Oregon",
+      "what": "The city would take no applications for new or bigger data centres for 120 days.",
+      "kind": "rule",
+      "said": "2026-07-27",
+      "due": "2026-11-24",
+      "dueWords": "120 days from 27 July 2026",
+      "status": "changed",
+      "outcome": "In November 2026 the council made the pause six months longer.",
+      "outcomeDate": "2026-11-17",
+      "slug": "oregon",
+      "cites": [
+        "pr_hills_120",
+        "pr_hills_six"
+      ]
+    },
+    {
+      "id": "germany-renewable-2027",
+      "who": "German law",
+      "what": "Data centres must cover 100% of their electricity use with renewable power, counted over the year.",
+      "kind": "rule",
+      "said": "2023",
+      "due": "2027-01-01",
+      "dueWords": "from 1 January 2027",
+      "status": "changed",
+      "outcome": "The new law moves the date to 1 January 2028 for data centres of 10 MW or more, and to 1 January 2030 for smaller ones.",
+      "outcomeDate": "2026-12-18",
+      "slug": "germany",
+      "cites": [
+        "de_enefg_renew",
+        "de_nov_green",
+        "de_nov_br"
+      ]
+    },
+    {
+      "id": "meta-net-zero-2030",
+      "who": "Meta",
+      "what": "It would reach net zero emissions across its whole value chain, suppliers included.",
+      "kind": "goal",
+      "said": "2020",
+      "due": "2030-12-31",
+      "dueWords": "in 2030",
+      "status": "changed",
+      "outcome": "In November 2026 Meta said it remains committed to net zero but is re-evaluating the 2030 date. It gave no new one.",
+      "outcomeDate": "2026-11",
+      "slug": "big-tech-emissions",
+      "cites": [
+        "pr_meta_2030",
+        "pr_meta_re"
+      ]
+    },
+    {
+      "id": "stargate-norway-2026",
+      "who": "OpenAI, with Nscale and Aker",
+      "what": "A data centre in Narvik, Norway, would have 100,000 AI chips.",
+      "kind": "goal",
+      "said": "2025-07",
+      "due": "2026-12-31",
+      "dueWords": "by the end of 2026",
+      "status": "open",
+      "slug": "big-data-centre",
+      "cites": [
+        "pr_nor_said",
+        "pr_nor_oai"
+      ],
+      "watch": "How many chips are running in Narvik, from OpenAI, Nscale or Aker"
+    },
+    {
+      "id": "stargate-uk-first-quarter-2026",
+      "who": "OpenAI",
+      "what": "It would look into renting up to 8,000 AI chips in the UK.",
+      "kind": "promise",
+      "said": "2025-09-16",
+      "due": "2026-03-31",
+      "dueWords": "in the first quarter of 2026",
+      "status": "changed",
+      "outcome": "On 9 April 2026 OpenAI said it was pausing its Stargate UK plans.",
+      "outcomeDate": "2026-04-09",
+      "slug": "uk",
+      "cites": [
+        "pr_uk_said",
+        "pr_uk_pause"
+      ]
+    },
+    {
+      "id": "kenya-geothermal-2026",
+      "who": "Microsoft and G42, with Kenya’s government",
+      "what": "A data centre region run on geothermal power would be working in Kenya.",
+      "kind": "promise",
+      "said": "2024-05-22",
+      "due": "2026-12-31",
+      "dueWords": "within 24 months of signing, later reported as 2026",
+      "status": "changed",
+      "outcome": "Kenya’s president said in 2026 that the country had to reconsider the plans because of the power needed. The information ministry says the project is not withdrawn.",
+      "outcomeDate": "2026-05-06",
+      "slug": "africa",
+      "cites": [
+        "pr_ken_said",
+        "pr_ken_year",
+        "pr_ken_ruto",
+        "pr_ken_live"
+      ]
+    },
+    {
+      "id": "climate-pact-75-percent-2025",
+      "who": "Climate Neutral Data Centre Pact, a group of European operators",
+      "what": "Members’ electricity use would be matched by 75% renewable energy, or by carbon-free energy hour by hour.",
+      "kind": "goal",
+      "said": "2021-01",
+      "due": "2025-12-31",
+      "dueWords": "by 31 December 2025",
+      "status": "no-word",
+      "outcome": "Hum found nothing that says whether members reached 75%. In June 2025 the pact said members no longer had to run audits against its goals.",
+      "slug": "renewable-claims",
+      "cites": [
+        "pr_pact_75b",
+        "pr_pact_75",
+        "pr_pact_audit"
+      ]
+    },
+    {
+      "id": "netherlands-national-plan-2026",
+      "who": "Dutch government",
+      "what": "It expected to tell parliament about a national plan for data centres.",
+      "kind": "promise",
+      "said": "2026-08-31",
+      "due": "2026-12-21",
+      "dueWords": "in the autumn",
+      "status": "no-word",
+      "outcome": "On 10 December 2026 an official note said the plan would go to parliament soon. Hum found nothing that says it has.",
+      "slug": "netherlands",
+      "cites": [
+        "nl_rule_autumn",
+        "pr_nl_soon"
+      ]
+    },
+    {
+      "id": "stargate-uae-live-2026",
+      "who": "G42, a technology company in the UAE",
+      "what": "The first 200 MW of Stargate UAE would go live.",
+      "kind": "promise",
+      "said": "2025-05-22",
+      "due": "2026-12-31",
+      "dueWords": "in 2026",
+      "status": "open",
+      "slug": "uae",
+      "cites": [
+        "ae_g42_200",
+        "pr_uae_dec"
+      ],
+      "watch": "News from G42, Khazna or OpenAI that the buildings are running AI work, not only finished"
+    },
+    {
+      "id": "palisades-restart-2026",
+      "who": "Holtec, owner of the Palisades nuclear plant",
+      "what": "The closed reactor in Michigan would restart.",
+      "kind": "forecast",
+      "said": "2026-07",
+      "due": "2026-12-31",
+      "dueWords": "in 2026",
+      "status": "open",
+      "slug": "nuclear-restarts",
+      "cites": [
+        "pr_pal_year",
+        "pr_pal_fuel"
+      ],
+      "watch": "The Nuclear Regulatory Commission’s daily reactor status list, where a running Palisades would appear"
+    },
+    {
+      "id": "iea-forecast-2026",
+      "who": "International Energy Agency",
+      "what": "Data centres would use between 620 and 1,050 TWh worldwide, most likely just over 800 TWh.",
+      "kind": "forecast",
+      "said": "2024-01",
+      "due": "2026-12-31",
+      "dueWords": "in 2026",
+      "status": "open",
+      "slug": "world-share",
+      "cites": [
+        "pr_iea_2026",
+        "iea_485"
+      ],
+      "watch": "The agency’s figure for 2026, usually out the year after. Check first that both count the same things"
+    },
+    {
+      "id": "california-cost-report-2027",
+      "who": "California law, to the state’s utility regulator",
+      "what": "The regulator must report on who pays for data centres’ electricity costs.",
+      "kind": "rule",
+      "said": "2025",
+      "due": "2027-01-01",
+      "dueWords": "by 2027",
+      "status": "open",
+      "slug": "california",
+      "cites": [
+        "pr_ca_report"
+      ],
+      "watch": "The report on the website of the California Public Utilities Commission"
+    },
+    {
+      "id": "campbell-coal-order-february-2027",
+      "who": "US Department of Energy",
+      "what": "The J.H. Campbell coal plant in Michigan must stay ready to run.",
+      "kind": "order",
+      "said": "2026-11-14",
+      "due": "2027-02-12",
+      "dueWords": "through 12 February 2027",
+      "status": "open",
+      "slug": "coal-kept-open",
+      "cites": [
+        "pr_campbell_nov",
+        "coal_campbell_feb"
+      ],
+      "watch": "Whether the department signs another order, on its page for emergency orders"
+    },
+    {
+      "id": "memphis-pause-135-days",
+      "who": "Memphis City Council, Tennessee",
+      "what": "The city approves no new data centres for 135 days.",
+      "kind": "rule",
+      "said": "2026-10",
+      "due": "2027-03-04",
+      "dueWords": "135 days from the vote in October 2026",
+      "status": "open",
+      "slug": "memphis",
+      "cites": [
+        "mem_135"
+      ],
+      "watch": "New building rules from the council. The exact last day depends on when the pause took effect"
+    },
+    {
+      "id": "xai-water-plant-2027",
+      "who": "xAI, now part of SpaceX",
+      "what": "It will start building its water recycling plant in Memphis again.",
+      "kind": "promise",
+      "said": "2026-06-24",
+      "due": "2027-03-31",
+      "dueWords": "no later than the first quarter of 2027",
+      "status": "open",
+      "slug": "memphis",
+      "cites": [
+        "mem_water_plant",
+        "pr_xai_q1"
+      ],
+      "watch": "Work at the site, reported by the city or by Memphis Light, Gas and Water"
+    },
+    {
+      "id": "pjm-backstop-auction-march-2027",
+      "who": "PJM, the largest US grid operator",
+      "what": "It plans to hold the delayed auction for extra power supplies, if the federal regulator agrees.",
+      "kind": "promise",
+      "said": "2026-12",
+      "due": "2027-03-31",
+      "dueWords": "in March",
+      "status": "open",
+      "slug": "blackouts",
+      "cites": [
+        "pr_pjm_march"
+      ],
+      "watch": "FERC’s decision, then PJM’s auction page"
+    },
+    {
+      "id": "sherco-coal-order-march-2027",
+      "who": "US Department of Energy",
+      "what": "Unit 1 of the Sherco coal plant in Minnesota must stay open.",
+      "kind": "order",
+      "said": "2026-12",
+      "due": "2027-03-31",
+      "dueWords": "until 31 March",
+      "status": "open",
+      "slug": "coal-kept-open",
+      "cites": [
+        "coal_sherco",
+        "coal_sherco_due"
+      ],
+      "watch": "Whether the department signs another order, on its page for emergency orders"
+    },
+    {
+      "id": "uk-growth-zone-discount-2027",
+      "who": "UK government",
+      "what": "Data centres in AI Growth Zones will start to pay less for electricity.",
+      "kind": "promise",
+      "said": "2025-11",
+      "due": "2027-04-30",
+      "dueWords": "from April 2027, if the law is ready",
+      "status": "open",
+      "slug": "uk-bills",
+      "cites": [
+        "gbb_aigz_discount"
+      ],
+      "watch": "The rules in force on GOV.UK, and who pays for the discount"
+    },
+    {
+      "id": "eu-minimum-standards-2027",
+      "who": "European Commission",
+      "what": "It plans to propose minimum standards for data centres.",
+      "kind": "promise",
+      "said": "2026-09",
+      "due": "2027-06-30",
+      "dueWords": "in the second quarter of 2027",
+      "status": "open",
+      "slug": "efficiency-rebound",
+      "cites": [
+        "pr_eu_min"
+      ],
+      "watch": "The proposal on the Commission’s page for data centres"
+    },
+    {
+      "id": "japan-guidelines-2027",
+      "who": "Japanese government",
+      "what": "It will publish guidelines on how data centres and their neighbours live together, covering noise, exhaust and waste heat.",
+      "kind": "promise",
+      "said": "2026-12",
+      "due": "2027-06-30",
+      "dueWords": "by mid-2027",
+      "status": "open",
+      "slug": "japan",
+      "cites": [
+        "jp_plan_guide"
+      ],
+      "watch": "The guidelines on a government website"
+    },
+    {
+      "id": "johor-water-cooling-halt-2027",
+      "who": "Johor state officials, Malaysia",
+      "what": "They asked investors to stop expanding water-cooled data centres for a while.",
+      "kind": "order",
+      "said": "2025-11",
+      "due": "2027-06-30",
+      "dueWords": "at least 18 months, or until mid-2027",
+      "status": "open",
+      "slug": "johor-water",
+      "cites": [
+        "my_joh_halt"
+      ],
+      "watch": "Whether the state lifts the halt or makes it longer"
+    },
+    {
+      "id": "sweden-grid-pause-2027",
+      "who": "Svenska kraftnät, Sweden’s grid operator",
+      "what": "It gives no answers on new connections of 50 MW or more.",
+      "kind": "rule",
+      "said": "2026-12-03",
+      "due": "2027-06-30",
+      "dueWords": "until 30 June 2027",
+      "status": "open",
+      "slug": "sweden",
+      "cites": [
+        "se_pause"
+      ],
+      "watch": "Svenska kraftnät’s new terms for large users"
+    },
+    {
+      "id": "germany-heat-15-percent-2027",
+      "who": "German law",
+      "what": "Data centres that open from this date must plan to reuse at least 15% of their energy.",
+      "kind": "rule",
+      "said": "2023",
+      "due": "2027-07-01",
+      "dueWords": "from 1 July 2027",
+      "status": "open",
+      "slug": "heat-reuse",
+      "cites": [
+        "de_enefg_reuse",
+        "de_nov_heat"
+      ],
+      "watch": "The final text of the changed law, which has kept this step"
+    },
+    {
+      "id": "southaven-turbines-2027",
+      "who": "SpaceX, owner of xAI",
+      "what": "It will clear the temporary gas turbines from its site in Southaven, Mississippi.",
+      "kind": "promise",
+      "said": "2026-07",
+      "due": "2027-07-31",
+      "dueWords": "by July 2027",
+      "status": "open",
+      "slug": "memphis",
+      "cites": [
+        "mem_july27"
+      ],
+      "watch": "Mississippi’s environment agency, and new pictures of the site"
+    },
+    {
+      "id": "loudoun-pause-2027",
+      "who": "Loudoun County, Virginia",
+      "what": "The county puts off decisions on data centre and substation applications that need the board’s vote.",
+      "kind": "rule",
+      "said": "2026-11-17",
+      "due": "2027-11-17",
+      "dueWords": "for up to 12 months",
+      "status": "open",
+      "slug": "loudoun",
+      "cites": [
+        "ldn_pause"
+      ],
+      "watch": "The county board’s new rules, or an earlier end to the pause"
+    },
+    {
+      "id": "crane-restart-2027",
+      "who": "Constellation Energy",
+      "what": "The reactor at Three Mile Island, now called Crane, will be back online, with Microsoft buying its power.",
+      "kind": "promise",
+      "said": "2026",
+      "due": "2027-12-31",
+      "dueWords": "in 2027",
+      "status": "open",
+      "slug": "nuclear-restarts",
+      "cites": [
+        "tmi_2027",
+        "tmi_ppa",
+        "tmi_nrc"
+      ],
+      "watch": "The regulator’s decision first, then its daily reactor status list"
+    },
+    {
+      "id": "helion-fusion-2028",
+      "who": "Helion Energy",
+      "what": "The first fusion plant built to sell power to Microsoft will begin initial operations.",
+      "kind": "promise",
+      "said": "2023",
+      "due": "2028-12-31",
+      "dueWords": "in 2028",
+      "status": "open",
+      "slug": "power-mix",
+      "cites": [
+        "pr_helion"
+      ],
+      "watch": "Whether the plant sends electricity to the grid, and how much"
+    },
+    {
+      "id": "entergy-gas-plants-2028",
+      "who": "Entergy Louisiana",
+      "what": "Two new gas plants in Richland Parish, near Meta’s data centre, will come online.",
+      "kind": "promise",
+      "said": "2025-08-20",
+      "due": "2028-12-31",
+      "dueWords": "in late 2028",
+      "status": "open",
+      "slug": "louisiana",
+      "cites": [
+        "gas_entergy_online"
+      ],
+      "watch": "Entergy’s reports to the Louisiana Public Service Commission"
+    },
+    {
+      "id": "duane-arnold-restart-2029",
+      "who": "Google and NextEra Energy",
+      "what": "The closed Duane Arnold nuclear plant in Iowa will be back online.",
+      "kind": "promise",
+      "said": "2025-10",
+      "due": "2029-03-31",
+      "dueWords": "in early 2029",
+      "status": "open",
+      "slug": "nuclear-restarts",
+      "cites": [
+        "pr_duane"
+      ],
+      "watch": "The regulator’s decision, then its daily reactor status list"
+    },
+    {
+      "id": "eskom-2gw-2029",
+      "who": "Eskom, South Africa’s power company",
+      "what": "About 2 GW of data centres will be connected to its grid.",
+      "kind": "forecast",
+      "said": "2026-12",
+      "due": "2029-03-31",
+      "dueWords": "by its financial year 2029",
+      "status": "open",
+      "slug": "south-africa",
+      "cites": [
+        "za_2gw"
+      ],
+      "watch": "Eskom’s yearly results"
+    },
+    {
+      "id": "microsoft-carbon-negative-2030",
+      "who": "Microsoft",
+      "what": "It will take more carbon out of the air than it puts in.",
+      "kind": "goal",
+      "said": "2020",
+      "due": "2030-12-31",
+      "dueWords": "by 2030",
+      "status": "open",
+      "slug": "big-tech-emissions",
+      "cites": [
+        "pr_ms_carbon",
+        "bte_ms_25"
+      ],
+      "watch": "The totals in its yearly sustainability report. In the latest, emissions rose"
+    },
+    {
+      "id": "microsoft-water-positive-2030",
+      "who": "Microsoft",
+      "what": "It will put back more water than it takes.",
+      "kind": "goal",
+      "said": "2020",
+      "due": "2030-12-31",
+      "dueWords": "by 2030",
+      "status": "open",
+      "slug": "drinking-water",
+      "cites": [
+        "pr_ms_water"
+      ],
+      "watch": "Water taken and water put back, in its yearly sustainability report"
+    },
+    {
+      "id": "microsoft-diesel-free-2030",
+      "who": "Microsoft",
+      "what": "Its data centres will no longer depend on diesel for backup power.",
+      "kind": "goal",
+      "said": "2020-07",
+      "due": "2030-12-31",
+      "dueWords": "by 2030",
+      "status": "open",
+      "slug": "backup-generators",
+      "cites": [
+        "pr_ms_diesel"
+      ],
+      "watch": "Backup fuel, in its yearly sustainability report"
+    },
+    {
+      "id": "aws-water-positive-2030",
+      "who": "Amazon Web Services",
+      "what": "Its data centres will return more water to communities than they use. It says it was 75% of the way there at the end of 2025.",
+      "kind": "goal",
+      "said": "2022",
+      "due": "2030-12-31",
+      "dueWords": "by 2030",
+      "status": "open",
+      "slug": "drinking-water",
+      "cites": [
+        "pr_aws_goal",
+        "pr_aws_water"
+      ],
+      "watch": "The percentage in Amazon’s yearly sustainability report"
+    },
+    {
+      "id": "georgia-bills-2029-to-2031",
+      "who": "Georgia Public Service Commission, to Georgia Power",
+      "what": "Money from very large users must push a typical home’s bill down by at least $8.50 a month.",
+      "kind": "order",
+      "said": "2025-12",
+      "due": "2031-12-31",
+      "dueWords": "for the years 2029, 2030 and 2031",
+      "status": "open",
+      "slug": "georgia-bills",
+      "cites": [
+        "gab_order_850",
+        "gab_gp_180"
+      ],
+      "watch": "Georgia Power’s next base rate case, which it says it will file in 2028"
+    }
+  ],
   "missing": {
     "laws": {
       "in-rti": {
@@ -721,6 +1416,7 @@
     "coding-agents",
     "backup-generators",
     "home-values",
+    "water-pollution",
     "air-pollution",
     "everyday-things",
     "heat-island"
@@ -859,6 +1555,478 @@
     }
   ],
   "sources": {
+    "pr_iea_2026": {
+      "publisher": "The Register, 24 January 2024, on the International Energy Agency’s report",
+      "quote": "the IEA thinks that the global electricity consumption from datacenters will range between 620-1,050 TWh in 2026, with the base level of demand at just over 800 TWh",
+      "url": "https://www.theregister.com/2024/01/24/iea_report/",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "pr_aws_goal": {
+      "publisher": "Amazon, Climate solutions page",
+      "quote": "AWS committed to being water positive by 2030, returning more water to the communities where AWS operates than is used in direct operations",
+      "url": "https://sustainability.aboutamazon.com/climate-solutions",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_aws_water": {
+      "publisher": "Amazon Web Services, Sustainability Report 2025, AWS summary",
+      "quote": "By the end of 2025, we achieved 75% of this goal, up from 53% in 2024.",
+      "url": "https://sustainability.aboutamazon.com/2025-aws-summary.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_duane": {
+      "publisher": "World Nuclear News, October 2025, quoting Google",
+      "quote": "We expect Duane Arnold to be back online in early 2029, and the plant will provide more than 600 MW",
+      "url": "https://world-nuclear-news.org/articles/duane-arnold-restart-underpins-nextera-energy-and-google-collaboration",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_helion": {
+      "publisher": "Helion Energy, page on its Orion plant",
+      "quote": "Orion is designed to meet that commitment, with initial operations beginning in 2028.",
+      "url": "https://helionenergy.com/orion",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_xai_q1": {
+      "publisher": "E&E News by POLITICO, 24 June 2026, quoting the mayor of Memphis",
+      "quote": "committed to resuming construction on the recycled wastewater treatment facility no later than” the first quarter of 2027",
+      "url": "https://www.eenews.net/articles/xai-says-it-will-resume-work-on-its-water-reuse-facility-in-2027/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_campbell_nov": {
+      "publisher": "US Department of Energy, 14 November 2026, on the J.H. Campbell plant",
+      "quote": "This order is in effect from November 15, 2026, through February 12, 2027.",
+      "url": "https://www.energy.gov/articles/energy-secretary-keeps-critical-coal-fired-generation-operational-ahead-winter-midwest",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "pr_ca_report": {
+      "publisher": "CalMatters, December 2025",
+      "quote": "attempts to shield regular Californians from footing the bill in 2025 ended with a law requiring regulators to write a report about the issue by 2027",
+      "url": "https://calmatters.org/environment/2025/12/data-center-energy-study-california/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_nl_soon": {
+      "publisher": "Dutch government, advice to two ministers, 10 December 2026, in Dutch",
+      "quote": "Dat past bij de nationale geïntegreerde aanpak datacenters, die binnenkort naar de Kamer gaat.",
+      "url": "https://www.tweedekamer.nl/downloads/document?id=2026D66314",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_pact_audit": {
+      "publisher": "Climate Neutral Data Centre Pact, 11 June 2025",
+      "quote": "Pact members will, from 2025, no longer be required to conduct specific audits against Pact goals.",
+      "url": "https://www.climateneutraldatacentre.net/?p=2946",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_pact_75b": {
+      "publisher": "Climate Neutral Data Centre Pact, Self Regulatory Initiative, January 2021",
+      "quote": "Data centre electricity demand will be matched by 75% renewable energy",
+      "url": "https://www.climateneutraldatacentre.net/wp-content/uploads/2021/01/20210115_Self_Regulatory_Initiative.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_pact_75": {
+      "publisher": "Climate Neutral Data Centre Pact, Self Regulatory Initiative, January 2021",
+      "quote": "by December 31, 2025 and 100% by December 31, 2030.",
+      "url": "https://www.climateneutraldatacentre.net/wp-content/uploads/2021/01/20210115_Self_Regulatory_Initiative.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_ken_live": {
+      "publisher": "The Next Web, 11 May 2026, quoting Kenya’s information ministry",
+      "quote": "It is not failed or withdrawn.",
+      "url": "https://thenextweb.com/news/microsoft-g42-kenya-data-center-delay-offtake",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_ken_ruto": {
+      "publisher": "Semafor, 6 May 2026",
+      "quote": "said Kenya was forced to reconsider the plans after learning that it would require a third of the country’s total installed capacity",
+      "url": "https://semafor.com/article/05/06/2026/energy-shortfall-problem-scuppers-kenyas-1b-microsoft-data-center",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_ken_year": {
+      "publisher": "Tom’s Hardware, 12 May 2026",
+      "quote": "The first phase targeted 100 megawatts of capacity and was expected to be operational by this year",
+      "url": "https://www.tomshardware.com/tech-industry/microsofts-1-billion-kenya-data-center-stalls-over-disagreements-on-power-capacity",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_ken_said": {
+      "publisher": "Microsoft and G42, 22 May 2024",
+      "quote": "through a new East Africa Cloud Region, which will become operational within 24 months of the signing of the definitive agreements",
+      "url": "https://news.microsoft.com/2024/05/22/microsoft-and-g42-announce-1-billion-comprehensive-digital-ecosystem-initiative-for-kenya/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_uk_pause": {
+      "publisher": "IT Pro, April 2026",
+      "quote": "On 9 April, a spokesperson told ITPro that it was pausing its Stargate UK plans",
+      "url": "https://www.itpro.com/infrastructure/has-another-openai-stargate-project-hit-the-rocks",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_uk_said": {
+      "publisher": "OpenAI, 16 September 2025",
+      "quote": "OpenAI will explore offtake up to 8,000 GPUs in Q1 2026 with the potential to scale to 31,000 GPUs over time.",
+      "url": "https://openai.com/index/introducing-stargate-uk/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_nor_oai": {
+      "publisher": "IT Pro, April 2026, quoting OpenAI",
+      "quote": "We are moving ahead with our plans in Norway.",
+      "url": "https://www.itpro.com/infrastructure/has-another-openai-stargate-project-hit-the-rocks",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_nor_said": {
+      "publisher": "OpenAI, July 2025",
+      "quote": "The facility will target to deliver 100,000 NVIDIA GPUs by the end of 2026",
+      "url": "https://openai.com/index/introducing-stargate-norway",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_meta_re": {
+      "publisher": "TechCrunch, 23 November 2026, quoting a Meta spokesperson",
+      "quote": "We remain committed to net zero, but are re-evaluating the 2030 timeline and interim milestone.",
+      "url": "https://techcrunch.com/2026/11/23/meta-throws-out-its-net-zero-goal-its-competitors-should-be-furious/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_meta_2030": {
+      "publisher": "ESG Dive, November 2026, quoting Meta’s 2026 sustainability report",
+      "quote": "At the beginning of the decade, we set our ambitious goals: to achieve net zero emissions across our value chain and to become water positive in 2030.",
+      "url": "https://www.esgdive.com/news/meta-rethinks-2030-net-zero-goal-as-data-center-carbon-footprint-climbs/876305/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_hills_six": {
+      "publisher": "KPTV (Oregon TV news), 18 November 2026",
+      "quote": "The Hillsboro City Council voted Tuesday to adopt a six-month extension of a land use moratorium on data centers.",
+      "url": "https://www.kptv.com/2026/11/18/hillsboro-city-council-extends-data-center-moratorium-by-6-months/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_hills_120": {
+      "publisher": "City of Hillsboro, Oregon, 27 July 2026",
+      "quote": "During the 120-day moratorium, land use applications for new or expanded data centers and BESS facilities proposed as a primary use will not be accepted.",
+      "url": "https://www.hillsboro-oregon.gov/Home/Components/News/News/17551/",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "pr_pjm_march": {
+      "publisher": "Utility Dive, 23 December 2026",
+      "quote": "holding a reliability backstop auction in March, if authorized by the Federal Energy Regulatory Commission",
+      "url": "https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_pjm_delay": {
+      "publisher": "Utility Dive, 30 September 2026",
+      "quote": "The PJM Interconnection is delaying its planned reliability backstop procurement auction for data centers",
+      "url": "https://utilitydive.com/news/pjm-delays-backstop-procurement-ferc-data-center/831751",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_pjm_sept": {
+      "publisher": "Utility Dive, May 2026",
+      "quote": "The PJM Interconnection aims to hold a backstop reliability auction in September to help meet data center demand instead of in March as originally proposed, the grid operator’s board said May 19, 2026.",
+      "url": "https://www.utilitydive.com/news/pjm-accelerates-backstop-reliability-auction-amid-uncertainty-over-data-cen/820707/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_pal_fuel": {
+      "publisher": "American Nuclear Society, Nuclear Newswire, 31 August 2026",
+      "quote": "The Palisades nuclear power plant has drawn closer to restart, as plant staff began the process of",
+      "url": "https://www.ans.org/news/2026-08-31/article-8355/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_pal_year": {
+      "publisher": "American Nuclear Society, Nuclear Newswire, 8 July 2026, on Holtec’s chief executive",
+      "quote": "restart this year, ahead of its contract to supply power by March 2027",
+      "url": "https://www.ans.org/news/2026-07-08/article-8187/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_pal_feb": {
+      "publisher": "American Nuclear Society, Nuclear Newswire, 8 July 2026",
+      "quote": "it likely would be reconnected to the grid by the end of February 2026, but that date has come and gone",
+      "url": "https://www.ans.org/news/2026-07-08/article-8187/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_pal_oct": {
+      "publisher": "World Nuclear Association, interview with a Holtec director",
+      "quote": "Our target is to have the facility back online producing clean power by October 2025.",
+      "url": "https://world-nuclear.org/our-association/publications/world-nuclear-performance-report/returning-palisades-to-service",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_eu_min": {
+      "publisher": "European Commission, Energy performance of data centres",
+      "quote": "The Commission is preparing a legislative proposal on minimum performance standards for data centres planned for the second quarter of 2027.",
+      "url": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "pr_eu_sept": {
+      "publisher": "European Commission, Energy performance of data centres",
+      "quote": "The Commission proposed a common rating scheme for data centres on 21 September 2026",
+      "url": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "pr_eu_q2": {
+      "publisher": "European Commission, news, 27 March 2026",
+      "quote": "The regulation is scheduled for adoption in the second quarter of 2026",
+      "url": "https://energy.ec.europa.eu/news/rating-scheme-data-centres-eu-commission-launches-call-feedback-2026-03-27_en",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "pr_uae_dec": {
+      "publisher": "The National (UAE newspaper), 8 December 2026",
+      "quote": "construction completed on the two buildings delivering the first 200 megawatts of compute capacity, developer Khazna Data Centres has said. The project is now entering its commissioning phase",
+      "url": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_uae_q3": {
+      "publisher": "The National (UAE newspaper), 5 December 2025, quoting the head of Mubadala",
+      "quote": "That first phase of 200MW will be in place and ready at some point in the third quarter of next year",
+      "url": "https://www.thenationalnews.com/business/2025/12/05/stargate-uaes-first-phase-to-be-completed-in-third-quarter-of-2026",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_ferc_done": {
+      "publisher": "US Department of Energy, 18 June 2026",
+      "quote": "The Commission announced parallel show cause orders under section 206 of the Federal Power Act, directing each of the six regional grid operators under its jurisdiction to justify or reform tariffs for data centers and other large energy users.",
+      "url": "https://www.energy.gov/articles/department-energy-applauds-fercs-action-large-load-interconnection-reform",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_ferc_said": {
+      "publisher": "Snell & Wilmer (law firm), 21 April 2026",
+      "quote": "has committed to act by the end of June 2026 on the U.S. Department of Energy’s (DOE) Section 403 proposal to standardize how very large electricity users (especially data centers) connect to the interstate transmission grid, roughly two months after DOE’s requested April 30, 2026, date",
+      "url": "https://www.swlaw.com/publication/ferc-sets-june-action-on-does-large-load-interconnection-plan-putting-federal-state-boundaries-at-the-center-of-what-comes-next/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pr_ms_water": {
+      "publisher": "Microsoft, 2026 Environmental Sustainability Report",
+      "quote": "Become water positive by 2030 by reducing water use, replenishing more than we withdraw",
+      "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Sustainability-Report-PDF.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_ms_carbon": {
+      "publisher": "Microsoft, official blog, 18 February 2026",
+      "quote": "In 2020, Microsoft announced a moonshot commitment to become carbon negative by 2030",
+      "url": "https://blogs.microsoft.com/blog/2026/02/18/a-milestone-achievement-in-our-journey-to-carbon-negative/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_ms_renew_done": {
+      "publisher": "Microsoft, official blog, 18 February 2026",
+      "quote": "Today, we are pleased to share that Microsoft has achieved this milestone",
+      "url": "https://blogs.microsoft.com/blog/2026/02/18/a-milestone-achievement-in-our-journey-to-carbon-negative/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_ms_diesel": {
+      "publisher": "Microsoft, Azure blog, 1 June 2021",
+      "quote": "In July 2020, we announced our goal to eliminate our dependence on diesel fuel for backup power in our datacenters by 2030.",
+      "url": "https://azure.microsoft.com/en-us/blog/progress-on-our-commitment-to-sustainable-backup-power-in-datacenters-by-2030/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pr_ms_renew_goal": {
+      "publisher": "Microsoft, Azure blog, 1 June 2021",
+      "quote": "This is in addition to our commitment to having a 100 percent supply of renewable energy procured for our datacenter operations by 2025.",
+      "url": "https://azure.microsoft.com/en-us/blog/progress-on-our-commitment-to-sustainable-backup-power-in-datacenters-by-2030/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "wp_or_before": {
+      "publisher": "Oregon Capital Chronicle, on OPB (public radio), 31 March 2026, quoting Amazon",
+      "quote": "Communities in Eastern Oregon have faced groundwater quality issues for decades — long before we opened our data centers",
+      "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "wp_ga_wells": {
+      "publisher": "WaterVerge (a water news site), September 2026",
+      "quote": "alleging that construction of the company’s data center campus in Newton County, Georgia ruined their private wells",
+      "url": "https://www.waterverge.com/news/meta-newton-county-georgia-well-water-lawsuit-2026/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_wy_parks": {
+      "publisher": "Tom’s Hardware, 4 July 2026",
+      "quote": "Cheyenne sprays its reclaimed water on parks, golf courses, and other green spaces",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/cheyenne-suspends-data-center-fill-and-flush-and-closed-loop-discharges-after-meta-contractor-contaminated-its-reuse-water-system",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_epa": {
+      "publisher": "Bloomberg Law, May 2026",
+      "quote": "said she would review possible water quality issues",
+      "url": "https://news.bloomberglaw.com/environment-and-energy/epa-to-investigate-meta-data-center-link-to-contaminated-water",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_va_data": {
+      "publisher": "Virginia Mercury, on Route Fifty, June 2026",
+      "quote": "there’s limited data tracking of potential chemicals in data centers’ discharge water",
+      "url": "https://www.route-fifty.com/artificial-intelligence/2026/06/whats-water-what-we-know-and-dont-know-about-data-center-water-discharge-virginia/413877/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_wy_appeal": {
+      "publisher": "Cowboy State Daily, 15 July 2026",
+      "quote": "arguing the city has not provided the evidence needed to support its conclusion that the company’s data center project contaminated the city’s sewer reuse system",
+      "url": "https://cowboystatedaily.com/2026/07/15/meta-appeals-cheyenne-notice-of-violation-over-sewer-contamination-says-it-lacks-key-evidence/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_wy_months": {
+      "publisher": "Tom’s Hardware, 4 July 2026",
+      "quote": "interfered with two water reclamation plants and pushed the reuse system offline for months of cleanup",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/cheyenne-suspends-data-center-fill-and-flush-and-closed-loop-discharges-after-meta-contractor-contaminated-its-reuse-water-system",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_wy_nodrink": {
+      "publisher": "Harriet Hageman, member of the US Congress for Wyoming, news release, July 2026",
+      "quote": "local utility officials have stressed the bacteria presented no threat to residential drinking water",
+      "url": "https://hageman.house.gov/media/press-releases/hageman-demands-answers-meta-over-data-center-water-contamination",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_ga_suit": {
+      "publisher": "WaterVerge (a water news site), September 2026",
+      "quote": "four families filed suit against Meta in Gwinnett County Superior Court",
+      "url": "https://www.waterverge.com/news/meta-newton-county-georgia-well-water-lawsuit-2026/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_ga_study": {
+      "publisher": "CBS Atlanta, 28 May 2026, quoting Meta",
+      "quote": "we commissioned an independent groundwater study, which found that our data center operations and construction had no impact on the resident",
+      "url": "https://www.cbsnews.com/atlanta/news/aoc-presses-epa-over-morgan-county-drinking-water-concerns-tied-to-georgia-data-center-development/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "wp_or_30": {
+      "publisher": "Oregon Capital Chronicle, on OPB (public radio), 31 March 2026",
+      "quote": "more than 30 years after the state first acknowledged the area’s water supply needed to be cleaned up",
+      "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_or_conc": {
+      "publisher": "Oregon Capital Chronicle, on OPB (public radio), 31 March 2026",
+      "quote": "The water heats up and condenses as it cools the computers, further elevating the concentration of nitrate it holds",
+      "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_or_farm": {
+      "publisher": "Oregon Capital Chronicle, on OPB (public radio), 31 March 2026",
+      "quote": "The pollution is in part a byproduct of fertilizer-laden wastewater collected from industrial food processors and data centers at the port that is then sent out to area farms to be spread across fields",
+      "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_or_17": {
+      "publisher": "Oregon Capital Chronicle, on OPB (public radio), 31 March 2026",
+      "quote": "Amazon is one of 17 total defendants",
+      "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_or_deny": {
+      "publisher": "Oregon Capital Chronicle, on OPB (public radio), 31 March 2026",
+      "quote": "denied allegations in the lawsuit that the company has contributed to the groundwater contamination",
+      "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "wp_or_pay": {
+      "publisher": "Oregon Capital Chronicle, on OPB (public radio), 31 March 2026",
+      "quote": "Amazon will pay $20.5 million to settle with northeast Oregonians living with contaminated groundwater in exchange for no admission of guilt in the polluting",
+      "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
     "rc_ghg_2028": {
       "publisher": "GHG Protocol, which writes the rules most companies use to count emissions: update on its electricity rules, 6 October 2026",
       "quote": "as a part of the joint GHG Protocol-ISO Corporate Standard, slated for publication in Q4 2028",
@@ -7204,7 +8372,7 @@
       "checked": "page"
     },
     "heat_fortum_start": {
-      "publisher": "Fortum, press release on its heat pump plants at Microsoft’s data centre sites near Helsinki (May 2026)",
+      "publisher": "Fortum, press release on its heat pump plants at Microsoft’s data centre sites near Helsinki (May 2026, so its “next year” is 2027)",
       "quote": "The recovery of waste heat from these Microsoft data centre sites will begin step by step next year, in line with Microsoft’s construction and commissioning schedule.",
       "url": "https://www.fortum.com/media/2026/05/fortum-has-started-heat-production-two-large-data-centre-sites-finland",
       "retrieved": "2026-11-08",
@@ -13384,6 +14552,7 @@
     {
       "slug": "heat-reuse",
       "added": "2026-11-08",
+      "news": "2026-12-27",
       "type": "claim",
       "cat": "Near you",
       "q": "Can the heat from data centres be used to warm homes?",
@@ -13397,7 +14566,7 @@
       "result": "Yes, in a few places. In the EU, about 1.8% of the reported heat is reused",
       "plain": "Partly. In one Danish city, a data centre’s heat goes into the pipes that warm homes. Across the EU, about 1.8% of the heat was reused, among the data centres that reported.",
       "reveal": "Of 770 data centres that reported to the EU, only 67 said they reuse any heat.",
-      "answer": "Yes, it can, but few do. Practically all the electricity a data centre uses turns into heat. In Odense, Denmark, heat pumps take heat from Meta’s data centre, warm it to 70-75°C and send it into the city’s district heating pipes. The engineers planned for it to heat more than 12,000 homes. A Danish price cap on this kind of heat limited how much the local heat company used, until politicians decided to scrap it. Near Helsinki, Fortum says heat from two Microsoft data centres will start flowing step by step from next year, and once complete should cover about 40% of the 2 TWh a year of district heat used by 250,000 heat users. That’s about 0.8 TWh of heat a year (Hum’s arithmetic). But in the EU’s first reporting round, only 67 of 770 data centres reported reusing any heat, and about 1.8% of their heat was reused. It needs heat pipes nearby and someone who wants heat, and demand is low in summer and in warm places. EU law now says data centres above 1 MW must use their waste heat unless they show it isn’t technically or economically feasible.",
+      "answer": "Yes, it can, but few do. Practically all the electricity a data centre uses turns into heat. In Odense, Denmark, heat pumps take heat from Meta’s data centre, warm it to 70-75°C and send it into the city’s district heating pipes. The engineers planned for it to heat more than 12,000 homes. A Danish price cap on this kind of heat limited how much the local heat company used, until politicians decided to scrap it. Near Helsinki, Fortum says heat from two Microsoft data centres will start flowing step by step in 2027, and once complete should cover about 40% of the 2 TWh a year of district heat used by 250,000 heat users. That’s about 0.8 TWh of heat a year (Hum’s arithmetic). But in the EU’s first reporting round, only 67 of 770 data centres reported reusing any heat, and about 1.8% of their heat was reused. It needs heat pipes nearby and someone who wants heat, and demand is low in summer and in warm places. EU law now says data centres above 1 MW must use their waste heat unless they show it isn’t technically or economically feasible.",
       "world": "All the world’s data centres used about 485 TWh of electricity in 2025, the IEA estimates, and practically all of it ends up as heat. Nobody publishes how much of that is reused worldwide. In the EU, where it is measured, it’s about 1.8%.",
       "you": false,
       "why": "It works, and real homes are heated this way in Odense. But it needs district heating pipes and a cold climate, so most data centres don’t do it: about 1.8% of EU data centres’ heat is reused, and the biggest Nordic scheme hasn’t started taking heat yet.",
@@ -15273,7 +16442,7 @@
       "result": "Nobody has worked it out. The main charges are frozen until the end of 2028",
       "plain": "Nobody has worked it out. The main charges are frozen until the end of 2028. After that it is disputed: regulators’ staff say new power plants could cost a home about $20 a month.",
       "reveal": "Bills rose about $43 a month since 2023; $16 of that was fuel. Georgia Power has agreed that data centres’ payments will put “downward pressure” of at least $15.00 a month on a typical bill in 2029 to 2031. That isn’t a promise that bills will fall.",
-      "answer": "Nobody has worked it out, and the real test comes after 2028. Rate increases approved by the Georgia Public Service Commission added an average of $43 a month to Georgia Power customers’ bills since 2023. Part of that was a $16-a-month rise for fuel from June 2023, after gas prices jumped. Base rates are now frozen through December 31, 2028. Only fuel costs and storm repairs, mostly from Hurricane Helene, were left outside the freeze, and a deal on those this year cut the average home bill by $4.03 a month. In December 2026 the commission ordered the utility’s largest customers, data centres among them, to pay their share of fuel costs. Homes and small businesses had been covering part of it: nearly $329 million from 2023 to 2025, by the commission staff’s estimate. Data centres are why Georgia Power is building so much. Its forecast has peak demand growing by 9,354 MW, from 16,236 MW to 25,590 MW, and in December 2025 the commission voted 5-0 to let it add 9,885 megawatts of new power. The utility has signed contracts with data centres for 7,900 megawatts. Who pays is the open question. Since January 2025, new customers using more than 100 megawatts can be charged on special terms, including the cost of power plants and lines built for them as construction goes ahead. The commission ordered that their payments must put “downward pressure” of at least $8.50 a month on the bill of a typical home using 1,000 kWh a month in 2029, 2030 and 2031, and Georgia Power has since agreed to raise that to $15.00. The utility describes it as about $180 a year in savings. But the commission’s own staff put the cost of the new plants at $3.4 billion a year, about $20 a month for a typical home before counting what data centres pay, and warned that without signed contracts “there is no guarantee those costs will not be passed on to existing customers”.",
+      "answer": "Nobody has worked it out, and the real test comes after 2028. Rate increases approved by the Georgia Public Service Commission added an average of $43 a month to Georgia Power customers’ bills since 2023. Part of that was a $16-a-month rise for fuel from June 2023, after gas prices jumped. Base rates are now frozen through December 31, 2028. Only fuel costs and storm repairs, mostly from Hurricane Helene, were left outside the freeze, and a deal on those in 2026 cut the average home bill by $4.03 a month. In December 2026 the commission ordered the utility’s largest customers, data centres among them, to pay their share of fuel costs. Homes and small businesses had been covering part of it: nearly $329 million from 2023 to 2025, by the commission staff’s estimate. Data centres are why Georgia Power is building so much. Its forecast has peak demand growing by 9,354 MW, from 16,236 MW to 25,590 MW, and in December 2025 the commission voted 5-0 to let it add 9,885 megawatts of new power. The utility has signed contracts with data centres for 7,900 megawatts. Who pays is the open question. Since January 2025, new customers using more than 100 megawatts can be charged on special terms, including the cost of power plants and lines built for them as construction goes ahead. The commission ordered that their payments must put “downward pressure” of at least $8.50 a month on the bill of a typical home using 1,000 kWh a month in 2029, 2030 and 2031, and Georgia Power has since agreed to raise that to $15.00. The utility describes it as about $180 a year in savings. But the commission’s own staff put the cost of the new plants at $3.4 billion a year, about $20 a month for a typical home before counting what data centres pay, and warned that without signed contracts “there is no guarantee those costs will not be passed on to existing customers”.",
       "world": "Georgia isn’t part of PJM, the eastern US grid where estimates of data centres’ effect on bills already exist. Georgia Power plans and charges for its own power plants, so what homes pay depends on the commission’s decisions.",
       "you": false,
       "dontknow": [
@@ -16217,7 +17386,7 @@
       "result": "Not now: there is power to spare. After 2030, Eskom isn’t sure",
       "plain": "Not now. Eskom has power to spare and is looking for buyers, data centres among them. But it warns that the country could run short after 2030, when old coal plants are due to have closed.",
       "reveal": "More than 550 days, since May 2025, by Eskom’s count. The power company now has more than it can sell.",
-      "answer": "Not for now. By November 2026 the country had gone more than 550 days without load shedding, Eskom says. The power company has up to 5 GW to spare, for the first time in more than ten years. It is looking for buyers, and data centres are on its list: it expects around 2 GW of them to connect by its 2029 financial year. One research firm, Electron Intelligence, expects slower growth: about 7.77 TWh a year more by 2035. That is about 4.6% of what Eskom expects to sell this year. After 2030 it is less sure. Several of Eskom’s coal plants are due to close between 2027 and 2030, and Eskom itself says its studies show too little power after 2030. New data centres would add to what is needed. How many there are now depends on who counts. One news agency says more than 50, with 350 MW. A group of campaigners says more than 60, with about 500 MW. Water is the other worry. Teraco, the largest operator, says a site with closed-loop cooling uses about as much water in a year as an average restaurant. Five civil society groups aren’t convinced. By their estimate, sites proposed in Cape Town could use more than 4.4 billion litres a year with ordinary cooling, and they have asked for a national inquiry. There are no official statistics on what data centres use, for power or water.",
+      "answer": "Not for now. By November 2026 the country had gone more than 550 days without load shedding, Eskom says. The power company has up to 5 GW to spare, for the first time in more than ten years. It is looking for buyers, and data centres are on its list: it expects around 2 GW of them to connect by its 2029 financial year. One research firm, Electron Intelligence, expects slower growth: about 7.77 TWh a year more by 2035. That is about 4.6% of what Eskom expects to sell in its financial year to March 2027. After 2030 it is less sure. Several of Eskom’s coal plants are due to close between 2027 and 2030, and Eskom itself says its studies show too little power after 2030. New data centres would add to what is needed. How many there are now depends on who counts. One news agency says more than 50, with 350 MW. A group of campaigners says more than 60, with about 500 MW. Water is the other worry. Teraco, the largest operator, says a site with closed-loop cooling uses about as much water in a year as an average restaurant. Five civil society groups aren’t convinced. By their estimate, sites proposed in Cape Town could use more than 4.4 billion litres a year with ordinary cooling, and they have asked for a national inquiry. There are no official statistics on what data centres use, for power or water.",
       "world": "Data centres used about 1.5% of the world’s electricity in 2024 (IEA). All of Africa’s used about 1.6 TWh in 2025, about 0.33% of the world’s data-centre electricity.",
       "you": false,
       "why": "Load shedding was brought in because ageing power plants and lines couldn’t keep up with demand. Now Eskom’s plants run better, and people buy less from it, partly because so many have put up solar panels. That is why there is power to spare.",
@@ -16392,7 +17561,7 @@
       "result": "About 2.4% in 2024, by one estimate",
       "plain": "About 2.4% in 2024, by one estimate. Hum found no official count. By 2035 new data centres could add about 6% of all the electricity Japan uses today, says the national grid planner.",
       "reveal": "About 19 TWh, says the consultancy Wood Mackenzie. Another firm’s estimate for 2022 was less than half of that. Hum found no official count.",
-      "answer": "About 2.4% in 2024, by one estimate. Hum found no official count. The consultancy Wood Mackenzie puts Japan’s data centres at 19 TWh in 2024. OCCTO, the body that plans the national grid, says Japan used about 805 TWh in all. Dividing one by the other gives about 2.4% (Hum’s arithmetic). Estimates disagree. Fuji Chimera, a research firm, told a government meeting that data centres used 8 TWh in fiscal 2022, a little over 0.8%. New and larger data centres will add to this. OCCTO expects 4.8 TWh more in fiscal 2026 and 49.4 TWh more by fiscal 2035. That extra alone is about 6% of what all of Japan uses today. OCCTO says building delays and design changes have pushed the growth later than it expected a year ago. The forecast adds about 6.6 GW to demand at the busiest time by 2035. The government wants more: over 20 GW of extra data-centre capacity by fiscal 2035. Capacity is the most a site can draw, not what it uses. Around 90% of Japan’s data centres are near Tokyo and Osaka, says the property firm JLL. By March 2025 data centres had applied to Tokyo’s grid company, TEPCO Power Grid, for about 12 GW. That is about 22% of the area’s highest demand, but an application is not a building. In places such as Inzai, near Tokyo, getting enough power will likely take 8 to 10 years, says an executive at NTT Data, a data-centre company. TEPCO Power Grid has asked to change its terms from April 2027, so that it can take back capacity that customers reserve and don’t use as planned. Since April 2026 data-centre companies must report their goals and results on energy, and new sites have an efficiency standard. In December 2026 the government promised guidelines by mid-2027 on noise, generator exhaust and waste heat. In Akishima, a Tokyo suburb, residents sued the developer GLP on 25 December 2026 to stop a site planned for eight data centres and some logistics centres. Their lawyers cite the developer’s own forecast of about 3.63 billion kWh a year, roughly six times what the city uses. GLP Japan declined to comment on the lawsuit. The case has just begun, so there is no ruling.",
+      "answer": "About 2.4% in 2024, by one estimate. Hum found no official count. The consultancy Wood Mackenzie puts Japan’s data centres at 19 TWh in 2024. OCCTO, the body that plans the national grid, says Japan used about 805 TWh in all. Dividing one by the other gives about 2.4% (Hum’s arithmetic). Estimates disagree. Fuji Chimera, a research firm, told a government meeting that data centres used 8 TWh in fiscal 2022, a little over 0.8%. New and larger data centres will add to this. OCCTO expects 4.8 TWh more in fiscal 2026 and 49.4 TWh more by fiscal 2035. That extra alone is about 6% of what all of Japan uses today. In January 2026 OCCTO said building delays and design changes were pushing the growth back. The forecast adds about 6.6 GW to demand at the busiest time by 2035. The government wants more: over 20 GW of extra data-centre capacity by fiscal 2035. Capacity is the most a site can draw, not what it uses. Around 90% of Japan’s data centres are near Tokyo and Osaka, says the property firm JLL. By March 2025 data centres had applied to Tokyo’s grid company, TEPCO Power Grid, for about 12 GW. That is about 22% of the area’s highest demand, but an application is not a building. In places such as Inzai, near Tokyo, getting enough power will likely take 8 to 10 years, says an executive at NTT Data, a data-centre company. TEPCO Power Grid has asked to change its terms from April 2027, so that it can take back capacity that customers reserve and don’t use as planned. Since April 2026 data-centre companies must report their goals and results on energy, and new sites have an efficiency standard. In December 2026 the government promised guidelines by mid-2027 on noise, generator exhaust and waste heat. In Akishima, a Tokyo suburb, residents sued the developer GLP on 25 December 2026 to stop a site planned for eight data centres and some logistics centres. Their lawyers cite the developer’s own forecast of about 3.63 billion kWh a year, roughly six times what the city uses. GLP Japan declined to comment on the lawsuit. The case has just begun, so there is no ruling.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). By this estimate Japan’s 2.4% is above the world average. About 67% of Japan’s electricity was made from fossil fuels in 2025, says Ember.",
       "you": false,
       "why": "Data centres answer faster when they are close to the people who use them, so most are near big cities. As they have moved closer to homes, more residents have objected.",
@@ -17398,6 +18567,60 @@
       ],
       "chips": [],
       "keys": "sweden swedish sverige stockholm skellefteå skelleftea luleå lulea timrå timra torsboda sundsvall gävle gavle sandviken staffanstorp svenska kraftnät svk vattenfall energimyndigheten google edgeconnex microsoft meta facebook nordic norway finland datorhall europe"
+    },
+    {
+      "slug": "water-pollution",
+      "added": "2026-12-27",
+      "type": "claim",
+      "cat": "Water",
+      "q": "Do data centres pollute drinking water?",
+      "heard": "“Data centres are polluting our drinking water.”",
+      "heardFrom": "news stories and videos about brown tap water",
+      "stamp": "PARTLY",
+      "chips": [
+        "three US cases",
+        "one settled, one in court",
+        "nobody keeps count"
+      ],
+      "result": "In a few places people say so. One company settled for $20.5 million, and denies it",
+      "plain": "In a few places, people say one did, and the companies deny it. Amazon paid $20.5 million to settle one case. Hum found no case where a court or an official study showed that a data centre made drinking water unsafe.",
+      "reveal": "There are real cases, but in none of them has it been shown who is to blame. In Oregon, Amazon paid $20.5 million over polluted wells, without admitting it was at fault.",
+      "answer": "Partly. Hum found three cases that people point to, all in the US. In Oregon, wells in a farming area are polluted with nitrate. Part of it comes from wastewater full of fertiliser, from food factories and data centres at a port, which is spread on farm fields. The data centres use water that already holds nitrate. Cooling the computers makes it stronger. In March 2026 Amazon agreed to pay $20.5 million to people there. It denies that it added to the pollution, and says the trouble is decades older than its data centres. The state first said the water needed cleaning up more than 30 years ago, and Amazon is one of 17 being sued. In Georgia, four families say that building Meta’s data centre ruined their wells. Meta says a study it paid for found no effect. The families have gone to court. In Cheyenne, Wyoming, the city says a contractor on Meta’s building site let rare bacteria into the sewers. The city’s recycled water, which it sprays on parks and golf courses, was off for months. Local officials said drinking water was never at risk. Meta has appealed, and says the city hasn’t shown the evidence.",
+      "world": "Hum found no country that publishes how often data centres pollute water. In Virginia, a state full of them, a news site found little tracking of the chemicals in the water they send away.",
+      "you": false,
+      "why": "The dirty water people show is real. What is hard is showing where it came from: fertiliser, building work, or something older than the data centre. Here the companies and the people who live there disagree, and mostly the courts will decide.",
+      "dontknow": [
+        "Whether the Georgia wells turned muddy because of the building work. The only study Hum found was paid for by Meta, and Hum hasn’t found it published.",
+        "Whether the US environment agency, the EPA, has finished the review it promised in May 2026. Hum found no result.",
+        "How much of Oregon’s nitrate went through data centres. The settlement doesn’t say.",
+        "What is in the water data centres send to sewers. In most places nobody publishes tests."
+      ],
+      "next": {
+        "deeper": "drinking-water",
+        "bigger": "air-pollution",
+        "closer": "data-centre-noise"
+      },
+      "share": "Do data centres pollute drinking water? Partly: Amazon paid $20.5 million to settle one case in Oregon, and denies it was to blame. Hum found no case where a court or official study showed it.",
+      "cites": [
+        "wp_or_pay",
+        "wp_or_deny",
+        "wp_or_17",
+        "wp_or_farm",
+        "wp_or_conc",
+        "wp_or_30",
+        "wp_ga_study",
+        "wp_ga_suit",
+        "wp_wy_nodrink",
+        "wp_wy_months",
+        "wp_wy_appeal",
+        "wp_va_data",
+        "wp_epa",
+        "wp_wy_parks",
+        "wp_ga_wells",
+        "wp_or_before"
+      ],
+      "calcs": [],
+      "keys": "water pollution polluted polluting pollute contaminated contamination contaminate poison poisoned toxic dirty muddy brown tap water well wells groundwater aquifer nitrate nitrates bacteria sewage sewer chemicals pfas meta georgia newton county morgan county mansfield amazon oregon morrow county boardman cheyenne wyoming; is it safe to drink"
     }
   ]
 }

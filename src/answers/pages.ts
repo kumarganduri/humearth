@@ -288,7 +288,7 @@ ${list.map((a) => `  <entry>
 export const NEAR_GROUPS: [string, string[]][] = [
   ['How big is one?', ['big-data-centre', 'jobs']],
   ['Noise', ['data-centre-noise']],
-  ['Water', ['drinking-water', 'phoenix-water']],
+  ['Water', ['drinking-water', 'water-pollution', 'phoenix-water']],
   ['Your electricity bill', ['bills', 'bill-dollars', 'georgia-bills', 'ireland-bills', 'uk-bills']],
   ['Power cuts', ['blackouts']],
   ['Power plants', ['new-gas-plants', 'coal-kept-open']],

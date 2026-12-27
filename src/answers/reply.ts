@@ -166,6 +166,12 @@ export const WORDS: Record<string, Words> = {
     short: ['Everyday questions are small.', 'The biggest choices'],
     numbers: ['One short AI video clip', 'A whole year of typical', 'The biggest choices'],
   },
+  'water-pollution': {
+    open: 'I looked this up. There’s something to it.',
+    ask: 'Do you know which town it was about?',
+    short: ['In a few places, people say', 'Amazon paid'],
+    numbers: ['Hum found three cases', 'In March 2026 Amazon', 'It denies that it added', 'In Georgia, four families', 'Meta says a study', 'Local officials said drinking'],
+  },
   'air-pollution': {
     open: 'I looked this up, and sadly you’re right.',
     ask: 'Did it say how they worked that out?',

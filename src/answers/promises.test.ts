@@ -57,6 +57,13 @@ describe('the calendar', () => {
   it('holds only what is still to come', () => { expect(calendarIcs(src({ ...base, ...done }), '2026-12-27')).not.toContain('BEGIN:VEVENT'); });
 });
 
+it('no answer says "next year": it is read in another one', () => {
+  const stale = /\b(?:next|this|last) (?:year|month|week|summer|winter|spring|autumn)\b|\ba year ago\b|\bearlier this\b|\blater this\b/i, bad: string[] = [];
+  for (const a of real.answers) for (const [k, v] of Object.entries(a)) if (!['keys', 'heard'].includes(k)) for (const m of JSON.stringify(v).match(new RegExp(stale, 'gi')) ?? []) bad.push(`${a.slug}.${k}: ${m}`);
+  for (const p of real.promises ?? []) for (const f of [p.what, p.outcome, p.dueWords, p.watch]) if (f && stale.test(f)) bad.push(`promises ${p.id}: ${f}`);
+  expect(bad).toEqual([]);
+});
+
 it('the weekly check lists what is due, and what nobody settled', () => {
   const s = src(base, { ...base, id: 'soon', due: '2027-01-05' }, { ...base, id: 'past', due: '2026-12-01' });
   expect(dueSoon(s, '2026-12-28').map((p) => p.id)).toEqual(['past', 'soon']);
