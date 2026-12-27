@@ -1,5 +1,5 @@
 {
-  "contentHash": "8d252933ae9dabcd",
+  "contentHash": "537b8a62e59d0b24",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -673,6 +673,7 @@
     }
   ],
   "companies": [
+    "fc_tx_why",
     "pr_pal_march",
     "pr_pal_s1",
     "pr_aws_goal",

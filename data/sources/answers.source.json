@@ -837,6 +837,390 @@
       "watch": "The Nuclear Regulatory Commission’s daily reactor status list, where a running Palisades would appear"
     }
   ],
+  "forecasts": [
+    {
+      "id": "mills-huber-1999-half-the-grid",
+      "who": "Peter Huber and Mark Mills, in Forbes",
+      "place": "the US",
+      "said": "1999-05",
+      "for": 2009,
+      "unit": "%",
+      "mid": 50,
+      "what": "Half of the US electric grid would be powering the “digital-Internet economy” within ten years.",
+      "actual": {
+        "value": 1.8,
+        "by": "Lawrence Berkeley National Laboratory (data centres only, 2008)"
+      },
+      "scope": "Half is 50%. The forecast counted every computer and chip, and making them. The 1.8% is data centres only, and nobody published the wider total. All the electronics in US homes, televisions included, used 193 TWh in 2010. By the laboratory’s figures (69 TWh was 1.8%) that is about another 5%. Together that is still far below half. Computers in offices are in neither.",
+      "why": "They started too high: the authors put computers and the internet at about 13% of US electricity, and the laboratory found about three percent.",
+      "noRatio": true,
+      "cites": [
+        "fc_mills",
+        "fc_us2008",
+        "fc_homes2010",
+        "fc_mills13",
+        "fc_mills_1999"
+      ]
+    },
+    {
+      "id": "epa-2007-us-2011",
+      "who": "The US Environmental Protection Agency, in a report to Congress",
+      "place": "the US",
+      "said": "2007-08",
+      "for": 2011,
+      "unit": "TWh",
+      "low": 107,
+      "high": 125,
+      "what": "US data centres would use about 107 TWh in 2011 if efficiency kept improving as it had been, or about 125 TWh if it did not.",
+      "actual": {
+        "value": 70,
+        "by": "Lawrence Berkeley National Laboratory (2014)"
+      },
+      "scope": "A billion kWh is a TWh. The 70 TWh is for 2014. The laboratory says use rose only about 4% from 2010 to 2014, so 2011 was close to it. The report also showed what more saving could do, with lower numbers.",
+      "why": "The financial crisis slowed growth, and one server learned to do the work of several.",
+      "cites": [
+        "fc_epa",
+        "fc_epa_high",
+        "fc_us2014",
+        "fc_epa_why"
+      ]
+    },
+    {
+      "id": "greenpeace-2010-cloud-2020",
+      "who": "Greenpeace, building on the Smart 2020 report",
+      "place": "the world",
+      "said": "2010-03",
+      "for": 2020,
+      "unit": "TWh",
+      "mid": 1012.02,
+      "what": "The world's data centres would use about 1,012 TWh in 2020.",
+      "actual": {
+        "value": 223,
+        "by": "Malmodin and others, 2024"
+      },
+      "scope": "A billion kWh is a TWh, and 1,012.02 is about 1,012. Greenpeace’s headline number also counted telecoms networks.",
+      "why": "Data centres became much more efficient, so their use stayed roughly flat through the 2010s though demand grew fast.",
+      "cites": [
+        "fc_greenpeace",
+        "fc_dc2020",
+        "fc_net2020",
+        "fc_masanet_why"
+      ]
+    },
+    {
+      "id": "andrae-edler-2015-2020",
+      "who": "Anders Andrae and Tomas Edler, in the journal Challenges",
+      "place": "the world",
+      "said": "2015",
+      "for": 2020,
+      "unit": "%",
+      "low": 6,
+      "mid": 11,
+      "high": 21,
+      "what": "Computers, phones, televisions, networks and data centres would use 6%, 11% or 21% of the world’s electricity in 2020: their best, expected and worst cases.",
+      "actual": {
+        "value": 4,
+        "by": "Malmodin and others, 2024"
+      },
+      "scope": "Theirs counts televisions, and making the devices. The later figure counts only use, and leaves televisions out. That could explain some of the gap to their best case, but not to the expected one.",
+      "why": "For data centres they went by internet traffic, which a later review calls a poor guide to the energy used.",
+      "noRatio": true,
+      "cites": [
+        "fc_andrae15",
+        "fc_ict2020",
+        "fc_andrae_why"
+      ]
+    },
+    {
+      "id": "lbnl-2016-us-2020",
+      "who": "Lawrence Berkeley National Laboratory",
+      "place": "the US",
+      "said": "2016-06",
+      "for": 2020,
+      "unit": "TWh",
+      "mid": 73,
+      "what": "US data centres would use about 73 TWh in 2020, hardly more than at the time.",
+      "actual": {
+        "low": 76,
+        "high": 176,
+        "by": "Lawrence Berkeley National Laboratory in 2024: more than in 2018 (76 TWh), less than in 2023 (176 TWh)"
+      },
+      "scope": "The laboratory’s later report draws 2020 on a chart but gives no number for it. It was above 2018’s 76 TWh and below 2023’s 176 TWh, and the laboratory says it was higher than any scenario in its 2016 report.",
+      "why": "The 2016 report did not foresee the rise of AI.",
+      "saidSo": {
+        "mark": "low",
+        "source": "fc_lbnl16_low"
+      },
+      "cites": [
+        "fc_lbnl16",
+        "fc_us2018",
+        "fc_lbnl16_low"
+      ]
+    },
+    {
+      "id": "iea-2017-data-centres-2020",
+      "who": "The International Energy Agency (IEA)",
+      "place": "the world",
+      "said": "2017",
+      "for": 2020,
+      "unit": "TWh",
+      "mid": 200,
+      "what": "The world’s data centres would use about 200 TWh in 2020, only about 3% more than before, though their work would grow much faster.",
+      "actual": {
+        "low": 200,
+        "value": 223,
+        "high": 250,
+        "by": "the IEA in 2021 (200 to 250 TWh), and Malmodin and others in 2024 (223 TWh)"
+      },
+      "scope": "This one is in doubt. In 2025 the IEA said use had grown about 12% a year since 2017, to 415 TWh in 2024. Counting back from there, 2020 would be about 264 TWh, and the forecast too low.",
+      "why": "At the time it seemed that better machines had cancelled out the growth.",
+      "cites": [
+        "fc_iea17_dc",
+        "fc_iea_dc2020",
+        "fc_dc2020",
+        "fc_masanet_why",
+        "fc_iea12",
+        "iea_15"
+      ]
+    },
+    {
+      "id": "shift-project-2021-data-centres-2025",
+      "who": "The Shift Project, a French think tank",
+      "place": "the world",
+      "said": "2021-03",
+      "for": 2025,
+      "unit": "TWh",
+      "low": 560,
+      "high": 740,
+      "what": "The world's data centres would use 560 to 740 TWh in 2025, cryptocurrency included.",
+      "actual": {
+        "low": 485,
+        "high": 623,
+        "by": "the IEA without cryptocurrency (485 TWh), or with Bitcoin added by Hum (623 TWh)"
+      },
+      "scope": "The forecast includes cryptocurrency and the IEA’s 485 TWh does not. Cambridge University put Bitcoin alone at 138 TWh a year in 2025. 485 and 138 make 623 TWh.",
+      "cites": [
+        "fc_shift21",
+        "fc_dc2025",
+        "fc_btc"
+      ]
+    },
+    {
+      "id": "iea-2024-ai-2026",
+      "who": "The International Energy Agency (IEA)",
+      "place": "the world",
+      "said": "2024-01",
+      "for": 2026,
+      "unit": "TWh",
+      "low": 73,
+      "mid": 90,
+      "what": "AI would use at least ten times as much in 2026 as in 2023. A later review reads that as about 90 TWh.",
+      "actual": {
+        "low": 95,
+        "high": 175,
+        "by": "Gartner, for 2025 and its projection for 2026"
+      },
+      "scope": "Ten times the 7.3 TWh the IEA gave for 2023 is 73 TWh. Its starting point was one maker’s chips, Nvidia’s. Gartner counts all servers built for AI. The 175 TWh is still a projection, but its 95 TWh for 2025 was already past the forecast.",
+      "why": "A later review says the IEA probably took a figure for one year’s new chips as the total for all of them.",
+      "noRatio": true,
+      "cites": [
+        "fc_iea24_ai",
+        "fc_iea24_ai90",
+        "fc_gartner26_ai",
+        "fc_iea24_ai_why"
+      ]
+    },
+    {
+      "id": "ireland-eirgrid-2017",
+      "who": "EirGrid, Ireland’s grid operator",
+      "place": "Ireland",
+      "said": "2017-04",
+      "for": 2026,
+      "unit": "%",
+      "mid": 15,
+      "what": "By 2026, data centres would use 15% of Ireland’s electricity, in the middle scenario.",
+      "actual": {
+        "value": 23,
+        "by": "Central Statistics Office (Ireland), from meters, for 2025"
+      },
+      "scope": "The measured figure is for 2025, because 2026 isn’t out yet. The share had already reached 18% in 2022. EirGrid counted losses in the lines too, and the statistics office counts meters only, which makes its share a little higher.",
+      "why": "A year later EirGrid raised its forecast, because many data-centre projects had moved forward.",
+      "cites": [
+        "fc_ie_gcs17",
+        "fc_ie_cso25",
+        "fc_ie_cso22",
+        "fc_ie_gcs18"
+      ]
+    },
+    {
+      "id": "denmark-energy-agency-2021",
+      "who": "Danish Energy Agency",
+      "place": "Denmark",
+      "said": "2021-10",
+      "for": 2025,
+      "unit": "TWh",
+      "mid": 4.5,
+      "what": "In 2025, Denmark’s data centres would use 4.5 TWh.",
+      "actual": {
+        "value": 2,
+        "by": "CAISA, a Danish research centre, for the largest data centres"
+      },
+      "scope": "Denmark publishes no measured figure. The 2 TWh is an estimate for the largest data centres; a ministry figure from May 2025 gave about the same for all of them. In Danish, 4,5 means 4.5.",
+      "why": "The agency chose the upper end on purpose, to be careful when planning the grid. Later it found that data centres used about 60% of the capacity they had.",
+      "cites": [
+        "fc_dk_af21",
+        "fc_dk_2025",
+        "fc_dk_kf25",
+        "fc_dk_af21_high",
+        "fc_dk_af25_use"
+      ]
+    },
+    {
+      "id": "denmark-energinet-2017",
+      "who": "Energinet, Denmark’s grid operator",
+      "place": "Denmark",
+      "said": "2017",
+      "for": 2025,
+      "unit": "TWh",
+      "mid": 3.6,
+      "what": "In 2025, Denmark’s large data centres would use about 3.6 TWh.",
+      "actual": {
+        "value": 2,
+        "by": "CAISA, a Danish research centre, for the largest data centres"
+      },
+      "scope": "Denmark publishes no measured figure, so the outcome is an estimate. Both are for large data centres, but perhaps not exactly the same ones. 3,600 GWh is 3.6 TWh; the Danish text writes it 3.600.",
+      "why": "Some of the large data centres planned at the time were called off.",
+      "cites": [
+        "fc_dk_energinet17",
+        "fc_dk_2025",
+        "fc_dk_dropped"
+      ]
+    },
+    {
+      "id": "germany-borderstep-2015-for-2020",
+      "who": "Borderstep Institute",
+      "place": "Germany",
+      "said": "2015-12",
+      "for": 2020,
+      "unit": "TWh",
+      "mid": 14,
+      "what": "In 2020, Germany’s data centres would use over 14 TWh if trends went on.",
+      "actual": {
+        "value": 16,
+        "by": "Borderstep Institute’s later estimate"
+      },
+      "scope": "The same institute made the forecast and the later estimate, with a model, not meters. The forecast says “over 14”. 1 Mrd. kWh is 1 TWh.",
+      "why": "Cloud data centres grew.",
+      "cites": [
+        "fc_de_2015",
+        "fc_de_2020",
+        "fc_de_2021_why"
+      ]
+    },
+    {
+      "id": "germany-borderstep-2015-for-2025",
+      "who": "Borderstep Institute",
+      "place": "Germany",
+      "said": "2015-12",
+      "for": 2025,
+      "unit": "TWh",
+      "mid": 16.4,
+      "what": "In 2025, Germany’s data centres could use as much as 16.4 TWh if trends went on.",
+      "actual": {
+        "value": 21.3,
+        "by": "Borderstep Institute’s later estimate, for Bitkom"
+      },
+      "scope": "The same institute made the forecast and the later estimate, with a model, not meters. In German, 16,4 means 16.4 and 21,3 means 21.3. 1 Mrd. kWh is 1 TWh.",
+      "why": "Demand for computing power grew strongly.",
+      "cites": [
+        "fc_de_2015",
+        "fc_de_2025",
+        "fc_de_2025_why"
+      ]
+    },
+    {
+      "id": "sweden-rise-2023",
+      "who": "RISE, Sweden’s state research institute, for the Swedish Energy Agency",
+      "place": "Sweden",
+      "said": "2023-02",
+      "for": 2025,
+      "unit": "TWh",
+      "low": 4.0,
+      "high": 4.4,
+      "what": "In 2025, Sweden’s data centres would use between 4.0 and 4.4 TWh.",
+      "actual": {
+        "value": 3,
+        "by": "Svenska kraftnät, Sweden’s grid operator, for “today” in June 2026"
+      },
+      "scope": "Both are estimates. What came is a round figure for “today”, given in June 2026, not a figure for 2025. In Swedish, 4,0–4,4 means 4.0 to 4.4.",
+      "cites": [
+        "fc_se_rise",
+        "fc_se_svk"
+      ]
+    },
+    {
+      "id": "dominion-zone-peak-2016",
+      "who": "Dominion Energy, the power company",
+      "place": "Dominion zone (Virginia and part of North Carolina)",
+      "said": "2016-04",
+      "for": 2025,
+      "unit": "MW",
+      "mid": 23566,
+      "what": "In summer 2025, the zone’s highest demand would be 23,566 MW.",
+      "actual": {
+        "value": 23905,
+        "by": "US Energy Information Administration, from hourly grid data"
+      },
+      "scope": "This is everyone’s demand, not only data centres’. A right total doesn’t mean the data-centre part was right.",
+      "cites": [
+        "fc_va_2016",
+        "fc_va_eia"
+      ]
+    },
+    {
+      "id": "pjm-dominion-zone-2020",
+      "who": "PJM, the grid operator",
+      "place": "Dominion zone (Virginia and part of North Carolina)",
+      "said": "2020",
+      "for": 2025,
+      "unit": "TWh",
+      "mid": 114.053,
+      "what": "In 2025, the whole zone would use about 114 TWh.",
+      "actual": {
+        "value": 130.922,
+        "by": "Monitoring Analytics, PJM’s independent market monitor"
+      },
+      "scope": "This is everyone’s electricity, not only data centres’. 114,053 GWh is 114.053 TWh, or about 114. 130,922 GWh is 130.922 TWh. That is just inside the 15% that counts as right.",
+      "why": "Electricity sales in Virginia have grown largely because of data centres.",
+      "cites": [
+        "fc_va_pjm20",
+        "fc_va_som",
+        "fc_va_growth"
+      ]
+    },
+    {
+      "id": "texas-ercot-2026",
+      "who": "ERCOT, the Texas grid operator",
+      "place": "Texas (ERCOT grid)",
+      "said": "2026-04",
+      "for": 2026,
+      "unit": "MW",
+      "mid": 112000,
+      "what": "In 2026, the grid’s highest demand would reach 112,000 MW, in a first version of its long-term forecast.",
+      "actual": {
+        "value": 91100,
+        "by": "US Energy Information Administration, from hourly grid data"
+      },
+      "scope": "This is everyone’s demand, not only data centres’. 91.1 GW is 91,100 MW. The same document gave the operator’s own range for the summer, 90,500 to 98,000 MW, and what came was in it.",
+      "why": "State lawmakers told ERCOT to include what power companies reported for large new users. ERCOT said at the time that it thought the forecast was too high.",
+      "cites": [
+        "fc_tx_ltlf",
+        "fc_tx_peak",
+        "fc_tx_why",
+        "fc_tx_law"
+      ]
+    }
+  ],
   "missing": {
     "laws": {
       "in-rti": {
@@ -1576,6 +1960,454 @@
     }
   ],
   "sources": {
+    "fc_tx_law": {
+      "publisher": "Utility Dive (16 April 2026), on ERCOT’s preliminary long-term load forecast",
+      "quote": "Large-load demand data from utilities was included at the direction of state lawmakers",
+      "url": "https://www.utilitydive.com/news/texas-demand-to-quadruple-by-2032-ercot-says-maybe-but-dont-bet-on-it/817698/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_tx_why": {
+      "publisher": "Utility Dive (16 April 2026), quoting ERCOT president Pablo Vegas",
+      "quote": "As a result of a changing landscape, we believe this forecast to be higher than expected future load growth.",
+      "url": "https://www.utilitydive.com/news/texas-demand-to-quadruple-by-2032-ercot-says-maybe-but-dont-bet-on-it/817698/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "fc_tx_peak": {
+      "publisher": "US Energy Information Administration, Today in Energy (2026)",
+      "quote": "reached a record 91.1 gigawatts (GW) on July 22, 2026",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=67906",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fc_tx_ltlf": {
+      "publisher": "Utility Dive (16 April 2026), on ERCOT’s preliminary long-term load forecast",
+      "quote": "ERCOT’s comments on the forecast noted that the grid operator is currently projecting summer 2026 peak load to range between 90,500 MW and 98,000 MW — significantly more modest than the 112,000 MW forecasted peak demand in the preliminary long-term load forecast.",
+      "url": "https://www.utilitydive.com/news/texas-demand-to-quadruple-by-2032-ercot-says-maybe-but-dont-bet-on-it/817698/",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_va_growth": {
+      "publisher": "US Energy Information Administration, Today in Energy (2026)",
+      "quote": "The growth in sales of electricity in Virginia is largely driven by a concentration of data centers, as well as electric vehicle adoption and building electrification.",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=67664",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_va_som": {
+      "publisher": "Monitoring Analytics (PJM’s independent market monitor), 2025 State of the Market Report, table 3-62, Dominion zone, GWh: generation, load and net for 2024, then for 2025",
+      "quote": "DOM 105,303 121,532 (16,229) 107,539 130,922 (23,383)",
+      "url": "https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2025/2025-som-pjm-sec3.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fc_va_pjm20": {
+      "publisher": "PJM’s 2020 load forecast for the Dominion zone, in Dominion’s 2020 Integrated Resource Plan (May 2020), figure 4.1.1.1: year, zone peak (MW), utility’s own peak (MW), zone energy (GWh), utility’s own energy (GWh)",
+      "quote": "2025 20,651 17,807 114,053 98,378",
+      "url": "https://rga.lis.virginia.gov/Published/2022/RD216/PDF",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_va_eia": {
+      "publisher": "US Energy Information Administration, Today in Energy (2026), PJM’s Dominion zone",
+      "quote": "Summer peak load in PJM’s Dominion zone was 23,905 MW in 2025, 23% higher than in 2019",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=67664",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fc_va_2016": {
+      "publisher": "Virginia Electric and Power Company (Dominion), 2016 Integrated Resource Plan (April 2016), appendix 2G, Dominion zone summer peak demand (MW): the years 2006 to 2031, then one figure for each year in the same order (2025 is the seventh from last)",
+      "quote": "2006 2007 2008 2009 ·2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 2031 Peak Demand (MW) 19,375 19,688 19,051 18,137 19,140 20,061 19,249 18,763 18,692 18,980 20,127 20,562 20,995 21,418 21,847 22,263 22,546 22,792 23,260 23,566 23,792 24,016 24,201 24,482 24,919 25,249",
+      "url": "https://rga.lis.virginia.gov/Published/2016/RD151/PDF",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_se_svk": {
+      "publisher": "Svenska kraftnät (Sweden’s grid operator), long-term market analysis (17 June 2026), in Swedish",
+      "quote": "I scenarierna HP och HF uppskattas den till 41 TWh 2050, i MM till 27 TWh och i LF till 9 TWh, att jämföra med dagens nivå på 3 TWh.",
+      "url": "https://www.svk.se/49e8f3/siteassets/om-oss/rapporter/langsiktig-marknadsanalys/langsiktig-marknadsanalys-2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_se_rise": {
+      "publisher": "RISE (Sweden’s state research institute) for the Swedish Energy Agency (2 February 2023), in Swedish",
+      "quote": "RISE bedömer och beräknar att datacenters beräknade energianvändning i Sverige kommer att vara 4,0–4,4 TWh per år 2025.",
+      "url": "https://www.energimyndigheten.se/492f27/contentassets/054d98cfdcd54cb5a802e24b53779452/energianvandning-i-datacenter-och-digitala-system.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_de_2025_why": {
+      "publisher": "Bitkom (German digital industry association), study by the Borderstep Institute (November 2025), in German",
+      "quote": "Haupttreiber für diese Entwicklung ist das starke Wachstum des Bedarfs an Rechenleistung durch die zunehmenden Anwendung von digitalen Diensten in Wirtschaft und Gesellschaft.",
+      "url": "https://www.bitkom.org/sites/main/files/2025-11/bitkom-studienbericht-rechenzentren-2025.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_de_2025": {
+      "publisher": "Bitkom (German digital industry association), study by the Borderstep Institute (November 2025), in German; 1 Mrd. kWh is 1 TWh",
+      "quote": "Im Jahr 2025 haben die Rechenzentren in Deutschland einen Energiebedarf von 21,3 Mrd. kWh.",
+      "url": "https://www.bitkom.org/sites/main/files/2025-11/bitkom-studienbericht-rechenzentren-2025.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_de_2021_why": {
+      "publisher": "Borderstep Institute, Rechenzentren 2021, copy on the site of the IT company Leitwerk, in German",
+      "quote": "Wesentlicher Grund für das Wachstum im Energiebedarf ist der Ausbau der Cloud-Rechenzentren in Deutschland",
+      "url": "https://leitwerk.de/media/3d/cb/33/1716280770/Borderstep_Rechenzentren2021.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_de_2020": {
+      "publisher": "DC-HEAT project, short report published by the internet industry association eco, citing the Borderstep Institute (Hintemann, 2021), in German; 1 Mrd. kWh is 1 TWh",
+      "quote": "In Summe brauchten sie im Jahr 2020 mit 16 Mrd. kWh mehr Strom als ganz Berlin (Hintemann, 2021).",
+      "url": "https://www.eco.de/wp-content/uploads/dlm_uploads/2021/04/kurzfassung-ergebnisse-dc-heat.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_de_2015": {
+      "publisher": "Borderstep Institute, Rechenzentren 2015 (December 2015), in German; 1 Mrd. kWh is 1 TWh",
+      "quote": "so wird der Energiebedarf der deutschen Rechenzentren weiter zunehmen und erreicht 2020 über 14 Mrd. kWh. 2025 können sogar 16,4 Mrd. kWh erreicht werden",
+      "url": "https://www.borderstep.de/wp-content/uploads/2015/12/Borderstep_Rechenzentren_2015_Stand_16_12_2015n-1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_dk_dropped": {
+      "publisher": "Danish Energy Agency (Energistyrelsen), assumptions for the grid operator Energinet 2022, note on data centres (5 January 2023), in Danish",
+      "quote": "fordi nogle af de dengang planlagte store datacentre nu er trukket tilbage",
+      "url": "https://ens.dk/media/4420/download",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_dk_energinet17": {
+      "publisher": "COWI for the Danish Energy Agency (Energistyrelsen), report on large data centres (February 2018), giving the grid operator Energinet’s latest forecast, in Danish",
+      "quote": "Ifølge Energinets seneste analyseforudsætninger forventes elforbruget til store datacentre at blive ca. 3.600 GWh årligt i 2025",
+      "url": "https://ens.dk/media/4559/download",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_dk_af25_use": {
+      "publisher": "Danish Energy Agency (Energistyrelsen), assumptions for the grid operator Energinet 2025, note on data centres, in Danish",
+      "quote": "som tager højde for, at datacentre aktuelt ikke bruger hele den kapacitet, de har adgang til. Kapacitetsudnyttelsesgraden fastsættes ud fra historisk indberettet energiforbrug til datacentre samt opstillet kapacitet og udgør i 2023 ca. 60 pct.",
+      "url": "https://ens.dk/media/7603/download",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_dk_af21_high": {
+      "publisher": "Danish Energy Agency (Energistyrelsen), assumptions for the grid operator Energinet 2021, note on data centres (12 October 2021), in Danish",
+      "quote": "Dermed ligger elforbruget i den øvre ende af det sandsynlige område i starten af fremskrivningsperioden. Dette er valgt ud fra et forsigtighedshensyn i forhold til dimensionering af elnettet",
+      "url": "https://ens.dk/media/4463/download",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_dk_kf25": {
+      "publisher": "Altinget (7 May 2025), opinion article by a director of the Danish Chamber of Commerce, giving the ministry’s Climate Projection 2025, in Danish",
+      "quote": "vil elforbruget til datacentre i Danmark stige fra cirka to TWh i dag til otte TWh i 2030",
+      "url": "https://www.altinget.dk/forsyning/artikel/eus-databoom-aabner-for-langt-mere-groen-fjernvarme-i-de-europaeiske-radiatorer",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_dk_2025": {
+      "publisher": "CAISA (Denmark’s national centre for AI in society), brief on hyperscale data centres (1 July 2026), citing Scheel, in Danish",
+      "quote": "I 2025 brugte hyperscale-datacentre i Danmark 2 TWh",
+      "url": "https://via.ritzau.dk/files/13561237/15022141/445677/da",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_dk_af21": {
+      "publisher": "Danish Energy Agency (Energistyrelsen), assumptions for the grid operator Energinet 2022, note on data centres (5 January 2023), giving the 2021 edition’s figures, in Danish",
+      "quote": "I AF21 var forventningen, at det samlede elforbrug fra datacentre ville være på 4,5 TWh i 2025, 8,5 TWh i 2030 og 8,8 TWh i 2040",
+      "url": "https://ens.dk/media/4420/download",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_ie_gcs18": {
+      "publisher": "EirGrid (Ireland’s grid operator) and SONI, All-Island Generation Capacity Statement 2018-2027",
+      "quote": "The Median demand is now higher than for last year’s forecast for high demand, indicating the progression of many of the Data Centre projects.",
+      "url": "https://cms.eirgrid.ie/sites/default/files/publications/Generation_Capacity_Statement_2018.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_ie_cso22": {
+      "publisher": "Central Statistics Office (Ireland), Data Centres Metered Electricity Consumption 2025 (7 July 2026), table 1: year, data centres, other customers, total (GWh), data centres’ share (%)",
+      "quote": "2022 5,273 24,551 29,824 18",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fc_ie_cso25": {
+      "publisher": "Central Statistics Office (Ireland), Data Centres Metered Electricity Consumption 2025 (7 July 2026)",
+      "quote": "The percentage share of total metered electricity consumption used by data centres rose to 23 % in 2025 from 5% in 2015",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fc_ie_gcs17": {
+      "publisher": "EirGrid (Ireland’s grid operator) and SONI, All-Island Generation Capacity Statement 2017-2026 (April 2017), median scenario",
+      "quote": "We estimate that 15% of demand will come from data centres by 2026.",
+      "url": "https://cms.eirgrid.ie/sites/default/files/publications/4289_EirGrid_GenCapStatement_v9_web.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_iea24_ai_why": {
+      "publisher": "Data Centre Energy Use: Critical Review of Models and Results (George Kamiya and Vlad Coroamă, for the IEA 4E technology programme, March 2025)",
+      "quote": "Based on de Vries (2023) but likely misinterpreting the annual growth for 2023 and 2027 as absolute consumption values for those years",
+      "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_gartner26_ai": {
+      "publisher": "Network World, on Gartner's figures of June 2026 (world; servers built for AI)",
+      "quote": "They consumed 95 TWh of power in 2025, rose 84.2% to 175 TWh in 2026",
+      "url": "https://www.networkworld.com/article/4193996/gartner-data-center-electricity-consumption-to-grow-26-in-2026.html",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_iea24_ai90": {
+      "publisher": "Data Centre Energy Use: Critical Review of Models and Results (George Kamiya and Vlad Coroamă, for the IEA 4E technology programme, March 2025)",
+      "quote": "IEA (2024a) projects AI energy consumption of 90 TWh in 2026.",
+      "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_iea24_ai": {
+      "publisher": "IEA, Electricity 2024 (January 2024; world)",
+      "quote": "In 2023, NVIDIA shipped 100 000 units that consume an average of 7.3 TWh of electricity annually. By 2026, the AI industry is expected to have grown exponentially to consume at least ten times its demand in 2023.",
+      "url": "https://iea.blob.core.windows.net/assets/6b2fd954-2017-408e-bf08-952fdd62118a/Electricity2024-Analysisandforecastto2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_btc": {
+      "publisher": "Cambridge Judge Business School, on the Cambridge Digital Mining Industry Report (April 2025; world, Bitcoin only)",
+      "quote": "the study estimates Bitcoin’s annual electricity consumption at 138 TWh (terawatt-hours), or about 0.5% of global consumption",
+      "url": "https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_dc2025": {
+      "publisher": "IEA, Key Questions on Energy and AI (April 2026), as filed with Quebec's energy regulator, the Régie de l'énergie",
+      "quote": "electricity consumption from data centres roughly doubling from 485 TWh in 2025 to 950 TWh in 2030",
+      "url": "https://www.regie-energie.qc.ca/fr/participants/dossiers/R-4333-2026/doc/R-4333-2026-C-Keel-0011-DDR-Autre-2026_05_22.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_shift21": {
+      "publisher": "Data Centre Energy Use: Critical Review of Models and Results (George Kamiya and Vlad Coroamă, for the IEA 4E technology programme, March 2025), table 3.1, on The Shift Project's forecast of March 2021",
+      "quote": "Projection: 560-740 TWh in 2025 (including crypto; non-crypto not specified)",
+      "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_iea12": {
+      "publisher": "IEA, Energy and AI (2025)",
+      "quote": "data centre electricity consumption has grown by around 12% per year since 2017",
+      "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+      "retrieved": "2026-10-03",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_iea_dc2020": {
+      "publisher": "George Kamiya (IEA), slides for the International Telecommunication Union, 16 December 2021 (world, without cryptocurrency)",
+      "quote": "Globally, data centres used an estimated 200-250 TWh in 2020, or around 1% of global electricity use",
+      "url": "https://www.itu.int/en/ITU-T/Workshops-and-Seminars/gsw/202112/Documents/George_Kamiya.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_iea17_dc": {
+      "publisher": "IEA, Digitalization and Energy (2017; world)",
+      "quote": "the IEA expects global data centre energy demand to grow by about 3% to 200 TWh in 2020",
+      "url": "https://iea.blob.core.windows.net/assets/b1e6600c-4e40-4d9c-809d-1d1724c763d5/DigitalizationandEnergy3.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_lbnl16_low": {
+      "publisher": "Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy Usage Report (December 2024; US)",
+      "quote": "The scenarios in the 2016 report did not capture the rise of AI, which has brought a fundamental change in the industry and the demand for computing services. Therefore, the current study estimates historical electricity use for 2018-2020 that is higher than any of the 2016 report scenario results.",
+      "url": "https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_us2018": {
+      "publisher": "Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy Usage Report (December 2024; US)",
+      "quote": "by 2018 data centers consumed about 76 TWh, representing 1.9% of total annual U.S. electricity consumption. U.S. data center energy use has continued to grow at an increasing rate, reaching 176 TWh by 2023",
+      "url": "https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_lbnl16": {
+      "publisher": "Lawrence Berkeley National Laboratory, United States Data Center Energy Usage Report (June 2016; US)",
+      "quote": "Based on current trend estimates, U.S. data centers are projected to consume approximately 73 billion kWh in 2020.",
+      "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-1005775_v2.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_andrae_why": {
+      "publisher": "Data Centre Energy Use: Critical Review of Models and Results (George Kamiya and Vlad Coroamă, for the IEA 4E technology programme, March 2025)",
+      "quote": "Data traffic, however, is a poor proxy for DC energy consumption, which relates more closely to the amount of computation in servers and the stored data",
+      "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_ict2020": {
+      "publisher": "David Mytton, notes on Malmodin and others, ICT sector electricity consumption and greenhouse gas emissions – 2020 outcome (Telecommunications Policy, 2024; world)",
+      "quote": "ICT is estimated to account for ~4% of global electricity consumption in 2020.",
+      "url": "https://davidmytton.blog/ict-sector-electricity/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_andrae15": {
+      "publisher": "Andrae and Edler, On Global Electricity Usage of Communication Technology: Trends to 2030 (Challenges, 2015; world)",
+      "quote": "our prediction is 6, 11 or 21% in 2020.",
+      "url": "https://mdpi.com/2078-1547/6/1/117",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_masanet_why": {
+      "publisher": "Northwestern University, on the study by Masanet and others in Science (February 2020; world)",
+      "quote": "although demand for data has increased rapidly, massive efficiency gains by data centers have kept energy use roughly flat over the past decade.",
+      "url": "https://www.mccormick.northwestern.edu/news/articles/2020/02/data-centers-use-less-energy-than-you-think.html",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_net2020": {
+      "publisher": "David Mytton, notes on Malmodin and others, ICT sector electricity consumption and greenhouse gas emissions – 2020 outcome (Telecommunications Policy, 2024; world)",
+      "quote": "Network energy consumption is estimated at 272 TWh.",
+      "url": "https://davidmytton.blog/ict-sector-electricity/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_dc2020": {
+      "publisher": "Data Centre Energy Use: Critical Review of Models and Results (George Kamiya and Vlad Coroamă, for the IEA 4E technology programme, March 2025), table 3.1",
+      "quote": "Malmodin et al. (2024) 223 TWh in 2020",
+      "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_greenpeace": {
+      "publisher": "Greenpeace International, Make IT Green: Cloud Computing and its Contribution to Climate Change (March 2010; world; table: data centres, telecoms, total)",
+      "quote": "Forecast electricity consumption Billion kWh 2020 1,012.02 951.72 1,963.74",
+      "url": "https://www.greenpeace.org/static/planet4-international-stateless/2010/03/f2954209-make-it-green-cloud-computing.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_epa_why": {
+      "publisher": "Lawrence Berkeley National Laboratory, United States Data Center Energy Usage Report (June 2016; US)",
+      "quote": "This trend was likely a result of the 2008-09 economic crisis and the increased adoption of virtualization and other energy efficiency practices in the data center industry.",
+      "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-1005775_v2.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fc_us2014": {
+      "publisher": "Lawrence Berkeley National Laboratory, United States Data Center Energy Usage Report (June 2016; US)",
+      "quote": "In 2014, data centers in the U.S. consumed an estimated 70 billion kWh, representing about 1.8% of total U.S. electricity consumption. Current study results show data center electricity consumption increased by about 4% from 2010-2014",
+      "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-1005775_v2.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_epa_high": {
+      "publisher": "US Environmental Protection Agency, Report to Congress on Server and Data Center Energy Efficiency (August 2007; US)",
+      "quote": "The total 2011 electricity use in the historical trends scenario is estimated at about 125 billion kWh, or about 2.9 percent of total projected nationwide electricity use in 2011",
+      "url": "https://www.energystar.gov/ia/partners/prod_development/downloads/EPA_Datacenter_Report_Congress_Final1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_epa": {
+      "publisher": "US Environmental Protection Agency, Report to Congress on Server and Data Center Energy Efficiency (August 2007; US)",
+      "quote": "electricity use is expected to rise to about 107 billion kWh in the current efficiency trends scenario",
+      "url": "https://www.energystar.gov/ia/partners/prod_development/downloads/EPA_Datacenter_Report_Congress_Final1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fc_mills_1999": {
+      "publisher": "Lawrence Berkeley National Laboratory, Internet Electricity Usage Study by Koomey Group (1 February 2001; US, end of 1999)",
+      "quote": "When telephone switching equipment and manufacturing energy for semiconductors and computers is included, the total goes up to about three percent of all electricity use in the U.S.",
+      "url": "https://www2.lbl.gov/Science-Articles/Archive/net-energy-studies.html",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_mills13": {
+      "publisher": "Forbes, Dig more coal -- the PCs are coming, by Peter Huber and Mark Mills (31 May 1999; US)",
+      "quote": "Add in the electric power used to build and operate stand-alone (unnetworked) chips and computers, and the total jumps to about 13%.",
+      "url": "https://www.forbes.com/forbes/1999/0531/6311070a.html",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_homes2010": {
+      "publisher": "Fraunhofer Center for Sustainable Energy Systems, paper for the American Council for an Energy-Efficient Economy (2012; US homes; includes televisions)",
+      "quote": "Consumer electronics (CE) consumed 193 TWh in 2010, representing about 13% of all U.S. household electricity use.",
+      "url": "https://www.aceee.org/files/proceedings/2012/data/papers/0193-000295.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_us2008": {
+      "publisher": "Lawrence Berkeley National Laboratory, United States Data Center Energy Usage Report (June 2016; US)",
+      "quote": "estimated 2008 data center electricity demand to be 69 billion kWh, 1.8% of total U.S. electricity sales.",
+      "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-1005775_v2.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fc_mills": {
+      "publisher": "Forbes, Dig more coal -- the PCs are coming, by Peter Huber and Mark Mills (31 May 1999; US)",
+      "quote": "It's now reasonable to project that half of the electric grid will be powering the digital- Internet economy within the next decade.",
+      "url": "https://www.forbes.com/forbes/1999/0531/6311070a.html",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
     "pr_nor_now": {
       "publisher": "IT Pro, April 2026",
       "quote": "it will add more than 30,000 Nvidia Rubin GPUs to its 230MW campus in Narvik, northern Norway. These will then be rented by Microsoft, starting in 2027.",

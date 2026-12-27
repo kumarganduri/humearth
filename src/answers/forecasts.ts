@@ -31,7 +31,7 @@ const unit = (f: ForecastEntry) => (f.unit === '%' ? '%' : ` ${f.unit}`);
 const say = (x: { low?: number; mid?: number; value?: number; high?: number }, u: string) => { const [a, b] = span(x), m = x.mid ?? x.value; return a === b ? `${n0(a)}${u}` : `${n0(a)} to ${n0(b)}${u}${m !== undefined && m !== a && m !== b ? `, most likely ${n0(m)}` : ''}`; };
 /** How far off, in everyday words. Null when it was right, or when the two can't be compared. */
 export function howFar(f: ForecastEntry): string | null {
-  const m = markOf(f); if (f.saidSo || (m !== 'high' && m !== 'low')) return null;
+  const m = markOf(f); if (f.saidSo || f.noRatio || (m !== 'high' && m !== 'low')) return null;
   const [lo, hi] = span(f), [a, b] = span(f.actual), r = m === 'high' ? lo / b : a / hi, near = lo === hi ? '' : m === 'high' ? 'Even its lowest figure was ' : 'Even its highest figure was ';
   const times = r >= 1.95 ? `${n0(Number(r.toFixed(r < 10 ? 1 : 0)))} times` : null;
   if (m === 'high') return `${near || 'It was '}${times ? `${times} what came` : `${Math.round((r - 1) * 100)}% above what came`}.`;
@@ -47,7 +47,7 @@ export function lineHtml(f: ForecastEntry): string {
 const when = (d: string) => (d.length === 4 ? d : d.length === 7 ? new Date(`${d}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : dateWords(d));
 function card(f: ForecastEntry, src: AnswersSource): string {
   const [icon, word] = MARKS[markOf(f)], far = howFar(f);
-  return `<li class="fc" id="${f.id}"><p class="fc-top"><span class="fc-mark"><span aria-hidden="true">${icon}</span> ${word}</span><span>${esc(f.place)}, for ${f.for}</span></p>
+  return `<li class="fc" id="${f.id}"><p class="fc-top"><span class="fc-mark"><span aria-hidden="true">${icon}</span> ${word}</span><span>${esc(f.place[0]!.toUpperCase() + f.place.slice(1))}, for ${f.for}</span></p>
 <h3>${esc(f.who)}, ${when(f.said)}</h3>
 <p>${esc(f.what)}</p>
 ${lineHtml(f)}
@@ -57,7 +57,7 @@ ${far ? `<p>${esc(far)}</p>` : ''}${f.why ? `<p><b>Why:</b> ${esc(f.why)}</p>` :
 }
 
 export function forecastsBody(src: AnswersSource): string {
-  const list = [...all(src)].sort((a, b) => b.for - a.for || b.said.localeCompare(a.said) || a.id.localeCompare(b.id)), n = (m: Mark) => list.filter((f) => markOf(f) === m).length;
+  const list = [...all(src)].sort((a, b) => a.said.localeCompare(b.said) || a.for - b.for || a.id.localeCompare(b.id)) /* oldest first: read down, it is a history */, n = (m: Mark) => list.filter((f) => markOf(f) === m).length;
   return `<article class="answer about forecasts">
 <h1>Forecasts, marked</h1>
 <p class="lede">You keep hearing what data centres will use by 2030. Power plants are planned on those numbers. But people have made such forecasts for more than 25 years, and for many the year has come. This is what they said, next to what came.</p>

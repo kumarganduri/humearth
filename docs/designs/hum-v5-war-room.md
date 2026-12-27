@@ -39,7 +39,10 @@ So Hum becomes five machines that keep working after the page is closed.
 | 6 | `/for-ai`, `llms.txt`, one JSON file an answer | Built |
 | 7 | Promises: rules, page, calendar, weekly list | Built |
 | 8 | Promises: 44 entries, each quote read on its page | Built |
-| 8b | The night floor: 65 zones, the Irish test, a monthly run | Built |
+| 8b | The night floor: 65 zones, the Irish test, a monthly run | Live |
+| 8c | Night floor for Britain and Ireland; a second method, sealed before it was run | Built. The method failed: 60% too high |
+| 8d | Forecasts, marked: 17 old forecasts next to what came | Built |
+| 8e | Night floor for the rest of Europe | Waiting: the open data service answers too slowly |
 | 9 | Front page, search, sitemap, link pictures | Built |
 | 10 | Rate limit on `/mcp` in Cloudflare | **Owner** |
 | 11 | First records request sent in a real person's name | **Owner** |
@@ -50,7 +53,8 @@ So Hum becomes five machines that keep working after the page is closed.
 - *People read the floor as data centres.* The method failed its own test, and the page, the assistant tool and a unit test all say it isn't that.
 - *A quiet night that wasn't ordinary.* Blackouts and lockdowns: zones are compared from 2022. Broken readings are left out.
 - *The agency changes its files.* The script stops when the columns or the number of zones look wrong, and the page keeps the last good result.
-- *Next experiment:* use nearby zones and the weather to take away the growth that isn't data centres, write the recipe down first, and test it on Ireland again. Publish it either way.
+- *The question is closed.* A second method, sealed by an outside clock before it was run, failed by more. Other demand is getting flatter too, so a grid's total can't tell it from data centres. Meters have to be read and published: that is what `/missing` is for.
+- *What meters can settle is forecasts.* `/forecasts` marks the old ones; `/promises` holds the ones still to come.
 
 **Witness**
 - *Hum rewrites the past.* The chain breaks, and the signed ids don't match. Tests forge it every way we could think of. A review found that rebuilding the whole log with Hum's own tools passed the first audit; now the audit also fails when no outside signature falls within 14 days of a check, and the authority's certificate is pinned.
@@ -78,4 +82,4 @@ So Hum becomes five machines that keep working after the page is closed.
 - Nobody outside has used any of this. Every test so far is Hum's own.
 - ChatGPT and Claude on the web have not been connected: that needs the live address and an account.
 - The German, Spanish and Dutch request letters have not been read by a native speaker.
-- The Witness has one check. Its value grows only with time.
+- The Witness has one check. Its value grows only with time. That first check was rewritten twice on the day it was made, before it was published, as the design got stronger; the public history of the code shows it.

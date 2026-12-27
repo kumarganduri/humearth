@@ -58,9 +58,10 @@ A plainer second choice: "Show HN: Hum – Sourced answers to claims about AI's 
 > - A company's own figure is labelled as the company's and never ranked against independent measurements.
 > - When nobody has published a number, the answer says so.
 >
-> Three parts for people who like to take things apart:
+> Four parts for people who like to take things apart:
 >
-> - https://humearth.org/night: I tried to weigh data centres from outside, by the electricity a grid still uses on its quietest nights. I fixed the recipe and a pass mark first, then tested it on Ireland, where data centres have their own meters. It failed: 35% too high. So the page doesn't use it to count data centres. The raw result is still striking: Virginia's quietest nights use 34% more than in 2022. You can hear it.
+> - https://humearth.org/night: I tried to weigh data centres from outside, by the electricity a grid still uses on its quietest nights. I fixed the recipe and a pass mark first, then tested it on Ireland, where data centres have their own meters. It failed: 35% too high. A second method, time-stamped before I ran it, failed by 60%. So the page doesn't use either to count data centres. The raw result is still striking: Virginia's quietest nights use 34% more than in 2022. You can hear it.
+> - https://humearth.org/forecasts marks old forecasts against what came, from Forbes in 1999 (half the US grid would power the internet economy within ten years) to Ireland's grid operator in 2017 (15% of the country's electricity by 2026; it was 23% in 2025).
 > - https://humearth.org/witness is a log of what each quoted page said, week by week: a Merkle root per check, each check chained to the one before, and its id signed by an outside time-stamp service (RFC 3161). Your browser checks the proof itself. Change one letter in the box and watch it fail. It proves what Hum wrote down and when, not that a source is right, and the page says what else it can't show.
 > - https://humearth.org/mcp is an MCP server (no sign-up, read-only, nothing stored), so an assistant can look things up here instead of answering from memory: https://humearth.org/for-ai
 >

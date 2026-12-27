@@ -192,7 +192,7 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     path: AI_PATH, ...pageCard('for-ai', src), body: forAiBody(src), script: '/src/for-ai.ts',
   });
   if (src.forecasts?.length) out['forecasts.html'] = pageShell({
-    title: 'Forecasts, marked: what they said data centres would use, and what came', description: 'Experts have forecast the electricity use of computers and data centres for more than 25 years. For many, the year has come. See what they said next to what came.',
+    title: 'Forecasts, marked: what they said data centres would use, and what came', description: 'People have forecast data centres’ electricity for more than 25 years. For many forecasts, the year has come. See what they said, next to what came.',
     path: FORECASTS_PATH, ...pageCard('forecasts', src), body: forecastsBody(src), script: '/src/forecasts.ts',
   });
   out['missing.html'] = pageShell({

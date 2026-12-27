@@ -234,6 +234,8 @@ export interface ForecastEntry {
   scope?: string;
   /** The two differ too much to mark. */
   unfair?: boolean;
+  /** They measure different things: the mark stands, but "3 times what came" would mislead. */
+  noRatio?: boolean;
   /** When nobody gives a number for the year, but a source says outright which way it went: that way, and the key of the quote. */
   saidSo?: { mark: 'high' | 'low'; source: string };
   why?: string;

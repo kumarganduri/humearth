@@ -3,7 +3,8 @@
 import { PLACES } from '../answers/places';
 import { readData, type ReadData } from '../answers/read';
 import type { NightData } from '../night/page';
-import type { AnswersSource, MissingNumber, PromiseEntry, Stamp } from '../answers/types';
+import { markOf, MARKS } from '../answers/forecasts';
+import type { AnswersSource, ForecastEntry, MissingNumber, PromiseEntry, Stamp } from '../answers/types';
 
 export const HOME = 'https://humearth.org';
 export interface MachineSource { publisher: string; quote: string; url: string; checked: string; kind: string }
@@ -17,6 +18,7 @@ export interface MachineAnswer {
 export interface MachineData {
   built: string; answers: MachineAnswer[]; read: ReadData;
   places: { slug: string; name: string; region: string; names: string[]; near: string[]; answers: string[] }[];
+  forecasts: (Omit<ForecastEntry, 'cites'> & { mark: string; sources: MachineSource[] })[];
   /** The night floor of US grid zones (/night). Never an amount of data-centre electricity. */
   night?: NightData;
   missing: Pick<MissingNumber, 'id' | 'where' | 'what' | 'holder' | 'status' | 'known' | 'figure' | 'happened' | 'date'>[];
@@ -34,6 +36,7 @@ export function machineData(src: AnswersSource, built: string, night?: MachineDa
       added: a.added, ...(a.news ? { news: a.news } : {}),
     })),
     places: PLACES.map((p) => ({ slug: p.slug, name: p.name, region: p.region, names: p.names, near: p.near ?? [], answers: [...new Set([p.main, ...(p.also ?? []), ...p.rows.map((r) => r[1])])] })),
+    forecasts: (src.forecasts ?? []).map(({ cites, ...f }) => ({ ...f, mark: MARKS[markOf(f as ForecastEntry)][1], sources: cites.map(cite) })),
     promises: (src.promises ?? []).map(({ cites, slug: _, ...p }) => ({ ...p, sources: cites.map(cite) })),
     missing: (src.missing?.numbers ?? []).map(({ id, where, what, holder, status, known, figure, happened, date }) => ({ id, where, what, holder, status, known, ...(figure ? { figure } : {}), ...(happened ? { happened } : {}), ...(date ? { date } : {}) })),
   };

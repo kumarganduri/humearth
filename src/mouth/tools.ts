@@ -159,6 +159,17 @@ export const TOOLS: Tool[] = [
     },
   },
   {
+    name: 'old_forecasts', title: 'Forecasts, marked',
+    description: 'Old forecasts of the electricity data centres or computers would use, whose target year has come, next to what was measured or estimated then. Use it when a person asks how reliable such forecasts are, or quotes one for 2030. Hum chose the entries, so never work out a success rate.',
+    inputSchema: object({ about: text('Only forecasts that mention this: who made it, a place or a year (optional)') }),
+    run: (args, d) => {
+      const words = str(args.about, 100).toLowerCase().split(/\s+/).filter(Boolean), list = d.forecasts.filter((f) => { const t = `${f.who} ${f.place} ${f.what} ${f.said} ${f.for}`.toLowerCase(); return words.every((w) => t.includes(w)); });
+      if (!list.length) return { text: `Hum has marked no forecast about “${words.join(' ')}”. All of them: ${HOME}/forecasts`, data: { forecasts: [] } };
+      const forecasts = list.map((f) => ({ ...f, url: `${HOME}/forecasts#${f.id}` }));
+      return { text: `${forecasts.map((f) => `${f.who} (${f.said}), ${f.place}: ${f.what}\nMark: ${f.mark}. What came: ${[f.actual.low, f.actual.value, f.actual.high].filter((x) => x !== undefined).join(' / ')} ${f.unit}, by ${f.actual.by}.${f.scope ? ` Not quite the same thing: ${f.scope}` : ''}\n${f.url}`).join('\n\n')}\n\nHum chose these. They don’t show how good forecasts are in general.`, data: { forecasts } };
+    },
+  },
+  {
     name: 'night_floor', title: 'What a place uses on its quietest nights',
     description: 'How much electricity a part of the US grid, Great Britain or Ireland still uses when almost everything is off, and how that has changed: Hum’s own measurement from the grids’ published hourly figures. A rising floor means more load that never stops, which includes data centres but also factories, oil pumps and bitcoin mining. It is NOT an amount of data-centre electricity: tested on Ireland’s meters, it came out 35% too high.',
     inputSchema: object({ place: text('A US state, city or region, like “Virginia” or “Omaha”, or Great Britain, Ireland or Northern Ireland') }, ['place']),

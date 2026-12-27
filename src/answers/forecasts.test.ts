@@ -31,6 +31,7 @@ describe('the mark is worked out, never typed', () => {
     expect(howFar(f({ low: 300, mid: 400, high: 500 }))).toBe('Even its lowest figure was 35% above what came.');
     expect(howFar(f({ mid: 100 }))).toBe('What came was 2.2 times the forecast.');
     expect(howFar(f({}))).toBeNull();
+    expect(howFar(f({ mid: 1000, noRatio: true }))).toBeNull(); // two different things: no "times"
   });
 });
 

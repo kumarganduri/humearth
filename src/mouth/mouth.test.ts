@@ -141,6 +141,7 @@ describe('the tools', () => {
     expect(r.content[0].text).toContain('Don’t give the rise as data centres’ use');
     expect(tool('night_floor', { place: 'Seattle' }).structuredContent.zones).toEqual([]);
   });
+  it('gives old forecasts with their mark', () => { const r = tool('old_forecasts', { about: 'ireland' }); expect(r.structuredContent.forecasts[0]).toMatchObject({ mark: 'Too low', place: 'Ireland' }); });
   it('says so when an argument has the wrong name', () => { const r = tool('missing_numbers', { place: 'Ireland' }); expect(r.isError).toBe(true); expect(r.content[0].text).toContain('no argument "place"'); });
   it('checks a draft answer: the claim, the size and the slip', () => {
     const r = tool('check_text', { text: 'ChatGPT drinks a bottle of water for every email. The new 400 MW data centre uses 400 MW per hour.' });
