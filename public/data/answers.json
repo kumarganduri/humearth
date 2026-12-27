@@ -1,5 +1,5 @@
 {
-  "contentHash": "a556d5d5e912f9e7",
+  "contentHash": "1811fd64a7489588",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -239,10 +239,16 @@
       "keys": "place Loudoun County Ashburn Sterling Leesburg Virginia Northern Virginia"
     },
     {
-      "href": "/place/pjm",
-      "q": "Data centres in Ohio, Pennsylvania and nearby states: everything Hum knows",
+      "href": "/place/ohio",
+      "q": "Data centres in Ohio: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
-      "keys": "place PJM Delaware Illinois Indiana Kentucky Maryland Michigan New Jersey North Carolina Ohio Pennsylvania Tennessee Virginia West Virginia District of Columbia Washington DC Columbus Cleveland Philadelphia Pittsburgh Chicago Baltimore"
+      "keys": "place Ohio Columbus New Albany Licking County Cleveland Cincinnati Dayton Toledo Akron"
+    },
+    {
+      "href": "/place/pjm",
+      "q": "Data centres in Pennsylvania and nearby states: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place PJM Delaware Illinois Indiana Kentucky Maryland Michigan New Jersey North Carolina Ohio Pennsylvania Tennessee Virginia West Virginia District of Columbia Washington DC Philadelphia Pittsburgh Chicago Baltimore"
     },
     {
       "href": "/place/texas",
@@ -261,6 +267,18 @@
       "q": "Data centres in Oregon: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Oregon The Dalles Hillsboro Prineville Portland Umatilla Morrow County"
+    },
+    {
+      "href": "/place/california",
+      "q": "Data centres in California: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place California Los Angeles San Francisco Bay Area Silicon Valley Santa Clara San Jose Oakland Sacramento San Diego Monterey Park"
+    },
+    {
+      "href": "/place/memphis",
+      "q": "Data centres in Memphis, Tennessee: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Memphis Tennessee Southaven Shelby County DeSoto County"
     },
     {
       "href": "/place/georgia",
@@ -600,6 +618,13 @@
     }
   ],
   "companies": [
+    "mem_tva_nov",
+    "mem_co_air",
+    "mem_chamber",
+    "ca2_svp_rates",
+    "ca2_svp_58",
+    "ca2_svp_55",
+    "oh_aep_600",
     "my_joh_zdata_deny",
     "my_joh_zdata",
     "jp_akishima_kwh",
@@ -3162,6 +3187,156 @@
             "label": "All treated water Johor makes now",
             "how": "Johor state government",
             "source": "my_joh_105"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ohio",
+      "q": "How much of Ohio’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "ohio columbus new albany licking county cleveland cincinnati dayton toledo akron central ohio aep firstenergy duke puco occ hb 646 house bill 646 tariff meta google amazon intel state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What share of Ohio’s electricity did its biggest data centres use in 2024-25, going by a Harvard-led study?",
+        "options": [
+          "About 0.6%",
+          "About 6%",
+          "About 20%",
+          "About half"
+        ],
+        "right": 1
+      },
+      "result": "About 6% in 2024-25, by Hum’s sum from a Harvard-led study. An older estimate is far lower",
+      "reveal": "The study puts Ohio’s 38 largest data centres at about 9 TWh in a year, out of roughly 150 TWh used in the state. EPRI had estimated 1.58% for all of them in 2023.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). By Hum’s sum Ohio is above both. By EPRI’s older estimate it was close to the world’s average.",
+      "you": false,
+      "share": "Ohio’s biggest data centres used about 6% of the state’s electricity in 2024-25, by Hum’s sum from a Harvard-led study. An older estimate said 1.58% in 2023. Nobody measures the total.",
+      "points": {
+        "title": "Share of electricity used by data centres: two estimates for Ohio, beside the US and the world in 2024",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate, share of consumption",
+            "source": "iea_15"
+          },
+          {
+            "value": 1.58,
+            "label": "Ohio, 2023, all data centres",
+            "how": "EPRI estimate, share of consumption",
+            "source": "oh_epri_row"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate, share of consumption",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 6,
+            "label": "Ohio, May 2024 to April 2025, largest only",
+            "how": "Hum’s sum from the Harvard-led study’s 9 TWh",
+            "source": "oh_hv_twh"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "california",
+      "q": "How much of California’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "california santa clara silicon valley san jose san francisco bay area los angeles vernon monterey park sacramento san diego imperial county pg&e pge edison sce svp cec caiso cpuc ab 1577 sb 887 sb 886 newsom ca state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What share of California’s electricity did data centres use in 2023, by EPRI’s estimate?",
+        "options": [
+          "0.37%",
+          "3.7%",
+          "15%",
+          "37%"
+        ],
+        "right": 1
+      },
+      "result": "About 3.7% in 2023, by one estimate. Another study comes out about the same",
+      "reveal": "EPRI estimates 9.3 TWh. A report by Next 10 and a University of California researcher says 10.8 TWh, about 3.8% by Hum’s sum. Both are estimates, not meter readings.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). California is above the world’s average and, on these estimates, a little below the country’s.",
+      "you": false,
+      "share": "Data centres used about 3.7% of California’s electricity in 2023, by one estimate (EPRI). In the city of Santa Clara it is 55% of the power, says the city’s own electricity company.",
+      "points": {
+        "title": "Share of electricity used by data centres: two estimates for California, beside the US and the world in 2024",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate, share of consumption",
+            "source": "iea_15"
+          },
+          {
+            "value": 3.7,
+            "label": "California, 2023",
+            "how": "EPRI estimate, share of consumption",
+            "source": "ca2_epri_row"
+          },
+          {
+            "value": 3.84,
+            "label": "California, 2023, second estimate",
+            "how": "Hum’s sum from the Next 10 report’s 10.8 TWh",
+            "source": "ca2_n10_twh"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate, share of consumption",
+            "source": "usshare_2024"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "memphis",
+      "q": "Does xAI have permits for the gas turbines behind its Memphis data centres?",
+      "cat": "Near you",
+      "keys": "memphis tennessee xai x.ai elon musk musk grok colossus colossus 2 spacex spacexai southaven mississippi desoto shelby county boxtown whitehaven turbines turbine gas permit permits illegal lawsuit naacp selc mlgw tva data center supercomputer usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How many temporary gas turbines did Mississippi let run without a permit at the plant that powers xAI’s second Memphis data centre?",
+        "options": [
+          "Up to 9",
+          "Up to 29",
+          "Up to 69",
+          "Up to 169"
+        ],
+        "right": 2
+      },
+      "result": "In Memphis, yes, for 15. Just over the state line, up to 69 have run without one",
+      "reveal": "Mississippi called them “temporary” and “mobile”, so exempt. In October 2026 a federal judge disagreed and let the NAACP’s lawsuit go ahead. It is not a final ruling. The company has agreed to remove all 69 by July 2027.",
+      "world": "Few data centres have run this way so far. In June 2026, about 2 GW of gas generators powered four US data centres, xAI’s sites among them, Grist reports. Another 143 GW of gas plants are proposed for US data centres. Many may never be built.",
+      "you": false,
+      "share": "xAI’s first Memphis data centre has a permit for 15 gas turbines. Across the state line, up to 69 ran without one. A judge says they were not exempt; the case goes on. The company has agreed to remove them by July 2027.",
+      "points": {
+        "title": "Gas turbines at xAI’s Memphis-area sites, and what allows them",
+        "unit": "turbines",
+        "items": [
+          {
+            "value": 15,
+            "label": "Colossus 1, Memphis",
+            "how": "County permit, July 2025",
+            "source": "mem_tc_15"
+          },
+          {
+            "value": 41,
+            "label": "Southaven, permanent, being built",
+            "how": "State permit, kept in November 2026",
+            "source": "mem_41b"
+          },
+          {
+            "value": 69,
+            "label": "Southaven, temporary",
+            "how": "No permit; to be removed by July 2027",
+            "source": "mem_69"
           }
         ]
       }

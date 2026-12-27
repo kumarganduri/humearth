@@ -72,6 +72,30 @@
     <summary>Not today. Data centres running in Johor are approved for about 1% of its treated water. But the water minister expects demand by 2030 to reach nearly a fifth of what the state makes now.</summary>
   </entry>
   <entry>
+    <title>How much of Ohio’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/ohio" />
+    <id>https://humearth.org/q/ohio</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>About 6% in 2024-25, by Hum’s sum from a Harvard-led study of the largest sites. An older estimate said 1.58% in 2023. Nobody measures the total. Far more is under contract.</summary>
+  </entry>
+  <entry>
+    <title>How much of California’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/california" />
+    <id>https://humearth.org/q/california</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>About 3.7% in 2023, by one estimate, and another study comes out about the same. The state plans for far more by 2040. Nobody publishes a measured total, but a new law makes data centres report their use.</summary>
+  </entry>
+  <entry>
+    <title>Does xAI have permits for the gas turbines behind its Memphis data centres?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/memphis" />
+    <id>https://humearth.org/q/memphis</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>In Memphis, yes: for 15 turbines, since July 2025. Just over the state line, up to 69 have run without one. A judge says they were not exempt, but the case isn’t over. The company has agreed to remove them by July 2027.</summary>
+  </entry>
+  <entry>
     <title>Does air pollution from data centres kill people?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/air-pollution" />
     <id>https://humearth.org/q/air-pollution</id>
@@ -382,29 +406,5 @@
     <published>2026-11-08T00:00:00Z</published>
     <updated>2026-11-08T00:00:00Z</updated>
     <summary>No. Keeping 1,000 photos for a year uses roughly half a litre of water, by Hum’s sums. A leaky toilet can waste 200 to 400 litres a day.</summary>
-  </entry>
-  <entry>
-    <title>Is it greener to use a smaller “mini” or “flash” AI model?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/smaller-models" />
-    <id>https://humearth.org/q/smaller-models</id>
-    <published>2026-11-08T00:00:00Z</published>
-    <updated>2026-11-08T00:00:00Z</updated>
-    <summary>Partly. A smaller model usually uses less for the same answer. But in one test, a small model that thought out loud used more than a big one, because it wrote far more.</summary>
-  </entry>
-  <entry>
-    <title>How many permanent jobs does a data centre create?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/jobs" />
-    <id>https://humearth.org/q/jobs</id>
-    <published>2026-11-08T00:00:00Z</published>
-    <updated>2026-11-08T00:00:00Z</updated>
-    <summary>About 50 for a big data centre, and half of them are contractors. Building it takes about 1,500 workers at the peak, 30 times as many.</summary>
-  </entry>
-  <entry>
-    <title>Can the heat from data centres be used to warm homes?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/heat-reuse" />
-    <id>https://humearth.org/q/heat-reuse</id>
-    <published>2026-11-08T00:00:00Z</published>
-    <updated>2026-11-08T00:00:00Z</updated>
-    <summary>Partly. In one Danish city, a data centre’s heat goes into the pipes that warm homes. Across the EU, about 1.8% of the heat was reused, among the data centres that reported.</summary>
   </entry>
 </feed>

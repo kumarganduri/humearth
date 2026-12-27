@@ -150,7 +150,7 @@ describe('Today and search', () => {
     expect(top('bottle of water email')).toBe('bottle-of-water');
     expect(top('AI art image')).toBe('pictures-and-video');
     expect(top('training a model')).toBe('training-vs-using');
-    expect(top('Ohio')).toBe('bills');
+    expect(top('Ohio')).toBe('ohio');
     expect(top('india')).toBe('india'); // a place with its own answer finds it first
     expect(top('South Korea')).toBe('/earth'); // a place without one goes to The Earth
     expect(top('data centres Ireland electricity')).toBe('ireland');

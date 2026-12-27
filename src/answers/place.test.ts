@@ -159,13 +159,13 @@ describe('the filter', () => {
   it('shows everything for nothing typed, and finds places by the names people use', () => {
     expect(f('').slugs).toHaveLength(PLACES.length);
     const want: Record<string, string[]> = {
-      ire: ['ireland'], India: ['india'], india: ['india'], indiana: ['pjm'], Dublin: ['ireland'], uk: ['great-britain'], 'the UK': ['great-britain'], Deutschland: ['germany'], espana: ['spain'], Ohio: ['pjm'], 'north carolina': ['pjm'], 'New Jersey': ['pjm'], 'W. Virginia': ['pjm'],
+      ire: ['ireland'], India: ['india'], india: ['india'], indiana: ['pjm'], Dublin: ['ireland'], uk: ['great-britain'], 'the UK': ['great-britain'], Deutschland: ['germany'], espana: ['spain'], Ohio: ['ohio', 'pjm'], 'north carolina': ['pjm'], 'New Jersey': ['pjm'], 'W. Virginia': ['pjm'],
       Virginia: ['virginia', 'loudoun-county', 'pjm'], 'northern virginia': ['virginia', 'loudoun-county'], queretaro: ['queretaro'], USA: ['united-states'], dubai: ['uae'], Lagos: ['africa'], Georgia: ['georgia'], Arizona: ['phoenix'], DC: ['pjm'],
     };
     for (const [q, slugs] of Object.entries(want)) expect(f(q).slugs, q).toEqual(slugs);
   });
   it('says when a place is only inside a bigger one', () => {
-    for (const [q, name, slug] of [['Kenya', 'Kenya', 'africa'], ['california', 'California', 'united-states'], ['Northern Ireland', 'Northern Ireland', 'great-britain'], ['Qatar', 'Qatar', 'uae'], ['Niger', 'Niger', 'africa'], ['New Mexico', 'New Mexico', 'united-states']]) expect(f(q!), q).toMatchObject({ slugs: [slug], within: name });
+    for (const [q, name, slug] of [['Kenya', 'Kenya', 'africa'], ['colorado', 'Colorado', 'united-states'], ['Northern Ireland', 'Northern Ireland', 'great-britain'], ['Qatar', 'Qatar', 'uae'], ['Niger', 'Niger', 'africa'], ['New Mexico', 'New Mexico', 'united-states']]) expect(f(q!), q).toMatchObject({ slugs: [slug], within: name });
   });
   it('knows a country Hum has no answer for, with its electricity from the data', () => {
     expect(data.countries.map((c) => c.name).sort()).toEqual(['France', 'Italy', 'Mexico', 'Netherlands', 'Russia', 'South Korea', 'Sweden']);

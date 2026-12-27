@@ -140,7 +140,7 @@ function doHtml(p: Place, src: AnswersSource): string {
 
 export function placeBody(p: Place, src: AnswersSource, f: PlaceFiles): string {
   const a = get(p.main, src), first = sourceOf(p, src);
-  const pjm = p.slug === 'pjm' ? `<p>These states share one power grid, run by a company called PJM. ${esc(pjmLine(src))} Hum has no answer yet about any of them alone, except Virginia.</p>` : '';
+  const pjm = p.slug === 'pjm' ? `<p>These states share one power grid, run by a company called PJM. ${esc(pjmLine(src))} Hum has no answer yet about any of them alone, except Ohio and Virginia.</p>` : '';
   return `<article class="answer place" aria-labelledby="pc-h">
 <p class="crumb"><a href="${PLACE_PATH}">All places</a></p>
 <h1 id="pc-h">Data centres ${esc(p.where)}</h1>

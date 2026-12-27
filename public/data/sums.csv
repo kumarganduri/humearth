@@ -1,4 +1,12 @@
 id,sum,arithmetic,result,assumptions,used_in
+ca2_57,"57,000 GWh = 57 TWh",57000/1000,57,,https://humearth.org/q/california
+ca2_40,"40,000 GWh = 40 TWh",40000/1000,40,,https://humearth.org/q/california
+ca2_share,"10.8 TWh (data centres, 2023) ÷ 281 TWh (all of California’s electricity, 2024: nearly 281,000 GWh) ≈ 3.8%",10.8*1000/281000*100,3.84,,https://humearth.org/q/california
+ca2_twh,"9,331,619 MWh ÷ 1,000,000 ≈ 9.3 TWh (California’s data centres, 2023, EPRI)",9331619/1e6,9.33,,https://humearth.org/q/california
+oh_600,"A ceiling, not an estimate: 600 MW × 24 hours × 365 days ÷ 1,000,000 ≈ 5.3 TWh a year, if central Ohio’s data centres ran flat out all year",600*24*365/1e6,5.26,hours in a day,https://humearth.org/q/ohio
+oh_epri_twh,"2,363,886 MWh ÷ 1,000,000 ≈ 2.4 TWh (Ohio’s data centres, 2023, EPRI)",2363886/1e6,2.36,,https://humearth.org/q/ohio
+oh_share,"9 TWh (the largest data centres, May 2024 to April 2025, here called 2024-25) ÷ about 150 TWh (all of Ohio’s electricity, 2023) ≈ 6%",9/(2363886/1.58*100/1e6)*100,6,,https://humearth.org/q/ohio
+oh_total,"EPRI’s 2,363,886 MWh is 1.58% of Ohio’s electricity, so all of it is 2,363,886 ÷ 1.58% ≈ 150 TWh (149.6)",2363886/1.58*100/1e6,149.6,,https://humearth.org/q/ohio
 my_joh_x,384 ÷ 21 million litres a day = about 18 times what is approved for the data centres running today,384/21,18.3,,https://humearth.org/q/johor-water
 my_joh_got,21 ÷ 73 million litres a day = about 29% of what the 19 data centres first asked for,21/73*100,28.8,,https://humearth.org/q/johor-water
 my_joh_share30,"384 ÷ 2,034 million litres a day = about 19%, or nearly a fifth, of the treated water Johor makes now",384/2034*100,18.9,,https://humearth.org/q/johor-water
@@ -176,7 +184,7 @@ in_world,13 TWh in India ÷ 415 TWh in the world ≈ 3% of the world’s data-ce
 sg_x,"6.5 TWh in 2024 ÷ 3.40 TWh in 2020 ≈ 1.9 times as much. Rough: the 2024 figure is from a news report, the 2020 one from the government",6.5/3.40,1.9,,https://humearth.org/q/singapore
 in_8000,"8 GW × 1,000 = 8,000 MW (the government says “nearly 8 GW”, so this is a ceiling)",8*1000,8000,,https://humearth.org/q/india
 bd_pjm_month,"899 kWh a month × $9.95 per MWh ÷ 1,000 ≈ $9 a month",899*9.95/1000,8.945,,https://humearth.org/q/bills https://humearth.org/q/bill-dollars
-bd_ohio,$16 a month × 63% ≈ $10 a month,16*63/100,10.1,,https://humearth.org/q/bills https://humearth.org/q/bill-dollars
+bd_ohio,$16 a month × 63% ≈ $10 a month,16*63/100,10.1,,https://humearth.org/q/bills https://humearth.org/q/bill-dollars https://humearth.org/q/ohio
 bd_wmd,$18 a month × 63% ≈ $11 a month,18*63/100,11.3,,https://humearth.org/q/bills https://humearth.org/q/bill-dollars
 work_q,"1,000 people × 20 questions × 250 working days = 5,000,000 questions a year",1000*20*250,5000000,"each person asks 20 text questions per working day; 250 working days a year; a company of 1,000 people using the assistant",https://humearth.org/q/ai-at-work
 work_kwh,"5,000,000 questions × 0.33 Wh = 1,650 kWh a year",5000000*0.33/1000,1650,,https://humearth.org/q/ai-at-work
