@@ -24,6 +24,14 @@
     <summary>Nobody measures it. One industry estimate for all of India comes to about as much a day as the city of Visakhapatnam receives. More than half the sites are in places already short of water.</summary>
   </entry>
   <entry>
+    <title>What does Meta’s giant data centre mean for people in Louisiana?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/louisiana" />
+    <id>https://humearth.org/q/louisiana</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Ten new gas plants. The power company says homes will end up better off by about $100 a year. Opponents say people could be left with the cost if Meta changes its plans.</summary>
+  </entry>
+  <entry>
     <title>Does air pollution from data centres kill people?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/air-pollution" />
     <id>https://humearth.org/q/air-pollution</id>
@@ -317,7 +325,7 @@
     <id>https://humearth.org/q/new-gas-plants</id>
     <published>2026-11-08T00:00:00Z</published>
     <updated>2026-11-08T00:00:00Z</updated>
-    <summary>Yes, in named places. In Louisiana, a power company is building three gas plants for a Meta data centre. Georgia approved a plan with more gas for users like data centres.</summary>
+    <summary>Yes, in named places. Louisiana has approved ten new gas plants to power one Meta data centre. Georgia approved a plan with more gas for users like data centres.</summary>
   </entry>
   <entry>
     <title>Are coal plants being kept open because of data centres?</title>
@@ -398,13 +406,5 @@
     <published>2026-10-25T00:00:00Z</published>
     <updated>2026-10-25T00:00:00Z</updated>
     <summary>Partly. A reactor there, not the one from the 1979 accident, is being restarted under a deal with Microsoft for its data centres. It isn’t running yet; its owner expects 2027.</summary>
-  </entry>
-  <entry>
-    <title>How much electricity does making an AI picture or video use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/pictures-and-video" />
-    <id>https://humearth.org/q/pictures-and-video</id>
-    <published>2026-10-25T00:00:00Z</published>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <summary>An AI picture uses about as much as a few text questions. One short video clip used about 5 phone charges in a lab test, and far more on another model.</summary>
   </entry>
 </feed>

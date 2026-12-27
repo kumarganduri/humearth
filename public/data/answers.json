@@ -1,5 +1,5 @@
 {
-  "contentHash": "6b98e4efb26f3b1d",
+  "contentHash": "3a0497973f85e4da",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -219,6 +219,12 @@
       "q": "Data centres in Texas: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Texas Dallas Fort Worth Houston Austin San Antonio Abilene ERCOT"
+    },
+    {
+      "href": "/place/louisiana",
+      "q": "Data centres in Louisiana: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Louisiana Richland Parish New Orleans Baton Rouge Monroe Holly Ridge Shreveport"
     },
     {
       "href": "/place/oregon",
@@ -564,6 +570,12 @@
     }
   ],
   "companies": [
+    "la_w_use",
+    "la_w_reg",
+    "la_20",
+    "la_when",
+    "la_100",
+    "la_5300",
     "inw_viz_air",
     "cl_under1",
     "cl_g_replenish",
@@ -1451,10 +1463,10 @@
       "heardFrom": "news coverage and local debates over new power plants",
       "stamp": "YES",
       "result": "Yes, in named cases, like Meta’s data centre in Louisiana",
-      "reveal": "Entergy is building three gas plants of 754 MW each, 2,262 MW in all, for the site that turned out to be Meta’s. Regulators approved them in August 2025.",
+      "reveal": "Regulators have approved ten gas plants for Meta’s site: three of 754 MW each in August 2025, and seven more, about 5,300 MW, in December 2026.",
       "world": "The IEA calls new demand from data centres a significant near-term driver of growth for gas-fired and coal-fired power, from both existing and new plants. In the US, it expects gas to be the largest source of extra electricity for data centres, adding over 130 TWh a year by 2030.",
       "you": false,
-      "share": "Yes, in named cases: Entergy is building three gas plants (2,262 MW) for the site that became Meta’s Louisiana data centre. The IEA calls data centres a significant near-term driver of new gas power."
+      "share": "Yes, in named cases: Louisiana has approved ten gas plants for Meta’s data centre there, seven of them in December 2026. The IEA calls data centres a significant near-term driver of new gas power."
     },
     {
       "slug": "coal-kept-open",
@@ -2868,6 +2880,28 @@
           }
         ]
       }
+    },
+    {
+      "slug": "louisiana",
+      "q": "What does Meta’s giant data centre mean for people in Louisiana?",
+      "cat": "Near you",
+      "keys": "louisiana meta hyperion richland parish holly ridge rayville entergy gas plants pointe coupee baton rouge new orleans bills water aquifer jobs facebook",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How many new gas plants have regulators approved for Meta’s site in Louisiana?",
+        "options": [
+          "1",
+          "3",
+          "10",
+          "25"
+        ],
+        "right": 2
+      },
+      "result": "Ten new gas plants. Who carries the risk is disputed",
+      "reveal": "Ten: three in August 2025, and seven more on 16 December 2026, by four votes to one.",
+      "world": "Data centres worldwide used about 1.5% of electricity in 2024 (IEA). The IEA calls their new demand a significant near-term driver of growth for gas-fired and coal-fired power.",
+      "you": false,
+      "share": "What does Meta’s giant data centre mean for people in Louisiana? Ten new gas plants. The power company says homes will save about $100 a year. Opponents say people could be left with the cost."
     }
   ]
 }

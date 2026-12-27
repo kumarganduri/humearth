@@ -3,6 +3,11 @@
   "launch": "2026-10-18",
   "corrections": [
     {
+      "date": "2026-12-27",
+      "slug": "new-gas-plants",
+      "text": "The answer said three gas plants were being built for Meta’s data centre in Louisiana. Regulators approved seven more on 16 December 2026, so it is now ten. Hum was 11 days late."
+    },
+    {
       "date": "2026-12-26",
       "page": "/sources",
       "pageName": "The weekly source check, and How we know",
@@ -299,6 +304,150 @@
     }
   ],
   "sources": {
+    "la_largest": {
+      "publisher": "Louisiana Economic Development, 13 July 2026",
+      "quote": "Becoming One of the Largest Data Centers in History",
+      "url": "https://www.opportunitylouisiana.gov/news/meta-commits-more-than-50-billion-for-north-louisiana-project-becoming-one-of-the-largest-data-centers-in-history",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "la_court": {
+      "publisher": "Union of Concerned Scientists, December 2026",
+      "quote": "The groups’ separate appeal compelling Meta to disclose information",
+      "url": "https://www.ucs.org/about/news/louisiana-approves-new-gas-meta-data-center",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "la_six": {
+      "publisher": "Union of Concerned Scientists (opposed the plants), 15 April 2026",
+      "quote": "the equivalent of more than six times the peak demand of New Orleans",
+      "url": "https://www.ucs.org/about/news/louisiana-regulators-fast-track-7-gas-plant-proposal-meta-data-center",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "la_usgs": {
+      "publisher": "US Geological Survey, Water resources of Richland Parish, Louisiana (2014 figures)",
+      "quote": "including about 28.57 Mgal/d from groundwater sources",
+      "url": "https://pubs.usgs.gov/publication/fs20193005",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "la_w_aq": {
+      "publisher": "WBRZ, 21 December 2025",
+      "quote": "The aquifer, one of the most used aquifers in the state, also supplies communities and farms in the area.",
+      "url": "https://www.wbrz.com/news/meta-s-louisiana-data-center-causing-concern-over-water-usage/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "la_w_use": {
+      "publisher": "WBRZ, 21 December 2025, reporting Meta",
+      "quote": "will actually use about 500 to 600 million gallons per year",
+      "url": "https://www.wbrz.com/news/meta-s-louisiana-data-center-causing-concern-over-water-usage/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "la_w_reg": {
+      "publisher": "WBRZ, 21 December 2025, reporting Meta",
+      "quote": "is registered to consume about 8.4 billion gallons of water per year",
+      "url": "https://www.wbrz.com/news/meta-s-louisiana-data-center-causing-concern-over-water-usage/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "la_jobs": {
+      "publisher": "Louisiana Economic Development, 13 July 2026",
+      "quote": "The project is expected to support 7,500 construction jobs at peak construction and approximately 1,000 operational jobs.",
+      "url": "https://www.opportunitylouisiana.gov/news/meta-commits-more-than-50-billion-for-north-louisiana-project-becoming-one-of-the-largest-data-centers-in-history",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "la_meta5": {
+      "publisher": "Louisiana Economic Development, 13 July 2026",
+      "quote": "expanding the campus to nearly 10 million square feet and 5 gigawatts of IT capacity",
+      "url": "https://www.opportunitylouisiana.gov/news/meta-commits-more-than-50-billion-for-north-louisiana-project-becoming-one-of-the-largest-data-centers-in-history",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "la_three": {
+      "publisher": "Union of Concerned Scientists, 15 April 2026",
+      "quote": "in addition to three gas plants approved in August 2025 by the commission",
+      "url": "https://www.ucs.org/about/news/louisiana-regulators-fast-track-7-gas-plant-proposal-meta-data-center",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "la_burke": {
+      "publisher": "Union of Concerned Scientists, December 2026, quoting the Alliance for Affordable Energy (both opposed the plants)",
+      "quote": "Most Louisianans won’t see any jobs or tax revenue from this enormous investment using their money, but will wind up paying for it down the road",
+      "url": "https://www.ucs.org/about/news/louisiana-approves-new-gas-meta-data-center",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "la_20": {
+      "publisher": "Entergy Louisiana, press release, 16 December 2026",
+      "quote": "The agreement also includes minimum bill obligations for 20 years",
+      "url": "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "la_when": {
+      "publisher": "Entergy Louisiana, press release, 16 December 2026",
+      "quote": "Once the data center project is completed and taking full power",
+      "url": "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "la_100": {
+      "publisher": "Entergy Louisiana, press release, 16 December 2026",
+      "quote": "residential customers are expected to receive benefits valued at roughly $100 per year",
+      "url": "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "la_5300": {
+      "publisher": "Entergy Louisiana, press release, 16 December 2026",
+      "quote": "The seven units will provide approximately 5,300 megawatts of new generating capacity",
+      "url": "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "la_lewis": {
+      "publisher": "KSLA and WAFB, 16 December 2026, quoting Commissioner Davante Lewis",
+      "quote": "This package simply contains too many unknowns and outstanding risks to approve as written",
+      "url": "https://www.wafb.com/2026/12/16/louisiana-public-service-commission-votes-4-1-approve-gas-plants-richland-parish-data-center/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "la_risk": {
+      "publisher": "KSLA and WAFB, 16 December 2026",
+      "quote": "the possibility that residents could be left paying for the plants if Meta changes course",
+      "url": "https://www.wafb.com/2026/12/16/louisiana-public-service-commission-votes-4-1-approve-gas-plants-richland-parish-data-center/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "la_seven": {
+      "publisher": "KSLA and WAFB, 16 December 2026",
+      "quote": "voted 4-1 Wednesday to approve an Entergy proposal that paves the way for seven new gas power plants to support Meta’s data center in Richland Parish",
+      "url": "https://www.wafb.com/2026/12/16/louisiana-public-service-commission-votes-4-1-approve-gas-plants-richland-parish-data-center/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
     "inw_hc_rural": {
       "publisher": "Hello Vizag, 6 October 2026, reporting The Times of India",
       "quote": "the required water would be supplied through the rural water supply scheme",
@@ -6045,6 +6194,41 @@
     }
   },
   "calcs": {
+    "la_reg_share": {
+      "text": "8.4 billion gallons a year ÷ 365 days = 23 million a day. 23 ÷ 28.57 = about 81%",
+      "expr": "8.4*1000/365/28.57*100",
+      "result": 80.6
+    },
+    "la_share": {
+      "text": "600 million gallons a year ÷ 365 days = 1.64 million a day. 1.64 ÷ 28.57 = about 6% of the groundwater the parish pumped in 2014",
+      "expr": "600/365/28.57*100",
+      "result": 5.75
+    },
+    "la_reg_l": {
+      "text": "8.4 billion US gallons × 3.785 litres = about 32 billion litres a year",
+      "expr": "8.4*3785/1000",
+      "result": 31.8
+    },
+    "la_l_lo": {
+      "text": "500 million US gallons × 3.785 litres = about 1.9 billion litres a year",
+      "expr": "500*3785/1000/1000",
+      "result": 1.89
+    },
+    "la_l": {
+      "text": "600 million US gallons × 3.785 litres = about 2.3 billion litres a year at most",
+      "expr": "600*3785/1000/1000",
+      "result": 2.27
+    },
+    "la_mw": {
+      "text": "2,262 MW + about 5,300 MW = about 7,600 MW",
+      "expr": "2262+5300",
+      "result": 7562
+    },
+    "la_ten": {
+      "text": "3 plants approved in 2025 + 7 in 2026 = 10",
+      "expr": "3+7",
+      "result": 10
+    },
     "inw_grow": {
       "text": "358 ÷ 150 = about 2.4 times as much by 2030",
       "expr": "358/150",
@@ -8921,9 +9105,9 @@
         "via trade press"
       ],
       "result": "Yes, in named cases, like Meta’s data centre in Louisiana",
-      "plain": "Yes, in named places. In Louisiana, a power company is building three gas plants for a Meta data centre. Georgia approved a plan with more gas for users like data centres.",
-      "reveal": "Entergy is building three gas plants of 754 MW each, 2,262 MW in all, for the site that turned out to be Meta’s. Regulators approved them in August 2025.",
-      "answer": "Yes, in some places, and the utilities’ own filings say so. In Louisiana, Entergy asked regulators to build three new gas plants of 754 MW each to serve a large new customer in Richland Parish. The customer’s name was hidden in the filing; it is now known to be Meta, for a data centre. Regulators approved the plants in August 2025, and Entergy expects two of them online in late 2028. Entergy says Meta pays its share of the costs, and that the plants will also strengthen the grid for everyone. In Georgia, Georgia Power asked to build more than 3,600 MW of new gas plants as part of a plan of about 9,900 MW, approved in December 2025, to serve fast-growing “large-load” customers such as data centres.",
+      "plain": "Yes, in named places. Louisiana has approved ten new gas plants to power one Meta data centre. Georgia approved a plan with more gas for users like data centres.",
+      "reveal": "Regulators have approved ten gas plants for Meta’s site: three of 754 MW each in August 2025, and seven more, about 5,300 MW, in December 2026.",
+      "answer": "Yes, in some places, and the utilities’ own filings say so. In Louisiana, Entergy asked regulators to build three new gas plants of 754 MW each to serve a large new customer in Richland Parish. The customer’s name was hidden in the filing; it is now known to be Meta, for a data centre. Regulators approved the plants in August 2025, and Entergy expects two of them online in late 2028. On 16 December 2026 they approved seven more for the same site, about 5,300 MW, by four votes to one. That makes ten. Entergy says Meta pays its share of the costs, and that the plants will also strengthen the grid for everyone. In Georgia, Georgia Power asked to build more than 3,600 MW of new gas plants as part of a plan of about 9,900 MW, approved in December 2025, to serve fast-growing “large-load” customers such as data centres.",
       "world": "The IEA calls new demand from data centres a significant near-term driver of growth for gas-fired and coal-fired power, from both existing and new plants. In the US, it expects gas to be the largest source of extra electricity for data centres, adding over 130 TWh a year by 2030.",
       "you": false,
       "why": "Utilities and regulators have tied specific new gas plants to data centres in public filings. How much gas would have been built anyway is less clear.",
@@ -8938,8 +9122,10 @@
         "bigger": "world-share",
         "closer": "bills"
       },
-      "share": "Yes, in named cases: Entergy is building three gas plants (2,262 MW) for the site that became Meta’s Louisiana data centre. The IEA calls data centres a significant near-term driver of new gas power.",
+      "share": "Yes, in named cases: Louisiana has approved ten gas plants for Meta’s data centre there, seven of them in December 2026. The IEA calls data centres a significant near-term driver of new gas power.",
       "cites": [
+        "la_seven",
+        "la_5300",
         "gas_entergy_filing",
         "gas_entergy_gas",
         "gas_entergy_meta",
@@ -8953,7 +9139,9 @@
         "gas_iea_driver",
         "gas_iea_us"
       ],
-      "calcs": [],
+      "calcs": [
+        "la_ten"
+      ],
       "keys": "gas plant plants louisiana georgia meta entergy"
     },
     {
@@ -11940,6 +12128,76 @@
       ],
       "chips": [],
       "keys": "india indian water paani bengaluru bangalore whitefield karnataka visakhapatnam vizag andhra pradesh google adani chennai mumbai hyderabad noida groundwater borewell tanker court drinking"
+    },
+    {
+      "slug": "louisiana",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "What does Meta’s giant data centre mean for people in Louisiana?",
+      "guess": {
+        "prompt": "How many new gas plants have regulators approved for Meta’s site in Louisiana?",
+        "options": [
+          "1",
+          "3",
+          "10",
+          "25"
+        ],
+        "right": 2
+      },
+      "result": "Ten new gas plants. Who carries the risk is disputed",
+      "plain": "Ten new gas plants. The power company says homes will end up better off by about $100 a year. Opponents say people could be left with the cost if Meta changes its plans.",
+      "reveal": "Ten: three in August 2025, and seven more on 16 December 2026, by four votes to one.",
+      "answer": "Meta is building in Richland Parish, in the north-east of the state. In July 2026 it enlarged the plan to 5 gigawatts, which the state calls one of the largest data centres in history. Regulators have approved ten new gas plants to power it: three in August 2025, and seven more on 16 December 2026, by four votes to one. Together they can make about 7,600 MW. On bills, the two sides disagree. Entergy, the power company, says Meta must pay a minimum bill for 20 years, and that homes will be better off by about $100 a year once the site takes full power. Opponents say residents could be left paying for the plants if Meta changes course. The one commissioner who voted no said there were too many unknowns. Some of the opponents have gone to court. On water, Meta said in 2025 that the site would use about 500 to 600 million gallons a year, or about 1.9 to 2.3 billion litres. That is up to about 6% of the groundwater the parish pumped in 2014. But it is registered to use far more: about 8.4 billion gallons, or about 81%. Meta gave those figures before it enlarged the plan, and Hum found no newer ones. On jobs, the state expects about 7,500 at the peak of building and about 1,000 once it runs.",
+      "world": "Data centres worldwide used about 1.5% of electricity in 2024 (IEA). The IEA calls their new demand a significant near-term driver of growth for gas-fired and coal-fired power.",
+      "you": false,
+      "why": "The size is the reason. By the count of a group that opposed them, the ten plants can make more than six times as much power as New Orleans needs at its peak. Meta’s promise of a minimum bill lasts 20 years, and who would pay after that is what people argue about.",
+      "dontknow": [
+        "What bills will really do. The $100 is Entergy’s own projection, for a time when the site is finished and takes full power.",
+        "What happens to the plants if Meta uses less power than planned, or leaves after 20 years.",
+        "How much water the larger site will use. Meta’s estimate is from 2025, before the plan grew, and Hum found no newer figure.",
+        "What the air will be like near the new plants once they run."
+      ],
+      "next": {
+        "deeper": "new-gas-plants",
+        "bigger": "bills",
+        "closer": "big-data-centre"
+      },
+      "share": "What does Meta’s giant data centre mean for people in Louisiana? Ten new gas plants. The power company says homes will save about $100 a year. Opponents say people could be left with the cost.",
+      "cites": [
+        "la_seven",
+        "la_risk",
+        "la_lewis",
+        "la_5300",
+        "la_100",
+        "la_when",
+        "la_20",
+        "la_burke",
+        "la_three",
+        "la_meta5",
+        "la_jobs",
+        "la_w_reg",
+        "la_w_use",
+        "la_w_aq",
+        "la_usgs",
+        "la_six",
+        "la_court",
+        "la_largest",
+        "gas_entergy_filing",
+        "gas_iea_driver",
+        "iea_15"
+      ],
+      "calcs": [
+        "la_ten",
+        "la_mw",
+        "la_l",
+        "la_l_lo",
+        "la_reg_l",
+        "la_share",
+        "la_reg_share"
+      ],
+      "chips": [],
+      "keys": "louisiana meta hyperion richland parish holly ridge rayville entergy gas plants pointe coupee baton rouge new orleans bills water aquifer jobs facebook"
     }
   ]
 }

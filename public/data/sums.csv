@@ -1,4 +1,11 @@
 id,sum,arithmetic,result,assumptions,used_in
+la_reg_share,8.4 billion gallons a year ÷ 365 days = 23 million a day. 23 ÷ 28.57 = about 81%,8.4*1000/365/28.57*100,80.6,,https://humearth.org/q/louisiana
+la_share,600 million gallons a year ÷ 365 days = 1.64 million a day. 1.64 ÷ 28.57 = about 6% of the groundwater the parish pumped in 2014,600/365/28.57*100,5.75,,https://humearth.org/q/louisiana
+la_reg_l,8.4 billion US gallons × 3.785 litres = about 32 billion litres a year,8.4*3785/1000,31.8,,https://humearth.org/q/louisiana
+la_l_lo,500 million US gallons × 3.785 litres = about 1.9 billion litres a year,500*3785/1000/1000,1.89,,https://humearth.org/q/louisiana
+la_l,600 million US gallons × 3.785 litres = about 2.3 billion litres a year at most,600*3785/1000/1000,2.27,,https://humearth.org/q/louisiana
+la_mw,"2,262 MW + about 5,300 MW = about 7,600 MW",2262+5300,7562,,https://humearth.org/q/louisiana
+la_ten,3 plants approved in 2025 + 7 in 2026 = 10,3+7,10,,https://humearth.org/q/new-gas-plants https://humearth.org/q/louisiana
 inw_grow,358 ÷ 150 = about 2.4 times as much by 2030,358/150,2.39,,https://humearth.org/q/india-water
 inw_gap,480 − 410 = 70 million litres a day short in Visakhapatnam,480-410,70,,https://humearth.org/q/india-water
 inw_blr_x,20 million ÷ 4 million litres a day = 5 times,20/(4000/1000),5,,https://humearth.org/q/india-water
