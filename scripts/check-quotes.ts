@@ -8,7 +8,7 @@ import type { AnswersSource } from '../src/answers/types';
 import { witness, type Look } from '../src/witness/log';
 import { sha256 } from '../src/witness/merkle';
 import { nearest } from './lib/nearest';
-import { NEWS_DAYS, newsMarkdown, overdue } from './lib/news';
+import { dueMarkdown, dueSoon, NEWS_DAYS, newsMarkdown, overdue } from './lib/news';
 import { loadWitness, saveWitness, stamp } from './lib/witness-files';
 import { appendFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { archiveAgeDays, ARCHIVE_MAX_DAYS, ARCHIVE_REFUSED, freshnessFile, collectQuotes, decide, HAND_DAYS, dropRunningHeaders, htmlText, isSavedCopy, issueBody, lacksArticle, looksBlocked, normalise, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
@@ -129,11 +129,11 @@ if (process.argv.includes('--write') || process.argv.includes('--witness')) {
   else { const w = await witness(before, lines, today, textNow); saveWitness(w); console.log(`witness: checkpoint ${w.checkpoints.length}, root ${w.checkpoints.at(-1)!.root.slice(0, 16)}…`); }
   for (const c of loadWitness().checkpoints) if (!(await stamp(c.n, c.id))) console.log(`witness: no time stamp yet for checkpoint ${c.n}`);
 }
-const old = overdue(files.answers as AnswersSource, today);
+const old = overdue(files.answers as AnswersSource, today), dates = dueMarkdown(dueSoon(files.answers as AnswersSource, today));
 if (old.length) console.log(`not checked for news in ${NEWS_DAYS} days: ${old.map((a) => a.slug).join(', ')}`);
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMarkdown(d, today) + newsMarkdown(old));
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMarkdown(d, today) + dates + newsMarkdown(old));
 if (withIssue) {
-  const body = issueBody(d, today).replace('\n\n<!-- freshness-state', `\n${newsMarkdown(old)}\n<!-- freshness-state`);
+  const body = issueBody(d, today).replace('\n\n<!-- freshness-state', `\n${dates}${newsMarkdown(old)}\n<!-- freshness-state`);
   const state = d.problems.length || old.length ? 'open' : 'closed';
   if (issue) await api(`/issues/${issue.number}`, { method: 'PATCH', body: JSON.stringify({ body, state }) });
   else {

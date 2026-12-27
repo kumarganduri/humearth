@@ -273,3 +273,15 @@ export function browserOf(ua: string, touchPoints = 0): Browser {
   if (/Firefox\//.test(ua)) return 'firefox';
   return /Safari\//.test(ua) && !/Chrom(?:e|ium)\/|Edg\//.test(ua) ? 'safari' : 'chrome';
 }
+
+/** Days from today, as people say it: "in 5 weeks", "tomorrow". */
+export function inWords(days: number): string {
+  const n = (x: number, unit: string) => `in ${x} ${unit}${x === 1 ? '' : 's'}`;
+  if (days < 0) return 'the day has come';
+  if (days === 0) return 'today';
+  if (days === 1) return 'tomorrow';
+  if (days < 14) return n(days, 'day');
+  if (days < 60) return n(Math.round(days / 7), 'week');
+  if (days < 730) return n(Math.round(days / 30.44), 'month');
+  return `in about ${Math.round(days / 365.25)} years`;
+}

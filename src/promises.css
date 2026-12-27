@@ -1,0 +1,19 @@
+/* /promises: the docket. One card a promise. */
+.pr-count { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.pr-count b { font-size: 1.6rem; color: var(--color-data-centres); }
+.pr-url { overflow-wrap: anywhere; color: var(--color-text); }
+.pr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.pr { padding: 18px 20px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); display: grid; gap: 10px; scroll-margin-top: 16px; }
+.pr:target { border-color: var(--color-data-centres); }
+.pr > * { margin: 0; min-width: 0; }
+.promises .pr h3 { font: 700 1.05rem/1.4 var(--body); }
+.pr-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: .9rem; color: var(--color-text-muted); }
+.pr-st { font-weight: 700; color: var(--color-text); }
+.pr-dates { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.pr-dates dt { font-size: .875rem; color: var(--color-text-muted); }
+.pr-dates dd { margin: 0; }
+.pr-more > div { display: grid; gap: 12px; padding-top: 12px; }
+.pr-more blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--color-rule); }
+.pr-more blockquote p { margin: 0 0 4px; }
+.pr-more blockquote footer { font-size: .9rem; color: var(--color-text-muted); }
+.promises .pr-year { font: 400 1.5rem/1.2 var(--num); margin: 28px 0 12px; }

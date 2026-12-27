@@ -3,6 +3,7 @@
 import { amountText, lines, POWER_NOTE, readAmount, isPower, toWh, UNITS } from '../answers/convert';
 import { find } from '../answers/find';
 import { findPlaces } from '../answers/places';
+import { KINDS, OUTCOMES } from '../answers/promises';
 import { READ_MAX } from '../answers/pure';
 import { read } from '../answers/read';
 import { HOME, type MachineAnswer, type MachineData } from './data';
@@ -102,6 +103,18 @@ export const TOOLS: Tool[] = [
       if (!list.length) return { text: `Hum lists no missing number for “${w}”. All of them: ${HOME}/missing`, data: { numbers: [] } };
       const numbers = list.map((m) => ({ ...m, status: STATUS[m.status], url: `${HOME}/missing#${m.id}` }));
       return { text: numbers.map((m) => `${m.where}: ${m.what} (${m.status}${m.date ? `, ${m.date}` : ''})\n${m.figure ? `${m.figure}. ` : ''}${m.happened ? `${m.happened} ` : ''}${m.known} Office: ${m.holder}.\n${m.url}`).join('\n\n'), data: { numbers } };
+    },
+  },
+  {
+    name: 'promises', title: 'Promises, with dates',
+    description: 'What companies, power companies and governments said would happen about data centres and AI energy, by which date, and what happened when the day came. Use it when a person asks whether a goal was met or when something is due. Hum chose these entries, so never work out a share of promises kept.',
+    inputSchema: object({ about: text('Only promises that mention this: a company, a place or a year (optional)') }),
+    run: (args, d) => {
+      const words = str(args.about, 100).toLowerCase().split(/\s+/).filter(Boolean), today = new Date().toISOString().slice(0, 10);
+      const list = d.promises.filter((p) => { const t = `${p.who} ${p.what} ${p.due} ${p.dueWords} ${p.outcome ?? ''}`.toLowerCase(); return words.every((w) => t.includes(w)); });
+      if (!list.length) return { text: `Hum’s docket has nothing on “${words.join(' ')}”. All of it: ${HOME}/promises`, data: { promises: [] } };
+      const promises = list.slice(0, 20).map((p) => ({ ...p, status: p.status === 'open' && p.due < today ? 'the day has come, not settled by Hum yet' : OUTCOMES[p.status][1], kind: KINDS[p.kind], url: `${HOME}/promises#${p.id}` }));
+      return { text: `${promises.map((p) => `${p.who}: ${p.what}\n${p.kind}. By: ${p.dueWords}. ${p.status}.${p.outcome ? ` ${p.outcome}` : ''}\n${p.sources.map((s) => `“${s.quote}” ${s.publisher}, ${s.url}`).join('\n')}\n${p.url}`).join('\n\n')}${list.length > 20 ? `\n\n${list.length - 20} more: ${HOME}/promises` : ''}`, data: { promises, total: list.length } };
     },
   },
   {

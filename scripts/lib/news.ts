@@ -14,3 +14,10 @@ export const overdue = (src: Pick<AnswersSource, 'answers'>, today: string, days
 
 export const newsMarkdown = (list: ReturnType<typeof overdue>): string =>
   list.length ? `\n### Not checked for news in ${NEWS_DAYS} days (${list.length})\nSearch for what has happened since, update the answer if it changed, and set its \`news\` date in \`answers.source.json\`.\n\n${list.map((a) => `- \`${a.slug}\`: ${a.q} (${a.days} days)`).join('\n')}\n` : '';
+
+/** Promises on the docket whose day has come and that nobody has settled, and the ones due in the next two weeks. */
+export const SOON_DAYS = 14;
+export const dueSoon = (src: Pick<AnswersSource, 'promises'>, today: string) =>
+  (src.promises ?? []).filter((p) => p.status === 'open').map((p) => ({ id: p.id, who: p.who, what: p.what, due: p.due, watch: p.watch, days: daysBetween(today, p.due) })).filter((p) => p.days <= SOON_DAYS).sort((a, b) => a.due.localeCompare(b.due) || a.id.localeCompare(b.id));
+export const dueMarkdown = (list: ReturnType<typeof dueSoon>): string =>
+  list.length ? `\n### Promises whose day has come, or is near (${list.length})\nFind out what happened, then set \`status\`, \`outcome\`, \`outcomeDate\` and a quote in \`answers.source.json\`.\n\n${list.map((p) => `- ${p.due}${p.days < 0 ? ' (passed)' : ''} \`${p.id}\`: ${p.who}. ${p.what}${p.watch ? ` Look for: ${p.watch}` : ''}`).join('\n')}\n` : '';

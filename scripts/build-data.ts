@@ -34,6 +34,7 @@ import { audit } from '../src/witness/log';
 import { witnessBody, witnessFile, WITNESS_PATH } from '../src/witness/page';
 import { normalise } from '../src/witness/words';
 import { loadWitness, stampedAt } from './lib/witness-files';
+import { calendarIcs, promisesBody, PROMISES_PATH } from '../src/answers/promises';
 import { machineData } from '../src/mouth/data';
 import { llmsTxt } from '../src/mouth/page';
 import { mkdirSync, rmSync } from 'node:fs';
@@ -184,6 +185,13 @@ try {
     title: 'What the sources said, and when: a record that can’t be quietly changed · Hum', description: 'Every week Hum checks whether its sources still say what it quotes, and writes the result in a record that can only grow. Check it in your own browser.',
     path: WITNESS_PATH, ...pageCard('witness', src), body: witnessBody(wfile, record.events, words, firstTry), script: '/src/witness.ts',
   }));
+  // The docket is built with today's date: a day that has come moves to the top by itself, because the site is built every day.
+  const now = new Date().toISOString().slice(0, 10);
+  writeFileSync('promises.html', pageShell({
+    title: 'Promises, with dates: data centres and AI · Hum', description: 'Companies and governments say what will happen, and by when. Hum writes down the words and the date, then what happened when the day came.',
+    path: PROMISES_PATH, ...pageCard('promises', src), body: promisesBody(src, now), script: '/src/promises.ts',
+  }));
+  writeFileSync('public/promises.ics', calendarIcs(src, now));
   // Open data: the page, and the answers and every quote as spreadsheet files.
   const allQuotes = quoteRows(sourceFiles, null);
   // For AI assistants: one file the server at /mcp reads, one file an answer, and llms.txt.

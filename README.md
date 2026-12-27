@@ -10,6 +10,9 @@ Start with one of these:
 - **[Read a story with Hum](https://humearth.org/read).** Paste a news story. Hum puts notes beside it: claims it has checked, sizes in everyday terms, slips like "megawatts per hour". It matches patterns, it isn't a language model, and the text never leaves your browser.
 - **[Do something with it](https://humearth.org/letter).** Write to your council, your electricity company or an AI company with a polite, sourced letter. Or see [what would change your own year of AI most](https://humearth.org/your-ai-year), and [how to use AI with less energy](https://humearth.org/lighter).
 - **[Ask for a missing number](https://humearth.org/missing).** Figures nobody publishes, who to ask for them, and a request ready to send. When somebody asks and a number comes out, it goes up with its source.
+- **[See who promised what, by when](https://humearth.org/promises).** What companies and governments said would happen, the date they gave, and what happened when it came. The dates go into your calendar.
+- **[Try to cheat the record](https://humearth.org/witness).** Every week Hum looks whether its sources still say what it quotes, and writes the result in a record that can't be quietly changed, not even by Hum. Your own browser checks it.
+- **[Plug Hum into your AI](https://humearth.org/for-ai).** Claude, ChatGPT and other assistants can look things up in Hum (`https://humearth.org/mcp`, no sign-up), so they can answer with a source.
 - **[Find your place](https://humearth.org/place).** More than thirty countries, states and cities, each with what Hum knows about data centres there, and what nobody has published.
 - **[Look something up](https://humearth.org).** Does ChatGPT use a bottle of water per email? Will data centres cause blackouts? Each answer has a verdict in plain words, the quotes behind it, the sums, and what nobody knows yet.
 

@@ -159,6 +159,42 @@ function validateAnswer(a: Answer, src: AnswersSource, slugs: Set<string>, rungs
 }
 
 /** /missing: each card names an office and a source, says what came back with a date, and shows no number without a quote. */
+const PROMISE_KINDS = ['promise', 'goal', 'rule', 'order', 'forecast'], PROMISE_STATUS = ['open', 'kept', 'late', 'missed', 'changed', 'dropped', 'no-word'];
+const realDay = (d: string) => DATE.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+/** The docket: no date, no quote or no evidence for an outcome, no build. */
+export function validatePromises(src: AnswersSource, slugs: Set<string>): string[] {
+  const list = src.promises as unknown;
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) return ['promises: a list'];
+  const errs: string[] = [], ids = new Set<string>();
+  list.forEach((x, i) => {
+    const key = `promises[${isObj(x) && str(x.id) ? x.id : i}]`;
+    if (!isObj(x)) return errs.push(`${key}: must be an object`);
+    if (!str(x.id) || !SLUG.test(x.id)) errs.push(`${key}.id: lower-case words joined by hyphens`);
+    else if (ids.has(x.id)) errs.push(`${key}.id: used twice`);
+    else ids.add(x.id);
+    for (const f of ['who', 'what', 'dueWords'] as const) if (!str(x[f])) errs.push(`${key}.${f}: required`);
+    if (!PROMISE_KINDS.includes(x.kind as string)) errs.push(`${key}.kind: one of ${PROMISE_KINDS.join(', ')}`);
+    if (!PROMISE_STATUS.includes(x.status as string)) errs.push(`${key}.status: one of ${PROMISE_STATUS.join(', ')}`);
+    if (!str(x.slug) || !slugs.has(x.slug)) errs.push(`${key}.slug: unknown answer "${x.slug}"`);
+    if (!str(x.due) || !DATE.test(x.due) || Number.isNaN(Date.parse(x.due)) || !realDay(x.due)) errs.push(`${key}.due: a real day, YYYY-MM-DD`);
+    if (!str(x.said) || !/^\d{4}(-\d{2}){0,2}$/.test(x.said)) errs.push(`${key}.said: when, YYYY-MM-DD, YYYY-MM or YYYY`);
+    else if (str(x.due) && x.said.slice(0, 10) > x.due) errs.push(`${key}.said: after the day it is due`);
+    const cites = Array.isArray(x.cites) ? (x.cites as string[]) : [];
+    if (!cites.length) errs.push(`${key}.cites: at least one source`);
+    for (const k of cites) if (!src.sources?.[k]) errs.push(`${key}.cites: unknown source "${k}"`);
+    if (x.status === 'open') { for (const f of ['outcome', 'outcomeDate'] as const) if (x[f] !== undefined) errs.push(`${key}.${f}: only when the day has come`); }
+    else {
+      if (!str(x.outcome)) errs.push(`${key}.outcome: what happened`);
+      if (x.status !== 'no-word' && (!str(x.outcomeDate) || !/^\d{4}-\d{2}(-\d{2})?$/.test(x.outcomeDate))) errs.push(`${key}.outcomeDate: when it was known, YYYY-MM-DD or YYYY-MM`);
+      if (x.status !== 'no-word' && cites.length < 2) errs.push(`${key}.cites: the promise and what happened each need a quote`);
+    }
+    const day = (d: unknown) => (str(d) ? numbersIn(d.replaceAll('-', ' ')) : []);
+    const pool = [1, ...day(x.due), ...day(x.said), ...day(x.outcomeDate), ...cites.flatMap((k) => { const s = src.sources?.[k]; return s ? [...numbersIn(s.quote), ...numbersIn(s.publisher)] : []; })];
+    for (const f of ['what', 'dueWords', 'outcome'] as const) for (const n of str(x[f]) ? numbersIn(x[f] as string) : []) if (!pool.some((p) => close(p, n, 1e-9))) errs.push(`${key}.${f}: ${n} is not in any of its quotes`);
+  });
+  return errs;
+}
 export function validateMissing(src: AnswersSource, slugs: Set<string>): string[] {
   const m = src.missing as unknown;
   if (m === undefined) return [];
@@ -232,6 +268,7 @@ export function validateAnswersSource(input: unknown): string[] {
     if ((c.slug === undefined) === (c.page === undefined)) errs.push(`${key}: name the answer (slug) or the page (page, pageName), not both`);
   });
   errs.push(...validateMissing(src, slugs));
+  errs.push(...validatePromises(src, slugs));
   if (src.glossary !== undefined && !Array.isArray(src.glossary)) errs.push('glossary: must be a list');
   const termIds = new Set<string>();
   (Array.isArray(src.glossary) ? src.glossary : []).forEach((g, i) => {

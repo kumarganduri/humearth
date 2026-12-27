@@ -859,6 +859,54 @@
     }
   ],
   "sources": {
+    "rc_ghg_2028": {
+      "publisher": "GHG Protocol, which writes the rules most companies use to count emissions: update on its electricity rules, 6 October 2026",
+      "quote": "as a part of the joint GHG Protocol-ISO Corporate Standard, slated for publication in Q4 2028",
+      "url": "https://ghgprotocol.org/sites/default/files/2026-10/S2-Market-Based-Method-Update-20261006.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "rc_ghg_keep": {
+      "publisher": "GHG Protocol, which writes the rules most companies use to count emissions: update on its electricity rules, 6 October 2026",
+      "quote": "This approach would maintain existing scope 2 requirements from the 2015 Scope 2 Guidance",
+      "url": "https://ghgprotocol.org/sites/default/files/2026-10/S2-Market-Based-Method-Update-20261006.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "rc_ghg_two": {
+      "publisher": "GHG Protocol, which writes the rules most companies use to count emissions: update on its electricity rules, 6 October 2026",
+      "quote": "ISB members indicated majority support for the idea of developing two",
+      "url": "https://ghgprotocol.org/sites/default/files/2026-10/S2-Market-Based-Method-Update-20261006.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "rc_ghg_propose": {
+      "publisher": "GHG Protocol, which writes the rules most companies use to count emissions: update on its electricity rules, 6 October 2026",
+      "quote": "The decision to propose new hourly matching and deliverability accounting and reporting requirements for the scope 2 market-based method was rooted in the growing need for more accurate emissions accounting.",
+      "url": "https://ghgprotocol.org/sites/default/files/2026-10/S2-Market-Based-Method-Update-20261006.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ae_khazna_comm": {
+      "publisher": "The National (UAE newspaper), 8 December 2026, on a statement by Khazna Data Centres, the campus’s developer",
+      "quote": "The project is now entering its commissioning phase",
+      "url": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "ae_khazna_done": {
+      "publisher": "The National (UAE newspaper), 8 December 2026, on a statement by Khazna Data Centres, the campus’s developer",
+      "quote": "construction completed on the two buildings delivering the first 200 megawatts of compute capacity, developer Khazna Data Centres has said",
+      "url": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
     "in_cea_26": {
       "publisher": "Construction World, 21 October 2026, reporting the head of India’s Central Electricity Authority",
       "quote": "India’s data-centre capacity could increase to 24–26 GW from less than 2 GW currently",
@@ -12080,6 +12128,7 @@
     {
       "slug": "data-centre-noise",
       "added": "2026-10-25",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "Why do people near data centres hear a constant hum, and how loud can it be?",
@@ -12458,6 +12507,7 @@
     {
       "slug": "renewable-claims",
       "added": "2026-10-25",
+      "news": "2026-12-27",
       "type": "claim",
       "cat": "Company claims",
       "q": "Does big tech really run on 100% renewable energy?",
@@ -12471,7 +12521,7 @@
       "result": "On paper over a year, yes. Hour by hour, no",
       "plain": "Partly. On paper, over a year, big tech buys as much clean power as it uses. Hour by hour, Google’s data centres and offices ran on about 65% carbon-free power.",
       "reveal": "Google matched 100% of its 2025 electricity use with renewable purchases over the year, but hour by hour its data centres and offices ran on about 65% carbon-free energy, by its own figures.",
-      "answer": "Partly. The 100% is a yearly sum. A company that says this buys, over a year, as much clean power, or certificates for it, as the electricity it uses. Google says it did this for all of its 2025 electricity. But clean power isn’t available at every hour in every place. Google itself says companies with a 100% yearly match still use fossil power at those times. Counted hour by hour on each local grid, about 65% of the power for its data centres and offices was carbon-free. The CO₂ shows the gap too. Counted on the grids it really drew from, Google’s electricity made about 5.4 times as much CO₂ as the figure it reports after its purchases.",
+      "answer": "Partly. The 100% is a yearly sum. A company that says this buys, over a year, as much clean power, or certificates for it, as the electricity it uses. Google says it did this for all of its 2025 electricity. But clean power isn’t available at every hour in every place. Google itself says companies with a 100% yearly match still use fossil power at those times. Counted hour by hour on each local grid, about 65% of the power for its data centres and offices was carbon-free. The CO₂ shows the gap too. Counted on the grids it really drew from, Google’s electricity made about 5.4 times as much CO₂ as the figure it reports after its purchases. The rule behind these claims, from 2015, is being rewritten. The GHG Protocol, which writes it, proposed counting clean power only when it is matched hour by hour on a grid the company really uses. Not everyone agreed, so it is now working on two methods, one of them the old yearly one. The new standard is planned for the end of 2028.",
       "world": "Worldwide, the grids data centres draw from supply about 30% of their electricity from coal and 26% from gas, with about 27% from renewables, by the IEA’s estimate. A peer-reviewed Princeton study of the western US grid found that matching a year’s use has minimal impact on long-run emissions, while matching it hour by hour can cut them significantly.",
       "you": false,
       "why": "The purchases are real, and the yearly sum adds up. But it isn’t the electricity the data centres draw from the grid each hour. Another study estimates that if certificate use keeps its trend, 42% of companies’ promised cuts in electricity emissions won’t be real-world cuts.",
@@ -12506,6 +12556,10 @@
         ]
       },
       "cites": [
+        "rc_ghg_propose",
+        "rc_ghg_two",
+        "rc_ghg_keep",
+        "rc_ghg_2028",
         "rc_google_annual",
         "rc_google_hourly",
         "rc_google_gap",
@@ -13238,6 +13292,7 @@
     {
       "slug": "jobs",
       "added": "2026-11-08",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How many permanent jobs does a data centre create?",
@@ -14727,6 +14782,7 @@
     {
       "slug": "uae",
       "added": "2026-11-15",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much electricity do data centres use in the UAE and the Gulf?",
@@ -14743,7 +14799,7 @@
       "result": "About 3 TWh in the UAE in 2025, around 2% of its electricity (one firm’s estimate)",
       "plain": "About 2% of the UAE’s electricity in 2025, by one research firm’s estimate. There is no official figure, and planned AI campuses could use several times that.",
       "reveal": "That’s by Wood Mackenzie, a research firm. It expects over 6 TWh by 2030. Hum could not find an official UAE figure, and the estimates for the region don’t agree.",
-      "answer": "About 3 TWh in 2025, by Wood Mackenzie, a research firm. That was approximately 2% of the UAE’s 173 TWh of electricity demand. It expects over 6 TWh by 2030, at least 2 times as much. Hum could not find a figure from the UAE government or its power companies. In Saudi Arabia, the research centre KAPSARC puts data centres at around 2.8 TWh in 2024, or 0.85% of the country’s electricity. It says that could reach between 10.2 and 42.2 TWh by 2030. The estimates don’t agree. The International Energy Agency (IEA) puts the whole Middle East at 1.7 TWh in 2025, less than the estimate for either country alone. What is planned is far bigger than what exists. The IEA counts 0.4 GW of data-centre capacity in the Middle East in 2025, and a pipeline of projects of almost 10 GW. In Abu Dhabi, G42 and OpenAI have announced Stargate UAE, a 1 GW cluster inside a campus planned for 5 GW. The first 200 MW is expected in 2026. These are announcements, not measurements. Capacity (MW or GW) is the most power a site can draw at once, not the energy it uses in a year (TWh). Hum’s rough ceiling: 1 GW running flat out all year would use 8.76 TWh, about 2.9 times what all the UAE’s data centres used in 2025. The full 5 GW would use 43.8 TWh, about 25% of the UAE’s electricity demand in 2025. Real use would be lower. G42 says the campus will be powered by nuclear, solar and natural gas. Abu Dhabi is also building a 1 GW gas power plant that will supply data centres. Today 68% of the UAE’s electricity comes from fossil fuels and 32% from low-carbon sources, by Ember, an energy research group.",
+      "answer": "About 3 TWh in 2025, by Wood Mackenzie, a research firm. That was approximately 2% of the UAE’s 173 TWh of electricity demand. It expects over 6 TWh by 2030, at least 2 times as much. Hum could not find a figure from the UAE government or its power companies. In Saudi Arabia, the research centre KAPSARC puts data centres at around 2.8 TWh in 2024, or 0.85% of the country’s electricity. It says that could reach between 10.2 and 42.2 TWh by 2030. The estimates don’t agree. The International Energy Agency (IEA) puts the whole Middle East at 1.7 TWh in 2025, less than the estimate for either country alone. What is planned is far bigger than what exists. The IEA counts 0.4 GW of data-centre capacity in the Middle East in 2025, and a pipeline of projects of almost 10 GW. In Abu Dhabi, G42 and OpenAI have announced Stargate UAE, a 1 GW cluster inside a campus planned for 5 GW. The first 200 MW was expected to go live in 2026. On 8 December its developer said the two buildings were finished and being tested. Hum has found no word since that they are running. These are announcements, not measurements. Capacity (MW or GW) is the most power a site can draw at once, not the energy it uses in a year (TWh). Hum’s rough ceiling: 1 GW running flat out all year would use 8.76 TWh, about 2.9 times what all the UAE’s data centres used in 2025. The full 5 GW would use 43.8 TWh, about 25% of the UAE’s electricity demand in 2025. Real use would be lower. G42 says the campus will be powered by nuclear, solar and natural gas. Abu Dhabi is also building a 1 GW gas power plant that will supply data centres. Today 68% of the UAE’s electricity comes from fossil fuels and 32% from low-carbon sources, by Ember, an energy research group.",
       "world": "Data centres worldwide used about 485 TWh of electricity in 2025 (IEA). The UAE’s 3 TWh is roughly 0.62% of that. The two figures come from different sources.",
       "you": false,
       "why": "The UAE and Saudi Arabia want to become hubs for AI, and they have the money and the energy to try. US companies such as OpenAI and Oracle are building there with local partners such as G42.",
@@ -14790,6 +14846,8 @@
       },
       "share": "The UAE’s data centres used about 3 TWh of electricity in 2025, around 2% of the country’s demand (Wood Mackenzie estimate). Planned AI campuses could use several times that.",
       "cites": [
+        "ae_khazna_done",
+        "ae_khazna_comm",
         "ae_wm_2025",
         "ae_wm_2030",
         "ae_iea_twh",

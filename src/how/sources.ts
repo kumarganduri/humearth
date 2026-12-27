@@ -7,6 +7,7 @@
 //
 // A quote added since the last check shows as "added since the check", never as found.
 
+import { promiseCites, PROMISES_PATH } from '../answers/promises';
 import { ARCHIVE_REFUSED, collectQuotes, DOWN_WEEKS, HAND_DAYS, handDue, refusesScript, type FreshnessFile, type Status } from '../../scripts/lib/freshness';
 import { LIGHTER_CITES, LIGHTER_PATH } from '../answers/lighter';
 import { MISSING_PATH, missingCites } from '../answers/missing';
@@ -42,6 +43,7 @@ export function describe(where: string, files: Record<string, unknown>): { title
     const used: Used[] = a.answers.filter((x) => x.cites.includes(id)).map((x) => ({ href: `/q/${x.slug}`, label: x.q }));
     if (a.ladder.some((r) => r.source === id)) used.push({ href: '/#zoom', label: 'The size ladder on the front page' });
     if (missingCites(a).has(id)) used.push({ href: MISSING_PATH, label: 'The missing numbers' });
+    if (promiseCites(a).has(id)) used.push({ href: PROMISES_PATH, label: 'Promises, with dates' });
     if (LIGHTER_CITES.has(id)) used.push({ href: LIGHTER_PATH, label: 'Use AI with less energy' });
     // A home's second source (the conversion table behind its sum) is named after the first: home_ca, home_ca_2.
     if ((a.homes ?? []).some((h) => h.source === id || id.startsWith(`${h.source}_`))) used.push({ href: '/your-ai-year', label: 'Homes by country (front page, answers and Your year of AI)' });

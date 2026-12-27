@@ -182,6 +182,7 @@ export interface AnswersSource {
   /** Words and units in plain words, shown on /glossary and found by search. */
   glossary?: GlossaryTerm[];
   /** Figures nobody publishes, and what happened when somebody asked: /missing. */
+  promises?: PromiseEntry[];
   missing?: { laws: Record<string, MissingLaw>; numbers: MissingNumber[] };
 }
 
@@ -214,6 +215,27 @@ export interface MissingAsk {
 }
 
 /** One missing number. Every figure a reader sees in it is in a cited quote or sum (the letters carry only years and units). */
+export type PromiseKind = 'promise' | 'goal' | 'rule' | 'order' | 'forecast';
+export type PromiseStatus = 'open' | 'kept' | 'late' | 'missed' | 'changed' | 'dropped' | 'no-word';
+/** One line of the docket (/promises): what somebody said would happen, by when, and what happened. */
+export interface PromiseEntry {
+  id: string;
+  who: string;
+  what: string;
+  kind: PromiseKind;
+  /** When they said it: YYYY-MM-DD, YYYY-MM or YYYY. */
+  said: string;
+  /** The day it is due; the last day when only a month, quarter or year was given. `dueWords` is how they put it. */
+  due: string;
+  dueWords: string;
+  status: PromiseStatus;
+  outcome?: string;
+  outcomeDate?: string;
+  slug: string;
+  cites: string[];
+  /** What to look for on the day, and where. */
+  watch?: string;
+}
 export interface MissingNumber {
   id: string;
   where: string;

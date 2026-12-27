@@ -2,7 +2,7 @@
 // written by build-data). The server (functions/mcp.ts) reads it from the site itself, so it can never say something the site doesn't.
 import { PLACES } from '../answers/places';
 import { readData, type ReadData } from '../answers/read';
-import type { AnswersSource, MissingNumber, Stamp } from '../answers/types';
+import type { AnswersSource, MissingNumber, PromiseEntry, Stamp } from '../answers/types';
 
 export const HOME = 'https://humearth.org';
 export interface MachineSource { publisher: string; quote: string; url: string; checked: string; kind: string }
@@ -17,18 +17,21 @@ export interface MachineData {
   built: string; answers: MachineAnswer[]; read: ReadData;
   places: { slug: string; name: string; names: string[]; near: string[]; answers: string[] }[];
   missing: Pick<MissingNumber, 'id' | 'where' | 'what' | 'holder' | 'status' | 'known' | 'figure' | 'happened' | 'date'>[];
+  promises: (Omit<PromiseEntry, 'cites' | 'slug'> & { sources: MachineSource[] })[];
 }
 
 export function machineData(src: AnswersSource, built: string): MachineData {
+  const cite = (k: string): MachineSource => { const s = src.sources[k]!; return { publisher: s.publisher, quote: s.quote, url: s.url, checked: s.retrieved, kind: s.kind }; };
   return {
     built, read: readData(src),
     answers: src.answers.map((a) => ({
       slug: a.slug, url: `${HOME}/q/${a.slug}`, q: a.q, topic: a.cat, keys: a.keys, ...(a.stamp ? { claim: a.heard, verdict: a.stamp } : {}),
       plain: a.plain, answer: a.answer, compared: a.world, ...(a.why ? { why: a.why } : {}), unknown: a.dontknow, sums: a.calcs.map((k) => src.calcs[k]!.text),
-      sources: a.cites.map((k) => { const s = src.sources[k]!; return { publisher: s.publisher, quote: s.quote, url: s.url, checked: s.retrieved, kind: s.kind }; }),
+      sources: a.cites.map(cite),
       added: a.added, ...(a.news ? { news: a.news } : {}),
     })),
     places: PLACES.map((p) => ({ slug: p.slug, name: p.name, names: p.names, near: p.near ?? [], answers: [...new Set([p.main, ...(p.also ?? []), ...p.rows.map((r) => r[1])])] })),
+    promises: (src.promises ?? []).map(({ cites, slug: _, ...p }) => ({ ...p, sources: cites.map(cite) })),
     missing: (src.missing?.numbers ?? []).map(({ id, where, what, holder, status, known, figure, happened, date }) => ({ id, where, what, holder, status, known, ...(figure ? { figure } : {}), ...(happened ? { happened } : {}), ...(date ? { date } : {}) })),
   };
 }

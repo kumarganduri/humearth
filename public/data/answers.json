@@ -1,5 +1,5 @@
 {
-  "contentHash": "7a22397eae766135",
+  "contentHash": "952d05b4e0dd523e",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -383,6 +383,12 @@
       "keys": "convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt"
     },
     {
+      "href": "/promises",
+      "q": "Promises, with dates",
+      "sub": "What companies and governments said would happen, by when, and what did",
+      "keys": "promises pledges goals targets deadline deadlines due calendar kept broken missed net zero water positive commitments 2027 2028 2030"
+    },
+    {
       "href": "/witness",
       "q": "What the sources said, and when",
       "sub": "A record that can’t be quietly changed. Try to cheat it",
@@ -654,6 +660,8 @@
     }
   ],
   "companies": [
+    "ae_khazna_comm",
+    "ae_khazna_done",
     "se_ms_air",
     "se_skelleftea_price",
     "se_skelleftea_noise",
