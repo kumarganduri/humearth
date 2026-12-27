@@ -47,16 +47,17 @@ export function handle({ body, header }: Incoming, d: MachineData): Reply {
   const params = (m.params ?? {}) as Record<string, unknown>, meta = isObj(params._meta) ? params._meta : {};
   const said = meta[`${P}protocolVersion`], sent = header('mcp-protocol-version');
 
+  if (said === undefined && sent !== null && !ALL.includes(sent)) return fail(400, id, CODE.version, 'Unsupported protocol version', { supported: MODERN, requested: sent });
   if (said !== undefined || (sent !== null && !(LEGACY as readonly string[]).includes(sent))) {
     // The current protocol: the version is on every request, and what the headers say must be what the body says.
     if (typeof said !== 'string') return fail(400, id, CODE.params, `_meta["${P}protocolVersion"] is required`);
     if (sent !== said) return fail(400, id, CODE.header, `Header mismatch: MCP-Protocol-Version is ${sent === null ? 'missing' : `'${sent}'`}, the body says '${said}'`);
-    if (!(MODERN as readonly string[]).includes(said)) return fail(400, id, CODE.version, 'Unsupported protocol version', { supported: ALL, requested: said });
+    if (!(MODERN as readonly string[]).includes(said)) return fail(400, id, CODE.version, 'Unsupported protocol version', { supported: MODERN, requested: said });
     if (!isObj(meta[`${P}clientCapabilities`])) return fail(400, id, CODE.params, `_meta["${P}clientCapabilities"] is required`);
     if (header('mcp-method') !== method) return fail(400, id, CODE.header, `Header mismatch: Mcp-Method must be '${method}'`);
     if (method === 'tools/call' && headerValue(header('mcp-name')) !== params.name) return fail(400, id, CODE.header, 'Header mismatch: Mcp-Name must be the name in the body');
     const done = (result: Record<string, unknown>): Reply => ({ status: 200, body: { jsonrpc: '2.0', id, result: { resultType: 'complete', ...result, _meta: { [`${P}serverInfo`]: INFO } } } });
-    if (method === 'server/discover') return done({ supportedVersions: ALL, capabilities: { tools: {} }, instructions: INSTRUCTIONS, ttlMs: DAY, cacheScope: 'public' });
+    if (method === 'server/discover') return done({ supportedVersions: MODERN, capabilities: { tools: {} }, instructions: INSTRUCTIONS, ttlMs: DAY, cacheScope: 'public' });
     if (method === 'tools/list') return done({ ...listTools(), ttlMs: DAY, cacheScope: 'public' });
     if (method === 'tools/call') return call(id, params, d, done);
     return fail(404, id, CODE.method, `Method not found: ${method}`);
@@ -79,6 +80,10 @@ function call(id: string | number, params: Record<string, unknown>, d: MachineDa
   const tool = TOOLS.find((t) => t.name === params.name);
   if (!tool) return fail(400, id, CODE.params, `Unknown tool: ${String(params.name).slice(0, 80)}. Hum has ${TOOLS.map((t) => t.name).join(', ')}.`);
   if (params.arguments !== undefined && !isObj(params.arguments)) return fail(400, id, CODE.params, 'arguments must be an object');
-  const r = tool.run((params.arguments ?? {}) as Record<string, unknown>, d);
+  // A wrong name for an argument is said out loud. Ignored, "place": "Ireland" would come back as every place there is.
+  const args = (params.arguments ?? {}) as Record<string, unknown>, schema = tool.inputSchema as { properties: Record<string, { type: string }>; required?: string[] };
+  const wrong = [...Object.keys(args).filter((k) => !Object.hasOwn(schema.properties, k)).map((k) => `no argument "${k.slice(0, 40)}"`), ...(schema.required ?? []).filter((k) => args[k] === undefined).map((k) => `"${k}" is missing`), ...Object.keys(args).filter((k) => Object.hasOwn(schema.properties, k) && args[k] !== undefined && typeof args[k] !== schema.properties[k]!.type).map((k) => `"${k}" must be a ${schema.properties[k]!.type}`)];
+  const said = `${tool.name}: ${wrong.join('; ')}. It takes ${Object.keys(schema.properties).join(', ')}.`;
+  const r = wrong.length ? { text: said, data: { error: said }, isError: true } : tool.run(args, d);
   return done({ content: [{ type: 'text', text: r.text }], structuredContent: r.data, isError: !!r.isError });
 }

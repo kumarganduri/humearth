@@ -1,9 +1,11 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { audit, EMPTY, lineText, witness, type Look, type Status } from './log';
+import { audit, covered, EMPTY, lineText, witness, type Look, type Status } from './log';
+import { exact, normalise } from './words';
 import { inTree, merkleProof, merkleRoot, sha256 } from './merkle';
 
-const line = (i: number, seen: Status = 'found'): Look => ({ where: `answers:sources.k${i}`, url: `https://a.example/${i}`, q: String(i).padStart(64, '0'), seen });
+const words = (i: number) => `The site used ${i} MW in July`, print = (t: string) => createHash('sha256').update(t).digest('hex');
+const line = (i: number, seen: Status = 'found'): Look => ({ where: `answers:sources.k${i}`, url: `https://a.example/${i}`, q: print(words(i)), words: words(i), seen });
 
 describe('the tree', () => {
   it('matches the published RFC 6962 test vectors', async () => {
@@ -32,7 +34,7 @@ describe('the log', () => {
     let w = await witness(EMPTY, [line(1), line(2), line(3)], '2026-12-28');
     expect(w.events).toEqual([]);
     w = await witness(w, [line(1), line(2, 'changed'), line(3, 'down')], '2027-01-04', () => 'the new words');
-    expect(w.events).toMatchObject([{ kind: 'changed', now: 'the new words', where: 'answers:sources.k2' }]);
+    expect(w.events).toMatchObject([{ kind: 'changed', was: 'The site used 2 MW in July', now: 'the new words', where: 'answers:sources.k2' }]);
     w = await witness(w, [line(1, 'missing'), line(2, 'changed'), line(3)], '2027-01-11');
     w = await witness(w, [line(1), line(2, 'down'), line(4)], '2027-01-18');
     expect(w.events.slice(1).map((e) => [e.kind, e.where.at(-1)])).toEqual([['gone', '1'], ['back', '1'], ['first', '4'], ['dropped', '3']]);
@@ -56,6 +58,8 @@ describe('the log', () => {
     expect(await forge((x) => { x.events.pop(); })).not.toEqual([]);
     expect(await forge((x) => { x.events[0]!.now = 'kinder words'; })).not.toEqual([]);
     expect(await forge((x) => { x.events.push({ ...x.events[0]!, n: 9 }); })).not.toEqual([]);
+    expect(await forge((x) => { x.events[0]!.was = 'other old words'; })).not.toEqual([]);
+    expect(await forge((x) => { x.lines[0]!.words = 'The site used 9 MW in July'; })).not.toEqual([]);
     expect(await forge(() => {})).toEqual([]);
   });
   it('only grows: no second check on a day, no check in the past, no empty check', async () => {
@@ -71,5 +75,28 @@ describe('the log', () => {
     // Moving a quote inside Hum's own files is not a change on anybody's page.
     const moved = await witness(a, [{ ...line(1), where: 'elsewhere' }, line(2)], '2027-01-04');
     expect(moved.events).toEqual([]);
+  });
+  it('keeps the old words of a quote Hum stops using', async () => {
+    const a = await witness(EMPTY, [line(1), line(2)], '2026-12-28'), b = await witness(a, [line(1)], '2027-01-04');
+    expect(b.events).toMatchObject([{ kind: 'dropped', was: 'The site used 2 MW in July' }]);
+  });
+});
+
+describe('the outside clock', () => {
+  const weeks = [{ date: '2026-12-28' }, { date: '2027-01-04' }, { date: '2027-01-11' }];
+  it('covers earlier checks with a later signature, because each check holds the one before', () => {
+    expect(covered(weeks, [null, '2027-01-04T06:00:00Z', null], '2027-01-12')).toEqual([{ by: '2027-01-04T06:00:00Z', late: false }, { by: '2027-01-04T06:00:00Z', late: false }, { by: null, late: false }]);
+  });
+  it('shows a log that was rewritten later with Hum’s own tools, whether or not it was signed again', () => {
+    expect(covered(weeks, [null, null, null], '2027-06-01').every((c) => c.late)).toBe(true);
+    expect(covered(weeks, weeks.map(() => '2027-06-01T10:00:00Z'), '2027-06-01').every((c) => c.late)).toBe(true);
+  });
+});
+
+describe('a fingerprint', () => {
+  it('counts every letter, capital and digit, and forgives only the shape of the type', () => {
+    expect(exact('  “360 MW”\n– it’s  big ')).toBe(exact('"360 MW" - it\'s big'));
+    expect(exact('360 mW')).not.toBe(exact('360 MW'));
+    expect(normalise('360 mW')).toBe(normalise('360 MW')); // the weekly look for the words forgives more
   });
 });

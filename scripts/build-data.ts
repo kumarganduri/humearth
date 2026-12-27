@@ -29,10 +29,8 @@ import { dayNumber } from '../src/answers/pure';
 import { buildPool, dayNumber as dailyDay, questionFor } from '../src/daily/pool';
 import { cardHtml as dailyCardHtml } from '../src/daily/view';
 import type { AnswersSource } from '../src/answers/types';
-import { sha256 } from '../src/witness/merkle';
-import { audit } from '../src/witness/log';
+import { audit, fingerprint } from '../src/witness/log';
 import { witnessBody, witnessFile, WITNESS_PATH } from '../src/witness/page';
-import { normalise } from '../src/witness/words';
 import { loadWitness, stampedAt } from './lib/witness-files';
 import { calendarIcs, promisesBody, PROMISES_PATH } from '../src/answers/promises';
 import { machineData } from '../src/mouth/data';
@@ -176,14 +174,14 @@ try {
   const signed = record.checkpoints.map((c) => { const s = stampedAt(c.n, c.id); if (s && 'wrong' in s) broken.push(`checkpoint ${c.n}: ${s.wrong}`); return s && 'at' in s ? s.at : null; });
   if (broken.length) throw new Error(`data/witness: ${broken.join('; ')}`);
   const words = new Map<string, ReturnType<typeof quoteRows>[number]>();
-  for (const r of quoteRows(sourceFiles, null)) words.set(`${r.url}\n${await sha256(normalise(r.quote))}`, r);
+  for (const r of quoteRows(sourceFiles, null)) words.set(`${r.url}\n${await fingerprint(r.quote)}`, r);
   const wfile = witnessFile(record, signed, words);
   const firstTry = wfile.lines.findIndex((l) => l.where === 'answers:sources.oai_use'); // the median question: the figure most people come for
   if (firstTry < 0) throw new Error('/witness: no quote to start with');
   writeFileSync('public/data/witness.json', JSON.stringify(wfile));
   writeFileSync('witness.html', pageShell({
     title: 'What the sources said, and when: a record that can’t be quietly changed · Hum', description: 'Every week Hum checks whether its sources still say what it quotes, and writes the result in a record that can only grow. Check it in your own browser.',
-    path: WITNESS_PATH, ...pageCard('witness', src), body: witnessBody(wfile, record.events, words, firstTry), script: '/src/witness.ts',
+    path: WITNESS_PATH, ...pageCard('witness', src), body: witnessBody(wfile, record.events, words, firstTry, new Date().toISOString().slice(0, 10)), script: '/src/witness.ts',
   }));
   // The docket is built with today's date: a day that has come moves to the top by itself, because the site is built every day.
   const now = new Date().toISOString().slice(0, 10);

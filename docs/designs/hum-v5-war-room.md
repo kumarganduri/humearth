@@ -45,7 +45,7 @@ So Hum becomes four machines that keep working after the page is closed.
 ## How each one fails, and what stops it
 
 **Witness**
-- *Hum rewrites the past.* The chain breaks, and the signed ids don't match. A test forges eleven ways and each is caught.
+- *Hum rewrites the past.* The chain breaks, and the signed ids don't match. Tests forge it every way we could think of. A review found that rebuilding the whole log with Hum's own tools passed the first audit; now the audit also fails when no outside signature falls within 14 days of a check, and the authority's certificate is pinned.
 - *Hum lies on the day.* Nothing in the design stops that, and the page says so. The source's page is one click away.
 - *Old checks can't be recomputed from the newest files alone.* The full lines of an old check are in the repository's history; `witness:check` proves the chain and the newest check.
 - *The outside clock is down.* The check is written without a stamp, and the next run asks again. The stamp then carries the later time, and the page shows it.

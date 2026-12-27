@@ -7,22 +7,25 @@
 //   breaks. An outside clock (RFC 3161) signs each checkpoint's id, so the whole chain can't be made up later either.
 
 import { merkleRoot, sha256 } from './merkle';
+import { exact } from './words';
+
+export const fingerprint = (words: string) => sha256(exact(words));
 
 export type Status = 'found' | 'changed' | 'missing' | 'down' | 'saved';
-/** What one check saw of one quote. `q` is the fingerprint of the words, evened out (words.ts). */
-export interface Look { where: string; url: string; q: string; seen: Status }
+/** What one check saw of one quote. `q` is the fingerprint of `words` (`exact` in words.ts). */
+export interface Look { where: string; url: string; q: string; seen: Status; words: string }
 /** A line of the log: that, and what the checks so far add up to. `state` is the last thing seen on a page that could be read. */
 export interface Line extends Look { first: string; last: string | null; found: number; state: Status }
 /** `root` covers every line, `changes` every event written down in this check. */
 export interface Checkpoint { n: number; date: string; count: number; root: string; changes: string; prev: string; id: string }
-export interface WitnessEvent { date: string; n: number; kind: 'first' | 'changed' | 'gone' | 'back' | 'dropped'; where: string; url: string; q: string; /** For 'changed': the nearest words now on the page, at most 60. */ now?: string }
+export interface WitnessEvent { date: string; n: number; kind: 'first' | 'changed' | 'gone' | 'back' | 'dropped'; where: string; url: string; q: string; /** The words Hum had written down, kept here for good: Hum's own files may move on to the new ones. */ was?: string; /** For 'changed': the nearest words now on the page, at most 60. */ now?: string }
 export interface Witness { checkpoints: Checkpoint[]; events: WitnessEvent[]; lines: Line[] }
 
 export const EMPTY: Witness = { checkpoints: [], events: [], lines: [] };
 export const START = '0'.repeat(64);
 
 export const lineText = (l: Line) => JSON.stringify([l.where, l.url, l.q, l.seen, l.first, l.last, l.found, l.state]);
-const eventText = (e: WitnessEvent) => JSON.stringify([e.date, e.n, e.kind, e.where, e.url, e.q, e.now ?? null]);
+const eventText = (e: WitnessEvent) => JSON.stringify([e.date, e.n, e.kind, e.where, e.url, e.q, e.was ?? null, e.now ?? null]);
 export const changesOf = (events: WitnessEvent[]) => merkleRoot(events.map(eventText));
 /** The same words on the same page are the same quote, wherever Hum keeps them. */
 const key = (l: Pick<Look, 'url' | 'q'>) => `${l.url}\n${l.q}`;
@@ -40,15 +43,15 @@ export async function witness(w: Witness, looks: Look[], date: string, now: (l: 
     const had = old.get(key(l)), at = { date, n, where: l.where, url: l.url, q: l.q }, was = had?.state;
     old.delete(key(l));
     if (!had && before) events.push({ ...at, kind: 'first' }); // in the first check everything is new, so nothing is news
-    if (l.seen === 'changed' && was !== 'changed') { const t = now(l); events.push({ ...at, kind: 'changed', ...(t ? { now: t } : {}) }); }
-    if (l.seen === 'missing' && was !== 'missing') events.push({ ...at, kind: 'gone' });
-    if (l.seen === 'found' && (was === 'changed' || was === 'missing')) events.push({ ...at, kind: 'back' });
+    if (l.seen === 'changed' && was !== 'changed') { const t = now(l); events.push({ ...at, kind: 'changed', was: l.words, ...(t ? { now: t } : {}) }); }
+    if (l.seen === 'missing' && was !== 'missing') events.push({ ...at, kind: 'gone', was: l.words });
+    if (l.seen === 'found' && (was === 'changed' || was === 'missing')) events.push({ ...at, kind: 'back', was: l.words });
     // A page that couldn't be read says nothing about its words: the last thing seen stands.
     const unread = l.seen === 'down' || l.seen === 'saved';
-    lines.push({ where: l.where, url: l.url, q: l.q, seen: l.seen, first: had?.first ?? date, last: l.seen === 'found' ? date : had?.last ?? null, found: (had?.found ?? 0) + (l.seen === 'found' ? 1 : 0), state: unread && was ? was : l.seen });
+    lines.push({ where: l.where, url: l.url, q: l.q, words: l.words, seen: l.seen, first: had?.first ?? date, last: l.seen === 'found' ? date : had?.last ?? null, found: (had?.found ?? 0) + (l.seen === 'found' ? 1 : 0), state: unread && was ? was : l.seen });
   }
   // Hum stopped using it, or reworded what it quotes: said out loud, so nothing leaves the log quietly.
-  for (const l of [...old.values()].sort(byKey)) events.push({ date, n, kind: 'dropped', where: l.where, url: l.url, q: l.q });
+  for (const l of [...old.values()].sort(byKey)) events.push({ date, n, kind: 'dropped', where: l.where, url: l.url, q: l.q, was: l.words });
   const c = { n, date, count: lines.length, root: await merkleRoot(lines.map(lineText)), changes: await changesOf(events), prev: before?.id ?? START };
   return { checkpoints: [...w.checkpoints, { ...c, id: await checkpointId(c) }], events: [...w.events, ...events], lines };
 }
@@ -66,10 +69,20 @@ export async function audit(w: Witness): Promise<string[]> {
     prev = c.id; date = c.date;
   }
   if (w.events.some((e) => !w.checkpoints.some((c) => c.n === e.n))) errs.push('a change belongs to no check');
+  for (const l of w.lines) if ((await fingerprint(l.words)) !== l.q) errs.push(`${l.where}: its words don’t match their fingerprint`);
   const last = w.checkpoints.at(-1);
   if (last) {
     if (w.lines.length !== last.count) errs.push(`the last check has ${w.lines.length} lines, not ${last.count}`);
     if ((await merkleRoot(w.lines.map(lineText))) !== last.root) errs.push('the last check’s lines don’t add up to its root');
   } else if (w.lines.length) errs.push('lines without a check');
   return errs;
+}
+
+/** How long after a check the outside clock may sign it and still say something about that day. */
+export const LATE_DAYS = 14;
+/** The earliest signature that covers each check. A check's id holds the one before it, so a signature on a later check covers
+ *  the earlier ones too. Rewriting the log with Hum's own tools gives every check a new id, and today's signature at best: `late`. */
+export function covered(checkpoints: Pick<Checkpoint, 'date'>[], signed: (string | null)[], today: string): { by: string | null; late: boolean }[] {
+  const days = (a: string, b: string) => (Date.parse(b.slice(0, 10)) - Date.parse(a)) / 864e5;
+  return checkpoints.map((c, i) => { const by = signed.slice(i).filter((x): x is string => !!x).sort()[0] ?? null; return { by, late: days(c.date, by ?? today) > LATE_DAYS }; });
 }

@@ -17,3 +17,7 @@
 .pr-more blockquote p { margin: 0 0 4px; }
 .pr-more blockquote footer { font-size: .9rem; color: var(--color-text-muted); }
 .promises .pr-year { font: 400 1.5rem/1.2 var(--num); margin: 28px 0 12px; }
+.pr-soon { list-style: none; margin: 0; padding: 0; }
+.pr-soon a { display: grid; gap: 2px; padding: 12px 0; min-height: 44px; border-bottom: 1px solid var(--color-rule); color: var(--color-text); text-decoration: none; }
+.pr-soon a:hover b { text-decoration: underline; }
+.pr-soon .num { color: var(--color-data-centres); }

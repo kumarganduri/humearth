@@ -15,7 +15,7 @@ export interface MachineAnswer {
 }
 export interface MachineData {
   built: string; answers: MachineAnswer[]; read: ReadData;
-  places: { slug: string; name: string; names: string[]; near: string[]; answers: string[] }[];
+  places: { slug: string; name: string; region: string; names: string[]; near: string[]; answers: string[] }[];
   missing: Pick<MissingNumber, 'id' | 'where' | 'what' | 'holder' | 'status' | 'known' | 'figure' | 'happened' | 'date'>[];
   promises: (Omit<PromiseEntry, 'cites' | 'slug'> & { sources: MachineSource[] })[];
 }
@@ -30,7 +30,7 @@ export function machineData(src: AnswersSource, built: string): MachineData {
       sources: a.cites.map(cite),
       added: a.added, ...(a.news ? { news: a.news } : {}),
     })),
-    places: PLACES.map((p) => ({ slug: p.slug, name: p.name, names: p.names, near: p.near ?? [], answers: [...new Set([p.main, ...(p.also ?? []), ...p.rows.map((r) => r[1])])] })),
+    places: PLACES.map((p) => ({ slug: p.slug, name: p.name, region: p.region, names: p.names, near: p.near ?? [], answers: [...new Set([p.main, ...(p.also ?? []), ...p.rows.map((r) => r[1])])] })),
     promises: (src.promises ?? []).map(({ cites, slug: _, ...p }) => ({ ...p, sources: cites.map(cite) })),
     missing: (src.missing?.numbers ?? []).map(({ id, where, what, holder, status, known, figure, happened, date }) => ({ id, where, what, holder, status, known, ...(figure ? { figure } : {}), ...(happened ? { happened } : {}), ...(date ? { date } : {}) })),
   };

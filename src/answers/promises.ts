@@ -58,6 +58,8 @@ export function promisesBody(src: AnswersSource, today: string): string {
 <h1>Promises, with dates</h1>
 <p class="lede">Companies, power companies and governments say what will happen, and by when. The day comes, and often nobody looks. Hum writes down the words and the date, then what happened.</p>
 <ul class="pr-count"><li><b class="num">${next.length}</b> still to come</li>${now.length ? `<li><b class="num">${now.length}</b> whose day has come</li>` : ''}<li><b class="num">${past.length}</b> settled, or past their date</li></ul>
+<h2>The next five dates</h2>
+<ol class="pr-soon">${next.slice(0, 5).map((p) => `<li><a href="#${p.id}"><span class="num">${dateWords(p.due)}</span> <b>${esc(p.who)}</b> <span>${esc(p.what)}</span></a></li>`).join('')}</ol>
 <p><a class="btn solid" href="${CALENDAR}" download>Put the dates in your calendar</a></p>
 <p class="muted">Or subscribe, and new dates arrive by themselves: give your calendar app this address: <span class="pr-url">${SITE}${CALENDAR}</span></p>
 ${now.length ? `<h2>The day has come (${now.length})</h2><ul class="pr-list">${now.map((p) => card(p, src, today)).join('')}</ul>` : ''}

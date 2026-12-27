@@ -4,6 +4,7 @@
 //   latest.json        every quote with what the last check saw: enough to rebuild that check's root
 //   stamps/{n}.tsr     a signed time stamp (RFC 3161) on checkpoint n's id, from a time-stamp authority that isn't Hum
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -23,6 +24,8 @@ export function saveWitness(w: Witness): void {
 }
 
 export const TSA = 'https://freetsa.org/tsr';
+/** The authority's certificate as it was on 27 December 2026. It sits in the same folder as the log, so it is pinned here: swap the file, and nothing verifies. */
+const CA_SHA256 = '2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438';
 const stampFile = (n: number) => join(DIR, 'stamps', `${n}.tsr`);
 const ssl = (...a: string[]) => execFileSync('openssl', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
@@ -30,6 +33,7 @@ const ssl = (...a: string[]) => execFileSync('openssl', a, { encoding: 'utf8', s
 export function stampedAt(n: number, id: string): { at: string } | { wrong: string } | null {
   const f = stampFile(n);
   if (!existsSync(f)) return null;
+  if (createHash('sha256').update(readFileSync(join(DIR, 'freetsa-ca.pem'))).digest('hex') !== CA_SHA256) return { wrong: 'the authority’s certificate isn’t the one Hum started with' };
   try { ssl('ts', '-verify', '-digest', id, '-in', f, '-CAfile', join(DIR, 'freetsa-ca.pem'), '-untrusted', join(DIR, 'freetsa-tsa.crt')); } catch { return { wrong: 'the signature doesn’t match this checkpoint' }; }
   const t = /Time stamp:\s*(.+)/.exec(ssl('ts', '-reply', '-in', f, '-text'))?.[1];
   return t && !Number.isNaN(Date.parse(t)) ? { at: new Date(t).toISOString() } : { wrong: 'no time in it' };

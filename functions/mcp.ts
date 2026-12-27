@@ -11,12 +11,17 @@ const HEADERS = { 'cache-control': 'no-store', 'x-content-type-options': 'nosnif
 const send = (status: number, body?: unknown, more: Record<string, string> = {}) =>
   new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { ...HEADERS, ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...more } });
 
-let data: Promise<MachineData> | null = null;
-/** The site's own file, read once for as long as this copy of the server lives. A failed read isn't kept. */
-function load(ctx: Ctx): Promise<MachineData> {
-  data ??= ctx.env.ASSETS.fetch(new URL('/data/machine.json', ctx.request.url).href).then((r) => { if (!r.ok) throw new Error(`machine.json: HTTP ${r.status}`); return r.json() as Promise<MachineData>; });
-  data.catch(() => { data = null; });
-  return data;
+let data: MachineData | null = null;
+/** The site's own file, read once for as long as this copy of the server lives. The finished data is kept, never a read still on its way: one that hangs must not hold up everybody after it. */
+async function load(ctx: Ctx): Promise<MachineData> {
+  if (data) return data;
+  const r = await ctx.env.ASSETS.fetch(new URL('/data/machine.json', ctx.request.url).href);
+  if (!r.ok) throw new Error(`machine.json: HTTP ${r.status}`);
+  return (data = (await r.json()) as MachineData);
+}
+/** The id of a request that can't be served, so the assistant knows which one failed. */
+function idOf(body: string): { id?: string | number } {
+  try { const id = (JSON.parse(body) as { id?: unknown } | null)?.id; return typeof id === 'string' || typeof id === 'number' ? { id } : {}; } catch { return {}; }
 }
 
 /** A page that calls this from a browser says where it is from. Anything but a real https site (or this machine, for people who build) is refused, as the protocol asks. */
@@ -53,5 +58,5 @@ export async function onRequest(ctx: Ctx): Promise<Response> {
   try {
     const r = handle({ body, header: (n) => h.get(n) }, await load(ctx));
     return send(r.status, r.body);
-  } catch { return send(500, { jsonrpc: '2.0', error: { code: -32603, message: 'Something went wrong at Hum. Try again, or open https://humearth.org' } }); }
+  } catch { return send(500, { jsonrpc: '2.0', ...idOf(body), error: { code: -32603, message: 'Something went wrong at Hum. Try again, or open https://humearth.org' } }); }
 }

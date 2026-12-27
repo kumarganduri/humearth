@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { onRequest, originAllowed } from '../../functions/mcp';
 import type { AnswersSource } from '../answers/types';
 import { machineData } from './data';
@@ -19,7 +19,7 @@ describe('the current protocol (2026-07-28)', () => {
   it('says what it is and what it speaks', () => {
     const r = modern('server/discover');
     expect(r.status).toBe(200);
-    expect(r.body.result).toMatchObject({ resultType: 'complete', supportedVersions: expect.arrayContaining([V, '2025-11-25']), capabilities: { tools: {} }, cacheScope: 'public', instructions: INSTRUCTIONS });
+    expect(r.body.result).toMatchObject({ resultType: 'complete', supportedVersions: [V], capabilities: { tools: {} }, cacheScope: 'public', instructions: INSTRUCTIONS });
     expect(r.body.result!._meta[`${P}serverInfo`].name).toBe('hum');
   });
   it('refuses headers that don’t match the body, with the protocol’s own codes', () => {
@@ -37,6 +37,10 @@ describe('the current protocol (2026-07-28)', () => {
     expect(old.body.error!.data.supported).toContain(V);
     const bare = post({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: { _meta: { [`${P}protocolVersion`]: V } } }, { 'mcp-protocol-version': V, 'mcp-method': 'tools/list' });
     expect([bare.status, bare.body.error!.code]).toEqual([400, -32602]);
+  });
+  it('names the versions it speaks to a client that only sends a header it doesn’t know', () => {
+    const r = post({ jsonrpc: '2.0', id: 4, method: 'tools/list' }, { 'mcp-protocol-version': '2031-01-01' });
+    expect([r.status, r.body.error!.code, r.body.error!.data.supported]).toEqual([400, -32022, [V]]);
   });
   it('answers an unknown method with 404 and the right code', () => { const r = modern('resources/list'); expect([r.status, r.body.error!.code]).toEqual([404, -32601]); });
 });
@@ -65,6 +69,17 @@ describe('what goes wrong', () => {
     expect(headerValue('=?base64?!!?=')).toBe('=?base64?!!?=');
     expect(headerValue('=?base64?/w==?=')).toBeNull();
   });
+  it('says which request failed when the data can’t be read, and recovers on the next', async () => {
+    vi.resetModules();
+    const { onRequest: fresh } = await import('../../functions/mcp');
+    let ok = false;
+    const env = { ASSETS: { fetch: async () => (ok ? new Response(JSON.stringify(d)) : new Response(null, { status: 503 })) } };
+    const ask = () => fresh({ request: new Request('https://humearth.org/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"jsonrpc":"2.0","id":"a1","method":"ping"}' }), env });
+    const bad = await ask();
+    expect([bad.status, ((await bad.json()) as R).id]).toEqual([500, 'a1']);
+    ok = true;
+    expect((await ask()).status).toBe(200);
+  });
   it('refuses the wrong origin, method, type and size at the door', async () => {
     const ctx = (init: RequestInit & { accept?: string } = {}) => ({ request: new Request('https://humearth.org/mcp', init), env: { ASSETS: { fetch: async () => new Response(JSON.stringify(d)) } } });
     const json = { 'content-type': 'application/json' }, ping = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' });
@@ -92,13 +107,33 @@ describe('the tools', () => {
     for (const k of s.cites) expect(a.content[0].text).toContain(src.sources[k]!.quote);
     expect(a.content[0].text).toContain('What nobody knows yet:');
   });
-  it('says so when Hum has nothing, instead of the nearest thing dressed up as an answer', () => {
-    expect(tool('search', { query: 'zxqv plugh' })).toMatchObject({ structuredContent: { results: [], exact: false }, isError: false });
+  it('says so when Hum has nothing, and never calls a near miss an answer', () => {
+    expect(tool('search', { query: 'zxqv plugh' })).toMatchObject({ structuredContent: { results: [] }, isError: false });
     expect(tool('search', { query: 'zxqv plugh' }).content[0].text).toContain('instead of guessing');
-    expect(tool('place', { name: 'Atlantis' }).content[0].text).toContain('instead of guessing');
-    expect(tool('place', { name: 'Kenya' }).content[0].text).toContain('Hum has nothing on Kenya alone');
+    expect(tool('search', { query: 'data centers in Kansas' })).toMatchObject({ structuredContent: { notMentioned: ['Kansas'] } });
+    expect(tool('search', { query: 'how much electricty does chatgpt use' }).content[0].text).toContain('Searched for “how much electricity does chatgpt use” instead');
     expect(tool('fetch', { id: 'nope' }).isError).toBe(true);
   });
+  it('knows a place as people write it, and doesn’t move a town to another country', () => {
+    const place = (name: string) => { const r = tool('place', { name }); return [r.structuredContent.places.map((p: { name: string }) => p.name).join(), r.structuredContent.exact]; };
+    for (const [n, p] of [['Dublin, Ireland', 'Ireland'], ['Phoenix, Arizona', 'The Phoenix area, Arizona'], ['Memphis, TN', 'Memphis, Tennessee'], ['Loudoun County, Virginia', 'Loudoun County, Virginia'], ['Ashburn, VA, USA', 'Loudoun County, Virginia']] as const) expect(place(n)[0], n).toBe(p);
+    for (const [n, not] of [['Paris, Texas', 'France'], ['Columbus, Georgia', 'Ohio'], ['Dublin, Ohio', 'Ireland'], ['Atlantis', 'Ireland']] as const) expect(place(n)[0], n).not.toBe(not);
+    for (const n of ['Perth', 'Kenya', 'Paris, Texas']) { expect(place(n)[1], n).toBe(false); expect(tool('place', { name: n }).content[0].text).toContain('alone. This covers'); }
+  });
+  it('gives the claim beside the verdict, so a true sentence isn’t marked false', () => {
+    const r = tool('check_text', { text: 'An hour of Netflix uses far more energy than one ChatGPT question.' });
+    expect(r.structuredContent.notes[0]).toMatchObject({ verdict: 'NO', claim: expect.stringContaining('ChatGPT question uses more energy') });
+    expect(r.content[0].text).toContain('says the opposite of that claim, this verdict isn’t about it');
+  });
+  it('says when it didn’t read everything, and stays quick on a text made to be slow', () => {
+    const long = tool('check_text', { text: `${'The weather was fine that day. '.repeat(500)}ChatGPT drinks a bottle of water per email.` });
+    expect(long.structuredContent.cut).toBe(true);
+    expect(long.content[0].text).toContain('send the rest separately');
+    const slow = tool('check_text', { text: Array.from({ length: 5000 }, (_, i) => `${i + 1} MWh`).join(' ') });
+    expect(slow.structuredContent.notes.length).toBeLessThanOrEqual(30);
+    expect(slow.structuredContent.cut).toBe(true);
+  });
+  it('says so when an argument has the wrong name', () => { const r = tool('missing_numbers', { place: 'Ireland' }); expect(r.isError).toBe(true); expect(r.content[0].text).toContain('no argument "place"'); });
   it('checks a draft answer: the claim, the size and the slip', () => {
     const r = tool('check_text', { text: 'ChatGPT drinks a bottle of water for every email. The new 400 MW data centre uses 400 MW per hour.' });
     expect(r.structuredContent.notes.map((n: { kind: string }) => n.kind)).toEqual(expect.arrayContaining(['claim', 'slip']));

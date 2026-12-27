@@ -41,7 +41,7 @@ async function check(): Promise<void> {
 }
 
 function show(f: WitnessFile, i: number): void {
-  at = i; theirs = f.quotes[i]!; box.value = theirs; box.dataset.line = String(i); reset.hidden = true;
+  at = i; theirs = f.lines[i]!.words; box.value = theirs; box.dataset.line = String(i); reset.hidden = true;
   const a = document.createElement('a'); a.href = f.lines[i]!.url; a.rel = 'noopener noreferrer'; a.textContent = f.titles[i]!; $('wi-from').replaceChildren(a);
   hits.hidden = true; hits.replaceChildren(); find.value = ''; box.focus({ preventScroll: true });
   out.hidden = true; checked = false; turn++;
@@ -55,7 +55,7 @@ find.addEventListener('input', () => {
     if (q !== find.value) return;
     const found = findQuotes(f, q);
     hits.hidden = false;
-    hits.replaceChildren(...(found.length ? found.map((i) => { const li = el('li', ''), b = document.createElement('button'); b.type = 'button'; b.append(el('b', f.titles[i]!), ` ${f.quotes[i]!.slice(0, 110)}${f.quotes[i]!.length > 110 ? '…' : ''}`); b.addEventListener('click', () => show(f, i)); li.append(b); return li; }) : [el('li', 'No source with those words.')]));
+    hits.replaceChildren(...(found.length ? found.map((i) => { const li = el('li', ''), b = document.createElement('button'); b.type = 'button'; b.append(el('b', f.titles[i]!), ` ${f.lines[i]!.words.slice(0, 110)}${f.lines[i]!.words.length > 110 ? '…' : ''}`); b.addEventListener('click', () => show(f, i)); li.append(b); return li; }) : [el('li', 'No source with those words.')]));
     say(found.length ? `${found.length} sources below.` : 'No source with those words.');
   }, 150);
 });

@@ -27,6 +27,10 @@ const tokens = (s: string) => split(s).map(stem);
 /** The words worth searching by. Small words go before stemming: "does" stems to "doe", which isn't one of them. */
 const telling = (s: string, keep?: string) => split(s).filter((w) => (w === keep || (!STOP.has(w) && !STOP.has(stem(w))))).map(stem);
 
+/** For a search made by an assistant: the words that matter in what was asked, and all the words of a text, to see which are missing. */
+export const askedWords = (q: string): string[] => [...new Set(telling(q))];
+export const wordsOf = (text: string): Set<string> => new Set(tokens(text));
+
 /** The words of a phrase that names AI, without the small ones and in one order; '' when it doesn't name AI. */
 function aiWords(phrase: string): string {
   const w = telling(phrase, 'ai');
