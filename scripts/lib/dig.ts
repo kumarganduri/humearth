@@ -37,7 +37,9 @@ export function entriesIn(html: string, log: Log): Entry[] {
     const had = out.get(id);
     if (!had || had.text.length < short.length) out.set(id, { id, log: log.name, text: short, url });
   }
-  return [...out.values()];
+  // The same words with a document's link and without one are one entry; so are the counts and suggestions of a search page.
+  const all = [...out.values()], linked = all.filter((e) => e.url !== log.url);
+  return all.filter((e) => !/\bresults? for\b/i.test(e.text) && (e.url !== log.url || !linked.some((x) => x.text.includes(e.text))));
 }
 
 export const EMPTY: DigState = { seen: {}, read: [] };

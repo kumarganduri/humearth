@@ -5,6 +5,11 @@
     {
       "date": "2026-12-27",
       "slug": "spain",
+      "text": "The answer also said that new rules for data centres were only a draft, for sites above 1 MW. They became law on 20 November 2026, and the main ones start at 10 MW. The answer now says so."
+    },
+    {
+      "date": "2026-12-27",
+      "slug": "spain",
       "text": "The answer said nobody publishes an official count, and led with a consultancy’s estimate of 2.4%. The EU’s statistics office has published a figure since July 2026: 0.3%. The answer now shows both, and says the gap isn’t explained."
     },
     {
@@ -118,15 +123,357 @@
   ],
   "missing": {
     "laws": {
-      "eir": {
-        "name": "Environmental Information Regulations 2004 (UK)",
-        "deadline": "At most 20 working days",
+      "in-rti": {
+        "name": "Right to Information Act 2005 (India)",
+        "deadline": "Thirty days",
         "cites": [
-          "ml_eir_20"
+          "ml_in_days",
+          "ml_in_who",
+          "ml_in_fee"
+        ]
+      },
+      "uk-eir": {
+        "name": "Environmental Information Regulations 2004 (England, Wales and Northern Ireland)",
+        "deadline": "20 working days, or 40 if the request is large and complex",
+        "cites": [
+          "ml_uk_reg5",
+          "ml_uk_reg7",
+          "ml_uk_reg12"
+        ]
+      },
+      "de-uig": {
+        "name": "Umweltinformationsgesetz, UIG (Germany, federal bodies)",
+        "deadline": "One month, or two if the information is large and complex",
+        "cites": [
+          "ml_de_month",
+          "ml_de_who"
+        ]
+      },
+      "es-27": {
+        "name": "Ley 27/2006 on environmental information, with Ley 19/2013 on transparency (Spain)",
+        "deadline": "One month, or two if the request is large and complex",
+        "cites": [
+          "ml_es_month",
+          "ml_es_who"
+        ]
+      },
+      "za-paia": {
+        "name": "Promotion of Access to Information Act 2000 (South Africa)",
+        "deadline": "30 days, which can be extended once by another 30",
+        "cites": [
+          "ml_za_right",
+          "ml_za_joburg_days",
+          "ml_za_extend",
+          "ml_za_covers",
+          "ml_za_fee"
+        ]
+      },
+      "cl-20285": {
+        "name": "Ley 20.285 on access to public information (Chile)",
+        "deadline": "20 working days",
+        "cites": [
+          "ml_cl_days",
+          "ml_cl_who",
+          "ml_cl_appeal"
+        ]
+      },
+      "ms-records": {
+        "name": "Mississippi Public Records Act of 1983",
+        "deadline": "7 working days, or up to 14 if the office explains why",
+        "cites": [
+          "ml_ms_days",
+          "ml_ms_14"
+        ]
+      },
+      "az-records": {
+        "name": "Arizona public records law (A.R.S. 39-121)",
+        "deadline": "“Promptly”. The law gives no number of days.",
+        "cites": [
+          "ml_az_who",
+          "ml_az_prompt"
+        ]
+      },
+      "ie-aie": {
+        "name": "Access to Information on the Environment Regulations (Ireland)",
+        "deadline": "One month, or two if the request is large or complex",
+        "cites": [
+          "ml_ie_month",
+          "ml_ie_strict",
+          "ml_ie_fee50"
+        ]
+      },
+      "nl-woo": {
+        "name": "Wet open overheid, Woo (Netherlands)",
+        "deadline": "4 weeks, and longer for a large request",
+        "cites": [
+          "ml_nl_weeks",
+          "ml_nl_who",
+          "ml_nl_appeal",
+          "ml_nl_free"
         ]
       }
     },
     "numbers": [
+      {
+        "id": "england-water",
+        "where": "England",
+        "what": "How much metered water do data centres use in each part of England?",
+        "holder": "Environment Agency",
+        "status": "open",
+        "known": "One study estimates about 1,879,000 m³ a year for all of England. The Environment Agency has used meter readings from around 200 data centres, but Hum found no figure for each area.",
+        "slug": "delete-emails",
+        "cites": [
+          "ml_uk_wrc",
+          "ml_ea_metered",
+          "ml_ea_page"
+        ],
+        "ask": {
+          "law": "uk-eir",
+          "who": "Anyone, anywhere",
+          "fee": "Nothing to ask. A charge for the answer is possible.",
+          "page": "https://www.gov.uk/guidance/environment-agency-make-a-request-for-information-under-foi-or-eir",
+          "site": "https://www.whatdotheyknow.com/",
+          "refusal": "They may say the readings are commercially confidential, or belong to somebody else. You can ask them to look again (an “internal review”), and then complain to the Information Commissioner.",
+          "subject": "Request for environmental information: metered water use by data centres in England",
+          "letter": "Dear Environment Agency,\n\nI would like to ask for the following under the Environmental Information Regulations 2004.\n\n1. The total metered volume of mains water used by data centres in England in 2024–25, and the number of sites that total covers.\n2. The same total for each other financial year you hold, from 2020–21 onwards.\n3. The 2024–25 total split by water company area.\n4. The 2024–25 total split by month.\n\nI am asking for totals, not for figures about any named site or company. If a total covers so few sites that you cannot release it, please join it with a neighbouring area and say so.\n\nI am asking only for information you already hold, not for new analysis. If you hold part of it, or in a different form, that would still help. A spreadsheet would be ideal. If another body holds it, please tell me which.\n\nThank you for your time.\n\n[Your name]"
+        }
+      },
+      {
+        "id": "germany-total",
+        "where": "Germany",
+        "what": "How much electricity and water did all the data centres in Germany’s register report?",
+        "holder": "Germany’s economy ministry (BMWE)",
+        "status": "open",
+        "known": "Germany’s data centres use about 21 TWh a year (2025), by an estimate. By early July 2026, 482 of them had reported their figures for 2025 to the ministry. What is public doesn’t cover them all, and Hum found no total.",
+        "slug": "germany",
+        "cites": [
+          "de_strat_21",
+          "ml_de_482",
+          "ml_de_part"
+        ],
+        "ask": {
+          "law": "de-uig",
+          "who": "Anyone",
+          "fee": "Usually nothing for a simple answer.",
+          "page": "https://www.bundeswirtschaftsministerium.de/Navigation/DE/Service/Informationsfreiheit/informationsfreiheit.html",
+          "site": "https://fragdenstaat.de/",
+          "refusal": "They may name business secrets, or say nobody has added the figures up. You can object, and then go to an administrative court.",
+          "subject": "Antrag nach dem UIG: Summen aus dem Energieeffizienzregister für Rechenzentren, Berichtsjahre 2023 bis 2025",
+          "letter": "Sehr geehrte Damen und Herren,\n\nnach dem Umweltinformationsgesetz (UIG) bitte ich um folgende Angaben aus dem Energieeffizienzregister für Rechenzentren, jeweils für die Berichtsjahre 2023, 2024 und 2025:\n\n1. die Zahl der Rechenzentren, die an den Bund gemeldet haben,\n2. die Summe ihres gemeldeten Stromverbrauchs in Gigawattstunden,\n3. die Summe ihres gemeldeten Wasserverbrauchs in Kubikmetern,\n4. die Zahl der Rechenzentren, deren Angaben nicht im öffentlichen Teil des Registers stehen, und die Summen aus 2 und 3 nur für diese Gruppe.\n\nIch bitte nur um Summen, nicht um Angaben zu einzelnen Rechenzentren oder Betreibern.\n\nEs geht mir um Informationen, die bereits vorliegen, nicht um eine neue Auswertung. Falls keine Summen vorliegen, genügt mir ein Export der Angaben ohne Namen und Standorte. Auch eine Teilantwort hilft mir. Falls eine andere Stelle die Daten hat, bitte ich um Weiterleitung oder einen Hinweis.\n\nSollte die Auskunft gebührenpflichtig sein, bitte ich vorab um eine Schätzung der Kosten.\n\nVielen Dank für Ihre Mühe.\n\n[Ihr Name]",
+          "language": "German",
+          "lang": "de",
+          "english": "Dear Sir or Madam,\n\nUnder the German environmental information act (UIG), I would like to ask for the following from the energy efficiency register for data centres, for each of the reporting years 2023, 2024 and 2025:\n\n1. the number of data centres that reported to the federal government,\n2. the sum of the electricity use they reported, in gigawatt-hours,\n3. the sum of the water use they reported, in cubic metres,\n4. the number of data centres whose figures are not in the public part of the register, and the sums from 2 and 3 for that group alone.\n\nI am asking only for sums, not for figures about single data centres or operators.\n\nI am asking for information you already hold, not for a new study. If no sums exist, an export of the entries without names and locations is enough. A partial answer would still help. If another office has the data, please pass this on or tell me which.\n\nIf there is a charge, please send me an estimate first.\n\nThank you for your time.\n\n[Your name]",
+          "note": "Hum’s German has not been checked by a native speaker. The English version is below."
+        }
+      },
+      {
+        "id": "ireland-sites",
+        "where": "Ireland",
+        "what": "How much public water goes to each data centre in Ireland?",
+        "holder": "Uisce Éireann, the public water company",
+        "status": "open",
+        "known": "The company gives a total for 57 data centres: 6.5 million litres a day at the peak in July 2026. Hum found no figure for a single site.",
+        "slug": "ireland",
+        "cites": [
+          "mn_ie_57",
+          "mn_ie_peak",
+          "ml_ie_commercial"
+        ],
+        "ask": {
+          "law": "ie-aie",
+          "who": "Anyone. You don’t have to say why.",
+          "fee": "Nothing to ask. A charge for the answer is possible, and an appeal to the Commissioner costs €50.",
+          "page": "https://www.water.ie/about-us/freedom-of-information",
+          "refusal": "For single sites they may say it is commercially confidential. You can ask them to look again, and then appeal to the Commissioner for Environmental Information.",
+          "subject": "AIE request: water supplied to data centres, 2021 to 2026",
+          "letter": "Dear Uisce Éireann,\n\nI am making this request under the European Communities (Access to Information on the Environment) Regulations 2007 to 2018.\n\n1. The total volume of water supplied from the public network to the data centres you have identified, in cubic metres, for each year from 2021 to 2025, and for each month of 2026 so far.\n2. The number of data centres each total covers.\n3. The same totals by county or by water resource zone.\n4. If it can be released, the yearly volume for each site or campus. A list without names (“Site 1, Site 2”) would be enough.\n\nIf part 4 cannot be released, please still send parts 1 to 3.\n\nI am asking only for information you already hold, not for new analysis. A spreadsheet would be ideal, and a partial answer would still help.\n\nThank you for your time.\n\n[Your name]\n[Your address or email for the reply]",
+          "note": "Hum’s own check could not open the office’s page, because the site turned it away. It may open for you."
+        }
+      },
+      {
+        "id": "spain-count",
+        "where": "Spain",
+        "what": "Which data centres are in Spain’s official 0.3%?",
+        "holder": "Spain’s energy ministry (MITECO)",
+        "status": "open",
+        "known": "The EU’s statistics office says 0.3% of Spain’s electricity in 2024. A consultancy’s figure comes to about 2.4%, about 8 times as much. Hum found no explanation of what the official figure counts.",
+        "slug": "spain",
+        "cites": [
+          "es_eurostat",
+          "es_dnv_twh",
+          "es_ree_2024",
+          "ml_es_holder",
+          "ml_es_source"
+        ],
+        "calcs": [
+          "es_share_2024",
+          "es_gap"
+        ],
+        "ask": {
+          "law": "es-27",
+          "who": "Anyone. The online form asks who you are.",
+          "fee": "Nothing",
+          "page": "https://transparencia.gob.es/derecho-acceso/solicite-informacion-publica",
+          "refusal": "A list of named sites is likely to be refused, so the letter asks for the count and the method. You can complain, free of charge, to the Consejo de Transparencia y Buen Gobierno.",
+          "subject": "Solicitud de información ambiental: consumo eléctrico de los centros de datos comunicado a Eurostat (2024)",
+          "letter": "A la Subdirección General de Prospectiva, Estrategia y Normativa en Materia de Energía:\n\nAl amparo de la Ley 27/2006 y, en lo que proceda, de la Ley 19/2013, solicito la siguiente información sobre la Estadística Anual de Consumo Energético en el Sector Servicios (operación 23109):\n\n1. El consumo eléctrico de los centros de datos comunicado a Eurostat para 2024, en GWh, y para 2025 si ya se ha comunicado.\n2. El número de centros de datos, o de puntos de suministro, que incluye cada cifra.\n3. El criterio para considerar que un consumidor es un centro de datos: umbral de potencia, código CNAE u otro.\n4. La nota metodológica o el documento que explique el cálculo.\n\nNo pido el nombre ni los datos de ningún centro concreto; me bastan los totales.\n\nSolicito solo información que ya exista, no un análisis nuevo. Una respuesta parcial también me sería útil. Si la información está en otro organismo, como el IDAE, les agradecería que le remitieran la solicitud.\n\nMuchas gracias por su atención.\n\n[Su nombre]",
+          "language": "Spanish",
+          "lang": "es",
+          "english": "To the Sub-directorate General for Energy Foresight, Strategy and Regulation:\n\nUnder Ley 27/2006 and, where it applies, Ley 19/2013, I would like to ask for the following about the yearly statistics on energy use in the services sector (operation 23109):\n\n1. The electricity use of data centres reported to Eurostat for 2024, in GWh, and for 2025 if it has already been reported.\n2. The number of data centres, or supply points, that each figure includes.\n3. The test for counting a consumer as a data centre: a power threshold, a CNAE activity code or something else.\n4. The methodology note or document that explains the calculation.\n\nI am not asking for the name or the figures of any single site; totals are enough.\n\nI am asking only for information that already exists, not for new analysis. A partial answer would still help. If another body, such as IDAE, holds the information, I would be grateful if you passed the request on.\n\nThank you for your time.\n\n[Your name]",
+          "note": "Hum’s Spanish has not been checked by a native speaker. The English version is below."
+        }
+      },
+      {
+        "id": "bengaluru-water",
+        "where": "Bengaluru, India",
+        "what": "How much water does Bengaluru’s water board supply to data centres?",
+        "holder": "Bangalore Water Supply and Sewerage Board (BWSSB)",
+        "status": "open",
+        "known": "There are two estimates: about 4 million litres a day for the whole state, and about 20 million for the city alone. In April 2026 the board said it had not tracked this, and had only recently been told to start.",
+        "slug": "india-water",
+        "cites": [
+          "inw_blr_state",
+          "inw_blr_20",
+          "ml_in_nottracked",
+          "ml_in_told"
+        ],
+        "calcs": [
+          "inw_blr_m"
+        ],
+        "ask": {
+          "law": "in-rti",
+          "who": "Citizens of India only",
+          "fee": "₹10",
+          "page": "https://rtionline.karnataka.gov.in/",
+          "refusal": "They may say it isn’t kept in that form. Then you can appeal to a senior officer of the board, and after that to the state’s Information Commission.",
+          "subject": "RTI application: water supplied to data centres, 2023–24 to 2025–26",
+          "letter": "To the Public Information Officer, BWSSB\n\nUnder the Right to Information Act 2005, please provide from existing records:\n\n1. The number of data centres with a BWSSB water connection, and the date of that count.\n2. The total water supplied to them, in kilolitres, for each year from 2023–24 to 2025–26: (a) Cauvery water, (b) treated used water.\n3. A copy of any instruction received in 2026 to collect data on water supplied to data centres, and of the latest figures collected.\n\nTotals are enough. I am not asking for the details of any single customer. If only part of this is held, please provide that part. If another authority holds it, please transfer the application under section 6(3).\n\nI am a citizen of India. The fee of ₹10 is paid.\n\n[Your name]\n[Your address]",
+          "note": "Hum’s own check could not open the office’s page, because the site turned it away. It may open for you."
+        }
+      },
+      {
+        "id": "tshwane-power",
+        "where": "Pretoria and Centurion, South Africa",
+        "what": "How much electricity do data centres in Tshwane use?",
+        "holder": "City of Tshwane",
+        "status": "open",
+        "known": "In 2025 the city gave a newspaper water readings for five sites without names. It refused the electricity figures, calling them private customer data. Hum found no total.",
+        "slug": "south-africa",
+        "cites": [
+          "ml_za_tshwane"
+        ],
+        "ask": {
+          "law": "za-paia",
+          "who": "Anyone. You don’t have to be South African.",
+          "fee": "R100 in the national list. The city has its own tariffs, and copies can cost more.",
+          "page": "https://www.tshwane.gov.za/?page_id=77484",
+          "refusal": "They may call it private customer data again, so the letter asks for a total. You can appeal inside the city first, and then complain to the Information Regulator.",
+          "subject": "PAIA request (Form 2): electricity supplied to data centres, 2021/22 to 2025/26",
+          "letter": "Description of the record, for Form 2:\n\nRecords that show, for each municipal financial year from 2021/22 to 2025/26:\n\n1. The number of data centres supplied with electricity by the City of Tshwane.\n2. The total electricity supplied to them, in MWh.\n3. The total water supplied to them, in kilolitres.\n\nI am asking for totals across all of these customers. I am not asking for the name, address or account of any customer, or for any personal information.\n\nIf the records cover only some of the customers or years, please provide that part under section 28 of the Act. If the totals are not held but unnamed readings for each property are, those would answer the request. If another body holds the records, please transfer the request under section 20.\n\nI would like the records by email, as a spreadsheet if possible.\n\n[Your name]"
+        }
+      },
+      {
+        "id": "santiago-wells",
+        "where": "Santiago, Chile",
+        "what": "How much groundwater do data centres around Santiago pump?",
+        "holder": "Dirección General de Aguas, Chile’s water authority",
+        "status": "open",
+        "known": "Google says one site used up about 541 million litres in 2025. Owners who have been ordered to measure send their readings to the water authority, which publishes them by region. Nobody has said which wells belong to data centres.",
+        "slug": "chile",
+        "cites": [
+          "cl_g_2025",
+          "ml_cl_ordered",
+          "ml_cl_public"
+        ],
+        "calcs": [
+          "cl_l_2025"
+        ],
+        "ask": {
+          "law": "cl-20285",
+          "who": "Anyone",
+          "fee": "Nothing to ask. Copies can cost something.",
+          "page": "https://www.portaltransparencia.cl/",
+          "refusal": "They may point you to the public files, or say that a well has never been ordered to report. That is an answer too. You have 15 working days to appeal to the Consejo para la Transparencia.",
+          "subject": "Solicitud de información: extracciones de agua subterránea para centros de datos, Región Metropolitana, 2020 a 2026",
+          "letter": "A la Dirección General de Aguas:\n\nEn virtud de la Ley 20.285, solicito la siguiente información sobre la Región Metropolitana:\n\n1. Los códigos de las obras de captación registradas en el Software de Monitoreo de Extracciones Efectivas cuyos titulares sean empresas que operan centros de datos, incluidas las de Google en Quilicura y Cerrillos, si las hay.\n2. El volumen total informado para esas obras, en metros cúbicos, por cada año de 2020 a 2025 y lo que va de 2026.\n3. El caudal autorizado de los derechos de aprovechamiento asociados, en litros por segundo.\n4. Para las obras que no informan, si existe una resolución que ordene el monitoreo y la fecha en que debe comenzar.\n\nSi no pueden identificar qué titulares operan centros de datos, basta con los datos de las obras a nombre de Google en esas dos comunas.\n\nSolicito solo información que ya exista, no un análisis nuevo. Una respuesta parcial también me sería útil, ojalá en una planilla. Si la información ya está publicada, les agradecería el enlace y los códigos de obra.\n\nMuchas gracias por su atención.\n\n[Su nombre]",
+          "language": "Spanish",
+          "lang": "es",
+          "english": "To the Dirección General de Aguas:\n\nUnder Ley 20.285, I would like to ask for the following about the Santiago Metropolitan Region:\n\n1. The codes of the wells and intakes registered in the software for monitoring actual extraction whose owners are companies that run data centres, including any of Google’s in Quilicura and Cerrillos.\n2. The total volume reported for them, in cubic metres, for each year from 2020 to 2025 and for 2026 so far.\n3. The flow allowed by the water rights attached to them, in litres per second.\n4. For wells that do not report, whether a resolution orders monitoring, and the date it must start.\n\nIf you cannot tell which owners run data centres, the data for the wells in Google’s name in those two districts is enough.\n\nI am asking only for information that already exists, not for new analysis. A partial answer would still help, ideally as a spreadsheet. If it is already published, I would be grateful for the link and the well codes.\n\nThank you for your time.\n\n[Your name]",
+          "note": "Hum’s own check could not open the office’s page, because the site turned it away. It may open for you. Hum’s Spanish has not been checked by a native speaker. The English version is below."
+        }
+      },
+      {
+        "id": "mesa-water",
+        "where": "Mesa, Arizona",
+        "what": "How much of Mesa’s water goes to data centres?",
+        "holder": "City of Mesa",
+        "status": "open",
+        "known": "All of Mesa’s industry together used around 6 percent of the city’s drinking water in 2024. The data centres’ own part of that isn’t published.",
+        "slug": "phoenix-water",
+        "cites": [
+          "phx_mesa_industrial",
+          "ml_mesa_budget"
+        ],
+        "ask": {
+          "law": "az-records",
+          "who": "Anyone. You have to say that it is not for a commercial purpose, or explain the purpose.",
+          "fee": "Copies can cost something. Ask first.",
+          "page": "https://www.mesaaz.gov/Government/Public-Records-Requests",
+          "refusal": "They may call it private customer information, or say that no record sorts customers this way. There is no office to appeal to, only a court, so try a narrower question first.",
+          "subject": "Public records request: water delivered to data centers, 2020 to 2025",
+          "letter": "Dear City of Mesa,\n\nUnder Arizona’s public records law (A.R.S. 39-121 and following), I would like copies of existing records that show:\n\n1. The total water the City delivered to data centers, in gallons, for each calendar year from 2020 to 2025: drinking water, and reclaimed or other water if any.\n2. The number of data center customers each total covers.\n3. The total yearly water allowance, in gallons or acre-feet, set for data centers under the Large Customer Sustainable Water Allowance.\n\nTotals are enough. I am not asking for customer names, addresses or payment information. If one total would reveal a single customer, please combine it with another year or group and say so.\n\nIf no record gives a total, unnamed yearly readings for these customers would answer the request. If only part of this exists, please send that part.\n\nThis request is not for a commercial purpose. I would like the records by email. Please tell me before doing any work that carries a fee.\n\nThank you for your time.\n\n[Your name]"
+        }
+      },
+      {
+        "id": "southaven-turbines",
+        "where": "Southaven, Mississippi",
+        "what": "How many of the 69 temporary gas turbines by Memphis still run?",
+        "holder": "Mississippi Department of Environmental Quality",
+        "status": "open",
+        "known": "Mississippi has let up to 69 run without permits since August 2025. The company must clear them all by July 2027. Hum found no count of how many still run.",
+        "slug": "memphis",
+        "cites": [
+          "mem_69",
+          "mem_july27",
+          "ml_ms_order"
+        ],
+        "ask": {
+          "law": "ms-records",
+          "who": "Anyone",
+          "fee": "What it costs them to search and copy. Ask for an estimate first.",
+          "page": "https://www.mdeq.ms.gov/about-mdeq/public-records-request/",
+          "refusal": "They may say that the running hours are confidential, or that they have no record. The count is harder to refuse. You can ask the state’s Ethics Commission to look at a refusal.",
+          "subject": "Public records request: temporary turbines at MZX Tech LLC, 2875 Stanton Road, Southaven (DeSoto County)",
+          "letter": "Dear Public Records Office,\n\nFacility: MZX Tech LLC, 2875 Stanton Road, Southaven, DeSoto County (Agency Interest 12592).\n\nUnder the Mississippi Public Records Act, I would like copies of these existing records about the temporary or mobile turbines at this facility:\n\n1. The Agreed Order on their removal, with any schedule and amendments.\n2. The latest record that shows how many temporary turbines are on site, how many are operating and how many have been removed, with its date.\n3. Reports or messages the facility has sent to MDEQ since August 1, 2026 about turbines removed or shut down.\n4. Any record of operating hours or fuel use for these turbines, by month, since August 1, 2025.\n\nIf time is short, items 1 and 2 matter most. If a record is partly confidential, please send the rest. If MDEQ holds no record for an item, please say so.\n\nI would like the records by email. If the cost is likely to be more than $25, please send me an estimate first.\n\nThank you for your time.\n\n[Your name]"
+        }
+      },
+      {
+        "id": "middenmeer-water",
+        "where": "Near Middenmeer, Netherlands",
+        "what": "How much water do the data centres near Middenmeer use, Google’s among them?",
+        "holder": "Netherlands Enterprise Agency (RVO)",
+        "status": "open",
+        "known": "Microsoft reported 31,071 m³ of drinking water for its largest site there in 2025. Hum found no figure for Google’s. Companies can mark an answer as a business secret, and then it isn’t published.",
+        "slug": "netherlands-water",
+        "cites": [
+          "nl_rvo_ms1",
+          "ml_nl_secret",
+          "ml_nl_weigh"
+        ],
+        "ask": {
+          "law": "nl-woo",
+          "who": "Anyone",
+          "fee": "Nothing",
+          "page": "https://www.rvo.nl/onderwerpen/contact/juridische-zaken/woo/verzoek",
+          "refusal": "They may name business secrets, so the letter asks for totals. You can object within 6 weeks, free of charge, and then go to court.",
+          "subject": "Woo-verzoek: watergebruik van datacentra in Hollands Kroon en Noord-Holland, 2023 tot en met 2025",
+          "letter": "Geachte heer, mevrouw,\n\nMet een beroep op de Wet open overheid vraag ik u om de volgende informatie uit de rapportages van datacentra (rapportageplicht energie-efficiëntie datacentra), voor elk van de verslagjaren 2023, 2024 en 2025:\n\n1. Het totale watergebruik en het totale drinkwatergebruik, in kubieke meters, van alle rapporterende datacentra in de gemeente Hollands Kroon samen, en het aantal datacentra in dat totaal.\n2. Dezelfde totalen voor de provincie Noord-Holland.\n3. Voor de datacentra in Hollands Kroon die hun watergebruik als bedrijfsvertrouwelijk hebben aangemerkt: het aantal, en de onderbouwing die zij daarvoor hebben gegeven, voor zover die openbaar kan worden gemaakt.\n\nTotalen zijn genoeg. Als het totaal voor Hollands Kroon niet openbaar kan worden gemaakt, ontvang ik graag in elk geval het totaal voor de provincie.\n\nIk vraag alleen om informatie die u al heeft, niet om een nieuwe analyse. Een gedeeltelijk antwoord helpt ook, het liefst als spreadsheet. Ligt de informatie bij een andere organisatie, dan hoor ik graag bij welke.\n\nHartelijk dank voor uw tijd.\n\n[Uw naam]",
+          "language": "Dutch",
+          "lang": "nl",
+          "english": "Dear Sir or Madam,\n\nUnder the Dutch open government act (Woo), I would like to ask for the following from the reports made by data centres (the duty to report on data centres’ energy efficiency), for each of the reporting years 2023, 2024 and 2025:\n\n1. The total water use and the total drinking water use, in cubic metres, of all reporting data centres in the municipality of Hollands Kroon together, and the number of data centres in that total.\n2. The same totals for the province of North Holland.\n3. For the data centres in Hollands Kroon that marked their water use as a business secret: how many there are, and the reasons they gave, as far as these can be made public.\n\nTotals are enough. If the total for Hollands Kroon cannot be made public, I would still like the total for the province.\n\nI am asking only for information you already have, not for new analysis. A partial answer would still help, ideally as a spreadsheet. If another organisation holds it, please tell me which.\n\nThank you for your time.\n\n[Your name]",
+          "note": "Hum’s Dutch has not been checked by a native speaker. The English version is below."
+        }
+      },
       {
         "id": "northern-ireland-water",
         "where": "Northern Ireland",
@@ -135,17 +482,132 @@
         "status": "released",
         "date": "2026-08-17",
         "figure": "3,542 m³ in 2025/26",
-        "happened": "That is about 3.5 million litres. In 2019/20 it was 4,368 m³. A person asked, and the company went through its meters.",
-        "known": "It covers the sites the company could identify from public information. It says this is not a complete record of every data centre.",
+        "happened": "That is about 3.5 million litres. In 2019/20 it was 4,368 m³. In July 2026 the company had told somebody else that it held no such figures. Less than three weeks later it released seven years of them.",
+        "known": "It covers the sites the company could find from public information. One of them has no meter. The company says this is not a complete record.",
         "slug": "drinking-water",
         "cites": [
-          "mn_ni_2526",
-          "mn_ni_1920",
-          "mn_ni_limits",
-          "mn_ni_public"
+          "mn_niw_year",
+          "mn_niw_first",
+          "mn_niw_july",
+          "mn_niw_limits",
+          "mn_niw_unmetered",
+          "mn_niw_how"
         ],
         "calcs": [
           "mn_ni_l"
+        ]
+      },
+      {
+        "id": "north-west-england-water",
+        "where": "North West England",
+        "what": "How much water goes to data centres around Manchester and Liverpool?",
+        "holder": "United Utilities, the water company",
+        "status": "released",
+        "date": "2026-09-07",
+        "figure": "146,074 m³ in 2025/26",
+        "happened": "That is about 146 million litres for 35 premises. In 2019/20 it was about 153,199 m³, so it has hardly moved in six years. One early enquiry, for four planned data centres, asked for up to 3,685 m³ a day.",
+        "known": "Some meters also serve other premises, and some readings are estimates. The company doesn’t know who owns the sites. The enquiry is not an application, and none has followed.",
+        "slug": "drinking-water",
+        "cites": [
+          "mn_uu_years",
+          "mn_uu_35",
+          "mn_uu_enquiry",
+          "mn_uu_none",
+          "mn_uu_landlord",
+          "mn_uu_metered",
+          "mn_uu_who"
+        ],
+        "calcs": [
+          "mn_uu_l",
+          "mn_uu_day"
+        ]
+      },
+      {
+        "id": "london-760",
+        "where": "London",
+        "what": "Where does “London’s data centres use as much power as 750,000 homes” come from?",
+        "holder": "Greater London Authority (City Hall)",
+        "status": "released",
+        "date": "2026-11-03",
+        "figure": "760 MW is a size, not a use",
+        "happened": "City Hall had said that London’s data centres deliver 760 MW at peak demand. When somebody asked for the source, it said that the figure is the computing power installed, and that the comparison with homes is only a rough one.",
+        "known": "How much electricity London’s data centres really use. Hum found no measured figure for the city.",
+        "slug": "uk",
+        "cites": [
+          "mn_gla_760",
+          "mn_gla_homes",
+          "mn_gla_indicative",
+          "mn_gla_release"
+        ]
+      },
+      {
+        "id": "ireland-water",
+        "where": "Ireland",
+        "what": "How much public water do all of Ireland’s data centres use?",
+        "holder": "Uisce Éireann, the public water company",
+        "status": "released",
+        "date": "2026-10-07",
+        "figure": "6.5 million litres a day at the July peak",
+        "happened": "The company counted 57 data centres on 30 campuses. Even at the peak, in July 2026, they took about 0.36% of the water it produced.",
+        "known": "It leaves out any site that isn’t on the public network, and it gives no figure for a single one.",
+        "slug": "ireland",
+        "cites": [
+          "mn_ie_peak",
+          "mn_ie_share",
+          "mn_ie_57",
+          "mn_ie_other"
+        ]
+      },
+      {
+        "id": "ireland-generators",
+        "where": "Ireland",
+        "what": "How long do Ireland’s data centres run their backup generators?",
+        "holder": "Environmental Protection Agency, Ireland",
+        "status": "released",
+        "date": "2026-10-23",
+        "figure": "72 hours a year, as a typical minimum",
+        "happened": "The agency took this from the yearly reports of sites with a licence. In October 2026 there were 17 of those running.",
+        "known": "Whether the hours are for one generator or for a whole site, and how high they go. The agency doesn’t say.",
+        "slug": "backup-generators",
+        "cites": [
+          "mn_epa_72",
+          "mn_epa_17"
+        ]
+      },
+      {
+        "id": "new-zealand-queue",
+        "where": "New Zealand",
+        "what": "How many data centres are asking to join New Zealand’s power grid?",
+        "holder": "Transpower, the grid company",
+        "status": "released",
+        "date": "2026-08-31",
+        "figure": "34 enquiries",
+        "happened": "11 of them had reached a formal application or gone further.",
+        "known": "How many will be built. The company says that many enquiries never become a connection.",
+        "slug": "world-share",
+        "cites": [
+          "mn_nz_34",
+          "mn_nz_11",
+          "mn_nz_not"
+        ]
+      },
+      {
+        "id": "hillsboro-water",
+        "where": "Hillsboro, Oregon",
+        "what": "How much of Hillsboro’s water goes to data centres?",
+        "holder": "City of Hillsboro",
+        "status": "released",
+        "date": "2026-04-13",
+        "figure": "111 million gallons in 2025, about 1.76%",
+        "happened": "After seven requests, the city put the answers on one page for everybody.",
+        "known": "The city calls these estimates, because it has no separate class for data centres. Part of the city gets its water from somebody else and isn’t counted.",
+        "slug": "oregon",
+        "cites": [
+          "mn_hill_111",
+          "mn_hill_176",
+          "mn_hill_seven",
+          "mn_hill_class",
+          "mn_hill_part"
         ]
       },
       {
@@ -154,36 +616,53 @@
         "what": "How much of the city’s water does Google use?",
         "holder": "City of The Dalles",
         "status": "released",
-        "date": "2022-12",
-        "figure": "434.4 million gallons in 2024",
-        "happened": "A newspaper asked. The city refused, and argued that the records were trade secrets. After a settlement it handed over the figures for 2012 to 2021, and Google said it would no longer keep such figures secret at any of its US sites. The newest figure also came from a records request.",
-        "known": "It is what Google took from the city. How much of it was drinking-quality, and how much came back, is not in that figure.",
+        "date": "2022-12-15",
+        "figure": "434 million gallons in 2024",
+        "happened": "In 2012 it was 104 million. The city first refused, arguing that the figures were trade secrets. After a settlement with a newspaper it released ten years of them, and Google said it would stop keeping such figures secret at all its US sites.",
+        "known": "How much of the water came back, and how much was used up.",
         "slug": "oregon",
         "cites": [
-          "or_opb_water",
-          "mn_dalles_secret",
+          "mn_dalles_434",
+          "mn_dalles_secret_city",
           "mn_dalles_years",
-          "mn_dalles_google"
+          "mn_dalles_secret"
+        ],
+        "calcs": [
+          "mn_dalles_n"
         ]
       },
       {
-        "id": "thames-water",
-        "where": "London and the Thames Valley, England",
-        "what": "How much water does Thames Water supply to data centres?",
-        "holder": "Thames Water",
-        "status": "open",
-        "known": "Hum found no published total for the UK, or for this company.",
-        "slug": "delete-emails",
+        "id": "eu-database",
+        "where": "European Union",
+        "what": "How much electricity and water does each large data centre in the EU use?",
+        "holder": "European Commission",
+        "status": "refused",
+        "date": "2026-06-03",
+        "happened": "Large data centres must report this to an EU database. The Commission refused people who asked for the figures of single sites, and also a request for them without names. It says EU law makes it keep them confidential.",
+        "known": "The Commission publishes totals by country, but only for countries that have checked their figures.",
+        "slug": "data-centre-noise",
         "cites": [
-          "ml_eir_20"
-        ],
-        "ask": {
-          "law": "eir",
-          "who": "Anyone, anywhere",
-          "page": "https://www.thameswater.co.uk/",
-          "subject": "Request for environmental information: water supplied to data centres",
-          "letter": "Hello,\n\nTest.\n\nKind regards,\n[Your name]"
-        }
+          "mn_eu_final",
+          "mn_eu_anon",
+          "mn_eu_rule",
+          "mn_eu_agg"
+        ]
+      },
+      {
+        "id": "uk-gas-count",
+        "where": "United Kingdom",
+        "what": "How many UK data centres make their own power from gas?",
+        "holder": "UK Department for Energy Security and Net Zero",
+        "status": "not-held",
+        "date": "2026-09-08",
+        "happened": "A member of parliament asked. The government doesn’t hold the number. It says that the vast majority of data centres run on the grid.",
+        "known": "72.8 GW of data centres are in the queue for the grid, but the government could not say how many projects that is.",
+        "slug": "uk",
+        "cites": [
+          "mn_uk_gas",
+          "mn_uk_gw",
+          "mn_uk_count"
+        ]
       }
     ]
   },
@@ -380,17 +859,753 @@
     }
   ],
   "sources": {
-    "mn_dalles_google": {
+    "es_rd_limits": {
+      "publisher": "Spain, Real Decreto 1032/2026 of 20 November 2026 on data centres, official gazette (BOE), in Spanish",
+      "quote": "se establecen valores máximos de PUE de 1,25 y de WUE de 0,1",
+      "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "es_rd_hour": {
+      "publisher": "Spain, Real Decreto 1032/2026 of 20 November 2026 on data centres, official gazette (BOE), in Spanish",
+      "quote": "represente al menos el 80 por ciento de la energía consumida en cada hora",
+      "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "es_rd_500f": {
+      "publisher": "Spain, Real Decreto 1032/2026 of 20 November 2026 on data centres, official gazette (BOE), in Spanish",
+      "quote": "las obligaciones a los centros de datos cuya potencia de tecnología de la información sea igual o superior a 500 kW de recogida y publicación de la información",
+      "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "es_rd_force": {
+      "publisher": "Spain, Real Decreto 1032/2026 of 20 November 2026 on data centres, official gazette (BOE), in Spanish",
+      "quote": "Este real decreto entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Estado».",
+      "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "es_rd_new": {
+      "publisher": "Spain, Real Decreto 1032/2026 of 20 November 2026 on data centres, official gazette (BOE), in Spanish",
+      "quote": "se aplicarán a todos los centros de datos que se conecten con posterioridad a su entrada en vigor",
+      "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "es_rd_final80": {
+      "publisher": "Spain, Real Decreto 1032/2026 of 20 November 2026 on data centres, official gazette (BOE), in Spanish",
+      "quote": "deberán acreditar que cubren el 80 por ciento de su consumo total",
+      "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "es_rd_10mw": {
+      "publisher": "Spain, Real Decreto 1032/2026 of 20 November 2026 on data centres, official gazette (BOE), in Spanish",
+      "quote": "se aplicarán a los centros de datos cuya potencia de acceso sea igual o superior a 10 MW",
+      "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "mn_uu_years": {
+      "publisher": "United Utilities (water company for North West England), answers to information requests, 2026",
+      "quote": "Consumption (m3) 153,198.66 150,798.88 143,748.35 147,519.97 149,165.01 143,709.39 146,073.67",
+      "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-965---appendix-1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_uu_who": {
+      "publisher": "United Utilities (water company for North West England), answers to information requests, 2026",
+      "quote": "We do not hold information on who owns and / or operates these data centres.",
+      "url": "https://www.unitedutilities.com/globalassets/missing-eirs/eir-1010_redacted.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_uu_none": {
+      "publisher": "United Utilities (water company for North West England), answers to information requests, 2026",
+      "quote": "United Utilities received no full applications for a new water main or service connection",
+      "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-945-pdf_redacted.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_uu_metered": {
+      "publisher": "United Utilities (water company for North West England), answers to information requests, 2026",
+      "quote": "Estimated consumption has been used when a read is unavailable, using the average daily consumption of previous reads and forward filling.",
+      "url": "https://www.unitedutilities.com/globalassets/missing-eirs/eir-1010_redacted.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_uu_landlord": {
+      "publisher": "United Utilities (water company for North West England), answers to information requests, 2026",
+      "quote": "Landlord meters – these are meters which serve more than one premises, so the full consumption cannot be solely attributed to the specific address / data centre.",
+      "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-731-pdf_redacted.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_uu_enquiry": {
+      "publisher": "United Utilities (water company for North West England), answers to information requests, 2026",
+      "quote": "November 2024 – Predevelopment enquiry received regarding plans for four data centres which would require a total of 3,685m³/day",
+      "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-945-pdf_redacted.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "mn_uu_35": {
+      "publisher": "United Utilities (water company for North West England), answers to information requests, 2026",
+      "quote": "A total of 35 premises have been identified and are included in the figures within Appendix 1.",
+      "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-731-pdf_redacted.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_uk_gw": {
+      "publisher": "UK government, written answers in Parliament, September and November 2026",
+      "quote": "72.8 GW of capacity allocated to data centres in the GB connection queue",
+      "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1937341",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_uk_gas": {
+      "publisher": "UK government, written answers in Parliament, September and November 2026",
+      "quote": "The Government does not hold information on the exact number of data centres that are powered by gas, however the vast majority of these assets are powered by the grid.",
+      "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1935139",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_uk_count": {
+      "publisher": "UK government, written answers in Parliament, September and November 2026",
+      "quote": "It is not currently possible to provide a count of individual projects.",
+      "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1937341",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_nz_not": {
+      "publisher": "Transpower New Zealand",
+      "quote": "Not all initial enquiries proceed to a formal application, and not all enquiries that become a formal application progress to a connection.",
+      "url": "https://fyi.org.nz/request/35197/response/151667/attach/3/OIA27.05%20Response.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_nz_34": {
+      "publisher": "Transpower New Zealand, answer to an information request, 31 August 2026",
+      "quote": "in total there are currently 34 grid-connection enquiries (which includes enquiries prior to, at and beyond the formal application stage) for data centres",
+      "url": "https://fyi.org.nz/request/35197/response/151667/attach/3/OIA27.05%20Response.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_nz_11": {
+      "publisher": "Transpower New Zealand",
+      "quote": "There are currently 11 such enquiries.",
+      "url": "https://fyi.org.nz/request/35197/response/151667/attach/3/OIA27.05%20Response.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_niw_year": {
+      "publisher": "Northern Ireland Water, answers to information requests, July and August 2026",
+      "quote": "2025/26 3,542 m³",
+      "url": "https://www.niwater.com/media/seqcdrkb/2627224-annex-a.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_niw_unmetered": {
+      "publisher": "Northern Ireland Water, answers to information requests, July and August 2026",
+      "quote": "One of the sites identified is unmetered.",
+      "url": "https://www.niwater.com/media/d4gh54tn/2627224.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_niw_limits": {
+      "publisher": "Northern Ireland Water, answers to information requests, July and August 2026",
+      "quote": "They should also not be interpreted as a complete record of the amount of water used by every data centre in Northern Ireland.",
+      "url": "https://www.niwater.com/media/d4gh54tn/2627224.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_niw_july": {
+      "publisher": "Northern Ireland Water, answers to information requests, July and August 2026",
+      "quote": "It therefore does not hold annual average or monthly consumption figures compiled specifically for data centres by water resource or supply area.",
+      "url": "https://www.niwater.com/media/k5cfh5fc/2627174.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_niw_how": {
+      "publisher": "Northern Ireland Water, answers to information requests, July and August 2026",
+      "quote": "NI Water used publicly available information to identify sites understood to operate as data centres",
+      "url": "https://www.niwater.com/media/d4gh54tn/2627224.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_niw_first": {
+      "publisher": "Northern Ireland Water, answers to information requests, July and August 2026",
+      "quote": "2019/20 4,368 m³",
+      "url": "https://www.niwater.com/media/seqcdrkb/2627224-annex-a.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_ie_share": {
+      "publisher": "Uisce Éireann (Irish Water), letter to a committee of the Scottish Parliament, October 2026",
+      "quote": "This represented approximately 0.36% of total national water production.",
+      "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261007_ue_sub.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_ie_peak": {
+      "publisher": "Uisce Éireann (Irish Water), letter to a committee of the Scottish Parliament, October 2026",
+      "quote": "the peak volume was 6.5 million litres per day recorded in July",
+      "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261007_ue_sub.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_ie_other": {
+      "publisher": "Uisce Éireann (Irish Water), letter to a committee of the Scottish Parliament, October 2026",
+      "quote": "We do not maintain data on the source of water for premises that are not connected to our networks.",
+      "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261007_ue_sub.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_ie_57": {
+      "publisher": "Uisce Éireann (Irish Water), letter to a committee of the Scottish Parliament, October 2026",
+      "quote": "The latest review identified 57 data centres across 30 campuses with connections to Uisce Éireann networks in Dublin, Meath, Cork and Louth.",
+      "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261007_ue_sub.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_hill_seven": {
+      "publisher": "City of Hillsboro, Oregon, 2026",
+      "quote": "This FAQ is compiled from seven recent Public Records Requests",
+      "url": "https://www.hillsboro-oregon.gov/Home/Components/News/News/17350",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_hill_part": {
+      "publisher": "City of Hillsboro, Oregon, 2026",
+      "quote": "A section of Hillsboro receives its water service through the Tualatin Valley Water District, so HWD does not have water demand numbers for those locations.",
+      "url": "https://www.hillsboro-oregon.gov/community/data-centers/data-centers-fact-sheet",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_hill_class": {
+      "publisher": "City of Hillsboro, Oregon, 2026",
+      "quote": "HWD does not have a specific ‘Data Center’ class, so estimated numbers are based on information provided by Hillsboro’s Economic Development Department",
+      "url": "https://www.hillsboro-oregon.gov/community/data-centers/data-centers-fact-sheet",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_hill_176": {
+      "publisher": "City of Hillsboro, Oregon, 2026",
+      "quote": "based on 2025 data, data centers receive about 1.76% of Hillsboro’s total water demand",
+      "url": "https://www.hillsboro-oregon.gov/Home/Components/News/News/17350",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "mn_hill_111": {
+      "publisher": "City of Hillsboro, Oregon, 2026",
+      "quote": "About 111 million gallons (MG) were used at data centers, or about 3.4% of total industrial demand.",
+      "url": "https://www.hillsboro-oregon.gov/Home/Components/News/News/17350",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "mn_gla_release": {
+      "publisher": "Greater London Authority, answer to an information request, 3 November 2026",
+      "quote": "99 sites delivering around 760MW at peak demand — the equivalent to the electricity use of 750,000 homes.",
+      "url": "https://www.london.gov.uk/who-we-are/governance-and-spending/sharing-our-information/foi-disclosure-log/eir-data-centre-operational-it-capacity-nov-2026",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "mn_gla_indicative": {
+      "publisher": "Greater London Authority, answer to an information request, 3 November 2026",
+      "quote": "the equivalent number of homes should be regarded as an indicative comparison rather than a precise calculation",
+      "url": "https://www.london.gov.uk/who-we-are/governance-and-spending/sharing-our-information/foi-disclosure-log/eir-data-centre-operational-it-capacity-nov-2026",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_gla_homes": {
+      "publisher": "Greater London Authority, answer to an information request, 3 November 2026",
+      "quote": "It was not derived by converting annual energy consumption using a specific utilisation assumption.",
+      "url": "https://www.london.gov.uk/who-we-are/governance-and-spending/sharing-our-information/foi-disclosure-log/eir-data-centre-operational-it-capacity-nov-2026",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_gla_760": {
+      "publisher": "Greater London Authority, answer to an information request, 3 November 2026",
+      "quote": "The 760MW figure refers to operational IT capacity.",
+      "url": "https://www.london.gov.uk/who-we-are/governance-and-spending/sharing-our-information/foi-disclosure-log/eir-data-centre-operational-it-capacity-nov-2026",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "mn_eu_rule": {
+      "publisher": "European Commission, answer to an access request on AsktheEU.org, 2025 and 2026",
+      "quote": "Commission and Member States concerned shall keep confidential all information and key performance indicators for individual data centres",
+      "url": "https://www.asktheeu.org/request/access_to_data_centres_consumpti/response/60793/attach/2/2025%203469%20reply%20EN%20final.pdf?cookie_passthrough=1",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "mn_eu_final": {
+      "publisher": "European Commission, answer to an access request on AsktheEU.org, 2025 and 2026",
+      "quote": "the requested individual performance reports submitted by each data centre under Article 12 of the Energy Efficiency Directive constitute confidential information",
+      "url": "https://www.asktheeu.org/request/ms_reports_on_data_center_energy/response/65049/attach/2/C%202026%203945%201%20EN%20ACT%20part1%20v2.pdf?cookie_passthrough=1",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_eu_anon": {
+      "publisher": "European Commission, answer to an access request on AsktheEU.org, 2025 and 2026",
+      "quote": "I regret to inform you that your application cannot be granted",
+      "url": "https://www.asktheeu.org/request/documents_regarding_data_centres/response/64015/attach/2/2026%201150%20initial%20answer.pdf?cookie_passthrough=1",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_eu_agg": {
+      "publisher": "European Commission, answer to an access request on AsktheEU.org, 2025 and 2026",
+      "quote": "The data in the dashboard concern only Member States that have so far validated the submitted data",
+      "url": "https://www.asktheeu.org/request/ms_reports_on_data_center_energy/response/65049/attach/2/C%202026%203945%201%20EN%20ACT%20part1%20v2.pdf?cookie_passthrough=1",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_epa_72": {
+      "publisher": "Environmental Protection Agency, Ireland, letter to a committee of the Scottish Parliament, October 2026",
+      "quote": "Typical minimum run times from submitted Annual Environmental Reports are 72 hours per annum.",
+      "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261023_iepa_sub.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_epa_17": {
+      "publisher": "Environmental Protection Agency, Ireland, letter to a committee of the Scottish Parliament, October 2026",
+      "quote": "As of October 2026, there are 17 data centres that are licensed and activity commenced",
+      "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261023_iepa_sub.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_dalles_434": {
+      "publisher": "Oregon Public Broadcasting",
+      "quote": "Google’s annual water use has gone from 104 million gallons in 2012 to 434 million gallons in 2024",
+      "url": "https://opb.org/article/2026/01/23/the-dalles-mayor-data-center-google",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ml_za_tshwane": {
+      "publisher": "Daily Maverick, 11 February 2026",
+      "quote": "The City of Tshwane provided a 2025 spreadsheet of water meter readings for five (unnamed) commercial properties in the city, but refused to provide any data on electricity consumption on the basis that this was “private customer data”.",
+      "url": "https://www.dailymaverick.co.za/article/2026-02-11-why-the-clouds-of-secrecy-over-the-impacts-of-sa-data-centre-growth/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ml_za_right": {
+      "publisher": "South Africa, Promotion of Access to Information Act 2 of 2000, section 11",
+      "quote": "A requester must be given access to a record of a public body if",
+      "url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_za_joburg_days": {
+      "publisher": "City of Johannesburg, Access to information",
+      "quote": "The requester will be informed within 30 (thirty) days of receipt of the request whether the request has been granted or not.",
+      "url": "https://eservices.joburg.org.za/pages/AccessToInformation.aspx",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_za_fee": {
+      "publisher": "South African justice department, PAIA questions and answers",
+      "quote": "The “request fee” payable by every requester R100.00",
+      "url": "https://justice.gov.za/paia/PAIA-FAQ.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_za_extend": {
+      "publisher": "South African justice department, PAIA questions and answers",
+      "quote": "period of 30 days by another period of 30 calendar days, however only one extension is allowed",
+      "url": "https://justice.gov.za/paia/PAIA-FAQ.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_za_covers": {
+      "publisher": "South African justice department, PAIA questions and answers",
+      "quote": "“Public Bodies” include National and Provincial Government Departments, Municipalities and",
+      "url": "https://justice.gov.za/paia/PAIA-FAQ.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_uk_wrc": {
+      "publisher": "H2O Global News, reporting the WRc study for England’s water market",
+      "quote": "current potable water consumption by data centres in England is estimated at around 1,879,000 cubic metres per year",
+      "url": "https://h2oglobalnews.com/data-centre-water-use-report-england",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ml_uk_reg7": {
+      "publisher": "UK, Environmental Information Regulations 2004, regulation 7",
+      "quote": "the public authority may extend the period of 20 working days referred to in the provisions in paragraph (2) to 40 working days if it reasonably believes that the complexity and volume of the information requested means that it is impracticable",
+      "url": "https://www.legislation.gov.uk/uksi/2004/3391/regulation/7",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_uk_reg5": {
+      "publisher": "UK, Environmental Information Regulations 2004, regulation 5",
+      "quote": "Information shall be made available under paragraph (1) as soon as possible and no later than 20 working days after the date of receipt of the request.",
+      "url": "https://www.legislation.gov.uk/uksi/2004/3391/regulation/5",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_uk_reg12": {
+      "publisher": "UK, Environmental Information Regulations 2004, regulation 12",
+      "quote": "A public authority shall apply a presumption in favour of disclosure.",
+      "url": "https://www.legislation.gov.uk/uksi/2004/3391/regulation/12",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_nl_who": {
+      "publisher": "Netherlands Enterprise Agency (RVO), Wet open overheid, in Dutch",
+      "quote": "Iedereen mag een Woo-verzoek doen.",
+      "url": "https://www.rvo.nl/over-ons/juridische-zaken/wet-openbaarheid-van-bestuur",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_nl_weigh": {
+      "publisher": "Netherlands Enterprise Agency (RVO), data centres’ duty to report, in Dutch",
+      "quote": "u kunt een vraag alleen als bedrijfsvertrouwelijk aanmerken als u kunt aantonen dat het belang van vertrouwelijkheid zwaarder weegt dan het belang van openbaarheid",
+      "url": "https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eed-auditplicht/rapportageplicht-datacentra",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_nl_weeks": {
+      "publisher": "Netherlands Enterprise Agency (RVO), asking for information, in Dutch",
+      "quote": "Binnen 4 weken nemen wij een besluit op uw verzoek.",
+      "url": "https://www.rvo.nl/onderwerpen/contact/juridische-zaken/woo/verzoek",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_nl_secret": {
+      "publisher": "Netherlands Enterprise Agency (RVO), data centres’ duty to report, in Dutch",
+      "quote": "In de rapportage kunt u per vraag aangeven dat uw antwoord bedrijfsvertrouwelijk is. Dat antwoord wordt dan niet gepubliceerd.",
+      "url": "https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eed-auditplicht/rapportageplicht-datacentra",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_nl_free": {
+      "publisher": "Dutch government site for businesses, asking for information, in Dutch",
+      "quote": "Een Woo-verzoek is gratis.",
+      "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/informatie-opvragen-bij-de-overheid-woo-verzoek/",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_nl_appeal": {
+      "publisher": "Netherlands Enterprise Agency (RVO), asking for information, in Dutch",
+      "quote": "U kunt binnen 6 weken na ons besluit hiertegen bezwaar maken.",
+      "url": "https://www.rvo.nl/onderwerpen/contact/juridische-zaken/woo/verzoek",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_ms_order": {
+      "publisher": "Memphis Flyer, 2026",
+      "quote": "The company said it entered into an agreement with MDEQ detailing the removal of the turbines.",
+      "url": "https://www.memphisflyer.com/environmental-groups-call-out-spacexai-and-mdeq-over-agreed-order/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ml_ms_days": {
+      "publisher": "Mississippi Administrative Code, title 11, rule 1-2.4 (MDEQ)",
+      "quote": "for review or reproduction as soon as practicable, but no later than seven (7) working days from the date of receipt of the request",
+      "url": "https://www.law.cornell.edu/regulations/mississippi/11-Miss-Code-R-SS-1-2-4",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_ms_14": {
+      "publisher": "Mississippi Administrative Code, title 11, rule 1-2.4 (MDEQ)",
+      "quote": "(14) working days from MDEQ's receipt of the original request",
+      "url": "https://www.law.cornell.edu/regulations/mississippi/11-Miss-Code-R-SS-1-2-4",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_mesa_budget": {
+      "publisher": "City of Mesa, Mesa’s water reliability and preparedness",
+      "quote": "In 2019, the Mesa City Council approved the Large Customer Sustainable Water Allowance ordinance to manage large commercial/industrial water users",
+      "url": "https://www.mesaaz.gov/residents/water/water-shortage",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_in_who": {
+      "publisher": "India, Right to Information Act 2005, section 3",
+      "quote": "Subject to the provisions of this Act, all citizens shall have the right to information.",
+      "url": "https://cic.gov.in/sites/default/files/RTI-Act_English.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_in_told": {
+      "publisher": "The News Minute, published by Newslaundry, 16 April 2026",
+      "quote": "said the board had only recently been instructed to begin gathering this information",
+      "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ml_in_nottracked": {
+      "publisher": "The News Minute, published by Newslaundry, 16 April 2026",
+      "quote": "officials confirmed the board has not tracked the water supplied to data centres as a separate category",
+      "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ml_in_fee": {
+      "publisher": "RightToInformation.wiki, a guide to the Karnataka rules",
+      "quote": "An RTI application to a Karnataka State public authority costs ₹10",
+      "url": "https://righttoinformation.wiki/file-rti-in-karnataka",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ml_in_days": {
+      "publisher": "India, Right to Information Act 2005, section 7",
+      "quote": "as expeditiously as possible, and in any case within thirty days of the receipt of the",
+      "url": "https://cic.gov.in/sites/default/files/RTI-Act_English.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_ie_strict": {
+      "publisher": "Ireland, S.I. 133 of 2007, article 10",
+      "quote": "The grounds for refusal of a request for environmental information shall be interpreted on a restrictive basis having regard to the public interest served by disclosure.",
+      "url": "https://www.irishstatutebook.ie/eli/2007/si/133/made/en/print",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_ie_month": {
+      "publisher": "Ireland, Access to Information on the Environment Regulations (S.I. 133 of 2007), revised text by the Law Reform Commission, article 7",
+      "quote": "not later than one month from the date on which such request is received by the public authority concerned",
+      "url": "https://revisedacts.lawreform.ie/eli/2007/si/133/revised/en/html",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_ie_fee50": {
+      "publisher": "Ireland, S.I. 615 of 2014, amending the appeal fee",
+      "quote": "a fee of €50 shall be charged for making an appeal to the Commissioner under article 12",
+      "url": "https://www.irishstatutebook.ie/eli/2014/si/615/made/en/print",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_ie_commercial": {
+      "publisher": "Ireland, S.I. 133 of 2007, article 9",
+      "quote": "commercial or industrial confidentiality, where such confidentiality is provided for in national or Community law to protect a legitimate economic interest",
+      "url": "https://www.irishstatutebook.ie/eli/2007/si/133/made/en/print",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_es_who": {
+      "publisher": "Spain, Ley 19/2013 on transparency, article 12, in Spanish",
+      "quote": "Todas las personas tienen derecho a acceder a la información pública",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_es_source": {
+      "publisher": "Spain, technical plan for the yearly statistics on energy use in services (IOE 23109), in Spanish",
+      "quote": "Para los consumos eléctricos, las comercializadoras eléctricas",
+      "url": "https://ine.es/normativa/leyes/cse/proyecto_ConsumoyAlmacenamientoEnergetico_Servicios.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_es_month": {
+      "publisher": "Spain, Ley 27/2006 on access to environmental information, article 10, in Spanish",
+      "quote": "En el plazo máximo de un mes desde la recepción de la solicitud en el registro de la autoridad pública competente para resolverla, con carácter general.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-13010",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_es_holder": {
+      "publisher": "Spain, technical plan for the yearly statistics on energy use in services (IOE 23109), on the site of the statistics office INE, in Spanish",
+      "quote": "La unidad responsable de la operación es la Subdirección General de Prospectiva, Estrategia y Normativa en Materia de Energía",
+      "url": "https://ine.es/normativa/leyes/cse/proyecto_ConsumoyAlmacenamientoEnergetico_Servicios.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_ea_page": {
+      "publisher": "Environment Agency, how to make a request, GOV.UK",
+      "quote": "This page outlines how to make a request for information under Freedom of Information 2000",
+      "url": "https://www.gov.uk/guidance/environment-agency-make-a-request-for-information-under-foi-or-eir",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_ea_metered": {
+      "publisher": "The Ecologist, 1 July 2026",
+      "quote": "Using metered water usage data from around 200 data centres from 2024-5, the Environment Agency identified a clear summer peak in water demand from data centres",
+      "url": "https://theecologist.org/2026/jul/01/data-centres-cooling-drives-heatwave-demand",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ml_de_who": {
+      "publisher": "Germany, Umweltinformationsgesetz, § 3, in German",
+      "quote": "Jede Person hat nach Maßgabe dieses Gesetzes Anspruch auf freien Zugang zu Umweltinformationen",
+      "url": "https://www.gesetze-im-internet.de/uig_2005/BJNR370410004.html",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_de_part": {
+      "publisher": "German environment agency UBA, 2026, in German",
+      "quote": "dass der veröffentlichte Datensatz im Rechenzentrumsregister nicht den gesamten Rechenzentrumsbestand in Deutschland abbildet",
+      "url": "https://www.umweltbundesamt.de/themen/rechenzentrumsregister-daten-widerlegen-hohe",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ml_de_month": {
+      "publisher": "Germany, Umweltinformationsgesetz, § 3, in German",
+      "quote": "Die Frist beginnt mit Eingang des Antrags bei der informationspflichtigen Stelle, die über die Informationen verfügt, und endet 1. mit Ablauf eines Monats",
+      "url": "https://www.gesetze-im-internet.de/uig_2005/BJNR370410004.html",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_de_482": {
+      "publisher": "netzpolitik.org, 2026, in German",
+      "quote": "Anfang Juli hatten laut Wirtschaftsministerium insgesamt gerade mal 482 Rechenzentren ihre Verbrauchsdaten für das Berichtsjahr 2025 an das Nationale Rechenzentrumsregister gemeldet.",
+      "url": "https://netzpolitik.org/2026/intransparente-rechenzentren-ein-armutszeugnis-fuer-die-bundesregierung/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ml_cl_who": {
+      "publisher": "Chile, water authority DGA, questions and answers, 17 August 2026, in Spanish",
+      "quote": "Toda persona puede presentar una solicitud de información a la DGA, en formato electrónico, a través del Portal de Transparencia",
+      "url": "https://dga.mop.gob.cl/uploads/sites/13/2026/08/preguntas-frecuentes-17-08-2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_cl_public": {
+      "publisher": "Chile, water authority DGA, questions and answers, 17 August 2026, in Spanish",
+      "quote": "están disponibles archivos en formato csv que contienen las extracciones históricas informadas en cada una de las regiones, estos archivos se actualizan una vez al día",
+      "url": "https://dga.mop.gob.cl/uploads/sites/13/2026/08/preguntas-frecuentes-17-08-2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_cl_ordered": {
+      "publisher": "Chile, water authority DGA, questions and answers, 17 August 2026, in Spanish",
+      "quote": "Todos los titulares de derechos de aprovechamiento de aguas que por Resolución DGA Regional se les haya ordenado el Monitoreo de Extracciones Efectivas",
+      "url": "https://dga.mop.gob.cl/uploads/sites/13/2026/08/preguntas-frecuentes-17-08-2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_cl_days": {
+      "publisher": "Chile, water authority DGA, how it answers the public, 1 June 2026, in Spanish",
+      "quote": "seleccionando la Dirección General de Aguas, plazo de respuesta 20 días hábiles",
+      "url": "https://dga.mop.gob.cl/uploads/sites/13/2026/06/Protocolo_Atencion_Ciudadana-1junio-2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_cl_appeal": {
+      "publisher": "Chile, transparency council, General Instruction 10, in Spanish",
+      "quote": "ante el Consejo para la Transparencia en el plazo de 15 días hábiles contado desde la notificación de la denegación de acceso",
+      "url": "https://www.consejotransparencia.cl/wp-content/uploads/2026/03/Instruccion-General-N%C2%B010-sobre-Procedimiento-de-Acceso-a-la-Informacion.Acuerdo-S_N_17-DIC-2011.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_az_who": {
+      "publisher": "Arizona Revised Statutes 39-121.01",
+      "quote": "Any person may request to examine or be furnished copies, printouts or photographs of any public record during regular office hours",
+      "url": "https://www.azleg.gov/ars/39/00121-01.htm",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ml_az_prompt": {
+      "publisher": "Arizona Revised Statutes 39-121.01",
+      "quote": "Access to a public record is deemed denied if a custodian fails to promptly respond to a request for production of a public record",
+      "url": "https://www.azleg.gov/ars/39/00121-01.htm",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "mn_dalles_secret_city": {
       "publisher": "Reporters Committee for Freedom of the Press, 15 December 2022",
-      "quote": "the tech company would no longer seek to protect its site-level water-use numbers as a trade secret at any of its data centers nationwide",
+      "quote": "arguing that the records are “trade secrets” exempt from disclosure under the Oregon Public Records Law",
       "url": "https://www.rcfp.org/dalles-google-oregonian-settlement/",
       "retrieved": "2026-12-27",
       "kind": "report",
       "checked": "page"
     },
     "mn_dalles_secret": {
-      "publisher": "Reporters Committee for Freedom of the Press, 15 December 2022",
-      "quote": "arguing that the records are “trade secrets” exempt from disclosure under the Oregon Public Records Law",
+      "publisher": "Reporters Committee for Freedom of the Press",
+      "quote": "a Google spokesperson told the Associated Press that the tech company would no longer seek to protect its site-level water-use numbers as a trade secret at any of its data centers nationwide",
       "url": "https://www.rcfp.org/dalles-google-oregonian-settlement/",
       "retrieved": "2026-12-27",
       "kind": "report",
@@ -402,46 +1617,6 @@
       "url": "https://www.rcfp.org/dalles-google-oregonian-settlement/",
       "retrieved": "2026-12-27",
       "kind": "report",
-      "checked": "page"
-    },
-    "ml_eir_20": {
-      "publisher": "UK law: Environmental Information Regulations 2004, regulation 5",
-      "quote": "no later than 20 working days after the date of receipt of the request",
-      "url": "https://www.legislation.gov.uk/uksi/2004/3391/regulation/5",
-      "retrieved": "2026-12-27",
-      "kind": "rule",
-      "checked": "page"
-    },
-    "mn_ni_public": {
-      "publisher": "Northern Ireland Water, answer to an information request, reference 2627224, 17 August 2026",
-      "quote": "NI Water used publicly available information to identify sites understood to operate as data centres",
-      "url": "https://www.niwater.com/media/d4gh54tn/2627224.pdf",
-      "retrieved": "2026-12-27",
-      "kind": "report",
-      "checked": "page"
-    },
-    "mn_ni_limits": {
-      "publisher": "Northern Ireland Water, answer to an information request, reference 2627224, 17 August 2026",
-      "quote": "They should also not be interpreted as a complete record of the amount of water used by every data centre in Northern Ireland.",
-      "url": "https://www.niwater.com/media/d4gh54tn/2627224.pdf",
-      "retrieved": "2026-12-27",
-      "kind": "report",
-      "checked": "page"
-    },
-    "mn_ni_1920": {
-      "publisher": "Northern Ireland Water, answer to an information request, reference 2627224, 17 August 2026, Annex A",
-      "quote": "2019/20 4,368 m³",
-      "url": "https://www.niwater.com/media/seqcdrkb/2627224-annex-a.pdf",
-      "retrieved": "2026-12-27",
-      "kind": "measured",
-      "checked": "page"
-    },
-    "mn_ni_2526": {
-      "publisher": "Northern Ireland Water, answer to an information request, reference 2627224, 17 August 2026, Annex A",
-      "quote": "2025/26 3,542 m³",
-      "url": "https://www.niwater.com/media/seqcdrkb/2627224-annex-a.pdf",
-      "retrieved": "2026-12-27",
-      "kind": "measured",
       "checked": "page"
     },
     "se_siwi": {
@@ -7188,38 +8363,6 @@
       "kind": "forecast",
       "checked": "page"
     },
-    "es_rd_draft": {
-      "publisher": "Government of Spain (ministries for the Ecological Transition, Economy and Digital Transformation), press note on the draft royal decree on data centres, 27 August 2026, in Spanish",
-      "quote": "inician el trámite de audiencia pública, por la vía de urgencia, del Proyecto de Real Decreto por el que se regulan los requisitos de sostenibilidad energética, medioambiental y de resiliencia y soberanía digital aplicables a los centros de datos",
-      "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/08/27-08-26/270826NdP.RD%20Centros%20de%20Datos.pdf",
-      "retrieved": "2026-11-15",
-      "kind": "rule",
-      "checked": "page"
-    },
-    "es_rd_80": {
-      "publisher": "Government of Spain (ministries for the Ecological Transition, Economy and Digital Transformation), press note on the draft royal decree on data centres, 27 August 2026, in Spanish",
-      "quote": "Busca que cumplan los estándares europeos de eficiencia hídrica y energética más exigentes, y respalden con nueva generación renovable, cada hora de funcionamiento, el 80% de su consumo energético",
-      "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/08/27-08-26/270826NdP.RD%20Centros%20de%20Datos.pdf",
-      "retrieved": "2026-11-15",
-      "kind": "rule",
-      "checked": "page"
-    },
-    "es_rd_1mw": {
-      "publisher": "Government of Spain (ministries for the Ecological Transition, Economy and Digital Transformation), press note on the draft royal decree on data centres, 27 August 2026, in Spanish",
-      "quote": "gracias al establecimiento de requisitos a las instalaciones mayores de 1 MW de potencia eléctrica",
-      "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/08/27-08-26/270826NdP.RD%20Centros%20de%20Datos.pdf",
-      "retrieved": "2026-11-15",
-      "kind": "rule",
-      "checked": "page"
-    },
-    "es_rd_500": {
-      "publisher": "Government of Spain (ministries for the Ecological Transition, Economy and Digital Transformation), press note on the draft royal decree on data centres, 27 August 2026, in Spanish",
-      "quote": "todos los centros de datos mayores de 500 kW deberán remitir al MITECO los datos relativos a su eficiencia energética y su sostenibilidad, de acuerdo con el citado Reglamento Delegado (UE) 2024/1364, para su publicación con carácter anual.",
-      "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/08/27-08-26/270826NdP.RD%20Centros%20de%20Datos.pdf",
-      "retrieved": "2026-11-15",
-      "kind": "rule",
-      "checked": "page"
-    },
     "es_iea_seven": {
       "publisher": "IEA, commentary “Overcoming energy constraints is key to delivering on Europe’s data centre goals” (November 2025)",
       "quote": "In Spain, planned projects are seven times larger on average.",
@@ -8566,6 +9709,21 @@
     }
   },
   "calcs": {
+    "mn_uu_day": {
+      "text": "The company writes the enquiry as 3,685m³/day, for four data centres",
+      "expr": "3*1000+685",
+      "result": 3685
+    },
+    "mn_dalles_n": {
+      "text": "2012 to 2021 is 10 years of figures",
+      "expr": "2021-2012+1",
+      "result": 10
+    },
+    "mn_uu_l": {
+      "text": "146,073.67 m³ × 1,000 litres = about 146 million litres in 2025/26. In 2019/20 it was 153,198.66, or about 153,199. Rounded, 2025/26 is 146,074",
+      "expr": "146073.67*1000/1e6",
+      "result": 146.07
+    },
     "mn_ni_l": {
       "text": "3,542 m³ × 1,000 litres = about 3.5 million litres in 2025/26",
       "expr": "3542*1000/1e6",
@@ -11848,7 +13006,7 @@
         "Nobody has measured whether deleting files makes a data centre use any less water. Drives may keep running either way, and copies can stay in backups.",
         "Hum’s sums count the drive only, not the servers, network and cooling around it, so the true figure is somewhat higher, though still tiny next to a leak.",
         "A per-email water figure said to come from the Environment Agency appears in news stories, but Hum couldn’t find it on any government page.",
-        "Hum found no published total for the water UK data centres use."
+        "How much water all UK data centres use. One study estimates about 1,879,000 m³ a year for England. Hum found no measured total for the whole UK."
       ],
       "next": {
         "deeper": "bottle-of-water",
@@ -11857,6 +13015,7 @@
       },
       "share": "Deleting old emails and photos won’t help in a drought. Keeping 1,000 photos for a year uses about 160 to 470 ml of water, by Hum’s sums. A leaky loo can waste 200 to 400 litres a day.",
       "cites": [
+        "ml_uk_wrc",
         "del_gov_tip",
         "del_gov_loo",
         "del_gov_yorks",
@@ -13209,7 +14368,7 @@
       "result": "Between 0.3% and 2.4% in 2024: the figures don’t agree",
       "plain": "Somewhere between 0.3% and 2.4% in 2024. The EU’s statistics office has the lowest figure, a consultancy the highest. Projects with grid permits add up to far more than is running today.",
       "reveal": "0.3%, in the figures of the EU’s statistics office. A consultancy’s estimate is about 8 times as high. Hum found no explanation for the gap.",
-      "answer": "Between 0.3% and 2.4% in 2024, because the published figures don’t agree. Eurostat, the EU’s statistics office, has the lowest: 0.3% of Spain’s electricity in 2024. That is about 0.75 TWh (Hum’s arithmetic). The association of Spanish electricity companies estimated 1.7 to 3.5 TWh, or about 0.7% to 1.4%. The consultancy DNV has the highest: more than 6 TWh. Red Eléctrica, the grid operator, put the country’s total demand that year at 248,811 GWh, about 249 TWh, so that is about 2.4%. The highest is about 8 times the lowest, and Hum found no explanation of the gap. DNV expects about 12 TWh in 2030 and says it could reach 26 TWh in 2050. Those are forecasts. DNV says new sites, especially around Madrid and Barcelona, have driven the growth so far. The bigger story is what has been asked for. The government says data-centre projects have been given rights to connect more than 12 GW to the grid since 2021. That is capacity, not energy, and a permit is not a building. For scale, the highest demand on mainland Spain’s grid in 2025 was 40,070 MW, about 40 GW. So the permits add up to about 30% of that peak. Spain’s own AI strategy expects data centres to need only 3.5 to 4 GW of electricity demand in 2030. The permits are more than 3 times that. The IEA says the projects planned in Spain are seven times larger on average than the data centres running today. In August 2026 the government published a draft decree. Data centres above 1 MW would have to back 80% of their energy use with new renewable power, hour by hour, and meet the strictest European classes for energy and water efficiency. Data centres above 500 kW would have to send their energy and sustainability data to the ministry, to be published every year.",
+      "answer": "Between 0.3% and 2.4% in 2024, because the published figures don’t agree. Eurostat, the EU’s statistics office, has the lowest: 0.3% of Spain’s electricity in 2024. That is about 0.75 TWh (Hum’s arithmetic). The association of Spanish electricity companies estimated 1.7 to 3.5 TWh, or about 0.7% to 1.4%. The consultancy DNV has the highest: more than 6 TWh. Red Eléctrica, the grid operator, put the country’s total demand that year at 248,811 GWh, about 249 TWh, so that is about 2.4%. The highest is about 8 times the lowest, and Hum found no explanation of the gap. DNV expects about 12 TWh in 2030 and says it could reach 26 TWh in 2050. Those are forecasts. DNV says new sites, especially around Madrid and Barcelona, have driven the growth so far. The bigger story is what has been asked for. The government says data-centre projects have been given rights to connect more than 12 GW to the grid since 2021. That is capacity, not energy, and a permit is not a building. For scale, the highest demand on mainland Spain’s grid in 2025 was 40,070 MW, about 40 GW. So the permits add up to about 30% of that peak. Spain’s own AI strategy expects data centres to need only 3.5 to 4 GW of electricity demand in 2030. The permits are more than 3 times that. The IEA says the projects planned in Spain are seven times larger on average than the data centres running today. New rules became law on 20 November 2026. Data centres that ask for 10 MW or more, and connect after that, have to cover 80% of their electricity use with new renewable power, matched hour by hour, and meet strict limits for energy and water. Data centres with 500 kW or more of computing power have to send their energy and water data to the ministry every year, to be published.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). Depending on which figure is right, Spain is far below that or well above it.",
       "you": false,
       "why": "The government says Spain attracts data centres because of where it sits, its climate and its lead in renewable power. That is why requests have run far ahead of what is built.",
@@ -13240,7 +14399,6 @@
       "dontknow": [
         "Which figure is right. Eurostat’s 0.3% and DNV’s 2.4% are for the same year. They may not count the same data centres, but Hum found no explanation.",
         "How much will be built. Permits and announcements are not data centres. The IEA says that if every announced project were built, data-centre capacity in countries like Spain would be around 10% of today’s peak demand, and that not all of them will be completed. Grid permits add up to more than that.",
-        "Whether the new rules will pass as written. The decree was a draft in public consultation in August 2026. Hum found no final text when it checked.",
         "How much water Spain’s data centres use. Hum found no official figure, for the country or for regions such as Aragón.",
         "How much of it is AI. Nobody publishes that for Spain."
       ],
@@ -13251,6 +14409,13 @@
       },
       "share": "How much of Spain’s electricity do data centres use? Between 0.3% and 2.4% in 2024: the EU’s figure and a consultancy’s are about 8 times apart. Projects with grid permits add up to more than 12 GW.",
       "cites": [
+        "es_rd_hour",
+        "es_rd_limits",
+        "es_rd_10mw",
+        "es_rd_final80",
+        "es_rd_new",
+        "es_rd_force",
+        "es_rd_500f",
         "es_eurostat",
         "es_aelec",
         "es_dnv_twh",
@@ -13259,10 +14424,6 @@
         "es_ree_peak",
         "es_gov_12gw",
         "es_gov_ai",
-        "es_rd_draft",
-        "es_rd_80",
-        "es_rd_1mw",
-        "es_rd_500",
         "es_iea_seven",
         "es_iea_peak",
         "es_iea_notall",

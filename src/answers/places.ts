@@ -70,7 +70,7 @@ export const PLACES: Place[] = [
     names: ['Ireland', 'Republic of Ireland', 'Dublin', 'Cork', 'Eire'], regions: ['IE'] },
   { slug: 'great-britain', name: 'Great Britain', where: 'in Great Britain', region: 'Europe', main: 'uk', also: ['uk-bills'], share: PLAIN_SHARE, country: 'United Kingdom', letter: 'Great Britain',
     rows: [['bills', 'uk-bills'], ['What is planned', 'uk', 'The queue is far bigger', 'Requests to connect data centres', 'NESO expects about 5.2 GW'], ['What is expected next', 'uk', 'The grid operator, NESO', 'The meters showed', 'NESO’s forecast was', 'In 2026 it lowered'], ['Having your say', 'what-can-i-do', 'In England, for example']],
-    gaps: [['delete-emails', 'Hum found no published total for the water UK']],
+    gaps: [['delete-emails', 'How much water all UK data centres use']],
     names: ['Great Britain', 'United Kingdom', 'UK', 'Britain', 'England', 'Scotland', 'Wales', 'London', 'Slough'], near: ['Northern Ireland'], regions: ['GB'] },
   { slug: 'germany', name: 'Germany', where: 'in Germany', region: 'Europe', main: 'germany', share: PLAIN_SHARE, country: 'Germany', letter: 'Germany',
     rows: [['Rules for data centres', 'germany', 'Under its Energy Efficiency Act', 'Data centres that open from July 2026', 'That rises to'], ['What is expected next', 'germany', 'A study for the economy ministry', 'The grid regulator plans']],
@@ -85,7 +85,7 @@ export const PLACES: Place[] = [
     rows: [['What is planned', 'sweden', 'On 1 December 2026, requests', 'A request is not a building, and MW', 'Two of the largest, Google'], ['A pause for big new users', 'sweden', 'On 3 December 2026 Svenska', 'Until 30 June 2027, nobody', 'It makes an exception'], ['Power prices', 'sweden', 'Svenska kraftnät’s own simulations', 'On prices, EdgeConneX points'], ['noise|Around Skellefteå', 'sweden', 'In Skellefteå, more than', 'The company says it will meet'], ['clean', 'sweden', 'About 93% of the electricity'], ['What is expected next', 'sweden', 'The bank SEB expects', 'Svenska kraftnät’s scenarios']],
     names: ['Sweden', 'Sverige', 'Stockholm', 'Skellefteå', 'Luleå', 'Timrå', 'Torsboda', 'Sundsvall', 'Gävle', 'Sandviken', 'Staffanstorp', 'Gothenburg', 'Göteborg', 'Malmö'], regions: ['SE'] },
   { slug: 'spain', name: 'Spain', where: 'in Spain', region: 'Europe', main: 'spain', source: 'es_eurostat', share: /has the lowest: (?<pct>[\d.]+)% of Spain’s electricity in (?<year>\d{4})/, of: 'the lowest of three figures', country: 'Spain', letter: 'Spain',
-    rows: [['What is planned', 'spain', 'The government says data-centre projects', 'That is capacity, not energy', 'For scale, the highest demand', 'So the permits add up'], ['Rules for new data centres', 'spain', 'In August 2026 the government published', 'Data centres above 1 MW']],
+    rows: [['What is planned', 'spain', 'The government says data-centre projects', 'That is capacity, not energy', 'For scale, the highest demand', 'So the permits add up'], ['Rules for new data centres', 'spain', 'New rules became law on 20 November', 'Data centres that ask for 10 MW', 'Data centres with 500 kW']],
     names: ['Spain', 'España', 'Madrid', 'Barcelona', 'Aragón', 'Zaragoza'], regions: ['ES'] },
 
   { slug: 'india', name: 'India', where: 'in India', region: 'Asia and the Middle East', main: 'india', also: ['india-water'], source: 'in_share', share: /in (?<year>\d{4})\. That is an estimate by S&P[^]*?about (?<pct>[\d.]+)% of all the electricity generated/, of: 'share of generation', country: 'India', grid: 'india', letter: 'India',

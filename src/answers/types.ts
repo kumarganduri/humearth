@@ -206,6 +206,8 @@ export interface MissingAsk {
   language?: string;
   lang?: string;
   english?: string;
+  /** What Hum couldn't check about it: a page that turned its check away, a language nobody has read over. */
+  note?: string;
 }
 
 /** One missing number. Every figure a reader sees in it is in a cited quote or sum (the letters carry only years and units). */

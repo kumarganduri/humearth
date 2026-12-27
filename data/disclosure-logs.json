@@ -2,6 +2,41 @@
  {
   "name": "Northern Ireland Water",
   "where": "Northern Ireland",
-  "url": "https://www.niwater.com/about-us/publication-scheme/lists-and-registers/information-request-disclosure/"
+  "url": "https://www.niwater.com/api/logs/getitems?querystring=%3Fkeywords%3Ddata%20centre%26log%3Dinformation%20request%20items&appendItems=false&loaded=0"
+ },
+ {
+  "name": "United Utilities",
+  "where": "North West England",
+  "url": "https://unitedutilities.com/corporate/responsibility/environment/environmental-information-regulations/united-utilities-eir-disclosure-log"
+ },
+ {
+  "name": "Greater London Authority",
+  "where": "London",
+  "url": "https://www.london.gov.uk/who-we-are/governance-and-spending/sharing-our-information/foi-disclosure-log"
+ },
+ {
+  "name": "Scottish Government",
+  "where": "Scotland",
+  "url": "https://www.gov.scot/search/?q=%22data+centres%22&type=foi-eir-release&sort=date"
+ },
+ {
+  "name": "GOV.UK departments and agencies",
+  "where": "United Kingdom",
+  "url": "https://www.gov.uk/search/transparency-and-freedom-of-information-releases.atom?keywords=%22data+centres%22&content_store_document_type%5B%5D=foi_release"
+ },
+ {
+  "name": "AsktheEU.org (requests to EU bodies)",
+  "where": "European Union",
+  "url": "https://www.asktheeu.org/en/search/%22data%20centres%22/all"
+ },
+ {
+  "name": "FYI.org.nz (requests in New Zealand)",
+  "where": "New Zealand",
+  "url": "https://fyi.org.nz/search/%22data%20centre%22/all"
+ },
+ {
+  "name": "EECA, New Zealand",
+  "where": "New Zealand",
+  "url": "https://www.eeca.govt.nz/about/contact-us/official-information/previous-official-information-act-responses/"
  }
 ]

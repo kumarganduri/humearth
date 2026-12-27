@@ -194,11 +194,15 @@ export function validateMissing(src: AnswersSource, slugs: Set<string>): string[
       for (const f of ['who', 'subject', 'letter'] as const) if (!str(a[f])) errs.push(`${key}.ask.${f}: required`);
       if (!str(a.law) || !isObj((m.laws as Record<string, unknown>)[a.law])) errs.push(`${key}.ask.law: unknown law "${a.law}"`);
       for (const f of ['page', 'site'] as const) if ((f === 'page' || a[f] !== undefined) && (!str(a[f]) || !/^https:\/\//.test(a[f] as string))) errs.push(`${key}.ask.${f}: an https address`);
-      if (str(a.letter) && !a.letter.includes('[Your name]')) errs.push(`${key}.ask.letter: leave "[Your name]" for the person who sends it`);
+      if (str(a.letter) && !(a.lang ? /\[[^\]]{3,40}\]\s*$/ : /\[Your name\]/).test(a.letter)) errs.push(`${key}.ask.letter: leave "[Your name]" (in the letter’s language) for the person who sends it`);
       if ((a.language === undefined) !== (a.english === undefined) || (a.language === undefined) !== (a.lang === undefined)) errs.push(`${key}.ask: a letter in another language needs language, lang and english`);
     }
     const pool = [1, ...(Array.isArray(x.cites) ? x.cites : []).flatMap((k) => { const s = src.sources?.[k as string]; return s ? [...numbersIn(s.quote), ...numbersIn(s.publisher)] : []; }),
       ...(Array.isArray(x.calcs) ? x.calcs : []).flatMap((k) => { const c = src.calcs?.[k as string]; return c ? [c.result, ...numbersIn(c.text)] : []; })];
+    if (isObj(x.ask)) {
+      const law = (m.laws as Record<string, { deadline?: string; cites?: string[] }>)[x.ask.law as string], legal = [...pool, ...(law?.cites ?? []).flatMap((k) => numbersIn(src.sources?.[k]?.quote ?? ''))];
+      for (const [f, t] of [['ask.who', x.ask.who], ['ask.fee', x.ask.fee], ['ask.refusal', x.ask.refusal], ['law.deadline', law?.deadline]] as const) for (const n of str(t) ? numbersIn(t) : []) if (!legal.some((p) => close(p, n, 1e-9))) errs.push(`${key}.${f}: ${n} is not in any quote of the card or its law`);
+    }
     for (const f of ['what', 'known', 'figure', 'happened'] as const) for (const n of str(x[f]) ? numbersIn(x[f] as string) : []) if (!pool.some((p) => close(p, n, 1e-9))) errs.push(`${key}.${f}: ${n} is not in any of its quotes or sums`);
   });
   return errs;

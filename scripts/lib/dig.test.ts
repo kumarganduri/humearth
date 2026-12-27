@@ -15,6 +15,10 @@ describe('the dig', () => {
     const e = entriesIn('<h3>Water for data centres</h3><div><p><a href="/1.pdf">Response</a></p></div><h3>Data centre noise</h3><h3>Leaks</h3><a href="/3.pdf">Response</a>', log);
     expect(e.map((x) => [x.text, x.url])).toEqual([['Water for data centres', 'https://water.example/1.pdf'], ['Data centre noise', 'https://water.example/log']]);
   });
+  it('lists the same words once, with their document, and skips a search page’s own counts', () => {
+    const e = entriesIn('<h2>26 results for data centres</h2><div><p>Data centres and water</p></div><li><b>Data centres and water</b> <a href="/9.pdf">Letter</a></li>', log);
+    expect(e.map((x) => x.url)).toEqual(['https://water.example/9.pdf']);
+  });
   it('reports each entry once, and keeps what it has seen in the issue', () => {
     const e = entriesIn(page, log), first = newOnes(e, [log.name], EMPTY, '2026-12-28');
     expect(first.fresh).toHaveLength(3);

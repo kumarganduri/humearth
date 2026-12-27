@@ -32,13 +32,13 @@ const when = (d: string) => (d.length === 7 ? `${MONTHS[Number(d.slice(5)) - 1]}
 const newest = (a: MissingNumber, b: MissingNumber) => (b.date ?? '').localeCompare(a.date ?? '');
 const count = (n: number, one: string, many = one) => `<li><b class="num">${n}</b> ${n === 1 ? one : many}</li>`;
 
-function sourcesLine(cites: string[], src: AnswersSource): string {
+function sourcesLine(cites: string[], src: AnswersSource, full = false): string {
   const seen = new Set<string>();
   const links = cites.flatMap((k) => {
     const s = src.sources[k]!;
     if (seen.has(s.url)) return [];
     seen.add(s.url);
-    const people = s.publisher.split(' (')[0]!, name = (people.includes(' & ') ? people : people.split(',')[0]!).trim();
+    const people = s.publisher.split(' (')[0]!, name = full ? s.publisher : (people.includes(' & ') ? people : people.split(',')[0]!).trim(); // three sources called "UK" tell nobody which rule is which
     return [`<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(name)}</a> (quote checked ${dateWords(s.retrieved)})`];
   });
   return `<p class="src">Source${links.length > 1 ? 's' : ''}: ${links.join('; ')}</p>`;
@@ -52,11 +52,12 @@ function askHtml(m: MissingNumber, a: MissingAsk, src: AnswersSource): string {
   const law = src.missing!.laws[a.law]!, id = `mi-${m.id}`;
   return `<details class="mi-ask"><summary>Ask for it: the request, ready to send</summary><div>
 <dl class="mi-facts"><div><dt>Who may ask</dt><dd>${esc(a.who)}</dd></div><div><dt>The law</dt><dd>${esc(law.name)}</dd></div><div><dt>Time to answer</dt><dd>${esc(law.deadline)}</dd></div>${a.fee ? `<div><dt>Cost</dt><dd>${esc(a.fee)}</dd></div>` : ''}</dl>
-${sourcesLine(law.cites, src)}
+${sourcesLine(law.cites, src, true)}
 <label for="${id}">The request${a.language ? `, in ${esc(a.language)}` : ''}. Change any word.</label>
 <textarea id="${id}" rows="12" autocomplete="off"${a.lang ? ` lang="${esc(a.lang)}"` : ''}>${esc(`${a.subject}\n\n${a.letter}`)}</textarea>
 ${a.english ? `<details class="mi-en"><summary>What it says, in English</summary><p class="mi-pre">${esc(a.english)}</p></details>` : ''}
 <div class="mi-do"><button type="button" class="btn solid js-only" data-copy="${id}">Copy the request</button><a class="btn" href="${esc(a.page)}" rel="noopener noreferrer">Open the office’s own page</a>${a.site ? `<a class="btn quiet" href="${esc(a.site)}" rel="noopener noreferrer">Or use a public request site</a>` : ''}<span class="muted" role="status"></span></div>
+${a.note ? `<p class="muted">${esc(a.note)}</p>` : ''}
 ${a.refusal ? `<p><b>If they say no:</b> ${esc(a.refusal)}</p>` : ''}
 <p><b>Sent it?</b> <a href="${esc(tellUrl(m))}" rel="noopener noreferrer">Tell Hum on GitHub</a>, and this card will say that somebody has asked, so the office isn’t asked twice.</p>
 </div></details>`;

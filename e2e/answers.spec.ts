@@ -23,7 +23,7 @@ for (const [w, h] of [[390, 664], [375, 667], [1280, 720]] as const) {
 
 test('front door: four things to do, and each link opens its page', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.fd-do a')).toHaveCount(4);
+  await expect(page.locator('[aria-labelledby="do-h"] .fd-do a')).toHaveCount(4);
   for (const [path, title] of [['/your-ai-year#y-c-h', 'Your year of AI'], ['/lighter', 'Use AI with less energy'], ['/letter', 'Write to the people who decide'], ['/anywhere', 'Hum on any page']] as const) {
     await page.goto('/');
     await page.locator(`.fd-do a[href="${path}"]`).click();

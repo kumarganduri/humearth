@@ -25,7 +25,7 @@ describe('the missing numbers', () => {
   it('the letters are polite, ask for records that exist, and accuse nobody', () => {
     for (const m of all) if (m.ask) {
       const t = `${m.ask.letter} ${m.ask.english ?? ''}`;
-      expect(t, m.id).not.toMatch(/\b(?:demand|insist|immediately|refuse|secret|hid(?:e|ing|den)|scandal|cover[- ]up)\b/i);
+      expect(t.replace(/business secrets?/g, ''), m.id).not.toMatch(/\b(?:demand|insist|immediately|refuse|secret|hid(?:e|ing|den)|scandal|cover[- ]up)\b/i);
       expect(t.length, m.id).toBeLessThan(5000);
       expect(m.ask.letter, m.id).not.toMatch(/@|\bHum\b/); // nobody writes in Hum's name
     }
