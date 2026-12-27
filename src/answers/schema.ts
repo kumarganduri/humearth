@@ -173,6 +173,7 @@ export function validateForecasts(src: AnswersSource): string[] {
     else ids.add(x.id);
     for (const f of ['who', 'place', 'what'] as const) if (!str(x[f])) errs.push(`${key}.${f}: required`);
     if (!str(x.actual.by)) errs.push(`${key}.actual.by: who measured or estimated it`);
+    for (const f of ['who', 'what', 'scope', 'why']) if (str(x[f]) && /[A-Za-z]'[A-Za-z]/.test(x[f] as string)) errs.push(`${key}.${f}: a straight apostrophe; Hum’s own words use ’`);
     if (!['TWh', 'GWh', 'MW', '%'].includes(x.unit as string)) errs.push(`${key}.unit: TWh, GWh, MW or %`);
     if (!str(x.said) || !/^\d{4}(-\d{2}){0,2}$/.test(x.said)) errs.push(`${key}.said: when, YYYY-MM-DD, YYYY-MM or YYYY`);
     if (!(typeof x.for === 'number' && Number.isInteger(x.for) && x.for >= Number(String(x.said).slice(0, 4)))) errs.push(`${key}.for: a year, not before it was said`);
@@ -210,6 +211,7 @@ export function validatePromises(src: AnswersSource, slugs: Set<string>): string
     else if (ids.has(x.id)) errs.push(`${key}.id: used twice`);
     else ids.add(x.id);
     for (const f of ['who', 'what', 'dueWords'] as const) if (!str(x[f])) errs.push(`${key}.${f}: required`);
+    for (const f of ['who', 'what', 'dueWords', 'outcome', 'watch']) if (str(x[f]) && /[A-Za-z]'[A-Za-z]/.test(x[f] as string)) errs.push(`${key}.${f}: a straight apostrophe; Hum’s own words use ’`);
     if (!PROMISE_KINDS.includes(x.kind as string)) errs.push(`${key}.kind: one of ${PROMISE_KINDS.join(', ')}`);
     if (!PROMISE_STATUS.includes(x.status as string)) errs.push(`${key}.status: one of ${PROMISE_STATUS.join(', ')}`);
     if (!str(x.slug) || !slugs.has(x.slug)) errs.push(`${key}.slug: unknown answer "${x.slug}"`);

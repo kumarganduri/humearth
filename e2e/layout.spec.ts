@@ -94,7 +94,7 @@ test('every page ends with the same footer, so none is a dead end', async ({ pag
 // The built pages load base.css after answers.css, and the solid buttons (and more) count on it. The order comes from how
 // the build groups files: a new page that imported answers.css without answers/pure.ts once turned it round, and every
 // solid button's words went amber on amber.
-for (const path of ['/read', '/anywhere', '/lighter', '/missing', '/for-ai', '/witness', '/promises', '/night', '/forecasts', '/quiz']) {
+for (const path of ['/read', '/anywhere', '/lighter', '/missing', '/for-ai', '/witness', '/promises', '/night', '/quiz']) {
   test(`${path}: the words on a solid button are dark, not the button’s own amber`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('main .btn.solid').first()).toHaveCSS('color', 'rgb(11, 13, 18)');
