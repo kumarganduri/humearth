@@ -299,6 +299,62 @@
     }
   ],
   "sources": {
+    "li_text": {
+      "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
+      "quote": "After controlling for the model family and the number of GPUs in the engine, the regression explains 86% of the variation in measured GPU energy.",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "li_reread": {
+      "publisher": "Zeke Hausfather, climate scientist, The Climate Brink, 5 August 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "Some 96% of the tokens are cache reads where the agent re-reads its own context at each of those 14,000 steps. This matters enormously for the energy estimate, because a cached token is much cheaper to re-read than a fresh one is to process.",
+      "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "li_small": {
+      "publisher": "Zeke Hausfather, climate scientist, The Climate Brink, 5 August 2026 (his own estimate from his own Claude Code logs)",
+      "quote": "sending simple tasks to smaller models uses perhaps 5 to 7 times less energy per token than defaulting to a frontier model",
+      "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "li_effort": {
+      "publisher": "Hugging Face, AI Energy Score v2 (open models, measured)",
+      "quote": "The 20B class shows a 4.8x difference between its high and low reasoning modes, while the 120B class has a much smaller 1.6x swing.",
+      "url": "https://huggingface.co/blog/sasha/ai-energy-score-v2",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "li_clear": {
+      "publisher": "Anthropic, Claude Code documentation, Manage costs effectively (read December 2026)",
+      "quote": "Use /clear to start fresh when switching to unrelated work. Stale context wastes tokens on every subsequent message.",
+      "url": "https://code.claude.com/docs/en/costs",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "li_teams": {
+      "publisher": "Anthropic, Claude Code documentation, Manage costs effectively (read December 2026)",
+      "quote": "Agent teams use approximately 7x more tokens than standard sessions when teammates run in plan mode",
+      "url": "https://code.claude.com/docs/en/costs",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "li_where": {
+      "publisher": "OpenAI Help Center, ChatGPT Custom Instructions (read December 2026)",
+      "quote": "Custom instructions are available on all plans on Web, Desktop, iOS, and Android.",
+      "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
     "et_beef60": {
       "publisher": "Our World in Data, Environmental Impacts of Food Production (updated 2022), from Poore & Nemecek (2018), Science; world average",
       "quote": "Producing a kilogram of beef, for example, emits 60 kilograms of greenhouse gasses (CO2-equivalents).",

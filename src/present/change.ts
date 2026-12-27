@@ -61,5 +61,6 @@ export function changeHtml(u: Usage, on: ChangeKey[], c: Constants, burgerKg: nu
   const rows = list.map((x) => `<li><button type="button" class="chg" data-change="${x.key}" aria-pressed="${on.includes(x.key)}"><span class="box" aria-hidden="true"></span><span class="w">${esc(x.label)}</span><span class="s num">saves ${esc(kwh(x.savedWh))} a year</span></button></li>`).join('');
   return `<ul class="chgs">${rows}</ul>
 <p class="chg-after" id="y-after">${esc(afterLine(u, on.filter((k) => list.some((x) => x.key === k)), c))}</p>
-<p class="chg-scale">${esc(scaleLine(u, c, burgerKg))} <a href="/q/everyday-things">AI next to everyday things</a>.</p>`;
+<p class="chg-scale">${esc(scaleLine(u, c, burgerKg))} <a href="/q/everyday-things">AI next to everyday things</a>.</p>
+<p><a href="/lighter">Settings that cut it without asking less</a></p>`;
 }

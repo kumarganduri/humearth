@@ -1,6 +1,6 @@
 {
-  "contentHash": "7253e3638ef10074",
-  "builtAt": "2026-12-26",
+  "contentHash": "4adabf37b21eae87",
+  "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
     "one-question",
@@ -177,6 +177,12 @@
       "q": "What does that number mean? A converter for MW, GW and TWh",
       "sub": "Turn a headline’s number into phone charges, homes and a share of the world’s data centres",
       "keys": "convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt"
+    },
+    {
+      "href": "/lighter",
+      "q": "Use AI with less energy: settings and habits",
+      "sub": "With text to paste into ChatGPT or a coding agent",
+      "keys": "less save saving reduce cut lower tips tip advice habits settings custom instructions agents.md claude.md codex cursor tokens efficient efficiently greener green lighter; use less energy; reduce my ai use; save energy; how to use ai less"
     },
     {
       "href": "/guess",
@@ -426,6 +432,10 @@
     }
   ],
   "companies": [
+    "li_text",
+    "li_clear",
+    "li_teams",
+    "li_where",
     "oai_p90",
     "oai_use",
     "oai_mean",

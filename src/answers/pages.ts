@@ -13,6 +13,7 @@ import { PLANNED_PATH, plannedBody } from './planned';
 import { LETTER_PATH, letterBody } from './letter';
 import { READ_PATH, readBody } from './read';
 import { ANYWHERE_PATH, anywhereBody } from './anywhere';
+import { LIGHTER_PATH, lighterBody } from './lighter';
 import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, sumsBody } from './extra';
 import { holdHtml } from './hold';
 import { dotLine, timesFit, todaySlug } from './pure';
@@ -38,7 +39,7 @@ export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href=
 
 /** Everything else, once, on /about: what it is in a line, so nobody has to guess from a name. */
 export const EVERYTHING: [heading: string, links: [href: string, name: string, what: string][]][] = [
-  ['Try it', [['/guess', 'Three guesses', 'Drag a circle, then see the real size'], ['/read', 'Read a story with Hum', 'Paste a news story and get notes beside it'], ['/anywhere', 'Hum on any page', 'A button that opens the story you’re reading in Hum'], ['/quiz', 'True or false?', 'Ten guesses, and a link that deals a friend the same ten'], ['/your-ai-year', 'Your year of AI', 'Your own use, added up'], ['/convert', 'Converter', 'What does 1 GW mean?'], ['/today', 'Today', 'One question a day']]],
+  ['Try it', [['/guess', 'Three guesses', 'Drag a circle, then see the real size'], ['/read', 'Read a story with Hum', 'Paste a news story and get notes beside it'], ['/anywhere', 'Hum on any page', 'A button that opens the story you’re reading in Hum'], ['/quiz', 'True or false?', 'Ten guesses, and a link that deals a friend the same ten'], ['/your-ai-year', 'Your year of AI', 'Your own use, added up'], ['/lighter', 'Use AI with less energy', 'Settings, habits and text to paste'], ['/convert', 'Converter', 'What does 1 GW mean?'], ['/today', 'Today', 'One question a day']]],
   ['Look it up', [['/topics', 'All topics', 'Every answer, by topic'], ['/claims', 'Claims, checked', 'Every verdict in one list'], ['/in-brief', 'In brief', 'Every answer in a line or two'], ['/near-a-data-centre', 'Living near a data centre', 'Noise, water, bills, jobs'], ['/planned', 'A data centre is planned near you', 'One sheet for its size, with questions for the meeting'], ['/glossary', 'Glossary', 'The words and units'], ['/new', 'What’s new', 'The latest answers, and a feed']]],
   ['See it', [['/earth', 'The Earth', 'Data centres next to countries'], ['/live', 'Live', 'What AI uses while you watch'], ['/question', 'One question', 'Follow it from your phone and back'], ['/2030', '2030', 'Choose the power, see the CO₂'], ['/daily', 'More or less?', 'A daily pair to compare']]],
   ['Check Hum', [['/how-we-know', 'How we know', 'The method and every source'], ['/sources', 'Source check', 'What a weekly script found, and couldn’t read'], ['/sums', 'Hum’s sums', 'Every sum, to retype'], ['/corrections', 'Corrections', 'What Hum got wrong and fixed']]],
@@ -180,6 +181,10 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     title: 'Hum on any page: one button for news stories', description: 'Add one button to your browser. Press it on a news story about AI and energy, and the story opens in Hum with notes beside it. Free, and nothing to install.',
     path: ANYWHERE_PATH, ...pageCard('anywhere', src), nav: READ_PATH, body: anywhereBody(), script: '/src/anywhere.ts',
   });
+  out['lighter.html'] = pageShell({
+    title: 'Use AI with less energy: settings and habits', description: 'How to cut the energy your AI use takes, with text to paste into ChatGPT or a coding agent. Every tip has its source.',
+    path: LIGHTER_PATH, ...pageCard('lighter', src), body: lighterBody(src), script: '/src/lighter.ts',
+  });
   out['claims.html'] = pageShell({
     title: 'Claims about AI and data centres, checked · Hum', description: 'What people say about AI’s electricity, water and CO₂, sorted by verdict: false, partly true, true, and nobody knows. Every verdict links to its sources.',
     path: '/claims', ...pageCard('claims', src), body: claimsBody(src), ld: claimsLd(src), nav: '/topics',
@@ -218,7 +223,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/your-ai-year'], ['/sources'], ['/near-a-data-centre'], ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/anywhere'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], ['/your-ai-year'], ['/lighter'], ['/sources'], ['/near-a-data-centre'], ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/anywhere'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -336,6 +341,7 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
     { href: '/corrections', q: 'Corrections: what Hum got wrong and fixed', sub: 'The day, what was wrong, and what the site says now', keys: 'correction corrections corrected mistake mistakes error errors wrong fixed fix retraction retracted accuracy; what did hum get wrong' },
     { href: '/how-we-know', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
     { href: '/convert', q: 'What does that number mean? A converter for MW, GW and TWh', sub: 'Turn a headline’s number into phone charges, homes and a share of the world’s data centres', keys: 'convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt' },
+    { href: '/lighter', q: 'Use AI with less energy: settings and habits', sub: 'With text to paste into ChatGPT or a coding agent', keys: 'less save saving reduce cut lower tips tip advice habits settings custom instructions agents.md claude.md codex cursor tokens efficient efficiently greener green lighter; use less energy; reduce my ai use; save energy; how to use ai less' },
     { href: '/guess', q: 'Three guesses: how much electricity does AI use?', sub: 'Drag a circle until it looks right, then see the real size', keys: 'guess guesses guessing game play drag circle size scale visual compare interactive; three guesses' },
     { href: '/read', q: 'Read a news story with Hum', sub: 'Paste it: Hum marks what it has checked and explains the numbers', keys: 'read article articles news story paste check fact checker factcheck text annotate headline journalist; check an article; check this article; fact check an article' },
     { href: '/anywhere', q: 'Hum on any page: a button for your browser', sub: 'Press it on a news story, and the story opens in Hum with notes beside it', keys: 'button browser bookmark bookmarks bookmarklet extension plugin addon add-on toolbar install chrome firefox safari edge app phone anywhere; browser extension; hum on any page' },
@@ -459,6 +465,7 @@ export function homeBody(src: AnswersSource): string {
   <h2 id="do-h">What you can do</h2>
   <ul class="fd-do">
     <li><a href="/your-ai-year#y-c-h"><span class="big">Change your own year</span><span class="line">Set how you use AI, switch on a change, and see what it saves.</span></a></li>
+    <li><a href="/lighter"><span class="big">Use AI with less energy</span><span class="line">Habits that help, with settings to paste into ChatGPT or a coding agent.</span></a></li>
     <li><a href="/letter"><span class="big">Write to the people who decide</span><span class="line">A polite, sourced letter to your council, your electricity company or an AI company.</span></a></li>
     <li><a href="/anywhere"><span class="big">Check any news story</span><span class="line">One click on a news site opens the story here, with Hum’s notes beside it.</span></a></li>
   </ul>
