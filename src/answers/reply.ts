@@ -134,7 +134,7 @@ export const WORDS: Record<string, Words> = {
     open: 'I looked this up, and you’re right, in some places at least.',
     ask: 'Which ones did you hear about?',
     short: ['Louisiana has approved ten', 'Georgia approved a plan'],
-    numbers: ['In Louisiana, Entergy asked', 'The customer’s name', 'On 16 December 2026 they approved', 'That makes ten', 'How much gas would'],
+    numbers: ['In Louisiana, Entergy asked', 'The customer’s name', 'On 16 December 2026 regulators approved', 'That makes ten', 'How much gas would'],
   },
   'coal-kept-open': {
     open: 'I looked this up. You’re right about some of them.',

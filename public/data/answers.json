@@ -1,5 +1,5 @@
 {
-  "contentHash": "3a0497973f85e4da",
+  "contentHash": "64fc93f977c5f545",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -155,10 +155,16 @@
       "keys": "place UAE United Arab Emirates Emirates Dubai Abu Dhabi Saudi Arabia Riyadh Gulf Middle East"
     },
     {
+      "href": "/place/south-africa",
+      "q": "Data centres in South Africa: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place South Africa Johannesburg Cape Town Durban Pretoria Isando Gauteng Western Cape"
+    },
+    {
       "href": "/place/africa",
       "q": "Data centres in Nigeria and the rest of Africa: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
-      "keys": "place Nigeria Lagos Abuja Africa South Africa Johannesburg Cape Town"
+      "keys": "place Nigeria Lagos Abuja Africa"
     },
     {
       "href": "/place/australia",
@@ -570,6 +576,10 @@
     }
   ],
   "companies": [
+    "za_teraco",
+    "za_post2030",
+    "za_surplus",
+    "za_550",
     "la_w_use",
     "la_w_reg",
     "la_20",
@@ -2902,6 +2912,28 @@
       "world": "Data centres worldwide used about 1.5% of electricity in 2024 (IEA). The IEA calls their new demand a significant near-term driver of growth for gas-fired and coal-fired power.",
       "you": false,
       "share": "What does Meta’s giant data centre mean for people in Louisiana? Ten new gas plants. The power company says homes will save about $100 a year. Opponents say people could be left with the cost."
+    },
+    {
+      "slug": "south-africa",
+      "q": "Will data centres bring back load shedding in South Africa?",
+      "cat": "Your bills and the grid",
+      "keys": "south africa load shedding loadshedding eskom johannesburg cape town durban pretoria isando teraco blackouts power cuts coal water western cape gauteng",
+      "type": "how-much",
+      "guess": {
+        "prompt": "By November 2026, how many days in a row had South Africa gone without load shedding?",
+        "options": [
+          "About 5",
+          "About 55",
+          "More than 550",
+          "More than 5,000"
+        ],
+        "right": 2
+      },
+      "result": "Not now: there is power to spare. After 2030, Eskom isn’t sure",
+      "reveal": "More than 550 days, since May 2025, by Eskom’s count. The power company now has more than it can sell.",
+      "world": "Data centres used about 1.5% of the world’s electricity in 2024 (IEA). All of Africa’s used about 1.6 TWh in 2025, about 0.33% of the world’s data-centre electricity.",
+      "you": false,
+      "share": "Will data centres bring back load shedding in South Africa? Not now: Eskom has power to spare. But it warns that the country could run short after 2030, when old coal plants are due to have closed."
     }
   ]
 }

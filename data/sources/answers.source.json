@@ -304,6 +304,142 @@
     }
   ],
   "sources": {
+    "za_44": {
+      "publisher": "Business Day, 31 August 2026, reporting five civil society organisations",
+      "quote": "could consume more than 4.4-billion litres of water annually",
+      "url": "https://www.businessday.co.za/news/2026-08-31-groups-urge-inquiry-into-data-centres-water-use/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "za_better": {
+      "publisher": "Sunday Times (TimesLIVE), 28 August 2026",
+      "quote": "Eskom’s improved generation performance and reduced electricity demand have helped keep load-shedding at bay.",
+      "url": "https://www.timeslive.co.za/news/south-africa/2026-08-28-possible-power-shortfalls-after-2030-despite-current-surplus-as-eskom-is-scheduled-to-shut-down-coal-plants/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "za_age": {
+      "publisher": "Thomson Reuters Foundation, published by TimesLIVE, 22 July 2026",
+      "quote": "to manage rising demand that ageing infrastructure could not handle",
+      "url": "https://www.timeslive.co.za/news/south-africa/2026-07-22-south-africas-data-centre-gold-rush-risks-resource-crunch/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "za_solar": {
+      "publisher": "Sunday Times (TimesLIVE), 28 August 2026",
+      "quote": "electricity demand has declined significantly over the years due to rooftop solar panels that have been installed by consumers",
+      "url": "https://www.timeslive.co.za/news/south-africa/2026-08-28-possible-power-shortfalls-after-2030-despite-current-surplus-as-eskom-is-scheduled-to-shut-down-coal-plants/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "za_nostats": {
+      "publisher": "Daily Maverick, 11 February 2026",
+      "quote": "no official statistics are readily available at a national or local level in South Africa",
+      "url": "https://www.dailymaverick.co.za/article/2026-02-11-why-the-clouds-of-secrecy-over-the-impacts-of-sa-data-centre-growth/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "za_teraco": {
+      "publisher": "Thomson Reuters Foundation, published by TimesLIVE, 22 July 2026, quoting Teraco, the largest operator",
+      "quote": "A 30-megawatt data centre using a closed-loop cooling system would consume the same amount of water as the average restaurant on an annual basis",
+      "url": "https://www.timeslive.co.za/news/south-africa/2026-07-22-south-africas-data-centre-gold-rush-risks-resource-crunch/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "za_inquiry": {
+      "publisher": "Business Day, 31 August 2026",
+      "quote": "calling for a national public inquiry and a new regulatory framework for data centres",
+      "url": "https://www.businessday.co.za/news/2026-08-31-groups-urge-inquiry-into-data-centres-water-use/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "za_groups": {
+      "publisher": "Business Day, 31 August 2026, reporting five civil society organisations",
+      "quote": "South Africa has more than 60 known data centres with a disclosed combined capacity of about 500MW, according to the submission.",
+      "url": "https://www.businessday.co.za/news/2026-08-31-groups-urge-inquiry-into-data-centres-water-use/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "za_cap": {
+      "publisher": "Thomson Reuters Foundation, published by TimesLIVE, 22 July 2026",
+      "quote": "South Africa now hosts more than 50 data centres with a combined capacity of 350 megawatts",
+      "url": "https://www.timeslive.co.za/news/south-africa/2026-07-22-south-africas-data-centre-gold-rush-risks-resource-crunch/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "za_coal": {
+      "publisher": "Sunday Times (TimesLIVE), 28 August 2026",
+      "quote": "several of Eskom’s coal-fired power stations scheduled for decommissioning between 2027 and 2030",
+      "url": "https://www.timeslive.co.za/news/south-africa/2026-08-28-possible-power-shortfalls-after-2030-despite-current-surplus-as-eskom-is-scheduled-to-shut-down-coal-plants/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "za_post2030": {
+      "publisher": "Sunday Times (TimesLIVE), 28 August 2026, quoting Eskom",
+      "quote": "While the current surplus of power is welcomed as it means no load-shedding, system adequacy assessments indicate a deficiency for the period post-2030",
+      "url": "https://www.timeslive.co.za/news/south-africa/2026-08-28-possible-power-shortfalls-after-2030-despite-current-surplus-as-eskom-is-scheduled-to-shut-down-coal-plants/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "za_2035": {
+      "publisher": "TechCentral, 17 December 2026",
+      "quote": "For Eskom, that is modest. On TechCentral’s calculation, an extra 7.77TWh a year, reached only in 2035",
+      "url": "https://techcentral.co.za/eskom-data-centre-demand-forecast/289719/",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "za_ei_share": {
+      "publisher": "TechCentral, 17 December 2026 (its own sum)",
+      "quote": "about 4.6% of the 168.1TWh Eskom now expects to sell in its current financial year",
+      "url": "https://techcentral.co.za/eskom-data-centre-demand-forecast/289719/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "za_ei": {
+      "publisher": "TechCentral, 17 December 2026, reporting Electron Intelligence, an energy research firm",
+      "quote": "South Africa accounts for 77% of the increase, or 7.77TWh a year.",
+      "url": "https://techcentral.co.za/eskom-data-centre-demand-forecast/289719/",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "za_2gw": {
+      "publisher": "TechCentral, 17 December 2026, quoting Eskom’s interim results",
+      "quote": "with around 2GW expected to connect by FY2029",
+      "url": "https://techcentral.co.za/eskom-data-centre-demand-forecast/289719/",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "za_surplus": {
+      "publisher": "SAnews (South African government news agency), December 2026, reporting Eskom",
+      "quote": "for the first time in more than 10 years, the power utility has an estimated surplus capacity of up to 5GW over the next few years",
+      "url": "https://www.sanews.gov.za/node/86018",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "za_550": {
+      "publisher": "EWN, 30 November 2026, reporting Eskom’s interim results",
+      "quote": "more than 550 consecutive days without load shedding since May 2025",
+      "url": "https://www.ewn.co.za/2026/11/30/eskom-reports-r248bn-interim-profit-as-operational-recovery-gathers-pace",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
     "la_largest": {
       "publisher": "Louisiana Economic Development, 13 July 2026",
       "quote": "Becoming One of the Largest Data Centers in History",
@@ -9107,7 +9243,7 @@
       "result": "Yes, in named cases, like Meta’s data centre in Louisiana",
       "plain": "Yes, in named places. Louisiana has approved ten new gas plants to power one Meta data centre. Georgia approved a plan with more gas for users like data centres.",
       "reveal": "Regulators have approved ten gas plants for Meta’s site: three of 754 MW each in August 2025, and seven more, about 5,300 MW, in December 2026.",
-      "answer": "Yes, in some places, and the utilities’ own filings say so. In Louisiana, Entergy asked regulators to build three new gas plants of 754 MW each to serve a large new customer in Richland Parish. The customer’s name was hidden in the filing; it is now known to be Meta, for a data centre. Regulators approved the plants in August 2025, and Entergy expects two of them online in late 2028. On 16 December 2026 they approved seven more for the same site, about 5,300 MW, by four votes to one. That makes ten. Entergy says Meta pays its share of the costs, and that the plants will also strengthen the grid for everyone. In Georgia, Georgia Power asked to build more than 3,600 MW of new gas plants as part of a plan of about 9,900 MW, approved in December 2025, to serve fast-growing “large-load” customers such as data centres.",
+      "answer": "Yes, in some places, and the utilities’ own filings say so. In Louisiana, Entergy asked regulators to build three new gas plants of 754 MW each to serve a large new customer in Richland Parish. The customer’s name was hidden in the filing; it is now known to be Meta, for a data centre. Regulators approved the plants in August 2025, and Entergy expects two of them online in late 2028. On 16 December 2026 regulators approved seven more for the same site, about 5,300 MW, by four votes to one. That makes ten. Entergy says Meta pays its share of the costs, and that the plants will also strengthen the grid for everyone. In Georgia, Georgia Power asked to build more than 3,600 MW of new gas plants as part of a plan of about 9,900 MW, approved in December 2025, to serve fast-growing “large-load” customers such as data centres.",
       "world": "The IEA calls new demand from data centres a significant near-term driver of growth for gas-fired and coal-fired power, from both existing and new plants. In the US, it expects gas to be the largest source of extra electricity for data centres, adding over 130 TWh a year by 2030.",
       "you": false,
       "why": "Utilities and regulators have tied specific new gas plants to data centres in public filings. How much gas would have been built anyway is less clear.",
@@ -12148,7 +12284,7 @@
       "result": "Ten new gas plants. Who carries the risk is disputed",
       "plain": "Ten new gas plants. The power company says homes will end up better off by about $100 a year. Opponents say people could be left with the cost if Meta changes its plans.",
       "reveal": "Ten: three in August 2025, and seven more on 16 December 2026, by four votes to one.",
-      "answer": "Meta is building in Richland Parish, in the north-east of the state. In July 2026 it enlarged the plan to 5 gigawatts, which the state calls one of the largest data centres in history. Regulators have approved ten new gas plants to power it: three in August 2025, and seven more on 16 December 2026, by four votes to one. Together they can make about 7,600 MW. On bills, the two sides disagree. Entergy, the power company, says Meta must pay a minimum bill for 20 years, and that homes will be better off by about $100 a year once the site takes full power. Opponents say residents could be left paying for the plants if Meta changes course. The one commissioner who voted no said there were too many unknowns. Some of the opponents have gone to court. On water, Meta said in 2025 that the site would use about 500 to 600 million gallons a year, or about 1.9 to 2.3 billion litres. That is up to about 6% of the groundwater the parish pumped in 2014. But it is registered to use far more: about 8.4 billion gallons, or about 81%. Meta gave those figures before it enlarged the plan, and Hum found no newer ones. On jobs, the state expects about 7,500 at the peak of building and about 1,000 once it runs.",
+      "answer": "Meta is building in Richland Parish, in the north-east of the state. In July 2026 it enlarged the plan to 5 gigawatts, which the state calls one of the largest data centres in history. Regulators have approved ten new gas plants to power Meta’s site: three in August 2025, and seven more on 16 December 2026, by four votes to one. Together they can make about 7,600 MW. On bills, the two sides disagree. Entergy, the power company, says Meta must pay a minimum bill for 20 years, and that homes will be better off by about $100 a year once the site takes full power. Opponents say residents could be left paying for the plants if Meta changes course. The one commissioner who voted no said there were too many unknowns. Some of the opponents have gone to court. On water, Meta said in 2025 that the site would use about 500 to 600 million gallons a year, or about 1.9 to 2.3 billion litres. That is up to about 6% of the groundwater the parish pumped in 2014. But it is registered to use far more: about 8.4 billion gallons, or about 81%. Meta gave those figures before it enlarged the plan, and Hum found no newer ones. On jobs, the state expects about 7,500 at the peak of building and about 1,000 once it runs.",
       "world": "Data centres worldwide used about 1.5% of electricity in 2024 (IEA). The IEA calls their new demand a significant near-term driver of growth for gas-fired and coal-fired power.",
       "you": false,
       "why": "The size is the reason. By the count of a group that opposed them, the ten plants can make more than six times as much power as New Orleans needs at its peak. Meta’s promise of a minimum bill lasts 20 years, and who would pay after that is what people argue about.",
@@ -12198,6 +12334,68 @@
       ],
       "chips": [],
       "keys": "louisiana meta hyperion richland parish holly ridge rayville entergy gas plants pointe coupee baton rouge new orleans bills water aquifer jobs facebook"
+    },
+    {
+      "slug": "south-africa",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Your bills and the grid",
+      "q": "Will data centres bring back load shedding in South Africa?",
+      "guess": {
+        "prompt": "By November 2026, how many days in a row had South Africa gone without load shedding?",
+        "options": [
+          "About 5",
+          "About 55",
+          "More than 550",
+          "More than 5,000"
+        ],
+        "right": 2
+      },
+      "result": "Not now: there is power to spare. After 2030, Eskom isn’t sure",
+      "plain": "Not now. Eskom has power to spare and is looking for buyers, data centres among them. But it warns that the country could run short after 2030, when old coal plants are due to have closed.",
+      "reveal": "More than 550 days, since May 2025, by Eskom’s count. The power company now has more than it can sell.",
+      "answer": "Not for now. By November 2026 the country had gone more than 550 days without load shedding, Eskom says. The power company has up to 5 GW to spare, for the first time in more than ten years. It is looking for buyers, and data centres are on its list: it expects around 2 GW of them to connect by its 2029 financial year. One research firm, Electron Intelligence, expects slower growth: about 7.77 TWh a year more by 2035. That is about 4.6% of what Eskom expects to sell this year. After 2030 it is less sure. Several of Eskom’s coal plants are due to close between 2027 and 2030, and Eskom itself says its studies show too little power after 2030. New data centres would add to what is needed. How many there are now depends on who counts. One news agency says more than 50, with 350 MW. A group of campaigners says more than 60, with about 500 MW. Water is the other worry. Teraco, the largest operator, says a site with closed-loop cooling uses about as much water in a year as an average restaurant. Five civil society groups aren’t convinced. By their estimate, sites proposed in Cape Town could use more than 4.4 billion litres a year with ordinary cooling, and they have asked for a national inquiry. There are no official statistics on what data centres use, for power or water.",
+      "world": "Data centres used about 1.5% of the world’s electricity in 2024 (IEA). All of Africa’s used about 1.6 TWh in 2025, about 0.33% of the world’s data-centre electricity.",
+      "you": false,
+      "why": "Load shedding was brought in because ageing power plants and lines couldn’t keep up with demand. Now Eskom’s plants run better, and people buy less from it, partly because so many have put up solar panels. That is why there is power to spare.",
+      "dontknow": [
+        "How much electricity and water South Africa’s data centres use. No official statistics are available for the country or for its cities.",
+        "Whether there will be enough power after 2030. It depends on which coal plants close, when, and what replaces them.",
+        "How many of the planned data centres will be built. Eskom’s 2 GW and the research firm’s forecast are far apart, and they don’t measure quite the same thing.",
+        "What this will do to electricity prices. Hum found no published estimate."
+      ],
+      "next": {
+        "deeper": "blackouts",
+        "bigger": "africa",
+        "closer": "ireland"
+      },
+      "share": "Will data centres bring back load shedding in South Africa? Not now: Eskom has power to spare. But it warns that the country could run short after 2030, when old coal plants are due to have closed.",
+      "cites": [
+        "za_550",
+        "za_surplus",
+        "za_2gw",
+        "za_ei",
+        "za_ei_share",
+        "za_2035",
+        "za_post2030",
+        "za_coal",
+        "za_cap",
+        "za_groups",
+        "za_inquiry",
+        "za_teraco",
+        "za_nostats",
+        "za_solar",
+        "za_age",
+        "za_better",
+        "za_44",
+        "af_iea_twh",
+        "iea_15"
+      ],
+      "calcs": [
+        "af_share"
+      ],
+      "chips": [],
+      "keys": "south africa load shedding loadshedding eskom johannesburg cape town durban pretoria isando teraco blackouts power cuts coal water western cape gauteng"
     }
   ]
 }

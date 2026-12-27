@@ -184,7 +184,7 @@ br_brasscom_en,"Brasscom writes decimals with a comma: 1,7% is 1.7%, 11,3 TWh is
 br_share_2036,30 TWh ÷ 979 TWh = about 3.1% of the electricity Brazil is forecast to use in 2036,30/979*100,3.06,,https://humearth.org/q/brazil
 br_large_2026,3 TWh ÷ 702 TWh = about 0.4% of the electricity Brazil is forecast to use in 2026,3/702*100,0.43,,https://humearth.org/q/brazil
 br_x10,30 TWh ÷ 3 TWh = 10 times,30/3,10,,https://humearth.org/q/brazil
-af_share,1.6 TWh in Africa ÷ 485 TWh in the world ≈ 0.33% of the world’s data-centre electricity in 2025 (both figures from the IEA),1.6/485*100,0.33,,https://humearth.org/q/africa
+af_share,1.6 TWh in Africa ÷ 485 TWh in the world ≈ 0.33% of the world’s data-centre electricity in 2025 (both figures from the IEA),1.6/485*100,0.33,,https://humearth.org/q/africa https://humearth.org/q/south-africa
 af_x,2.9 TWh projected for 2030 ÷ 1.6 TWh in 2025 ≈ 1.8 times as much (IEA’s figures for Africa),2.9/1.6,1.8,,https://humearth.org/q/africa
 af_ng_flat,"A ceiling, not an estimate: 56.1 MW × 24 hours × 365 days ÷ 1,000,000 ≈ 0.49 TWh a year, if Nigeria’s data centres ran flat out all year. They don’t",56.1*24*365/1e6,0.49,hours in a day,https://humearth.org/q/africa
 af_ng_pue,"If the 56.1 MW counts only the computers, cooling and other equipment come on top. The IEA’s figure for Africa in 2025 is 1.77 units of electricity in total for each unit the computers use: 56.1 MW × 1.77 × 24 hours × 365 days ÷ 1,000,000 ≈ 0.87 TWh a year, flat out",56.1*1.77*24*365/1e6,0.87,hours in a day,https://humearth.org/q/africa

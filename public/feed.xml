@@ -32,6 +32,14 @@
     <summary>Ten new gas plants. The power company says homes will end up better off by about $100 a year. Opponents say people could be left with the cost if Meta changes its plans.</summary>
   </entry>
   <entry>
+    <title>Will data centres bring back load shedding in South Africa?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/south-africa" />
+    <id>https://humearth.org/q/south-africa</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Not now. Eskom has power to spare and is looking for buyers, data centres among them. But it warns that the country could run short after 2030, when old coal plants are due to have closed.</summary>
+  </entry>
+  <entry>
     <title>Does air pollution from data centres kill people?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/air-pollution" />
     <id>https://humearth.org/q/air-pollution</id>
@@ -398,13 +406,5 @@
     <published>2026-10-25T00:00:00Z</published>
     <updated>2026-10-25T00:00:00Z</updated>
     <summary>No, not on their own. Each AI answer uses far less energy than before, but people use AI so much more that data centres’ electricity still grew 17% in 2025.</summary>
-  </entry>
-  <entry>
-    <title>Are tech companies restarting Three Mile Island to power AI?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/nuclear-restarts" />
-    <id>https://humearth.org/q/nuclear-restarts</id>
-    <published>2026-10-25T00:00:00Z</published>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <summary>Partly. A reactor there, not the one from the 1979 accident, is being restarted under a deal with Microsoft for its data centres. It isn’t running yet; its owner expects 2027.</summary>
   </entry>
 </feed>
