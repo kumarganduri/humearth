@@ -191,7 +191,7 @@ export function letter(c: Choices, d: LetterData, home?: LocalHome | null): Lett
       known.length ? 'What is known so far, from Hum, an independent site that shows its sources:' : '',
       ...known.map((f) => `- ${f.text}\n${f.url}`),
       `${known.length && c.to !== 'ai' ? 'It may be different here. ' : ''}I would be grateful for a reply in writing. Thank you for your time.`,
-      `With thanks,\n${tidy(c.name) || NO_NAME}`,
+      `Kind regards,\n${tidy(c.name) || NO_NAME}`,
     ].filter(Boolean).join('\n\n'),
   };
 }

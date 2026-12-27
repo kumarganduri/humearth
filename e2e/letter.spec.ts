@@ -18,7 +18,7 @@ test('The letter follows the choices, and nothing typed leaves the page or shows
   await page.getByLabel('Name of the project').fill('Project Maple');
   await page.getByLabel('Its size').fill('300');
   await page.getByLabel('Your name').fill('Ada Example');
-  await expect(box(page)).toHaveValue(/Project Maple, the 300 MW data centre planned in Springfield\.[\s\S]*Who pays for new power lines[\s\S]*With thanks,\nAda Example$/);
+  await expect(box(page)).toHaveValue(/Project Maple, the 300 MW data centre planned in Springfield\.[\s\S]*Who pays for new power lines[\s\S]*Kind regards,\nAda Example$/);
   await expect(box(page)).not.toHaveValue(/noise/i);
   await expect(page.locator('#lt-subject')).toHaveText('Questions about Project Maple, the 300 MW data centre planned in Springfield');
   await page.getByLabel('It is already there').check();
@@ -112,7 +112,7 @@ test('With scripts off it is a complete sample letter', async ({ browser }) => {
   await page.goto('/letter');
   await expect(page.locator('#lt-paper')).toBeVisible();
   await expect(page.locator('#lt-paper')).toContainText('the 300 MW data centre planned near me');
-  await expect(page.locator('#lt-paper')).toContainText('With thanks,');
+  await expect(page.locator('#lt-paper')).toContainText('Kind regards,');
   await expect(page.locator('#lt-paper a').first()).toBeVisible();
   await expect(page.locator('main :is(button, input, textarea, select):visible')).toHaveCount(0);
   await ctx.close();
