@@ -16,3 +16,12 @@
 - The first run was in Python, from the raw files. `scripts/night.ts` was written afterwards, separately. The two agree on every zone and year.
 
 What the author knew beforehand: roughly how much Ireland's data centres use (Hum has an answer on it), so the test was not blind in that sense. The recipe and the limit were written before the comparison was made, and were not adjusted to make it pass.
+
+# The second attempt: the shift
+
+The recipe is in `night-method-2.md`, unchanged since it was sealed (`night-method-2.tsr`, 27 December 2026, 10:59:13 UTC, before it was run). Check it with `openssl ts -verify -in night-method-2.tsr -data night-method-2.md -CAfile ../../data/witness/freetsa-ca.pem -untrusted ../../data/witness/freetsa-tsa.crt`.
+
+- Test 1, Ireland, 2015 to 2025: +1,170 MW against +733 on the meters. 60% too high in the last year, middle error 40%: FAILED.
+- Test 2, the Netherlands, 2019 to 2025: +271, +524, -276, -658, -205, +254 MW against a count that climbs from +49 to +333. The last year is 24% too low, inside the limit; the middle error is 311%: FAILED.
+- So neither method is used anywhere. Why it can't work: other demand is changing shape as well, and in a country as large as the Netherlands an ordinary year moves the total by more than all the growth of its data centres.
+- No third attempt has been made. If there is one, it has to be sealed first and counted here.

@@ -33,7 +33,7 @@ import { audit, fingerprint } from '../src/witness/log';
 import { witnessBody, witnessFile, WITNESS_PATH } from '../src/witness/page';
 import { loadWitness, stampedAt } from './lib/witness-files';
 import { calendarIcs, promisesBody, PROMISES_PATH } from '../src/answers/promises';
-import type { BritainNight, IrelandNight, UsNight } from '../src/night/floor';
+import type { BritainNight, EuropeNight, IrelandNight, UsNight } from '../src/night/floor';
 import { nightBody, nightData, NIGHT_PATH } from '../src/night/page';
 import { machineData } from '../src/mouth/data';
 import { llmsTxt } from '../src/mouth/page';
@@ -186,7 +186,7 @@ try {
     path: WITNESS_PATH, ...pageCard('witness', src), body: witnessBody(wfile, record.events, words, firstTry, new Date().toISOString().slice(0, 10)), script: '/src/witness.ts',
   }));
   // The night floor: worked out by `npm run night` from the grids' own hourly figures.
-  const nights = { us: readJson<UsNight>('data/night/us.json')!, ie: readJson<IrelandNight>('data/night/ireland.json')!, gb: readJson<BritainNight>('data/night/gb.json')!, ladder: src.ladder, homes: src.homes ?? [] };
+  const nights = { us: readJson<UsNight>('data/night/us.json')!, ie: readJson<IrelandNight>('data/night/ireland.json')!, gb: readJson<BritainNight>('data/night/gb.json')!, eu: readJson<EuropeNight>('data/night/europe.json')!, ladder: src.ladder, homes: src.homes ?? [] };
   const ie = nights.ie;
   writeFileSync('public/data/night.json', JSON.stringify({ ...nightData(nights), ireland: ie }));
   writeFileSync('night.html', pageShell({

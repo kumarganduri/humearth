@@ -40,6 +40,7 @@ export function yearFloor(nights: Night[]): YearFloor | null {
 export type Years = Record<string, YearFloor>;
 export interface UsNight { source: string; updated: string; to: string; zones: Record<string, Years> }
 export interface BritainNight { source: string; updated: string; to: string; years: Years }
+export interface EuropeNight { source: string; updated: string; to: string; /** The second attempt on the Netherlands. `meters`: Statistics Netherlands, GWh supplied to data centres. */ shift: { from: number; meters: Record<string, number>; mw: Record<string, number> }; countries: Record<string, Years> }
 export interface IrelandNight { updated: string; /** The second attempt (docs/sources/night-method-2.md), sealed by an outside clock before it was run. */ shift?: { sealed: string; print: string; from: number; mw: Record<string, number> }; floors: { IE: Years; NI: Years }; /** Metered use of data centres, GWh a year (Central Statistics Office). */ meters: Record<string, number> }
 
 /** The change between two years, or null when either is missing or incomplete. */
@@ -80,6 +81,13 @@ export function testShift(d: IrelandNight): { mw: number; meters: number; off: n
   if (!d.shift) return null;
   const to = Math.max(...Object.keys(d.shift.mw).map(Number)), mw = d.shift.mw[to]!, meters = steady(d.meters[to]!, to) - steady(d.meters[d.shift.from]!, d.shift.from);
   return { mw, meters: Math.round(meters), off: mw / meters - 1 };
+}
+
+/** The same on the Netherlands: every year's estimate next to the meters, and the middle error. */
+export function testDutch(d: EuropeNight): { rows: { y: number; mw: number; meters: number }[]; middle: number; last: number } {
+  const s = d.shift, rows = Object.keys(s.mw).map(Number).sort((a, b) => a - b).map((y) => ({ y, mw: s.mw[y]!, meters: Math.round(steady(s.meters[y]!, y) - steady(s.meters[s.from]!, s.from)) }));
+  const off = rows.map((r) => Math.abs(r.mw / r.meters - 1));
+  return { rows, middle: median(off), last: off.at(-1)! };
 }
 
 /** The note a floor makes: the mains hum of the first year, going up as the load does. Twice the power is one octave. */

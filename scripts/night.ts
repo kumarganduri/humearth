@@ -2,6 +2,8 @@
 //   npm run night                 reads the two newest half-year files and updates those years
 //   npm run night -- --all        reads every file since 2019 again (about 420 MB, nothing is kept but the floors)
 //   npm run night -- --gb         Great Britain, from its grid operator's half-hourly files (all years)
+//   npm run night -- --europe     14 European countries, from the grid operators' association (newest two years; with --all, every
+//                                 year since 2019, about 300 MB, and the second method's test on the Netherlands)
 //   npm run night -- --ireland    reads EirGrid's quarter-hourly files and the statistics office's meters: the test (needs `unzip`)
 // The recipe is src/night/floor.ts. Results go to data/night/. Nothing is estimated here: these are the grids' own figures.
 import { spawn } from 'node:child_process';
@@ -10,9 +12,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { Readable } from 'node:stream';
-import { shiftOf, spreadOf, yearFloor, type BritainNight, type IrelandNight, type Night, type UsNight, type Years } from '../src/night/floor';
+import { EUROPE } from '../src/night/zones';
+import { shiftOf, spreadOf, yearFloor, type BritainNight, type EuropeNight, type IrelandNight, type Night, type UsNight, type Years } from '../src/night/floor';
 
-const EIA = 'https://www.eia.gov/electricity/gridmonitor/sixMonthFiles', US = 'data/night/us.json', IE = 'data/night/ireland.json', GB = 'data/night/gb.json';
+const EIA = 'https://www.eia.gov/electricity/gridmonitor/sixMonthFiles', US = 'data/night/us.json', IE = 'data/night/ireland.json', GB = 'data/night/gb.json', EU = 'data/night/europe.json';
 const today = new Date().toISOString().slice(0, 10), args = process.argv.slice(2);
 type Nights = Map<string, Map<string, Night>>; // zone -> day -> its first six hours
 const put = (n: Nights, zone: string, day: string, hour: number, mw: number) => {
@@ -122,4 +125,39 @@ async function britain(): Promise<void> {
   writeFileSync(GB, `${JSON.stringify(out, null, 1)}\n`); console.log(GB, to, out.years);
 }
 
-await (args.includes('--ireland') ? ireland() : args.includes('--gb') ? britain() : us());
+/** Statistics Netherlands' table of 18 November 2026: electricity supplied to data centres, under and over 10 GWh a year, in GWh. */
+const CBS: Record<string, number> = { 2019: 365 + 2382, 2020: 373 + 2810, 2021: 336 + 3394, 2022: 383 + 3923, 2023: 356 + 4133, 2024: 398 + 4662, 2025: 374 + 5289 };
+/** The association's yearly files: UTC hours, comma or tab between columns, days written 01-02-2024 or 01/02/2024. */
+async function europe(): Promise<void> {
+  const base = 'https://www.entsoe.eu/publications/data/power-stats', now = Number(today.slice(0, 4)), all = args.includes('--all'), first = all ? 2019 : now - 1;
+  const old: EuropeNight | null = existsSync(EU) ? (JSON.parse(readFileSync(EU, 'utf8')) as EuropeNight) : null, nights: Nights = new Map(), dark = new Map<string, { month: number; hour: number; mw: number }[]>();
+  const clock = Object.fromEntries(Object.entries(EUROPE).map(([k, c]) => [k, new Intl.DateTimeFormat('sv-SE', { timeZone: c.zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })]));
+  let to = '';
+  const read = async (y: number) => {
+    const r = await fetch(`${base}/${y}/monthly_hourly_load_values_${y}.csv`, { signal: AbortSignal.timeout(280_000) });
+    if (r.status === 404) return console.log(`${y}: not there yet`);
+    if (!r.ok || !r.body) throw new Error(`${y}: HTTP ${r.status}`);
+    let c: string[] | null = null, d = ',', n = 0;
+    for await (const line of createInterface({ input: Readable.fromWeb(r.body as never), crlfDelay: Infinity })) {
+      if (!c) { d = line.includes('\t') ? '\t' : ','; c = line.replace(/^\ufeff/, '').split(d).map((x) => x.trim()); if (['DateUTC', 'CountryCode', 'Cov_ratio', 'Value'].some((x) => !c!.includes(x))) throw new Error(`${y}: its columns changed`); continue; }
+      const v = line.split(d), k = v[c.indexOf('CountryCode')]!; if (!clock[k]) continue;
+      const mw = Number(v[c.indexOf('Value')]), m = /^(\d\d)[-/](\d\d)[-/](\d{4}) (\d\d):00/.exec(v[c.indexOf('DateUTC')]!); if (!m) throw new Error(`${y}: a time written as "${v[c.indexOf('DateUTC')]}"`);
+      if (!(mw > 0) || Number(v[c.indexOf('Cov_ratio')]) < 99) continue;
+      const [day, hh] = clock[k]!.format(Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4]))).split(' ') as [string, string], h = Number(hh);
+      if (h < 6) { put(nights, k, day, h, mw); n++; if (day > to) to = day; }
+      if (k === 'NL' && (h < 6 || h >= 17)) { const yy = day.slice(0, 4); dark.set(yy, dark.get(yy) ?? []); dark.get(yy)!.push({ month: Number(day.slice(5, 7)), hour: h, mw }); }
+    }
+    console.log(`${y}: ${n} night hours`);
+  };
+  const ys = Array.from({ length: now - first + 1 }, (_, i) => first + i);
+  for (let i = 0; i < ys.length; i += 4) await Promise.all(ys.slice(i, i + 4).map(read));
+  if (nights.size !== Object.keys(EUROPE).length) throw new Error(`${nights.size} countries, not ${Object.keys(EUROPE).length}`);
+  // The night of New Year straddles two files, so a year is only written from the second file on.
+  const countries = Object.fromEntries(Object.keys(EUROPE).map((k) => [k, { ...(old?.countries[k] ?? {}), ...Object.fromEntries(Object.entries(floorsOf(nights.get(k)!)).filter(([y]) => Number(y) > first || all)) }]));
+  const b = all ? spreadOf(dark.get('2019') ?? []) : null, shift = b ? { from: 2019, meters: CBS, mw: Object.fromEntries([...dark].filter(([y]) => y > '2019' && CBS[y]).sort().flatMap(([y, hs]) => { const v = spreadOf(hs); return v ? [[y, Math.round(shiftOf(b, v).shift)]] : []; })) } : old!.shift;
+  const out: EuropeNight = { source: 'https://www.entsoe.eu/data/power-stats/', updated: today, to, shift, countries };
+  writeFileSync(EU, `{\n "source": ${JSON.stringify(out.source)},\n "updated": "${today}",\n "to": "${to}",\n "shift": ${JSON.stringify(shift)},\n "countries": {\n${Object.entries(countries).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n }\n}\n`);
+  console.log(EU, to, shift);
+}
+
+await (args.includes('--europe') ? europe() : args.includes('--ireland') ? ireland() : args.includes('--gb') ? britain() : us());

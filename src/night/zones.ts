@@ -1,6 +1,23 @@
 // The grid zones the US energy agency publishes by the hour, with names people know. The key is its code for the grid and the zone.
 // `where` says roughly what a zone covers: these follow power companies, not state lines.
 export interface Zone { name: string; where: string; states: string; slug?: string }
+/** European countries whose hourly figures run without a break. Switzerland's jump by a quarter from one year to the next, so it is left out. `home` is the name Hum's list of typical homes has it under. */
+export const EUROPE: Record<string, { name: string; zone: string; states: string; slug?: string; home?: [country: string, label: string] }> = {
+  NL: { name: 'The Netherlands', zone: 'Europe/Amsterdam', states: 'Holland Dutch Amsterdam Rotterdam', slug: 'netherlands' },
+  DE: { name: 'Germany', zone: 'Europe/Berlin', states: 'Deutschland Frankfurt Berlin Munich', slug: 'germany', home: ['Germany', 'typical German homes'] },
+  FR: { name: 'France', zone: 'Europe/Paris', states: 'Paris Marseille', slug: 'france', home: ['France', 'typical French homes'] },
+  ES: { name: 'Spain', zone: 'Europe/Madrid', states: 'Espana Madrid Aragon Barcelona', slug: 'spain', home: ['Spain', 'typical Spanish homes'] },
+  IT: { name: 'Italy', zone: 'Europe/Rome', states: 'Italia Milan Rome' },
+  PT: { name: 'Portugal', zone: 'Europe/Lisbon', states: 'Lisbon Sines' },
+  BE: { name: 'Belgium', zone: 'Europe/Brussels', states: 'Brussels Belgique' },
+  AT: { name: 'Austria', zone: 'Europe/Vienna', states: 'Vienna Osterreich' },
+  PL: { name: 'Poland', zone: 'Europe/Warsaw', states: 'Polska Warsaw' },
+  GR: { name: 'Greece', zone: 'Europe/Athens', states: 'Athens Hellas' },
+  DK: { name: 'Denmark', zone: 'Europe/Copenhagen', states: 'Danmark Copenhagen Odense' },
+  SE: { name: 'Sweden', zone: 'Europe/Stockholm', states: 'Sverige Stockholm Lulea', slug: 'sweden' },
+  NO: { name: 'Norway', zone: 'Europe/Oslo', states: 'Norge Oslo Narvik' },
+  FI: { name: 'Finland', zone: 'Europe/Helsinki', states: 'Suomi Helsinki Hamina' },
+};
 export const ZONES: Record<string, Zone> = {
   'PJM DOM': { name: 'Virginia (Dominion)', where: 'Most of Virginia, with the largest group of data centres in the world, and a corner of North Carolina', states: 'Virginia North Carolina Loudoun Ashburn Richmond Norfolk', slug: 'virginia' },
   'PJM AEP': { name: 'Ohio, West Virginia and around (AEP)', where: 'Columbus and parts of Ohio, West Virginia, western Virginia, Indiana, Michigan, Kentucky and Tennessee', states: 'Ohio Columbus West Virginia Indiana Michigan Kentucky Tennessee New Albany', slug: 'ohio' },

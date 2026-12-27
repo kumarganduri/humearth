@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # commits data/night/us.json and gb.json, and nothing else
+  contents: write # commits three files in data/night, and nothing else
 
 concurrency:
   group: night
@@ -28,12 +28,13 @@ jobs:
       - run: npm ci
       - run: npm run night
       - run: npm run night -- --gb
+      - run: npm run night -- --europe
       - run: npx vitest run src/night
       - name: Save the result
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
-          git add data/night/us.json data/night/gb.json
+          git add data/night/us.json data/night/gb.json data/night/europe.json
           if git diff --cached --quiet; then echo 'No change'; exit 0; fi
           git commit -m "data(night): the night floor to $(date -u +%F)"
           for i in 1 2 3; do

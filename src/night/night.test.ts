@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { change, LIMIT, nightFloor, note, shiftOf, spreadOf, steady, testIreland, testShift, yearFloor, type Night } from './floor';
+import { change, LIMIT, nightFloor, note, shiftOf, spreadOf, steady, testDutch, testIreland, testShift, yearFloor, type Night } from './floor';
 import type { AnswersSource } from '../answers/types';
 import { nightFiles } from './files';
 import { findZones } from './find';
@@ -56,6 +56,12 @@ describe('the second attempt', () => {
     const t = testShift(ie)!; expect(t.off).toBeGreaterThan(testIreland(ie).off);
     expect(nightBody(files)).toContain('it failed, and by more');
   });
+  it('failed on the Netherlands too, though its last year came close by luck', () => {
+    const t = testDutch(files.eu); expect(t.middle).toBeGreaterThan(1); expect(t.last).toBeLessThan(LIMIT);
+    expect(new Set(t.rows.map((r) => Math.sign(r.mw))).size).toBe(2); // up and down, while the count only climbs
+    expect(t.rows.every((r, i) => i === 0 || r.meters > t.rows[i - 1]!.meters)).toBe(true);
+    expect(nightBody(files)).toContain('by luck');
+  });
   it('the sealed recipe is the one that was signed', () => {
     expect(createHash('sha256').update(readFileSync('docs/sources/night-method-2.md')).digest('hex')).toBe(ie.shift!.print);
   });
@@ -68,12 +74,13 @@ describe('the page', () => {
     for (const id of Object.keys(ZONES)) expect(us.zones[id], id).toBeDefined();
     for (const [id, y] of Object.entries(us.zones)) if (y[d.since] && y[d.last] && y[d.since]!.mw >= 500 && y[d.since]!.nights >= 330) expect(ZONES[id], `${id} has no name`).toBeDefined();
     expect(d.zones.some((z) => z.id === START_ZONE)).toBe(true);
-    expect(d.isles.map((z) => z.id)).toEqual(['IE', 'GB', 'NI']);
+    expect(d.isles).toHaveLength(17); expect(d.isles[0]!.id).toBe('IE');
   });
   it('puts the rise in homes, at the size of a real home', () => {
-    const w = (id: string) => [...d.zones, ...d.isles].find((x) => x.id === id)!.home.mw * 1e6; // watts, day and night
+    const w = (id: string) => [...d.zones, ...d.isles].find((x) => x.id === id)!.home!.mw * 1e6; // watts, day and night
     expect(w(START_ZONE)).toBeGreaterThan(1000); expect(w(START_ZONE)).toBeLessThan(1500);
     expect(w('GB')).toBeGreaterThan(250); expect(w('IE')).toBeLessThan(450);
+    for (const z of d.isles) if (z.home) { expect(z.home.mw * 1e6, z.id).toBeGreaterThan(200); expect(z.home.mw * 1e6, z.id).toBeLessThan(700); }
     expect(sayZone(d.zones.find((x) => x.id === START_ZONE)!, d)).toMatch(/as much as about \d(\.\d)? million US homes use on average/);
   });
   it('never calls the floor an amount of data-centre electricity', () => {

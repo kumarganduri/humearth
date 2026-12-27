@@ -40,9 +40,9 @@ So Hum becomes five machines that keep working after the page is closed.
 | 7 | Promises: rules, page, calendar, weekly list | Built |
 | 8 | Promises: 44 entries, each quote read on its page | Built |
 | 8b | The night floor: 65 zones, the Irish test, a monthly run | Live |
-| 8c | Night floor for Britain and Ireland; a second method, sealed before it was run | Built. The method failed: 60% too high |
-| 8d | Forecasts, marked: 17 old forecasts next to what came | Built |
-| 8e | Night floor for the rest of Europe | Waiting: the open data service answers too slowly |
+| 8c | Night floor for Britain and Ireland; a second method, sealed before it was run | Live. The method failed: 60% too high |
+| 8d | Forecasts, marked: 17 old forecasts next to what came | Live |
+| 8e | Night floor for 14 more European countries; the sealed method's second test, on the Netherlands | Built. The method failed there too |
 | 9 | Front page, search, sitemap, link pictures | Built |
 | 10 | Rate limit on `/mcp` in Cloudflare | **Owner** |
 | 11 | First records request sent in a real person's name | **Owner** |
