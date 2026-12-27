@@ -1,5 +1,5 @@
 {
-  "contentHash": "64fc93f977c5f545",
+  "contentHash": "53cec9e31101a017",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -147,6 +147,30 @@
       "q": "Data centres in Singapore: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Singapore"
+    },
+    {
+      "href": "/place/china",
+      "q": "Data centres in China: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place China Mainland China 中国 Beijing Shanghai Shenzhen Guangdong Guizhou Inner Mongolia Gansu Ningxia"
+    },
+    {
+      "href": "/place/japan",
+      "q": "Data centres in Japan: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Japan Nippon 日本 Tokyo Osaka Inzai Chiba Akishima Hino Hokkaido Kyushu"
+    },
+    {
+      "href": "/place/malaysia",
+      "q": "Data centres in Malaysia: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Malaysia Kuala Lumpur Selangor Cyberjaya Negeri Sembilan Johor Johor Bahru"
+    },
+    {
+      "href": "/place/johor",
+      "q": "Data centres in Johor, Malaysia: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Johor Johor Bahru Kulai Sedenak Gelang Patah Iskandar Puteri Pasir Gudang"
     },
     {
       "href": "/place/uae",
@@ -576,6 +600,11 @@
     }
   ],
   "companies": [
+    "my_joh_zdata_deny",
+    "my_joh_zdata",
+    "jp_akishima_kwh",
+    "jp_inzai_wait",
+    "jp_tepco",
     "za_teraco",
     "za_post2030",
     "za_surplus",
@@ -2934,6 +2963,208 @@
       "world": "Data centres used about 1.5% of the world’s electricity in 2024 (IEA). All of Africa’s used about 1.6 TWh in 2025, about 0.33% of the world’s data-centre electricity.",
       "you": false,
       "share": "Will data centres bring back load shedding in South Africa? Not now: Eskom has power to spare. But it warns that the country could run short after 2030, when old coal plants are due to have closed."
+    },
+    {
+      "slug": "china",
+      "q": "How much of China’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "china chinese prc beijing shanghai shenzhen guangdong inner mongolia guizhou gansu ningxia nea caict eastern data western computing 中国 数据中心 算力 用电量 asia",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What share of China’s electricity did data centres use in 2025, by the energy agency’s count?",
+        "options": [
+          "1.6%",
+          "6%",
+          "12%",
+          "20%"
+        ],
+        "right": 0
+      },
+      "result": "1.6% or 1.9% in 2025: two government counts differ",
+      "reveal": "The National Energy Administration says 170 TWh. The National Data Administration says 196 TWh. Neither explains the gap.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). China’s share is close to that. But China uses so much electricity, about 10,368 TWh in 2025, that a small share is a large amount.",
+      "you": false,
+      "share": "How much of China’s electricity do data centres use? 1.6% in 2025, says the energy agency. 1.9%, says the data agency. The energy agency expects about 6% in 2030.",
+      "points": {
+        "title": "Electricity used by China’s data centres: who says what (consumption)",
+        "unit": "TWh a year",
+        "items": [
+          {
+            "value": 100,
+            "label": "2024, IEA",
+            "how": "estimate, quoted by Carbon Brief",
+            "source": "cn_iea_2024"
+          },
+          {
+            "value": 140,
+            "label": "2024, Caixin",
+            "how": "news report",
+            "source": "cn_caixin_2024"
+          },
+          {
+            "value": 170,
+            "label": "2025, energy agency",
+            "how": "1.6% of electricity",
+            "source": "cn_nea_2025"
+          },
+          {
+            "value": 196,
+            "label": "2025, data agency",
+            "how": "1.9% of electricity",
+            "source": "cn_nda_2025"
+          },
+          {
+            "value": 289,
+            "label": "2030, Rystad",
+            "how": "forecast from announced projects",
+            "source": "cn_rystad_2030"
+          },
+          {
+            "value": 800,
+            "label": "2030, energy agency",
+            "how": "forecast, about 6% of electricity",
+            "source": "cn_nea_2030"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "japan",
+      "q": "How much of Japan’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "japan japanese nippon tokyo osaka inzai chiba akishima hino koto occto tepco kansai hokkaido tomakomai kyushu meti 日本 データセンター 電力 消費電力 asia",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What share of Japan’s electricity did data centres use in 2024, by one estimate?",
+        "options": [
+          "0.2%",
+          "2.4%",
+          "9%",
+          "21%"
+        ],
+        "right": 1
+      },
+      "result": "About 2.4% in 2024, by one estimate",
+      "reveal": "About 19 TWh, says the consultancy Wood Mackenzie. Another firm’s estimate for 2022 was less than half of that. Hum found no official count.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). By this estimate Japan’s 2.4% is above the world average. About 67% of Japan’s electricity was made from fossil fuels in 2025, says Ember.",
+      "you": false,
+      "share": "Data centres used about 2.4% of Japan’s electricity in 2024, by one estimate. By 2035 new ones could add about 6% of all the electricity the country uses today.",
+      "points": {
+        "title": "Electricity used by Japan’s data centres, by Wood Mackenzie (estimate for 2024, forecast after)",
+        "unit": "TWh a year",
+        "items": [
+          {
+            "value": 19,
+            "label": "2024, estimated",
+            "how": "about 2.4% of electricity used",
+            "source": "jp_wm"
+          },
+          {
+            "value": 57,
+            "label": "2034, low forecast",
+            "how": "Wood Mackenzie",
+            "source": "jp_wm"
+          },
+          {
+            "value": 66,
+            "label": "2034, high forecast",
+            "how": "Wood Mackenzie",
+            "source": "jp_wm"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "malaysia",
+      "q": "How much of Malaysia’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "malaysia malaysian kuala lumpur kl selangor cyberjaya negeri sembilan penang sarawak sabah johor tnb tenaga nasional suruhanjaya tenaga energy commission pusat data elektrik tariff tarif bil asean southeast asia",
+      "type": "how-much",
+      "guess": {
+        "prompt": "In September 2026, what share of Malaysia’s electricity did the regulator say data centres use?",
+        "options": [
+          "0.9%",
+          "3%",
+          "9.28%",
+          "31%"
+        ],
+        "right": 2
+      },
+      "result": "9.28% in September 2026, says the energy regulator",
+      "reveal": "The Energy Commission gave the figure in September 2026. In 2025 it was 4% in Peninsular Malaysia, by the government’s figures.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). Malaysia’s share is several times that. Johor, the state next to Singapore, has more data-centre projects than any other: 55.",
+      "you": false,
+      "share": "Data centres use 9.28% of Malaysia’s electricity, the energy regulator said in September 2026. The government expects 31% in Peninsular Malaysia by 2035.",
+      "points": {
+        "title": "Data centres’ share of the electricity used in Peninsular Malaysia (government figures)",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 4,
+            "label": "2025",
+            "how": "The Star, on the government’s figures",
+            "source": "my_2025"
+          },
+          {
+            "value": 7,
+            "label": "2026, expected in July",
+            "how": "about 10.5 TWh",
+            "source": "my_2035"
+          },
+          {
+            "value": 31,
+            "label": "2035, forecast",
+            "how": "about 73 TWh",
+            "source": "my_2035"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "johor-water",
+      "q": "Are data centres using up Johor’s water?",
+      "cat": "Near you",
+      "keys": "johor johor bahru jb kulai sedenak gelang patah iskandar puteri pasir gudang ulu tiram malaysia water span ranhill saj reclaimed water air pusat data drought tier 1 tier 2",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How much of Johor’s treated water is approved for the data centres running there now?",
+        "options": [
+          "About 1%",
+          "About 10%",
+          "About 25%",
+          "About 50%"
+        ],
+        "right": 0
+      },
+      "result": "Not today: about 1% of treated water is approved for them. Demand by 2030 could be far higher",
+      "reveal": "The state approved 21 million litres a day for 19 data centres, out of 2,034 million it makes. The minister expects demand of 384 million litres a day by 2030.",
+      "world": "Across Johor, Selangor and Negeri Sembilan, data centres reported using 28.68 million litres a day in January 2026. Approvals in the three states add up to 445.04 million litres a day by 2030. Approved water is not the same as water used.",
+      "you": false,
+      "share": "Are data centres using up Johor’s water? Not today: about 1% of treated water is approved for them. But by 2030 they could need nearly a fifth of what the state makes now.",
+      "points": {
+        "title": "Treated water in Johor (million litres a day)",
+        "unit": "million litres a day",
+        "items": [
+          {
+            "value": 21,
+            "label": "Approved for the 19 data centres running now",
+            "how": "Johor state government",
+            "source": "my_joh_21"
+          },
+          {
+            "value": 384,
+            "label": "Data centres’ expected demand in 2030",
+            "how": "federal minister’s forecast",
+            "source": "my_joh_384"
+          },
+          {
+            "value": 2034,
+            "label": "All treated water Johor makes now",
+            "how": "Johor state government",
+            "source": "my_joh_105"
+          }
+        ]
+      }
     }
   ]
 }

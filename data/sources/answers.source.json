@@ -304,6 +304,702 @@
     }
   ],
   "sources": {
+    "my_joh_55": {
+      "publisher": "Deputy Minister of Energy Transition and Water Transformation Abdul Rahman Mohamad, in parliament, reported by Bernama, 8 December 2026 (projects at any stage)",
+      "quote": "Johor recording the highest number at 55 projects",
+      "url": "https://bernama.com/en/news.php?id=2645362",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_water_who": {
+      "publisher": "Deputy Minister of Energy Transition and Water Transformation Abdul Rahman Mohamad, in parliament, reported by Bernama, 8 December 2026",
+      "quote": "the government was studying mechanisms to ensure data centre operators provided their own alternative water sources without affecting domestic consumers",
+      "url": "https://bernama.com/en/news.php?id=2645362",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_water_nolimit": {
+      "publisher": "Deputy Minister of Energy Transition and Water Transformation Abdul Rahman Mohamad, in parliament, reported by Bernama, 8 December 2026",
+      "quote": "the National Water Services Commission (SPAN) had not set a specific volume limit",
+      "url": "https://bernama.com/en/news.php?id=2645362",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_water_reject": {
+      "publisher": "Deputy Minister of Energy Transition and Water Transformation Abdul Rahman Mohamad, in parliament, reported by Bernama, 8 December 2026",
+      "quote": "If water supply capacity is found to be insufficient or poses a risk of disrupting existing consumers’ needs, the application for the development of the data centre will not be considered",
+      "url": "https://bernama.com/en/news.php?id=2645362",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_water_tariff": {
+      "publisher": "Deputy Prime Minister Fadillah Yusof, reply in parliament, reported by The Star, 20 October 2026",
+      "quote": "Data centres are charged a separate water tariff of between RM5.30 and RM5.38 per cubic metre in Peninsular Malaysia and Labuan, effective Aug 1 last year",
+      "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_3st_445": {
+      "publisher": "Deputy Prime Minister Fadillah Yusof, reply in parliament, reported by The Star, 20 October 2026 (water approved, not used)",
+      "quote": "data centre projects in Selangor, Johor and Negri Sembilan had approved use of a combined 445.04 million litres a day between last year and 2030",
+      "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_3st_where": {
+      "publisher": "Digital Ministry (Malaysia), reply in parliament, reported by Developing Telecoms, 2026",
+      "quote": "data centres in Johor, Selangor, and Negeri Sembilan were consuming 28.68 million litres per day as of January 2026",
+      "url": "https://developingtelecoms.com/telecom-technology/energy-sustainability/21234-new-data-centre-projects-in-malaysia-to-pay-ten-times-more-for-electricity.html",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "my_3st_use": {
+      "publisher": "Energy Transition and Water Transformation Minister Fadillah Yusof, reply in parliament, reported by EdgeProp and The Edge Malaysia, 25 June 2026 (use reported to SPAN, the water regulator)",
+      "quote": "actual water usage reported to the National Water Services Commission (SPAN) as of January 2026 stood at 28.68 million litres per day (MLD)",
+      "url": "https://www.edgeprop.my/content/1916520/malaysia’s-data-centres-using-only-half-approved-power-water-capacity-says-minister",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "my_joh_dayone": {
+      "publisher": "Johor’s chief minister Onn Hafiz Ghazi, reported by The Star, 6 November 2026 (river water, treated by the company)",
+      "quote": "DayOne uses a maximum of about 10 million litres per day",
+      "url": "https://www.thestar.com.my/news/nation/2026/11/06/johor-taps-data-centres-to-boost-water-resources",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_joh_cooling": {
+      "publisher": "Bernama in The Star, 23 July 2026",
+      "quote": "Data centres require millions of litres of water per day to cool their servers, and residents are worried they will lose their clean water supply.",
+      "url": "https://www.thestar.com.my/news/nation/2026/07/23/johor-data-centre-turn-to-recycled-water",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_joh_nodc": {
+      "publisher": "Johor state government, its chief minister Onn Hafiz Ghazi, reported by Bernama, 20 February 2026",
+      "quote": "there are no data centres located in Simpang Renggam or Benut",
+      "url": "https://bernama.com/en/news.php?id=2525936",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_joh_zdata_deny": {
+      "publisher": "ZDATA (data-centre company), its statement, reported by Lowyat.NET, February 2026",
+      "quote": "We regret that these reports have inaccurately identified ZDATA Technologies Co.’s facility as the source of dust pollution and potential potable water shortages.",
+      "url": "https://www.lowyat.net/2026/382868/zdata-technologies-responds-to-protests-of-ai-datacentre-in-johor/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "my_joh_zdata": {
+      "publisher": "ZDATA (data-centre company), its statement, reported by Lowyat.NET, February 2026",
+      "quote": "the facility is designed to use alternative water sources like reclaimed water, and not draw from the state’s domestic water supply",
+      "url": "https://www.lowyat.net/2026/382868/zdata-technologies-responds-to-protests-of-ai-datacentre-in-johor/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "my_joh_protest": {
+      "publisher": "Bloomberg, reported by Lowyat.NET, 8 February 2026",
+      "quote": "The protest took place in the Gelang Patah district, where more than 50 demonstrators convened outside a construction site",
+      "url": "https://www.lowyat.net/2026/381039/malaysia-witnesses-first-ai-data-centre-protest-in-johor/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_joh_cuts48": {
+      "publisher": "Bernama, 20 February 2026",
+      "quote": "the scheduled water supply implemented in Simpang Renggam and Benut since Feb 7, including 48-hour supply interruptions by zone, has now been fully lifted",
+      "url": "https://bernama.com/en/news.php?id=2525936",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_joh_cuts": {
+      "publisher": "Johor state government, its chief minister Onn Hafiz Ghazi, reported by Bernama, 20 February 2026",
+      "quote": "the water supply disruption was caused by prolonged dry weather and a decline in raw water source levels",
+      "url": "https://bernama.com/en/news.php?id=2525936",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_joh_halt": {
+      "publisher": "South China Morning Post, reported by Lowyat.NET, November 2025",
+      "quote": "state officials have asked investors to temporarily halt water-cooled expansion projects for at least 18 months, or until mid 2027",
+      "url": "https://www.lowyat.net/2025/373950/johor-data-centres-expansions-postponed/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_joh_air": {
+      "publisher": "Johor state government, its chief minister Onn Hafiz Ghazi, reported by Bernama, 10 March 2026",
+      "quote": "the committee will only approve Tier 3 and Tier 4 data centre developments that use air-cooling technology, which does not require large amounts of water",
+      "url": "https://bernama.com/en/news.php?id=2532596",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_joh_tier": {
+      "publisher": "Johor state government, reported by Bloomberg in The Star, 26 November 2025",
+      "quote": "will stop approving applications for so-called Tier 1 and Tier 2 data centres that have more basic infrastructure and can guzzle as much as 50 million litres of water a day",
+      "url": "https://www.thestar.com.my/business/business-news/2025/11/26/malaysias-data-centre-hub-tightens-approvals-on-water-worries",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_joh_384": {
+      "publisher": "Energy Transition and Water Transformation Minister Fadillah Yusof, reported by Lowyat.NET, November 2025 (forecast)",
+      "quote": "data centre water demand in Johor is expected to reach 384 million litres per day (MLD) by 2030",
+      "url": "https://www.lowyat.net/2025/373950/johor-data-centres-expansions-postponed/",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "my_joh_deny": {
+      "publisher": "Johor state government, its chief minister Onn Hafiz Ghazi, reported by Bernama in The Edge Malaysia, 27 November 2026",
+      "quote": "he dismissed claims that data centre development would lead to water supply disruptions",
+      "url": "https://theedgemalaysia.com/node/827646",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_joh_105": {
+      "publisher": "Johor state government, its chief minister Onn Hafiz Ghazi, reported by Bernama in The Edge Malaysia, 27 November 2026",
+      "quote": "the approved allocation represented about 1.05% of Johor’s average treated water production of 2,034 MLD",
+      "url": "https://theedgemalaysia.com/node/827646",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_joh_21": {
+      "publisher": "Johor state government, its chief minister Onn Hafiz Ghazi, reported by Bernama in The Edge Malaysia, 27 November 2026 (treated water approved, not used)",
+      "quote": "has approved a total of 21 million litres per day (MLD) of treated water for 19 data centres operating in the state, compared with their initial applications totalling 73 MLD",
+      "url": "https://theedgemalaysia.com/node/827646",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_uhv_date": {
+      "publisher": "The Star (Malaysia), 20 October 2026, on a reply in parliament",
+      "quote": "the Ultra-High Voltage tariff, which has been in force since July 1 last year, for new and existing data centres",
+      "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_gas": {
+      "publisher": "Grid System Operator (Malaysia) data analysed by Reuters, in The Star, 8 January 2026 (generation, Peninsular Malaysia)",
+      "quote": "the share of gas fell to 33.1% from 36.4% in 2024",
+      "url": "https://www.thestar.com.my/business/business-news/2026/01/08/malaysia-steps-up-gas-fired-power-use-in-december-as-reliance-on-coal-falls",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "my_coal": {
+      "publisher": "Grid System Operator (Malaysia) data analysed by Reuters, in The Star, 8 January 2026 (generation, Peninsular Malaysia)",
+      "quote": "Coal's share in Peninsular Malaysia's annual power generation rose to 58.6% in 2025 from 56.5% in 2024",
+      "url": "https://www.thestar.com.my/business/business-news/2026/01/08/malaysia-steps-up-gas-fired-power-use-in-december-as-reliance-on-coal-falls",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "my_dass": {
+      "publisher": "Economist Anthony Dass, quoted by The Star (Malaysia), 14 November 2026, in TNB’s press cuttings",
+      "quote": "even if DCs pay for their own connections, some wider infrastructure costs could still be shared with households and existing businesses",
+      "url": "https://www.tnb.com.my/assets/newsclip/14112026a.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_uhv": {
+      "publisher": "The Star (Malaysia), 14 November 2026, in TNB’s press cuttings (analysts’ estimates)",
+      "quote": "DCs could pay an effective average rate of around 60 sen per kWh under the UHV tariff, roughly one-third higher than the current average base tariff of 45.40 sen per kWh",
+      "url": "https://www.tnb.com.my/assets/newsclip/14112026a.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "my_nomoratorium": {
+      "publisher": "Investment, Trade and Industry Minister Johari Abdul Ghani, in parliament, reported by The Edge Malaysia, 28 October 2026",
+      "quote": "Malaysia has no plans to impose a blanket moratorium on new data centres",
+      "url": "https://theedgemalaysia.com/node/823645",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_market": {
+      "publisher": "Investment, Trade and Industry Minister Johari Abdul Ghani, in parliament, reported by The Edge Malaysia, 28 October 2026",
+      "quote": "Data centres supplied with electricity through Tenaga Nasional will be charged market rates without subsidies",
+      "url": "https://theedgemalaysia.com/node/823645",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_117": {
+      "publisher": "Investment, Trade and Industry Minister Johari Abdul Ghani, in parliament, reported by The Edge Malaysia, 28 October 2026",
+      "quote": "The government has approved 117 data centres nationwide, of which 55 are operational, 19 are under construction and 16 have received approval but have yet to begin construction.",
+      "url": "https://theedgemalaysia.com/node/823645",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_585": {
+      "publisher": "Deputy Prime Minister Fadillah Yusof, in parliament, reported by The Star, 28 October 2026",
+      "quote": "Data centres in Malaysia are using just 58.5% of their contracted electricity demand as at August, with actual consumption standing at 1,374 megawatts (MW) against a contracted 2,346MW",
+      "url": "https://www.thestar.com.my/news/nation/2026/10/28/data-centres-using-just-585-of-contracted-power-says-fadillah",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "my_johor_why": {
+      "publisher": "Bernama in The Star, 23 July 2026",
+      "quote": "benefitting from its proximity to Singapore, as well as its land mass, and stable energy sources and water supply",
+      "url": "https://www.thestar.com.my/news/nation/2026/07/23/johor-data-centre-turn-to-recycled-water",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_sg_move": {
+      "publisher": "The Straits Times, on Asia News Network, 10 March 2026",
+      "quote": "This is partly a result of a moratorium on data centres in Singapore between 2019 and 2022, which prompted the migration of such centres to elsewhere in the region.",
+      "url": "https://asianews.network/?p=261671",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_30re": {
+      "publisher": "Deputy Prime Minister Fadillah Yusof, in parliament, reported by The Star, 28 October 2026 (EC is the Energy Commission)",
+      "quote": "the EC is developing a comprehensive framework and guidelines for data centres to generate their own electricity and meet the requirement to use at least 30% renewable energy",
+      "url": "https://www.thestar.com.my/news/nation/2026/10/28/data-centres-using-just-585-of-contracted-power-says-fadillah",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_costs": {
+      "publisher": "Deputy Prime Minister Fadillah Yusof, reply in parliament, reported by The Star, 20 October 2026",
+      "quote": "additional costs arising from data centres' large utilities demand were not unfairly passed on to other consumers",
+      "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_12gw": {
+      "publisher": "Deputy Prime Minister Fadillah Yusof, reply in parliament, reported by The Star, 20 October 2026 (capacity, not energy)",
+      "quote": "secured approval for 12.3 gigawatts (GW) of electricity supply capacity as of August",
+      "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_2050": {
+      "publisher": "Ministry of Energy Transition and Water Transformation (Malaysia), reported by Bloomberg in The Star, 27 November 2026 (share of power demand, forecast)",
+      "quote": "Data centres will account for 21% of power demand by 2050, up from 11% in 2027",
+      "url": "https://www.thestar.com.my/business/business-news/2026/11/27/data-centres-to-double-malaysian-electricity-demand-by-2050",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "my_plants": {
+      "publisher": "Ministry of Energy Transition and Water Transformation (Malaysia), reply in parliament, reported by Bernama, 1 July 2026",
+      "quote": "identifying and extending the operation of existing thermal power plants as a short-term solution, as well as conducting open bidding by the Energy Commission to add gas-based generation capacity",
+      "url": "https://www.bernama.com/en/news.php?id=2575423",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_peak": {
+      "publisher": "Ministry of Energy Transition and Water Transformation (Malaysia), reply in parliament, reported by Bernama, 1 July 2026 (peak demand, Peninsular Malaysia)",
+      "quote": "rising from 21.3 GW in 2026 to 33.5 GW by 2035",
+      "url": "https://www.bernama.com/en/news.php?id=2575423",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "my_2035": {
+      "publisher": "Ministry of Energy Transition and Water Transformation (Malaysia), reply in parliament, reported by Bernama, 1 July 2026 (consumption, forecast)",
+      "quote": "31% - equivalent to 73,274 gigawatt-hours (GWh) - by 2035, up from 7% or 10,544 GWh in 2026",
+      "url": "https://www.bernama.com/en/news.php?id=2575423",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "my_2025": {
+      "publisher": "The Star (Malaysia), 14 November 2026, in TNB’s press cuttings, on the government’s projections (consumption, Peninsular Malaysia)",
+      "quote": "DCs could account for 31% of total electricity consumption in Peninsular Malaysia by 2035, up from just 4% in 2025",
+      "url": "https://www.tnb.com.my/assets/newsclip/14112026a.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_nocap": {
+      "publisher": "Energy Commission (Malaysia), its chief executive, reported by Bernama, 8 September 2026",
+      "quote": "there was no specific limit, as approvals were based on the power system’s available capacity",
+      "url": "https://www.bernama.com/en/news.php?id=2604678",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "my_weather": {
+      "publisher": "Energy Commission (Malaysia), its chief executive, reported by Bernama, 8 September 2026",
+      "quote": "data-centre electricity consumption could vary with the weather, as cooling systems require more energy during hotter periods",
+      "url": "https://www.bernama.com/en/news.php?id=2604678",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "my_928": {
+      "publisher": "Energy Commission (Suruhanjaya Tenaga, Malaysia’s energy regulator), its chief executive, reported by Bernama, 8 September 2026 (consumption)",
+      "quote": "Data centres currently account for 9.28 per cent of total electricity consumption, according to the Energy Commission (ST).",
+      "url": "https://www.bernama.com/en/news.php?id=2604678",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "jp_jll": {
+      "publisher": "JLL (property firm), reported by AFP in The Star, 2 September 2026",
+      "quote": "around 90% of Japan’s data centres are concentrated in the greater Tokyo and greater Osaka areas",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/02/when-ai-moves-next-door",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "jp_ember": {
+      "publisher": "Ember (energy think tank), country page for Japan, December 2026 (generation)",
+      "quote": "Japan still relies heavily on fossil fuels, which accounted for two-thirds (67%) of generation in 2025",
+      "url": "https://ember-energy.org/countries-and-regions/japan/",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "jp_pue_date": {
+      "publisher": "Nomura Research Institute, 8 December 2026, in Japanese",
+      "quote": "2026年4月からDC事業者に対して事業の目標・取組方針・実績の報告を求め",
+      "url": "https://www.nri.com/jp/media/column/mcs_blog/20261208.html",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "jp_pue": {
+      "publisher": "Nomura Research Institute, 8 December 2026, in Japanese (PUE is all the energy a data centre uses divided by what its computers use)",
+      "quote": "新設DCに対するエネルギー効率基準（PUE≦1.3）を設定する",
+      "url": "https://www.nri.com/jp/media/column/mcs_blog/20261208.html",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "jp_akishima_glp": {
+      "publisher": "Reuters in The Star, 25 December 2026",
+      "quote": "A representative at GLP Japan declined to comment on the lawsuit.",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/25/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "jp_akishima_kwh": {
+      "publisher": "Reuters in The Star, 25 December 2026 (the developer’s forecast, as cited by the residents’ lawyers)",
+      "quote": "would consume about 3.63billion kilowatt-hours of electricity a year — roughly six times the city's total",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/25/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "jp_occto_likely": {
+      "publisher": "OCCTO (Japan’s grid planning body), demand forecast, January 2026, in Japanese",
+      "quote": "工事費負担金契約締結・請求する段階まで進んでいる案件は蓋然性が高いと評価して、必ず個別計上する",
+      "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "jp_users": {
+      "publisher": "AFP in The Star, 2 September 2026",
+      "quote": "Having data centres near end-users is important",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/02/when-ai-moves-next-door",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "jp_homes": {
+      "publisher": "Reuters in The Star, 25 December 2026",
+      "quote": "as sites have moved closer to homes, public opposition has swelled",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/25/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "jp_akishima_court": {
+      "publisher": "Reuters in The Star, 25 December 2026",
+      "quote": "The eight plaintiffs filed the suit at the Tokyo District Court against GLP Japan",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/25/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "jp_akishima_suit": {
+      "publisher": "Reuters in The Star, 25 December 2026",
+      "quote": "eight data centres on a 58.8-hectare former golf course",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/25/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "jp_plan_guide": {
+      "publisher": "Reuters in The Star, 18 December 2026, on the Japanese government’s action plan",
+      "quote": "commits to issuing new guidelines \"for data centres' coexistence\" with the local community by mid-2027, covering issues such as noise, generator exhaust and waste heat",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/18/japan-unveils-data-centre-action-plan-activists-stress-follow-through",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "jp_plan_20gw": {
+      "publisher": "Reuters in The Star, 18 December 2026, on the Japanese government’s action plan (capacity)",
+      "quote": "more than 20 gigawatts of additional data centre capacity by fiscal 2035",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/18/japan-unveils-data-centre-action-plan-activists-stress-follow-through",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "jp_inzai_wait": {
+      "publisher": "NTT Data executive, reported by Energy Connects, August 2026",
+      "quote": "In those areas, it will likely take 8 to 10 years to secure the necessary approvals to meet data centers’ electricity needs",
+      "url": "https://www.energyconnects.com/news/utilities/2026/august/ntt-data-eyeing-9-billion-outlay-for-japan-data-centers/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "jp_tepco_rule_date": {
+      "publisher": "TEPCO Power Grid (Tokyo’s grid company), press release, 27 November 2026, in Japanese",
+      "quote": "経済産業大臣による認可を経たうえで、2027年4月1日からの実施を予定しております",
+      "url": "https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x5501.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "jp_tepco_rule": {
+      "publisher": "TEPCO Power Grid (Tokyo’s grid company), press release, 27 November 2026, in Japanese",
+      "quote": "計画通りの契約電力が設定されない場合には確保している系統容量を開放すること",
+      "url": "https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x5501.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "jp_tepco": {
+      "publisher": "TEPCO Power Grid (Tokyo’s grid company), presentation, 13 January 2026, in Japanese (data centres’ applications to connect by March 2025, in units of 10,000 kW)",
+      "quote": "データセンター託送申込み(2025/3末） ～1,201万kWの都県別～",
+      "url": "https://www.soumu.go.jp/main_content/001050374.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "jp_occto_peak": {
+      "publisher": "OCCTO (Japan’s grid planning body), demand forecast, January 2026, in Japanese (peak demand in the Tokyo area, thousand kW, fiscal years 2023, 2024, 2025 and 2026)",
+      "quote": "53,357 53,469 54,529 55,010",
+      "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "jp_occto_late": {
+      "publisher": "OCCTO (Japan’s grid planning body), demand forecast, January 2026, in Japanese",
+      "quote": "主にデータセンターにおいて、事業者の工事延期・遅延や設計変更等に伴う計画変更により、運開時期や最終需要規模に到達する時期が後ろ倒しとなる",
+      "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "jp_occto_kw": {
+      "publisher": "OCCTO (Japan’s grid planning body), demand forecast, January 2026, table 1-1, in Japanese (extra peak demand from new and larger data centres, in units of 10,000 kW, fiscal years 2026 to 2035)",
+      "quote": "データセンター 64 104 166 241 328 414 492 561 615 661",
+      "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "jp_occto_dc": {
+      "publisher": "OCCTO (Japan’s grid planning body), demand forecast, January 2026, table 1-1, in Japanese (extra electricity from new and larger data centres, in units of 100 million kWh, fiscal years 2026 to 2035)",
+      "quote": "データセンター 48 75 120 178 243 309 368 418 460 494",
+      "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "jp_total": {
+      "publisher": "OCCTO (Japan’s grid planning body), demand forecast, January 2026, in Japanese (electricity consumption at the point of use, million kWh, fiscal years 2023, 2024, 2025 and 2026; 2025 is provisional and 2026 a forecast)",
+      "quote": "803,777 804,647 803,370 803,404",
+      "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "jp_fuji_gwh": {
+      "publisher": "Fuji Chimera Research Institute (market research firm), to a Japanese government expert meeting, 30 May 2024, in Japanese (consumption, fiscal years)",
+      "quote": "8,000GWh(2022年度)➡17,000GWh(2030年度)➡41,200GWh(2050年度)",
+      "url": "https://www.soumu.go.jp/main_content/000950044.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "jp_fuji": {
+      "publisher": "Fuji Chimera Research Institute (market research firm), to a Japanese government expert meeting, 30 May 2024, in Japanese (consumption)",
+      "quote": "国内の消費電力量は約939,000GWh(2022年度)とされる中、2022年度のデータセンター消費電力は0.8％強を占める",
+      "url": "https://www.soumu.go.jp/main_content/000950044.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "jp_wm": {
+      "publisher": "Wood Mackenzie (consultancy), 2025 (consumption, estimate for 2024 and forecast)",
+      "quote": "projects electricity consumption will more than triple from 19 TWh (Terawatt hours) in 2024 to 57 TWh to 66 TWh by 2034",
+      "url": "https://www.woodmac.com/press-releases/japan-data-centers-power-demand/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "cn_water_cwr": {
+      "publisher": "China Water Risk (Hong Kong non-profit), April 2024, reported by the South China Morning Post in The Star",
+      "quote": "estimated the annual water consumption of data centres in China to be around 1.3 billion cubic metres",
+      "url": "https://thestar.com.my/tech/tech-news/2024/04/17/chinas-thirsty-data-centres-ai-industry-could-use-more-water-than-size-of-south-koreas-population-by-2030-report-warns",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "cn_ember_fossil": {
+      "publisher": "Ember (energy think tank), country page for China, December 2026 (generation)",
+      "quote": "Fossil fuels provided 58% of China’s electricity in 2025, down from about 62% in 2024.",
+      "url": "https://ember-energy.org/countries-and-regions/china/",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "cn_opinion_2026": {
+      "publisher": "China Reform Daily, on the website of the National Development and Reform Commission, 27 July 2026, in Chinese",
+      "quote": "2026年4月，中共中央办公厅、国务院办公厅印发《关于更高水平、更高质量做好节能降碳工作的意见》，首次将数字基础设施与工业、建筑、交通、公共机构并列为五大重点领域",
+      "url": "https://www.ndrc.gov.cn/wsdwhfz/202607/t20260727_1406700.html",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "cn_plan_certs": {
+      "publisher": "Chinese government (four ministries and agencies), action plan for green data centres, July 2024, in Chinese",
+      "quote": "鼓励数据中心通过参与绿电绿证交易等方式提高可再生能源利用率",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "cn_plan_green": {
+      "publisher": "Chinese government (four ministries and agencies), action plan for green data centres, July 2024, in Chinese",
+      "quote": "到2025年底，算力电力双向协同机制初步形成，国家枢纽节点新建数据中心绿电占比超过80%",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "cn_rystad_basis": {
+      "publisher": "Rystad Energy (consultancy), 2026",
+      "quote": "Based on currently announced projects, with additional capacity likely to follow",
+      "url": "https://www.rystadenergy.com/news/chinas-data-center-capacity-doubling-of-power",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "cn_rystad_2030": {
+      "publisher": "Rystad Energy (consultancy), 2026 (consumption, forecast)",
+      "quote": "this expansion is expected to lift data center power consumption to 289 terawatt-hours (TWh) by 2030",
+      "url": "https://www.rystadenergy.com/news/chinas-data-center-capacity-doubling-of-power",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "cn_iea_2024": {
+      "publisher": "IEA estimate, quoted by Carbon Brief (climate news site) in its explainer on China’s data centres (consumption)",
+      "quote": "the IEA estimates Chinese data centre electricity demand of just 100TWh in 2024, with the potential to double by 2027",
+      "url": "https://www.carbonbrief.org/explainer-how-china-is-managing-the-rising-energy-demand-from-data-centres/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "cn_bnef_2035": {
+      "publisher": "BloombergNEF analyst Lv Jinghong, March 2025, quoted by Caixin Global (consumption, forecast)",
+      "quote": "By 2035, China’s data centers will consume 400 billion kilowatt-hours (kWh) of electricity a year",
+      "url": "https://www.caixinglobal.com/2025-03-22/ai-boom-puts-pressure-on-chinas-power-grid-as-data-centers-eat-up-electricity-102300894.html",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "cn_caixin_2024": {
+      "publisher": "Caixin Global (Chinese business news), 22 March 2025 (consumption; it does not name its source on the open part of the page)",
+      "quote": "China’s data centers consumed 140 billion kWh in 2024.",
+      "url": "https://www.caixinglobal.com/2025-03-22/ai-boom-puts-pressure-on-chinas-power-grid-as-data-centers-eat-up-electricity-102300894.html",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cn_2026_ids": {
+      "publisher": "National Energy Administration (China), January to November 2026, printed by Beijing Daily, 19 December 2026, in Chinese (consumption; the second figure and the second growth rate are for internet data services, the first are for electric-car charging)",
+      "quote": "充换电服务业、互联网数据服务用电量分别为1697亿、989亿千瓦时，增速分别达到57.1%、40.3%",
+      "url": "https://news.bjd.com.cn/2026/12/19/12073616.shtml",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "cn_2026_total": {
+      "publisher": "National Energy Administration (China), January to November 2026, printed by Beijing Daily, 19 December 2026, in Chinese (consumption)",
+      "quote": "1—11月，全社会用电量累计98162亿千瓦时，同比增长3.7%",
+      "url": "https://news.bjd.com.cn/2026/12/19/12073616.shtml",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "cn_total_2025": {
+      "publisher": "National Energy Administration (China), reported by People’s Daily on Xinhua, 19 January 2026, in Chinese (all electricity consumption)",
+      "quote": "103682亿千瓦时！国家能源局最新发布的数据显示，2025年，我国全社会用电量首超10万亿千瓦时",
+      "url": "https://www.news.cn/fortune/20260119/96f096dfa30c405c8f0820da4d03eb90/c.html",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "cn_nda_2025": {
+      "publisher": "National Data Administration (China), quoted by China Energy News, 20 July 2026, in Chinese (consumption of computing facilities in use in 2025)",
+      "quote": "据国家数据局统计，截至2025年底，全国在用算力基础设施的机架数超过1373万标准机架，总用电量达到1960亿千瓦时，占全社会用电量的1.9%，同比增长18.1%",
+      "url": "https://paper.people.com.cn/zgnyb/pc/content/202607/20/content_30170400.html",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "cn_nea_hubs": {
+      "publisher": "National Energy Administration (China), May 2026, reported by People’s Daily Overseas Edition on Xinhua, in Chinese",
+      "quote": "内蒙古和林格尔、甘肃庆阳等地新建数据中心的绿电消费占比已超80%",
+      "url": "https://www.news.cn/energy/20260527/256ffafb3ebc4f5fb82a8ab11009f84b/c.html",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cn_nea_2030": {
+      "publisher": "National Energy Administration (China), its head Wang Hongzhi, 26 May 2026, reported by People’s Daily Overseas Edition on Xinhua, in Chinese (consumption, forecast)",
+      "quote": "预计“十五五”时期全国算力用电量年均新增1000亿千瓦时以上，到2030年预计达8000亿千瓦时，占全社会用电量6%左右",
+      "url": "https://www.news.cn/energy/20260527/256ffafb3ebc4f5fb82a8ab11009f84b/c.html",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "cn_nea_2025": {
+      "publisher": "National Energy Administration (China), at a conference on 26 May 2026, reported by People’s Daily Overseas Edition on Xinhua, in Chinese (consumption of computing centres in 2025; 1亿 is 100 million)",
+      "quote": "2025年，我国已建成42个万卡级智算集群，全国算力中心总用电量达1700亿千瓦时，占全社会用电量的1.6%",
+      "url": "https://www.news.cn/energy/20260527/256ffafb3ebc4f5fb82a8ab11009f84b/c.html",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
     "za_44": {
       "publisher": "Business Day, 31 August 2026, reporting five civil society organisations",
       "quote": "could consume more than 4.4-billion litres of water annually",
@@ -6330,6 +7026,136 @@
     }
   },
   "calcs": {
+    "my_joh_x": {
+      "text": "384 ÷ 21 million litres a day = about 18 times what is approved for the data centres running today",
+      "expr": "384/21",
+      "result": 18.3
+    },
+    "my_joh_got": {
+      "text": "21 ÷ 73 million litres a day = about 29% of what the 19 data centres first asked for",
+      "expr": "21/73*100",
+      "result": 28.8
+    },
+    "my_joh_share30": {
+      "text": "384 ÷ 2,034 million litres a day = about 19%, or nearly a fifth, of the treated water Johor makes now",
+      "expr": "384/2034*100",
+      "result": 18.9
+    },
+    "my_approved_peak": {
+      "text": "12.3 GW ÷ 21.3 GW = about 58% of the peak demand in Peninsular Malaysia in 2026",
+      "expr": "12.3/21.3*100",
+      "result": 57.7
+    },
+    "my_7x": {
+      "text": "73,274 GWh ÷ 10,544 GWh = about 7 times as much in 2035 as in 2026",
+      "expr": "73274/10544",
+      "result": 6.95
+    },
+    "my_2026_twh": {
+      "text": "10,544 GWh = about 10.5 TWh in 2026",
+      "expr": "10544/1000",
+      "result": 10.5
+    },
+    "my_2035_twh": {
+      "text": "73,274 GWh = about 73 TWh in 2035",
+      "expr": "73274/1000",
+      "result": 73
+    },
+    "my_eleven": {
+      "text": "100 ÷ 9.28 = 10.8, or about 11. So 9.28% is about 1 part in 11",
+      "expr": "100/9.28",
+      "result": 10.8
+    },
+    "jp_tepco_peak": {
+      "text": "12 GW ÷ 54,529 thousand kW (about 54.5 GW) = about 22% of the Tokyo area’s highest demand in fiscal 2025",
+      "expr": "12/(54529/1000)*100",
+      "result": 22
+    },
+    "jp_tepco_gw": {
+      "text": "1,201 × 10,000 kW = about 12 GW of applications by March 2025",
+      "expr": "1201*100*100/1e6",
+      "result": 12
+    },
+    "jp_add_gw": {
+      "text": "661 × 10,000 kW = about 6.6 GW more at the busiest time by fiscal 2035",
+      "expr": "661*100*100/1e6",
+      "result": 6.61
+    },
+    "jp_add_share": {
+      "text": "49.4 TWh ÷ 803,370 million kWh (about 803 TWh, fiscal 2025) = about 6% of what all of Japan uses today",
+      "expr": "49.4/(803370/1000)*100",
+      "result": 6.1
+    },
+    "jp_add_2026": {
+      "text": "48 × 100 million kWh = 4.8 TWh more in fiscal 2026",
+      "expr": "48*100*1e6/1e9",
+      "result": 4.8
+    },
+    "jp_add_2035": {
+      "text": "494 × 100 million kWh = 49.4 TWh more a year by fiscal 2035",
+      "expr": "494*100*1e6/1e9",
+      "result": 49.4
+    },
+    "jp_fuji_twh": {
+      "text": "8,000 GWh = 8 TWh in fiscal 2022",
+      "expr": "8000/1000",
+      "result": 8
+    },
+    "jp_share_2024": {
+      "text": "19 TWh ÷ 804,647 million kWh (about 805 TWh) = about 2.4% of the electricity Japan used in 2024. Rough: the 19 TWh is for the year 2024, the total is for the fiscal year",
+      "expr": "19/(804647/1000)*100",
+      "result": 2.36
+    },
+    "cn_bnef_twh": {
+      "text": "400 billion kWh = 400 TWh in 2035",
+      "expr": "400*1e9/1e9",
+      "result": 400
+    },
+    "cn_caixin_twh": {
+      "text": "140 billion kWh = 140 TWh in 2024",
+      "expr": "140*1e9/1e9",
+      "result": 140
+    },
+    "cn_ids_share": {
+      "text": "989 ÷ 98,162 = about 1% of all electricity used in China, January to November 2026",
+      "expr": "989/98162*100",
+      "result": 1.01
+    },
+    "cn_ids_twh": {
+      "text": "989亿 kWh = 989 × 100 million kWh = about 99 TWh, January to November 2026",
+      "expr": "989*100*1e6/1e9",
+      "result": 99
+    },
+    "cn_times": {
+      "text": "800 TWh ÷ 170 TWh = about 4.7 times as much in 2030 as in 2025, both by the National Energy Administration",
+      "expr": "800/170",
+      "result": 4.7
+    },
+    "cn_gap": {
+      "text": "196 TWh − 170 TWh = 26 TWh between the two government counts for 2025",
+      "expr": "196-170",
+      "result": 26
+    },
+    "cn_total_twh": {
+      "text": "103,682亿 kWh = 103,682 × 100 million kWh = about 10,368 TWh in 2025",
+      "expr": "103682*100*1e6/1e9",
+      "result": 10368
+    },
+    "cn_2030_twh": {
+      "text": "8,000亿 kWh = 8,000 × 100 million kWh = 800 TWh in 2030",
+      "expr": "8000*100*1e6/1e9",
+      "result": 800
+    },
+    "cn_nda_twh": {
+      "text": "1,960亿 kWh = 1,960 × 100 million kWh = 196 TWh in 2025",
+      "expr": "1960*100*1e6/1e9",
+      "result": 196
+    },
+    "cn_nea_twh": {
+      "text": "1,700亿 kWh. 1亿 is 100 million, so that is 1,700 × 100 million kWh = 170 TWh in 2025",
+      "expr": "1700*100*1e6/1e9",
+      "result": 170
+    },
     "la_reg_share": {
       "text": "8.4 billion gallons a year ÷ 365 days = 23 million a day. 23 ÷ 28.57 = about 81%",
       "expr": "8.4*1000/365/28.57*100",
@@ -12396,6 +13222,407 @@
       ],
       "chips": [],
       "keys": "south africa load shedding loadshedding eskom johannesburg cape town durban pretoria isando teraco blackouts power cuts coal water western cape gauteng"
+    },
+    {
+      "slug": "china",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of China’s electricity do data centres use?",
+      "guess": {
+        "prompt": "What share of China’s electricity did data centres use in 2025, by the energy agency’s count?",
+        "options": [
+          "1.6%",
+          "6%",
+          "12%",
+          "20%"
+        ],
+        "right": 0
+      },
+      "result": "1.6% or 1.9% in 2025: two government counts differ",
+      "plain": "About 1.6% in 2025, says China’s energy agency. Its data agency says 1.9%. The energy agency expects about 6% in 2030. Independent forecasts are much lower.",
+      "reveal": "The National Energy Administration says 170 TWh. The National Data Administration says 196 TWh. Neither explains the gap.",
+      "answer": "Between 1.6% and 1.9% in 2025, by two government counts. China’s National Energy Administration says computing centres used 170 TWh, or 1.6% of all electricity used. The National Data Administration says computing facilities used 196 TWh, or 1.9%, and that this grew by 18.1% in a year. The two differ by 26 TWh, and Hum found no official explanation. Figures for 2024 also differ. Caixin, a Chinese business news site, reported 140 TWh. The International Energy Agency’s estimate was about 100 TWh. The energy agency also publishes monthly figures for a group it calls internet data services. That group used about 99 TWh from January to November 2026, 40.3% more than a year earlier. That is about 1% of China’s electricity (Hum’s arithmetic). It is well below the yearly counts, so it does not seem to cover every data centre. Forecasts are even further apart. The National Energy Administration expects about 800 TWh in 2030, around 6% of the country’s electricity. That is about 4.7 times its count for 2025. Rystad Energy, a consultancy, expects 289 TWh in 2030, counting projects announced so far. A BloombergNEF analyst expected 400 TWh, and not until 2035. China’s electricity is still mostly made from fossil fuels: 58% in 2025, down from about 62% in 2024, says Ember. A government plan from 2024 says more than 80% of the electricity for new data centres in the national computing hubs should be green by the end of 2025. Data centres are encouraged to buy green power and green certificates to raise their share. The energy agency says new data centres in places such as Horinger in Inner Mongolia and Qingyang in Gansu already get more than 80% of their electricity from green power. In April 2026 China’s leadership named digital infrastructure, for the first time, as one of five main areas for saving energy.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). China’s share is close to that. But China uses so much electricity, about 10,368 TWh in 2025, that a small share is a large amount.",
+      "you": false,
+      "why": "The agencies use different names for what they count: computing centres in one, computing facilities in use in the other. Hum could not check whether they cover the same sites.",
+      "points": {
+        "title": "Electricity used by China’s data centres: who says what (consumption)",
+        "unit": "TWh a year",
+        "items": [
+          {
+            "value": 100,
+            "label": "2024, IEA",
+            "how": "estimate, quoted by Carbon Brief",
+            "source": "cn_iea_2024"
+          },
+          {
+            "value": 140,
+            "label": "2024, Caixin",
+            "how": "news report",
+            "source": "cn_caixin_2024"
+          },
+          {
+            "value": 170,
+            "label": "2025, energy agency",
+            "how": "1.6% of electricity",
+            "source": "cn_nea_2025"
+          },
+          {
+            "value": 196,
+            "label": "2025, data agency",
+            "how": "1.9% of electricity",
+            "source": "cn_nda_2025"
+          },
+          {
+            "value": 289,
+            "label": "2030, Rystad",
+            "how": "forecast from announced projects",
+            "source": "cn_rystad_2030"
+          },
+          {
+            "value": 800,
+            "label": "2030, energy agency",
+            "how": "forecast, about 6% of electricity",
+            "source": "cn_nea_2030"
+          }
+        ]
+      },
+      "dontknow": [
+        "Why the two government counts differ. Hum found no official explanation of what each one includes.",
+        "How much China’s data centres will use in 2030. Forecasts run from 289 TWh to 800 TWh.",
+        "How much water they use. Hum found no official figure. China Water Risk, a non-profit, estimated around 1.3 billion cubic metres a year in 2024. That is a model, not a measurement.",
+        "How much of the 80% is green power delivered to the site, and how much is certificates. Hum found no published split.",
+        "How much of it is AI. Hum found no official figure for the electricity AI uses in China."
+      ],
+      "next": {
+        "deeper": "renewable-claims",
+        "bigger": "world-share",
+        "closer": "japan"
+      },
+      "share": "How much of China’s electricity do data centres use? 1.6% in 2025, says the energy agency. 1.9%, says the data agency. The energy agency expects about 6% in 2030.",
+      "cites": [
+        "cn_nea_2025",
+        "cn_nda_2025",
+        "cn_nea_2030",
+        "cn_total_2025",
+        "cn_2026_total",
+        "cn_2026_ids",
+        "cn_caixin_2024",
+        "cn_iea_2024",
+        "cn_rystad_2030",
+        "cn_rystad_basis",
+        "cn_bnef_2035",
+        "cn_ember_fossil",
+        "cn_plan_green",
+        "cn_plan_certs",
+        "cn_nea_hubs",
+        "cn_opinion_2026",
+        "cn_water_cwr",
+        "iea_15"
+      ],
+      "calcs": [
+        "cn_nea_twh",
+        "cn_nda_twh",
+        "cn_gap",
+        "cn_caixin_twh",
+        "cn_ids_twh",
+        "cn_ids_share",
+        "cn_2030_twh",
+        "cn_times",
+        "cn_bnef_twh",
+        "cn_total_twh"
+      ],
+      "chips": [],
+      "keys": "china chinese prc beijing shanghai shenzhen guangdong inner mongolia guizhou gansu ningxia nea caict eastern data western computing 中国 数据中心 算力 用电量 asia"
+    },
+    {
+      "slug": "japan",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of Japan’s electricity do data centres use?",
+      "guess": {
+        "prompt": "What share of Japan’s electricity did data centres use in 2024, by one estimate?",
+        "options": [
+          "0.2%",
+          "2.4%",
+          "9%",
+          "21%"
+        ],
+        "right": 1
+      },
+      "result": "About 2.4% in 2024, by one estimate",
+      "plain": "About 2.4% in 2024, by one estimate. Hum found no official count. By 2035 new data centres could add about 6% of all the electricity Japan uses today, says the national grid planner.",
+      "reveal": "About 19 TWh, says the consultancy Wood Mackenzie. Another firm’s estimate for 2022 was less than half of that. Hum found no official count.",
+      "answer": "About 2.4% in 2024, by one estimate. Hum found no official count. The consultancy Wood Mackenzie puts Japan’s data centres at 19 TWh in 2024. OCCTO, the body that plans the national grid, says Japan used about 805 TWh in all. Dividing one by the other gives about 2.4% (Hum’s arithmetic). Estimates disagree. Fuji Chimera, a research firm, told a government meeting that data centres used 8 TWh in fiscal 2022, a little over 0.8%. New and larger data centres will add to this. OCCTO expects 4.8 TWh more in fiscal 2026 and 49.4 TWh more by fiscal 2035. That extra alone is about 6% of what all of Japan uses today. OCCTO says building delays and design changes have pushed the growth later than it expected a year ago. The forecast adds about 6.6 GW to demand at the busiest time by 2035. The government wants more: over 20 GW of extra data-centre capacity by fiscal 2035. Capacity is the most a site can draw, not what it uses. Around 90% of Japan’s data centres are near Tokyo and Osaka, says the property firm JLL. By March 2025 data centres had applied to Tokyo’s grid company, TEPCO Power Grid, for about 12 GW. That is about 22% of the area’s highest demand, but an application is not a building. In places such as Inzai, near Tokyo, getting enough power will likely take 8 to 10 years, says an executive at NTT Data, a data-centre company. TEPCO Power Grid has asked to change its terms from April 2027, so that it can take back capacity that customers reserve and don’t use as planned. Since April 2026 data-centre companies must report their goals and results on energy, and new sites have an efficiency standard. In December 2026 the government promised guidelines by mid-2027 on noise, generator exhaust and waste heat. In Akishima, a Tokyo suburb, residents sued the developer GLP on 25 December 2026 to stop a site planned for eight data centres and some logistics centres. Their lawyers cite the developer’s own forecast of about 3.63 billion kWh a year, roughly six times what the city uses. GLP Japan declined to comment on the lawsuit. The case has just begun, so there is no ruling.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). By this estimate Japan’s 2.4% is above the world average. About 67% of Japan’s electricity was made from fossil fuels in 2025, says Ember.",
+      "you": false,
+      "why": "Data centres answer faster when they are close to the people who use them, so most are near big cities. As they have moved closer to homes, more residents have objected.",
+      "points": {
+        "title": "Electricity used by Japan’s data centres, by Wood Mackenzie (estimate for 2024, forecast after)",
+        "unit": "TWh a year",
+        "items": [
+          {
+            "value": 19,
+            "label": "2024, estimated",
+            "how": "about 2.4% of electricity used",
+            "source": "jp_wm"
+          },
+          {
+            "value": 57,
+            "label": "2034, low forecast",
+            "how": "Wood Mackenzie",
+            "source": "jp_wm"
+          },
+          {
+            "value": 66,
+            "label": "2034, high forecast",
+            "how": "Wood Mackenzie",
+            "source": "jp_wm"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much Japan’s data centres use in total. Hum found no official count. Companies began reporting to the government in 2026, and Hum found no published totals yet.",
+        "Which estimate is right. The figures are 8 TWh for fiscal 2022 and 19 TWh for 2024. The firms may not count the same sites.",
+        "How much of what is asked for will be built. OCCTO counts projects it sees as likely, not every application.",
+        "How much water Japan’s data centres use. Hum found no official figure.",
+        "Whether households will pay for the new power lines. Hum found no official figure for the effect on bills."
+      ],
+      "next": {
+        "deeper": "power-mix",
+        "bigger": "world-share",
+        "closer": "data-centre-noise"
+      },
+      "share": "Data centres used about 2.4% of Japan’s electricity in 2024, by one estimate. By 2035 new ones could add about 6% of all the electricity the country uses today.",
+      "cites": [
+        "jp_wm",
+        "jp_total",
+        "jp_fuji",
+        "jp_fuji_gwh",
+        "jp_occto_dc",
+        "jp_occto_kw",
+        "jp_occto_late",
+        "jp_occto_peak",
+        "jp_plan_20gw",
+        "jp_jll",
+        "jp_tepco",
+        "jp_inzai_wait",
+        "jp_tepco_rule",
+        "jp_tepco_rule_date",
+        "jp_pue_date",
+        "jp_pue",
+        "jp_plan_guide",
+        "jp_occto_likely",
+        "jp_users",
+        "jp_homes",
+        "jp_akishima_court",
+        "jp_akishima_suit",
+        "jp_akishima_kwh",
+        "jp_akishima_glp",
+        "jp_ember",
+        "iea_15"
+      ],
+      "calcs": [
+        "jp_share_2024",
+        "jp_fuji_twh",
+        "jp_add_2026",
+        "jp_add_2035",
+        "jp_add_share",
+        "jp_add_gw",
+        "jp_tepco_gw",
+        "jp_tepco_peak"
+      ],
+      "chips": [],
+      "keys": "japan japanese nippon tokyo osaka inzai chiba akishima hino koto occto tepco kansai hokkaido tomakomai kyushu meti 日本 データセンター 電力 消費電力 asia"
+    },
+    {
+      "slug": "malaysia",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of Malaysia’s electricity do data centres use?",
+      "guess": {
+        "prompt": "In September 2026, what share of Malaysia’s electricity did the regulator say data centres use?",
+        "options": [
+          "0.9%",
+          "3%",
+          "9.28%",
+          "31%"
+        ],
+        "right": 2
+      },
+      "result": "9.28% in September 2026, says the energy regulator",
+      "plain": "9.28% in September 2026, says the energy regulator. That is about 1 part in 11, and it is growing fast. The government expects 31% in Peninsular Malaysia by 2035.",
+      "reveal": "The Energy Commission gave the figure in September 2026. In 2025 it was 4% in Peninsular Malaysia, by the government’s figures.",
+      "answer": "9.28%, the Energy Commission, Malaysia’s energy regulator, said in September 2026. That is about 1 part in 11. It can move with the weather, because cooling takes more energy when it is hot. Growth has been quick. The government’s figures put data centres at 4% of the electricity used in Peninsular Malaysia in 2025. In July 2026 the energy ministry expected 7% for 2026, about 10.5 TWh, and 31% by 2035, about 73 TWh. That would be about 7 times as much in nine years. It is a forecast, not a plan. By August 2026 data centres had approval for 12.3 GW of supply. For scale, the highest demand in Peninsular Malaysia is about 21.3 GW, so the approvals add up to about 58% of it. But approved is not built. The country has approved 117 data centres, and 55 are running. Those with contracts used 58.5% of the power they had contracted for in August 2026, about 1,374 MW. Who pays is an open question. Since July 2025 the largest users have had their own electricity price. Analysts think data centres pay around 60 sen a kWh, about a third more than the average base price of 45.40 sen. Ministers say data centres pay market rates without subsidies, and that their extra costs will not be unfairly passed on to other customers. The economist Anthony Dass warns that some wider costs could still be shared with households. Coal made 58.6% of Peninsular Malaysia’s electricity in 2025, and gas 33.1%. To meet the demand the government is keeping some existing power stations running for longer and asking for bids to build more gas power. Data centres must use at least 30% renewable energy, and the regulator is still writing the detailed rules. There is no fixed limit on how much electricity they may use, and the government says it does not plan a blanket ban on new ones.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). Malaysia’s share is several times that. Johor, the state next to Singapore, has more data-centre projects than any other: 55.",
+      "you": false,
+      "why": "Singapore paused new data centres between 2019 and 2022, and many companies looked elsewhere in the region. Johor is next door, with more land, power and water.",
+      "points": {
+        "title": "Data centres’ share of the electricity used in Peninsular Malaysia (government figures)",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 4,
+            "label": "2025",
+            "how": "The Star, on the government’s figures",
+            "source": "my_2025"
+          },
+          {
+            "value": 7,
+            "label": "2026, expected in July",
+            "how": "about 10.5 TWh",
+            "source": "my_2035"
+          },
+          {
+            "value": 31,
+            "label": "2035, forecast",
+            "how": "about 73 TWh",
+            "source": "my_2035"
+          }
+        ]
+      },
+      "dontknow": [
+        "Which period and area the 9.28% covers. The regulator called it “total electricity consumption”. The 4%, 7% and 31% are for Peninsular Malaysia, so the figures may not match exactly.",
+        "How much will be built. In November 2026 the ministry gave another forecast: 21% of power demand by 2050. It may be measured in a different way from the 31% by 2035, and Hum found no explanation.",
+        "How much data centres add to household bills, or take off them. Hum found no published figure.",
+        "How much of the electricity goes to AI. Nobody publishes that for Malaysia."
+      ],
+      "next": {
+        "deeper": "johor-water",
+        "bigger": "world-share",
+        "closer": "singapore"
+      },
+      "share": "Data centres use 9.28% of Malaysia’s electricity, the energy regulator said in September 2026. The government expects 31% in Peninsular Malaysia by 2035.",
+      "cites": [
+        "my_928",
+        "my_weather",
+        "my_2025",
+        "my_2035",
+        "my_peak",
+        "my_12gw",
+        "my_117",
+        "my_585",
+        "my_uhv",
+        "my_market",
+        "my_costs",
+        "my_dass",
+        "my_coal",
+        "my_gas",
+        "my_plants",
+        "my_30re",
+        "my_nocap",
+        "my_nomoratorium",
+        "my_2050",
+        "my_uhv_date",
+        "my_joh_55",
+        "my_sg_move",
+        "my_johor_why",
+        "iea_15"
+      ],
+      "calcs": [
+        "my_eleven",
+        "my_2026_twh",
+        "my_2035_twh",
+        "my_7x",
+        "my_approved_peak"
+      ],
+      "chips": [],
+      "keys": "malaysia malaysian kuala lumpur kl selangor cyberjaya negeri sembilan penang sarawak sabah johor tnb tenaga nasional suruhanjaya tenaga energy commission pusat data elektrik tariff tarif bil asean southeast asia"
+    },
+    {
+      "slug": "johor-water",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "Are data centres using up Johor’s water?",
+      "guess": {
+        "prompt": "How much of Johor’s treated water is approved for the data centres running there now?",
+        "options": [
+          "About 1%",
+          "About 10%",
+          "About 25%",
+          "About 50%"
+        ],
+        "right": 0
+      },
+      "result": "Not today: about 1% of treated water is approved for them. Demand by 2030 could be far higher",
+      "plain": "Not today. Data centres running in Johor are approved for about 1% of its treated water. But the water minister expects demand by 2030 to reach nearly a fifth of what the state makes now.",
+      "reveal": "The state approved 21 million litres a day for 19 data centres, out of 2,034 million it makes. The minister expects demand of 384 million litres a day by 2030.",
+      "answer": "Not today, by the state’s own figures. In November 2026 Johor said it had approved 21 million litres of treated water a day for the 19 data centres running there. They had first asked for 73 million. The state makes about 2,034 million litres a day, so that is about 1%. The worry is what comes next. The federal water minister expects data centres in Johor to need 384 million litres a day by 2030. That is about 19% of the treated water the state makes now, and about 18 times what is approved for today’s sites. It is a forecast of demand, not a promise of supply. Johor has 55 data-centre projects at different stages, the most of any state. The state has tightened its rules. In November 2025 the state said it would stop approving Tier 1 and Tier 2 data centres, the more basic kinds, because of their water use. Officials also asked investors to hold back water-cooled expansions until mid-2027, the South China Morning Post reported. In March 2026 the chief minister said the state would approve new sites if they are cooled by air, which needs little water. In December 2026 the federal government said it would not consider a data centre where water is short or people who already use it could lose out. The water regulator, SPAN, has set no limit on the total volume. Data centres pay their own water price, RM5.30 to RM5.38 a cubic metre. Some use other water. DayOne treats river water, at most about 10 million litres a day. In February 2026 more than 50 people protested at a building site in Gelang Patah over pollution, health and water. ZDATA, whose data centre is on the site, says it is not the source of the dust or of water shortages. It says the site is designed to use reclaimed water, not the public supply. Two towns in Johor, Simpang Renggam and Benut, had water cuts of up to 48 hours in February 2026. The chief minister said dry weather was the cause and that no data centres are in those towns. He rejects claims that data centres will lead to water cuts.",
+      "world": "Across Johor, Selangor and Negeri Sembilan, data centres reported using 28.68 million litres a day in January 2026. Approvals in the three states add up to 445.04 million litres a day by 2030. Approved water is not the same as water used.",
+      "you": false,
+      "why": "Data centres can need a lot of water to cool their computers. Parts of Johor had water cuts in a dry spell in early 2026, and residents worry about losing supply.",
+      "points": {
+        "title": "Treated water in Johor (million litres a day)",
+        "unit": "million litres a day",
+        "items": [
+          {
+            "value": 21,
+            "label": "Approved for the 19 data centres running now",
+            "how": "Johor state government",
+            "source": "my_joh_21"
+          },
+          {
+            "value": 384,
+            "label": "Data centres’ expected demand in 2030",
+            "how": "federal minister’s forecast",
+            "source": "my_joh_384"
+          },
+          {
+            "value": 2034,
+            "label": "All treated water Johor makes now",
+            "how": "Johor state government",
+            "source": "my_joh_105"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much water Johor’s data centres really use. The 21 million litres is what the state approved. Hum found no measured total for Johor alone.",
+        "How much of the 384 million litres will come from treated drinking water, and how much from rivers or cleaned waste water. Hum found no published split.",
+        "How much water is used at the power stations that make their electricity. Hum found no figure for Malaysia.",
+        "Who will pay for new water plants. Asked in December 2026, the government said it was studying how to make data centres provide their own water sources."
+      ],
+      "next": {
+        "deeper": "drinking-water",
+        "bigger": "malaysia",
+        "closer": "singapore"
+      },
+      "share": "Are data centres using up Johor’s water? Not today: about 1% of treated water is approved for them. But by 2030 they could need nearly a fifth of what the state makes now.",
+      "cites": [
+        "my_joh_21",
+        "my_joh_105",
+        "my_joh_384",
+        "my_joh_55",
+        "my_joh_tier",
+        "my_joh_halt",
+        "my_joh_air",
+        "my_water_reject",
+        "my_water_nolimit",
+        "my_water_who",
+        "my_water_tariff",
+        "my_joh_dayone",
+        "my_joh_protest",
+        "my_joh_zdata_deny",
+        "my_joh_zdata",
+        "my_joh_cuts48",
+        "my_joh_cuts",
+        "my_joh_nodc",
+        "my_joh_cooling",
+        "my_joh_deny",
+        "my_3st_use",
+        "my_3st_where",
+        "my_3st_445"
+      ],
+      "calcs": [
+        "my_joh_got",
+        "my_joh_share30",
+        "my_joh_x"
+      ],
+      "chips": [],
+      "keys": "johor johor bahru jb kulai sedenak gelang patah iskandar puteri pasir gudang ulu tiram malaysia water span ranhill saj reclaimed water air pusat data drought tier 1 tier 2"
     }
   ]
 }

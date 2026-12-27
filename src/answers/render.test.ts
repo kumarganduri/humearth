@@ -143,7 +143,7 @@ describe('Today and search', () => {
     expect(matches('the and of', src.answers)).toEqual([]);
   });
   it('finds what people actually typed in the phone test, and says nothing when it has nothing', () => {
-    const pages = searchPages(['India', 'Ireland', 'Japan', 'Canada']);
+    const pages = searchPages(['India', 'Ireland', 'South Korea', 'Canada']);
     const all = [...src.answers, ...pages];
     const top = (q: string) => { const m = matches<Findable>(q, all)[0]; return m ? (m.href ?? m.slug) : null; };
     expect(top('is AI bad for the planet?')).toBe('should-i-stop');
@@ -152,7 +152,7 @@ describe('Today and search', () => {
     expect(top('training a model')).toBe('training-vs-using');
     expect(top('Ohio')).toBe('bills');
     expect(top('india')).toBe('india'); // a place with its own answer finds it first
-    expect(top('Japan')).toBe('/earth'); // a place without one goes to The Earth
+    expect(top('South Korea')).toBe('/earth'); // a place without one goes to The Earth
     expect(top('data centres Ireland electricity')).toBe('ireland');
     expect(top('copilot company employees')).toBe('ai-at-work');
     expect(top('dollars a month')).toBe('bill-dollars');

@@ -1,4 +1,30 @@
 id,sum,arithmetic,result,assumptions,used_in
+my_joh_x,384 ÷ 21 million litres a day = about 18 times what is approved for the data centres running today,384/21,18.3,,https://humearth.org/q/johor-water
+my_joh_got,21 ÷ 73 million litres a day = about 29% of what the 19 data centres first asked for,21/73*100,28.8,,https://humearth.org/q/johor-water
+my_joh_share30,"384 ÷ 2,034 million litres a day = about 19%, or nearly a fifth, of the treated water Johor makes now",384/2034*100,18.9,,https://humearth.org/q/johor-water
+my_approved_peak,12.3 GW ÷ 21.3 GW = about 58% of the peak demand in Peninsular Malaysia in 2026,12.3/21.3*100,57.7,,https://humearth.org/q/malaysia
+my_7x,"73,274 GWh ÷ 10,544 GWh = about 7 times as much in 2035 as in 2026",73274/10544,6.95,,https://humearth.org/q/malaysia
+my_2026_twh,"10,544 GWh = about 10.5 TWh in 2026",10544/1000,10.5,,https://humearth.org/q/malaysia
+my_2035_twh,"73,274 GWh = about 73 TWh in 2035",73274/1000,73,,https://humearth.org/q/malaysia
+my_eleven,"100 ÷ 9.28 = 10.8, or about 11. So 9.28% is about 1 part in 11",100/9.28,10.8,,https://humearth.org/q/malaysia
+jp_tepco_peak,"12 GW ÷ 54,529 thousand kW (about 54.5 GW) = about 22% of the Tokyo area’s highest demand in fiscal 2025",12/(54529/1000)*100,22,,https://humearth.org/q/japan
+jp_tepco_gw,"1,201 × 10,000 kW = about 12 GW of applications by March 2025",1201*100*100/1e6,12,,https://humearth.org/q/japan
+jp_add_gw,"661 × 10,000 kW = about 6.6 GW more at the busiest time by fiscal 2035",661*100*100/1e6,6.61,,https://humearth.org/q/japan
+jp_add_share,"49.4 TWh ÷ 803,370 million kWh (about 803 TWh, fiscal 2025) = about 6% of what all of Japan uses today",49.4/(803370/1000)*100,6.1,,https://humearth.org/q/japan
+jp_add_2026,48 × 100 million kWh = 4.8 TWh more in fiscal 2026,48*100*1e6/1e9,4.8,,https://humearth.org/q/japan
+jp_add_2035,494 × 100 million kWh = 49.4 TWh more a year by fiscal 2035,494*100*1e6/1e9,49.4,,https://humearth.org/q/japan
+jp_fuji_twh,"8,000 GWh = 8 TWh in fiscal 2022",8000/1000,8,,https://humearth.org/q/japan
+jp_share_2024,"19 TWh ÷ 804,647 million kWh (about 805 TWh) = about 2.4% of the electricity Japan used in 2024. Rough: the 19 TWh is for the year 2024, the total is for the fiscal year",19/(804647/1000)*100,2.36,,https://humearth.org/q/japan
+cn_bnef_twh,400 billion kWh = 400 TWh in 2035,400*1e9/1e9,400,,https://humearth.org/q/china
+cn_caixin_twh,140 billion kWh = 140 TWh in 2024,140*1e9/1e9,140,,https://humearth.org/q/china
+cn_ids_share,"989 ÷ 98,162 = about 1% of all electricity used in China, January to November 2026",989/98162*100,1.01,,https://humearth.org/q/china
+cn_ids_twh,"989亿 kWh = 989 × 100 million kWh = about 99 TWh, January to November 2026",989*100*1e6/1e9,99,,https://humearth.org/q/china
+cn_times,"800 TWh ÷ 170 TWh = about 4.7 times as much in 2030 as in 2025, both by the National Energy Administration",800/170,4.7,,https://humearth.org/q/china
+cn_gap,196 TWh − 170 TWh = 26 TWh between the two government counts for 2025,196-170,26,,https://humearth.org/q/china
+cn_total_twh,"103,682亿 kWh = 103,682 × 100 million kWh = about 10,368 TWh in 2025",103682*100*1e6/1e9,10368,,https://humearth.org/q/china
+cn_2030_twh,"8,000亿 kWh = 8,000 × 100 million kWh = 800 TWh in 2030",8000*100*1e6/1e9,800,,https://humearth.org/q/china
+cn_nda_twh,"1,960亿 kWh = 1,960 × 100 million kWh = 196 TWh in 2025",1960*100*1e6/1e9,196,,https://humearth.org/q/china
+cn_nea_twh,"1,700亿 kWh. 1亿 is 100 million, so that is 1,700 × 100 million kWh = 170 TWh in 2025",1700*100*1e6/1e9,170,,https://humearth.org/q/china
 la_reg_share,8.4 billion gallons a year ÷ 365 days = 23 million a day. 23 ÷ 28.57 = about 81%,8.4*1000/365/28.57*100,80.6,,https://humearth.org/q/louisiana
 la_share,600 million gallons a year ÷ 365 days = 1.64 million a day. 1.64 ÷ 28.57 = about 6% of the groundwater the parish pumped in 2014,600/365/28.57*100,5.75,,https://humearth.org/q/louisiana
 la_reg_l,8.4 billion US gallons × 3.785 litres = about 32 billion litres a year,8.4*3785/1000,31.8,,https://humearth.org/q/louisiana

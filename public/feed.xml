@@ -40,6 +40,38 @@
     <summary>Not now. Eskom has power to spare and is looking for buyers, data centres among them. But it warns that the country could run short after 2030, when old coal plants are due to have closed.</summary>
   </entry>
   <entry>
+    <title>How much of China’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/china" />
+    <id>https://humearth.org/q/china</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>About 1.6% in 2025, says China’s energy agency. Its data agency says 1.9%. The energy agency expects about 6% in 2030. Independent forecasts are much lower.</summary>
+  </entry>
+  <entry>
+    <title>How much of Japan’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/japan" />
+    <id>https://humearth.org/q/japan</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>About 2.4% in 2024, by one estimate. Hum found no official count. By 2035 new data centres could add about 6% of all the electricity Japan uses today, says the national grid planner.</summary>
+  </entry>
+  <entry>
+    <title>How much of Malaysia’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/malaysia" />
+    <id>https://humearth.org/q/malaysia</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>9.28% in September 2026, says the energy regulator. That is about 1 part in 11, and it is growing fast. The government expects 31% in Peninsular Malaysia by 2035.</summary>
+  </entry>
+  <entry>
+    <title>Are data centres using up Johor’s water?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/johor-water" />
+    <id>https://humearth.org/q/johor-water</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Not today. Data centres running in Johor are approved for about 1% of its treated water. But the water minister expects demand by 2030 to reach nearly a fifth of what the state makes now.</summary>
+  </entry>
+  <entry>
     <title>Does air pollution from data centres kill people?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/air-pollution" />
     <id>https://humearth.org/q/air-pollution</id>
@@ -374,37 +406,5 @@
     <published>2026-11-08T00:00:00Z</published>
     <updated>2026-11-08T00:00:00Z</updated>
     <summary>Partly. In one Danish city, a data centre’s heat goes into the pipes that warm homes. Across the EU, about 1.8% of the heat was reused, among the data centres that reported.</summary>
-  </entry>
-  <entry>
-    <title>Will AI cut more emissions than it causes?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/can-ai-cut-emissions" />
-    <id>https://humearth.org/q/can-ai-cut-emissions</id>
-    <published>2026-10-25T00:00:00Z</published>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <summary>Nobody knows yet. One forecast says AI tools could cut about 5% of emissions from energy by 2035, but only if widely used. Nobody has measured it.</summary>
-  </entry>
-  <entry>
-    <title>Why do people near data centres hear a constant hum, and how loud can it be?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/data-centre-noise" />
-    <id>https://humearth.org/q/data-centre-noise</id>
-    <published>2026-10-25T00:00:00Z</published>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <summary>Mostly cooling machines running day and night. One US county allows up to 55 decibels at night, about as loud as a conversation, but neighbours say it never stops.</summary>
-  </entry>
-  <entry>
-    <title>Do data centres use drinking water?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/drinking-water" />
-    <id>https://humearth.org/q/drinking-water</id>
-    <published>2026-10-25T00:00:00Z</published>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <summary>Partly, and mostly yes where we know. About 78% of the water Google’s data centres took in during 2024 was drinking-quality. Some sites run on cleaned wastewater instead.</summary>
-  </entry>
-  <entry>
-    <title>Will more efficient AI chips fix AI’s energy problem?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/efficiency-rebound" />
-    <id>https://humearth.org/q/efficiency-rebound</id>
-    <published>2026-10-25T00:00:00Z</published>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <summary>No, not on their own. Each AI answer uses far less energy than before, but people use AI so much more that data centres’ electricity still grew 17% in 2025.</summary>
   </entry>
 </feed>

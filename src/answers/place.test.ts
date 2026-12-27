@@ -168,7 +168,7 @@ describe('the filter', () => {
     for (const [q, name, slug] of [['Kenya', 'Kenya', 'africa'], ['california', 'California', 'united-states'], ['Northern Ireland', 'Northern Ireland', 'great-britain'], ['Qatar', 'Qatar', 'uae'], ['Niger', 'Niger', 'africa'], ['New Mexico', 'New Mexico', 'united-states']]) expect(f(q!), q).toMatchObject({ slugs: [slug], within: name });
   });
   it('knows a country Hum has no answer for, with its electricity from the data', () => {
-    expect(data.countries.map((c) => c.name).sort()).toEqual(['France', 'Italy', 'Japan', 'Mexico', 'Netherlands', 'Russia', 'South Korea', 'Sweden']);
+    expect(data.countries.map((c) => c.name).sort()).toEqual(['France', 'Italy', 'Mexico', 'Netherlands', 'Russia', 'South Korea', 'Sweden']);
     for (const c of files.countries.countries) expect(f(c.name).country?.twh ?? null, c.name).toBe(data.countries.some((x) => x.name === c.name) ? c.demandTWh : null);
     expect(f('france')).toMatchObject({ slugs: [], within: null, country: { name: 'France' } });
     expect(f('Mexico').slugs).toEqual(['queretaro']);
