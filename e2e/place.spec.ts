@@ -65,7 +65,7 @@ test('The visitor’s own country comes first, and the list doesn’t move when 
     expect(await page.evaluate(() => (window as unknown as { moved: number }).moved)).toBeLessThan(0.05);
     await ctx.close();
   }
-  const ctx = await browser.newContext({ locale: 'fr-FR' });
+  const ctx = await browser.newContext({ locale: 'it-IT' });
   const page = await ctx.newPage();
   await page.goto('/place');
   await expect(page.locator('#pf-own')).toContainText('Type a place, or choose one below.');
