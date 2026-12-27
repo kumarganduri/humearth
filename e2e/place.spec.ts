@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { PLACES } from '../src/answers/places';
 
 // /place: find a country, a state or a county, and everything Hum has on it on one page. Nothing typed leaves the page.
 
@@ -7,31 +8,31 @@ const rows = (page: Page) => page.locator('#pf-list li:visible');
 
 test('The filter narrows the list, leads to a page, and sends nothing', async ({ page }) => {
   await page.goto('/place');
-  await expect(rows(page)).toHaveCount(20);
+  await expect(rows(page)).toHaveCount(PLACES.length);
   const sent: string[] = [];
   page.on('request', (r) => sent.push(r.url()));
-  await box(page).fill('ohio');
+  await box(page).fill('pennsylvania');
   await expect(rows(page)).toHaveCount(1);
   await expect(page.locator('#pf-list h2:visible')).toHaveText(['Inside the United States']);
   await expect(page.locator('#pf-note')).toBeHidden();
-  await expect(page.locator('#pf-say')).toHaveText('One place: Ohio, Pennsylvania and nearby states.');
+  await expect(page.locator('#pf-say')).toHaveText('One place: Pennsylvania and nearby states.');
   expect(sent).toEqual([]);
   expect(page.url()).toMatch(/\/place$/);
   await rows(page).locator('a').click();
-  await expect(page.locator('h1')).toHaveText('Data centres in Ohio, Pennsylvania and nearby states');
+  await expect(page.locator('h1')).toHaveText('Data centres in Pennsylvania and nearby states');
 });
 
 test('A country Hum has no answer for: it says so, sets it next to the world’s data centres, and offers to ask', async ({ page }) => {
   await page.goto('/place');
-  await box(page).fill('France');
+  await box(page).fill('Italy');
   await expect(rows(page)).toHaveCount(0);
   const note = page.locator('#pf-note');
-  await expect(note).toContainText('Hum has no answer about France yet.');
-  await expect(note).toContainText(/about as much as France uses for everything: 485 TWh, next to 481 TWh \(2025\)/);
+  await expect(note).toContainText('Hum has no answer about Italy yet.');
+  await expect(note).toContainText(/about 1\.6 times as much as Italy uses for everything: 485 TWh, next to 312 TWh \(2025\)/);
   await expect(note.getByRole('link', { name: 'ask on GitHub' })).toHaveAttribute('href', /github\.com\/.+\/issues\/new$/);
-  await note.getByRole('link', { name: 'Ask Hum to add France' }).click();
+  await note.getByRole('link', { name: 'Ask Hum to add Italy' }).click();
   await expect(page.locator('#ask')).toBeVisible();
-  await expect(page.locator('#ask-text')).toContainText('data centres in France');
+  await expect(page.locator('#ask-text')).toContainText('data centres in Italy');
 });
 
 test('A place inside a bigger one, a country with one state covered, and a word that is nowhere', async ({ page }) => {
@@ -48,7 +49,7 @@ test('A place inside a bigger one, a country with one state covered, and a word 
   await expect(note.locator('b')).toHaveCount(0);
   await box(page).fill('');
   await expect(note).toBeHidden();
-  await expect(rows(page)).toHaveCount(20);
+  await expect(rows(page)).toHaveCount(PLACES.length);
 });
 
 test('The visitor’s own country comes first, and the list doesn’t move when it does', async ({ browser }) => {
@@ -114,7 +115,7 @@ test('With scripts off both read whole, with no dead controls', async ({ browser
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('/place');
-  await expect(rows(page)).toHaveCount(20);
+  await expect(rows(page)).toHaveCount(PLACES.length);
   await expect(page.locator('main :is(input, button):visible')).toHaveCount(0);
   await page.goto('/place/texas');
   await expect(page.locator('.pc-fig')).toBeVisible();

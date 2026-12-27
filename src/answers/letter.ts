@@ -100,6 +100,8 @@ const PLACES: [id: string, is: RegExp, not?: RegExp][] = [
   ['virginia', ends('virginia', 'VA'), /west virginia/i], ['texas', ends('texas', 'TX')], ['oregon', ends('oregon', 'OR')], ['phoenix', ends('phoenix|phoenix, arizona|phoenix, az')],
   ['canada', ends('canada')], ['australia', ends('australia')], ['germany', ends('germany')], ['spain', ends('spain'), /port of spain/i], ['singapore', ends('singapore')], ['brazil', ends('brazil')],
   ['uae', ends('uae|united arab emirates')], ['queretaro', ends('quer[eé]taro|quer[eé]taro, mexico')], ['georgia', /(?:^|[\s,])georgia,? (?:USA?|United States)$|, GA$/i], // Georgia is a country too
+  ['ohio', ends('ohio', 'OH')], ['california', ends('california', 'CA'), /baja california/i], ['louisiana', ends('louisiana', 'LA')], ['chile', ends('chile')], ['south-africa', ends('south africa')],
+  ['china', ends('china')], ['japan', ends('japan')], ['johor', ends('johor|johor, malaysia')], ['malaysia', ends('malaysia')],
 ];
 export const placeId = (place = '') => { const p = tidy(place); return PLACES.find(([, is, not]) => is.test(p) && !not?.test(p))?.[0] ?? ''; };
 const LOCAL: Record<string, From> = {
@@ -108,9 +110,15 @@ const LOCAL: Record<string, From> = {
   'council.water@phoenix': { slug: 'phoenix-water', lead: 'Water around Phoenix', skip: 1 },
   'council.bills@georgia': { slug: 'georgia-bills', lead: 'Bills in Georgia' }, 'power.bills@georgia': { slug: 'georgia-bills', lead: 'Bills in Georgia' },
   'council.water@queretaro': { slug: 'queretaro', lead: 'Water and power in Querétaro' },
+  'council.water@india': { slug: 'india-water', lead: 'The water data centres use in India' },
+  'council.water@chile': { slug: 'chile', lead: 'The water data centres use in Santiago' },
+  'council.water@johor': { slug: 'johor-water', lead: 'Water in Johor', skip: 1 },
+  'council.bills@louisiana': { slug: 'louisiana', lead: 'Meta’s site in Louisiana' }, 'power.bills@louisiana': { slug: 'louisiana', lead: 'Meta’s site in Louisiana' },
+  'council.electricity@south-africa': { slug: 'south-africa', lead: 'Load shedding in South Africa', skip: 1 },
+  'power.grid@south-africa': { slug: 'south-africa', lead: 'Load shedding in South Africa', skip: 1 },
   'council.electricity@uae': { slug: 'uae', lead: 'What data centres use in the UAE' },
   'council.electricity@india': { slug: 'india', lead: 'What data centres use in India' },
-  ...Object.fromEntries((['ireland', 'uk', 'virginia', 'texas', 'oregon', 'canada', 'australia', 'germany', 'spain', 'singapore', 'brazil'] as const).map((id) => [`council.electricity@${id}`, { slug: id, lead: '' }])),
+  ...Object.fromEntries((['ireland', 'uk', 'virginia', 'texas', 'oregon', 'canada', 'australia', 'germany', 'spain', 'singapore', 'brazil', 'ohio', 'california', 'china', 'japan', 'malaysia'] as const).map((id) => [`council.electricity@${id}`, { slug: id, lead: '' }])),
 };
 
 /* ---------- a letter that starts with a place ---------- */
