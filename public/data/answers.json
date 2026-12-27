@@ -1,5 +1,5 @@
 {
-  "contentHash": "4adabf37b21eae87",
+  "contentHash": "e58d1bd12d87bf5a",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -183,6 +183,12 @@
       "q": "Data centres in Querétaro, Mexico: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Querétaro Mexico México"
+    },
+    {
+      "href": "/place/chile",
+      "q": "Data centres in Chile: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Chile Santiago Quilicura Cerrillos"
     },
     {
       "href": "/place/brazil",
@@ -558,6 +564,10 @@
     }
   ],
   "companies": [
+    "cl_under1",
+    "cl_g_replenish",
+    "cl_g_2024",
+    "cl_g_2025",
     "li_text",
     "li_clear",
     "li_teams",
@@ -2777,6 +2787,46 @@
       "world": "Cities are already warmer than the land around them. The satellite paper puts that effect at 4 to 6 °C. Extra heat can also feed itself: a rise of 1 °F is enough to make whole neighbourhoods use more air conditioning, the Arizona team says, and that puts out more heat.",
       "you": false,
       "share": "Do data centres heat up the neighbourhood? Partly: air just downwind of four big ones near Phoenix was 0.7 to 0.9 °C warmer on average, up to about 0.5 km away. A claim of 2 °C, with an effect up to 10 km away, is in doubt."
+    },
+    {
+      "slug": "chile",
+      "q": "Are data centres taking Santiago’s water?",
+      "cat": "Near you",
+      "keys": "chile chilean santiago quilicura cerrillos google agua acuífero aquifer drought sequía mosacat centros de datos latin america south america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How much water did Google’s data centre in Quilicura, next to Santiago, use up in 2025?",
+        "options": [
+          "About 5 million litres",
+          "About 54 million litres",
+          "About 541 million litres",
+          "About 5.4 billion litres"
+        ],
+        "right": 2
+      },
+      "result": "One Google site: about 541 million litres in 2025. All sites: nobody knows",
+      "reveal": "About 541 million litres, or about 1.5 million a day, by Google’s own count. Nobody publishes a total for all of Santiago’s data centres.",
+      "world": "Data centres worldwide used about 1.5% of electricity in 2024 (IEA). In Chile it is less than 1% of the country’s energy, by the industry association’s own estimate.",
+      "you": false,
+      "share": "Are data centres taking Santiago’s water? Nobody publishes the total. One Google site used up about 541 million litres in 2025, about 17% more than the year before.",
+      "points": {
+        "title": "Water used up at Google’s data centre in Quilicura, Chile (Google’s own figures)",
+        "unit": "million litres a year",
+        "items": [
+          {
+            "value": 461,
+            "label": "2024",
+            "how": "121.8 million US gallons",
+            "source": "cl_g_2024"
+          },
+          {
+            "value": 541,
+            "label": "2025",
+            "how": "143.0 million US gallons",
+            "source": "cl_g_2025"
+          }
+        ]
+      }
     }
   ]
 }

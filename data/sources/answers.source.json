@@ -299,6 +299,166 @@
     }
   ],
   "sources": {
+    "cl_rights": {
+      "publisher": "Inter Press Service (IPS), published by Havana Times, 2026",
+      "quote": "Google still holds the water rights it intended to use for the previous project",
+      "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_rule_date": {
+      "publisher": "BioBioChile, 22 August 2026, in Spanish",
+      "quote": "Decreto Supremo 17/2025 del Ministerio del Medio Ambiente, publicado el 21 de enero de 2026",
+      "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_cidh": {
+      "publisher": "BioBioChile, 22 August 2026, in Spanish",
+      "quote": "pidió a la Comisión Interamericana de Derechos Humanos (CIDH) que exija explicaciones al Estado de Chile por cambios regulatorios",
+      "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_dropped": {
+      "publisher": "BioBioChile, 22 August 2026, in Spanish",
+      "quote": "En septiembre de ese año Google comunicó que no perseveraría con la iniciativa con su diseño original.",
+      "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_unknown": {
+      "publisher": "Doble Espacio, the investigative journalism magazine of the University of Chile, quoting a Quilicura resident, in Spanish",
+      "quote": "Pero no se sabe cuál es la extracción real de aguas que tienen en cuanto a ese derecho de aprovechamiento de aguas",
+      "url": "https://doble-espacio.uchile.cl/desorden-regulacion-data-centers-en-chile/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_under1": {
+      "publisher": "Pulso, 10 November 2025, on the site of the infrastructure council CPI, reporting the president of the trade association Chile Data Centers, in Spanish",
+      "quote": "según Basoalto, el mercado consume menos de un 1% del total de la matriz energética",
+      "url": "https://www.infraestructurapublica.cl/?p=94851",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "cl_cen": {
+      "publisher": "El Mercurio (Emol), 12 February 2026, reporting the grid operator, Coordinador Eléctrico Nacional, in Spanish",
+      "quote": "pasando de 325 MW en 2025 a 1.207 MW en 2030",
+      "url": "https://www.emol.com/noticias/Economia/2026/02/12/1191254/data-centers-chile.html",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "cl_aquifer": {
+      "publisher": "Inter Press Service (IPS), published by Havana Times, 2026, reporting studies by the University of Chile",
+      "quote": "water extraction exceeds the rate at which the resource is replenished",
+      "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_36": {
+      "publisher": "Inter Press Service (IPS), published by Havana Times, 2026",
+      "quote": "Chile has 36 operational data centers and another 34 planned",
+      "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_energy": {
+      "publisher": "Inter Press Service (IPS), published by Havana Times, 2026, reporting a researcher at Andrés Bello University",
+      "quote": "replacing water with air inevitably increases the data center’s actual energy consumption",
+      "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_green": {
+      "publisher": "Inter Press Service (IPS), published by Havana Times, 2026",
+      "quote": "Two of them, including Google for its Cerrillos data center, have already received the green light from environmental authorities.",
+      "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_new": {
+      "publisher": "Inter Press Service (IPS), published by Havana Times, 2026",
+      "quote": "In July 2026, Google submitted a new $200 million project to environmental authorities, featuring an air-cooling system.",
+      "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_rule_old": {
+      "publisher": "BioBioChile, 22 August 2026, in Spanish",
+      "quote": "bastaba con que se almacenaran más de 80 toneladas de diésel",
+      "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_rule": {
+      "publisher": "BioBioChile, 22 August 2026, in Spanish",
+      "quote": "Desde enero el límite de combustible subió hasta las 1.000 toneladas (12,5 veces el límite anterior)",
+      "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_169": {
+      "publisher": "BioBioChile, 22 August 2026, in Spanish",
+      "quote": "El plan original contemplaba extraer 169 litros por segundo del Acuífero Santiago Central.",
+      "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_court_why": {
+      "publisher": "La Tercera, quoting the ruling of the Second Environmental Court, 27 February 2024, in Spanish",
+      "quote": "la falta de antecedentes que justifiquen la inexistencia de impactos significativos sobre el Acuífero Santiago Central",
+      "url": "https://www.latercera.com/pulso/noticia/segundo-tribunal-ambiental-anula-parcialmente-aprobacion-de-proyecto-cerrillos-data-center-y-ordena-incorporar-efectos-del-cambio-climatico-en-la-evaluacion-ambiental/KWPRU6PQ2NDSPHXBXO3S6D4UAU/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_court": {
+      "publisher": "La Tercera, 27 February 2024, in Spanish",
+      "quote": "el fallo anula parcialmente la resolución de calificación ambiental del proyecto",
+      "url": "https://www.latercera.com/pulso/noticia/segundo-tribunal-ambiental-anula-parcialmente-aprobacion-de-proyecto-cerrillos-data-center-y-ordena-incorporar-efectos-del-cambio-climatico-en-la-evaluacion-ambiental/KWPRU6PQ2NDSPHXBXO3S6D4UAU/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "cl_g_replenish": {
+      "publisher": "Google, company blog, 30 September 2026",
+      "quote": "In 2025, our water stewardship efforts replenished more water to the Maipo River Basin than was consumed at our Quilicura, Chile data center.",
+      "url": "https://blog.google/company-news/outreach-and-initiatives/sustainability/water-resilience-chile/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "cl_g_2024": {
+      "publisher": "Google, 2025 Environmental Report, water use by data center location, 2024 (withdrawal, discharge, consumption)",
+      "quote": "Quilicura, Chile Million gallons 219.0 97.2 121.8",
+      "url": "https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "cl_g_2025": {
+      "publisher": "Google, 2026 Environmental Report, water use by data center location, 2025 (withdrawal, discharge, consumption)",
+      "quote": "Quilicura, Chile Million gallons 278.2 135.2 143.0",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
     "li_text": {
       "publisher": "OpenAI, Inference Water and Energy Use (9 December 2026; its own measurements of ChatGPT and Codex in July 2026)",
       "quote": "After controlling for the model family and the number of GPUs in the engine, the regression explains 86% of the variation in measured GPU energy.",
@@ -5765,6 +5925,36 @@
     }
   },
   "calcs": {
+    "cl_tonnes": {
+      "text": "Spanish writes 1,000 as 1.000, so the new limit is 1,000 tonnes: 80 × 12.5 = 1,000",
+      "expr": "80*(12+5*100/1000)",
+      "result": 1000
+    },
+    "cl_grow": {
+      "text": "Spanish writes 1,207 as 1.207. So 325 MW grows to 1,207 MW: 1,207 ÷ 325 = about 3.7 times",
+      "expr": "1.207*1000/325",
+      "result": 3.71
+    },
+    "cl_day": {
+      "text": "541 million litres ÷ 365 days = about 1.5 million litres a day",
+      "expr": "143*3785/1000/365",
+      "result": 1.48
+    },
+    "cl_up": {
+      "text": "143.0 ÷ 121.8 = about 17% more in 2025 than in 2024",
+      "expr": "(143/121.8-1)*100",
+      "result": 17.4
+    },
+    "cl_l_2024": {
+      "text": "121.8 million US gallons × 3.785 litres = about 461 million litres in 2024",
+      "expr": "121.8*3785/1000",
+      "result": 461
+    },
+    "cl_l_2025": {
+      "text": "143.0 million US gallons × 3.785 litres = about 541 million litres in 2025",
+      "expr": "143*3785/1000",
+      "result": 541
+    },
     "et_burger": {
       "text": "113 g of raw beef (a quarter pound) × 60 kg of CO₂e per kg ≈ 6.8 kg of CO₂e, for the beef alone",
       "expr": "113*60/1000",
@@ -11436,6 +11626,93 @@
         "satellite paper not peer-reviewed"
       ],
       "keys": "heat hot hotter heating warm warmer warming temperature temperatures degrees island islands neighbourhood neighborhood nearby next door downwind phoenix arizona chandler mesa summer waste weather climate local; heat island; heat islands; data heat island; urban heat island"
+    },
+    {
+      "slug": "chile",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "Are data centres taking Santiago’s water?",
+      "guess": {
+        "prompt": "How much water did Google’s data centre in Quilicura, next to Santiago, use up in 2025?",
+        "options": [
+          "About 5 million litres",
+          "About 54 million litres",
+          "About 541 million litres",
+          "About 5.4 billion litres"
+        ],
+        "right": 2
+      },
+      "result": "One Google site: about 541 million litres in 2025. All sites: nobody knows",
+      "plain": "Nobody publishes the total. One Google site used up about 541 million litres in 2025, about 17% more than the year before. After a court ruling, Google’s next site there is to be cooled with air, not water.",
+      "reveal": "About 541 million litres, or about 1.5 million a day, by Google’s own count. Nobody publishes a total for all of Santiago’s data centres.",
+      "answer": "Nobody publishes a total, so nobody can say how much of Santiago’s water data centres take. One company gives a figure for one site. Google says its data centre in Quilicura, on the edge of Santiago, used up 143.0 million US gallons in 2025, about 541 million litres. That is about 17% more than in 2024. It took in more, 278.2 million gallons, and sent about half of that back. Google also says its water projects put more water back into the Maipo river basin in 2025 than this site used up. The biggest argument was about a second Google site, in Cerrillos. The original plan was to pump 169 litres a second from the aquifer under central Santiago, BioBioChile reports. In February 2024 an environmental court partly cancelled its approval, because the file didn’t show that the aquifer would be safe. Google dropped that design. In July 2026 it handed in a new plan that cools with air instead. A researcher at Andrés Bello University says cooling with air uses more electricity. The authorities have said the new plan can go ahead without a full environmental assessment. That is because of a rule change in January 2026: a site can now store up to 1,000 tonnes of fuel before it needs one, up from 80. Residents and other groups object, and have asked the Inter-American Commission on Human Rights to make Chile explain the change. On electricity, the grid operator expects data centres’ demand to grow from 325 MW in 2025 to 1,207 MW in 2030, about 3.7 times.",
+      "world": "Data centres worldwide used about 1.5% of electricity in 2024 (IEA). In Chile it is less than 1% of the country’s energy, by the industry association’s own estimate.",
+      "you": false,
+      "why": "Chile has 36 data centres running and another 34 planned, most of them around Santiago. That is also where water is short: studies by the University of Chile find that more is pumped from the region’s aquifers than flows back in.",
+      "points": {
+        "title": "Water used up at Google’s data centre in Quilicura, Chile (Google’s own figures)",
+        "unit": "million litres a year",
+        "items": [
+          {
+            "value": 461,
+            "label": "2024",
+            "how": "121.8 million US gallons",
+            "source": "cl_g_2024"
+          },
+          {
+            "value": 541,
+            "label": "2025",
+            "how": "143.0 million US gallons",
+            "source": "cl_g_2025"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much water all of Santiago’s data centres use together. Hum found no official total. A resident who follows the issue says that people know the companies’ water rights, but not how much they really pump.",
+        "What Google’s new Cerrillos site will use in practice. It isn’t built, and residents say Google still holds its rights to the water there.",
+        "How much electricity Chile’s data centres use in a year. The grid operator’s published forecast is in MW, which is demand at one moment, and Hum couldn’t find a yearly total.",
+        "How much of any of this is for AI."
+      ],
+      "next": {
+        "deeper": "drinking-water",
+        "bigger": "world-share",
+        "closer": "queretaro"
+      },
+      "share": "Are data centres taking Santiago’s water? Nobody publishes the total. One Google site used up about 541 million litres in 2025, about 17% more than the year before.",
+      "cites": [
+        "cl_g_2025",
+        "cl_g_2024",
+        "cl_g_replenish",
+        "cl_169",
+        "cl_court",
+        "cl_court_why",
+        "cl_new",
+        "cl_energy",
+        "cl_green",
+        "cl_rule",
+        "cl_rule_old",
+        "cl_36",
+        "cl_aquifer",
+        "cl_cen",
+        "cl_under1",
+        "cl_unknown",
+        "cl_dropped",
+        "cl_cidh",
+        "cl_rule_date",
+        "cl_rights",
+        "iea_15"
+      ],
+      "calcs": [
+        "cl_l_2025",
+        "cl_l_2024",
+        "cl_up",
+        "cl_day",
+        "cl_grow",
+        "cl_tonnes"
+      ],
+      "chips": [],
+      "keys": "chile chilean santiago quilicura cerrillos google agua acuífero aquifer drought sequía mosacat centros de datos latin america south america"
     }
   ]
 }

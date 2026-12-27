@@ -1,4 +1,10 @@
 id,sum,arithmetic,result,assumptions,used_in
+cl_tonnes,"Spanish writes 1,000 as 1.000, so the new limit is 1,000 tonnes: 80 × 12.5 = 1,000",80*(12+5*100/1000),1000,,https://humearth.org/q/chile
+cl_grow,"Spanish writes 1,207 as 1.207. So 325 MW grows to 1,207 MW: 1,207 ÷ 325 = about 3.7 times",1.207*1000/325,3.71,,https://humearth.org/q/chile
+cl_day,541 million litres ÷ 365 days = about 1.5 million litres a day,143*3785/1000/365,1.48,,https://humearth.org/q/chile
+cl_up,143.0 ÷ 121.8 = about 17% more in 2025 than in 2024,(143/121.8-1)*100,17.4,,https://humearth.org/q/chile
+cl_l_2024,121.8 million US gallons × 3.785 litres = about 461 million litres in 2024,121.8*3785/1000,461,,https://humearth.org/q/chile
+cl_l_2025,143.0 million US gallons × 3.785 litres = about 541 million litres in 2025,143*3785/1000,541,,https://humearth.org/q/chile
 et_burger,"113 g of raw beef (a quarter pound) × 60 kg of CO₂e per kg ≈ 6.8 kg of CO₂e, for the beef alone",113*60/1000,6.78,a quarter-pound burger has about 113 g of beef before cooking,https://humearth.org/q/everyday-things
 et_burger_low,113 g of raw beef × 33.3 kg of CO₂e per kg (dairy herds) ≈ 3.8 kg of CO₂e,113*33.3/1000,3.763,a quarter-pound burger has about 113 g of beef before cooking,https://humearth.org/q/everyday-things
 et_burger_high,113 g of raw beef × 99.48 kg of CO₂e per kg (beef herds) ≈ 11 kg of CO₂e,113*99.48/1000,11.24,a quarter-pound burger has about 113 g of beef before cooking,https://humearth.org/q/everyday-things

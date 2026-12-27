@@ -5,8 +5,16 @@
   <id>https://humearth.org/</id>
   <link rel="self" type="application/atom+xml" href="https://humearth.org/feed.xml" />
   <link rel="alternate" type="text/html" href="https://humearth.org/new" />
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Hum</name><uri>https://humearth.org/about</uri></author>
+  <entry>
+    <title>Are data centres taking Santiago’s water?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/chile" />
+    <id>https://humearth.org/q/chile</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Nobody publishes the total. One Google site used up about 541 million litres in 2025, about 17% more than the year before. After a court ruling, Google’s next site there is to be cooled with air, not water.</summary>
+  </entry>
   <entry>
     <title>Does air pollution from data centres kill people?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/air-pollution" />
@@ -398,13 +406,5 @@
     <published>2026-10-25T00:00:00Z</published>
     <updated>2026-10-25T00:00:00Z</updated>
     <summary>Partly. A “thank you” is one more short message. A typical one uses about as much as 15 seconds of TV. The “tens of millions of dollars” was an offhand joke, not a sum anyone worked out.</summary>
-  </entry>
-  <entry>
-    <title>Does big tech really run on 100% renewable energy?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/renewable-claims" />
-    <id>https://humearth.org/q/renewable-claims</id>
-    <published>2026-10-25T00:00:00Z</published>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <summary>Partly. On paper, over a year, big tech buys as much clean power as it uses. Hour by hour, Google’s data centres and offices ran on about 65% carbon-free power.</summary>
   </entry>
 </feed>
