@@ -8,7 +8,7 @@ const open = async (page: Page) => { await page.goto('/letter'); await expect(bo
 test('The letter follows the choices, and nothing typed leaves the page or shows in the address', async ({ page }) => {
   await open(page);
   await expect(page.locator('.lt-topics:visible input:checked')).toHaveCount(2);
-  await expect(box(page)).toHaveValue(/^Dear Sir or Madam,[\s\S]*data centre planned near me[\s\S]*cooling water[\s\S]*\[Your name\]$/);
+  await expect(box(page)).toHaveValue(/^Hello,[\s\S]*data centre planned near me[\s\S]*cooling water[\s\S]*\[Your name\]$/);
   const sent: string[] = [];
   page.on('request', (r) => sent.push(r.url()));
   const url = page.url();
@@ -18,7 +18,7 @@ test('The letter follows the choices, and nothing typed leaves the page or shows
   await page.getByLabel('Name of the project').fill('Project Maple');
   await page.getByLabel('Its size').fill('300');
   await page.getByLabel('Your name').fill('Ada Example');
-  await expect(box(page)).toHaveValue(/Project Maple, the 300 MW data centre planned in Springfield\.[\s\S]*Who pays for new power lines[\s\S]*Yours faithfully,\nAda Example$/);
+  await expect(box(page)).toHaveValue(/Project Maple, the 300 MW data centre planned in Springfield\.[\s\S]*Who pays for new power lines[\s\S]*With thanks,\nAda Example$/);
   await expect(box(page)).not.toHaveValue(/noise/i);
   await expect(page.locator('#lt-subject')).toHaveText('Questions about Project Maple, the 300 MW data centre planned in Springfield');
   await page.getByLabel('It is already there').check();
@@ -68,11 +68,11 @@ test('Copy gives the letter as it stands, and the email link holds it, or says i
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
   const page = await ctx.newPage();
   await open(page);
-  await box(page).fill('Dear Sir or Madam,\n\nIs it 50% & rising?\n\n[Your name]');
+  await box(page).fill('Hello,\n\nIs it 50% & rising?\n\n[Your name]');
   const mail = new URL((await page.locator('#lt-mail').getAttribute('href'))!);
   expect(mail.protocol).toBe('mailto:');
   expect(mail.pathname).toBe('');
-  expect(mail.searchParams.get('body')).toBe('Dear Sir or Madam,\r\n\r\nIs it 50% & rising?\r\n\r\n[Your name]');
+  expect(mail.searchParams.get('body')).toBe('Hello,\r\n\r\nIs it 50% & rising?\r\n\r\n[Your name]');
   await page.locator('#lt-copy').click();
   await expect(page.locator('#lt-done')).toHaveText('Copied. Put your name where it says [Your name].');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('50% & rising?');
@@ -112,7 +112,7 @@ test('With scripts off it is a complete sample letter', async ({ browser }) => {
   await page.goto('/letter');
   await expect(page.locator('#lt-paper')).toBeVisible();
   await expect(page.locator('#lt-paper')).toContainText('the 300 MW data centre planned near me');
-  await expect(page.locator('#lt-paper')).toContainText('Yours faithfully,');
+  await expect(page.locator('#lt-paper')).toContainText('With thanks,');
   await expect(page.locator('#lt-paper a').first()).toBeVisible();
   await expect(page.locator('main :is(button, input, textarea, select):visible')).toHaveCount(0);
   await ctx.close();
@@ -132,7 +132,7 @@ test('On paper it is only the letter, as edited, in black, on one page', async (
   await box(page).fill(`${await box(page).inputValue()}\n12 Example Road`);
   await page.emulateMedia({ media: 'print' });
   const seen = (await page.evaluate(() => document.body.innerText)).trim();
-  expect(seen).toMatch(/^Questions about the data centre planned near me\s+Dear Sir or Madam,[\s\S]*12 Example Road$/);
+  expect(seen).toMatch(/^Questions about the data centre planned near me\s+Hello,[\s\S]*12 Example Road$/);
   await expect(page.locator('.lt-text')).toHaveCSS('color', 'rgb(0, 0, 0)');
   await expect(page.locator('h1:visible, button:visible, textarea:visible, .nav:visible, .foot:visible')).toHaveCount(0);
   if (test.info().project.name !== 'desktop') return;

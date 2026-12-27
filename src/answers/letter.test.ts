@@ -31,11 +31,11 @@ describe('every letter', () => {
     for (const c of every) {
       const l = letter(c, data), at = JSON.stringify(c);
       const parts = l.text.split('\n\n');
-      expect(parts[0], at).toBe('Dear Sir or Madam,');
+      expect(parts[0], at).toBe('Hello,');
       expect(parts[1], at).toMatch(/^I am writing /);
       expect(l.text, at).toMatch(/\?/);
       expect(parts.at(-2), at).toMatch(/I would be grateful for a reply in writing\. Thank you for your time\.$/);
-      expect(parts.at(-1), at).toBe(`Yours faithfully,\n${c.name ?? NO_NAME}`);
+      expect(parts.at(-1), at).toBe(`With thanks,\n${c.name ?? NO_NAME}`);
       for (const q of questionsOf(c)) { expect(l.text, at).toContain(q); expect(q).toMatch(/\?$/); }
       expect(l.text + l.subject, at).not.toMatch(/undefined|null|NaN|Infinity|\[object|  |\n\n\n|\.\.|,,| \./);
       expect(l.subject.length, at).toBeLessThanOrEqual(110);
