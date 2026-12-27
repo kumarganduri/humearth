@@ -11,6 +11,7 @@
 import { esc } from '../present/format';
 import { needsClaim } from './og';
 import { replySection } from './reply';
+import { missingLine } from './missing';
 import { placesOf, placeUrl } from './places';
 import type { Answer, AnswerSource, AnswersSource, Calc, Category, Correction, Points, Range, Rung, Stamp } from './types';
 
@@ -310,6 +311,7 @@ ${correctionNote(a.slug, src)}
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
 ${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
 ${placeLine(a.slug)}
+${missingLine(a.slug, src)}
 ${a.you ? FOR_YOU : ''}
 ${USE_LESS.includes(a.slug) ? `<p class="all-heat"><a href="/lighter">Use AI with less energy: habits, and settings to copy</a></p>` : ''}
 ${AS_HEAT.includes(a.slug) ? `<p class="all-heat"><a href="/question#w-h">See it as heat: how warm a question, a picture and a video would make a litre of water</a></p>` : ''}

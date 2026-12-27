@@ -116,6 +116,77 @@
     {"id": "range", "term": "Range (low, middle, high)", "plain": "Most numbers about AI’s electricity are estimates, so Hum gives the lowest and the highest published figure, not just one in the middle.", "see": ["one-question"]},
     {"id": "hums-sum", "term": "Hum’s sum", "plain": "A number Hum worked out from published ones. The sum is always shown, and the site won’t build if it doesn’t add up.", "see": ["my-year"]}
   ],
+  "missing": {
+    "laws": {
+      "eir": {
+        "name": "Environmental Information Regulations 2004 (UK)",
+        "deadline": "At most 20 working days",
+        "cites": [
+          "ml_eir_20"
+        ]
+      }
+    },
+    "numbers": [
+      {
+        "id": "northern-ireland-water",
+        "where": "Northern Ireland",
+        "what": "How much mains water do data centres in Northern Ireland use?",
+        "holder": "Northern Ireland Water",
+        "status": "released",
+        "date": "2026-08-17",
+        "figure": "3,542 m³ in 2025/26",
+        "happened": "That is about 3.5 million litres. In 2019/20 it was 4,368 m³. A person asked, and the company went through its meters.",
+        "known": "It covers the sites the company could identify from public information. It says this is not a complete record of every data centre.",
+        "slug": "drinking-water",
+        "cites": [
+          "mn_ni_2526",
+          "mn_ni_1920",
+          "mn_ni_limits",
+          "mn_ni_public"
+        ],
+        "calcs": [
+          "mn_ni_l"
+        ]
+      },
+      {
+        "id": "the-dalles-google",
+        "where": "The Dalles, Oregon",
+        "what": "How much of the city’s water does Google use?",
+        "holder": "City of The Dalles",
+        "status": "released",
+        "date": "2022-12",
+        "figure": "434.4 million gallons in 2024",
+        "happened": "A newspaper asked. The city refused, and argued that the records were trade secrets. After a settlement it handed over the figures for 2012 to 2021, and Google said it would no longer keep such figures secret at any of its US sites. The newest figure also came from a records request.",
+        "known": "It is what Google took from the city. How much of it was drinking-quality, and how much came back, is not in that figure.",
+        "slug": "oregon",
+        "cites": [
+          "or_opb_water",
+          "mn_dalles_secret",
+          "mn_dalles_years",
+          "mn_dalles_google"
+        ]
+      },
+      {
+        "id": "thames-water",
+        "where": "London and the Thames Valley, England",
+        "what": "How much water does Thames Water supply to data centres?",
+        "holder": "Thames Water",
+        "status": "open",
+        "known": "Hum found no published total for the UK, or for this company.",
+        "slug": "delete-emails",
+        "cites": [
+          "ml_eir_20"
+        ],
+        "ask": {
+          "law": "eir",
+          "who": "Anyone, anywhere",
+          "page": "https://www.thameswater.co.uk/",
+          "subject": "Request for environmental information: water supplied to data centres",
+          "letter": "Hello,\n\nTest.\n\nKind regards,\n[Your name]"
+        }
+      }
+    ]
+  },
   "deck": [
     "one-question",
     "power-mix",
@@ -309,6 +380,70 @@
     }
   ],
   "sources": {
+    "mn_dalles_google": {
+      "publisher": "Reporters Committee for Freedom of the Press, 15 December 2022",
+      "quote": "the tech company would no longer seek to protect its site-level water-use numbers as a trade secret at any of its data centers nationwide",
+      "url": "https://www.rcfp.org/dalles-google-oregonian-settlement/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_dalles_secret": {
+      "publisher": "Reporters Committee for Freedom of the Press, 15 December 2022",
+      "quote": "arguing that the records are “trade secrets” exempt from disclosure under the Oregon Public Records Law",
+      "url": "https://www.rcfp.org/dalles-google-oregonian-settlement/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_dalles_years": {
+      "publisher": "Reporters Committee for Freedom of the Press, 15 December 2022",
+      "quote": "city officials will turn over records showing the tech giant’s local annual water usage from 2012-2021",
+      "url": "https://www.rcfp.org/dalles-google-oregonian-settlement/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ml_eir_20": {
+      "publisher": "UK law: Environmental Information Regulations 2004, regulation 5",
+      "quote": "no later than 20 working days after the date of receipt of the request",
+      "url": "https://www.legislation.gov.uk/uksi/2004/3391/regulation/5",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "mn_ni_public": {
+      "publisher": "Northern Ireland Water, answer to an information request, reference 2627224, 17 August 2026",
+      "quote": "NI Water used publicly available information to identify sites understood to operate as data centres",
+      "url": "https://www.niwater.com/media/d4gh54tn/2627224.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_ni_limits": {
+      "publisher": "Northern Ireland Water, answer to an information request, reference 2627224, 17 August 2026",
+      "quote": "They should also not be interpreted as a complete record of the amount of water used by every data centre in Northern Ireland.",
+      "url": "https://www.niwater.com/media/d4gh54tn/2627224.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_ni_1920": {
+      "publisher": "Northern Ireland Water, answer to an information request, reference 2627224, 17 August 2026, Annex A",
+      "quote": "2019/20 4,368 m³",
+      "url": "https://www.niwater.com/media/seqcdrkb/2627224-annex-a.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_ni_2526": {
+      "publisher": "Northern Ireland Water, answer to an information request, reference 2627224, 17 August 2026, Annex A",
+      "quote": "2025/26 3,542 m³",
+      "url": "https://www.niwater.com/media/seqcdrkb/2627224-annex-a.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
     "se_siwi": {
       "publisher": "Stockholm International Water Institute and Stockholm Environment Institute, opinion article, 2026",
       "quote": "Second, better access to information about water use is needed.",
@@ -8431,6 +8566,11 @@
     }
   },
   "calcs": {
+    "mn_ni_l": {
+      "text": "3,542 m³ × 1,000 litres = about 3.5 million litres in 2025/26",
+      "expr": "3542*1000/1e6",
+      "result": 3.54
+    },
     "se_queue_share": {
       "text": "8,200 MW ÷ 28,250 MW = about 29% of the power asked for",
       "expr": "8200/28250*100",

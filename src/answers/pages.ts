@@ -14,6 +14,7 @@ import { LETTER_PATH, letterBody } from './letter';
 import { READ_PATH, readBody } from './read';
 import { ANYWHERE_PATH, anywhereBody } from './anywhere';
 import { LIGHTER_PATH, lighterBody } from './lighter';
+import { MISSING_PATH, missingBody, missingUrl, missingWith } from './missing';
 import { replyLink } from './reply';
 import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, sumsBody } from './extra';
 import { holdHtml } from './hold';
@@ -42,7 +43,7 @@ export const FOOTER_HTML = `<footer class="foot"><nav aria-label="More"><a href=
 /** Everything else, once, on /about: what it is in a line, so nobody has to guess from a name. */
 export const EVERYTHING: [heading: string, links: [href: string, name: string, what: string][]][] = [
   ['Try it', [['/guess', 'Three guesses', 'Drag a circle, then see the real size'], ['/read', 'Read a story with Hum', 'Paste a news story and get notes beside it'], ['/anywhere', 'Hum on any page', 'A button that opens the story you’re reading in Hum'], ['/quiz', 'True or false?', 'Ten guesses, and a link that deals a friend the same ten'], ['/your-ai-year', 'Your year of AI', 'Your own use, added up'], ['/lighter', 'Use AI with less energy', 'Settings, habits and text to paste'], ['/convert', 'Converter', 'What does 1 GW mean?'], ['/today', 'Today', 'One question a day']]],
-  ['Look it up', [['/topics', 'All topics', 'Every answer, by topic'], ['/claims', 'Claims, checked', 'Every verdict in one list'], ['/in-brief', 'In brief', 'Every answer in a line or two'], ['/near-a-data-centre', 'Living near a data centre', 'Noise, water, bills, jobs'], ['/place', 'Your place', 'Your country, state or county on one page'], ['/planned', 'A data centre is planned near you', 'One sheet for its size, with questions for the meeting'], ['/glossary', 'Glossary', 'The words and units'], ['/new', 'What’s new', 'The latest answers, and a feed']]],
+  ['Look it up', [['/missing', 'The missing numbers', 'Figures nobody publishes, who has them, and how to ask'], ['/topics', 'All topics', 'Every answer, by topic'], ['/claims', 'Claims, checked', 'Every verdict in one list'], ['/in-brief', 'In brief', 'Every answer in a line or two'], ['/near-a-data-centre', 'Living near a data centre', 'Noise, water, bills, jobs'], ['/place', 'Your place', 'Your country, state or county on one page'], ['/planned', 'A data centre is planned near you', 'One sheet for its size, with questions for the meeting'], ['/glossary', 'Glossary', 'The words and units'], ['/new', 'What’s new', 'The latest answers, and a feed']]],
   ['See it', [['/earth', 'The Earth', 'Data centres next to countries'], ['/live', 'Live', 'What AI uses while you watch'], ['/question', 'One question', 'Follow it from your phone and back'], ['/2030', '2030', 'Choose the power, see the CO₂'], ['/daily', 'More or less?', 'A daily pair to compare']]],
   ['Check Hum', [['/how-we-know', 'How we know', 'The method and every source'], ['/sources', 'Source check', 'What a weekly script found, and couldn’t read'], ['/sums', 'Hum’s sums', 'Every sum, to retype'], ['/corrections', 'Corrections', 'What Hum got wrong and fixed']]],
   ['Use it', [['/letter', 'Write a letter', 'To your council, your power company or an AI company'], ['/for-teachers', 'For teachers', 'A lesson to print'], ['/press', 'For journalists', 'Key figures and how to quote them'], ['/open-data', 'Open data', 'Everything as files']]],
@@ -183,6 +184,10 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     title: 'Hum on any page: one button for news stories', description: 'Add one button to your browser. Press it on a news story about AI and energy, and the story opens in Hum with notes beside it. Free, and nothing to install.',
     path: ANYWHERE_PATH, ...pageCard('anywhere', src), nav: READ_PATH, body: anywhereBody(), script: '/src/anywhere.ts',
   });
+  out['missing.html'] = pageShell({
+    title: 'The missing numbers: figures nobody publishes, and how to ask', description: 'How much water or power does a data centre use? Often an office has the figure and nobody publishes it. See who has it, and ask, with the letter ready.',
+    path: MISSING_PATH, ...pageCard('missing', src), body: missingBody(src), script: '/src/missing.ts',
+  });
   out['lighter.html'] = pageShell({
     title: 'Use AI with less energy: settings and habits', description: 'How to cut the energy your AI use takes, with text to paste into ChatGPT or a coding agent. Every tip has its source.',
     path: LIGHTER_PATH, ...pageCard('lighter', src), body: lighterBody(src), script: '/src/lighter.ts',
@@ -225,7 +230,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], ['/your-ai-year'], ['/lighter'], ['/sources'], ['/near-a-data-centre'], [PLACE_PATH], ...PLACES.map((p): [string] => [placeUrl(p.slug)]), ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/anywhere'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], [MISSING_PATH], ['/your-ai-year'], ['/lighter'], ['/sources'], ['/near-a-data-centre'], [PLACE_PATH], ...PLACES.map((p): [string] => [placeUrl(p.slug)]), ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/anywhere'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -348,6 +353,7 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
     { href: '/corrections', q: 'Corrections: what Hum got wrong and fixed', sub: 'The day, what was wrong, and what the site says now', keys: 'correction corrections corrected mistake mistakes error errors wrong fixed fix retraction retracted accuracy; what did hum get wrong' },
     { href: '/how-we-know', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
     { href: '/convert', q: 'What does that number mean? A converter for MW, GW and TWh', sub: 'Turn a headline’s number into phone charges, homes and a share of the world’s data centres', keys: 'convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt' },
+    { href: '/missing', q: 'The missing numbers: figures nobody publishes, and how to ask for them', sub: 'Who has each one, and a request ready to send', keys: 'missing numbers unpublished secret hidden refused foi freedom of information public records request records transparency disclose disclosure confidential ask office law eir rti woo who has the figure' },
     { href: '/lighter', q: 'Use AI with less energy: settings and habits', sub: 'With text to paste into ChatGPT or a coding agent', keys: 'less save saving reduce cut lower tips tip advice habits settings custom instructions agents.md claude.md codex cursor tokens efficient efficiently greener green lighter; use less energy; reduce my ai use; save energy; how to use ai less' },
     { href: '/guess', q: 'Three guesses: how much electricity does AI use?', sub: 'Drag a circle until it looks right, then see the real size', keys: 'guess guesses guessing game play drag circle size scale visual compare interactive; three guesses' },
     { href: '/read', q: 'Read a news story with Hum', sub: 'Paste it: Hum marks what it has checked and explains the numbers', keys: 'read article articles news story paste check fact checker factcheck text annotate headline journalist; check an article; check this article; fact check an article' },
@@ -392,6 +398,19 @@ export function findRow(a: Pick<Answer, 'slug' | 'q' | 'stamp' | 'result'>): str
  *
  *    the planet (globe, headline, what Hum does, the lookup, live counter)  ->  claims people repeat (tap to
  *    stamp)  ->  one question out to the planet (size ladder, area-true)  ->  three things to remember  ->  topics */
+/** The front door's way into /missing: three figures nobody has yet, and the last one that came out. */
+function missingBand(src: AnswersSource): string {
+  const open = missingWith(src, 'open'), out = missingWith(src, 'released').sort((a, b) => b.date!.localeCompare(a.date!))[0];
+  if (!open.length) return '';
+  return `<section class="fd-band" aria-labelledby="miss-h">
+  <h2 id="miss-h">Numbers nobody has published</h2>
+  <p class="muted">An office somewhere often has them. In many places, the law says you may ask.</p>
+  <ul class="fd-do">${open.slice(0, 3).map((m) => `<li><a href="${missingUrl(m.id)}"><span class="big">${esc(m.what)}</span><span class="line">${esc(m.where)}. Who to ask: ${esc(m.holder)}</span></a></li>`).join('')}</ul>
+  ${out ? `<p>One that came out because somebody asked: <a href="${missingUrl(out.id)}">${esc(out.what)}</a> <b class="num">${esc(out.figure!)}</b></p>` : ''}
+  <p class="more-links"><a href="${MISSING_PATH}">All the missing numbers</a></p>
+</section>`;
+}
+
 export function homeBody(src: AnswersSource): string {
   const bySlug = new Map(src.answers.map((a) => [a.slug, a]));
   const rung = new Map(src.ladder.map((r) => [r.key, r]));
@@ -467,6 +486,8 @@ export function homeBody(src: AnswersSource): string {
   </div>
   <div class="share-row js-only"><button type="button" class="btn solid" id="copy-take">Copy these three</button><span class="muted" id="copied" aria-live="polite"></span></div>
 </section>
+
+${missingBand(src)}
 
 <section class="fd-band" aria-labelledby="do-h">
   <h2 id="do-h">What you can do</h2>

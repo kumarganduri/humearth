@@ -1,0 +1,25 @@
+/* /missing: one card for each number, its state in words, and the request folded inside. */
+.mi-count { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.mi-count b { font-size: 1.6rem; color: var(--color-data-centres); }
+.missing .jump { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.missing .jump a { display: inline-flex; align-items: center; min-height: 44px; }
+.mi-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.mi { padding: 18px 20px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); display: grid; gap: 10px; scroll-margin-top: 16px; }
+.mi:target { border-color: var(--color-data-centres); }
+.mi > * { margin: 0; min-width: 0; }
+.mi-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: .9rem; color: var(--color-text-muted); }
+.mi-st { font-weight: 700; color: var(--color-text); }
+.missing .mi h3 { font: 400 1.5rem/1.2 var(--display); }
+.mi-fig { font-size: 1.7rem; line-height: 1.2; color: var(--color-data-centres); }
+.mi .src { font-size: .875rem; color: var(--color-text-muted); }
+.mi .src a, .mi-more a { display: inline-block; padding-block: 4px; }
+.mi-ask > div { display: grid; gap: 12px; padding-top: 12px; }
+.mi-ask > div > * { margin: 0; min-width: 0; }
+.mi-ask label { font-weight: 700; }
+.mi-facts { display: grid; gap: 8px; }
+.mi-facts dt { font-size: .875rem; color: var(--color-text-muted); }
+.mi-facts dd { margin: 0; }
+.mi-ask textarea { width: 100%; background: var(--color-night); color: var(--color-text); border: 1.5px solid #5C6573; border-radius: var(--rounded-md); padding: 12px; font: 400 1rem/1.5 var(--body, inherit); resize: vertical; field-sizing: content; }
+.mi-pre { white-space: pre-line; }
+.mi-do { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+@media print { .mi-ask, .missing .jump { display: none; } }

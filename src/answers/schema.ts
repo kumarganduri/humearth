@@ -5,7 +5,7 @@
 //   calcs ──── expr evaluates to result ─┼─> number pool per answer ─> every number a reader sees must be in it
 //   answers ── cites / calcs / links ────┘
 
-import { CATEGORIES, PROVENANCE, STAMPS, type Answer, type AnswersSource, type Calc } from './types';
+import { CATEGORIES, MISSING_STATUS, PROVENANCE, STAMPS, type Answer, type AnswersSource, type Calc } from './types';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -157,6 +157,53 @@ function validateAnswer(a: Answer, src: AnswersSource, slugs: Set<string>, rungs
   return errs;
 }
 
+/** /missing: each card names an office and a source, says what came back with a date, and shows no number without a quote. */
+export function validateMissing(src: AnswersSource, slugs: Set<string>): string[] {
+  const m = src.missing as unknown;
+  if (m === undefined) return [];
+  if (!isObj(m) || !isObj(m.laws) || !Array.isArray(m.numbers)) return ['missing: laws and numbers required'];
+  const errs: string[] = [], ids = new Set<string>();
+  const cited = (key: string, list: unknown) => {
+    if (!Array.isArray(list) || !list.length) errs.push(`${key}.cites: at least one source`);
+    for (const k of Array.isArray(list) ? list : []) if (!src.sources?.[k as string]) errs.push(`${key}.cites: unknown source "${k}"`);
+  };
+  for (const [id, l] of Object.entries(m.laws)) {
+    if (!isObj(l) || !str(l.name) || !str(l.deadline)) errs.push(`missing.laws.${id}: name and deadline`);
+    else cited(`missing.laws.${id}`, l.cites);
+  }
+  m.numbers.forEach((x, i) => {
+    const key = `missing[${isObj(x) && str(x.id) ? x.id : i}]`;
+    if (!isObj(x)) return errs.push(`${key}: must be an object`);
+    if (!str(x.id) || !SLUG.test(x.id)) errs.push(`${key}.id: lower-case words joined by hyphens`);
+    else if (ids.has(x.id)) errs.push(`${key}.id: used twice`);
+    else ids.add(x.id);
+    for (const f of ['where', 'what', 'holder', 'known'] as const) if (!str(x[f])) errs.push(`${key}.${f}: required`);
+    if (!MISSING_STATUS.includes(x.status as never)) errs.push(`${key}.status: one of ${MISSING_STATUS.join(', ')}`);
+    if (!str(x.slug) || !slugs.has(x.slug)) errs.push(`${key}.slug: unknown answer "${x.slug}"`);
+    cited(key, x.cites);
+    for (const c of Array.isArray(x.calcs) ? x.calcs : []) if (!src.calcs?.[c as string]) errs.push(`${key}.calcs: unknown sum "${c}"`);
+    const open = x.status === 'open', back = !open && x.status !== 'waiting';
+    if (!open && (!str(x.date) || !/^\d{4}-\d{2}(-\d{2})?$/.test(x.date))) errs.push(`${key}.date: when, YYYY-MM-DD or YYYY-MM`);
+    if (back && !str(x.happened)) errs.push(`${key}.happened: what came back`);
+    if (x.status === 'released' && !str(x.figure)) errs.push(`${key}.figure: the number that came out`);
+    if (x.status === 'waiting' && (!str(x.url) || !/^https:/.test(x.url) || !str(x.due) || !DATE.test(x.due))) errs.push(`${key}: a waiting request needs its public page (url) and its last day (due)`);
+    // A letter on a card that isn't open would send the same office a second request.
+    if (open !== (x.ask !== undefined)) errs.push(`${key}.ask: a request on an open card, and on no other`);
+    if (isObj(x.ask)) {
+      const a = x.ask;
+      for (const f of ['who', 'subject', 'letter'] as const) if (!str(a[f])) errs.push(`${key}.ask.${f}: required`);
+      if (!str(a.law) || !isObj((m.laws as Record<string, unknown>)[a.law])) errs.push(`${key}.ask.law: unknown law "${a.law}"`);
+      for (const f of ['page', 'site'] as const) if ((f === 'page' || a[f] !== undefined) && (!str(a[f]) || !/^https:\/\//.test(a[f] as string))) errs.push(`${key}.ask.${f}: an https address`);
+      if (str(a.letter) && !a.letter.includes('[Your name]')) errs.push(`${key}.ask.letter: leave "[Your name]" for the person who sends it`);
+      if ((a.language === undefined) !== (a.english === undefined) || (a.language === undefined) !== (a.lang === undefined)) errs.push(`${key}.ask: a letter in another language needs language, lang and english`);
+    }
+    const pool = [1, ...(Array.isArray(x.cites) ? x.cites : []).flatMap((k) => { const s = src.sources?.[k as string]; return s ? [...numbersIn(s.quote), ...numbersIn(s.publisher)] : []; }),
+      ...(Array.isArray(x.calcs) ? x.calcs : []).flatMap((k) => { const c = src.calcs?.[k as string]; return c ? [c.result, ...numbersIn(c.text)] : []; })];
+    for (const f of ['what', 'known', 'figure', 'happened'] as const) for (const n of str(x[f]) ? numbersIn(x[f] as string) : []) if (!pool.some((p) => close(p, n, 1e-9))) errs.push(`${key}.${f}: ${n} is not in any of its quotes or sums`);
+  });
+  return errs;
+}
+
 export function validateAnswersSource(input: unknown): string[] {
   if (!isObj(input)) return ['answers source: must be an object'];
   const src = input as unknown as AnswersSource;
@@ -179,6 +226,7 @@ export function validateAnswersSource(input: unknown): string[] {
     if (c.page !== undefined && (!str(c.page) || !/^\/[a-z0-9./#-]*$/.test(c.page) || !str(c.pageName))) errs.push(`${key}.page: a path on this site ("/about") with a pageName`);
     if ((c.slug === undefined) === (c.page === undefined)) errs.push(`${key}: name the answer (slug) or the page (page, pageName), not both`);
   });
+  errs.push(...validateMissing(src, slugs));
   if (src.glossary !== undefined && !Array.isArray(src.glossary)) errs.push('glossary: must be a list');
   const termIds = new Set<string>();
   (Array.isArray(src.glossary) ? src.glossary : []).forEach((g, i) => {

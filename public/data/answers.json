@@ -1,5 +1,5 @@
 {
-  "contentHash": "23e487645f10044e",
+  "contentHash": "a0814da6974218c2",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -381,6 +381,12 @@
       "q": "What does that number mean? A converter for MW, GW and TWh",
       "sub": "Turn a headline’s number into phone charges, homes and a share of the world’s data centres",
       "keys": "convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt"
+    },
+    {
+      "href": "/missing",
+      "q": "The missing numbers: figures nobody publishes, and how to ask for them",
+      "sub": "Who has each one, and a request ready to send",
+      "keys": "missing numbers unpublished secret hidden refused foi freedom of information public records request records transparency disclose disclosure confidential ask office law eir rti woo who has the figure"
     },
     {
       "href": "/lighter",

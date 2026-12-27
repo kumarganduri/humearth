@@ -1,0 +1,32 @@
+name: The dig
+
+# Every Tuesday: read public bodies' disclosure logs (data/disclosure-logs.json) for entries about data centres that
+# weren't there before (npm run dig), and list them in one issue. It only reads. It sends no request for information.
+on:
+  schedule:
+    - cron: '0 6 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: dig
+  cancel-in-progress: false
+
+jobs:
+  dig:
+    name: Look for released figures about data centres
+    runs-on: ubuntu-26.04 # pinned, like ci.yml
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run dig -- --issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

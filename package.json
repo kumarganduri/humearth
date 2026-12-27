@@ -20,6 +20,7 @@
     "check:countries": "tsx scripts/check-countries.ts",
     "build:og": "tsx scripts/build-og.ts",
     "check:quotes": "tsx scripts/check-quotes.ts",
+    "dig": "tsx scripts/dig.ts",
     "asked": "tsx scripts/asked.ts"
   },
   "dependencies": {

@@ -1,4 +1,5 @@
 id,sum,arithmetic,result,assumptions,used_in
+mn_ni_l,"3,542 m³ × 1,000 litres = about 3.5 million litres in 2025/26",3542*1000/1e6,3.54,,
 se_queue_share,"8,200 MW ÷ 28,250 MW = about 29% of the power asked for",8200/28250*100,29,,https://humearth.org/q/sweden
 se_clean,"Everything except “other thermal power” (166.9 − 11.6 TWh; the table writes 166,9 and 11,6) = about 93% of the electricity generated in Sweden in 2025: water, nuclear, wind and sun",((166+9*100/1000)-(11+6*100/1000))/(166+9*100/1000)*100,93.05,,https://humearth.org/q/sweden
 se_commas,"Swedish texts write decimals with a comma: 2,8–3,2 TWh is 2.8 to 3.2 TWh, 4,0–4,4 TWh is 4.0 to 4.4 TWh and 9,3 TWh is 9.3 TWh. 9.3 ÷ 3 = about 3 times as much in 2030 as in 2026",(9+3*100/1000)/3,3.1,,https://humearth.org/q/sweden

@@ -178,6 +178,59 @@ export interface AnswersSource {
   corrections?: Correction[];
   /** Words and units in plain words, shown on /glossary and found by search. */
   glossary?: GlossaryTerm[];
+  /** Figures nobody publishes, and what happened when somebody asked: /missing. */
+  missing?: { laws: Record<string, MissingLaw>; numbers: MissingNumber[] };
+}
+
+/** open: nobody has it yet. waiting: a request is out. The rest is what came back. */
+export type MissingStatus = 'open' | 'waiting' | 'released' | 'partly' | 'refused' | 'not-held';
+export const MISSING_STATUS: readonly MissingStatus[] = ['open', 'waiting', 'released', 'partly', 'refused', 'not-held'];
+
+/** A law that lets people ask, and how long the office has to answer. */
+export interface MissingLaw { name: string; deadline: string; cites: string[] }
+
+/** A request, ready to change and send. Hum never sends it. */
+export interface MissingAsk {
+  law: string;
+  /** Who may ask, in plain words. */
+  who: string;
+  fee?: string;
+  /** The office's own page for requests, and a public request site that covers it. */
+  page: string;
+  site?: string;
+  /** What is likely to be refused, and how to appeal. */
+  refusal?: string;
+  subject: string;
+  letter: string;
+  /** When the letter isn't in English: its language ("Spanish", "es"), and what it says. */
+  language?: string;
+  lang?: string;
+  english?: string;
+}
+
+/** One missing number. Every figure a reader sees in it is in a cited quote or sum (the letters carry only years and units). */
+export interface MissingNumber {
+  id: string;
+  where: string;
+  /** What is missing, as a question. */
+  what: string;
+  /** The office that has it, or should. */
+  holder: string;
+  status: MissingStatus;
+  /** The best anyone can say today: the range the published figures leave. */
+  known: string;
+  /** What came back: the figure in big type, and what the office itself says about it. */
+  figure?: string;
+  happened?: string;
+  /** The day it came back, or the day the open request was sent. */
+  date?: string;
+  /** While waiting: the public page of the request, and the last day the law gives. */
+  url?: string;
+  due?: string;
+  ask?: MissingAsk;
+  slug: string;
+  cites: string[];
+  calcs?: string[];
 }
 
 /** One glossary entry: the word, what it means in plain words, and the answers that use it. */
