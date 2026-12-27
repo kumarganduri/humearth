@@ -1,0 +1,22 @@
+/* /where: a claim, one button to its source, and what you made of it. */
+.wh-form { display: grid; gap: 10px; padding: 20px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); }
+.wh-form label { font-weight: 700; }
+.wh-form textarea, #wb-q { width: 100%; background: var(--color-night); color: var(--color-text); border: 1.5px solid #5C6573; border-radius: var(--rounded-md); padding: 10px 12px; font: 400 1.05rem/1.5 var(--body); }
+.wh-form textarea { resize: vertical; max-height: 40vh; }
+#wb-q { min-height: 44px; margin-top: 6px; }
+.wh-do { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; }
+#wh-out { display: grid; gap: 14px; margin-top: 8px; scroll-margin-top: 12px; }
+.wh-claim { border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); padding: 18px 20px; display: grid; gap: 12px; }
+.wh-claim > * { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.wh-t { font-size: 1.15rem; }
+.wh-go { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.wh-n { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+.wh-then { border-top: 1px solid var(--color-rule); padding-top: 12px; display: grid; gap: 12px; }
+.wh-then p { margin: 0; }
+.wh-marks { display: flex; flex-wrap: wrap; gap: 8px; }
+.wh-m { min-height: 44px; padding: 8px 14px; border: 1.5px solid #5C6573; border-radius: 999px; background: none; color: var(--color-text); font: inherit; cursor: pointer; }
+.wh-m[aria-pressed="true"] { background: var(--color-text); color: var(--color-night); border-color: var(--color-text); }
+#wh-book > * { margin: 0 0 16px; }
+.wb-list { list-style: none; margin: 0; padding: 0; }
+.wb-list li { padding: 10px 0; border-bottom: 1px solid var(--color-rule); overflow-wrap: anywhere; }
+@media (forced-colors: active) { .wh-m[aria-pressed="true"] { border: 3px solid Highlight; } }

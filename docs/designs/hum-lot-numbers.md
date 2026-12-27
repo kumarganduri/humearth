@@ -25,3 +25,16 @@
 | 6 | Paste a text: every code in it is checked at once | One look-up a number is work nobody does | It also says when the number beside a code isn't the code's number |
 | 7 | Codes go out by themselves: links, cards, citations, assistants' answers | If people had to add it, they wouldn't | A link sent today tells its reader when the number has changed since |
 | 8 | Attack the design, name the worst flaw, rebuild | | Written below |
+
+## The audit (workstream 8)
+
+**Worst flaw: a real code beside a false number lends it Hum's name.** Anybody can write "40% (Hum 5AM-07D)". A code that only said "still holds" would make the lie stronger. What was rebuilt because of it:
+
+- The page and the picture for a code never say "holds" alone: they start with the number the code stands for.
+- The page asks: did you see this code next to a different number? Then it isn't Hum's.
+- The scanner reads the sentence around a code and warns when its number isn't the code's.
+- Assistants are told never to make a code up or move it to another number, and `check_codes` reports a mismatch.
+
+**Second: crying wolf.** At first, 43 lots counted as changed. In 19 of them Hum had only added something. Those hold now.
+
+**What it can't fix:** a number copied without its code. And it isn't something people use every day; it works in the background. `/where` is the daily tool.

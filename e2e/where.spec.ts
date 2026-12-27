@@ -1,0 +1,43 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const PAGE = 'https://source.example/report', filler = (n: number) => Array.from({ length: n }, (_, i) => `<p>Paragraph ${i} about other things, in ${2000 + (i % 25)}.</p>`).join('');
+const source = (p: Page) => p.context().route(`${PAGE}*`, (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><title>r</title><body style="font:20px serif">${filler(120)}<p id="here">Data centres used 23 per cent of the country’s electricity.</p>${filler(120)}` }));
+
+test('paste an answer: the source opens at the very sentence', async ({ page }) => {
+  await source(page); await page.goto('/where');
+  await page.locator('#wh-in').fill(`They used 23% of the power [CSO](${PAGE}).`); await page.getByRole('button', { name: 'Show me where', exact: true }).click();
+  await expect(page.locator('.wh-claim')).toHaveCount(1);
+  const [tab] = await Promise.all([page.waitForEvent('popup'), page.locator('.wh-go a').click()]);
+  await expect(tab.locator('#here')).toBeInViewport(); // 120 paragraphs down
+  // and a page that doesn't say it stays at the top
+  await page.locator('#wh-in').fill(`They used 61% of the power [CSO](${PAGE}).`); await page.getByRole('button', { name: 'Show me where', exact: true }).click();
+  const [other] = await Promise.all([page.waitForEvent('popup'), page.locator('.wh-go a').click()]);
+  await other.waitForLoadState(); await other.waitForTimeout(400); expect(await other.evaluate(() => scrollY)).toBe(0);
+});
+
+test('the notebook: marks stay, and nothing pasted is sent, stored or put in the address', async ({ page }) => {
+  await source(page); await page.goto('/where'); const asked: string[] = []; page.on('request', (r) => asked.push(r.url()));
+  await page.locator('#wh-in').fill(`Secret plan: they used 23% of the power [CSO](${PAGE}). And 48 MW more [CSO](${PAGE}).`); await page.getByRole('button', { name: 'Show me where', exact: true }).click();
+  await expect(page.locator('.wh-claim')).toHaveCount(2); expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  const one = page.locator('.wh-claim').first(), verdict = one.getByRole('button', { name: 'It doesn’t say that' });
+  await expect(verdict).toBeHidden(); // no verdict before looking
+  const [tab] = await Promise.all([page.waitForEvent('popup'), one.locator('.wh-go a').click()]); await tab.close();
+  await expect(one.locator('.wh-then')).toContainText('Now read the whole sentence that lit up.'); await verdict.click();
+  await expect(page.locator('#wb-sum')).toContainText('1 checked: 0 held, 0 not quite, 1 didn’t'); expect(asked).toEqual([]); expect(new URL(page.url()).hash).toBe('');
+  await page.reload(); await expect(page.locator('#wb-list li')).toHaveCount(1);
+  page.on('dialog', (d) => d.accept()); await page.getByRole('button', { name: 'Empty the notebook' }).click(); await expect(page.locator('#wh-book')).toBeHidden(); expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
+test('links in something copied from a page come along with a paste', async ({ page }) => {
+  await page.goto('/where');
+  await page.locator('#wh-in').evaluate((b, u) => { const d = new DataTransfer(); d.setData('text/html', `<p>It was <b>4.5 billion</b> litres <a href="${u}">source</a>.</p><script>alert(1)</script>`); d.setData('text/plain', 'It was 4.5 billion litres source.'); b.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); }, PAGE);
+  await expect(page.locator('.wh-t')).toHaveText('It was 4.5 billion litres.'); await expect(page.locator('.wh-go a')).toHaveAttribute('href', /text=4\.5%20billion/);
+});
+
+test('the bookmark takes a selection with its links, and cleans the address', async ({ page, baseURL }) => {
+  await page.goto('/where'); const code = decodeURIComponent((await page.locator('#wh-button').getAttribute('href'))!.slice('javascript:'.length));
+  await page.context().route('https://chat.example/', (r) => r.fulfill({ contentType: 'text/html', body: `<p id="a">Prices rose 12% last year. <a href="${PAGE}">Source</a></p>` }));
+  await page.goto('https://chat.example/'); await page.evaluate(() => getSelection()!.selectAllChildren(document.getElementById('a')!));
+  const [tab] = await Promise.all([page.context().waitForEvent('page'), page.evaluate(code)]);
+  await expect(tab.locator('.wh-t')).toHaveText('Prices rose 12% last year.'); expect(tab.url()).toBe(`${baseURL}/where`);
+});

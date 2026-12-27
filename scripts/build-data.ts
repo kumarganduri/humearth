@@ -33,6 +33,7 @@ import { audit, fingerprint } from '../src/witness/log';
 import { witnessBody, witnessFile, WITNESS_PATH } from '../src/witness/page';
 import { loadWitness, stampedAt } from './lib/witness-files';
 import { calendarIcs, promisesBody, PROMISES_PATH } from '../src/answers/promises';
+import { exampleFrom, whereBody, WHERE_PATH } from '../src/where/page';
 import { shown } from '../src/lots/code';
 import { openLots, stateOf } from '../src/lots/ledger';
 import { badgeSvg, CODE_PATH, codeBody, lotBody, recallsXml } from '../src/lots/page';
@@ -201,6 +202,11 @@ try {
   writeFileSync('night.html', pageShell({
     title: 'What never sleeps: the electricity a place uses at four in the morning · Hum', description: 'On a quiet night almost everything is off. See what each part of the US grid still uses, how fast it is rising, and hear it. Worked out from the grids’ own figures.',
     path: NIGHT_PATH, ...pageCard('night', src), body: nightBody(nights), script: '/src/night.ts',
+  }));
+  // Show me where: paste an answer with links, open each source at the words.
+  writeFileSync('where.html', pageShell({
+    title: 'Show me where it says that: check an AI answer’s links · Hum', description: 'Paste an AI’s answer. Every claim gets a button that opens its source at the exact words, lit up. Nothing you paste leaves your browser.',
+    path: WHERE_PATH, ...pageCard('where', src), body: whereBody(exampleFrom(src)), script: '/src/where.ts',
   }));
   // One page and one small picture for every code there ever was, the checker, and the feed of recalls.
   for (const l of lots) {

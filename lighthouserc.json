@@ -16,7 +16,7 @@
         "/sources.html",
         "/convert.html",
         "/guess.html",
-        "/promises.html",
+        "/promises.html", "/where.html", "/code.html",
         "/witness.html"
       ],
       "numberOfRuns": 3,
