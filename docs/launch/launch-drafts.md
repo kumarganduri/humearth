@@ -70,7 +70,7 @@ A plainer second choice: "Show HN: Hum – Sourced answers to claims about AI's 
 >
 > **[once the question box is on]** If you search for something Hum hasn't checked, you can send the question. Hum keeps only the text and the day, for 90 days.
 >
-> There are 63 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth. The answers and all the quotes are also there as CSV files (https://humearth.org/open-data), and mistakes Hum has fixed are listed at https://humearth.org/corrections.
+> There are 78 answers so far. It's independent and self-funded; no company pays for it. Code, data and every quote are open: https://github.com/kumarganduri/humearth. The answers and all the quotes are also there as CSV files (https://humearth.org/open-data), and mistakes Hum has fixed are listed at https://humearth.org/corrections.
 >
 > I built it with heavy use of an AI coding assistant, Claude, which also read most of the quotes. That's part of why every quote links to its page, every sum is shown, and the build fails if they don't agree. Mistakes are listed at https://humearth.org/corrections.
 >
@@ -190,7 +190,7 @@ Short, personal, one answer. Send it individually, not as a mass mail. Change th
 >
 > **[for reporters]** Paste a draft or a press release into https://humearth.org/read, or add the button at https://humearth.org/anywhere and open any story with one click. It puts notes beside it: claims already checked, sizes in everyday terms, and unit slips. The text stays in your browser; nothing is sent. The figures people ask for, each with its source, and how to quote Hum: https://humearth.org/press. To turn a headline's MW, GW or TWh into homes and a share of the world's data centres: https://humearth.org/convert (1 GW at full power all year is 8.76 TWh, about 830,000 US homes; real sites run below full power, and the page says so).
 >
-> **[for local reporters and residents]** Type a planned data centre's size into https://humearth.org/planned and get one sheet: homes, what is known about bills, water, noise and jobs, and eight questions for the meeting. https://humearth.org/letter turns the same questions into a polite letter to a council, an electricity company or an AI company. Hum takes no side, and nothing you type is sent to it. For twenty countries, states and counties, everything Hum knows is on one page: https://humearth.org/place.
+> **[for local reporters and residents]** Type a planned data centre's size into https://humearth.org/planned and get one sheet: homes, what is known about bills, water, noise and jobs, and eight questions for the meeting. https://humearth.org/letter turns the same questions into a polite letter to a council, an electricity company or an AI company. Hum takes no side, and nothing you type is sent to it. For more than thirty countries, states and cities, everything Hum knows is on one page: https://humearth.org/place.
 >
 > **[for people who code with AI agents]** Agents are where one person's use adds up. https://humearth.org/lighter has habits that use less, each with its source, and text to paste into AGENTS.md or CLAUDE.md. Nobody has measured what they save in the big apps, and the page says so.
 >

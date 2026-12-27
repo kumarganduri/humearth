@@ -112,8 +112,10 @@ export const RULES: [slug: string, ...all: RegExp[]][] = [
 /** Places Hum has a page on, offered once at the end when the text is about data centres. */
 export const PLACES: [slug: string, name: RegExp][] = [
   ['loudoun', /\bLoudoun\b|\bAshburn\b/], ['virginia', /\bVirginia\b/], ['texas', /\bTexas\b|\bERCOT\b/], ['oregon', /\bOregon\b/], ['georgia-bills', /\bGeorgia\b/], ['phoenix-water', /\bArizona\b|\bPhoenix\b/],
+  ['ohio', /\bOhio\b/], ['california', /\bCalifornia\b/], ['louisiana', /\bLouisiana\b/], ['memphis', /\bMemphis\b|\bSouthaven\b/],
   ['ireland', /\bIreland\b|\bDublin\b/], ['uk', /\bU\.?K\.?\b|\bBritain\b|\bEngland\b|\bScotland\b|\bWales\b/], ['germany', /\bGermany\b|\bFrankfurt\b/], ['spain', /\bSpain\b|\bAragon\b/], ['india', /\bIndia\b/], ['singapore', /\bSingapore\b/],
-  ['canada', /\bCanada\b|\bAlberta\b|\bQuebec\b/], ['australia', /\bAustralia\b/], ['brazil', /\bBrazil\b/], ['queretaro', /\bQuer[ée]taro\b/], ['uae', /\bUAE\b|\bAbu Dhabi\b|\bDubai\b|\bEmirates\b/], ['africa', /\bNigeria\b|\bKenya\b|\bSouth Africa\b/],
+  ['canada', /\bCanada\b|\bAlberta\b|\bQuebec\b/], ['australia', /\bAustralia\b/], ['brazil', /\bBrazil\b/], ['queretaro', /\bQuer[ée]taro\b/], ['uae', /\bUAE\b|\bAbu Dhabi\b|\bDubai\b|\bEmirates\b/], ['south-africa', /\bSouth Africa\b|\bEskom\b/], ['africa', /\bNigeria\b|\bKenya\b/],
+  ['france', /\bFrance\b/], ['netherlands', /\bNetherlands\b|\bAmsterdam\b/], ['sweden', /\bSweden\b/], ['china', /\bChina\b/], ['japan', /\bJapan\b/], ['johor-water', /\bJohor\b/], ['malaysia', /\bMalaysia\b/], ['chile', /\bChile\b/],
 ];
 
 /** Words from the glossary worth a note, at their first use. */

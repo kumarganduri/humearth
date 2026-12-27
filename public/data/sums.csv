@@ -1,4 +1,21 @@
 id,sum,arithmetic,result,assumptions,used_in
+se_queue_share,"8,200 MW ÷ 28,250 MW = about 29% of the power asked for",8200/28250*100,29,,https://humearth.org/q/sweden
+se_clean,"Everything except “other thermal power” (166.9 − 11.6 TWh; the table writes 166,9 and 11,6) = about 93% of the electricity generated in Sweden in 2025: water, nuclear, wind and sun",((166+9*100/1000)-(11+6*100/1000))/(166+9*100/1000)*100,93.05,,https://humearth.org/q/sweden
+se_commas,"Swedish texts write decimals with a comma: 2,8–3,2 TWh is 2.8 to 3.2 TWh, 4,0–4,4 TWh is 4.0 to 4.4 TWh and 9,3 TWh is 9.3 TWh. 9.3 ÷ 3 = about 3 times as much in 2030 as in 2026",(9+3*100/1000)/3,3.1,,https://humearth.org/q/sweden
+se_share,"3 TWh ÷ 136 TWh = about 2.2% of Sweden’s electricity demand in 2026, by Svenska kraftnät’s figures",3/136*100,2.21,,https://humearth.org/q/sweden
+fr_world,4.3 to 6 TWh ÷ 415 TWh = about 1% to 1.4% of the world’s data-centre electricity (2024),6/415*100,1.45,,https://humearth.org/q/france
+fr_commas,"French texts write decimals with a comma: 4,3 TWh is 4.3 TWh, 1,5% is 1.5%, 8,16 TWh is 8.16 TWh, 36,7 TWh is 36.7 TWh, 19,6 g is 19.6 g and 6,5 million is 6.5 million. ADEME’s 8.16 TWh for 2024 ÷ 451 TWh, a year’s electricity in mainland France (2025, almost the same as 2024) = about 1.8%",(8+16/100)/451*100,1.81,,https://humearth.org/q/france
+nl_w_equinix_x,274 million litres ÷ 37.143 million litres = about 7 times what Microsoft’s two sites reported for 2025,274*1e6/((31071+6072)*1000),7.38,,https://humearth.org/q/netherlands-water
+nl_w_iron,"Iron Mountain ÷ Microsoft’s largest site: water 124,000 ÷ 31,071 m³ = about 4 times as much, with about a tenth of the electricity (113,652,000 ÷ 1,167,354,853 kWh)",124000/31071,3.99,,https://humearth.org/q/netherlands-water
+nl_w_people,"Microsoft’s two sites: 31,071 + 6,072 m³ = 37,143 m³, about 37 million litres (1 m³ is 1,000 litres). Divided by 117 litres a person a day and 365 days = about what 870 people use at home",(31071+6072)*1000/117/365,870,,https://humearth.org/q/netherlands-water
+nl_w_commas,"Dutch texts write decimals with a comma. 0,088% is 0.088%, about 0.09%, a little under one part in a thousand. 0,9 million m³ is 0.9 million, 0,6% is 0.6% and 4,6 million m³ is 4.6 million",88/1000,0.088,,https://humearth.org/q/netherlands-water
+nl_world,"5,664 GWh is 5.664 TWh, or about 5.7 TWh. 5.664 TWh ÷ 485 TWh = about 1.2% of the world’s data-centre electricity (2025)",5664/1000/485*100,1.17,,https://humearth.org/q/netherlands
+nl_x_world,4.6% ÷ 1.5% = about 3 times the world average (2024),4.6/1.5,3.07,,https://humearth.org/q/netherlands
+nl_ms_share,"NOS writes 1,17 TWh with a Dutch decimal comma. 1.17 TWh ÷ 112 TWh = about 1% of the electricity the Netherlands used in 2025",(1+17/100)/112*100,1.04,,https://humearth.org/q/netherlands
+es_gap,2.4% ÷ 0.3% = about 8 times,6/(248811/1000)*100/0.3,8.04,,https://humearth.org/q/spain
+es_aelec_low,1.7 TWh ÷ 249 TWh = about 0.7% at least,(1+7/10)/(248811/1000)*100,0.683,,https://humearth.org/q/spain
+es_aelec_share,"The chart writes 1,7 and 3,5 with decimal commas: 1.7 to 3.5 TWh. 3.5 ÷ 249 TWh = about 1.4% at most",(3+5/10)/(248811/1000)*100,1.41,,https://humearth.org/q/spain
+es_eu_twh,"0.3% of 248,811 GWh (about 249 TWh) = about 0.75 TWh in 2024. The 0.3 is rounded, so this is rough",0.3/100*248811/1000,0.746,,https://humearth.org/q/spain
 ca2_57,"57,000 GWh = 57 TWh",57000/1000,57,,https://humearth.org/q/california
 ca2_40,"40,000 GWh = 40 TWh",40000/1000,40,,https://humearth.org/q/california
 ca2_share,"10.8 TWh (data centres, 2023) ÷ 281 TWh (all of California’s electricity, 2024: nearly 281,000 GWh) ≈ 3.8%",10.8*1000/281000*100,3.84,,https://humearth.org/q/california
@@ -128,7 +145,7 @@ dw_total_l,"9,866 million US gallons × 3.785 litres a gallon ≈ 37 billion lit
 dw_potable_l,"7,699 million US gallons × 3.785 litres a gallon ≈ 29 billion litres",7699*1e6*3785/1000/1e9,29.14,,https://humearth.org/q/drinking-water
 dw_nonpotable_l,"1,289 million US gallons × 3.785 litres a gallon ≈ 4.9 billion litres",1289*1e6*3785/1000/1e9,4.879,,https://humearth.org/q/drinking-water
 dw_reclaimed_l,877 million US gallons × 3.785 litres a gallon ≈ 3.3 billion litres,877*1e6*3785/1000/1e9,3.319,,https://humearth.org/q/drinking-water
-dw_potable_share,"7,699 ÷ 9,866 million gallons ≈ 78% potable",7699/9866*100,78.04,,https://humearth.org/q/drinking-water
+dw_potable_share,"7,699 ÷ 9,866 million gallons ≈ 78% potable",7699/9866*100,78.04,,https://humearth.org/q/drinking-water https://humearth.org/q/netherlands-water
 dw_reclaimed_share,"877 ÷ 9,866 million gallons ≈ 9% reclaimed wastewater",877/9866*100,8.889,,https://humearth.org/q/drinking-water
 dw_nonpotable_share,"1,289 ÷ 9,866 million gallons ≈ 13% other non-potable water",1289/9866*100,13.07,,https://humearth.org/q/drinking-water
 eff_double,"970 TWh in 2035 ÷ 485 TWh in 2025 = 2, about double",970/485,2,,https://humearth.org/q/efficiency-rebound
@@ -211,7 +228,6 @@ au_mw_x,"More than 700 MW (June 2026) ÷ nearly 200 MW (January 2018) = 3.5, so 
 au_two_states,66% (New South Wales) + 30% (Victoria) = 96% of data-centre demand on the main grid,66+30,96,,https://humearth.org/q/australia
 au_x_world,"Around 3% on Australia’s main grid (2025-26) ÷ 1.5% worldwide (2024) = 2, so about twice the world share. Rough: the years differ, and the 3% covers one grid, not the whole country",3/1.5,2,,https://humearth.org/q/australia
 es_share_2024,"6 TWh ÷ 248,811 GWh (about 249 TWh) = about 2.4% of Spain’s electricity demand in 2024",6/(248811/1000)*100,2.41,,https://humearth.org/q/spain
-es_world_share,6 TWh ÷ 415 TWh = about 1.4% of the world’s data-centre electricity (2024),6/415*100,1.45,,https://humearth.org/q/spain
 es_peak_share,"12 GW ÷ 40,070 MW (about 40 GW) = about 30% of the highest demand on mainland Spain’s grid in 2025",12*1000/40070*100,29.9,,https://humearth.org/q/spain
 es_permits_x,"The government writes 3,5 GW with a decimal comma. That is 3.5 GW. 12 GW ÷ 3.5 GW = more than 3 times",12/(3+5*100/1000),3.43,,https://humearth.org/q/spain
 br_brasscom_en,"Brasscom writes decimals with a comma: 1,7% is 1.7%, 11,3 TWh is 11.3 TWh and 650,4 TWh is 650.4 TWh. Check: 11.3 ÷ 650.4 = about 1.7%",(11+3*100/1000)/(650+4*100/1000)*100,1.74,,https://humearth.org/q/brazil

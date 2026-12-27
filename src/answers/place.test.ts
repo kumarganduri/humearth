@@ -168,12 +168,12 @@ describe('the filter', () => {
     for (const [q, name, slug] of [['Kenya', 'Kenya', 'africa'], ['colorado', 'Colorado', 'united-states'], ['Northern Ireland', 'Northern Ireland', 'great-britain'], ['Qatar', 'Qatar', 'uae'], ['Niger', 'Niger', 'africa'], ['New Mexico', 'New Mexico', 'united-states']]) expect(f(q!), q).toMatchObject({ slugs: [slug], within: name });
   });
   it('knows a country Hum has no answer for, with its electricity from the data', () => {
-    expect(data.countries.map((c) => c.name).sort()).toEqual(['France', 'Italy', 'Mexico', 'Netherlands', 'Russia', 'South Korea', 'Sweden']);
+    expect(data.countries.map((c) => c.name).sort()).toEqual(['Italy', 'Mexico', 'Russia', 'South Korea']);
     for (const c of files.countries.countries) expect(f(c.name).country?.twh ?? null, c.name).toBe(data.countries.some((x) => x.name === c.name) ? c.demandTWh : null);
-    expect(f('france')).toMatchObject({ slugs: [], within: null, country: { name: 'France' } });
+    expect(f('italy')).toMatchObject({ slugs: [], within: null, country: { name: 'Italy' } });
     expect(f('Mexico').slugs).toEqual(['queretaro']);
     expect(f('Mexico').country?.name).toBe('Mexico');
-    expect(f('fr').country).toBeNull();
+    expect(f('it').country).toBeNull();
     for (const q of ['Norway', 'xyz', '???', '<img src=x>']) expect(f(q), q).toEqual({ slugs: [], within: null, country: null });
   });
   it('sets a country next to the world’s data centres', () => {
@@ -182,7 +182,7 @@ describe('the filter', () => {
     expect(nextToWorld({ name: 'Japan', twh: 1027.353 }, 485, 2025)).toContain('about 47% of what Japan uses');
   });
   it('puts the visitor’s own country first, from the browser’s language', () => {
-    for (const [langs, slug] of [[['en-IE'], 'ireland'], [['en', 'hi-IN'], 'india'], [['en-NG'], 'africa'], [['es-MX'], 'queretaro'], [['fr-FR', 'en-US'], 'united-states'], [['fr-FR'], undefined], [['de'], undefined]] as const) expect(homeFor(data.places, langs)?.slug).toBe(slug);
+    for (const [langs, slug] of [[['en-IE'], 'ireland'], [['en', 'hi-IN'], 'india'], [['en-NG'], 'africa'], [['es-MX'], 'queretaro'], [['fr-FR', 'en-US'], 'france'], [['it-IT', 'en-US'], 'united-states'], [['it-IT'], undefined], [['de'], undefined]] as const) expect(homeFor(data.places, langs)?.slug).toBe(slug);
     const all = data.places.flatMap((p) => p.langs);
     expect(new Set(all).size).toBe(all.length);
   });

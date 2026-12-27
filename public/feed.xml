@@ -96,6 +96,38 @@
     <summary>In Memphis, yes: for 15 turbines, since July 2025. Just over the state line, up to 69 have run without one. A judge says they were not exempt, but the case isn’t over. The company has agreed to remove them by July 2027.</summary>
   </entry>
   <entry>
+    <title>How much of the Netherlands’ electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/netherlands" />
+    <id>https://humearth.org/q/netherlands</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>About 5% of the Netherlands’ electricity in 2025, up from 1.5% in 2017. The power grid is full in many places, and data centres are almost a third of the power on the waiting list.</summary>
+  </entry>
+  <entry>
+    <title>Are data centres using up drinking water in the Netherlands?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/netherlands-water" />
+    <id>https://humearth.org/q/netherlands-water</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Not across the country: cooling data centres takes about a thousandth of the drinking water. It can matter more in one place, and on hot, dry days, because that is when cooling needs water most.</summary>
+  </entry>
+  <entry>
+    <title>How much of France’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/france" />
+    <id>https://humearth.org/q/france</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>About 1% to 1.5% in 2024, by the figures of Eurostat and the government’s statistics office. Another state agency counts more. Far more is planned, and nobody knows how much will be built.</summary>
+  </entry>
+  <entry>
+    <title>How much of Sweden’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/sweden" />
+    <id>https://humearth.org/q/sweden</id>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>About 2.1% of Sweden’s electricity in 2024. Far more has been asked for. In December 2026 the grid operator stopped answering big new requests until the end of June 2027.</summary>
+  </entry>
+  <entry>
     <title>Does air pollution from data centres kill people?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/air-pollution" />
     <id>https://humearth.org/q/air-pollution</id>
@@ -261,7 +293,7 @@
     <id>https://humearth.org/q/spain</id>
     <published>2026-11-15T00:00:00Z</published>
     <updated>2026-11-15T00:00:00Z</updated>
-    <summary>About 2.4% in 2024, by one estimate. Nobody publishes an official count. Projects with grid permits add up to far more than is running today.</summary>
+    <summary>Somewhere between 0.3% and 2.4% in 2024. The EU’s statistics office has the lowest figure, a consultancy the highest. Projects with grid permits add up to far more than is running today.</summary>
   </entry>
   <entry>
     <title>How much of Brazil’s electricity do data centres use?</title>
@@ -374,37 +406,5 @@
     <published>2026-11-08T00:00:00Z</published>
     <updated>2026-11-08T00:00:00Z</updated>
     <summary>About 4.7% in 2024, and rising fast. A US government lab expects about 11.8% by 2030, more than three times as much electricity.</summary>
-  </entry>
-  <entry>
-    <title>Is AI the main reason data-centre electricity use is growing?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/is-ai-the-reason" />
-    <id>https://humearth.org/q/is-ai-the-reason</id>
-    <published>2026-11-08T00:00:00Z</published>
-    <updated>2026-11-08T00:00:00Z</updated>
-    <summary>Yes, the biggest single reason, but not the only one. AI servers make almost half of the expected growth to 2030; ordinary servers and cooling make most of the rest.</summary>
-  </entry>
-  <entry>
-    <title>Are data centres causing new gas power plants to be built?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/new-gas-plants" />
-    <id>https://humearth.org/q/new-gas-plants</id>
-    <published>2026-11-08T00:00:00Z</published>
-    <updated>2026-11-08T00:00:00Z</updated>
-    <summary>Yes, in named places. Louisiana has approved ten new gas plants to power one Meta data centre. Georgia approved a plan with more gas for users like data centres.</summary>
-  </entry>
-  <entry>
-    <title>Are coal plants being kept open because of data centres?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/coal-kept-open" />
-    <id>https://humearth.org/q/coal-kept-open</id>
-    <published>2026-11-08T00:00:00Z</published>
-    <updated>2026-11-08T00:00:00Z</updated>
-    <summary>Partly. Some US coal plants that were due to close are staying open, and data centres are one of the reasons given, usually alongside others such as old plants retiring.</summary>
-  </entry>
-  <entry>
-    <title>Will deleting old emails and photos really save water?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/delete-emails" />
-    <id>https://humearth.org/q/delete-emails</id>
-    <published>2026-11-08T00:00:00Z</published>
-    <updated>2026-11-08T00:00:00Z</updated>
-    <summary>No. Keeping 1,000 photos for a year uses roughly half a litre of water, by Hum’s sums. A leaky toilet can waste 200 to 400 litres a day.</summary>
   </entry>
 </feed>

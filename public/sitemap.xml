@@ -46,7 +46,7 @@
   <url><loc>https://humearth.org/q/oregon</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://humearth.org/q/canada</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://humearth.org/q/australia</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://humearth.org/q/spain</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://humearth.org/q/spain</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://humearth.org/q/brazil</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://humearth.org/q/africa</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://humearth.org/q/uae</loc><lastmod>2026-11-15</lastmod></url>
@@ -75,6 +75,10 @@
   <url><loc>https://humearth.org/q/ohio</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://humearth.org/q/california</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://humearth.org/q/memphis</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://humearth.org/q/netherlands</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://humearth.org/q/netherlands-water</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://humearth.org/q/france</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://humearth.org/q/sweden</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://humearth.org/topics</loc></url>
   <url><loc>https://humearth.org/topics/about-you</loc></url>
   <url><loc>https://humearth.org/topics/comparisons-and-myths</loc></url>
@@ -94,6 +98,9 @@
   <url><loc>https://humearth.org/place/ireland</loc></url>
   <url><loc>https://humearth.org/place/great-britain</loc></url>
   <url><loc>https://humearth.org/place/germany</loc></url>
+  <url><loc>https://humearth.org/place/france</loc></url>
+  <url><loc>https://humearth.org/place/netherlands</loc></url>
+  <url><loc>https://humearth.org/place/sweden</loc></url>
   <url><loc>https://humearth.org/place/spain</loc></url>
   <url><loc>https://humearth.org/place/india</loc></url>
   <url><loc>https://humearth.org/place/singapore</loc></url>

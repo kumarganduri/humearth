@@ -1,5 +1,5 @@
 {
-  "contentHash": "1811fd64a7489588",
+  "contentHash": "23e487645f10044e",
   "builtAt": "2026-12-27",
   "launch": "2026-10-18",
   "deck": [
@@ -129,6 +129,24 @@
       "q": "Data centres in Germany: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Germany Deutschland Frankfurt Berlin"
+    },
+    {
+      "href": "/place/france",
+      "q": "Data centres in France: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place France Paris Île-de-France Marseille Lyon Lille Dunkirk Dunkerque Hauts-de-France Fouju Châteauroux Bordeaux Toulouse Strasbourg"
+    },
+    {
+      "href": "/place/netherlands",
+      "q": "Data centres in the Netherlands: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Netherlands Holland Nederland Amsterdam Middenmeer Hollands Kroon Wieringermeer North Holland Noord-Holland Haarlem Haarlemmermeer Schiphol Eemshaven Groningen Lelystad Zeewolde Rotterdam Utrecht The Hague Eindhoven"
+    },
+    {
+      "href": "/place/sweden",
+      "q": "Data centres in Sweden: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Sweden Sverige Stockholm Skellefteå Luleå Timrå Torsboda Sundsvall Gävle Sandviken Staffanstorp Gothenburg Göteborg Malmö"
     },
     {
       "href": "/place/spain",
@@ -618,6 +636,13 @@
     }
   ],
   "companies": [
+    "se_ms_air",
+    "se_skelleftea_price",
+    "se_skelleftea_noise",
+    "nl_w_equinix",
+    "nl_w_google",
+    "nl_w_ms5",
+    "nl_nos_google",
     "mem_tva_nov",
     "mem_co_air",
     "mem_chamber",
@@ -2259,20 +2284,20 @@
       "keys": "spain spanish espana españa madrid barcelona aragon aragón zaragoza iberia red electrica redeia miteco centros de datos europe",
       "type": "how-much",
       "guess": {
-        "prompt": "What share of Spain’s electricity did data centres use in 2024, by one estimate?",
+        "prompt": "By the EU’s own figures, what share of Spain’s electricity did data centres use in 2024?",
         "options": [
-          "0.2%",
-          "2.4%",
+          "0.3%",
+          "3%",
           "12%",
           "24%"
         ],
-        "right": 1
+        "right": 0
       },
-      "result": "About 2.4% in 2024, by one estimate",
-      "reveal": "More than 6 TWh, by the consultancy DNV. Nobody publishes an official count. Projects with grid permits add up to far more than is running today.",
-      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Spain’s 2.4% is above the world average. Spain’s 6 TWh is about 1.4% of the 415 TWh that all the world’s data centres used in 2024 (Hum’s arithmetic).",
+      "result": "Between 0.3% and 2.4% in 2024: the figures don’t agree",
+      "reveal": "0.3%, in the figures of the EU’s statistics office. A consultancy’s estimate is about 8 times as high. Hum found no explanation for the gap.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). Depending on which figure is right, Spain is far below that or well above it.",
       "you": false,
-      "share": "Data centres used about 2.4% of Spain’s electricity in 2024, by one estimate. Projects with grid permits add up to more than 12 GW, far more than is running today.",
+      "share": "How much of Spain’s electricity do data centres use? Between 0.3% and 2.4% in 2024: the EU’s figure and a consultancy’s are about 8 times apart. Projects with grid permits add up to more than 12 GW.",
       "points": {
         "title": "Electricity consumption of data centres in Spain (DNV: estimate for 2024, forecasts after)",
         "unit": "TWh a year",
@@ -3337,6 +3362,238 @@
             "label": "Southaven, temporary",
             "how": "No permit; to be removed by July 2027",
             "source": "mem_69"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "netherlands",
+      "q": "How much of the Netherlands’ electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "netherlands dutch holland nederland amsterdam middenmeer hollands kroon eemshaven groningen haarlemmermeer schiphol lelystad zeewolde tennet netcongestie grid congestion netbeheer cbs microsoft google equinix datacenters europe",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What share of the Netherlands’ electricity did data centres use in 2025?",
+        "options": [
+          "0.5%",
+          "5%",
+          "15%",
+          "30%"
+        ],
+        "right": 1
+      },
+      "result": "About 5% in 2025",
+      "reveal": "5,664 GWh, by the statistics office’s provisional count. In 2017 it was 1.5%. In 2024 only Ireland had a higher share in the EU.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). The Dutch share that year, 4.6%, was about 3 times as high. The Netherlands’ 5.7 TWh is about 1.2% of the 485 TWh that all the world’s data centres used in 2025 (Hum’s arithmetic).",
+      "you": false,
+      "share": "Data centres used about 5% of the Netherlands’ electricity in 2025, up from 1.5% in 2017. They are almost a third of the power on the grid’s waiting list.",
+      "points": {
+        "title": "Data centres’ share of electricity consumption in the Netherlands (CBS; 2025 is provisional)",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 1.5,
+            "label": "2017",
+            "how": "CBS",
+            "source": "nl_cbs_series"
+          },
+          {
+            "value": 2.4,
+            "label": "2019",
+            "how": "CBS",
+            "source": "nl_cbs_series"
+          },
+          {
+            "value": 3.3,
+            "label": "2021",
+            "how": "CBS",
+            "source": "nl_cbs_series"
+          },
+          {
+            "value": 4.2,
+            "label": "2023",
+            "how": "CBS",
+            "source": "nl_cbs_series"
+          },
+          {
+            "value": 5,
+            "label": "2025",
+            "how": "CBS, provisional",
+            "source": "nl_cbs_series"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "netherlands-water",
+      "q": "Are data centres using up drinking water in the Netherlands?",
+      "cat": "Near you",
+      "keys": "netherlands dutch holland nederland middenmeer hollands kroon wieringermeer noord-holland north holland haarlem amsterdam eemshaven drinkwater drinking water tap water cooling pwn vitens microsoft google equinix drought",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How much of the drinking water used in the Netherlands goes to cooling data centres?",
+        "options": [
+          "About a thousandth",
+          "About a fiftieth",
+          "About a tenth",
+          "About a quarter"
+        ],
+        "right": 0
+      },
+      "result": "About a thousandth of the country’s drinking water",
+      "reveal": "About 1 million cubic metres a year, or 0.09%, by the government’s figure. Microsoft’s two sites near Middenmeer reported 37,143 m³ for 2025, about what 870 people use at home in a year.",
+      "world": "It differs a lot from place to place. Across all of Google’s data centres in the world, 78% of the water taken in 2024 was drinking-quality, by the company’s own figures. At Eemshaven it was none.",
+      "you": false,
+      "share": "Cooling data centres takes about a thousandth of the Netherlands’ drinking water. Microsoft’s two sites near Middenmeer reported about 37 million litres for 2025, about what 870 people use at home in a year.",
+      "points": {
+        "title": "Drinking water three data centres reported for 2025",
+        "unit": "m³ a year",
+        "items": [
+          {
+            "value": 6072,
+            "label": "Microsoft, Hollands Kroon, second site",
+            "how": "reported by the company",
+            "source": "nl_rvo_ms2"
+          },
+          {
+            "value": 31071,
+            "label": "Microsoft, Hollands Kroon, largest site",
+            "how": "reported by the company",
+            "source": "nl_rvo_ms1"
+          },
+          {
+            "value": 124000,
+            "label": "Iron Mountain, Haarlem",
+            "how": "reported by the company",
+            "source": "nl_rvo_iron"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "france",
+      "q": "How much of France’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "france french français paris île-de-france ile-de-france marseille lyon lille dunkerque hauts-de-france fouju châteauroux rte ademe arcep edf nuclear centres de données europe",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What share of France’s electricity did data centres use in 2024, by the government’s statistics office?",
+        "options": [
+          "0.1% to 0.15%",
+          "1% to 1.5%",
+          "5% to 7.5%",
+          "10% to 15%"
+        ],
+        "right": 1
+      },
+      "result": "About 1% to 1.5% in 2024",
+      "reveal": "4.3 to 6 TWh, by the ministry’s statistics office. The state agency ADEME counts 8.16 TWh. By November 2025, data centres had contracts for about 14 GW of grid connections.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so France’s share is close to the world average or a little below it. Its 4.3 to 6 TWh is about 1% to 1.4% of the 415 TWh that all the world’s data centres used that year (Hum’s arithmetic).",
+      "you": false,
+      "share": "Data centres used about 1% to 1.5% of France’s electricity in 2024, by the statistics office of the ecology ministry. By November 2025 they had contracts for about 14 GW of grid connections.",
+      "points": {
+        "title": "Electricity consumption of data centres in France (estimates for 2024, forecasts for 2035)",
+        "unit": "TWh a year",
+        "items": [
+          {
+            "value": 4.3,
+            "label": "2024, larger data centres",
+            "how": "SDES, 471 sites found",
+            "source": "fr_sdes_471"
+          },
+          {
+            "value": 6,
+            "label": "2024, top of the range",
+            "how": "SDES, with smaller ones",
+            "source": "fr_sdes_share"
+          },
+          {
+            "value": 8.16,
+            "label": "2024, another estimate",
+            "how": "ADEME",
+            "source": "fr_ademe_816"
+          },
+          {
+            "value": 21,
+            "label": "2035, slower path",
+            "how": "RTE forecast, December 2025",
+            "source": "fr_rte_2035"
+          },
+          {
+            "value": 32,
+            "label": "2035, faster path",
+            "how": "RTE forecast, December 2025",
+            "source": "fr_rte_2035"
+          },
+          {
+            "value": 36.7,
+            "label": "2035, if the trend goes on",
+            "how": "ADEME forecast",
+            "source": "fr_ademe_2035"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "sweden",
+      "q": "How much of Sweden’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "sweden swedish sverige stockholm skellefteå skelleftea luleå lulea timrå timra torsboda sundsvall gävle gavle sandviken staffanstorp svenska kraftnät svk vattenfall energimyndigheten google edgeconnex microsoft meta facebook nordic norway finland datorhall europe",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What share of Sweden’s electricity did data centres use in 2024?",
+        "options": [
+          "0.2%",
+          "2.1%",
+          "12%",
+          "21%"
+        ],
+        "right": 1
+      },
+      "result": "About 2.1% in 2024",
+      "reveal": "About 3 TWh a year, by the grid operator’s figure. Far more has been asked for, and in December 2026 the grid operator paused its answers to big new users.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Sweden’s 2.1% is above the world average. In the Netherlands it was 4.6% and in Ireland 21.3%.",
+      "you": false,
+      "share": "Data centres used about 2.1% of Sweden’s electricity in 2024. In December 2026 the grid operator stopped answering big new requests until 30 June 2027.",
+      "points": {
+        "title": "Data centres’ share of electricity consumption, 2024 (Eurostat figures, published by CBS)",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 1.1,
+            "label": "France",
+            "how": "2024",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 1.6,
+            "label": "Norway",
+            "how": "2024",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 2.1,
+            "label": "Sweden",
+            "how": "2024",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 3.1,
+            "label": "Finland",
+            "how": "2024",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 4.2,
+            "label": "Germany",
+            "how": "2024",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 4.6,
+            "label": "Netherlands",
+            "how": "2024",
+            "source": "se_cbs_21"
           }
         ]
       }

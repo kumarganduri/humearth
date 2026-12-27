@@ -4,6 +4,11 @@
   "corrections": [
     {
       "date": "2026-12-27",
+      "slug": "spain",
+      "text": "The answer said nobody publishes an official count, and led with a consultancy’s estimate of 2.4%. The EU’s statistics office has published a figure since July 2026: 0.3%. The answer now shows both, and says the gap isn’t explained."
+    },
+    {
+      "date": "2026-12-27",
       "slug": "new-gas-plants",
       "text": "The answer said three gas plants were being built for Meta’s data centre in Louisiana. Regulators approved seven more on 16 December 2026, so it is now ten. Hum was 11 days late."
     },
@@ -304,6 +309,750 @@
     }
   ],
   "sources": {
+    "se_siwi": {
+      "publisher": "Stockholm International Water Institute and Stockholm Environment Institute, opinion article, 2026",
+      "quote": "Second, better access to information about water use is needed.",
+      "url": "https://siwi.org/news/swedens-ai-strategy-overlooks-a-critical-resource-water",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "se_ms_air": {
+      "publisher": "Microsoft, fact sheet on its data centres in Sweden, October 2025",
+      "quote": "Our existing Sweden facilities are cooled using outside air only.",
+      "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Sweden.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "se_mix": {
+      "publisher": "Energiföretagen Sverige (association of Swedish energy companies), The energy year 2025, table of electricity generated in 2025 by price area and in total, TWh, in Swedish",
+      "quote": "Övrig värmekraft 0,7 2,2 6,1 2,6 11,6 Totalt elområde 26,9 55,7 74,4 9,9 166,9",
+      "url": "https://www.energiforetagen.se/499df6/globalassets/energiforetagen/statistik/energiaret/2025/energiaret_2025.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "se_tax": {
+      "publisher": "Skatteverket (Swedish Tax Agency), 2022, in Swedish",
+      "quote": "Från den 1 juli 2023 slopas skattenedsättningen för energiskatt på el som förbrukas i datorhallar.",
+      "url": "https://skatteverket.se/foretag/skatterochavdrag/punktskatter/nyheterinompunktskatter/2022/nyheterinompunktskatter/slopadskattenedsattningfordatorhallar.5.1997e70d1848dabbac93896.html",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "se_seb": {
+      "publisher": "SEB (Swedish bank), 1 December 2026, in Swedish",
+      "quote": "SEB uppskattar att svenska datacenters elanvändning kan öka från omkring 3 terawattimmar 2026 till 9,3 terawattimmar 2030.",
+      "url": "https://sebgroup.com/sv/press/nyheter/2026/okad-efterfragan-forandrar-elmarknaden",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "se_svk_price": {
+      "publisher": "EFN (Swedish business news channel), 14 December 2026, on Svenska kraftnät’s own simulations, in Swedish",
+      "quote": "räcker det nämligen med att en bråkdel av projekten i anslutningskön får grönt ljus för att elpriserna ska påverkas kraftigt, såvida inte elproduktionen byggs ut",
+      "url": "https://efn.se/gladjebesked-for-svenska-elkunder-datacenterplaner-bromsas",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "se_skelleftea_deal": {
+      "publisher": "SVT (Swedish public broadcaster), December 2026, in Swedish",
+      "quote": "Skellefteå kraft elnät meddelar att Svenska kraftnäts besked inte påverkar ingångna avtal, utan endast kommande eventuella utökningar.",
+      "url": "https://www.svt.se/nyheter/lokalt/vasterbotten/svenska-kraftnat-pausar-nya-datacenter-kritiker-i-skelleftea-jublar",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "se_skelleftea_price": {
+      "publisher": "SVT (Swedish public broadcaster), December 2026, quoting EdgeConneX’s head for Europe on the local power company, in Swedish",
+      "quote": "De tror inte att det blir någon större ökning av elpriserna",
+      "url": "https://www.svt.se/nyheter/lokalt/vasterbotten/svenska-kraftnat-pausar-nya-datacenter-kritiker-i-skelleftea-jublar",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "se_skelleftea_noise": {
+      "publisher": "SVT (Swedish public broadcaster), December 2026, quoting EdgeConneX’s head for Europe, in Swedish",
+      "quote": "Det vi bygger kommer att uppfylla tillståndskraven för buller",
+      "url": "https://www.svt.se/nyheter/lokalt/vasterbotten/grannar-oroliga-for-buller-fran-datacentret-i-skelleftea-orolig-och-radd",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "se_skelleftea": {
+      "publisher": "SVT (Swedish public broadcaster), December 2026, in Swedish",
+      "quote": "planerna har mött motstånd och en protestlista har startats med över 5 000 namnunderteckningar för att stoppa bygget",
+      "url": "https://www.svt.se/nyheter/lokalt/vasterbotten/grannar-oroliga-for-buller-fran-datacentret-i-skelleftea-orolig-och-radd",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "se_svt_two": {
+      "publisher": "SVT (Swedish public broadcaster), 14 November 2026, in Swedish",
+      "quote": "Google i Timrå och Edgeconnex i Skellefteå planeras båda för upp till 1 000 megawatt.",
+      "url": "https://www.svt.se/special/sa-mycket-el-kan-googles-planerade-datacenter-behova/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "se_svt_13": {
+      "publisher": "SVT (Swedish public broadcaster), 14 November 2026, in Swedish",
+      "quote": "Om alla 13 planerade datacenter drevs med full effekt dygnet runt under ett år skulle deras elanvändning motsvara nästan en fjärdedel av all el som produceras i Sverige i dag",
+      "url": "https://www.svt.se/special/sa-mycket-el-kan-googles-planerade-datacenter-behova/",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "se_pause_except": {
+      "publisher": "Svenska kraftnät (Sweden’s grid operator), press release, 3 December 2026, in Swedish",
+      "quote": "Dock med undantag för de som skapar förutsättningar för ny elproduktion som matchar förbrukningen inom rätt geografiskt område.",
+      "url": "https://via.tt.se/pressmeddelande/4672000/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "se_pause_study": {
+      "publisher": "Svenska kraftnät (Sweden’s grid operator), press release, 3 December 2026, in Swedish",
+      "quote": "analysera om och hur krav kan ställas som leder till investeringar i ny elproduktion i samband med anslutning av ny storskalig elanvändning",
+      "url": "https://via.tt.se/pressmeddelande/4672000/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "se_pause_why": {
+      "publisher": "Svenska kraftnät (Sweden’s grid operator), press release, 3 December 2026, in Swedish",
+      "quote": "Om elanvändningen växer snabbare än tillgången på ny elproduktion och nätkapacitet riskerar det att få negativa konsekvenser för både elförsörjningen och Sveriges konkurrenskraft",
+      "url": "https://via.tt.se/pressmeddelande/4672000/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "se_pause": {
+      "publisher": "Svenska kraftnät (Sweden’s grid operator), press release, 3 December 2026, in Swedish",
+      "quote": "lämnar Svenska kraftnät inga besked fram till den 30 juni 2027. Detta avser nya förhandsbesked, besked om anslutning samt väsentliga förändringar i redan erbjudna anslutningsavtal för effektuttag på 50 MW eller mer.",
+      "url": "https://via.tt.se/pressmeddelande/4672000/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "se_queue": {
+      "publisher": "Dagens PS (Swedish business news site), 14 December 2026, from Svenska kraftnät’s own statistics, in Swedish",
+      "quote": "Enligt Svenska kraftnäts statistik från den 1 december uppgår den ansökta effekten för ny elanvändning till totalt 28 250 megawatt. Av detta står datacenter för 8 200 megawatt",
+      "url": "https://www.dagensps.se/teknik/energi/svenska-kraftnat-bromsar-datacenter-far-vanta-pa-el/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "se_rise": {
+      "publisher": "RISE (Sweden’s state research institute), study for the Swedish Energy Agency, 2022, in Swedish",
+      "quote": "2,8–3,2 TWh per år 2022 och att den beräknade energianvändningen kommer att vara 4,0–4,4 TWh per år 2025",
+      "url": "https://www.energimyndigheten.se/492f27/contentassets/054d98cfdcd54cb5a802e24b53779452/energianvandning-i-datacenter-och-digitala-system.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "se_svk_136": {
+      "publisher": "Svenska kraftnät (Sweden’s grid operator), long-term market analysis, June 2026, in Swedish, table of demand in 2026 and in four scenarios for 2050, TWh",
+      "quote": "Totalt 136 192 263 330 333",
+      "url": "https://www.svk.se/49e8f3/siteassets/om-oss/rapporter/langsiktig-marknadsanalys/langsiktig-marknadsanalys-2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "se_svk_3": {
+      "publisher": "Svenska kraftnät (Sweden’s grid operator), long-term market analysis, June 2026, in Swedish",
+      "quote": "I scenarierna HP och HF uppskattas den till 41 TWh 2050, i MM till 27 TWh och i LF till 9 TWh, att jämföra med dagens nivå på 3 TWh.",
+      "url": "https://www.svk.se/49e8f3/siteassets/om-oss/rapporter/langsiktig-marknadsanalys/langsiktig-marknadsanalys-2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "se_cbs_21": {
+      "publisher": "Eurostat (the EU’s statistics office), figures for 2024 in a table by Statistics Netherlands (CBS), 18 November 2026: electricity consumption by data centres, % of total electricity consumption",
+      "quote": "Ireland 21.3 Netherlands 4.6 Germany 4.2 Finland 3.1 Sweden 2.1 Belgium 2.0 Norway 1.6 France 1.1",
+      "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fr_marseille_moratoire": {
+      "publisher": "Next (French technology news site), 2026, in French",
+      "quote": "À Marseille, des élus écologistes ont demandé un moratoire sur les nouveaux bâtiments",
+      "url": "https://next.ink/225475/face-aux-projets-de-centres-de-donnees-des-resistances-sorganisent/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fr_marseille_rte": {
+      "publisher": "L’ADN, 2026, quoting the sales director of RTE in Marseille, in French",
+      "quote": "Les data centers commençaient à entrer en concurrence avec d’autres projets locaux comme l’alimentation électrique des navires à quai dans le port",
+      "url": "https://www.ladn.eu/tech-a-suivre/data-centers-a-marseille-entre-hub-mondial-et-luttes-locales/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fr_law_date": {
+      "publisher": "French ministry for ecological transition, page on the law to simplify economic life, in French",
+      "quote": "La loi a été promulguée le 26 mai 2026 et publiée au Journal Officiel du 27 mai 2026.",
+      "url": "https://www.ecologie.gouv.fr/politiques-publiques/loi-simplification-vie-economique-sve-mesures-urbanisme-construction",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "fr_law_speed": {
+      "publisher": "French ministry for ecological transition, page on the law of 26 May 2026 to simplify economic life, in French",
+      "quote": "Cette qualification permet d’accélérer plusieurs procédures administratives, comme la mise en compatibilité des documents d’urbanisme ou les raccordements aux réseaux.",
+      "url": "https://www.ecologie.gouv.fr/politiques-publiques/loi-simplification-vie-economique-sve-mesures-urbanisme-construction",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "fr_law": {
+      "publisher": "French ministry for ecological transition, page on the law of 26 May 2026 to simplify economic life, in French",
+      "quote": "La loi élargit le champ des projets pouvant être qualifiés de projets d’intérêt national majeur (PINM), notamment certains projets d’infrastructures et de centres de données (data centers).",
+      "url": "https://www.ecologie.gouv.fr/politiques-publiques/loi-simplification-vie-economique-sve-mesures-urbanisme-construction",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "fr_arcep_total": {
+      "publisher": "Arcep (the French telecoms regulator), yearly survey of the operators it questions, May 2026, in French; includes the water used to make their electricity",
+      "quote": "il est estimé à près de 6,5 millions de m3, soit la consommation annuelle moyenne d’eau en France de plus de 100 000 personnes",
+      "url": "https://www.arcep.fr/fileadmin/user_upload/observatoire/enquete-pns/edition-2026/enquete-annuelle-pour-un-numerique-soutenable_edition2026_mai2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fr_arcep_down": {
+      "publisher": "Arcep (the French telecoms regulator), yearly survey of the operators it questions, May 2026, in French",
+      "quote": "le volume d’eau prélevé par les centres de données diminue en 2024 (- 15 %)",
+      "url": "https://www.arcep.fr/fileadmin/user_upload/observatoire/enquete-pns/edition-2026/enquete-annuelle-pour-un-numerique-soutenable_edition2026_mai2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fr_arcep_water": {
+      "publisher": "Arcep (the French telecoms regulator), yearly survey for 2024 of 23 operators that run about 160 data centres, infographics, May 2026, in French",
+      "quote": "Au total, 575 000 m3 d’eau, en quasi-totalité potable, ont été prélevés par les centres de données.",
+      "url": "https://www.arcep.fr/uploads/tx_gspublication/pour-un-numerique-soutenable_edition2026_infographies.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fr_rte_196": {
+      "publisher": "RTE (France’s grid operator), full electricity report for 2025, March 2026, in French; g CO₂e per kWh generated",
+      "quote": "avec 19,6 g CO2éq par kWh produit sur l’année 2025, très loin devant la plupart des autres pays ; la moyenne dans l’Union européenne (plus la Suisse, la Norvège et le Royaume-Uni) est de 175 g CO2éq par kWh",
+      "url": "https://assets.rte-france.com/analyse-et-donnees/2026-03/BE2025%20-%20Rapport%20Complet.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fr_rte_co2": {
+      "publisher": "RTE (France’s grid operator), electricity report for 2025, main results, February 2026, in French",
+      "quote": "Près de 95 % de l’électricité produite en France en 2025 a été d’origine décarbonée.",
+      "url": "https://assets.rte-france.com/prod/public/2026-02/Bilan-electrique-2025-principaux-resultats.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fr_rte_451": {
+      "publisher": "RTE (France’s grid operator), full electricity report for 2025, March 2026, in French; consumption in mainland France",
+      "quote": "atteignant 451 TWh (+0,4 % par rapport à 2024)",
+      "url": "https://assets.rte-france.com/analyse-et-donnees/2026-03/BE2025%20-%20Rapport%20Complet.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fr_rte_why": {
+      "publisher": "RTE (France’s grid operator), full electricity report for 2025, March 2026, in French",
+      "quote": "grâce à la qualité du réseau, à l’abondance de production d’électricité décarbonée et à l’existence de zones industrielles bien connectées aux grands réseaux de télécommunication",
+      "url": "https://assets.rte-france.com/analyse-et-donnees/2026-03/BE2025%20-%20Rapport%20Complet.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "fr_rte_consensus": {
+      "publisher": "Mediaterranee, December 2026, quoting RTE’s progress report of 2 December 2026, in French",
+      "quote": "il n'existe pas de consensus à l'heure actuelle sur le niveau futur des consommations électriques liées aux centres de données",
+      "url": "https://www.mediaterranee.com/1852026-combien-delectricite-les-centres-de-donnees-consommeront-ils-en-2035.html",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fr_rte_dec26": {
+      "publisher": "Mediaterranee, December 2026, quoting RTE’s progress report of 2 December 2026, in French",
+      "quote": "À l'horizon 2035, les projections de consommation de ces sites en France s'échelonnent entre 15 et 40 térawattheures selon les variantes étudiées.",
+      "url": "https://www.mediaterranee.com/1852026-combien-delectricite-les-centres-de-donnees-consommeront-ils-en-2035.html",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fr_rte_20": {
+      "publisher": "RTE (France’s grid operator), Bilan prévisionnel 2025-2035, main results, December 2025, in French",
+      "quote": "les datacenters déjà raccordés n’utilisant par exemple à date que 20% de leur puissance contractuelle de raccordement",
+      "url": "https://assets.rte-france.com/prod/public/2025-12/2025-12-16-bilan-previsionnel-principaux-resultats-2025.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fr_rte_14": {
+      "publisher": "RTE (France’s grid operator), Bilan prévisionnel 2025-2035, main results, December 2025, in French (grid access under contract on 1 November 2025)",
+      "quote": "environ 14 GW pour des centres de données, y compris ceux s’inscrivant dans une procédure fast track",
+      "url": "https://assets.rte-france.com/prod/public/2025-12/2025-12-16-bilan-previsionnel-principaux-resultats-2025.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fr_rte_2035": {
+      "publisher": "RTE (France’s grid operator), Bilan prévisionnel 2025-2035, chapter on consumption, December 2025, in French",
+      "quote": "Le niveau de demande des centres de données sur sites dédiés atteint finalement près de 32 TWh en 2035 dans la trajectoire de décarbonation rapide contre 21 TWh dans la trajectoire de décarbonation lente.",
+      "url": "https://assets.rte-france.com/prod/public/2025-12/2025-12-23-bilan-previsionnel-2025-consommation.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fr_rte_scope": {
+      "publisher": "RTE (France’s grid operator), Bilan prévisionnel 2025-2035, chapter on consumption, December 2025, in French",
+      "quote": "de l’ordre de 4 à 5 TWh pour l’ensemble des centres de données sur sites dédiés (et entre 5 et 10 TWh en incluant les centres de données internes)",
+      "url": "https://assets.rte-france.com/prod/public/2025-12/2025-12-23-bilan-previsionnel-2025-consommation.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fr_ademe_2035": {
+      "publisher": "Connaissance des Énergies, January 2026, reporting ADEME’s study (its scenario where today’s trend goes on), in French",
+      "quote": "un peu plus de 105 TWh (dont environ 36,7 TWh pour des data centers situés en France)",
+      "url": "https://www.connaissancedesenergies.org/data-centers-en-france-quelle-consommation-delectricite-venir",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fr_ademe_816": {
+      "publisher": "CB News, January 2026, reporting a study by ADEME (the French agency for ecological transition), in French",
+      "quote": "Pour l'année 2024, elle a recensé 352 centres de données actifs en France, pour un total de 8,16 TWh d'électricité consommés en rythme annuel.",
+      "url": "https://www.cbnews.fr/node/97800",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "fr_sdes_idf": {
+      "publisher": "SDES (statistics office of the French ecology and energy ministry), 2 July 2026, in French",
+      "quote": "L’Île-de-France concentre à elle seule 63 % de la consommation nationale.",
+      "url": "https://www.statistiques.developpement-durable.gouv.fr/la-consommation-delectricite-des-data-centers-en-2024",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fr_sdes_471": {
+      "publisher": "SDES (statistics office of the French ecology and energy ministry), 2 July 2026, in French",
+      "quote": "En 2024, 471 centres de données (data centers) consommant plus de 1 GWh par an ont été identifiés en France métropolitaine. Ils consomment au total près de 4,3 TWh d’électricité, une consommation en hausse de 7 % entre 2023 et 2024.",
+      "url": "https://www.statistiques.developpement-durable.gouv.fr/la-consommation-delectricite-des-data-centers-en-2024",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "fr_sdes_share": {
+      "publisher": "SDES (statistics office of the French ecology and energy ministry), 2 July 2026, in French",
+      "quote": "la consommation totale d’électricité des centres de données de France métropolitaine est estimée entre 4,3 et 6 TWh, soit 1 à 1,5 % de l’électricité consommée en France",
+      "url": "https://www.statistiques.developpement-durable.gouv.fr/la-consommation-delectricite-des-data-centers-en-2024",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "nl_w_better": {
+      "publisher": "Dutch government, answers to parliament, 16 November 2026, in Dutch",
+      "quote": "Ten aanzien van water is er verbetering mogelijk. RVO en CBS zijn in gesprek over hoe de gegevens over watergebruik verbeterd kunnen worden.",
+      "url": "https://zoek.officielebekendmakingen.nl/ah-1280095.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_w_person": {
+      "publisher": "Vewin (association of Dutch water companies), Waterspiegel magazine, June 2026, in Dutch",
+      "quote": "een lager drinkwatergebruik van maximaal 100 liter per persoon per dag in 2035 (nu 117 liter)",
+      "url": "https://www.vewin.nl/wp-content/uploads/2026/06/Waterspiegel-2-2026.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nl_w_equinix": {
+      "publisher": "DutchNews.nl, 18 August 2026, on Equinix’s planning application for Amsterdam-Zuidoost",
+      "quote": "Equinix said in its planning application that it would need 274 million litres of water a year for the first stage of the project, rising to 1.1 billion litres when the data centre is complete.",
+      "url": "https://www.dutchnews.nl/2026/08/campaigners-call-for-amsterdam-to-pull-plug-on-giant-data-centre/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "nl_w_vitens": {
+      "publisher": "Rijkswaterstaat (the government’s water and roads agency), July 2026, in Dutch",
+      "quote": "Vitens heeft dan ook besloten dat nieuwe datacenters in zijn voorzieningsgebied geen aansluiting meer krijgen.",
+      "url": "https://www.rijkswaterstaat.nl/nieuws/archief/2026/07/quickscan-uit-2021-actueler-dan-ooit-impact-van-datacenters-in-nederland",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_w_duty": {
+      "publisher": "Dutch minister for water, answers to parliament, 2 October 2026, in Dutch",
+      "quote": "De leveringsplicht geldt niet voor water met drinkwaterkwaliteit dat gebruikt wordt als grondstof of proceswater.",
+      "url": "https://www.tweedekamer.nl/downloads/document?id=2026D48325",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "nl_w_minister": {
+      "publisher": "Dutch minister for water, answers to parliament, 26 September 2022, in Dutch",
+      "quote": "Het is niet wenselijk dat datacenters drinkwater, geleverd door een drinkwaterbedrijf, gebruiken om te koelen.",
+      "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20222023-56.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_w_first": {
+      "publisher": "Dutch government, answers to parliament, 2021, in Dutch",
+      "quote": "Koelwater wordt dus als eerste afgekoppeld.",
+      "url": "https://zoek.officielebekendmakingen.nl/dossier/ah-tk-20202021-2453.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "nl_w_peak": {
+      "publisher": "Dutch government, answers to parliament, 2021, with information from the water company PWN, in Dutch",
+      "quote": "Bij één datacenter zien zij een piek in de zomermaanden die twee keer zo groot is als het gemiddeld maandverbruik.",
+      "url": "https://zoek.officielebekendmakingen.nl/dossier/ah-tk-20202021-2453.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_w_google": {
+      "publisher": "Google, Dutch blog post on its Eemshaven data centre, April 2021, in Dutch",
+      "quote": "Google gaat industrieel water uit oppervlaktewater gebruiken voor de koeling van de servers in haar datacenter in Eemshaven.",
+      "url": "https://blog.google/intl/nl-nl/google-nieuws/initiatieven/2021_04_duurzame-watervoorziening-voor-googles/",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "nl_w_ms5": {
+      "publisher": "Microsoft, fact sheet on its data centres in the Netherlands, October 2025",
+      "quote": "These datacenters use water for cooling less than 5% of the year.",
+      "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Netherlands.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "nl_w_pwn": {
+      "publisher": "Dutch government, answers to parliament, 12 April 2021, with figures from the water company PWN, in Dutch",
+      "quote": "de levering van drinkwater voor koeling (aan onder andere datacenters) relatief klein is: 0,6% van de totale levering in het gehele voorzieningsgebied (650,000 m3/jaar in 2020)",
+      "url": "https://zoek.officielebekendmakingen.nl/dossier/ah-tk-20202021-2300.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_w_province": {
+      "publisher": "NOS (Dutch public broadcaster), March 2021, in Dutch",
+      "quote": "Maar de provincie vond naar eigen zeggen de steekproef van dat onderzoek te klein en de conclusies van het rapport onvoldoende onderbouwd.",
+      "url": "https://nos.nl/artikel/2373234-datacenters-in-noord-holland-kunnen-leiden-tot-drinkwatertekort",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_w_2021": {
+      "publisher": "NOS (Dutch public broadcaster), March 2021, on a report in De Telegraaf, in Dutch",
+      "quote": "Twee bestaande datacenters in de gemeente Hollands Kroon zouden naar schatting van ambtenaren 525 kuub drinkwater per uur verbruiken. Per jaar zou het gaan om 4,6 miljoen kuub.",
+      "url": "https://nos.nl/artikel/2373234-datacenters-in-noord-holland-kunnen-leiden-tot-drinkwatertekort",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_w_cbs": {
+      "publisher": "Statistics Netherlands (CBS), a first study of data centres’ drinking water, in Dutch",
+      "quote": "Het drinkwatergebruik van datacenters fluctueert gedurende de periode 2018 tot en met 2022 rond de 0,9 miljoen kubieke meter per jaar.",
+      "url": "https://www.cbs.nl/nl-nl/over-ons/onderzoek-en-innovatie/project/onderzoek-naar-het-drinkwatergebruik-van-datacenters",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "nl_w_note": {
+      "publisher": "Dutch Ministry of Economic Affairs, note to the state secretary, 12 October 2026, in Dutch",
+      "quote": "Ondanks dat het drinkwatergebruik voor koeling door datacenters in Nederland beperkt is (1 miljoen kuub, circa 0,088% van het totale gebruik)",
+      "url": "https://www.tweedekamer.nl/downloads/document?id=2026D52311",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "nl_rvo_iron": {
+      "publisher": "Netherlands Enterprise Agency (RVO), Excel file of what data centres reported for 2025 under EU rules, published 2026",
+      "quote": "Data row: NL-IR-AMS-1, Iron Mountain (Nederland) Data Centre BV, municipality GM0392 (Haarlem), 2025: energy 113,652,000 kWh; total water input 124,000 m³; potable water input 124,000 m³.",
+      "url": "https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eed-auditplicht/rapportageplicht-datacentra",
+      "retrieved": "2026-12-27",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "nl_rvo_google": {
+      "publisher": "Netherlands Enterprise Agency (RVO), Excel file of what data centres reported for 2025 under EU rules, published 2026",
+      "quote": "Data row: NL-DC1A, Green Box Computing BV (contact address at google.com), municipality GM1966 (Het Hogeland), 2025: total water input 2,001,013 m³; potable water input 0 m³; energy not public.",
+      "url": "https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eed-auditplicht/rapportageplicht-datacentra",
+      "retrieved": "2026-12-27",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "nl_rvo_ms2": {
+      "publisher": "Netherlands Enterprise Agency (RVO), Excel file of what data centres reported for 2025 under EU rules, published 2026",
+      "quote": "Data row: NL-AMSESG2, Microsoft Datacenter Nederland B.V., municipality GM1911 (Hollands Kroon), 2025: energy 177,890,508 kWh; total water input 6,072 m³; potable water input 6,072 m³.",
+      "url": "https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eed-auditplicht/rapportageplicht-datacentra",
+      "retrieved": "2026-12-27",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "nl_rvo_ms1": {
+      "publisher": "Netherlands Enterprise Agency (RVO), Excel file of what data centres reported for 2025 under EU rules, published 2026",
+      "quote": "Data row: NL-AMSESG1, Microsoft Datacenter Nederland B.V., municipality GM1911 (Hollands Kroon), 2025: energy 1,167,354,853 kWh; total water input 31,071 m³; potable water input 31,071 m³.",
+      "url": "https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eed-auditplicht/rapportageplicht-datacentra",
+      "retrieved": "2026-12-27",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "nl_cbs_fossil": {
+      "publisher": "Statistics Netherlands (CBS), March 2026, on electricity generated in 2025, in Dutch",
+      "quote": "48 procent van de elektriciteitsproductie kwam uit fossiele bronnen.",
+      "url": "https://www.cbs.nl/nl-nl/nieuws/2026/11/elektriciteitsproductie-en-uitvoer-op-recordniveau",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nl_cbs_mix": {
+      "publisher": "Statistics Netherlands (CBS), March 2026, on electricity generated in 2025, in Dutch",
+      "quote": "In totaal zijn hernieuwbare bronnen goed voor 49 procent van de totale elektriciteitsproductie in 2025.",
+      "url": "https://www.cbs.nl/nl-nl/nieuws/2026/11/elektriciteitsproductie-en-uitvoer-op-recordniveau",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nl_seven": {
+      "publisher": "NOS (Dutch public broadcaster), 2026, in Dutch",
+      "quote": "Er worden in ons land nog minstens zeven megagrote datacentra gebouwd. Dat zegt branchevereniging Dutch Datacentra Association (DDA) tegen Nieuwsuur",
+      "url": "https://nos.nl/l/2608192",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_rule_date": {
+      "publisher": "Dutch government, answers to parliament, 2 April 2026, in Dutch",
+      "quote": "Op 1 januari 2024 is ook het Besluit van 20 december houdende wijziging van het Besluit kwaliteit leefomgeving in verband met een instructieregel voor hyperscale datacentra in werking getreden",
+      "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20252026-1519.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "nl_rule_two": {
+      "publisher": "NOS (Dutch public broadcaster), 2022, on the government’s decision, in Dutch",
+      "quote": "De gemeentes waar nog wel gebouwd mag worden, zijn Hollands Kroon in Noord-Holland en Het Hogeland in Groningen.",
+      "url": "https://nos.nl/l/2432219",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_rule_plan": {
+      "publisher": "Dutch government, answers to parliament, 31 August 2026, in Dutch",
+      "quote": "Er wordt momenteel gewerkt aan een nationale geïntegreerde aanpak voor datacenters, als onderdeel waarvan onder meer mogelijkheden voor een aanscherping van deze criteria worden verkend.",
+      "url": "https://www.tweedekamer.nl/downloads/document?id=2026D40025",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_rule_autumn": {
+      "publisher": "Dutch government, answers to parliament, 31 August 2026, in Dutch",
+      "quote": "Ik verwacht uw Kamer in het najaar te informeren over deze geïntegreerde aanpak.",
+      "url": "https://www.tweedekamer.nl/downloads/document?id=2026D40025",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_grid_many": {
+      "publisher": "Dutch government, answers to parliament, 2 April 2026, in Dutch",
+      "quote": "Netcongestie speelt helaas op veel plaatsen in Nederland.",
+      "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20252026-1519.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_rule_gap": {
+      "publisher": "Dutch government, answers to parliament, 2 April 2026, on a new data centre in Amsterdam, in Dutch",
+      "quote": "De omvang van dit datacentrum bedraagt immers minder dan 10 hectare bebouwd vloeroppervlak, terwijl de regels van het Rijk van toepassing zijn op datacentra met een bebouwd vloeroppervlak van meer dan 10 hectare en een aansluitvermogen van 70 megawatt of meer.",
+      "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20252026-1519.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "nl_scarce": {
+      "publisher": "Dutch government, answers to parliament, 31 August 2026, in Dutch",
+      "quote": "hernieuwbare energie, fysieke ruimte en de transportcapaciteit op het elektriciteitsnet zijn schaars",
+      "url": "https://www.tweedekamer.nl/downloads/document?id=2026D40025",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_flap": {
+      "publisher": "Binnenlands Bestuur (Dutch magazine on local government), 2026, quoting Equinix’s director for the Benelux, in Dutch",
+      "quote": "In Europa is dat de FLAP: Frankfurt, Londen, Amsterdam en Parijs.",
+      "url": "https://www.binnenlandsbestuur.nl/ruimte-en-milieu/de-strijd-om-ruimte-stroom-en-servers",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_rule_size": {
+      "publisher": "Dutch government, answers to parliament, 31 August 2026, in Dutch",
+      "quote": "bebouwd oppervlak van meer dan 10 hectare) en vermogen (elektrisch aansluitvermogen van 70 MW of meer)",
+      "url": "https://www.tweedekamer.nl/downloads/document?id=2026D40025",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "nl_tennet_2030": {
+      "publisher": "DutchNews.nl, 30 September 2026",
+      "quote": "Grid operator TenneT expects data centres to account for 10% to 15% of Dutch electricity use by 2030.",
+      "url": "https://www.dutchnews.nl/2026/09/most-major-dutch-data-centres-keep-energy-usage-secret-report/",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "nl_court": {
+      "publisher": "NOS (Dutch public broadcaster), 29 April 2026, on a ruling by the court in Arnhem, in Dutch",
+      "quote": "Netbeheerder Tennet hoeft een datacenter niet direct aan te sluiten op het stroomnet. Hoewel Tennet toezeggingen deed, was er nog geen contract getekend.",
+      "url": "https://nos.nl/l/2612438",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_grid_cost": {
+      "publisher": "Nieuwsuur, news programme of the Dutch public broadcasters (NOS), 15 October 2026, in Dutch",
+      "quote": "De netbeheerders ramen de kosten van die uitbreiding nu op ruim 200 miljard tot 2040. Om dat de betalen, loopt de energierekening van huishoudens de komende jaren flink op.",
+      "url": "https://nos.nl/l/2635097",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "nl_queue_dda": {
+      "publisher": "Nieuwsuur, news programme of the Dutch public broadcasters (NOS), 15 October 2026, quoting Stijn Grove of the trade body Dutch Data Center Association, in Dutch",
+      "quote": "Wie nu een aansluiting aanvraagt, wacht zo'n tien jaar. Dan vraag je vroeg en ruim aan, anders sta je achteraan.",
+      "url": "https://nos.nl/l/2635097",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_queue_ask": {
+      "publisher": "Nieuwsuur, news programme of the Dutch public broadcasters (NOS), 15 October 2026, in Dutch",
+      "quote": "Netbeheer Nederland vraagt het kabinet daarom met klem harde keuzes te maken over waar en voor hoeveel datacenters er nog plaats is.",
+      "url": "https://nos.nl/l/2635097",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_queue_15": {
+      "publisher": "Nieuwsuur, news programme of the Dutch public broadcasters (NOS), 15 October 2026, figures from the grid operators, in Dutch",
+      "quote": "Bijna een derde van het aangevraagd vermogen op de wachtlijst voor stroomaansluitingen komt van datacenters. Dat laten netbeheerders aan Nieuwsuur weten. Dat komt neer op 15 Gigawatt",
+      "url": "https://nos.nl/l/2635097",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_nos_google": {
+      "publisher": "NOS (Dutch public broadcaster), 14 July 2026, quoting a Google spokesperson, in Dutch",
+      "quote": "We beschouwen het stroomverbruik van individuele datacenters als concurrentiegevoelige informatie die we liever voor ons houden.",
+      "url": "https://nos.nl/l/2622984",
+      "retrieved": "2026-12-27",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "nl_nos_ms": {
+      "publisher": "NOS (Dutch public broadcaster), 14 July 2026, from the figures companies report to the Netherlands Enterprise Agency (RVO), in Dutch",
+      "quote": "Het verbruikte vorig jaar 1,17 terawattuur (TWh) aan stroom. In totaal verbruikte Nederland vorig jaar in totaal ruim 112 TWh elektriciteit",
+      "url": "https://nos.nl/l/2622984",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_gov_secret": {
+      "publisher": "Dutch government, answers to parliament, 16 November 2026, in Dutch",
+      "quote": "ongeveer twee derde van de datacenters een deel van de gegevens als bedrijfsvertrouwelijk heeft aangemerkt",
+      "url": "https://zoek.officielebekendmakingen.nl/ah-1280093.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_gov_method": {
+      "publisher": "Dutch government, answers to parliament, 16 November 2026, in Dutch",
+      "quote": "Het CBS telt alleen de elektriciteit die via het openbare net is geleverd aan aansluitingen met een datacenter als hoofdactiviteit",
+      "url": "https://zoek.officielebekendmakingen.nl/ah-1280093.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nl_cbs_eu": {
+      "publisher": "Statistics Netherlands (CBS), news release, 18 November 2026, comparing 2024 figures from Eurostat",
+      "quote": "data centres in the Netherlands consumed the second-highest share in the European Union with 4.6 percent, behind Ireland. In Ireland, over 21 percent of all electricity was consumed by data centres.",
+      "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nl_cbs_own": {
+      "publisher": "Statistics Netherlands (CBS), news release, 18 November 2026",
+      "quote": "This is estimated at 142 GWh for 2025. This group has not been included in the figures in this news release.",
+      "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "nl_cbs_50": {
+      "publisher": "Statistics Netherlands (CBS), news release, 18 November 2026",
+      "quote": "Collectively, this group of around 50 data centres accounts for around 90 percent of the total electricity supplied to data centres.",
+      "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nl_cbs_200": {
+      "publisher": "Statistics Netherlands (CBS), news release, 18 November 2026",
+      "quote": "There are approximately 200 data centres in the Netherlands",
+      "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nl_cbs_series": {
+      "publisher": "Statistics Netherlands (CBS), news release, 18 November 2026, table: electricity supplied to data centres, % of total electricity consumption",
+      "quote": "2017 1.5 2018 2.1 2019 2.4 2020 2.8 2021 3.3 2022 4.0 2023 4.2 2024 4.6 2025* 5.0",
+      "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nl_cbs_2025": {
+      "publisher": "Statistics Netherlands (CBS), news release, 18 November 2026 (provisional figures for 2025)",
+      "quote": "A total of 5,664 gigawatt-hours (GWh) of electricity was consumed by data centres in the Netherlands in 2025. This represents 5.0 percent of the Netherlands’ total electricity consumption, an increase from 4.6 percent in 2024.",
+      "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "es_aelec": {
+      "publisher": "aelēc (association of Spanish electricity companies) and Monitor Deloitte, January 2025, in Spanish; chart of electricity demand from data centres in TWh for 2024, 2025, 2026 and 2030",
+      "quote": "2024 2025 2026 2030 1,7 – 3,5 2,2 – 4,6 2,9 – 5,9 9,0 – 16,4",
+      "url": "https://aelec.es/wp-content/uploads/2026/05/centros-datos-espana-informe.pdf",
+      "retrieved": "2026-12-27",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "es_eurostat": {
+      "publisher": "Eurostat (the EU’s statistics office), figures for 2024 in a table by Statistics Netherlands (CBS), 18 November 2026; share of each country’s electricity use",
+      "quote": "Austria 0.3 Spain 0.3 Poland 0.3",
+      "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+      "retrieved": "2026-12-27",
+      "kind": "measured",
+      "checked": "page"
+    },
     "mem_dec": {
       "publisher": "Data Centre Litigation Observatory, case tracker (NAACP v. xAI), update of 4 December 2026",
       "quote": "while the preliminary injunction motion remains pending",
@@ -7682,6 +8431,91 @@
     }
   },
   "calcs": {
+    "se_queue_share": {
+      "text": "8,200 MW ÷ 28,250 MW = about 29% of the power asked for",
+      "expr": "8200/28250*100",
+      "result": 29.0
+    },
+    "se_clean": {
+      "text": "Everything except “other thermal power” (166.9 − 11.6 TWh; the table writes 166,9 and 11,6) = about 93% of the electricity generated in Sweden in 2025: water, nuclear, wind and sun",
+      "expr": "((166+9*100/1000)-(11+6*100/1000))/(166+9*100/1000)*100",
+      "result": 93.05
+    },
+    "se_commas": {
+      "text": "Swedish texts write decimals with a comma: 2,8–3,2 TWh is 2.8 to 3.2 TWh, 4,0–4,4 TWh is 4.0 to 4.4 TWh and 9,3 TWh is 9.3 TWh. 9.3 ÷ 3 = about 3 times as much in 2030 as in 2026",
+      "expr": "(9+3*100/1000)/3",
+      "result": 3.1
+    },
+    "se_share": {
+      "text": "3 TWh ÷ 136 TWh = about 2.2% of Sweden’s electricity demand in 2026, by Svenska kraftnät’s figures",
+      "expr": "3/136*100",
+      "result": 2.21
+    },
+    "fr_world": {
+      "text": "4.3 to 6 TWh ÷ 415 TWh = about 1% to 1.4% of the world’s data-centre electricity (2024)",
+      "expr": "6/415*100",
+      "result": 1.45
+    },
+    "fr_commas": {
+      "text": "French texts write decimals with a comma: 4,3 TWh is 4.3 TWh, 1,5% is 1.5%, 8,16 TWh is 8.16 TWh, 36,7 TWh is 36.7 TWh, 19,6 g is 19.6 g and 6,5 million is 6.5 million. ADEME’s 8.16 TWh for 2024 ÷ 451 TWh, a year’s electricity in mainland France (2025, almost the same as 2024) = about 1.8%",
+      "expr": "(8+16/100)/451*100",
+      "result": 1.81
+    },
+    "nl_w_equinix_x": {
+      "text": "274 million litres ÷ 37.143 million litres = about 7 times what Microsoft’s two sites reported for 2025",
+      "expr": "274*1e6/((31071+6072)*1000)",
+      "result": 7.38
+    },
+    "nl_w_iron": {
+      "text": "Iron Mountain ÷ Microsoft’s largest site: water 124,000 ÷ 31,071 m³ = about 4 times as much, with about a tenth of the electricity (113,652,000 ÷ 1,167,354,853 kWh)",
+      "expr": "124000/31071",
+      "result": 3.99
+    },
+    "nl_w_people": {
+      "text": "Microsoft’s two sites: 31,071 + 6,072 m³ = 37,143 m³, about 37 million litres (1 m³ is 1,000 litres). Divided by 117 litres a person a day and 365 days = about what 870 people use at home",
+      "expr": "(31071+6072)*1000/117/365",
+      "result": 870
+    },
+    "nl_w_commas": {
+      "text": "Dutch texts write decimals with a comma. 0,088% is 0.088%, about 0.09%, a little under one part in a thousand. 0,9 million m³ is 0.9 million, 0,6% is 0.6% and 4,6 million m³ is 4.6 million",
+      "expr": "88/1000",
+      "result": 0.088
+    },
+    "nl_world": {
+      "text": "5,664 GWh is 5.664 TWh, or about 5.7 TWh. 5.664 TWh ÷ 485 TWh = about 1.2% of the world’s data-centre electricity (2025)",
+      "expr": "5664/1000/485*100",
+      "result": 1.17
+    },
+    "nl_x_world": {
+      "text": "4.6% ÷ 1.5% = about 3 times the world average (2024)",
+      "expr": "4.6/1.5",
+      "result": 3.07
+    },
+    "nl_ms_share": {
+      "text": "NOS writes 1,17 TWh with a Dutch decimal comma. 1.17 TWh ÷ 112 TWh = about 1% of the electricity the Netherlands used in 2025",
+      "expr": "(1+17/100)/112*100",
+      "result": 1.04
+    },
+    "es_gap": {
+      "text": "2.4% ÷ 0.3% = about 8 times",
+      "expr": "6/(248811/1000)*100/0.3",
+      "result": 8.04
+    },
+    "es_aelec_low": {
+      "text": "1.7 TWh ÷ 249 TWh = about 0.7% at least",
+      "expr": "(1+7/10)/(248811/1000)*100",
+      "result": 0.683
+    },
+    "es_aelec_share": {
+      "text": "The chart writes 1,7 and 3,5 with decimal commas: 1.7 to 3.5 TWh. 3.5 ÷ 249 TWh = about 1.4% at most",
+      "expr": "(3+5/10)/(248811/1000)*100",
+      "result": 1.41
+    },
+    "es_eu_twh": {
+      "text": "0.3% of 248,811 GWh (about 249 TWh) = about 0.75 TWh in 2024. The 0.3 is rounded, so this is rough",
+      "expr": "0.3/100*248811/1000",
+      "result": 0.746
+    },
     "ca2_57": {
       "text": "57,000 GWh = 57 TWh",
       "expr": "57000/1000",
@@ -8805,11 +9639,6 @@
       "text": "6 TWh ÷ 248,811 GWh (about 249 TWh) = about 2.4% of Spain’s electricity demand in 2024",
       "expr": "6/(248811/1000)*100",
       "result": 2.41
-    },
-    "es_world_share": {
-      "text": "6 TWh ÷ 415 TWh = about 1.4% of the world’s data-centre electricity (2024)",
-      "expr": "6/415*100",
-      "result": 1.45
     },
     "es_peak_share": {
       "text": "12 GW ÷ 40,070 MW (about 40 GW) = about 30% of the highest demand on mainland Spain’s grid in 2025",
@@ -12228,20 +13057,20 @@
       "cat": "Near you",
       "q": "How much of Spain’s electricity do data centres use?",
       "guess": {
-        "prompt": "What share of Spain’s electricity did data centres use in 2024, by one estimate?",
+        "prompt": "By the EU’s own figures, what share of Spain’s electricity did data centres use in 2024?",
         "options": [
-          "0.2%",
-          "2.4%",
+          "0.3%",
+          "3%",
           "12%",
           "24%"
         ],
-        "right": 1
+        "right": 0
       },
-      "result": "About 2.4% in 2024, by one estimate",
-      "plain": "About 2.4% in 2024, by one estimate. Nobody publishes an official count. Projects with grid permits add up to far more than is running today.",
-      "reveal": "More than 6 TWh, by the consultancy DNV. Nobody publishes an official count. Projects with grid permits add up to far more than is running today.",
-      "answer": "About 2.4% of Spain’s electricity demand in 2024, by one estimate. Nobody publishes an official count. The consultancy DNV estimated that Spain’s data centres used more than 6 TWh in 2024. Red Eléctrica, the grid operator, put the country’s total demand that year at 248,811 GWh, about 249 TWh. Dividing one by the other gives about 2.4% (Hum’s arithmetic). DNV expects about 12 TWh in 2030 and says it could reach 26 TWh in 2050. Those are forecasts. DNV says new sites, especially around Madrid and Barcelona, have driven the growth so far. The bigger story is what has been asked for. The government says data-centre projects have been given rights to connect more than 12 GW to the grid since 2021. That is capacity, not energy, and a permit is not a building. For scale, the highest demand on mainland Spain’s grid in 2025 was 40,070 MW, about 40 GW. So the permits add up to about 30% of that peak. Spain’s own AI strategy expects data centres to need only 3.5 to 4 GW of electricity demand in 2030. The permits are more than 3 times that. The IEA says the projects planned in Spain are seven times larger on average than the data centres running today. In August 2026 the government published a draft decree. Data centres above 1 MW would have to back 80% of their energy use with new renewable power, hour by hour, and meet the strictest European classes for energy and water efficiency. Data centres above 500 kW would have to send their energy and sustainability data to the ministry, to be published every year.",
-      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Spain’s 2.4% is above the world average. Spain’s 6 TWh is about 1.4% of the 415 TWh that all the world’s data centres used in 2024 (Hum’s arithmetic).",
+      "result": "Between 0.3% and 2.4% in 2024: the figures don’t agree",
+      "plain": "Somewhere between 0.3% and 2.4% in 2024. The EU’s statistics office has the lowest figure, a consultancy the highest. Projects with grid permits add up to far more than is running today.",
+      "reveal": "0.3%, in the figures of the EU’s statistics office. A consultancy’s estimate is about 8 times as high. Hum found no explanation for the gap.",
+      "answer": "Between 0.3% and 2.4% in 2024, because the published figures don’t agree. Eurostat, the EU’s statistics office, has the lowest: 0.3% of Spain’s electricity in 2024. That is about 0.75 TWh (Hum’s arithmetic). The association of Spanish electricity companies estimated 1.7 to 3.5 TWh, or about 0.7% to 1.4%. The consultancy DNV has the highest: more than 6 TWh. Red Eléctrica, the grid operator, put the country’s total demand that year at 248,811 GWh, about 249 TWh, so that is about 2.4%. The highest is about 8 times the lowest, and Hum found no explanation of the gap. DNV expects about 12 TWh in 2030 and says it could reach 26 TWh in 2050. Those are forecasts. DNV says new sites, especially around Madrid and Barcelona, have driven the growth so far. The bigger story is what has been asked for. The government says data-centre projects have been given rights to connect more than 12 GW to the grid since 2021. That is capacity, not energy, and a permit is not a building. For scale, the highest demand on mainland Spain’s grid in 2025 was 40,070 MW, about 40 GW. So the permits add up to about 30% of that peak. Spain’s own AI strategy expects data centres to need only 3.5 to 4 GW of electricity demand in 2030. The permits are more than 3 times that. The IEA says the projects planned in Spain are seven times larger on average than the data centres running today. In August 2026 the government published a draft decree. Data centres above 1 MW would have to back 80% of their energy use with new renewable power, hour by hour, and meet the strictest European classes for energy and water efficiency. Data centres above 500 kW would have to send their energy and sustainability data to the ministry, to be published every year.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). Depending on which figure is right, Spain is far below that or well above it.",
       "you": false,
       "why": "The government says Spain attracts data centres because of where it sits, its climate and its lead in renewable power. That is why requests have run far ahead of what is built.",
       "points": {
@@ -12269,7 +13098,7 @@
         ]
       },
       "dontknow": [
-        "Nobody publishes a metered total for Spain’s data centres. The 6 TWh is one consultancy’s estimate, and it says “more than”. The 2.4% is Hum’s arithmetic on top of it.",
+        "Which figure is right. Eurostat’s 0.3% and DNV’s 2.4% are for the same year. They may not count the same data centres, but Hum found no explanation.",
         "How much will be built. Permits and announcements are not data centres. The IEA says that if every announced project were built, data-centre capacity in countries like Spain would be around 10% of today’s peak demand, and that not all of them will be completed. Grid permits add up to more than that.",
         "Whether the new rules will pass as written. The decree was a draft in public consultation in August 2026. Hum found no final text when it checked.",
         "How much water Spain’s data centres use. Hum found no official figure, for the country or for regions such as Aragón.",
@@ -12280,8 +13109,10 @@
         "bigger": "world-share",
         "closer": "germany"
       },
-      "share": "Data centres used about 2.4% of Spain’s electricity in 2024, by one estimate. Projects with grid permits add up to more than 12 GW, far more than is running today.",
+      "share": "How much of Spain’s electricity do data centres use? Between 0.3% and 2.4% in 2024: the EU’s figure and a consultancy’s are about 8 times apart. Projects with grid permits add up to more than 12 GW.",
       "cites": [
+        "es_eurostat",
+        "es_aelec",
         "es_dnv_twh",
         "es_dnv_madrid",
         "es_ree_2024",
@@ -12298,8 +13129,11 @@
         "iea_15"
       ],
       "calcs": [
+        "es_eu_twh",
+        "es_aelec_low",
+        "es_aelec_share",
+        "es_gap",
         "es_share_2024",
-        "es_world_share",
         "es_peak_share",
         "es_permits_x"
       ],
@@ -14639,6 +15473,432 @@
         "company and critics disagree"
       ],
       "keys": "memphis tennessee xai x.ai elon musk musk grok colossus colossus 2 spacex spacexai southaven mississippi desoto shelby county boxtown whitehaven turbines turbine gas permit permits illegal lawsuit naacp selc mlgw tva data center supercomputer usa america"
+    },
+    {
+      "slug": "netherlands",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of the Netherlands’ electricity do data centres use?",
+      "guess": {
+        "prompt": "What share of the Netherlands’ electricity did data centres use in 2025?",
+        "options": [
+          "0.5%",
+          "5%",
+          "15%",
+          "30%"
+        ],
+        "right": 1
+      },
+      "result": "About 5% in 2025",
+      "plain": "About 5% of the Netherlands’ electricity in 2025, up from 1.5% in 2017. The power grid is full in many places, and data centres are almost a third of the power on the waiting list.",
+      "reveal": "5,664 GWh, by the statistics office’s provisional count. In 2017 it was 1.5%. In 2024 only Ireland had a higher share in the EU.",
+      "answer": "About 5% of the Netherlands’ electricity consumption in 2025: 5,664 GWh, or about 5.7 TWh. This is a provisional count by Statistics Netherlands (CBS), of electricity delivered to data centres over the public grid. In 2017 the share was 1.5%. There are about 200 data centres, but around 50 large ones take about 90% of the electricity. One Microsoft site near Middenmeer, in the province of North Holland, used 1.17 TWh in 2025. That is about 1% of all the electricity the country used. Google also has very large sites but does not publish what each one uses. It told the broadcaster NOS that this is information competitors could use. What people argue about most is the power grid. It is full in many places, so new users wait in a queue. In October 2026 the grid operators said data centres are almost a third of the power on the waiting list: 15 GW. They asked the government to choose where data centres can still go, and how many. The data centres’ trade body says the 15 GW says little about how many will be built. Because the wait is about ten years, it says, companies ask early and ask for a lot. In April 2026 a court ruled that TenneT, the national grid operator, did not have to connect one data centre straight away. TenneT had made promises, but no contract was signed. TenneT expects data centres to use 10% to 15% of Dutch electricity by 2030, DutchNews reports. There is a national rule for the very largest ones. Since 1 January 2024, a data centre that covers more than 10 hectares and also asks for 70 MW or more can only be built in parts of two municipalities: Hollands Kroon and Het Hogeland. A powerful one that covers less land is not caught by the rule, and that is the case for a new one in Amsterdam. In August 2026 the government said it was looking at making the rule stricter. The trade body says at least seven very large data centres are still coming. In 2025, 49% of what was generated in the Netherlands came from renewable sources and 48% from fossil fuels.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). The Dutch share that year, 4.6%, was about 3 times as high. The Netherlands’ 5.7 TWh is about 1.2% of the 485 TWh that all the world’s data centres used in 2025 (Hum’s arithmetic).",
+      "you": false,
+      "why": "Amsterdam is one of Europe’s big meeting points for internet traffic, with Frankfurt, London and Paris. But the government says that land, clean electricity and room on the power grid are all scarce.",
+      "points": {
+        "title": "Data centres’ share of electricity consumption in the Netherlands (CBS; 2025 is provisional)",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 1.5,
+            "label": "2017",
+            "how": "CBS",
+            "source": "nl_cbs_series"
+          },
+          {
+            "value": 2.4,
+            "label": "2019",
+            "how": "CBS",
+            "source": "nl_cbs_series"
+          },
+          {
+            "value": 3.3,
+            "label": "2021",
+            "how": "CBS",
+            "source": "nl_cbs_series"
+          },
+          {
+            "value": 4.2,
+            "label": "2023",
+            "how": "CBS",
+            "source": "nl_cbs_series"
+          },
+          {
+            "value": 5.0,
+            "label": "2025",
+            "how": "CBS, provisional",
+            "source": "nl_cbs_series"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much of the 15 GW will be built. A place in the queue is not a building, and GW is the size of a connection, not the electricity used in a year.",
+        "What data centres add to household bills. The grid operators put the cost of a bigger grid at more than 200 billion euros up to 2040 and expect energy bills to rise. Hum found no official figure for the data-centre part.",
+        "What Google’s sites use. About two thirds of the data centres that must report marked some of their figures as business secrets.",
+        "The full total. CBS leaves out computer rooms that universities, hospitals and other organisations run for themselves. It estimates those at 142 GWh in 2025.",
+        "What the new national rules will say. The government promised a plan for autumn 2026. Hum found no published text when it checked in late December 2026.",
+        "How much of it is AI. Nobody publishes that for the Netherlands."
+      ],
+      "next": {
+        "deeper": "netherlands-water",
+        "bigger": "world-share",
+        "closer": "ireland"
+      },
+      "share": "Data centres used about 5% of the Netherlands’ electricity in 2025, up from 1.5% in 2017. They are almost a third of the power on the grid’s waiting list.",
+      "cites": [
+        "nl_cbs_2025",
+        "nl_cbs_series",
+        "nl_cbs_200",
+        "nl_cbs_50",
+        "nl_cbs_own",
+        "nl_cbs_eu",
+        "nl_gov_method",
+        "nl_gov_secret",
+        "nl_nos_ms",
+        "nl_nos_google",
+        "nl_queue_15",
+        "nl_queue_ask",
+        "nl_queue_dda",
+        "nl_grid_cost",
+        "nl_court",
+        "nl_tennet_2030",
+        "nl_grid_many",
+        "nl_rule_size",
+        "nl_rule_two",
+        "nl_rule_date",
+        "nl_rule_gap",
+        "nl_rule_plan",
+        "nl_rule_autumn",
+        "nl_flap",
+        "nl_scarce",
+        "nl_seven",
+        "nl_cbs_mix",
+        "nl_cbs_fossil",
+        "iea_15",
+        "iea_485"
+      ],
+      "calcs": [
+        "nl_ms_share",
+        "nl_x_world",
+        "nl_world"
+      ],
+      "chips": [],
+      "keys": "netherlands dutch holland nederland amsterdam middenmeer hollands kroon eemshaven groningen haarlemmermeer schiphol lelystad zeewolde tennet netcongestie grid congestion netbeheer cbs microsoft google equinix datacenters europe"
+    },
+    {
+      "slug": "netherlands-water",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "Are data centres using up drinking water in the Netherlands?",
+      "guess": {
+        "prompt": "How much of the drinking water used in the Netherlands goes to cooling data centres?",
+        "options": [
+          "About a thousandth",
+          "About a fiftieth",
+          "About a tenth",
+          "About a quarter"
+        ],
+        "right": 0
+      },
+      "result": "About a thousandth of the country’s drinking water",
+      "plain": "Not across the country: cooling data centres takes about a thousandth of the drinking water. It can matter more in one place, and on hot, dry days, because that is when cooling needs water most.",
+      "reveal": "About 1 million cubic metres a year, or 0.09%, by the government’s figure. Microsoft’s two sites near Middenmeer reported 37,143 m³ for 2025, about what 870 people use at home in a year.",
+      "answer": "Not across the country, by the figures there are. The government says cooling data centres takes about 1 million cubic metres (m³) of drinking water a year, about 0.09% of all the drinking water used. Statistics Netherlands (CBS) found around 0.9 million m³ a year from 2018 to 2022, in a first study. The worry began near Middenmeer, in the municipality of Hollands Kroon in North Holland, where Microsoft and Google built very large sites. In 2021 a newspaper reported an estimate by officials: two data centres there used 4.6 million m³ of drinking water a year. The province said it had not published the study because the sample was too small and the conclusions were not well enough supported. PWN, the local water company, gave a much lower figure: 650,000 m³ in 2020 for all the companies it supplies with cooling water, or 0.6% of its deliveries. Now data centres have to report their own figures. For 2025, Microsoft reported 31,071 m³ of drinking water for its largest site in Hollands Kroon and 6,072 m³ for its second. Together that is about 37 million litres, about what 870 people use at home in a year (Hum’s arithmetic). Microsoft says these sites are cooled with water for less than 5% of the year. A bigger site does not always take more water. An older Iron Mountain data centre in Haarlem reported 124,000 m³ of drinking water. That is about 4 times as much as Microsoft’s largest site, with about a tenth of the electricity. Google’s site at Eemshaven, in Groningen, reported 2,001,013 m³ of water, but none of it was drinking water: it is cooled with surface water cleaned for industry. Local worries remain, for two reasons. The first is timing. Cooling needs most water on the hottest days, and at one data centre PWN saw a summer peak of twice the average month. In a shortage, though, cooling water is cut off first. The second is what comes next. In Amsterdam, Equinix’s plan asks for 274 million litres of water a year in its first stage and 1.1 billion litres when it is complete. That first stage alone is about 7 times what Microsoft’s two sites reported. Water companies can refuse. By law they do not have to deliver drinking water for industrial use, and one of them, Vitens, has decided not to connect new data centres in its area. In 2022 the minister for water said it is not desirable to cool data centres with drinking water.",
+      "world": "It differs a lot from place to place. Across all of Google’s data centres in the world, 78% of the water taken in 2024 was drinking-quality, by the company’s own figures. At Eemshaven it was none.",
+      "you": false,
+      "points": {
+        "title": "Drinking water three data centres reported for 2025",
+        "unit": "m³ a year",
+        "items": [
+          {
+            "value": 6072,
+            "label": "Microsoft, Hollands Kroon, second site",
+            "how": "reported by the company",
+            "source": "nl_rvo_ms2"
+          },
+          {
+            "value": 31071,
+            "label": "Microsoft, Hollands Kroon, largest site",
+            "how": "reported by the company",
+            "source": "nl_rvo_ms1"
+          },
+          {
+            "value": 124000,
+            "label": "Iron Mountain, Haarlem",
+            "how": "reported by the company",
+            "source": "nl_rvo_iron"
+          }
+        ]
+      },
+      "dontknow": [
+        "The full total for 2025. About two thirds of the data centres that report marked some of their figures as business secrets, and the government says its water figures can be better.",
+        "What Google’s site near Middenmeer uses. Hum found no figure for it in the public file.",
+        "Whether the reported figures are exact. Companies fill them in themselves.",
+        "How much drinking water they take on the hottest day. The figures are for a whole year.",
+        "What the planned sites will really use. The Amsterdam figures come from a planning application, not from a meter."
+      ],
+      "next": {
+        "deeper": "drinking-water",
+        "bigger": "netherlands",
+        "closer": "phoenix-water"
+      },
+      "share": "Cooling data centres takes about a thousandth of the Netherlands’ drinking water. Microsoft’s two sites near Middenmeer reported about 37 million litres for 2025, about what 870 people use at home in a year.",
+      "cites": [
+        "nl_w_note",
+        "nl_w_cbs",
+        "nl_w_2021",
+        "nl_w_province",
+        "nl_w_pwn",
+        "nl_rvo_ms1",
+        "nl_rvo_ms2",
+        "nl_w_ms5",
+        "nl_w_person",
+        "nl_rvo_iron",
+        "nl_rvo_google",
+        "nl_w_google",
+        "nl_w_peak",
+        "nl_w_first",
+        "nl_w_equinix",
+        "nl_w_duty",
+        "nl_w_vitens",
+        "nl_w_minister",
+        "nl_gov_secret",
+        "nl_w_better",
+        "dw_google_total"
+      ],
+      "calcs": [
+        "nl_w_commas",
+        "nl_w_people",
+        "nl_w_iron",
+        "nl_w_equinix_x",
+        "dw_potable_share"
+      ],
+      "chips": [],
+      "keys": "netherlands dutch holland nederland middenmeer hollands kroon wieringermeer noord-holland north holland haarlem amsterdam eemshaven drinkwater drinking water tap water cooling pwn vitens microsoft google equinix drought"
+    },
+    {
+      "slug": "france",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of France’s electricity do data centres use?",
+      "guess": {
+        "prompt": "What share of France’s electricity did data centres use in 2024, by the government’s statistics office?",
+        "options": [
+          "0.1% to 0.15%",
+          "1% to 1.5%",
+          "5% to 7.5%",
+          "10% to 15%"
+        ],
+        "right": 1
+      },
+      "result": "About 1% to 1.5% in 2024",
+      "plain": "About 1% to 1.5% in 2024, by the figures of Eurostat and the government’s statistics office. Another state agency counts more. Far more is planned, and nobody knows how much will be built.",
+      "reveal": "4.3 to 6 TWh, by the ministry’s statistics office. The state agency ADEME counts 8.16 TWh. By November 2025, data centres had contracts for about 14 GW of grid connections.",
+      "answer": "About 1% to 1.5% of the electricity used in mainland France in 2024, or 4.3 to 6 TWh. That is the estimate of SDES, the statistics office of the ecology ministry. It found 471 data centres that each use more than 1 GWh a year. Together they used 4.3 TWh, 7% more than the year before. Smaller ones are hard to find, so the top of the range is an estimate. The Paris region, Île-de-France, takes 63% of the electricity. Eurostat, the EU’s statistics office, has a figure inside that range: 1.1% of France’s electricity in 2024. ADEME, the state agency for ecological transition, counts more: 8.16 TWh in 2024. That would be about 1.8% of France’s electricity (Hum’s arithmetic). What is counted makes a big difference. RTE, the grid operator, says buildings made to be data centres use 4 to 5 TWh, and that the total is 5 to 10 TWh if you add the computer rooms inside companies and public offices. What is planned is far bigger. On 1 November 2025, data centres had contracts with RTE for about 14 GW of grid connections. That is capacity, not energy, and a contract is not a building. RTE also says the data centres already connected use about 20% of the power they signed for. So the forecasts are wide. In December 2025 RTE’s two main paths gave 21 and 32 TWh in 2035. A year later its range was 15 to 40 TWh, and it wrote that there is no agreement on the future level. ADEME’s figure for 2035 is about 36.7 TWh if today’s trend goes on. RTE says France draws data centres with a good grid, plentiful low-carbon electricity and industrial sites close to fast internet lines. About 95% of the electricity generated in France in 2025 was low-carbon. Each kWh caused 19.6 g of CO₂, against a European average of 175 g. Arcep, the telecoms regulator, collects water figures from 23 operators that run about 160 data centres. Together they took 575,000 cubic metres in 2024, almost all of it drinking water. That was 15% less than in 2023. With the water used to make their electricity, the total is about 6.5 million cubic metres. A law of 26 May 2026 lets the state name some data centres as projects of major national interest. That can speed up planning and grid connections. In some places there is resistance. In Marseille, an RTE manager said data centres had begun to compete with other local projects, such as electricity for ships in the port, and some Green politicians asked for a pause on new ones.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so France’s share is close to the world average or a little below it. Its 4.3 to 6 TWh is about 1% to 1.4% of the 415 TWh that all the world’s data centres used that year (Hum’s arithmetic).",
+      "you": false,
+      "points": {
+        "title": "Electricity consumption of data centres in France (estimates for 2024, forecasts for 2035)",
+        "unit": "TWh a year",
+        "items": [
+          {
+            "value": 4.3,
+            "label": "2024, larger data centres",
+            "how": "SDES, 471 sites found",
+            "source": "fr_sdes_471"
+          },
+          {
+            "value": 6,
+            "label": "2024, top of the range",
+            "how": "SDES, with smaller ones",
+            "source": "fr_sdes_share"
+          },
+          {
+            "value": 8.16,
+            "label": "2024, another estimate",
+            "how": "ADEME",
+            "source": "fr_ademe_816"
+          },
+          {
+            "value": 21,
+            "label": "2035, slower path",
+            "how": "RTE forecast, December 2025",
+            "source": "fr_rte_2035"
+          },
+          {
+            "value": 32,
+            "label": "2035, faster path",
+            "how": "RTE forecast, December 2025",
+            "source": "fr_rte_2035"
+          },
+          {
+            "value": 36.7,
+            "label": "2035, if the trend goes on",
+            "how": "ADEME forecast",
+            "source": "fr_ademe_2035"
+          }
+        ]
+      },
+      "dontknow": [
+        "The exact total today. SDES and ADEME are both state bodies, and their figures for 2024 differ by 2 TWh or more. Hum read ADEME’s figure in the press, not in the study itself.",
+        "How much of the 14 GW will be built, and how hard those sites will run.",
+        "What data centres will add to household bills in France. Hum found no official estimate.",
+        "How much water each site takes. Arcep’s figure covers the operators it questions, not every data centre in France.",
+        "How much of it is AI. Hum found no official figure for France."
+      ],
+      "next": {
+        "deeper": "power-mix",
+        "bigger": "world-share",
+        "closer": "spain"
+      },
+      "share": "Data centres used about 1% to 1.5% of France’s electricity in 2024, by the statistics office of the ecology ministry. By November 2025 they had contracts for about 14 GW of grid connections.",
+      "cites": [
+        "fr_sdes_share",
+        "fr_sdes_471",
+        "fr_sdes_idf",
+        "se_cbs_21",
+        "fr_ademe_816",
+        "fr_ademe_2035",
+        "fr_rte_scope",
+        "fr_rte_14",
+        "fr_rte_20",
+        "fr_rte_2035",
+        "fr_rte_dec26",
+        "fr_rte_consensus",
+        "fr_rte_451",
+        "fr_rte_why",
+        "fr_rte_co2",
+        "fr_rte_196",
+        "fr_arcep_water",
+        "fr_arcep_down",
+        "fr_arcep_total",
+        "fr_law",
+        "fr_law_speed",
+        "fr_law_date",
+        "fr_marseille_rte",
+        "fr_marseille_moratoire",
+        "iea_15"
+      ],
+      "calcs": [
+        "fr_commas",
+        "fr_world"
+      ],
+      "chips": [],
+      "keys": "france french français paris île-de-france ile-de-france marseille lyon lille dunkerque hauts-de-france fouju châteauroux rte ademe arcep edf nuclear centres de données europe"
+    },
+    {
+      "slug": "sweden",
+      "added": "2026-12-27",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of Sweden’s electricity do data centres use?",
+      "guess": {
+        "prompt": "What share of Sweden’s electricity did data centres use in 2024?",
+        "options": [
+          "0.2%",
+          "2.1%",
+          "12%",
+          "21%"
+        ],
+        "right": 1
+      },
+      "result": "About 2.1% in 2024",
+      "plain": "About 2.1% of Sweden’s electricity in 2024. Far more has been asked for. In December 2026 the grid operator stopped answering big new requests until the end of June 2027.",
+      "reveal": "About 3 TWh a year, by the grid operator’s figure. Far more has been asked for, and in December 2026 the grid operator paused its answers to big new users.",
+      "answer": "About 2.1% of Sweden’s electricity consumption in 2024, in Eurostat figures published by the Dutch statistics office. Svenska kraftnät, Sweden’s grid operator, puts today’s level at 3 TWh a year. That is about 2.2% of the 136 TWh it expects the country to need in 2026 (Hum’s arithmetic). It is less than researchers expected. In 2022 the research institute RISE estimated 2.8 to 3.2 TWh, and thought it would reach 4.0 to 4.4 TWh by 2025. In the same Eurostat figures, neighbouring Finland is at 3.1% and Norway at 1.6%. What companies now ask for is much bigger. On 1 December 2026, requests for new connections to the national grid came to 28,250 MW, and data centres were 8,200 MW of that, about 29%. A request is not a building, and MW is the size of a connection, not the electricity used in a year. The broadcaster SVT counted 13 planned data centres. If all of them ran at full power all year, they would use almost a quarter of the electricity Sweden produces today. Two of the largest, Google’s near Timrå and EdgeConneX’s in Skellefteå, are each planned for up to 1,000 MW. On 3 December 2026 Svenska kraftnät paused its answers to big new users. Until 30 June 2027, nobody who asks for 50 MW or more gets a decision. It makes an exception for those who help bring new power production to the same area. It says that if use grows faster than power production and the grid, this could harm Sweden’s electricity supply and its ability to compete. Power prices are the other worry. Svenska kraftnät’s own simulations show that a small part of the projects in the queue would be enough to affect prices strongly, unless more power is built, the business channel EFN reports. In Skellefteå, more than 5,000 people have signed a petition against the EdgeConneX plan, and neighbours worry about noise. The company says it will meet the noise limits in its permit. On prices, EdgeConneX points to the local power company, which it says does not expect a big rise. Agreements already signed are not affected by the pause. Forecasts differ a lot. The bank SEB expects 9.3 TWh in 2030, about 3 times today’s use. Svenska kraftnät’s scenarios for 2050 run from 9 to 41 TWh. About 93% of the electricity generated in Sweden in 2025 came from water, nuclear, wind and sun. Since 1 July 2023, data centres no longer get the lower energy tax they used to have.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Sweden’s 2.1% is above the world average. In the Netherlands it was 4.6% and in Ireland 21.3%.",
+      "you": false,
+      "points": {
+        "title": "Data centres’ share of electricity consumption, 2024 (Eurostat figures, published by CBS)",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 1.1,
+            "label": "France",
+            "how": "2024",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 1.6,
+            "label": "Norway",
+            "how": "2024",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 2.1,
+            "label": "Sweden",
+            "how": "2024",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 3.1,
+            "label": "Finland",
+            "how": "2024",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 4.2,
+            "label": "Germany",
+            "how": "2024",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 4.6,
+            "label": "Netherlands",
+            "how": "2024",
+            "source": "se_cbs_21"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much of what is asked for will be built. Requests can be withdrawn, and companies do not always use all the power they ask for.",
+        "What data centres will do to household bills. There are forecasts and simulations, but Hum found no measured effect in Sweden.",
+        "What rules will come after the pause. Svenska kraftnät is studying whether, and how, to ask big new users for investment in new power production.",
+        "How much water Sweden’s data centres use. Microsoft says its Swedish sites are cooled with outside air only. Two research institutes in Stockholm say better information on water use is needed.",
+        "How much of it is AI. Hum found no official figure for Sweden."
+      ],
+      "next": {
+        "deeper": "heat-reuse",
+        "bigger": "world-share",
+        "closer": "netherlands"
+      },
+      "share": "Data centres used about 2.1% of Sweden’s electricity in 2024. In December 2026 the grid operator stopped answering big new requests until 30 June 2027.",
+      "cites": [
+        "se_cbs_21",
+        "se_svk_3",
+        "se_svk_136",
+        "se_rise",
+        "se_queue",
+        "se_svt_13",
+        "se_svt_two",
+        "se_pause",
+        "se_pause_except",
+        "se_pause_study",
+        "se_pause_why",
+        "se_svk_price",
+        "se_skelleftea",
+        "se_skelleftea_noise",
+        "se_skelleftea_price",
+        "se_skelleftea_deal",
+        "se_seb",
+        "se_mix",
+        "se_tax",
+        "se_ms_air",
+        "se_siwi",
+        "iea_15"
+      ],
+      "calcs": [
+        "se_share",
+        "se_commas",
+        "se_clean",
+        "se_queue_share"
+      ],
+      "chips": [],
+      "keys": "sweden swedish sverige stockholm skellefteå skelleftea luleå lulea timrå timra torsboda sundsvall gävle gavle sandviken staffanstorp svenska kraftnät svk vattenfall energimyndigheten google edgeconnex microsoft meta facebook nordic norway finland datorhall europe"
     }
   ]
 }
