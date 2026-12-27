@@ -1,0 +1,110 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { onRequest, originAllowed } from '../../functions/mcp';
+import type { AnswersSource } from '../answers/types';
+import { machineData } from './data';
+import { handle, headerValue, MAX_BODY, type Reply } from './server';
+import { INSTRUCTIONS, TOOLS } from './tools';
+
+const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource, d = machineData(src, '2026-12-27');
+const V = '2026-07-28', P = 'io.modelcontextprotocol/';
+type R = { jsonrpc: string; id?: unknown; result?: Record<string, any>; error?: { code: number; message: string; data?: any } };
+const post = (m: unknown, headers: Record<string, string> = {}) => handle({ body: typeof m === 'string' ? m : JSON.stringify(m), header: (n) => headers[n.toLowerCase()] ?? null }, d) as Reply & { body: R };
+/** A request as the current protocol wants it. */
+const modern = (method: string, params: Record<string, unknown> = {}, headers: Record<string, string> = {}) =>
+  post({ jsonrpc: '2.0', id: 1, method, params: { ...params, _meta: { [`${P}protocolVersion`]: V, [`${P}clientCapabilities`]: {} } } }, { 'mcp-protocol-version': V, 'mcp-method': method, ...(typeof params.name === 'string' ? { 'mcp-name': params.name } : {}), ...headers });
+const tool = (name: string, args: Record<string, unknown>) => modern('tools/call', { name, arguments: args }).body.result!;
+
+describe('the current protocol (2026-07-28)', () => {
+  it('says what it is and what it speaks', () => {
+    const r = modern('server/discover');
+    expect(r.status).toBe(200);
+    expect(r.body.result).toMatchObject({ resultType: 'complete', supportedVersions: expect.arrayContaining([V, '2025-11-25']), capabilities: { tools: {} }, cacheScope: 'public', instructions: INSTRUCTIONS });
+    expect(r.body.result!._meta[`${P}serverInfo`].name).toBe('hum');
+  });
+  it('refuses headers that don’t match the body, with the protocol’s own codes', () => {
+    const ask = { jsonrpc: '2.0', id: 7, method: 'tools/list', params: { _meta: { [`${P}protocolVersion`]: V, [`${P}clientCapabilities`]: {} } } };
+    for (const [headers, code] of [[{ 'mcp-method': 'tools/list' }, -32020], [{ 'mcp-protocol-version': '2025-11-25', 'mcp-method': 'tools/list' }, -32020], [{ 'mcp-protocol-version': V }, -32020], [{ 'mcp-protocol-version': V, 'mcp-method': 'tools/call' }, -32020]] as const) {
+      const r = post(ask, headers as Record<string, string>);
+      expect([r.status, r.body.error!.code, r.body.id], JSON.stringify(headers)).toEqual([400, code, 7]);
+    }
+    expect(modern('tools/call', { name: 'search', arguments: { query: 'water' } }, { 'mcp-name': 'fetch' }).body.error!.code).toBe(-32020);
+    expect(modern('tools/call', { name: 'search', arguments: { query: 'water' } }, { 'mcp-name': '=?base64?c2VhcmNo?=' }).status).toBe(200);
+  });
+  it('names the versions it speaks when asked for another, and wants the client’s capabilities', () => {
+    const old = post({ jsonrpc: '2.0', id: 1, method: 'server/discover', params: { _meta: { [`${P}protocolVersion`]: '1900-01-01', [`${P}clientCapabilities`]: {} } } }, { 'mcp-protocol-version': '1900-01-01', 'mcp-method': 'server/discover' });
+    expect([old.status, old.body.error!.code, old.body.error!.data.requested]).toEqual([400, -32022, '1900-01-01']);
+    expect(old.body.error!.data.supported).toContain(V);
+    const bare = post({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: { _meta: { [`${P}protocolVersion`]: V } } }, { 'mcp-protocol-version': V, 'mcp-method': 'tools/list' });
+    expect([bare.status, bare.body.error!.code]).toEqual([400, -32602]);
+  });
+  it('answers an unknown method with 404 and the right code', () => { const r = modern('resources/list'); expect([r.status, r.body.error!.code]).toEqual([404, -32601]); });
+});
+
+describe('the older protocols', () => {
+  it('shakes hands, lists and calls without a session', () => {
+    const hi = post({ jsonrpc: '2.0', id: 0, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'x', version: '1' } } });
+    expect(hi.body.result).toMatchObject({ protocolVersion: '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'hum' } });
+    expect(post({ jsonrpc: '2.0', id: 0, method: 'initialize', params: { protocolVersion: '2024-11-05' } }).body.result!.protocolVersion).toBe('2025-11-25');
+    expect(post({ jsonrpc: '2.0', method: 'notifications/initialized' })).toEqual({ status: 202 });
+    expect(post({ jsonrpc: '2.0', id: 1, method: 'ping' }, { 'mcp-protocol-version': '2025-06-18' }).body.result).toEqual({});
+    expect(post({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, { 'mcp-protocol-version': '2025-11-25' }).body.result!.tools).toHaveLength(TOOLS.length);
+    expect(post({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'search', arguments: { query: 'netflix' } } }).body.result!.content[0].text).toContain('Netflix');
+  });
+});
+
+describe('what goes wrong', () => {
+  it('never throws, whatever is sent', () => {
+    for (const m of ['', '{', 'null', '[]', '[{"jsonrpc":"2.0","id":1,"method":"ping"}]', '"x"', '{"jsonrpc":"1.0","id":1,"method":"ping"}', '{"jsonrpc":"2.0","id":1}', '{"jsonrpc":"2.0","id":{},"method":"ping"}', '{"jsonrpc":"2.0","id":1,"method":"ping","params":[]}', '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"__proto__"}}', '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search","arguments":"x"}}'])
+      expect(post(m).status, m).toBe(400);
+    for (const t of TOOLS) for (const args of [{}, { query: 1, id: null, text: [], name: {}, where: 5, amount: 'x', unit: 'toString' }, { query: 'x'.repeat(1e5), id: '../../etc', text: '('.repeat(5e4), name: '<b>', where: '\u0000', amount: Infinity, unit: 'MW' }, { query: '__proto__', id: 'constructor', name: 'constructor', where: '__proto__' }]) {
+      const r = tool(t.name, args as Record<string, unknown>);
+      expect(typeof r.content[0].text, t.name).toBe('string');
+      expect(typeof r.isError).toBe('boolean');
+    }
+    expect(headerValue('=?base64?!!?=')).toBe('=?base64?!!?=');
+    expect(headerValue('=?base64?/w==?=')).toBeNull();
+  });
+  it('refuses the wrong origin, method, type and size at the door', async () => {
+    const ctx = (init: RequestInit & { accept?: string } = {}) => ({ request: new Request('https://humearth.org/mcp', init), env: { ASSETS: { fetch: async () => new Response(JSON.stringify(d)) } } });
+    const json = { 'content-type': 'application/json' }, ping = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' });
+    expect((await onRequest(ctx({ method: 'POST', headers: json, body: ping }))).status).toBe(200);
+    expect((await onRequest(ctx({ method: 'POST', headers: { 'content-type': 'text/plain' }, body: ping }))).status).toBe(415);
+    expect((await onRequest(ctx({ method: 'POST', headers: json, body: 'x'.repeat(MAX_BODY + 1) }))).status).toBe(413);
+    expect((await onRequest(ctx({ method: 'GET' }))).status).toBe(405);
+    expect((await onRequest(ctx({ method: 'DELETE' }))).status).toBe(405);
+    const person = await onRequest(ctx({ method: 'GET', headers: { accept: 'text/html,*/*' } }));
+    expect([person.status, person.headers.get('location')]).toEqual([303, '/for-ai']);
+    for (const [o, ok] of [[null, true], ['https://chat.example', true], ['http://localhost:6274', true], ['http://evil.example', false], ['null', false], ['https://a.example/path', false], ['file://', false]] as const) expect(originAllowed(o), String(o)).toBe(ok);
+  });
+});
+
+describe('the tools', () => {
+  it('have names, plain descriptions and closed schemas', () => {
+    expect(new Set(TOOLS.map((t) => t.name)).size).toBe(TOOLS.length);
+    for (const t of TOOLS) { expect(t.name).toMatch(/^[a-z_]{1,40}$/); expect(t.description.length, t.name).toBeGreaterThan(60); expect(t.inputSchema).toMatchObject({ type: 'object', additionalProperties: false }); }
+  });
+  it('find what people ask, and give every source with its quote', () => {
+    const top = (q: string) => tool('search', { query: q }).structuredContent.results[0]?.id;
+    expect([top('how much water does chatgpt use per email'), top('data centres Ireland electricity share'), top('will data centres cause blackouts')]).toEqual(['bottle-of-water', 'ireland', 'blackouts']);
+    const a = tool('fetch', { id: 'https://humearth.org/q/netflix#reply' }), s = src.answers.find((x) => x.slug === 'netflix')!;
+    expect(a.structuredContent).toMatchObject({ id: 'netflix', url: 'https://humearth.org/q/netflix' });
+    for (const k of s.cites) expect(a.content[0].text).toContain(src.sources[k]!.quote);
+    expect(a.content[0].text).toContain('What nobody knows yet:');
+  });
+  it('says so when Hum has nothing, instead of the nearest thing dressed up as an answer', () => {
+    expect(tool('search', { query: 'zxqv plugh' })).toMatchObject({ structuredContent: { results: [], exact: false }, isError: false });
+    expect(tool('search', { query: 'zxqv plugh' }).content[0].text).toContain('instead of guessing');
+    expect(tool('place', { name: 'Atlantis' }).content[0].text).toContain('instead of guessing');
+    expect(tool('place', { name: 'Kenya' }).content[0].text).toContain('Hum has nothing on Kenya alone');
+    expect(tool('fetch', { id: 'nope' }).isError).toBe(true);
+  });
+  it('checks a draft answer: the claim, the size and the slip', () => {
+    const r = tool('check_text', { text: 'ChatGPT drinks a bottle of water for every email. The new 400 MW data centre uses 400 MW per hour.' });
+    expect(r.structuredContent.notes.map((n: { kind: string }) => n.kind)).toEqual(expect.arrayContaining(['claim', 'slip']));
+    expect(r.content[0].text).toContain('/q/bottle-of-water');
+    expect(tool('check_text', { text: 'The weather was lovely and we all went to the beach for lunch.' }).content[0].text).toContain('does not mean the text is right');
+  });
+  it('turns sizes into homes, and says it is a ceiling', () => { expect(tool('size', { amount: 300, unit: 'MW' }).content[0].text).toMatch(/homes[\s\S]*ceiling/); });
+  it('knows what is missing and who has it', () => { expect(tool('missing_numbers', { where: 'england' }).content[0].text).toContain('Environment Agency'); expect(tool('missing_numbers', {}).structuredContent.numbers).toHaveLength(src.missing!.numbers.length); });
+});

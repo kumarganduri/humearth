@@ -26,7 +26,7 @@ const VERDICT_COLOUR: Record<Stamp, string> = { NO: '#FF6B5B', PARTLY: '#FFA630'
 /** The claim on the quiz's card. Its verdict is not shown. */
 export const QUIZ_CARD_CLAIM = 'bottle-of-water';
 
-export const CARD_PAGES = ['guess', 'read', 'anywhere', 'missing', 'lighter', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'place', 'planned', 'letter', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
+export const CARD_PAGES = ['guess', 'read', 'anywhere', 'missing', 'for-ai', 'lighter', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'place', 'planned', 'letter', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
 export type CardPage = (typeof CARD_PAGES)[number];
 
 const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${cardText(s)}</text>`;
@@ -39,6 +39,7 @@ function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>,
   switch (page) {
     case 'read': return { headline: ['Paste a news story.', 'Hum reads it with you.'], figure: 'Claims, sizes, jargon', caption: 'What has been checked, and how big the numbers are. The text stays with you' };
     case 'missing': return { headline: ['The missing numbers.', 'You can ask for them.'], figure: `${(src.missing?.numbers ?? []).filter((m) => m.status === 'open').length} to ask for`, caption: 'Who has each one, and the request, ready to send' };
+    case 'for-ai': return { headline: ['Plug Hum into your AI.'], figure: `${n} answers with sources`, caption: 'For Claude, ChatGPT and other assistants. Free, no sign-up' };
     case 'lighter': return { headline: ['Use AI with less energy.', 'Settings and habits.'], figure: 'Settings to copy', caption: 'For ChatGPT and for coding agents. Every tip has its source' };
     case 'anywhere': return { headline: ['Hum on any page.', 'One button for the news.'], figure: 'Press it on a story', caption: 'It opens in Hum with notes beside it. The text stays in your browser' };
     case 'in-brief': return { headline: ['Every answer,', 'in plain words.'], figure: `${n} answers, one page`, caption: "AI’s electricity, water and CO₂, with no units to decode" };

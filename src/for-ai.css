@@ -1,0 +1,8 @@
+/* /for-ai: the address to copy, and one block for each assistant. */
+.ai-copy { padding: 18px 20px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); display: grid; gap: 10px; }
+.ai-copy label { font-weight: 700; }
+.ai-copy p { margin: 0; }
+.ai-copy textarea { width: 100%; min-height: 44px; background: var(--color-night); color: var(--color-text); border: 1.5px solid #5C6573; border-radius: var(--rounded-md); padding: 10px 12px; font: 400 1rem/1.5 var(--num); resize: vertical; field-sizing: content; }
+.ai-way { padding-top: 14px; border-top: 1px solid var(--color-rule); display: grid; gap: 10px; }
+.ai-way > * { margin: 0; min-width: 0; }
+.for-ai .ai-way h3 { font: 400 1.4rem/1.2 var(--display); }

@@ -15,6 +15,7 @@ import { READ_PATH, readBody } from './read';
 import { ANYWHERE_PATH, anywhereBody } from './anywhere';
 import { LIGHTER_PATH, lighterBody } from './lighter';
 import { MISSING_PATH, missingBody, missingUrl, missingWith } from './missing';
+import { AI_PATH, forAiBody } from '../mouth/page';
 import { replyLink } from './reply';
 import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, sumsBody } from './extra';
 import { holdHtml } from './hold';
@@ -46,7 +47,7 @@ export const EVERYTHING: [heading: string, links: [href: string, name: string, w
   ['Look it up', [['/missing', 'The missing numbers', 'Figures nobody publishes, who has them, and how to ask'], ['/topics', 'All topics', 'Every answer, by topic'], ['/claims', 'Claims, checked', 'Every verdict in one list'], ['/in-brief', 'In brief', 'Every answer in a line or two'], ['/near-a-data-centre', 'Living near a data centre', 'Noise, water, bills, jobs'], ['/place', 'Your place', 'Your country, state or county on one page'], ['/planned', 'A data centre is planned near you', 'One sheet for its size, with questions for the meeting'], ['/glossary', 'Glossary', 'The words and units'], ['/new', 'What’s new', 'The latest answers, and a feed']]],
   ['See it', [['/earth', 'The Earth', 'Data centres next to countries'], ['/live', 'Live', 'What AI uses while you watch'], ['/question', 'One question', 'Follow it from your phone and back'], ['/2030', '2030', 'Choose the power, see the CO₂'], ['/daily', 'More or less?', 'A daily pair to compare']]],
   ['Check Hum', [['/how-we-know', 'How we know', 'The method and every source'], ['/sources', 'Source check', 'What a weekly script found, and couldn’t read'], ['/sums', 'Hum’s sums', 'Every sum, to retype'], ['/corrections', 'Corrections', 'What Hum got wrong and fixed']]],
-  ['Use it', [['/letter', 'Write a letter', 'To your council, your power company or an AI company'], ['/for-teachers', 'For teachers', 'A lesson to print'], ['/press', 'For journalists', 'Key figures and how to quote them'], ['/open-data', 'Open data', 'Everything as files']]],
+  ['Use it', [['/letter', 'Write a letter', 'To your council, your power company or an AI company'], ['/for-teachers', 'For teachers', 'A lesson to print'], ['/press', 'For journalists', 'Key figures and how to quote them'], ['/open-data', 'Open data', 'Everything as files'], ['/for-ai', 'Plug Hum into your AI', 'Sourced answers inside Claude, ChatGPT and others']]],
 ];
 
 const FONTS = ['instrument-serif-latin-400-normal', 'atkinson-hyperlegible-next-latin-400-normal', 'atkinson-hyperlegible-next-latin-700-normal', 'atkinson-hyperlegible-mono-latin-600-normal']
@@ -61,7 +62,7 @@ export const APP_LINKS = '<link rel="manifest" href="/manifest.webmanifest" />\n
 
 export const FEED_LINK = '<link rel="alternate" type="application/atom+xml" title="Hum: new answers" href="/feed.xml" />';
 
-interface Shell { title: string; description: string; path: string; ogImage: string; ogAlt: string; body: string; nav?: string; /** schema.org data for search engines */ ld?: object; noindex?: boolean; /** the page's script entry (default: the answer pages' Share button) */ script?: string }
+interface Shell { title: string; description: string; path: string; ogImage: string; ogAlt: string; body: string; nav?: string; /** schema.org data for search engines */ ld?: object; /** the same page as data, for assistants and crawlers */ json?: string; noindex?: boolean; /** the page's script entry (default: the answer pages' Share button) */ script?: string }
 
 /** A full document for a generated page. The script entry brings in the shared CSS and the share button. */
 export function pageShell(p: Shell): string {
@@ -90,7 +91,7 @@ export function pageShell(p: Shell): string {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${esc(p.ogAlt)}" />
-    <meta name="twitter:card" content="summary_large_image" />${p.noindex ? '\n    <meta name="robots" content="noindex" />' : ''}${p.ld ? `\n    <script type="application/ld+json">${JSON.stringify(p.ld).replace(/</g, '\\u003c')}</script>` : ''}
+    <meta name="twitter:card" content="summary_large_image" />${p.json ? `\n    <link rel="alternate" type="application/json" href="${p.json}" />` : ''}${p.noindex ? '\n    <meta name="robots" content="noindex" />' : ''}${p.ld ? `\n    <script type="application/ld+json">${JSON.stringify(p.ld).replace(/</g, '\\u003c')}</script>` : ''}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -112,7 +113,7 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     out[`q/${a.slug}.html`] = pageShell({
       title: `${a.q} · Hum`,
       description: fitSentences(resultLine(a), sentencesOf(a.reveal)),
-      path: `/q/${a.slug}`,
+      path: `/q/${a.slug}`, json: `/data/q/${a.slug}.json`,
       ogImage: `/og/q/${a.slug}.png`,
       ogAlt: `${a.q} ${resultLine(a)}`,
       body: answerPage(a, src),
@@ -184,6 +185,10 @@ export function answerPages(src: AnswersSource): Record<string, string> {
     title: 'Hum on any page: one button for news stories', description: 'Add one button to your browser. Press it on a news story about AI and energy, and the story opens in Hum with notes beside it. Free, and nothing to install.',
     path: ANYWHERE_PATH, ...pageCard('anywhere', src), nav: READ_PATH, body: anywhereBody(), script: '/src/anywhere.ts',
   });
+  out['for-ai.html'] = pageShell({
+    title: 'Plug Hum into your AI: sourced answers inside ChatGPT, Claude and others', description: 'Connect your AI assistant to Hum, free and without signing up. Then it can look up what AI and data centres use, and show you the source.',
+    path: AI_PATH, ...pageCard('for-ai', src), body: forAiBody(src), script: '/src/for-ai.ts',
+  });
   out['missing.html'] = pageShell({
     title: 'The missing numbers: figures nobody publishes, and how to ask', description: 'How much water or power does a data centre use? Often an office has the figure and nobody publishes it. See who has it, and ask, with the letter ready.',
     path: MISSING_PATH, ...pageCard('missing', src), body: missingBody(src), script: '/src/missing.ts',
@@ -230,7 +235,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 export function sitemapXml(src: AnswersSource): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
   const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
-    ['/today'], [MISSING_PATH], ['/your-ai-year'], ['/lighter'], ['/sources'], ['/near-a-data-centre'], [PLACE_PATH], ...PLACES.map((p): [string] => [placeUrl(p.slug)]), ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/anywhere'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
+    ['/today'], [MISSING_PATH], [AI_PATH], ['/your-ai-year'], ['/lighter'], ['/sources'], ['/near-a-data-centre'], [PLACE_PATH], ...PLACES.map((p): [string] => [placeUrl(p.slug)]), ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/anywhere'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -353,6 +358,7 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
     { href: '/corrections', q: 'Corrections: what Hum got wrong and fixed', sub: 'The day, what was wrong, and what the site says now', keys: 'correction corrections corrected mistake mistakes error errors wrong fixed fix retraction retracted accuracy; what did hum get wrong' },
     { href: '/how-we-know', q: 'How we know: the method and every source', sub: 'Where each number comes from and how it is checked', keys: 'sources method methodology verdict verdicts citation citations cite evidence' },
     { href: '/convert', q: 'What does that number mean? A converter for MW, GW and TWh', sub: 'Turn a headline’s number into phone charges, homes and a share of the world’s data centres', keys: 'convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt' },
+    { href: '/for-ai', q: 'Plug Hum into your AI', sub: 'Connect Claude, ChatGPT or another assistant to Hum’s sourced answers', keys: 'connect assistant mcp server connector plugin api chatgpt claude cursor integration developer llms' },
     { href: '/missing', q: 'The missing numbers: figures nobody publishes, and how to ask for them', sub: 'Who has each one, and a request ready to send', keys: 'missing numbers unpublished secret hidden refused foi freedom of information public records request records transparency disclose disclosure confidential ask office law eir rti woo who has the figure' },
     { href: '/lighter', q: 'Use AI with less energy: settings and habits', sub: 'With text to paste into ChatGPT or a coding agent', keys: 'less save saving reduce cut lower tips tip advice habits settings custom instructions agents.md claude.md codex cursor tokens efficient efficiently greener green lighter; use less energy; reduce my ai use; save energy; how to use ai less' },
     { href: '/guess', q: 'Three guesses: how much electricity does AI use?', sub: 'Drag a circle until it looks right, then see the real size', keys: 'guess guesses guessing game play drag circle size scale visual compare interactive; three guesses' },

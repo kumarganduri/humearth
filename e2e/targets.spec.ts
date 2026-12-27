@@ -58,7 +58,7 @@ test('every standalone control on /daily is at least 44px tall', async ({ page }
   expect(await tooSmall(page, 'body')).toEqual([]);
 });
 
-for (const path of ['/', '/q/flight', '/today', '/topics', '/new', '/for-teachers', '/open-data', '/corrections', '/glossary', '/press', '/convert', '/place', '/place/ireland', '/place/pjm', '/planned', '/letter', '/quiz', '/claims', '/in-brief', '/sums', '/guess', '/read', '/anywhere', '/lighter', '/missing']) {
+for (const path of ['/', '/q/flight', '/today', '/topics', '/new', '/for-teachers', '/open-data', '/corrections', '/glossary', '/press', '/convert', '/place', '/place/ireland', '/place/pjm', '/planned', '/letter', '/quiz', '/claims', '/in-brief', '/sums', '/guess', '/read', '/anywhere', '/lighter', '/missing', '/for-ai']) {
   test(`every standalone control on ${path} is at least 44px tall`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('h1')).toBeVisible();

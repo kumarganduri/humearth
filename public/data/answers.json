@@ -383,6 +383,12 @@
       "keys": "convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt"
     },
     {
+      "href": "/for-ai",
+      "q": "Plug Hum into your AI",
+      "sub": "Connect Claude, ChatGPT or another assistant to Hum’s sourced answers",
+      "keys": "connect assistant mcp server connector plugin api chatgpt claude cursor integration developer llms"
+    },
+    {
       "href": "/missing",
       "q": "The missing numbers: figures nobody publishes, and how to ask for them",
       "sub": "Who has each one, and a request ready to send",

@@ -29,6 +29,8 @@ import { dayNumber } from '../src/answers/pure';
 import { buildPool, dayNumber as dailyDay, questionFor } from '../src/daily/pool';
 import { cardHtml as dailyCardHtml } from '../src/daily/view';
 import type { AnswersSource } from '../src/answers/types';
+import { machineData } from '../src/mouth/data';
+import { llmsTxt } from '../src/mouth/page';
 import { mkdirSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -165,6 +167,12 @@ try {
   }));
   // Open data: the page, and the answers and every quote as spreadsheet files.
   const allQuotes = quoteRows(sourceFiles, null);
+  // For AI assistants: one file the server at /mcp reads, one file an answer, and llms.txt.
+  const machine = machineData(src, today);
+  writeFileSync('public/data/machine.json', JSON.stringify(machine));
+  rmSync('public/data/q', { recursive: true, force: true }); mkdirSync('public/data/q', { recursive: true });
+  for (const a of machine.answers) writeFileSync(`public/data/q/${a.slug}.json`, `${JSON.stringify(a, null, 1)}\n`);
+  writeFileSync('public/llms.txt', llmsTxt(machine));
   writeFileSync('public/data/answers.csv', answersCsv(src));
   writeFileSync('public/data/sources.csv', sourcesCsv(allQuotes));
   writeFileSync('public/data/sums.csv', sumsCsv(src));
