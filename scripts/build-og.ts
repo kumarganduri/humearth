@@ -2,6 +2,7 @@
 // dist/og/<page>.png from the same data the site ships. Fonts are the site's own (woff2 decompressed to TTF
 // for the renderer); no system fonts, so the cards look the same on every machine.
 
+import { openLots, type Lot } from '../src/lots/ledger';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -75,11 +76,11 @@ for (let mt = min; mt <= max; mt++) {
 console.log(`wrote dist/og/2030/${min}..${max}.png (${max - min + 1} cards, ${(bytes / 1048576).toFixed(1)} MB, ~${Math.round(bytes / (max - min + 1) / 1024)} KB each)`);
 
 // Answer pages: one card each, showing the question and Hum's verdict (or the result).
-const answersSource = read<AnswersSource>('data/sources/answers.source.json');
+const answersSource = read<AnswersSource>('data/sources/answers.source.json'), codes = openLots(read<Lot[]>('data/lots.json'));
 const answers = answersSource.answers;
 mkdirSync('dist/og/q', { recursive: true });
 for (const a of answers) {
-  const img = draw(answerCardSvg(a)).render();
+  const img = draw(answerCardSvg(a, codes.get(a.slug)?.code)).render();
   writeFileSync(`dist/og/q/${a.slug}.png`, Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256)));
 }
 console.log(`wrote dist/og/q/*.png (${answers.length} answer cards)`);

@@ -57,12 +57,13 @@ How to use it well:
 
 - Give a figure with its year and who measured or estimated it, and link the Hum page.
 - "Typical" means the median and "average" means the mean. For ChatGPT they are about 9 times apart.
+- Each number has a code (like Hum 5AM-07D). Keep it beside the number: ${HOME}/code says later whether it still holds.
 - MW and GW are power at one moment. Wh, kWh and TWh are energy over time.
 - If Hum has nothing on a question, say so.
 - Assistants can query Hum directly: ${SERVER} (Model Context Protocol, no sign-in).
 - Each answer is also JSON: ${HOME}/data/q/{name}.json, with every source's quote and address.
 
-${topics.map((t) => `## ${t}\n\n${d.answers.filter((a) => a.topic === t).map((a) => `- [${a.q}](${a.url}): ${a.verdict ? `Claim: ${a.claim} Verdict: ${a.verdict}. ` : ''}${a.plain}`).join('\n')}`).join('\n\n')}
+${topics.map((t) => `## ${t}\n\n${d.answers.filter((a) => a.topic === t).map((a) => `- [${a.q}](${a.url}): ${a.verdict ? `Claim: ${a.claim} Verdict: ${a.verdict}. ` : ''}${a.plain}${a.code ? ` (Hum ${a.code})` : ''}`).join('\n')}`).join('\n\n')}
 
 ## Optional
 

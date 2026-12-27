@@ -33,6 +33,11 @@ import { audit, fingerprint } from '../src/witness/log';
 import { witnessBody, witnessFile, WITNESS_PATH } from '../src/witness/page';
 import { loadWitness, stampedAt } from './lib/witness-files';
 import { calendarIcs, promisesBody, PROMISES_PATH } from '../src/answers/promises';
+import { shown } from '../src/lots/code';
+import { openLots, stateOf } from '../src/lots/ledger';
+import { badgeSvg, CODE_PATH, codeBody, lotBody, recallsXml } from '../src/lots/page';
+import { lotPath, STATES } from '../src/lots/words';
+import { auditLots, lotsFor, publishedLots } from './lib/lots';
 import type { BritainNight, EuropeNight, IrelandNight, UsNight } from '../src/night/floor';
 import { nightBody, nightData, NIGHT_PATH } from '../src/night/page';
 import { machineData } from '../src/mouth/data';
@@ -155,14 +160,18 @@ try {
   const answerProblems = validateAnswersSource(answersSrc);
   if (answerProblems.length) throw new DataValidationError(answerProblems);
   const src = answersSrc!;
+  // Every number's code (src/lots/): worked out from the answers and what is already published. No lot, no build.
+  const lots = await lotsFor(src, today), lotErrs = auditLots(lots, src, publishedLots() ?? []);
+  if (lotErrs.length) throw new Error(`data/lots.json:\n${lotErrs.join('\n')}`);
   const answersHash = createHash('sha256').update(JSON.stringify(src)).digest('hex').slice(0, 16);
   const prevAnswers = readJson<{ contentHash: string; builtAt: string }>(ANSWERS_OUT);
   // Place names search can send to The Earth: the countries and hubs that page actually shows.
   const places = [...readJson<CountriesFile>(COUNTRIES_OUT)!.countries.map((c) => c.name), ...readJson<HubsFile>(HUBS_OUT)!.hubs.flatMap((h) => [h.name, h.country])];
+  src.codes = Object.fromEntries([...openLots(lots)].map(([slug, l]) => [slug, l.code]));
   const answersJson = `${JSON.stringify(answersFile(src, answersHash, prevAnswers?.contentHash === answersHash ? prevAnswers.builtAt : today, places), null, 2)}\n`;
   const pages = { ...answerPages(src), ...placePages(src, { countries: readJson<CountriesFile>(COUNTRIES_OUT)!, grids: readJson<GridsFile>(GRIDS_OUT)! }) };
   // Generated pages are rebuilt from scratch, so a removed answer can't leave an old page behind.
-  for (const dir of ['q', 'topics', 'place']) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); }
+  for (const dir of ['q', 'topics', 'place', 'n', 'public/n']) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); }
   for (const [file, body] of Object.entries(pages)) writeFileSync(file, body);
   // The weekly source check: its results (data/freshness.json) joined with the source files.
   const sourceFiles = Object.fromEntries(readdirSync('data/sources').filter((f) => f.endsWith('.source.json')).map((f) => [f.replace('.source.json', ''), JSON.parse(readFileSync(`data/sources/${f}`, 'utf8'))]));
@@ -193,6 +202,18 @@ try {
     title: 'What never sleeps: the electricity a place uses at four in the morning · Hum', description: 'On a quiet night almost everything is off. See what each part of the US grid still uses, how fast it is rising, and hear it. Worked out from the grids’ own figures.',
     path: NIGHT_PATH, ...pageCard('night', src), body: nightBody(nights), script: '/src/night.ts',
   }));
+  // One page and one small picture for every code there ever was, the checker, and the feed of recalls.
+  for (const l of lots) {
+    const st = stateOf(l, lots);
+    writeFileSync(`n/${l.code.toLowerCase()}.html`, pageShell({ title: `Hum ${shown(l.code)}: ${STATES[st][2].toLowerCase()} · Hum`, description: `Number code Hum ${shown(l.code)}. ${STATES[st][1]}. See what it stands for, and since when.`, path: lotPath(l.code), ...pageCard('code', src), body: lotBody(l, lots), script: '/src/lot.ts', noindex: true }));
+    writeFileSync(`public/n/${l.code.toLowerCase()}.svg`, badgeSvg(l, lots));
+  }
+  writeFileSync('public/data/lots.json', JSON.stringify(lots));
+  writeFileSync('public/recalls.xml', recallsXml(lots));
+  writeFileSync('code.html', pageShell({
+    title: 'Does this number still hold? Check a Hum number code', description: 'Every number Hum publishes has a code, like the lot number on a box of medicine. Type it in to see if the number still holds, has changed, or was recalled.',
+    path: CODE_PATH, ...pageCard('code', src), body: codeBody(lots), script: '/src/code.ts',
+  }));
   // The docket is built with today's date: a day that has come moves to the top by itself, because the site is built every day.
   const now = new Date().toISOString().slice(0, 10);
   writeFileSync('promises.html', pageShell({
@@ -203,7 +224,7 @@ try {
   // Open data: the page, and the answers and every quote as spreadsheet files.
   const allQuotes = quoteRows(sourceFiles, null);
   // For AI assistants: one file the server at /mcp reads, one file an answer, and llms.txt.
-  const machine = machineData(src, today, nightData(nights));
+  const machine = machineData(src, today, nightData(nights), lots);
   writeFileSync('public/data/machine.json', JSON.stringify(machine));
   rmSync('public/data/q', { recursive: true, force: true }); mkdirSync('public/data/q', { recursive: true });
   for (const a of machine.answers) writeFileSync(`public/data/q/${a.slug}.json`, `${JSON.stringify(a, null, 1)}\n`);

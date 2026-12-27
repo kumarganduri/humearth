@@ -29,6 +29,8 @@ jobs:
         run: npm run build:tokens -- --check
       - name: Sourced numbers validate (fails on any unsourced or out-of-order value)
         run: npm run build:data && git diff --exit-code -- public/data src/how/content.generated.html src/hero.generated.html src/hero.generated.css src/question.generated.html src/live.generated.html src/sim.generated.html src/sim.generated.css src/home.generated.html src/footer.generated.html
+      - name: No number code that people already have stops working (asks the live site)
+        run: npm run lots:check
       - run: npm run typecheck
       - name: Unit tests
         run: npm test

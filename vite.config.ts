@@ -60,11 +60,11 @@ function generatedPages(): Record<string, string> {
   const out: Record<string, string> = {};
   const topics = resolve(import.meta.dirname, 'topics.html');
   if (existsSync(topics)) out.topics = topics;
-  for (const page of ['about', '404', 'near-a-data-centre', 'place', 'your-ai-year', 'sources', 'new', 'for-teachers', 'open-data', 'corrections', 'glossary', 'press', 'quiz', 'convert', 'planned', 'letter', 'claims', 'in-brief', 'sums', 'guess', 'read', 'anywhere', 'lighter', 'missing', 'for-ai', 'witness', 'promises', 'night', 'forecasts']) {
+  for (const page of ['about', '404', 'near-a-data-centre', 'place', 'your-ai-year', 'sources', 'new', 'for-teachers', 'open-data', 'corrections', 'glossary', 'press', 'quiz', 'convert', 'planned', 'letter', 'claims', 'in-brief', 'sums', 'guess', 'read', 'anywhere', 'lighter', 'missing', 'for-ai', 'witness', 'promises', 'night', 'forecasts', 'code']) {
     const abs = resolve(import.meta.dirname, `${page}.html`);
     if (existsSync(abs)) out[page] = abs;
   }
-  for (const dir of ['q', 'topics', 'place']) {
+  for (const dir of ['q', 'topics', 'place', 'n']) {
     const abs = resolve(import.meta.dirname, dir);
     if (!existsSync(abs)) continue;
     for (const f of readdirSync(abs)) if (f.endsWith('.html')) out[`${dir}/${f.slice(0, -5)}`] = resolve(abs, f);

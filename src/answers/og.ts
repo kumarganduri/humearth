@@ -1,6 +1,7 @@
 // Link-preview cards for answer pages (1200 x 630), drawn from the same answer data as the page.
 //   left: wordmark, the question, Hum's verdict (or the result), the result line; bottom: the address
 
+import { shown } from '../lots/code';
 import { esc } from '../present/format';
 import type { Answer } from './types';
 
@@ -61,7 +62,8 @@ export function answerLayout(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'heard'>
   return best;
 }
 
-export function answerCardSvg(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'slug' | 'heard'>): string {
+/** `code`: the number's code, so that a screenshot of the picture can still be checked years later. */
+export function answerCardSvg(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'slug' | 'heard'>, code?: string): string {
   const { q, r, head, result, claim } = answerLayout(a);
   const line = (y: number, attrs: string, t: string) => `<text x="72" y="${Math.round(y)}" ${attrs}>${cardText(t.replace(/\u00a0/g, ' '))}</text>`;
   let y = TOP + q * 0.86;
@@ -78,6 +80,6 @@ export function answerCardSvg(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'slug' 
 <text x="72" y="96" font-family="Instrument Serif" font-size="52" fill="${C.text}">Hum</text>
 ${parts.join('\n')}
 <line x1="72" y1="548" x2="1128" y2="548" stroke="${C.rule}" stroke-width="2"/>
-<text x="72" y="594" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="26" fill="${C.muted}">humearth.org/q/${esc(a.slug)} · every number sourced</text>
+<text x="72" y="594" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="26" fill="${C.muted}">humearth.org/q/${esc(a.slug)}${code ? '' : ' · every number sourced'}</text>${code ? `<text x="1128" y="594" text-anchor="end" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="26" fill="${C.text}">Still true? Check Hum ${shown(code)}</text>` : ''}
 </svg>`;
 }

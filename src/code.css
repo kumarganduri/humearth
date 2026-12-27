@@ -1,0 +1,18 @@
+/* /code and /n/…: a number's code, and what it says today. The state is a word and a sign; the edge only repeats it. */
+.lot-card { border: 1px solid var(--color-rule); border-left: 4px solid var(--color-country); border-radius: var(--rounded-md); background: var(--color-surface); padding: 18px 20px; display: grid; gap: 8px; }
+.lot-card > * { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.lot-changed > .lot-card:first-of-type, .lot-card.lot-changed { border-left-color: var(--color-data-centres); }
+.lot-wrong > .lot-card:first-of-type, .lot-card.lot-wrong, .lot-card.lot-odd { border-left-color: var(--color-error); }
+.lot-c .num { font-size: 1.3rem; }
+.lot-r { font: 400 1.7rem/1.2 var(--display); }
+.lot-h { font-weight: 700; margin: 0; }
+.lot-all, .cd-list { list-style: none; margin: 0; padding: 0; }
+.lot-all a, .cd-list a { display: grid; gap: 2px; padding: 12px 0; min-height: 44px; border-bottom: 1px solid var(--color-rule); color: var(--color-text); text-decoration: none; }
+.lot-all a:hover .num, .cd-list a:hover b { text-decoration: underline; }
+.cd-form { display: grid; gap: 10px; padding: 20px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); }
+.cd-form label { font-weight: 700; }
+.cd-form p { margin: 0; }
+.cd-form textarea { width: 100%; background: var(--color-night); color: var(--color-text); border: 1.5px solid #5C6573; border-radius: var(--rounded-md); padding: 10px 12px; font: 400 1.1rem/1.5 var(--num); resize: vertical; }
+.cd-out { display: grid; gap: 12px; margin-top: 16px; }
+.cd-out:empty { display: none; }
+.lot img { max-width: 100%; height: auto; }

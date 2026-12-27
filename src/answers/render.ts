@@ -8,6 +8,8 @@
 //   ladderHtml(rungs)    "How big is that?": every rung on one log axis, the jump in words
 //   figureHtml(a)        published figures as points (not comparable) or one study's range against the claim
 
+import { shown } from '../lots/code';
+import { lotPath } from '../lots/words';
 import { esc } from '../present/format';
 import { needsClaim } from './og';
 import { replySection } from './reply';
@@ -145,9 +147,9 @@ export function calcsHtml(keys: string[], calcs: Record<string, Calc>): string {
   return `<h2 class="sums-h">Hum’s sums</h2><ul class="sums">${keys.map((k) => `<li class="num">${esc(calcs[k]!.text)}</li>`).join('')}</ul>`;
 }
 
-export function citeText(a: Answer, sources: Record<string, AnswerSource>): string {
+export function citeText(a: Answer, sources: Record<string, AnswerSource>, code?: string): string {
   const first = sources[a.cites[0]!]!;
-  return `${first.publisher}, as quoted in Hum, “${a.q}”, ${SITE}${answerUrl(a.slug)} (quote checked ${dateWords(first.retrieved)}).`;
+  return `${first.publisher}, as quoted in Hum, “${a.q}”, ${SITE}${answerUrl(a.slug)} (quote checked ${dateWords(first.retrieved)}${code ? `; number code Hum ${shown(code)}` : ''}).`;
 }
 
 /** A sentence with one stop at its end, whether or not the text already has it. */
@@ -176,7 +178,7 @@ export function embedCode(a: Pick<Answer, 'slug' | 'q' | 'result' | 'stamp' | 'h
 /* ---------- share ---------- */
 
 /** An answer's share card (question, verdict, one-line answer), the same image link previews use. */
-export const shareImage = (url: string) => { const m = /\/q\/([a-z0-9-]+)$/.exec(url); return m ? `/og/q/${m[1]}.png` : ''; };
+export const shareImage = (url: string) => { const m = /\/q\/([a-z0-9-]+)(?:#.*)?$/.exec(url); return m ? `/og/q/${m[1]}.png` : ''; };
 
 export const shareHtml = (text: string, url: string) =>
   `<div class="share js-only" data-share-text="${esc(text)}" data-share-url="${esc(url)}"${shareImage(url) ? ` data-share-image="${shareImage(url)}"` : ''}><button type="button" class="btn">Share</button>${shareImage(url) ? `<a class="share-img" href="${shareImage(url)}" download>Save as image</a>` : ''}<span class="share-done" aria-live="polite"></span></div>
@@ -291,6 +293,14 @@ export const afterPlain = (a: Pick<Answer, 'answer' | 'plain'>): string => {
   return m && a.plain.startsWith(m[1]!) ? a.answer.slice(m[0].length) : a.answer;
 };
 
+/** The link people send. The code after the # stays in their browser; when the number has changed since, the page says so (src/answer-page.ts). */
+export const sharedUrl = (slug: string, src: Pick<AnswersSource, 'codes'>): string => `${SITE}${answerUrl(slug)}${src.codes?.[slug] ? `#n-${src.codes[slug]!.toLowerCase()}` : ''}`;
+/** On an answer: the code of its number. */
+export function codeLine(slug: string, src: Pick<AnswersSource, 'codes'>): string {
+  const c = src.codes?.[slug];
+  return c ? `<p class="numcode" data-lot="${c}">Number code: <a href="${lotPath(c)}">Hum <b class="num">${shown(c)}</b></a>. <span class="muted">Copy it along with the number, and anyone can check later if it still holds.</span></p>` : '';
+}
+
 export function answerPage(a: Answer, src: AnswersSource): string {
   const bySlug = new Map(src.answers.map((x) => [x.slug, x]));
   const inTopic = src.answers.filter((x) => x.cat === a.cat).length;
@@ -309,6 +319,7 @@ ${verdict}
 <div class="full"><p class="k">In more detail</p>${paragraphs(afterPlain(a)).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 <p class="dates muted">${datesLine(a, src)}</p>
 ${correctionNote(a.slug, src)}
+${codeLine(a.slug, src)}
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
 ${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
 ${placeLine(a.slug)}
@@ -324,13 +335,13 @@ ${a.rung ? `<details><summary>How big is that?</summary><div>${ladderHtml(src.la
 ${a.why ? `<details><summary>${a.stamp === 'NO' || a.stamp === 'PARTLY' ? 'Why the claim misleads' : 'Behind the answer'}</summary><div><p>${esc(a.why)}</p></div></details>` : ''}
 <details><summary>What nobody knows yet</summary><div><ul class="plain">${a.dontknow.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
 <details><summary>Sources (${a.cites.length})</summary><div>${sourcesHtml(a.cites, src.sources)}${calcsHtml(a.calcs, src.calcs)}</div></details>
-<details><summary>Cite this</summary><div><p>${esc(citeText(a, src.sources))}</p><p class="muted">Cite the original source first; Hum is where you found it.</p></div></details>
+<details><summary>Cite this</summary><div><p>${esc(citeText(a, src.sources, src.codes?.[a.slug]))}</p><p class="muted">Cite the original source first; Hum is where you found it.</p></div></details>
 <details class="no-print"><summary>Put this on your site</summary><div><p>This code shows the answer’s card with a link back to its sources.</p><pre class="embed" id="embed-code" tabindex="0"><code>${esc(embedCode(a))}</code></pre><p class="js-only"><button type="button" class="btn" data-copy="embed-code">Copy the code</button> <span class="muted" id="embed-done" aria-live="polite"></span></p><p class="muted">The card is a plain picture and a link. No script from Hum runs on your page, and Hum sets no cookies.</p></div></details>
 ${UNITS_HTML}
 </div>
 ${wordsLine(a, src)}
 ${replySection(a)}
-<section aria-labelledby="send-h"><h2 id="send-h">Send this answer</h2><p class="muted">${esc(a.share)}</p>${shareHtml(a.share, SITE + answerUrl(a.slug))}</section>
+<section aria-labelledby="send-h"><h2 id="send-h">Send this answer</h2><p class="muted">${esc(a.share)}</p>${shareHtml(a.share, sharedUrl(a.slug, src))}</section>
 <section aria-labelledby="next-h"><h2 id="next-h">Next questions</h2><ul class="next">${nexts}</ul>${inTopic > 1 ? `<p class="words"><a class="all-topic" href="/topics/${topicSlug(a.cat)}">All ${inTopic} answers about “${esc(a.cat)}”</a></p>` : ''}</section>
 </article>`;
 }

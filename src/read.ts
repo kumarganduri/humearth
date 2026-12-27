@@ -19,6 +19,8 @@ const FROM = {
 
 interface Came { from: keyof typeof FROM; y: number }
 
+/** A story that quotes Hum with a number's code: whether each still holds goes on top. Loaded only then. */
+const HAS_CODE = /humearth\.org\/n\/|#n-[0-9a-z]{6}|\bhum\W{1,3}[0-9a-z]{3}-?[0-9a-z]{3}\b/i;
 function start() {
   const json = $('read-data')?.textContent, root = $('rd'), box = $<HTMLTextAreaElement>('rd-t'), inn = $('rd-in'), out = $('rd-out'), msg = $('rd-msg');
   if (!json || !root || !box || !inn || !out || !msg) return;
@@ -34,6 +36,7 @@ function start() {
     msg.textContent = '';
     const r: Reading = read(text, d, home);
     out.innerHTML = FROM[from] + readingHtml(r, d) + (cut ? '<p class="muted">This story is very long. Hum read the first 40,000 characters.</p>' : '');
+    if (HAS_CODE.test(text)) void import('./lots/read').then((m) => m.addCodes(out, text)).catch(() => {});
     remember(from);
     out.hidden = false; inn.hidden = true;
     root.classList.add('open');

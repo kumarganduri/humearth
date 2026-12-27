@@ -1,0 +1,56 @@
+// A whole text at once: every code in it, what each says today, and whether the number beside it is the code's own. Pure.
+import { near, shown, tidy, valid } from './code';
+import { heir, numbersOf, stateOf, type Lot, type State } from './ledger';
+
+export type Seen =
+  | { kind: 'lot'; code: string; at: number; lot: Lot; state: State; now: Lot | null; /** The numbers next to the code, when none of them is the code's. */ odd?: string[] }
+  | { kind: 'slip'; code: string; at: number; near: Lot[] }
+  | { kind: 'unknown'; code: string; at: number };
+
+// Only what is written as Hum's: its address, or the word before the code. "COP-26" and "747-400" are nobody's lots.
+const WRITTEN = /(?:humearth\.org\/n\/|#n-|\bhum(?:earth)?(?:\.org)?(?: code| no\.?| lot)?[\s:#(]{1,3})([0-9a-z]{3}[-‐-―\s]?[0-9a-z]{3})(?![0-9a-z])/giu;
+
+/** One code, typed or found. */
+export function look(typed: string, ledger: Lot[], at = 0): Seen | null {
+  const code = tidy(typed); if (!code) return null;
+  const lot = ledger.find((l) => l.code === code);
+  if (lot) return { kind: 'lot', code, at, lot, state: stateOf(lot, ledger), now: heir(lot, ledger) };
+  if (valid(code)) return { kind: 'unknown', code, at };
+  return { kind: 'slip', code, at, near: near(code, ledger.map((l) => l.code)).map((c) => ledger.find((l) => l.code === c)!) };
+}
+
+/** The sentence a code ends or stands in, without the code and its address. */
+function beside(text: string, at: number, end: number): string {
+  const before = text.slice(Math.max(0, at - 400), at), after = text.slice(end, end + 200);
+  const start = Math.max(...[...before.matchAll(/[.!?]["”’)]?\s+(?=[\p{Lu}\d“"])|\n+/gu)].map((m) => m.index + m[0].length), 0);
+  // "… about 23%. (Hum 7K4-9MQ)": the code after the full stop belongs to the sentence before it.
+  let own = before.slice(start); if (!/[\p{L}\d]{2}/u.test(own.replace(/https?:\/\/\S*$|[(\[]\s*$/u, ''))) own = before.trimEnd().replace(/[(\[]?$/, '').replace(/([.!?])\s+(?=[\p{Lu}\d“"])/gu, '$1\n').split(/\n+/).filter(Boolean).at(-1) ?? '';
+  return `${own} ${/^[\s)\].]*(?:$|\n|\p{Lu})/u.test(after) ? '' : after.split(/[.!?](?:\s|$)|\n/)[0]}`;
+}
+const WORDS: Record<string, string> = { zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', twelve: '12', twenty: '20', half: '50', quarter: '25', third: '33' };
+
+export function scan(text: string, ledger: Lot[], max = 100): Seen[] {
+  const out: Seen[] = [], done = new Set<string>();
+  for (const m of text.matchAll(WRITTEN)) {
+    if (out.length >= max) break;
+    const typed = m[1]!, s = look(typed, ledger, m.index); if (!s) continue;
+    // Without its address, a word that happens to be six characters long ("Hum should") isn't a code: a real one has a digit or a dash.
+    if (!/humearth\.org\/n\/|#n-/i.test(m[0]) && s.kind !== 'lot' && !(/\d/.test(typed) && (/[-‐-―]/.test(typed) || valid(s.code) || (s.kind === 'slip' && s.near.length > 0)))) continue;
+    if (s.kind === 'lot') {
+      const said = beside(text, m.index, m.index + m[0].length), found = numbersOf(said), own = new Set([...numbersOf(`${s.lot.result} ${s.lot.plain}`), ...(s.now ? numbersOf(`${s.now.result} ${s.now.plain}`) : [])]);
+      const spelt = (said.toLowerCase().match(/[a-z]+/g) ?? []).map((w) => WORDS[w]).filter((x): x is string => !!x);
+      const years = (n: string) => /^(?:19|20)\d\d$/.test(n);
+      const told = found.filter((n) => !years(n));
+      if (told.length && ![...told, ...spelt].some((n) => own.has(n)) && own.size) s.odd = told;
+    }
+    const k = `${s.code}|${s.kind === 'lot' && s.odd ? s.odd.join() : ''}`; if (done.has(k)) continue;
+    done.add(k); out.push(s);
+  }
+  return out;
+}
+/** One line for a result, as an assistant or a screen reader would get it. */
+export function sayLot(l: Lot, state: State, now: Lot | null): string {
+  const what = `${shown(l.code)} stands for: ${l.stamp ? `${l.claim} ${l.stamp}. ` : `${l.q} `}${l.result}.`;
+  const tail = state === 'holds' ? 'It still holds.' : state === 'gone' ? `Hum took this answer down on ${l.to}.` : `${state === 'wrong' ? 'RECALLED: Hum was wrong.' : 'It has changed.'} From ${l.from} to ${l.to}. Now: ${now ? `${now.stamp && now.stamp !== l.stamp ? `${now.stamp}. ` : ''}${now.result}.` : 'nothing.'}`;
+  return `${what} ${tail}`;
+}

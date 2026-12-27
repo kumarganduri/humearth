@@ -22,6 +22,7 @@
     "check:quotes": "tsx scripts/check-quotes.ts",
     "dig": "tsx scripts/dig.ts",
     "night": "tsx scripts/night.ts",
+    "lots:check": "tsx scripts/lots.ts",
     "witness:check": "tsx scripts/witness-check.ts",
     "asked": "tsx scripts/asked.ts"
   },

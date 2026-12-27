@@ -384,6 +384,12 @@
       "keys": "convert converter conversion converting unit units megawatt megawatts gigawatt gigawatts terawatt kilowatt mw gw twh gwh mwh kwh equals equivalent equivalents headline; how much is a gigawatt; how much is a megawatt; what is a gigawatt"
     },
     {
+      "href": "/code",
+      "q": "Does this number still hold?",
+      "sub": "Type in the code next to any number of Hum’s",
+      "keys": "code codes lot number check verify recall recalled still true valid outdated old changed corrected scan"
+    },
+    {
       "href": "/forecasts",
       "q": "Forecasts, marked: how good were the old predictions?",
       "sub": "What people said data centres would use by a year that has come, next to what came",

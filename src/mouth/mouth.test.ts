@@ -2,13 +2,14 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { onRequest, originAllowed } from '../../functions/mcp';
 import type { AnswersSource } from '../answers/types';
+import { openLots, type Lot } from '../lots/ledger';
 import { nightFiles } from '../night/files';
 import { nightData } from '../night/page';
 import { machineData } from './data';
 import { handle, headerValue, MAX_BODY, type Reply } from './server';
 import { INSTRUCTIONS, TOOLS } from './tools';
 
-const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource, d = machineData(src, '2026-12-27', nightData(nightFiles(src)));
+const LOTS = JSON.parse(readFileSync('data/lots.json', 'utf8')) as Lot[], src = { ...JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')), codes: Object.fromEntries([...openLots(LOTS)].map(([s, l]) => [s, l.code])) } as AnswersSource, d = machineData(src, '2026-12-27', nightData(nightFiles(src)), LOTS);
 const V = '2026-07-28', P = 'io.modelcontextprotocol/';
 type R = { jsonrpc: string; id?: unknown; result?: Record<string, any>; error?: { code: number; message: string; data?: any } };
 const post = (m: unknown, headers: Record<string, string> = {}) => handle({ body: typeof m === 'string' ? m : JSON.stringify(m), header: (n) => headers[n.toLowerCase()] ?? null }, d) as Reply & { body: R };
@@ -140,6 +141,12 @@ describe('the tools', () => {
     expect(r.structuredContent.zones[0].name).toBe('Omaha, Nebraska');
     expect(r.content[0].text).toContain('Don’t give the rise as data centres’ use');
     expect(tool('night_floor', { place: 'Seattle' }).structuredContent.zones).toEqual([]);
+  });
+  it('checks codes: one that holds, one that was recalled, and a false number wearing a real one', () => {
+    const ie = openLots(LOTS).get('ireland')!.code, bad = LOTS.find((l) => l.end === 'wrong')!.code, r = tool('check_codes', { text: `Ireland: 40% (Hum ${ie}). Also Hum ${bad}.` });
+    expect(r.structuredContent.codes.map((c: { state: string }) => c.state)).toEqual(['holds', 'wrong']);
+    expect(r.structuredContent.codes[0].mismatch).toContain('40');
+    expect(tool('search', { query: 'ireland electricity' }).content[0].text).toMatch(/\(Hum [0-9A-Z]{3}-[0-9A-Z]{3}\)/);
   });
   it('gives old forecasts with their mark', () => { const r = tool('old_forecasts', { about: 'ireland' }); expect(r.structuredContent.forecasts[0]).toMatchObject({ mark: 'Too low', place: 'Ireland' }); });
   it('says so when an argument has the wrong name', () => { const r = tool('missing_numbers', { place: 'Ireland' }); expect(r.isError).toBe(true); expect(r.content[0].text).toContain('no argument "place"'); });

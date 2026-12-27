@@ -10,6 +10,10 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/n/*.svg
+  Cache-Control: public, max-age=3600
+  Cross-Origin-Resource-Policy: cross-origin
+
 /promises.ics
   Content-Type: text/calendar; charset=utf-8
   Cache-Control: public, max-age=3600

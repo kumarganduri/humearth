@@ -177,6 +177,8 @@ export interface AnswersSource {
   homes?: Home[];
   /** Launch day (UTC) for Today's numbering. */
   launch: string;
+  /** Not in the file: the code of each answer's number today, put in by the build from the ledger (src/lots/). */
+  codes?: Record<string, string>;
   /** Things Hum got wrong and fixed, shown on /corrections (and on the answer, when it names one). */
   corrections?: Correction[];
   /** Words and units in plain words, shown on /glossary and found by search. */

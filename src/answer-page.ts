@@ -20,6 +20,10 @@ if (line && homes) {
   }
 }
 
+// A link somebody was sent carries the code of the number as it was that day (#n-5am07d). When it has changed since, say so first.
+const had = /^#n-([0-9a-z]{6})$/i.exec(location.hash)?.[1]?.toUpperCase(), mine = document.querySelector<HTMLElement>('[data-lot]');
+if (had && mine && had !== mine.dataset.lot) void import('./lots/sent').then((m) => m.tell(had, mine.dataset.lot!)).catch(() => {});
+
 // A page that isn't there: offer the words in its address as a search.
 const tryIt = document.getElementById('try-search');
 const lost = tryIt ? wordsFromPath(location.pathname) : '';

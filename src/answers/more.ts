@@ -59,6 +59,7 @@ ${facts}
 <h2>Checking a draft or a press release</h2>
 <p><a href="/read">Paste it into Hum’s reader</a>, or <a href="/anywhere">add a Hum button to your browser</a> and open any page in it. The text stays in your browser.</p>
 <h2>Quoting Hum</h2>
+<p><b>Keep the number’s code with it,</b> like Hum 5AM-07D. It’s on every answer. When a number changes, or Hum was wrong, your readers and your desk can <a href="/code">check it</a>, even in print. There is <a href="/recalls.xml">a feed of recalls</a> too.</p>
 <ul class="plain">
 <li>For a number, name the original source first. Hum is where you found it. Each answer has the wording under “Cite this”.</li>
 <li>For Hum’s own verdict or sum, link the answer’s page.</li>

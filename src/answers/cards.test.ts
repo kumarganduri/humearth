@@ -15,7 +15,7 @@ const texts = (svg: string) => [...svg.matchAll(/<text x="([\d.]+)"([^>]*)>(.*?)
 describe('cards for the generated pages', () => {
   it('each page points at its own card, with words for people who can’t see it', () => {
     const pages = answerPages(src);
-    for (const p of CARD_PAGES.filter((x) => !['open-data', 'today', 'guess', 'place', 'witness', 'promises', 'night'].includes(x))) { // written by build-data, a page of its own; /place in place.test.ts
+    for (const p of CARD_PAGES.filter((x) => !['open-data', 'today', 'guess', 'place', 'witness', 'promises', 'night', 'code'].includes(x))) { // written by build-data, a page of its own; /place in place.test.ts
       expect(pages[`${p}.html`], p).toContain(`content="https://humearth.org/og/${p}.png"`);
       expect(pages[`${p}.html`], p).not.toContain('/og/home.png');
     }
