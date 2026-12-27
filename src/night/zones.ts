@@ -24,7 +24,7 @@ export const ZONES: Record<string, Zone> = {
   'ERCO COAS': { name: 'Houston and the Texas coast', where: 'Houston and Galveston', states: 'Texas Houston', slug: 'texas' },
   'ERCO NCEN': { name: 'Dallas and Fort Worth', where: 'Dallas, Fort Worth and north central Texas', states: 'Texas Dallas Fort Worth', slug: 'texas' },
   'ERCO SCEN': { name: 'Austin and San Antonio', where: 'Austin, San Antonio and the towns between', states: 'Texas Austin San Antonio', slug: 'texas' },
-  'ERCO FWES': { name: 'Far West Texas', where: 'Midland and Odessa: oil and gas drilling, and large computing sites', states: 'Texas Midland Odessa Permian', slug: 'texas' },
+  'ERCO FWES': { name: 'Far West Texas', where: 'Midland and Odessa, in the Permian Basin oil fields', states: 'Texas Midland Odessa Permian', slug: 'texas' },
   'ERCO SOUT': { name: 'South Texas', where: 'Corpus Christi, Laredo and the Rio Grande Valley', states: 'Texas Corpus Christi Laredo', slug: 'texas' },
   'ERCO EAST': { name: 'East Texas', where: 'Tyler, Longview and Nacogdoches', states: 'Texas Tyler', slug: 'texas' },
   'ERCO WEST': { name: 'West Texas', where: 'Abilene and San Angelo', states: 'Texas Abilene', slug: 'texas' },
