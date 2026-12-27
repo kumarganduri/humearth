@@ -859,6 +859,110 @@
     }
   ],
   "sources": {
+    "in_cea_26": {
+      "publisher": "Construction World, 21 October 2026, reporting the head of India’s Central Electricity Authority",
+      "quote": "India’s data-centre capacity could increase to 24–26 GW from less than 2 GW currently",
+      "url": "https://www.constructionworld.in/policy-updates-and-economic-news/indias-data-centre-capacity-may-reach-26-gw-says-cea-chairman/99107",
+      "retrieved": "2026-12-27",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "sg_200": {
+      "publisher": "Bernama in The Star, 22 August 2026",
+      "quote": "Singapore has provisionally allocated 200 megawatts (MW) of new data centre (DC) capacity to four operators",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/08/22/singapore-allocates-200mw-of-new-data-centre-capacity-to-four-operators",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "can_ab_20": {
+      "publisher": "Digital Watch Observatory, December 2026",
+      "quote": "lowered the threshold for classifying data centres as large from 75 megawatts (MW) to 20 MW, effective 11 December 2026",
+      "url": "https://dig.watch/updates/canadas-alberta-lowers-data-centre-grid-threshold",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "can_ab_stop": {
+      "publisher": "Digital Watch Observatory, December 2026",
+      "quote": "AESO said it would stop signing new demand transmission service contracts with large data centres that have no associated generation while it assesses how much of that demand the grid can accommodate.",
+      "url": "https://dig.watch/updates/canadas-alberta-lowers-data-centre-grid-threshold",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "coal_rehear": {
+      "publisher": "Sidley Austin (law firm), 7 December 2026",
+      "quote": "The court denied the government’s petition for rehearing en banc, leaving intact its September 11 ruling",
+      "url": "https://energyinfrastructurepulse.sidley.com/2026/12/07/d-c-circuit-wont-revisit-decision-condemning-does-use-of-202c-emergency-orders/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "coal_campbell_feb": {
+      "publisher": "Sidley Austin (law firm), 7 December 2026",
+      "quote": "The decision does not address the currently effective order , which requires the plant to remain open through February 12, 2027.",
+      "url": "https://energyinfrastructurepulse.sidley.com/2026/12/07/d-c-circuit-wont-revisit-decision-condemning-does-use-of-202c-emergency-orders/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "coal_sherco_due": {
+      "publisher": "US Department of Energy, December 2026",
+      "quote": "Sherco Unit 1 was originally slated to shut down in 2026.",
+      "url": "https://www.energy.gov/node/4861989",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "coal_sherco_why": {
+      "publisher": "MPR News, 21 December 2026, on the order by the US energy secretary",
+      "quote": "cited a sudden increase in electricity demand from data centers and manufacturing along with widespread retirements of power plants",
+      "url": "https://www.mprnews.org/story/2026/12/21/trump-administration-orders-sherco-coal-plant-to-keep-operating",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "coal_sherco": {
+      "publisher": "MPR News, 21 December 2026",
+      "quote": "ordered Unit 1 of the Sherburne County Generating Station in Becker to remain open until March 31",
+      "url": "https://www.mprnews.org/story/2026/12/21/trump-administration-orders-sherco-coal-plant-to-keep-operating",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "de_nov_heat": {
+      "publisher": "DENEFF (German energy efficiency association), on the law passed on 10 December 2026, in German",
+      "quote": "Die Anforderungen an wiederverwendete Energie von 10, 15 bzw. 20 Prozent bleiben gestaffelt nach Inbetriebnahmedatum erhalten.",
+      "url": "https://deneff.org/energieeffizienzgesetz-enefg-novelle-2026-erklaert/",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "de_nov_force": {
+      "publisher": "Netz-Trends, 23 December 2026, in German",
+      "quote": "In Kraft tritt die Novelle laut Beschlusstext am Tag nach der Verkündung.",
+      "url": "https://www.netz-trends.de/rechenzentren-oekostrompflicht-fristen-2026/",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "de_nov_br": {
+      "publisher": "Netz-Trends, 23 December 2026, in German",
+      "quote": "Der Bundesrat hat die Änderung am 18. Dezember passieren lassen.",
+      "url": "https://www.netz-trends.de/rechenzentren-oekostrompflicht-fristen-2026/",
+      "retrieved": "2026-12-27",
+      "kind": "report",
+      "checked": "page"
+    },
+    "de_nov_green": {
+      "publisher": "Netz-Trends, 23 December 2026, on the law passed by parliament, in German",
+      "quote": "den 1. Januar 2028 für Rechenzentren ab 10 Megawatt installierter Leistung der Informationstechnik und den 1. Januar 2030 für die kleineren Anlagen",
+      "url": "https://www.netz-trends.de/rechenzentren-oekostrompflicht-fristen-2026/",
+      "retrieved": "2026-12-27",
+      "kind": "rule",
+      "checked": "page"
+    },
     "es_rd_limits": {
       "publisher": "Spain, Real Decreto 1032/2026 of 20 November 2026 on data centres, official gazette (BOE), in Spanish",
       "quote": "se establecen valores máximos de PUE de 1,25 y de WUE de 0,1",
@@ -11671,6 +11775,7 @@
     {
       "slug": "bills",
       "added": "2026-10-18",
+      "news": "2026-12-27",
       "type": "claim",
       "cat": "Your bills and the grid",
       "q": "Are data centres making my electricity bill go up?",
@@ -11731,6 +11836,7 @@
     {
       "slug": "blackouts",
       "added": "2026-12-25",
+      "news": "2026-12-27",
       "type": "claim",
       "cat": "Your bills and the grid",
       "q": "Will data centres cause blackouts?",
@@ -12177,6 +12283,7 @@
     {
       "slug": "nuclear-restarts",
       "added": "2026-10-25",
+      "news": "2026-12-27",
       "type": "claim",
       "cat": "Power sources",
       "q": "Are tech companies restarting Three Mile Island to power AI?",
@@ -12881,6 +12988,7 @@
     {
       "slug": "new-gas-plants",
       "added": "2026-11-08",
+      "news": "2026-12-27",
       "type": "claim",
       "cat": "Power sources",
       "q": "Are data centres causing new gas power plants to be built?",
@@ -12935,6 +13043,7 @@
     {
       "slug": "coal-kept-open",
       "added": "2026-11-08",
+      "news": "2026-12-27",
       "type": "claim",
       "cat": "Power sources",
       "q": "Are coal plants being kept open because of data centres?",
@@ -12949,7 +13058,7 @@
       "result": "Some are, and data centres are one of several reasons given",
       "plain": "Partly. Some US coal plants that were due to close are staying open, and data centres are one of the reasons given, usually alongside others such as old plants retiring.",
       "reveal": "Georgia kept two big coal plants running as data centres grow. A US emergency order for a Michigan coal plant names data centres; the government’s announcements for the other plants don’t.",
-      "answer": "Partly. Some US coal plants that were due to close are still open, and data centres are one of the reasons given, usually alongside others. In Georgia, regulators approved Georgia Power’s plan to keep its Bowen and Scherer coal plants running. Together they make 4,000 MW, and they had been due to shut in 2028 and 2035. Georgia Power points to about 8,500 MW of growth in electricity use over six years, and the regulators’ chairman linked the plan to data centre construction in Georgia. Separately, the US Department of Energy has used emergency orders to keep coal units open in Michigan, Washington, Colorado and Florida. Its order for Michigan’s 1,420 MW J.H. Campbell plant names rising demand from new data centres, together with old power plants retiring. Its announcements for the other plants talk about grid reliability and don’t mention data centres. In September 2026 a federal appeals court ruled the first Campbell order unlawful. A newer order ran to November 14, 2026. Hum hasn’t yet checked what followed.",
+      "answer": "Partly. Some US coal plants that were due to close are still open, and data centres are one of the reasons given, usually alongside others. In Georgia, regulators approved Georgia Power’s plan to keep its Bowen and Scherer coal plants running. Together they make 4,000 MW, and they had been due to shut in 2028 and 2035. Georgia Power points to about 8,500 MW of growth in electricity use over six years, and the regulators’ chairman linked the plan to data centre construction in Georgia. Separately, the US Department of Energy has used emergency orders to keep coal units open in several states, Michigan, Washington, Colorado and Florida among them. Its order for Michigan’s 1,420 MW J.H. Campbell plant names rising demand from new data centres, together with old power plants retiring. Its announcements for the plants in Washington, Colorado and Florida talk about grid reliability and don’t mention data centres. In September 2026 a federal appeals court ruled the first Campbell order unlawful. In December the court refused to look at it again. But a newer order, which the ruling doesn’t cover, keeps the plant open to February 12, 2027. In December 2026 the department also ordered a coal unit in Minnesota, due to close at the end of the year, to stay open until March 31. That order names demand from data centres and manufacturing, together with old plants retiring.",
       "world": "The Department of Energy says more than 17 gigawatts of US coal power were saved from going offline in 2025, for all its reasons, not only data centres. Worldwide, the IEA says coal supplies about 30% of the electricity data centres use, and nearly 70% in China.",
       "you": false,
       "why": "Data centres are named as a reason for keeping some coal plants open, but rarely the only one, and most of the emergency orders’ announcements don’t mention them.",
@@ -12966,6 +13075,11 @@
       },
       "share": "Partly: Georgia kept two coal plants (4,000 MW) open as data centres grow, and a US emergency order for Michigan’s Campbell coal plant names data centres. The government’s announcements for the other coal plants don’t mention them.",
       "cites": [
+        "coal_sherco",
+        "coal_sherco_why",
+        "coal_sherco_due",
+        "coal_campbell_feb",
+        "coal_rehear",
         "coal_gp_bowen",
         "coal_gp_growth",
         "coal_ud_dates",
@@ -13269,6 +13383,7 @@
     {
       "slug": "ireland",
       "added": "2026-11-14",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Ireland’s electricity do data centres use?",
@@ -13375,6 +13490,7 @@
     {
       "slug": "uk",
       "added": "2026-11-14",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of the UK’s electricity do data centres use?",
@@ -13476,6 +13592,7 @@
     {
       "slug": "india",
       "added": "2026-11-14",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much electricity do India’s data centres use?",
@@ -13492,7 +13609,7 @@
       "result": "About 13 TWh in 2024, under 1% of India’s electricity",
       "plain": "Less than 1% of India’s electricity in 2024, by one research firm’s estimate, against about 1.5% worldwide. It could reach 2.6% by 2030.",
       "reveal": "That’s an estimate by S&P Global, a research firm. It expects 57 TWh by 2030. India’s government publishes capacity (MW), not yearly use (TWh).",
-      "answer": "About 13 TWh in 2024. That is an estimate by S&P Global, a research firm, as reported by Indian news outlets. It was about 0.84% of all the electricity generated in India. S&P expects 57 TWh by 2030, about 4.4 times as much, or 2.6% of generation. India’s government doesn’t publish how much electricity data centres use in a year. It publishes capacity: the most power they can draw at one moment. That was around 375 MW in 2020 and 1.57 GW in August 2026, about 4.2 times as much. The government expects nearly 8 GW by 2030, and its Central Electricity Authority says demand could reach 17 GW by 2031–32. Capacity (MW or GW) is not the same as energy used over a year (TWh), because data centres don’t run flat out all the time. Most of India’s electricity comes from fossil fuels: 73% of generation in 2025, by Ember, an energy research group. Ember says emissions from India’s power plants have grown because the country burns more coal.",
+      "answer": "About 13 TWh in 2024. That is an estimate by S&P Global, a research firm, as reported by Indian news outlets. It was about 0.84% of all the electricity generated in India. S&P expects 57 TWh by 2030, about 4.4 times as much, or 2.6% of generation. India’s government doesn’t publish how much electricity data centres use in a year. It publishes capacity: the most power they can draw at one moment. That was around 375 MW in 2020 and 1.57 GW in August 2026, about 4.2 times as much. The government expects nearly 8 GW by 2030, and its Central Electricity Authority says demand could reach 17 GW by 2031–32. In October 2026 its head said capacity could grow to between 24 and 26 GW. Capacity (MW or GW) is not the same as energy used over a year (TWh), because data centres don’t run flat out all the time. Most of India’s electricity comes from fossil fuels: 73% of generation in 2025, by Ember, an energy research group. Ember says emissions from India’s power plants have grown because the country burns more coal.",
       "world": "India’s 13 TWh was about 3% of the 415 TWh that data centres used worldwide in 2024. The US used 45% (IEA).",
       "you": false,
       "why": "India’s digital economy is growing fast, and cloud and AI companies are building there. The government has backed it with tax breaks and cheaper loans for data centres.",
@@ -13533,6 +13650,7 @@
       },
       "share": "India’s data centres used about 13 TWh of electricity in 2024, under 1% of the country’s total (S&P Global estimate). That could reach 57 TWh by 2030.",
       "cites": [
+        "in_cea_26",
         "in_twh",
         "in_share",
         "in_cap",
@@ -13555,6 +13673,7 @@
     {
       "slug": "singapore",
       "added": "2026-11-14",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Singapore’s electricity do data centres use?",
@@ -13571,7 +13690,7 @@
       "result": "About 7% in 2020, and reported at just over a tenth by 2024",
       "plain": "About 7% in 2020, by the government’s count. A news report puts it at just over a tenth in 2024, almost twice as much.",
       "reveal": "The government’s figure for 2020 was 3.40 TWh. A news report puts 2024 at about 6.5 TWh, about 1.9 times as much.",
-      "answer": "About 7% of Singapore’s electricity consumption in 2020, or 3.40 TWh, the government told Parliament. In 2019 it was 5.3%, or 2.75 TWh. Eco-Business, a news site, reports about 6.5 TWh in 2024, slightly more than a tenth of the country’s total. That is about 1.9 times the 2020 figure. Singapore is small and short of land and clean power. So in 2019 the government paused new data centres. It lifted the pause in 2022, but new capacity is handed out in small lots: about 80 MW in the first round, and at least 300 MW more planned. Singapore already has more than 70 data centres, with over 1.4 GW of capacity between them. Capacity (MW or GW) is the most power they can draw at once, not the energy they use in a year (TWh). About 94% of Singapore’s electricity was generated from natural gas in 2024. A new law will license every data centre of at least 3 MW and set energy-efficiency rules.",
+      "answer": "About 7% of Singapore’s electricity consumption in 2020, or 3.40 TWh, the government told Parliament. In 2019 it was 5.3%, or 2.75 TWh. Eco-Business, a news site, reports about 6.5 TWh in 2024, slightly more than a tenth of the country’s total. That is about 1.9 times the 2020 figure. Singapore is small and short of land and clean power. So in 2019 the government paused new data centres. It lifted the pause in 2022, but new capacity is handed out in small lots: about 80 MW in the first round, and at least 300 MW more planned. In August 2026 it gave out 200 MW, to four companies. Singapore already has more than 70 data centres, with over 1.4 GW of capacity between them. Capacity (MW or GW) is the most power they can draw at once, not the energy they use in a year (TWh). About 94% of Singapore’s electricity was generated from natural gas in 2024. A new law will license every data centre of at least 3 MW and set energy-efficiency rules.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Singapore’s share is several times that, because it is a small country and a hub for the region.",
       "you": false,
       "why": "Singapore is a business and internet hub for Southeast Asia, so many companies want their servers there. The country relies heavily on imported natural gas for its power, so more data centres mostly means burning more gas.",
@@ -13611,6 +13730,7 @@
       },
       "share": "Data centres used about 7% of Singapore’s electricity in 2020 (government figure). A 2024 news report puts it at just over a tenth.",
       "cites": [
+        "sg_200",
         "sg_2020",
         "sg_2024",
         "sg_pause",
@@ -13635,6 +13755,7 @@
     {
       "slug": "bill-dollars",
       "added": "2026-11-14",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Your bills and the grid",
       "q": "How many dollars a month do data centres add to a home electricity bill?",
@@ -13777,6 +13898,7 @@
     {
       "slug": "virginia",
       "added": "2026-11-14",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Virginia’s electricity do data centres use?",
@@ -13863,6 +13985,7 @@
     {
       "slug": "germany",
       "added": "2026-11-14",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Germany’s electricity do data centres use?",
@@ -13879,7 +14002,7 @@
       "result": "About 4%",
       "plain": "About 4% of Germany’s electricity in 2025, by the estimate the government uses. More than a third of its data centres, by size, are around Frankfurt.",
       "reveal": "About 21 TWh in 2025, by the estimate the German government uses. More than a third of the capacity is around Frankfurt.",
-      "answer": "About 4% of Germany’s gross electricity consumption in 2025, or about 21 TWh. Gross consumption is everything the country uses, including what is lost in the grid. The figure is an estimate by the Borderstep Institute, and the German government uses it in its 2026 data-centre strategy. Use has grown: the industry group Bitkom put it at 12 billion kWh (12 TWh) in 2014 and 20 billion kWh in 2024. Germany is Europe’s biggest data-centre market. More than a third of its capacity sits around Frankfurt, which grew up beside the DE-CIX internet exchange and the city’s banks. Germany also has its own rules. Under its Energy Efficiency Act, data centres have had to cover 50% of their electricity with renewable power since 2024, counted over the year, and 100% from 2027. Data centres that open from July 2026 must reuse at least 10% of their energy, for example as heat for buildings. That rises to 20% for those that open from July 2028. Operators must also publish their energy data every year and send it to a federal register. What comes next is uncertain. A study for the economy ministry says German data centres could use about 42 TWh in 2035. The grid regulator plans for about 80 to 115 TWh by 2037, based on projects that companies have reported.",
+      "answer": "About 4% of Germany’s gross electricity consumption in 2025, or about 21 TWh. Gross consumption is everything the country uses, including what is lost in the grid. The figure is an estimate by the Borderstep Institute, and the German government uses it in its 2026 data-centre strategy. Use has grown: the industry group Bitkom put it at 12 billion kWh (12 TWh) in 2014 and 20 billion kWh in 2024. Germany is Europe’s biggest data-centre market. More than a third of its capacity sits around Frankfurt, which grew up beside the DE-CIX internet exchange and the city’s banks. Germany also has its own rules. Under its Energy Efficiency Act, data centres have had to cover 50% of their electricity with renewable power since 2024, counted over the year. It was to be 100% from 2027. In December 2026 parliament passed a law that moves that to 2028 for sites with 10 megawatts or more of computing, and to 2030 for smaller ones. It starts the day after it is published. Data centres that open from July 2026 must reuse at least 10% of their energy, for example as heat for buildings. That rises to 20% for those that open from July 2028, and the new law keeps these steps. Operators must also publish their energy data every year and send it to a federal register. What comes next is uncertain. A study for the economy ministry says German data centres could use about 42 TWh in 2035. The grid regulator plans for about 80 to 115 TWh by 2037, based on projects that companies have reported.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Germany’s 4% is well above the world average. Germany’s 21 TWh is about 4.3% of the 485 TWh that all the world’s data centres used in 2025 (Hum’s arithmetic).",
       "you": false,
       "points": {
@@ -13938,6 +14061,10 @@
       },
       "share": "Data centres use about 4% of Germany’s electricity: about 21 TWh in 2025. More than a third of the capacity is around Frankfurt.",
       "cites": [
+        "de_nov_green",
+        "de_nov_br",
+        "de_nov_force",
+        "de_nov_heat",
         "de_strat_21",
         "de_strat_frankfurt",
         "de_strat_largest",
@@ -13963,6 +14090,7 @@
     {
       "slug": "texas",
       "added": "2026-11-15",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Texas’s electricity do data centres use?",
@@ -14063,6 +14191,7 @@
     {
       "slug": "oregon",
       "added": "2026-11-15",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Oregon’s electricity do data centres use?",
@@ -14168,6 +14297,7 @@
     {
       "slug": "canada",
       "added": "2026-11-15",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Canada’s electricity do data centres use?",
@@ -14184,7 +14314,7 @@
       "result": "About 2.1% in 2023 by the government’s estimate. Another estimate says 1% or less",
       "plain": "About 2.1% in 2023, by the government’s estimate. Another review says 1% or less, and nobody has counted it from electricity meters.",
       "reveal": "The 2.1% is from Natural Resources Canada, up from 1.4% in 2021. A 2025 review puts it at 0.5% to 1%. Nobody has counted it from meters.",
-      "answer": "About 2.1% of Canada’s electricity consumption in 2023, by an estimate from Natural Resources Canada, a federal department. That was up from 1.4% in 2021. It comes from a market study the department paid for. It is not a count from electricity meters. Not everyone agrees. A 2025 review for an energy-efficiency programme set up under the IEA says Canada’s data centres likely use 3 to 6 TWh a year, or 0.5% to 1% of national electricity use. So the government’s figure is about 2 to 4 times the review’s. Most data centres are in a few cities. In 2024 the Canada Energy Regulator reported an estimated 239 across the country, with 81 in Toronto and 48 in Montreal. The department put the power they draw at 520 MW in the Montreal market, 320 MW in Toronto and 46 MW in Vancouver. Megawatts measure power at one moment, not energy over a year. What comes next is uncertain. The regulator’s baseline scenario assumes Canada adds 1.5 GW of data-centre load by 2030 and 3.5 GW by 2050. Its Higher scenario assumes 12 GW by 2050, which adds about 100 TWh to yearly electricity demand. The regulator says it does not give odds for any of its scenarios. The provinces have their own forecasts. Ontario’s grid operator expects data centres to make up 8.6% of the province’s demand in 2050. Hydro-Québec expects data-centre demand to grow by 4.1 TWh from 2023 to 2032. In Alberta, companies have asked to connect roughly 19,565 MW of new data-centre load. That is more than the most power the whole province has ever used in one hour, and about 16 times the 1,200 MW the grid operator allowed in its first stage.",
+      "answer": "About 2.1% of Canada’s electricity consumption in 2023, by an estimate from Natural Resources Canada, a federal department. That was up from 1.4% in 2021. It comes from a market study the department paid for. It is not a count from electricity meters. Not everyone agrees. A 2025 review for an energy-efficiency programme set up under the IEA says Canada’s data centres likely use 3 to 6 TWh a year, or 0.5% to 1% of national electricity use. So the government’s figure is about 2 to 4 times the review’s. Most data centres are in a few cities. In 2024 the Canada Energy Regulator reported an estimated 239 across the country, with 81 in Toronto and 48 in Montreal. The department put the power they draw at 520 MW in the Montreal market, 320 MW in Toronto and 46 MW in Vancouver. Megawatts measure power at one moment, not energy over a year. What comes next is uncertain. The regulator’s baseline scenario assumes Canada adds 1.5 GW of data-centre load by 2030 and 3.5 GW by 2050. Its Higher scenario assumes 12 GW by 2050, which adds about 100 TWh to yearly electricity demand. The regulator says it does not give odds for any of its scenarios. The provinces have their own forecasts. Ontario’s grid operator expects data centres to make up 8.6% of the province’s demand in 2050. Hydro-Québec expects data-centre demand to grow by 4.1 TWh from 2023 to 2032. In Alberta, companies have asked to connect roughly 19,565 MW of new data-centre load. That is more than the most power the whole province has ever used in one hour, and about 16 times the 1,200 MW the grid operator allowed in its first stage. In December 2026 that operator stopped signing new contracts with large data centres that don’t bring power plants of their own, while it works out how much the grid can take. “Large” now starts at 20 MW, down from 75 MW.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Next door in the US it was 4.7% (Berkeley Lab).",
       "you": false,
       "why": "Canada draws data-centre builders with low electricity prices, above all in Quebec and British Columbia, where hydro power is plentiful. Over 80% of its electricity comes from sources that don’t emit, and the cool climate cuts cooling costs (Canada Energy Regulator).",
@@ -14233,6 +14363,8 @@
       },
       "share": "Data centres used about 2.1% of Canada’s electricity in 2023, by Natural Resources Canada’s estimate. Another review says 0.5% to 1%. Nobody has counted it from meters.",
       "cites": [
+        "can_ab_stop",
+        "can_ab_20",
         "ca_nrcan_share",
         "ca_nrcan_study",
         "ca_nrcan_basis",
@@ -14265,6 +14397,7 @@
     {
       "slug": "australia",
       "added": "2026-11-15",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Australia’s electricity do data centres use?",
@@ -14352,6 +14485,7 @@
     {
       "slug": "spain",
       "added": "2026-11-15",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Spain’s electricity do data centres use?",
@@ -14444,6 +14578,7 @@
     {
       "slug": "brazil",
       "added": "2026-11-15",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Brazil’s electricity do data centres use?",
@@ -14909,6 +15044,7 @@
     {
       "slug": "ireland-bills",
       "added": "2026-12-13",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Your bills and the grid",
       "q": "Are data centres pushing up electricity bills in Ireland?",
@@ -14995,6 +15131,7 @@
     {
       "slug": "uk-bills",
       "added": "2026-12-13",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Your bills and the grid",
       "q": "Will data centres raise household energy bills in Great Britain?",
@@ -15061,6 +15198,7 @@
     {
       "slug": "georgia-bills",
       "added": "2026-12-13",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Your bills and the grid",
       "q": "Are data centres pushing up electricity bills in Georgia?",
@@ -15220,6 +15358,7 @@
     {
       "slug": "loudoun",
       "added": "2026-12-13",
+      "news": "2026-12-27",
       "type": "how-much",
       "cat": "Near you",
       "q": "What do data centres mean for Loudoun County?",
@@ -15309,6 +15448,7 @@
     {
       "slug": "air-pollution",
       "added": "2026-12-26",
+      "news": "2026-12-27",
       "type": "claim",
       "cat": "Power sources",
       "q": "Does air pollution from data centres kill people?",

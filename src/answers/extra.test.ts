@@ -188,7 +188,8 @@ describe('on every answer page', () => {
   it('says when it was added and when its quotes were checked', () => {
     const days = one.cites.map((k) => src.sources[k]!.retrieved).sort();
     expect(days[0]).not.toBe(days.at(-1));
-    expect(datesLine(one, src)).toMatch(/^Added \d+ \w+ 2026\. Its quotes were checked on their pages between \d+ \w+ \d{4} and \d+ \w+ \d{4}\.$/);
+    expect(datesLine({ ...one, news: undefined }, src)).toMatch(/^Added \d+ \w+ 2026\. Its quotes were checked on their pages between \d+ \w+ \d{4} and \d+ \w+ \d{4}\.$/);
+    expect(datesLine({ ...one, news: '2026-12-27' }, src)).toMatch(/ Last checked for news on 27 Dec 2026\.$/);
     const sameDay = { ...one, cites: [one.cites[0]!] };
     expect(datesLine(sameDay, src)).toMatch(/checked on their pages on \d+ \w+ \d{4}\.$/);
     for (const a of src.answers) expect(answerPage(a, src)).toContain(`<p class="dates muted">${datesLine(a, src)}</p>`);

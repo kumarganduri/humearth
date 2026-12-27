@@ -4,6 +4,8 @@
 // with --write it saves every result to data/freshness.json, which the site's /sources page is built from.
 // It never fails the build over a source: a changed page is news for a person, not a broken site.
 
+import type { AnswersSource } from '../src/answers/types';
+import { NEWS_DAYS, newsMarkdown, overdue } from './lib/news';
 import { appendFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { archiveAgeDays, ARCHIVE_MAX_DAYS, ARCHIVE_REFUSED, freshnessFile, collectQuotes, decide, HAND_DAYS, dropRunningHeaders, htmlText, isSavedCopy, issueBody, lacksArticle, looksBlocked, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
 
@@ -113,10 +115,12 @@ if (process.argv.includes('--write')) {
   writeFileSync('data/freshness.json', `${JSON.stringify(freshnessFile(results, today), null, 1)}\n`);
   console.log('wrote data/freshness.json');
 }
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMarkdown(d, today));
+const old = overdue(files.answers as AnswersSource, today);
+if (old.length) console.log(`not checked for news in ${NEWS_DAYS} days: ${old.map((a) => a.slug).join(', ')}`);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMarkdown(d, today) + newsMarkdown(old));
 if (withIssue) {
-  const body = issueBody(d, today);
-  const state = d.problems.length ? 'open' : 'closed';
+  const body = issueBody(d, today).replace('\n\n<!-- freshness-state', `\n${newsMarkdown(old)}\n<!-- freshness-state`);
+  const state = d.problems.length || old.length ? 'open' : 'closed';
   if (issue) await api(`/issues/${issue.number}`, { method: 'PATCH', body: JSON.stringify({ body, state }) });
   else {
     // First run: the issue is created even when all is well, because it also holds the state the next run reads.

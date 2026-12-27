@@ -242,8 +242,9 @@ export function correctionNote(slug: string, src: AnswersSource): string {
 export function datesLine(a: Answer, src: AnswersSource): string {
   const days = a.cites.map((k) => src.sources[k]!.retrieved).sort();
   const first = days[0], last = days.at(-1);
-  if (!first || !last) return `Added ${dateWords(a.added)}.`;
-  return `Added ${dateWords(a.added)}. Its quotes were checked on their pages ${first === last ? `on ${dateWords(last)}` : `between ${dateWords(first)} and ${dateWords(last)}`}.`;
+  const news = a.news ? ` Last checked for news on ${dateWords(a.news)}.` : '';
+  if (!first || !last) return `Added ${dateWords(a.added)}.${news}`;
+  return `Added ${dateWords(a.added)}. Its quotes were checked on their pages ${first === last ? `on ${dateWords(last)}` : `between ${dateWords(first)} and ${dateWords(last)}`}.${news}`;
 }
 
 /** Glossary words that point at this answer, as links (”” when there are none). */

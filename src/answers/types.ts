@@ -115,6 +115,9 @@ export interface Answer {
   slug: string;
   /** The day the answer was added to Hum (YYYY-MM-DD). Orders What’s new and the feed. */
   added: string;
+  /** The day somebody last looked for news that would change it (YYYY-MM-DD). The weekly check lists fast-moving answers
+   *  that are overdue (scripts/lib/news.ts): a quote can still be on its page long after the story has moved on. */
+  news?: string;
   /** The answer in plain words: the verdict and one everyday comparison (phone charges, kettles, km), no energy units.
    *  Shown first on the answer page and on the front door's claim cards. */
   plain: string;

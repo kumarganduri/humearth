@@ -120,6 +120,7 @@ function validateAnswer(a: Answer, src: AnswersSource, slugs: Set<string>, rungs
   // The day the answer first went on Hum: What’s new and the feed are ordered by it.
   if (!str(a.added) || !DATE.test(a.added) || Number.isNaN(Date.parse(a.added))) errs.push(`${key}.added: the day it was added, YYYY-MM-DD`);
   else if (str(src.launch) && a.added < src.launch) errs.push(`${key}.added: ${a.added} is before the launch (${src.launch})`);
+  if (a.news !== undefined && (!str(a.news) || !DATE.test(a.news) || Number.isNaN(Date.parse(a.news)) || a.news < a.added)) errs.push(`${key}.news: the day it was last checked for news, YYYY-MM-DD, not before it was added`);
   if (!CATEGORIES.includes(a.cat)) errs.push(`${key}.cat: unknown category`);
   if (a.type === 'claim') {
     if (!STAMPS.includes(a.stamp!)) errs.push(`${key}.stamp: one of ${STAMPS.join(', ')}`);
