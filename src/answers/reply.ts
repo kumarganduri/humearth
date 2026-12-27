@@ -244,6 +244,7 @@ export function replySection(a: ReplyAnswer): string {
 <p class="muted">A friendly message to send in a chat, with the link to the sources.</p>
 <div class="js-only"><fieldset class="rp-tones"><legend class="sr-only">How should it sound?</legend>${TONES.map(([t, label]) => `<label><input type="radio" name="tone" value="${t}"${t === 'short' ? ' checked' : ''} data-text="${esc(reply(a, t))}" autocomplete="off"><span>${label}</span></label>`).join('')}</fieldset>
 <label class="rp-label" for="rp-text">Your message. You can change any word.</label><textarea id="rp-text" rows="6" autocomplete="off">${esc(first)}</textarea>
+<p class="sr-only" id="rp-say" role="status"></p>
 <div class="rp-ask" id="rp-ask" hidden><p>You changed the message yourself, so Hum left your words alone.</p><div class="rp-do"><button type="button" class="btn" id="rp-new">Replace it</button><button type="button" class="btn quiet" id="rp-keep">Keep my message</button></div></div>
 <div class="rp-do"><button type="button" class="btn solid" id="rp-copy">Copy</button><button type="button" class="btn" id="rp-share" hidden>Share</button><span class="muted" id="rp-done" role="status"></span></div></div>
 <noscript><p class="rp-plain">${esc(first)}</p></noscript></section>`;

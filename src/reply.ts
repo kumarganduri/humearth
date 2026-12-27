@@ -9,7 +9,7 @@ export function startReply() {
   const box = document.getElementById('rp-text') as HTMLTextAreaElement | null;
   if (!box) return;
   const tones = [...document.querySelectorAll<HTMLInputElement>('.rp-tones input')];
-  const ask = $('rp-ask'), done = $('rp-done'), share = $('rp-share');
+  const ask = $('rp-ask'), done = $('rp-done'), say = $('rp-say'), share = $('rp-share');
   const picked = () => tones.find((t) => t.checked) ?? tones[0]!;
   /** The tone whose message was last put in the box, and that message: anything else there is the visitor's own. */
   let from = picked(), written = '';
@@ -21,16 +21,17 @@ export function startReply() {
     box.value = from.dataset.text!;
     written = box.value;
     ask.hidden = true;
+    done.textContent = '';
     fit();
   };
   for (const t of tones) t.addEventListener('change', () => {
-    if (box.value !== written) { ask.hidden = false; done.textContent = 'You changed the message yourself, so it stays. You can replace it.'; return; }
+    if (box.value !== written) { ask.hidden = false; say.textContent = 'You changed the message yourself, so Hum left your words alone. You can replace them with the button after the box.'; return; }
     write();
-    done.textContent = 'The message has changed.';
+    say.textContent = 'The message has changed.';
   });
-  box.addEventListener('input', () => { fit(); done.textContent = ''; if (box.value === written) ask.hidden = true; });
-  $('rp-new').addEventListener('click', () => { write(); box.focus(); done.textContent = 'The message has changed.'; });
-  $('rp-keep').addEventListener('click', () => { from.checked = true; ask.hidden = true; done.textContent = ''; box.focus(); });
+  box.addEventListener('input', () => { fit(); done.textContent = say.textContent = ''; if (box.value === written) ask.hidden = true; });
+  $('rp-new').addEventListener('click', () => { write(); box.focus(); say.textContent = 'The message has changed.'; });
+  $('rp-keep').addEventListener('click', () => { from.checked = true; ask.hidden = true; say.textContent = ''; box.focus(); });
 
   $('rp-copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(box.value); done.textContent = 'Copied. Paste it in your chat.'; }

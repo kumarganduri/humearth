@@ -19,7 +19,7 @@ test('A link opens the page at the reply, and the message follows the tone', asy
   expect(await box(page).evaluate((t) => t.scrollHeight - t.clientHeight)).toBeLessThanOrEqual(0);
   await page.getByLabel('Just asking').check();
   await expect(box(page)).toHaveValue(/^Do you mean everyday chatting, or heavy use\?/);
-  await expect(page.locator('#rp-done')).toHaveText('The message has changed.');
+  await expect(page.locator('#rp-say')).toHaveText('The message has changed.');
   expect(sent.filter((u) => !/\/fonts\//.test(u))).toEqual([]);
   expect(page.url()).toMatch(/\/q\/flight#reply$/);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length)).toBe(0);
