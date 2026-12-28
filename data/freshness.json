@@ -1,10 +1,10 @@
 {
- "checkedOn": "2026-12-21",
+ "checkedOn": "2026-12-28",
  "counts": {
-  "found": 483,
+  "found": 1114,
   "changed": 0,
   "missing": 0,
-  "down": 119,
+  "down": 160,
   "saved": 51
  },
  "results": [
@@ -71,6 +71,16 @@
    "url": "https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf",
    "status": "down",
    "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ae_khazna_comm",
+   "url": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ae_khazna_done",
+   "url": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/",
+   "status": "found"
   },
   {
    "where": "answers:sources.ae_ksa_2024",
@@ -254,14 +264,95 @@
    "note": "HTTP 403; the Internet Archive isn’t letting the check in"
   },
   {
-   "where": "answers:sources.altman",
-   "url": "https://blog.samaltman.com/the-gentle-singularity",
+   "where": "answers:sources.ap_650",
+   "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ap_far",
+   "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ap_fossil",
+   "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ap_grid",
+   "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ap_mem_1pct",
+   "url": "https://www.space.com/astronomy/earth/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood",
    "status": "found"
   },
   {
-   "where": "answers:sources.altman_water",
-   "url": "https://blog.samaltman.com/the-gentle-singularity",
+   "where": "answers:sources.ap_mem_company",
+   "url": "https://www.space.com/astronomy/earth/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood",
    "status": "found"
+  },
+  {
+   "where": "answers:sources.ap_mem_nomonitor",
+   "url": "https://www.space.com/astronomy/earth/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ap_mem_sat",
+   "url": "https://www.space.com/astronomy/earth/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ap_mit_rise",
+   "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ap_nbc_turbines",
+   "url": "https://www.nbcnews.com/news/us-news/naacp-musk-xai-supercomputer-colossus-memphis-tennessee-rcna213490",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ap_range",
+   "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ap_selc_30m",
+   "url": "https://www.wsmv.com/2026/02/16/xai-gas-plants-raises-potential-health-concerns-mid-south-study-shows/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ap_selc_41",
+   "url": "https://www.wsmv.com/2026/02/16/xai-gas-plants-raises-potential-health-concerns-mid-south-study-shows/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ap_ucr_2028",
+   "url": "https://arxiv.org/pdf/2412.06288v4",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ap_ucr_433",
+   "url": "https://arxiv.org/pdf/2412.06288v4",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ap_ucr_va",
+   "url": "https://arxiv.org/pdf/2412.06288v4",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ap_under",
+   "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
   },
   {
    "where": "answers:sources.au_4e_banks",
@@ -389,6 +480,96 @@
    "note": "the page that loaded wasn’t the article (a consent or bot page); the Internet Archive isn’t letting the check in"
   },
   {
+   "where": "answers:sources.bg_c_1877",
+   "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=241264",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_c_288",
+   "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=241264",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_c_45",
+   "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=241264",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_c_events",
+   "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=241264",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_c_heat",
+   "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=241264",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_dck_tier4",
+   "url": "https://www.datacenterknowledge.com/build-design/virginia-deq-revises-data-center-generator-rules-as-community-pushback-builds",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_epa_doe",
+   "url": "https://www.epa.gov/stationary-sources-air-pollution/clean-air-act-resources-data-centers",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_epa_limit",
+   "url": "https://www.law.cornell.edu/cfr/text/40/60.4211",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_j_4",
+   "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_j_7",
+   "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_j_8000",
+   "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_j_9000",
+   "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_j_local",
+   "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_j_outages",
+   "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_j_tests",
+   "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_v_5",
+   "url": "https://news.vcu.edu/article/northern-virginia-data-center-air-pollution-rivals-power-plant-emissions",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_w_24",
+   "url": "https://www.yahoo.com/news/us/articles/virginia-couldnt-stop-sterling-data-192539891.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bg_w_never",
+   "url": "https://www.yahoo.com/news/us/articles/virginia-couldnt-stop-sterling-data-192539891.html",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.bigdc_crusoe",
    "url": "https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts",
    "status": "found"
@@ -425,6 +606,11 @@
    "status": "found"
   },
   {
+   "where": "answers:sources.bills_imm_294",
+   "url": "https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2026/2026q3-som-pjm-sec1.pdf",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.bills_imm_forecast",
    "url": "https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2026/2026q2-som-pjm-sec1.pdf",
    "status": "found"
@@ -441,7 +627,7 @@
   },
   {
    "where": "answers:sources.bills_imm_wholesale",
-   "url": "https://www.monitoringanalytics.com/reports/presentations/2026/IMM_MC_Market_Monitor_Report_20260819.pdf",
+   "url": "https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2026/2026q3-som-pjm-sec1.pdf",
    "status": "found"
   },
   {
@@ -467,6 +653,81 @@
   {
    "where": "answers:sources.bills_opc_other",
    "url": "https://content.govdelivery.com/accounts/MDOPC/bulletins/4006939",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_auction",
+   "url": "https://www.datacenterknowledge.com/ai-data-centers/pjm-auction-falls-16-3-gw-short-of-needed-power-as-data-center-demand-grows",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_dominion_lights",
+   "url": "https://www.rtoinsider.com/137301-line-fault-causes-3-gw-in-data-center-load-to-drop-in-virginia/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_grid_strategies",
+   "url": "https://www.utilitydive.com/news/nerc-overstates-reliability-risks-ltra-grid-strategies/814292/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_nerc_13",
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_nerc_1500",
+   "url": "https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_nerc_backup",
+   "url": "https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_nerc_future",
+   "url": "https://nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_pjm_2027",
+   "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_pjm_3800",
+   "url": "https://www.utilitydive.com/news/pjm-nerc-data-center-crypto-reliability-standards/827653/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_pjm_area",
+   "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_pjm_build",
+   "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_pjm_controlled",
+   "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_pjm_driver",
+   "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_pjm_first",
+   "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.bo_pjm_last",
+   "url": "https://tedmag.com/pjm-warns-of-outages-by-2027-as-data-centers-strain-grid/",
    "status": "found"
   },
   {
@@ -550,6 +811,106 @@
    "status": "found"
   },
   {
+   "where": "answers:sources.ca2_cec_2040pk",
+   "url": "https://www.energy.ca.gov/programs-and-topics/topics/data-centers",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_cec_40",
+   "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=271379",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_cec_nev",
+   "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=271379",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_cec_now",
+   "url": "https://www.energy.ca.gov/programs-and-topics/topics/data-centers",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_cec_req",
+   "url": "https://www.energy.ca.gov/sites/default/files/2026-08/Data_Center_Data_Collection_and_Forecasting_ada.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_cec_total",
+   "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=271379",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_clean",
+   "url": "https://www.energy.ca.gov/data-reports/energy-almanac/california-electricity-data/2025-total-system-electric-generation",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_cpuc30",
+   "url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M574/K576/574576861.PDF",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_epri_row",
+   "url": "https://restservice.epri.com/publicdownload/000000003002028905/0/Product",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_law_7",
+   "url": "https://calmatters.org/economy/technology/2026/09/new-california-laws-data-centers/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_law_dcc",
+   "url": "https://calmatters.org/economy/technology/2026/09/new-california-laws-data-centers/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_monthly",
+   "url": "https://www.utilitydive.com/news/california-tightens-oversight-of-data-center-energy-use-grid-costs/831037/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_mpark",
+   "url": "https://www.kqed.org/news/12100746/newsom-signs-new-restrictions-on-data-center-development",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_n10_dark",
+   "url": "https://calmatters.org/environment/2025/11/data-center-environmental-report/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_n10_twh",
+   "url": "https://calmatters.org/environment/2025/11/data-center-environmental-report/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_n10_water",
+   "url": "https://calmatters.org/environment/2025/11/data-center-environmental-report/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_svp_55",
+   "url": "https://autl.assembly.ca.gov/media/1404",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_svp_58",
+   "url": "https://autl.assembly.ca.gov/media/1404",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_svp_first",
+   "url": "https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/42db5a5",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca2_svp_rates",
+   "url": "https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/42db5a5",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.ca_4e_share",
    "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
    "status": "found"
@@ -568,6 +929,16 @@
    "where": "answers:sources.ca_ab_requests",
    "url": "https://web.archive.org/web/20261108155437/https://www.alberta.ca/datacentres/grid",
    "status": "saved"
+  },
+  {
+   "where": "answers:sources.ca_c_41",
+   "url": "https://simonpcouch.com/blog/2026-01-20-cc-impact/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_c_napkin",
+   "url": "https://simonpcouch.com/blog/2026-01-20-cc-impact/",
+   "status": "found"
   },
   {
    "where": "answers:sources.ca_cer_cm",
@@ -605,6 +976,46 @@
    "status": "found"
   },
   {
+   "where": "answers:sources.ca_h_anthropic",
+   "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_h_day",
+   "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_h_prompt",
+   "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_h_range",
+   "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_h_reread",
+   "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_h_session",
+   "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_h_tail",
+   "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_h_year",
+   "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.ca_ieso_2050",
    "url": "https://www.ieso.ca/Powering-Tomorrow/2026/2026-Annual-Planning-Outlook-in-5-Graphs-and-a-Map",
    "status": "found"
@@ -627,6 +1038,228 @@
   {
    "where": "answers:sources.ca_nrcan_study",
    "url": "https://oee.nrcan.gc.ca/publications/statistics/dac/2024/index.cfm",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_t_134",
+   "url": "https://arxiv.org/abs/2610.39846",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_t_least",
+   "url": "https://arxiv.org/pdf/2610.39846",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ca_t_none",
+   "url": "https://arxiv.org/pdf/2610.39846",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.can_ab_20",
+   "url": "https://dig.watch/updates/canadas-alberta-lowers-data-centre-grid-threshold",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.can_ab_stop",
+   "url": "https://dig.watch/updates/canadas-alberta-lowers-data-centre-grid-threshold",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_169",
+   "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_36",
+   "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.cl_aquifer",
+   "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.cl_cen",
+   "url": "https://www.emol.com/noticias/Economia/2026/02/12/1191254/data-centers-chile.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_cidh",
+   "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_court",
+   "url": "https://www.latercera.com/pulso/noticia/segundo-tribunal-ambiental-anula-parcialmente-aprobacion-de-proyecto-cerrillos-data-center-y-ordena-incorporar-efectos-del-cambio-climatico-en-la-evaluacion-ambiental/KWPRU6PQ2NDSPHXBXO3S6D4UAU/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_court_why",
+   "url": "https://www.latercera.com/pulso/noticia/segundo-tribunal-ambiental-anula-parcialmente-aprobacion-de-proyecto-cerrillos-data-center-y-ordena-incorporar-efectos-del-cambio-climatico-en-la-evaluacion-ambiental/KWPRU6PQ2NDSPHXBXO3S6D4UAU/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_dropped",
+   "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_energy",
+   "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.cl_g_2024",
+   "url": "https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_g_2025",
+   "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_g_replenish",
+   "url": "https://blog.google/company-news/outreach-and-initiatives/sustainability/water-resilience-chile/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_green",
+   "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.cl_new",
+   "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.cl_rights",
+   "url": "https://havanatimes.org/features/chile-google-switches-from-water-to-air-to-cool-data-center/",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.cl_rule",
+   "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_rule_date",
+   "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_rule_old",
+   "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/de-pasillo/2026/08/22/solicitan-a-cidh-pedir-explicaciones-a-chile-por-cambiar-regulaciones-a-medida-de-data-centers.shtml",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_under1",
+   "url": "https://www.infraestructurapublica.cl/?p=94851",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cl_unknown",
+   "url": "https://doble-espacio.uchile.cl/desorden-regulacion-data-centers-en-chile/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_2026_ids",
+   "url": "https://news.bjd.com.cn/2026/12/19/12073616.shtml",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_2026_total",
+   "url": "https://news.bjd.com.cn/2026/12/19/12073616.shtml",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_bnef_2035",
+   "url": "https://www.caixinglobal.com/2025-03-22/ai-boom-puts-pressure-on-chinas-power-grid-as-data-centers-eat-up-electricity-102300894.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_caixin_2024",
+   "url": "https://www.caixinglobal.com/2025-03-22/ai-boom-puts-pressure-on-chinas-power-grid-as-data-centers-eat-up-electricity-102300894.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_ember_fossil",
+   "url": "https://ember-energy.org/countries-and-regions/china/",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.cn_iea_2024",
+   "url": "https://www.carbonbrief.org/explainer-how-china-is-managing-the-rising-energy-demand-from-data-centres/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_nda_2025",
+   "url": "https://paper.people.com.cn/zgnyb/pc/content/202607/20/content_30170400.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_nea_2025",
+   "url": "https://www.news.cn/energy/20260527/256ffafb3ebc4f5fb82a8ab11009f84b/c.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_nea_2030",
+   "url": "https://www.news.cn/energy/20260527/256ffafb3ebc4f5fb82a8ab11009f84b/c.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_nea_hubs",
+   "url": "https://www.news.cn/energy/20260527/256ffafb3ebc4f5fb82a8ab11009f84b/c.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_opinion_2026",
+   "url": "https://www.ndrc.gov.cn/wsdwhfz/202607/t20260727_1406700.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_plan_certs",
+   "url": "https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_plan_green",
+   "url": "https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_rystad_2030",
+   "url": "https://www.rystadenergy.com/news/chinas-data-center-capacity-doubling-of-power",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_rystad_basis",
+   "url": "https://www.rystadenergy.com/news/chinas-data-center-capacity-doubling-of-power",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_total_2025",
+   "url": "https://www.news.cn/fortune/20260119/96f096dfa30c405c8f0820da4d03eb90/c.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.cn_water_cwr",
+   "url": "https://thestar.com.my/tech/tech-news/2024/04/17/chinas-thirsty-data-centres-ai-industry-could-use-more-water-than-size-of-south-koreas-population-by-2030-report-warns",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.coal_campbell_feb",
+   "url": "https://energyinfrastructurepulse.sidley.com/2026/12/07/d-c-circuit-wont-revisit-decision-condemning-does-use-of-202c-emergency-orders/",
    "status": "found"
   },
   {
@@ -689,6 +1322,26 @@
    "url": "https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai",
    "status": "down",
    "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.coal_rehear",
+   "url": "https://energyinfrastructurepulse.sidley.com/2026/12/07/d-c-circuit-wont-revisit-decision-condemning-does-use-of-202c-emergency-orders/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.coal_sherco",
+   "url": "https://www.mprnews.org/story/2026/12/21/trump-administration-orders-sherco-coal-plant-to-keep-operating",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.coal_sherco_due",
+   "url": "https://www.energy.gov/node/4861989",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.coal_sherco_why",
+   "url": "https://www.mprnews.org/story/2026/12/21/trump-administration-orders-sherco-coal-plant-to-keep-operating",
+   "status": "found"
   },
   {
    "where": "answers:sources.coal_ud_dates",
@@ -781,6 +1434,26 @@
    "url": "https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html",
    "status": "down",
    "note": "fetch failed; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.de_nov_br",
+   "url": "https://www.netz-trends.de/rechenzentren-oekostrompflicht-fristen-2026/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.de_nov_force",
+   "url": "https://www.netz-trends.de/rechenzentren-oekostrompflicht-fristen-2026/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.de_nov_green",
+   "url": "https://www.netz-trends.de/rechenzentren-oekostrompflicht-fristen-2026/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.de_nov_heat",
+   "url": "https://deneff.org/energieeffizienzgesetz-enefg-novelle-2026-erklaert/",
+   "status": "found"
   },
   {
    "where": "answers:sources.de_strat_21",
@@ -978,11 +1651,6 @@
    "status": "found"
   },
   {
-   "where": "answers:sources.epoch_03",
-   "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
-   "status": "found"
-  },
-  {
    "where": "answers:sources.epoch_100k",
    "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
    "status": "found"
@@ -1008,6 +1676,11 @@
    "status": "found"
   },
   {
+   "where": "answers:sources.es_aelec",
+   "url": "https://aelec.es/wp-content/uploads/2026/05/centros-datos-espana-informe.pdf",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.es_dnv_madrid",
    "url": "https://www.dnv.es/news/2025/dnv-preve-que-los-centros-de-datos-espanoles/",
    "status": "found"
@@ -1015,6 +1688,11 @@
   {
    "where": "answers:sources.es_dnv_twh",
    "url": "https://www.dnv.es/news/2025/dnv-preve-que-los-centros-de-datos-espanoles/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.es_eurostat",
+   "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
    "status": "found"
   },
   {
@@ -1046,23 +1724,38 @@
    "note": "HTTP 403; the Internet Archive isn’t letting the check in"
   },
   {
-   "where": "answers:sources.es_rd_1mw",
-   "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/08/27-08-26/270826NdP.RD%20Centros%20de%20Datos.pdf",
+   "where": "answers:sources.es_rd_10mw",
+   "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
    "status": "found"
   },
   {
-   "where": "answers:sources.es_rd_500",
-   "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/08/27-08-26/270826NdP.RD%20Centros%20de%20Datos.pdf",
+   "where": "answers:sources.es_rd_500f",
+   "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
    "status": "found"
   },
   {
-   "where": "answers:sources.es_rd_80",
-   "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/08/27-08-26/270826NdP.RD%20Centros%20de%20Datos.pdf",
+   "where": "answers:sources.es_rd_final80",
+   "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
    "status": "found"
   },
   {
-   "where": "answers:sources.es_rd_draft",
-   "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/08/27-08-26/270826NdP.RD%20Centros%20de%20Datos.pdf",
+   "where": "answers:sources.es_rd_force",
+   "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.es_rd_hour",
+   "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.es_rd_limits",
+   "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.es_rd_new",
+   "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-24439-consolidado.pdf",
    "status": "found"
   },
   {
@@ -1073,6 +1766,442 @@
   {
    "where": "answers:sources.es_ree_peak",
    "url": "https://www.ree.es/en/press-office/news/press-release/2025/12/electricity-demand-spain-set-to-continue-its-groth-trend-in-2025",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.et_beef36",
+   "url": "https://ourworldindata.org/carbon-footprint-food-methane",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.et_beef60",
+   "url": "https://ourworldindata.org/environmental-impacts-of-food",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.et_coffee_cup",
+   "url": "https://www.cdp.net/en/insights/brewing-a-sustainable-future-the-carbon-footprint-of-your-coffee",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.et_farms",
+   "url": "https://ourworldindata.org/carbon-footprint-food-methane",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.et_rain",
+   "url": "https://theconversation.com/heres-how-much-water-it-takes-to-make-a-serving-of-beef-and-why-where-it-comes-from-is-so-important-208155",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.et_shirt",
+   "url": "https://mdpi-res.com/d_attachment/sustainability/sustainability-18-04070/article_deploy/sustainability-18-04070.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.et_shirt_g",
+   "url": "https://mdpi-res.com/d_attachment/sustainability/sustainability-18-04070/article_deploy/sustainability-18-04070.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.et_shower",
+   "url": "https://home-water-works.org/indoor-use/showers",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_andrae15",
+   "url": "https://mdpi.com/2078-1547/6/1/117",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_andrae_why",
+   "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_btc",
+   "url": "https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_dc2020",
+   "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_dc2025",
+   "url": "https://www.regie-energie.qc.ca/fr/participants/dossiers/R-4333-2026/doc/R-4333-2026-C-Keel-0011-DDR-Autre-2026_05_22.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_de_2015",
+   "url": "https://www.borderstep.de/wp-content/uploads/2015/12/Borderstep_Rechenzentren_2015_Stand_16_12_2015n-1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_de_2020",
+   "url": "https://www.eco.de/wp-content/uploads/dlm_uploads/2021/04/kurzfassung-ergebnisse-dc-heat.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_de_2021_why",
+   "url": "https://leitwerk.de/media/3d/cb/33/1716280770/Borderstep_Rechenzentren2021.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_de_2025",
+   "url": "https://www.bitkom.org/sites/main/files/2025-11/bitkom-studienbericht-rechenzentren-2025.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_de_2025_why",
+   "url": "https://www.bitkom.org/sites/main/files/2025-11/bitkom-studienbericht-rechenzentren-2025.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_dk_2025",
+   "url": "https://via.ritzau.dk/files/13561237/15022141/445677/da",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_dk_af21",
+   "url": "https://ens.dk/media/4420/download",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_dk_af21_high",
+   "url": "https://ens.dk/media/4463/download",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_dk_af25_use",
+   "url": "https://ens.dk/media/7603/download",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_dk_dropped",
+   "url": "https://ens.dk/media/4420/download",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_dk_energinet17",
+   "url": "https://ens.dk/media/4559/download",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_dk_kf25",
+   "url": "https://www.altinget.dk/forsyning/artikel/eus-databoom-aabner-for-langt-mere-groen-fjernvarme-i-de-europaeiske-radiatorer",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_epa",
+   "url": "https://www.energystar.gov/ia/partners/prod_development/downloads/EPA_Datacenter_Report_Congress_Final1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_epa_high",
+   "url": "https://www.energystar.gov/ia/partners/prod_development/downloads/EPA_Datacenter_Report_Congress_Final1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_epa_why",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-1005775_v2.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_gartner26_ai",
+   "url": "https://www.networkworld.com/article/4193996/gartner-data-center-electricity-consumption-to-grow-26-in-2026.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_greenpeace",
+   "url": "https://www.greenpeace.org/static/planet4-international-stateless/2010/03/f2954209-make-it-green-cloud-computing.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_homes2010",
+   "url": "https://www.aceee.org/files/proceedings/2012/data/papers/0193-000295.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_ict2020",
+   "url": "https://davidmytton.blog/ict-sector-electricity/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_ie_cso22",
+   "url": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_ie_cso25",
+   "url": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_ie_gcs17",
+   "url": "https://cms.eirgrid.ie/sites/default/files/publications/4289_EirGrid_GenCapStatement_v9_web.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_ie_gcs18",
+   "url": "https://cms.eirgrid.ie/sites/default/files/publications/Generation_Capacity_Statement_2018.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_iea12",
+   "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.fc_iea17_dc",
+   "url": "https://iea.blob.core.windows.net/assets/b1e6600c-4e40-4d9c-809d-1d1724c763d5/DigitalizationandEnergy3.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_iea24_ai",
+   "url": "https://iea.blob.core.windows.net/assets/6b2fd954-2017-408e-bf08-952fdd62118a/Electricity2024-Analysisandforecastto2026.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_iea24_ai90",
+   "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_iea24_ai_why",
+   "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_iea_dc2020",
+   "url": "https://www.itu.int/en/ITU-T/Workshops-and-Seminars/gsw/202112/Documents/George_Kamiya.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_lbnl16",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-1005775_v2.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_lbnl16_low",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_masanet_why",
+   "url": "https://www.mccormick.northwestern.edu/news/articles/2020/02/data-centers-use-less-energy-than-you-think.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_mills",
+   "url": "https://www.forbes.com/forbes/1999/0531/6311070a.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_mills13",
+   "url": "https://www.forbes.com/forbes/1999/0531/6311070a.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_mills_1999",
+   "url": "https://www2.lbl.gov/Science-Articles/Archive/net-energy-studies.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_net2020",
+   "url": "https://davidmytton.blog/ict-sector-electricity/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_se_rise",
+   "url": "https://www.energimyndigheten.se/492f27/contentassets/054d98cfdcd54cb5a802e24b53779452/energianvandning-i-datacenter-och-digitala-system.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_se_svk",
+   "url": "https://www.svk.se/49e8f3/siteassets/om-oss/rapporter/langsiktig-marknadsanalys/langsiktig-marknadsanalys-2026.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_shift21",
+   "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_tx_law",
+   "url": "https://www.utilitydive.com/news/texas-demand-to-quadruple-by-2032-ercot-says-maybe-but-dont-bet-on-it/817698/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_tx_ltlf",
+   "url": "https://www.utilitydive.com/news/texas-demand-to-quadruple-by-2032-ercot-says-maybe-but-dont-bet-on-it/817698/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_tx_peak",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67906",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_tx_why",
+   "url": "https://www.utilitydive.com/news/texas-demand-to-quadruple-by-2032-ercot-says-maybe-but-dont-bet-on-it/817698/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_us2008",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-1005775_v2.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_us2014",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-1005775_v2.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_us2018",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_va_2016",
+   "url": "https://rga.lis.virginia.gov/Published/2016/RD151/PDF",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_va_eia",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67664",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_va_growth",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67664",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_va_pjm20",
+   "url": "https://rga.lis.virginia.gov/Published/2022/RD216/PDF",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fc_va_som",
+   "url": "https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2025/2025-som-pjm-sec3.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_ademe_2035",
+   "url": "https://www.connaissancedesenergies.org/data-centers-en-france-quelle-consommation-delectricite-venir",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_ademe_816",
+   "url": "https://www.cbnews.fr/node/97800",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_arcep_down",
+   "url": "https://www.arcep.fr/fileadmin/user_upload/observatoire/enquete-pns/edition-2026/enquete-annuelle-pour-un-numerique-soutenable_edition2026_mai2026.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_arcep_total",
+   "url": "https://www.arcep.fr/fileadmin/user_upload/observatoire/enquete-pns/edition-2026/enquete-annuelle-pour-un-numerique-soutenable_edition2026_mai2026.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_arcep_water",
+   "url": "https://www.arcep.fr/uploads/tx_gspublication/pour-un-numerique-soutenable_edition2026_infographies.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_law",
+   "url": "https://www.ecologie.gouv.fr/politiques-publiques/loi-simplification-vie-economique-sve-mesures-urbanisme-construction",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_law_date",
+   "url": "https://www.ecologie.gouv.fr/politiques-publiques/loi-simplification-vie-economique-sve-mesures-urbanisme-construction",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_law_speed",
+   "url": "https://www.ecologie.gouv.fr/politiques-publiques/loi-simplification-vie-economique-sve-mesures-urbanisme-construction",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_marseille_moratoire",
+   "url": "https://next.ink/225475/face-aux-projets-de-centres-de-donnees-des-resistances-sorganisent/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_marseille_rte",
+   "url": "https://www.ladn.eu/tech-a-suivre/data-centers-a-marseille-entre-hub-mondial-et-luttes-locales/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_rte_14",
+   "url": "https://assets.rte-france.com/prod/public/2025-12/2025-12-16-bilan-previsionnel-principaux-resultats-2025.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_rte_196",
+   "url": "https://assets.rte-france.com/analyse-et-donnees/2026-03/BE2025%20-%20Rapport%20Complet.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_rte_20",
+   "url": "https://assets.rte-france.com/prod/public/2025-12/2025-12-16-bilan-previsionnel-principaux-resultats-2025.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_rte_2035",
+   "url": "https://assets.rte-france.com/prod/public/2025-12/2025-12-23-bilan-previsionnel-2025-consommation.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_rte_451",
+   "url": "https://assets.rte-france.com/analyse-et-donnees/2026-03/BE2025%20-%20Rapport%20Complet.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_rte_co2",
+   "url": "https://assets.rte-france.com/prod/public/2026-02/Bilan-electrique-2025-principaux-resultats.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_rte_consensus",
+   "url": "https://www.mediaterranee.com/1852026-combien-delectricite-les-centres-de-donnees-consommeront-ils-en-2035.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_rte_dec26",
+   "url": "https://www.mediaterranee.com/1852026-combien-delectricite-les-centres-de-donnees-consommeront-ils-en-2035.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_rte_scope",
+   "url": "https://assets.rte-france.com/prod/public/2025-12/2025-12-23-bilan-previsionnel-2025-consommation.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_rte_why",
+   "url": "https://assets.rte-france.com/analyse-et-donnees/2026-03/BE2025%20-%20Rapport%20Complet.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_sdes_471",
+   "url": "https://www.statistiques.developpement-durable.gouv.fr/la-consommation-delectricite-des-data-centers-en-2024",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_sdes_idf",
+   "url": "https://www.statistiques.developpement-durable.gouv.fr/la-consommation-delectricite-des-data-centers-en-2024",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.fr_sdes_share",
+   "url": "https://www.statistiques.developpement-durable.gouv.fr/la-consommation-delectricite-des-data-centers-en-2024",
    "status": "found"
   },
   {
@@ -1106,8 +2235,23 @@
    "status": "found"
   },
   {
+   "where": "answers:sources.gab_fuel_329",
+   "url": "https://www.motherjones.com/environment/2026/12/georgia-public-utility-commission-regulators-data-center-vote-moratorium-governor-pushback/",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.gab_fuel_storm_2026",
    "url": "https://psc.ga.gov/site/assets/files/9488/media_advisory_5_28_26_fuel_storm_stip_approval.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.gab_fuel_vote",
+   "url": "https://www.motherjones.com/environment/2026/12/georgia-public-utility-commission-regulators-data-center-vote-moratorium-governor-pushback/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.gab_fuel_who",
+   "url": "https://www.motherjones.com/environment/2026/12/georgia-public-utility-commission-regulators-data-center-vote-moratorium-governor-pushback/",
    "status": "found"
   },
   {
@@ -1336,8 +2480,7 @@
   {
    "where": "answers:sources.google_2009",
    "url": "https://googleblog.blogspot.com/2009/01/powering-google-search.html",
-   "status": "down",
-   "note": "HTTP 429"
+   "status": "found"
   },
   {
    "where": "answers:sources.google_water",
@@ -1443,6 +2586,70 @@
    "status": "found"
   },
   {
+   "where": "answers:sources.hi_ac",
+   "url": "https://news.asu.edu/20260518-environment-and-sustainability-turning-down-heat-data-centers",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.hi_anec",
+   "url": "https://www.utilitydive.com/news/data-centers-raise-temperatures-4-degrees-ASU-Sailor-thermal-plume/821701/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hi_avg",
+   "url": "https://news.asu.edu/20260518-environment-and-sustainability-turning-down-heat-data-centers",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.hi_c",
+   "url": "https://www.utilitydive.com/news/data-centers-raise-temperatures-4-degrees-ASU-Sailor-thermal-plume/821701/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hi_dates",
+   "url": "https://news.asu.edu/20260518-environment-and-sustainability-turning-down-heat-data-centers",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.hi_four",
+   "url": "https://news.asu.edu/20260518-environment-and-sustainability-turning-down-heat-data-centers",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.hi_pre",
+   "url": "https://arxiv.org/abs/2603.20897",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hi_pre10",
+   "url": "https://arxiv.org/pdf/2603.20897",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hi_pre_city",
+   "url": "https://arxiv.org/pdf/2603.20897",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hi_reg_build",
+   "url": "https://www.theregister.com/2026/04/01/ai_datacenter_heat_islands/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hi_reg_ground",
+   "url": "https://www.theregister.com/2026/04/01/ai_datacenter_heat_islands/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hi_waste",
+   "url": "https://www.kjzz.org/education/2026-08-24/asu-researchers-seek-to-build-model-that-can-help-cities-plan-for-data-center-heat-waste",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.home_br",
    "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/secretaria-nacional-energia-eletrica/publicacoes/boletim-anual-de-monitoramento-do-sistema-eletrico/consolidacao-2025/boletim-especial-consolidacao-2025_snee-ddos-defeso.pdf",
    "status": "found"
@@ -1485,6 +2692,86 @@
   {
    "where": "answers:sources.home_in",
    "url": "https://beeindia.gov.in/WriteReadData/L45218/2878513814676762.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_b_1",
+   "url": "https://haas.berkeley.edu/energy-institute/research/abstracts/wp-366/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_b_3",
+   "url": "https://haas.berkeley.edu/energy-institute/research/abstracts/wp-366/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_b_larger",
+   "url": "https://haas.berkeley.edu/energy-institute/research/abstracts/wp-366/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_b_method",
+   "url": "https://haas.berkeley.edu/energy-institute/research/abstracts/wp-366/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_g_condition",
+   "url": "https://cra.gmu.edu/wp-content/uploads/2025/08/NoVa_DataCenters.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_g_higher",
+   "url": "https://cra.gmu.edu/wp-content/uploads/2025/08/NoVa_DataCenters.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_g_none",
+   "url": "https://cra.gmu.edu/wp-content/uploads/2025/08/NoVa_DataCenters.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_g_why",
+   "url": "https://schar.gmu.edu/news/2025-11/study-home-prices-are-higher-when-house-near-data-center",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_loch",
+   "url": "https://www.iese.edu/insight/articles/data-centers-jobs-housing-economy/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_nber",
+   "url": "https://www.nber.org/papers/w35194",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_p_large",
+   "url": "https://theses-dissertations.princeton.edu/entities/publication/f5612f3e-e79f-45b3-93f3-5f38e4c97f11",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_p_pooled",
+   "url": "https://theses-dissertations.princeton.edu/entities/publication/f5612f3e-e79f-45b3-93f3-5f38e4c97f11",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_r_43",
+   "url": "https://finviz.com/news/380327/americans-arent-moving-toward-data-centers-data-centers-are-coming-to-them-realtorcom-report-finds",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_r_line",
+   "url": "https://finviz.com/news/380327/americans-arent-moving-toward-data-centers-data-centers-are-coming-to-them-realtorcom-report-finds",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_r_next",
+   "url": "https://finviz.com/news/380327/americans-arent-moving-toward-data-centers-data-centers-are-coming-to-them-realtorcom-report-finds",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.hv_sabey",
+   "url": "https://www.bisnow.com/national/news/data-center-community-relations/data-centers-may-not-be-a-drag-on-nearby-home-prices-135084",
    "status": "found"
   },
   {
@@ -1634,6 +2921,11 @@
    "note": "HTTP 403; the Internet Archive isn’t letting the check in"
   },
   {
+   "where": "answers:sources.iea_weo_eb",
+   "url": "https://eco-business.com/news/global-electricity-demand-to-rise-about-37-per-cent-by-2035-with-heatwaves-and-ai-pushing-projections-higher-iea",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.ieb_cru_forecast",
    "url": "https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/",
    "status": "found"
@@ -1714,6 +3006,11 @@
    "status": "found"
   },
   {
+   "where": "answers:sources.iebill_dept",
+   "url": "https://www.energylivenews.com/2026/12/15/datacentres-blamed-for-irelands-high-electricity-bills/",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.in_cap",
    "url": "https://www.pib.gov.in/PressNoteDetails.aspx?NoteId=159969&ModuleId=3&reg=48&lang=2",
    "status": "down",
@@ -1730,6 +3027,11 @@
    "url": "https://www.pib.gov.in/PressNoteDetails.aspx?NoteId=159969&ModuleId=3&reg=48&lang=2",
    "status": "down",
    "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.in_cea_26",
+   "url": "https://www.constructionworld.in/policy-updates-and-economic-news/indias-data-centre-capacity-may-reach-26-gw-says-cea-chairman/99107",
+   "status": "found"
   },
   {
    "where": "answers:sources.in_coal",
@@ -1751,6 +3053,77 @@
   {
    "where": "answers:sources.in_twh",
    "url": "https://knnindia.co.in/news/newsdetails/sectors/power-consumption-by-data-centers-to-quadruple-from-13-to-57-twh-by-2030",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_150",
+   "url": "https://www.etvbharat.com/en/bharat/india-ai-data-centre-boom-heads-for-water-stressed-regions-raising-fresh-concerns-over-resource-security-enn26080706691",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_blr_20",
+   "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_blr_state",
+   "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_ground",
+   "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_half",
+   "url": "https://www.etvbharat.com/en/bharat/india-ai-data-centre-boom-heads-for-water-stressed-regions-raising-fresh-concerns-over-resource-security-enn26080706691",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_hc",
+   "url": "https://lawbeat.in/news-updates/andhra-pradesh-hc-refuses-to-halt-google-adanis-15-billion-data-centre-1625372",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_hc_oct",
+   "url": "https://news.hellovizag.in/andhra-pradesh-hc-allows-google-adani-data-centre-work-in-vizag-subject-to-pil-outcome",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_hc_rural",
+   "url": "https://news.hellovizag.in/andhra-pradesh-hc-allows-google-adani-data-centre-work-in-vizag-subject-to-pil-outcome",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_pib",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246886&reg=6&lang=1",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.inw_viz",
+   "url": "https://thefederal.com/category/states/south/andhra-pradesh/visakhapatnam-google-adani-data-centres-water-security-concerns-260880",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_viz_air",
+   "url": "https://thefederal.com/category/states/south/andhra-pradesh/visakhapatnam-google-adani-data-centres-water-security-concerns-260880",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_viz_doubt",
+   "url": "https://thefederal.com/category/states/south/andhra-pradesh/visakhapatnam-google-adani-data-centres-water-security-concerns-260880",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_viz_pipe",
+   "url": "https://thefederal.com/category/states/south/andhra-pradesh/visakhapatnam-google-adani-data-centres-water-security-concerns-260880",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.inw_viz_state",
+   "url": "https://thefederal.com/category/states/south/andhra-pradesh/visakhapatnam-google-adani-data-centres-water-security-concerns-260880",
    "status": "found"
   },
   {
@@ -1809,8 +3182,221 @@
    "status": "found"
   },
   {
-   "where": "answers:sources.jobs_led_meta_jobs",
+   "where": "answers:sources.jp_akishima_court",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/12/25/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_akishima_glp",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/12/25/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_akishima_kwh",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/12/25/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_akishima_suit",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/12/25/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_ember",
+   "url": "https://ember-energy.org/countries-and-regions/japan/",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.jp_fuji",
+   "url": "https://www.soumu.go.jp/main_content/000950044.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_fuji_gwh",
+   "url": "https://www.soumu.go.jp/main_content/000950044.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_homes",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/12/25/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_inzai_wait",
+   "url": "https://www.energyconnects.com/news/utilities/2026/august/ntt-data-eyeing-9-billion-outlay-for-japan-data-centers/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_jll",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/02/when-ai-moves-next-door",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_occto_dc",
+   "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_occto_kw",
+   "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_occto_late",
+   "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_occto_likely",
+   "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_occto_peak",
+   "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_plan_20gw",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/12/18/japan-unveils-data-centre-action-plan-activists-stress-follow-through",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_plan_guide",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/12/18/japan-unveils-data-centre-action-plan-activists-stress-follow-through",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_pue",
+   "url": "https://www.nri.com/jp/media/column/mcs_blog/20261208.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_pue_date",
+   "url": "https://www.nri.com/jp/media/column/mcs_blog/20261208.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_tepco",
+   "url": "https://www.soumu.go.jp/main_content/001050374.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_tepco_rule",
+   "url": "https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x5501.pdf",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.jp_tepco_rule_date",
+   "url": "https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x5501.pdf",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.jp_total",
+   "url": "https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_users",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/02/when-ai-moves-next-door",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.jp_wm",
+   "url": "https://www.woodmac.com/press-releases/japan-data-centers-power-demand/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_100",
+   "url": "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_20",
+   "url": "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_5300",
+   "url": "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_burke",
+   "url": "https://www.ucs.org/about/news/louisiana-approves-new-gas-meta-data-center",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_court",
+   "url": "https://www.ucs.org/about/news/louisiana-approves-new-gas-meta-data-center",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_jobs",
    "url": "https://www.opportunitylouisiana.gov/news/meta-commits-more-than-50-billion-for-north-louisiana-project-becoming-one-of-the-largest-data-centers-in-history",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_largest",
+   "url": "https://www.opportunitylouisiana.gov/news/meta-commits-more-than-50-billion-for-north-louisiana-project-becoming-one-of-the-largest-data-centers-in-history",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_lewis",
+   "url": "https://www.wafb.com/2026/12/16/louisiana-public-service-commission-votes-4-1-approve-gas-plants-richland-parish-data-center/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_meta5",
+   "url": "https://www.opportunitylouisiana.gov/news/meta-commits-more-than-50-billion-for-north-louisiana-project-becoming-one-of-the-largest-data-centers-in-history",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_risk",
+   "url": "https://www.wafb.com/2026/12/16/louisiana-public-service-commission-votes-4-1-approve-gas-plants-richland-parish-data-center/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_seven",
+   "url": "https://www.wafb.com/2026/12/16/louisiana-public-service-commission-votes-4-1-approve-gas-plants-richland-parish-data-center/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_six",
+   "url": "https://www.ucs.org/about/news/louisiana-regulators-fast-track-7-gas-plant-proposal-meta-data-center",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_three",
+   "url": "https://www.ucs.org/about/news/louisiana-regulators-fast-track-7-gas-plant-proposal-meta-data-center",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_usgs",
+   "url": "https://pubs.usgs.gov/publication/fs20193005",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_w_aq",
+   "url": "https://www.wbrz.com/news/meta-s-louisiana-data-center-causing-concern-over-water-usage/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_w_reg",
+   "url": "https://www.wbrz.com/news/meta-s-louisiana-data-center-causing-concern-over-water-usage/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_w_use",
+   "url": "https://www.wbrz.com/news/meta-s-louisiana-data-center-causing-concern-over-water-usage/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.la_when",
+   "url": "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills",
    "status": "found"
   },
   {
@@ -1929,8 +3515,890 @@
    "status": "found"
   },
   {
+   "where": "answers:sources.li_clear",
+   "url": "https://code.claude.com/docs/en/costs",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.li_effort",
+   "url": "https://huggingface.co/blog/sasha/ai-energy-score-v2",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.li_reread",
+   "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.li_small",
+   "url": "https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.li_teams",
+   "url": "https://code.claude.com/docs/en/costs",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.li_text",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.li_where",
+   "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_135",
+   "url": "https://content.govdelivery.com/accounts/TNMEMPHIS/bulletins/42f91b5",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_135b",
+   "url": "https://content.govdelivery.com/accounts/TNMEMPHIS/bulletins/42f91b5",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_41",
+   "url": "https://www.mississippifreepress.org/mississippi-regulators-uphold-permit-authorizing-permanent-turbines-at-spacex-southaven-plant/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_41b",
+   "url": "https://www.mississippifreepress.org/mississippi-regulators-uphold-permit-authorizing-permanent-turbines-at-spacex-southaven-plant/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_69",
+   "url": "https://mississippifreepress.org/mississippi-court-rejects-spacexs-bid-to-throw-out-suit-alleging-clean-air-act-violations-in-southaven/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_absorb",
+   "url": "https://mississippifreepress.org/mississippi-court-rejects-spacexs-bid-to-throw-out-suit-alleging-clean-air-act-violations-in-southaven/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_chamber",
+   "url": "https://www.yahoo.com/news/xai-receives-permit-15-power-214810119.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_co_air",
+   "url": "https://www.memphisflyer.com/spacexai-to-begin-removing-temporary-turbines-at-southaven-site/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_court_go",
+   "url": "https://earthjustice.org/document/xai-denied-motion-to-dismiss-pollution-case",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_court_not",
+   "url": "https://earthjustice.org/document/xai-denied-motion-to-dismiss-pollution-case",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_court_plant",
+   "url": "https://earthjustice.org/document/xai-denied-motion-to-dismiss-pollution-case",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_dec",
+   "url": "https://datacentrelitigation.org/case/DCLO-0084",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_doj",
+   "url": "https://gizmodo.com/spacex-agrees-to-remove-temporary-gas-turbines-at-colossus-data-center-by-2027-2000793559",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_four",
+   "url": "https://www.route-fifty.com/infrastructure/2026/11/data-centers-electricity-use-soaring-especially-these-states/417368/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_gen",
+   "url": "https://www.yahoo.com/news/memphis-warns-may-not-able-004932517.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_july27",
+   "url": "https://gizmodo.com/spacex-agrees-to-remove-temporary-gas-turbines-at-colossus-data-center-by-2027-2000793559",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_mdeq",
+   "url": "https://www.route-fifty.com/infrastructure/2026/11/spacexai-started-southaven-data-center-construction-without-water-permits-state-alleges-fines-could-exceed-6m/417093/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_mit_14",
+   "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_mit_870",
+   "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_mit_smog",
+   "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_moot",
+   "url": "https://www.actionnews5.com/2025/12/15/community-gathers-public-appeal-hearing-xais-gas-turbine-permits",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_noise",
+   "url": "https://mississippifreepress.org/mississippi-court-rejects-spacexs-bid-to-throw-out-suit-alleging-clean-air-act-violations-in-southaven/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_noruling",
+   "url": "https://mississippifreepress.org/mississippi-court-rejects-spacexs-bid-to-throw-out-suit-alleging-clean-air-act-violations-in-southaven/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_scha",
+   "url": "https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_tax_25",
+   "url": "https://www.wsmv.com/2026/06/05/advisory-board-finalizes-recommendations-how-spend-33m-xai-tax-revenue/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_tc_15",
+   "url": "https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_tc_35",
+   "url": "https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_tva_10",
+   "url": "https://www.wsmv.com/2026/08/20/tva-approves-10-rate-spike-data-centers-protect-household-rate-payers/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_tva_150",
+   "url": "https://www.yahoo.com/news/articles/tva-votes-double-power-provides-145613139.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_tva_first",
+   "url": "https://www.yahoo.com/news/articles/tva-votes-double-power-provides-145613139.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_tva_nov",
+   "url": "https://www.wsmv.com/2026/11/30/elon-musks-mega-data-center-west-tennessee-connects-tva-power-grid/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_water_1",
+   "url": "https://www.mlgw.com/images/content/files/pdf/PDF2024/2024xAI%20and%20MLGW%20Quick%20Facts%201a.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mem_water_plant",
+   "url": "https://www.eenews.net/articles/xai-says-it-will-resume-work-on-its-water-reuse-facility-in-2027/",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.mittr",
    "url": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_az_prompt",
+   "url": "https://www.azleg.gov/ars/39/00121-01.htm",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_az_who",
+   "url": "https://www.azleg.gov/ars/39/00121-01.htm",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_cl_appeal",
+   "url": "https://www.consejotransparencia.cl/wp-content/uploads/2026/03/Instruccion-General-N%C2%B010-sobre-Procedimiento-de-Acceso-a-la-Informacion.Acuerdo-S_N_17-DIC-2011.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_cl_days",
+   "url": "https://dga.mop.gob.cl/uploads/sites/13/2026/06/Protocolo_Atencion_Ciudadana-1junio-2026.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_cl_ordered",
+   "url": "https://dga.mop.gob.cl/uploads/sites/13/2026/08/preguntas-frecuentes-17-08-2026.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_cl_public",
+   "url": "https://dga.mop.gob.cl/uploads/sites/13/2026/08/preguntas-frecuentes-17-08-2026.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_cl_who",
+   "url": "https://dga.mop.gob.cl/uploads/sites/13/2026/08/preguntas-frecuentes-17-08-2026.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_de_482",
+   "url": "https://netzpolitik.org/2026/intransparente-rechenzentren-ein-armutszeugnis-fuer-die-bundesregierung/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_de_month",
+   "url": "https://www.gesetze-im-internet.de/uig_2005/BJNR370410004.html",
+   "status": "down",
+   "note": "fetch failed; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ml_de_part",
+   "url": "https://www.umweltbundesamt.de/themen/rechenzentrumsregister-daten-widerlegen-hohe",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_de_who",
+   "url": "https://www.gesetze-im-internet.de/uig_2005/BJNR370410004.html",
+   "status": "down",
+   "note": "fetch failed; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ml_ea_metered",
+   "url": "https://theecologist.org/2026/jul/01/data-centres-cooling-drives-heatwave-demand",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ml_ea_page",
+   "url": "https://www.gov.uk/guidance/environment-agency-make-a-request-for-information-under-foi-or-eir",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_es_holder",
+   "url": "https://ine.es/normativa/leyes/cse/proyecto_ConsumoyAlmacenamientoEnergetico_Servicios.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_es_month",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-13010",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_es_source",
+   "url": "https://ine.es/normativa/leyes/cse/proyecto_ConsumoyAlmacenamientoEnergetico_Servicios.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_es_who",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_ie_commercial",
+   "url": "https://www.irishstatutebook.ie/eli/2007/si/133/made/en/print",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_ie_fee50",
+   "url": "https://www.irishstatutebook.ie/eli/2014/si/615/made/en/print",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_ie_month",
+   "url": "https://revisedacts.lawreform.ie/eli/2007/si/133/revised/en/html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_ie_strict",
+   "url": "https://www.irishstatutebook.ie/eli/2007/si/133/made/en/print",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_in_days",
+   "url": "https://cic.gov.in/sites/default/files/RTI-Act_English.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_in_fee",
+   "url": "https://righttoinformation.wiki/file-rti-in-karnataka",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_in_nottracked",
+   "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_in_told",
+   "url": "https://www.newslaundry.com/2026/04/16/in-bengalurus-water-stressed-areas-sit-most-of-its-data-centres",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_in_who",
+   "url": "https://cic.gov.in/sites/default/files/RTI-Act_English.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_mesa_budget",
+   "url": "https://www.mesaaz.gov/residents/water/water-shortage",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_ms_14",
+   "url": "https://www.law.cornell.edu/regulations/mississippi/11-Miss-Code-R-SS-1-2-4",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_ms_days",
+   "url": "https://www.law.cornell.edu/regulations/mississippi/11-Miss-Code-R-SS-1-2-4",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_ms_order",
+   "url": "https://www.memphisflyer.com/environmental-groups-call-out-spacexai-and-mdeq-over-agreed-order/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_nl_appeal",
+   "url": "https://www.rvo.nl/onderwerpen/contact/juridische-zaken/woo/verzoek",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_nl_free",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/informatie-opvragen-bij-de-overheid-woo-verzoek/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_nl_secret",
+   "url": "https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eed-auditplicht/rapportageplicht-datacentra",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_nl_weeks",
+   "url": "https://www.rvo.nl/onderwerpen/contact/juridische-zaken/woo/verzoek",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_nl_weigh",
+   "url": "https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eed-auditplicht/rapportageplicht-datacentra",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_nl_who",
+   "url": "https://www.rvo.nl/over-ons/juridische-zaken/wet-openbaarheid-van-bestuur",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_uk_reg12",
+   "url": "https://www.legislation.gov.uk/uksi/2004/3391/regulation/12",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_uk_reg5",
+   "url": "https://www.legislation.gov.uk/uksi/2004/3391/regulation/5",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_uk_reg7",
+   "url": "https://www.legislation.gov.uk/uksi/2004/3391/regulation/7",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_uk_wrc",
+   "url": "https://h2oglobalnews.com/data-centre-water-use-report-england",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_za_covers",
+   "url": "https://justice.gov.za/paia/PAIA-FAQ.pdf",
+   "status": "down",
+   "note": "fetch failed; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ml_za_extend",
+   "url": "https://justice.gov.za/paia/PAIA-FAQ.pdf",
+   "status": "down",
+   "note": "fetch failed; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ml_za_fee",
+   "url": "https://justice.gov.za/paia/PAIA-FAQ.pdf",
+   "status": "down",
+   "note": "fetch failed; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ml_za_joburg_days",
+   "url": "https://eservices.joburg.org.za/pages/AccessToInformation.aspx",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.ml_za_right",
+   "url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+   "status": "down",
+   "note": "timed out; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.ml_za_tshwane",
+   "url": "https://www.dailymaverick.co.za/article/2026-02-11-why-the-clouds-of-secrecy-over-the-impacts-of-sa-data-centre-growth/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_dalles_434",
+   "url": "https://opb.org/article/2026/01/23/the-dalles-mayor-data-center-google",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_dalles_secret",
+   "url": "https://www.rcfp.org/dalles-google-oregonian-settlement/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_dalles_secret_city",
+   "url": "https://www.rcfp.org/dalles-google-oregonian-settlement/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_dalles_years",
+   "url": "https://www.rcfp.org/dalles-google-oregonian-settlement/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_epa_17",
+   "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261023_iepa_sub.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_epa_72",
+   "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261023_iepa_sub.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_eu_agg",
+   "url": "https://www.asktheeu.org/request/ms_reports_on_data_center_energy/response/65049/attach/2/C%202026%203945%201%20EN%20ACT%20part1%20v2.pdf?cookie_passthrough=1",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_eu_anon",
+   "url": "https://www.asktheeu.org/request/documents_regarding_data_centres/response/64015/attach/2/2026%201150%20initial%20answer.pdf?cookie_passthrough=1",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_eu_final",
+   "url": "https://www.asktheeu.org/request/ms_reports_on_data_center_energy/response/65049/attach/2/C%202026%203945%201%20EN%20ACT%20part1%20v2.pdf?cookie_passthrough=1",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_eu_rule",
+   "url": "https://www.asktheeu.org/request/access_to_data_centres_consumpti/response/60793/attach/2/2025%203469%20reply%20EN%20final.pdf?cookie_passthrough=1",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_gla_760",
+   "url": "https://www.london.gov.uk/who-we-are/governance-and-spending/sharing-our-information/foi-disclosure-log/eir-data-centre-operational-it-capacity-nov-2026",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_gla_homes",
+   "url": "https://www.london.gov.uk/who-we-are/governance-and-spending/sharing-our-information/foi-disclosure-log/eir-data-centre-operational-it-capacity-nov-2026",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_gla_indicative",
+   "url": "https://www.london.gov.uk/who-we-are/governance-and-spending/sharing-our-information/foi-disclosure-log/eir-data-centre-operational-it-capacity-nov-2026",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_gla_release",
+   "url": "https://www.london.gov.uk/who-we-are/governance-and-spending/sharing-our-information/foi-disclosure-log/eir-data-centre-operational-it-capacity-nov-2026",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_hill_111",
+   "url": "https://www.hillsboro-oregon.gov/Home/Components/News/News/17350",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.mn_hill_176",
+   "url": "https://www.hillsboro-oregon.gov/Home/Components/News/News/17350",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.mn_hill_class",
+   "url": "https://www.hillsboro-oregon.gov/community/data-centers/data-centers-fact-sheet",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.mn_hill_part",
+   "url": "https://www.hillsboro-oregon.gov/community/data-centers/data-centers-fact-sheet",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.mn_hill_seven",
+   "url": "https://www.hillsboro-oregon.gov/Home/Components/News/News/17350",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.mn_ie_57",
+   "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261007_ue_sub.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_ie_other",
+   "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261007_ue_sub.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_ie_peak",
+   "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261007_ue_sub.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_ie_share",
+   "url": "https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/inquiry-into-environmental-impacts-of-hyperscale-data-centres/20261007_ue_sub.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_niw_first",
+   "url": "https://www.niwater.com/media/seqcdrkb/2627224-annex-a.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_niw_how",
+   "url": "https://www.niwater.com/media/d4gh54tn/2627224.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_niw_july",
+   "url": "https://www.niwater.com/media/k5cfh5fc/2627174.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_niw_limits",
+   "url": "https://www.niwater.com/media/d4gh54tn/2627224.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_niw_unmetered",
+   "url": "https://www.niwater.com/media/d4gh54tn/2627224.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_niw_year",
+   "url": "https://www.niwater.com/media/seqcdrkb/2627224-annex-a.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_nz_11",
+   "url": "https://fyi.org.nz/request/35197/response/151667/attach/3/OIA27.05%20Response.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_nz_34",
+   "url": "https://fyi.org.nz/request/35197/response/151667/attach/3/OIA27.05%20Response.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_nz_not",
+   "url": "https://fyi.org.nz/request/35197/response/151667/attach/3/OIA27.05%20Response.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_uk_count",
+   "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1937341",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_uk_gas",
+   "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1935139",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_uk_gw",
+   "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1937341",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_uu_35",
+   "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-731-pdf_redacted.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_uu_enquiry",
+   "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-945-pdf_redacted.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_uu_landlord",
+   "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-731-pdf_redacted.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_uu_metered",
+   "url": "https://www.unitedutilities.com/globalassets/missing-eirs/eir-1010_redacted.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_uu_none",
+   "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-945-pdf_redacted.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_uu_who",
+   "url": "https://www.unitedutilities.com/globalassets/missing-eirs/eir-1010_redacted.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.mn_uu_years",
+   "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-965---appendix-1.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_117",
+   "url": "https://theedgemalaysia.com/node/823645",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_12gw",
+   "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_2025",
+   "url": "https://www.tnb.com.my/assets/newsclip/14112026a.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_2035",
+   "url": "https://www.bernama.com/en/news.php?id=2575423",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_2050",
+   "url": "https://www.thestar.com.my/business/business-news/2026/11/27/data-centres-to-double-malaysian-electricity-demand-by-2050",
+   "status": "down",
+   "note": "Invalid code point 2013266080; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.my_30re",
+   "url": "https://www.thestar.com.my/news/nation/2026/10/28/data-centres-using-just-585-of-contracted-power-says-fadillah",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_3st_445",
+   "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_3st_use",
+   "url": "https://www.edgeprop.my/content/1916520/malaysia’s-data-centres-using-only-half-approved-power-water-capacity-says-minister",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_3st_where",
+   "url": "https://developingtelecoms.com/telecom-technology/energy-sustainability/21234-new-data-centre-projects-in-malaysia-to-pay-ten-times-more-for-electricity.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_585",
+   "url": "https://www.thestar.com.my/news/nation/2026/10/28/data-centres-using-just-585-of-contracted-power-says-fadillah",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_928",
+   "url": "https://www.bernama.com/en/news.php?id=2604678",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_coal",
+   "url": "https://www.thestar.com.my/business/business-news/2026/01/08/malaysia-steps-up-gas-fired-power-use-in-december-as-reliance-on-coal-falls",
+   "status": "down",
+   "note": "Invalid code point 2013266080; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.my_costs",
+   "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_dass",
+   "url": "https://www.tnb.com.my/assets/newsclip/14112026a.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_gas",
+   "url": "https://www.thestar.com.my/business/business-news/2026/01/08/malaysia-steps-up-gas-fired-power-use-in-december-as-reliance-on-coal-falls",
+   "status": "down",
+   "note": "Invalid code point 2013266080; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.my_joh_105",
+   "url": "https://theedgemalaysia.com/node/827646",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_21",
+   "url": "https://theedgemalaysia.com/node/827646",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_384",
+   "url": "https://www.lowyat.net/2025/373950/johor-data-centres-expansions-postponed/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_55",
+   "url": "https://bernama.com/en/news.php?id=2645362",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_air",
+   "url": "https://bernama.com/en/news.php?id=2532596",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_cooling",
+   "url": "https://www.thestar.com.my/news/nation/2026/07/23/johor-data-centre-turn-to-recycled-water",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_cuts",
+   "url": "https://bernama.com/en/news.php?id=2525936",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_cuts48",
+   "url": "https://bernama.com/en/news.php?id=2525936",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_dayone",
+   "url": "https://www.thestar.com.my/news/nation/2026/11/06/johor-taps-data-centres-to-boost-water-resources",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_deny",
+   "url": "https://theedgemalaysia.com/node/827646",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_halt",
+   "url": "https://www.lowyat.net/2025/373950/johor-data-centres-expansions-postponed/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_nodc",
+   "url": "https://bernama.com/en/news.php?id=2525936",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_protest",
+   "url": "https://www.lowyat.net/2026/381039/malaysia-witnesses-first-ai-data-centre-protest-in-johor/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_tier",
+   "url": "https://www.thestar.com.my/business/business-news/2025/11/26/malaysias-data-centre-hub-tightens-approvals-on-water-worries",
+   "status": "down",
+   "note": "Invalid code point 2013266080; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.my_joh_zdata",
+   "url": "https://www.lowyat.net/2026/382868/zdata-technologies-responds-to-protests-of-ai-datacentre-in-johor/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_joh_zdata_deny",
+   "url": "https://www.lowyat.net/2026/382868/zdata-technologies-responds-to-protests-of-ai-datacentre-in-johor/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_johor_why",
+   "url": "https://www.thestar.com.my/news/nation/2026/07/23/johor-data-centre-turn-to-recycled-water",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_market",
+   "url": "https://theedgemalaysia.com/node/823645",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_nocap",
+   "url": "https://www.bernama.com/en/news.php?id=2604678",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_nomoratorium",
+   "url": "https://theedgemalaysia.com/node/823645",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_peak",
+   "url": "https://www.bernama.com/en/news.php?id=2575423",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_plants",
+   "url": "https://www.bernama.com/en/news.php?id=2575423",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_sg_move",
+   "url": "https://asianews.network/?p=261671",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.my_uhv",
+   "url": "https://www.tnb.com.my/assets/newsclip/14112026a.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_uhv_date",
+   "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_water_nolimit",
+   "url": "https://bernama.com/en/news.php?id=2645362",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_water_reject",
+   "url": "https://bernama.com/en/news.php?id=2645362",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_water_tariff",
+   "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_water_who",
+   "url": "https://bernama.com/en/news.php?id=2645362",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.my_weather",
+   "url": "https://www.bernama.com/en/news.php?id=2604678",
    "status": "found"
   },
   {
@@ -1942,6 +4410,221 @@
   {
    "where": "answers:sources.nist",
    "url": "https://www.nist.gov/glossary-term/19621",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_cbs_200",
+   "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_cbs_2025",
+   "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_cbs_50",
+   "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_cbs_eu",
+   "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_cbs_fossil",
+   "url": "https://www.cbs.nl/nl-nl/nieuws/2026/11/elektriciteitsproductie-en-uitvoer-op-recordniveau",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_cbs_mix",
+   "url": "https://www.cbs.nl/nl-nl/nieuws/2026/11/elektriciteitsproductie-en-uitvoer-op-recordniveau",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_cbs_own",
+   "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_cbs_series",
+   "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_court",
+   "url": "https://nos.nl/l/2612438",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_flap",
+   "url": "https://www.binnenlandsbestuur.nl/ruimte-en-milieu/de-strijd-om-ruimte-stroom-en-servers",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_gov_method",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-1280093.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_gov_secret",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-1280093.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_grid_cost",
+   "url": "https://nos.nl/l/2635097",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_grid_many",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20252026-1519.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_nos_google",
+   "url": "https://nos.nl/l/2622984",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_nos_ms",
+   "url": "https://nos.nl/l/2622984",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_queue_15",
+   "url": "https://nos.nl/l/2635097",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_queue_ask",
+   "url": "https://nos.nl/l/2635097",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_queue_dda",
+   "url": "https://nos.nl/l/2635097",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_rule_autumn",
+   "url": "https://www.tweedekamer.nl/downloads/document?id=2026D40025",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_rule_date",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20252026-1519.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_rule_gap",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20252026-1519.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_rule_plan",
+   "url": "https://www.tweedekamer.nl/downloads/document?id=2026D40025",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_rule_size",
+   "url": "https://www.tweedekamer.nl/downloads/document?id=2026D40025",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_rule_two",
+   "url": "https://nos.nl/l/2432219",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_scarce",
+   "url": "https://www.tweedekamer.nl/downloads/document?id=2026D40025",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_seven",
+   "url": "https://nos.nl/l/2608192",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_tennet_2030",
+   "url": "https://www.dutchnews.nl/2026/09/most-major-dutch-data-centres-keep-energy-usage-secret-report/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_2021",
+   "url": "https://nos.nl/artikel/2373234-datacenters-in-noord-holland-kunnen-leiden-tot-drinkwatertekort",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_better",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-1280095.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_cbs",
+   "url": "https://www.cbs.nl/nl-nl/over-ons/onderzoek-en-innovatie/project/onderzoek-naar-het-drinkwatergebruik-van-datacenters",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_duty",
+   "url": "https://www.tweedekamer.nl/downloads/document?id=2026D48325",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_equinix",
+   "url": "https://www.dutchnews.nl/2026/08/campaigners-call-for-amsterdam-to-pull-plug-on-giant-data-centre/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_first",
+   "url": "https://zoek.officielebekendmakingen.nl/dossier/ah-tk-20202021-2453.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_google",
+   "url": "https://blog.google/intl/nl-nl/google-nieuws/initiatieven/2021_04_duurzame-watervoorziening-voor-googles/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_minister",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20222023-56.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_ms5",
+   "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Netherlands.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_note",
+   "url": "https://www.tweedekamer.nl/downloads/document?id=2026D52311",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_peak",
+   "url": "https://zoek.officielebekendmakingen.nl/dossier/ah-tk-20202021-2453.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_person",
+   "url": "https://www.vewin.nl/wp-content/uploads/2026/06/Waterspiegel-2-2026.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_province",
+   "url": "https://nos.nl/artikel/2373234-datacenters-in-noord-holland-kunnen-leiden-tot-drinkwatertekort",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_pwn",
+   "url": "https://zoek.officielebekendmakingen.nl/dossier/ah-tk-20202021-2300.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.nl_w_vitens",
+   "url": "https://www.rijkswaterstaat.nl/nieuws/archief/2026/07/quickscan-uit-2021-actueler-dan-ooit-impact-van-datacenters-in-nederland",
    "status": "found"
   },
   {
@@ -2018,6 +4701,171 @@
    "where": "answers:sources.noise_pwt_greatoak",
    "url": "https://web.archive.org/web/20241223180232/https://www.princewilliamtimes.com/news/some-cities-suffering-from-data-center-noise-turn-to-tough-limits/article_2aa7fb8c-b6aa-11ed-8626-5738aae2f76c.html",
    "status": "saved"
+  },
+  {
+   "where": "answers:sources.oai_cover",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oai_mean",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oai_p90",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oai_review",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oai_skew",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oai_train",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oai_tv",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oai_use",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oai_water_med",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_aep_178",
+   "url": "https://www.canarymedia.com/articles/data-centers/questionable-data-center-forecasts-ohio-power-bills",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_aep_30",
+   "url": "https://www.eenews.net/articles/has-ohio-found-a-way-to-predict-the-power-needs-of-data-centers/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_aep_56",
+   "url": "https://www.eenews.net/articles/has-ohio-found-a-way-to-predict-the-power-needs-of-data-centers/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_aep_600",
+   "url": "https://www.powermag.com/regulator-approves-aep-ohios-landmark-data-center-tariff/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_btm_2000",
+   "url": "https://dam.assets.ohio.gov/image/upload/puco.ohio.gov/empliibrary/files/media/testimony/PUCO_Chair_French_Senate_Energy_Testimony.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_btm_250",
+   "url": "https://content.govdelivery.com/accounts/OHPUC/bulletins/41dd5f2",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_btm_meta",
+   "url": "https://content.govdelivery.com/accounts/OHPUC/bulletins/41dd5f2",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_critics",
+   "url": "https://www.canarymedia.com/articles/data-centers/questionable-data-center-forecasts-ohio-power-bills",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_epri_row",
+   "url": "https://restservice.epri.com/publicdownload/000000003002028905/0/Product",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_hb_desk",
+   "url": "https://abc6onyourside.com/news/local/ohio-lawmakers-approve-data-center-bill-with-50-tax-break-cap-governor-dewine-lawmakers-legislation-ohio-economy-community-support-opponents-new-requirements",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_hb_rates",
+   "url": "https://abc6onyourside.com/news/local/ohio-lawmakers-approve-data-center-bill-with-50-tax-break-cap-governor-dewine-lawmakers-legislation-ohio-economy-community-support-opponents-new-requirements",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_hb_tax",
+   "url": "https://abc6onyourside.com/news/local/ohio-lawmakers-approve-data-center-bill-with-50-tax-break-cap-governor-dewine-lawmakers-legislation-ohio-economy-community-support-opponents-new-requirements",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_hv_38",
+   "url": "https://arxiv.org/html/2606.05420",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_hv_sites",
+   "url": "https://arxiv.org/html/2606.05420",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_hv_twh",
+   "url": "https://arxiv.org/html/2606.05420",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_hv_under",
+   "url": "https://www.route-fifty.com/infrastructure/2026/11/data-centers-electricity-use-soaring-especially-these-states/417368/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_occ_200",
+   "url": "https://occ.ohio.gov/factsheet/data-centers",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_occ_85",
+   "url": "https://occ.ohio.gov/factsheet/data-centers",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_occ_opposed",
+   "url": "https://occ.ohio.gov/factsheet/data-centers",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_osu_15",
+   "url": "https://spectrumnews1.com/oh/columbus/news/2026/10/27/study--ohio-data-center-energy-use",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_osu_scen",
+   "url": "https://spectrumnews1.com/oh/columbus/news/2026/10/27/study--ohio-data-center-energy-use",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_puco_25",
+   "url": "https://content.govdelivery.com/accounts/OHPUC/bulletins/3e8bb79",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_tax_16",
+   "url": "https://wtop.com/national/2026/05/ohio-suspends-data-center-tax-break-as-tech-firms-face-pressure-to-pay-the-cost-to-power-ai/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.oh_tax_pause",
+   "url": "https://content.govdelivery.com/accounts/OHIOGOVERNOR/bulletins/419304d",
+   "status": "found"
   },
   {
    "where": "answers:sources.or_dcac_nda",
@@ -2132,7 +4980,8 @@
   {
    "where": "answers:sources.phx_asu_requests",
    "url": "https://news.asu.edu/b/20260325-data-center-water-power-supply",
-   "status": "found"
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
   },
   {
    "where": "answers:sources.phx_az_share",
@@ -2237,6 +5086,249 @@
   {
    "where": "answers:sources.please_techcrunch",
    "url": "https://techcrunch.com/2025/04/20/your-politeness-could-be-costly-for-openai/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_aws_goal",
+   "url": "https://sustainability.aboutamazon.com/climate-solutions",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_aws_water",
+   "url": "https://sustainability.aboutamazon.com/2025-aws-summary.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ca_report",
+   "url": "https://calmatters.org/environment/2025/12/data-center-energy-study-california/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_campbell_nov",
+   "url": "https://www.energy.gov/articles/energy-secretary-keeps-critical-coal-fired-generation-operational-ahead-winter-midwest",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_duane",
+   "url": "https://world-nuclear-news.org/articles/duane-arnold-restart-underpins-nextera-energy-and-google-collaboration",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_eu_min",
+   "url": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_eu_q2",
+   "url": "https://energy.ec.europa.eu/news/rating-scheme-data-centres-eu-commission-launches-call-feedback-2026-03-27_en",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_eu_sept",
+   "url": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ferc_done",
+   "url": "https://www.energy.gov/articles/department-energy-applauds-fercs-action-large-load-interconnection-reform",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ferc_said",
+   "url": "https://www.swlaw.com/publication/ferc-sets-june-action-on-does-large-load-interconnection-plan-putting-federal-state-boundaries-at-the-center-of-what-comes-next/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_helion",
+   "url": "https://helionenergy.com/orion",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_hills_120",
+   "url": "https://www.hillsboro-oregon.gov/Home/Components/News/News/17551/",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.pr_hills_six",
+   "url": "https://www.kptv.com/2026/11/18/hillsboro-city-council-extends-data-center-moratorium-by-6-months/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_iea_2026",
+   "url": "https://www.theregister.com/2024/01/24/iea_report/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ken_live",
+   "url": "https://thenextweb.com/news/microsoft-g42-kenya-data-center-delay-offtake",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ken_ruto",
+   "url": "https://semafor.com/article/05/06/2026/energy-shortfall-problem-scuppers-kenyas-1b-microsoft-data-center",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ken_said",
+   "url": "https://news.microsoft.com/2024/05/22/microsoft-and-g42-announce-1-billion-comprehensive-digital-ecosystem-initiative-for-kenya/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ken_year",
+   "url": "https://www.tomshardware.com/tech-industry/microsofts-1-billion-kenya-data-center-stalls-over-disagreements-on-power-capacity",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_meta_2030",
+   "url": "https://www.esgdive.com/news/meta-rethinks-2030-net-zero-goal-as-data-center-carbon-footprint-climbs/876305/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_meta_re",
+   "url": "https://techcrunch.com/2026/11/23/meta-throws-out-its-net-zero-goal-its-competitors-should-be-furious/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ms_carbon",
+   "url": "https://blogs.microsoft.com/blog/2026/02/18/a-milestone-achievement-in-our-journey-to-carbon-negative/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ms_diesel",
+   "url": "https://azure.microsoft.com/en-us/blog/progress-on-our-commitment-to-sustainable-backup-power-in-datacenters-by-2030/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ms_renew_done",
+   "url": "https://blogs.microsoft.com/blog/2026/02/18/a-milestone-achievement-in-our-journey-to-carbon-negative/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ms_renew_goal",
+   "url": "https://azure.microsoft.com/en-us/blog/progress-on-our-commitment-to-sustainable-backup-power-in-datacenters-by-2030/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_ms_water",
+   "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Sustainability-Report-PDF.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_nl_soon",
+   "url": "https://www.tweedekamer.nl/downloads/document?id=2026D66314",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_nor_no",
+   "url": "https://www.itpro.com/uk/infrastructure/has-another-openai-stargate-project-hit-the-rocks",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_nor_now",
+   "url": "https://www.itpro.com/infrastructure/has-another-openai-stargate-project-hit-the-rocks",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_nor_oai",
+   "url": "https://www.itpro.com/infrastructure/has-another-openai-stargate-project-hit-the-rocks",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_nor_said",
+   "url": "https://openai.com/index/introducing-stargate-norway",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pact_75",
+   "url": "https://www.climateneutraldatacentre.net/wp-content/uploads/2021/01/20210115_Self_Regulatory_Initiative.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pact_75b",
+   "url": "https://www.climateneutraldatacentre.net/wp-content/uploads/2021/01/20210115_Self_Regulatory_Initiative.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pact_audit",
+   "url": "https://www.climateneutraldatacentre.net/?p=2946",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pal_early",
+   "url": "https://www.thenationalnews.com/future/technology/2026/09/21/palisades-nuclear-incident-restart-nrc/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pal_feb",
+   "url": "https://www.ans.org/news/2026-07-08/article-8187/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pal_fuel",
+   "url": "https://www.ans.org/news/2026-08-31/article-8355/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pal_march",
+   "url": "https://www.sec.gov/Archives/edgar/data/0002104277/000119312526301023/d40440ds1.htm",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pal_oct",
+   "url": "https://world-nuclear.org/our-association/publications/world-nuclear-performance-report/returning-palisades-to-service",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pal_s1",
+   "url": "https://www.sec.gov/Archives/edgar/data/0002104277/000119312526301023/d40440ds1.htm",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pal_year",
+   "url": "https://www.ans.org/news/2026-07-08/article-8187/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pjm_delay",
+   "url": "https://utilitydive.com/news/pjm-delays-backstop-procurement-ferc-data-center/831751",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.pr_pjm_march",
+   "url": "https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_pjm_sept",
+   "url": "https://www.utilitydive.com/news/pjm-accelerates-backstop-reliability-auction-amid-uncertainty-over-data-cen/820707/",
+   "status": "down",
+   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.pr_uae_dec",
+   "url": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_uae_q3",
+   "url": "https://www.thenationalnews.com/business/2025/12/05/stargate-uaes-first-phase-to-be-completed-in-third-quarter-of-2026",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_uk_pause",
+   "url": "https://www.itpro.com/infrastructure/has-another-openai-stargate-project-hit-the-rocks",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_uk_said",
+   "url": "https://openai.com/index/introducing-stargate-uk/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.pr_xai_q1",
+   "url": "https://www.eenews.net/articles/xai-says-it-will-resume-work-on-its-water-reuse-facility-in-2027/",
    "status": "found"
   },
   {
@@ -2365,6 +5457,26 @@
    "status": "found"
   },
   {
+   "where": "answers:sources.rc_ghg_2028",
+   "url": "https://ghgprotocol.org/sites/default/files/2026-10/S2-Market-Based-Method-Update-20261006.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.rc_ghg_keep",
+   "url": "https://ghgprotocol.org/sites/default/files/2026-10/S2-Market-Based-Method-Update-20261006.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.rc_ghg_propose",
+   "url": "https://ghgprotocol.org/sites/default/files/2026-10/S2-Market-Based-Method-Update-20261006.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.rc_ghg_two",
+   "url": "https://ghgprotocol.org/sites/default/files/2026-10/S2-Market-Based-Method-Update-20261006.pdf",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.rc_google_annual",
    "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
    "status": "found"
@@ -2405,7 +5517,112 @@
    "where": "answers:sources.rc_ncc_recs",
    "url": "https://www.nature.com/articles/s41558-022-01379-5",
    "status": "down",
-   "note": "the page that loaded wasn’t the article (a consent or bot page); the Internet Archive isn’t letting the check in"
+   "note": "HTTP 503; the Internet Archive isn’t letting the check in"
+  },
+  {
+   "where": "answers:sources.se_cbs_21",
+   "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_mix",
+   "url": "https://www.energiforetagen.se/499df6/globalassets/energiforetagen/statistik/energiaret/2025/energiaret_2025.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_ms_air",
+   "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Sweden.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_pause",
+   "url": "https://via.tt.se/pressmeddelande/4672000/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_pause_except",
+   "url": "https://via.tt.se/pressmeddelande/4672000/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_pause_study",
+   "url": "https://via.tt.se/pressmeddelande/4672000/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_pause_why",
+   "url": "https://via.tt.se/pressmeddelande/4672000/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_queue",
+   "url": "https://www.dagensps.se/teknik/energi/svenska-kraftnat-bromsar-datacenter-far-vanta-pa-el/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_rise",
+   "url": "https://www.energimyndigheten.se/492f27/contentassets/054d98cfdcd54cb5a802e24b53779452/energianvandning-i-datacenter-och-digitala-system.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_seb",
+   "url": "https://sebgroup.com/sv/press/nyheter/2026/okad-efterfragan-forandrar-elmarknaden",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_siwi",
+   "url": "https://siwi.org/news/swedens-ai-strategy-overlooks-a-critical-resource-water",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_skelleftea",
+   "url": "https://www.svt.se/nyheter/lokalt/vasterbotten/grannar-oroliga-for-buller-fran-datacentret-i-skelleftea-orolig-och-radd",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_skelleftea_deal",
+   "url": "https://www.svt.se/nyheter/lokalt/vasterbotten/svenska-kraftnat-pausar-nya-datacenter-kritiker-i-skelleftea-jublar",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_skelleftea_noise",
+   "url": "https://www.svt.se/nyheter/lokalt/vasterbotten/grannar-oroliga-for-buller-fran-datacentret-i-skelleftea-orolig-och-radd",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_skelleftea_price",
+   "url": "https://www.svt.se/nyheter/lokalt/vasterbotten/svenska-kraftnat-pausar-nya-datacenter-kritiker-i-skelleftea-jublar",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_svk_136",
+   "url": "https://www.svk.se/49e8f3/siteassets/om-oss/rapporter/langsiktig-marknadsanalys/langsiktig-marknadsanalys-2026.pdf",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_svk_price",
+   "url": "https://efn.se/gladjebesked-for-svenska-elkunder-datacenterplaner-bromsas",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_svt_13",
+   "url": "https://www.svt.se/special/sa-mycket-el-kan-googles-planerade-datacenter-behova/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_svt_two",
+   "url": "https://www.svt.se/special/sa-mycket-el-kan-googles-planerade-datacenter-behova/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.se_tax",
+   "url": "https://skatteverket.se/foretag/skatterochavdrag/punktskatter/nyheterinompunktskatter/2022/nyheterinompunktskatter/slopadskattenedsattningfordatorhallar.5.1997e70d1848dabbac93896.html",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.sg_200",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/08/22/singapore-allocates-200mw-of-new-data-centre-capacity-to-four-operators",
+   "status": "found"
   },
   {
    "where": "answers:sources.sg_2020",
@@ -2595,6 +5812,16 @@
   {
    "where": "answers:sources.tvu_olmo",
    "url": "https://arxiv.org/html/2503.05804",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.tx_audit_177",
+   "url": "https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.tx_audit_cust",
+   "url": "https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/",
    "status": "found"
   },
   {
@@ -2887,6 +6114,26 @@
    "status": "saved"
   },
   {
+   "where": "answers:sources.w_fortune",
+   "url": "https://fortune.com/article/how-much-water-does-ai-use/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.w_mistral",
+   "url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.w_ren_new",
+   "url": "https://www.techtarget.com/news/openai-details-water-and-energy-use-for-ai-inference/877186/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.w_ren_old",
+   "url": "https://sentientmedia.org/chatgpts-water-use-what-uses-more/",
+   "status": "found"
+  },
+  {
    "where": "answers:sources.work_ms_dash",
    "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-connect-emissions-impact-dashboard-microsoft-365",
    "status": "found"
@@ -2894,6 +6141,171 @@
   {
    "where": "answers:sources.work_ms_range",
    "url": "https://www.microsoft.com/en-us/microsoft-cloud/blog/2026/06/15/scaling-ai-with-8-to-20x-energy-efficiency/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_epa",
+   "url": "https://news.bloomberglaw.com/environment-and-energy/epa-to-investigate-meta-data-center-link-to-contaminated-water",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_ga_study",
+   "url": "https://www.cbsnews.com/atlanta/news/aoc-presses-epa-over-morgan-county-drinking-water-concerns-tied-to-georgia-data-center-development/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_ga_suit",
+   "url": "https://www.waterverge.com/news/meta-newton-county-georgia-well-water-lawsuit-2026/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_ga_wells",
+   "url": "https://www.waterverge.com/news/meta-newton-county-georgia-well-water-lawsuit-2026/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_or_17",
+   "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_or_30",
+   "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_or_before",
+   "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_or_conc",
+   "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_or_deny",
+   "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_or_farm",
+   "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_or_pay",
+   "url": "https://www.opb.org/article/2026/03/31/amazon-fine-northeast-oregon-boardman-nitrate-pollution-well/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_va_data",
+   "url": "https://www.route-fifty.com/artificial-intelligence/2026/06/whats-water-what-we-know-and-dont-know-about-data-center-water-discharge-virginia/413877/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_wy_appeal",
+   "url": "https://cowboystatedaily.com/2026/07/15/meta-appeals-cheyenne-notice-of-violation-over-sewer-contamination-says-it-lacks-key-evidence/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_wy_months",
+   "url": "https://www.tomshardware.com/tech-industry/data-centers/cheyenne-suspends-data-center-fill-and-flush-and-closed-loop-discharges-after-meta-contractor-contaminated-its-reuse-water-system",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_wy_nodrink",
+   "url": "https://hageman.house.gov/media/press-releases/hageman-demands-answers-meta-over-data-center-water-contamination",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.wp_wy_parks",
+   "url": "https://www.tomshardware.com/tech-industry/data-centers/cheyenne-suspends-data-center-fill-and-flush-and-closed-loop-discharges-after-meta-contractor-contaminated-its-reuse-water-system",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_2035",
+   "url": "https://techcentral.co.za/eskom-data-centre-demand-forecast/289719/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_2gw",
+   "url": "https://techcentral.co.za/eskom-data-centre-demand-forecast/289719/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_44",
+   "url": "https://www.businessday.co.za/news/2026-08-31-groups-urge-inquiry-into-data-centres-water-use/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_550",
+   "url": "https://www.ewn.co.za/2026/11/30/eskom-reports-r248bn-interim-profit-as-operational-recovery-gathers-pace",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_age",
+   "url": "https://www.timeslive.co.za/news/south-africa/2026-07-22-south-africas-data-centre-gold-rush-risks-resource-crunch/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_better",
+   "url": "https://www.timeslive.co.za/news/south-africa/2026-08-28-possible-power-shortfalls-after-2030-despite-current-surplus-as-eskom-is-scheduled-to-shut-down-coal-plants/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_cap",
+   "url": "https://www.timeslive.co.za/news/south-africa/2026-07-22-south-africas-data-centre-gold-rush-risks-resource-crunch/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_coal",
+   "url": "https://www.timeslive.co.za/news/south-africa/2026-08-28-possible-power-shortfalls-after-2030-despite-current-surplus-as-eskom-is-scheduled-to-shut-down-coal-plants/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_ei",
+   "url": "https://techcentral.co.za/eskom-data-centre-demand-forecast/289719/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_ei_share",
+   "url": "https://techcentral.co.za/eskom-data-centre-demand-forecast/289719/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_groups",
+   "url": "https://www.businessday.co.za/news/2026-08-31-groups-urge-inquiry-into-data-centres-water-use/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_inquiry",
+   "url": "https://www.businessday.co.za/news/2026-08-31-groups-urge-inquiry-into-data-centres-water-use/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_nostats",
+   "url": "https://www.dailymaverick.co.za/article/2026-02-11-why-the-clouds-of-secrecy-over-the-impacts-of-sa-data-centre-growth/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_post2030",
+   "url": "https://www.timeslive.co.za/news/south-africa/2026-08-28-possible-power-shortfalls-after-2030-despite-current-surplus-as-eskom-is-scheduled-to-shut-down-coal-plants/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_solar",
+   "url": "https://www.timeslive.co.za/news/south-africa/2026-08-28-possible-power-shortfalls-after-2030-despite-current-surplus-as-eskom-is-scheduled-to-shut-down-coal-plants/",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_surplus",
+   "url": "https://www.sanews.gov.za/node/86018",
+   "status": "found"
+  },
+  {
+   "where": "answers:sources.za_teraco",
+   "url": "https://www.timeslive.co.za/news/south-africa/2026-07-22-south-africas-data-centre-gold-rush-risks-resource-crunch/",
    "status": "found"
   },
   {
@@ -2941,13 +6353,13 @@
    "where": "constants:values.offsiteWaterLPerKWh.sources[0]#0",
    "url": "https://www.nature.com/articles/s41545-021-00101-w",
    "status": "down",
-   "note": "the page that loaded wasn’t the article (a consent or bot page); the Internet Archive isn’t letting the check in"
+   "note": "HTTP 503; the Internet Archive isn’t letting the check in"
   },
   {
    "where": "constants:values.offsiteWaterLPerKWh.sources[0]#1",
    "url": "https://www.nature.com/articles/s41545-021-00101-w",
    "status": "down",
-   "note": "the page that loaded wasn’t the article (a consent or bot page); the Internet Archive isn’t letting the check in"
+   "note": "HTTP 503; the Internet Archive isn’t letting the check in"
   },
   {
    "where": "constants:values.oilCO2LbPerKWh.sources[0]#1",
@@ -2981,7 +6393,7 @@
   },
   {
    "where": "constants:values.textPromptWh.sources[1]#0",
-   "url": "https://blog.samaltman.com/the-gentle-singularity",
+   "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
    "status": "found"
   },
   {
@@ -3270,7 +6682,7 @@
    "where": "impacts:practices[2].sources[0]#0",
    "url": "https://www.nature.com/articles/s41467-024-53645-z",
    "status": "down",
-   "note": "the page that loaded wasn’t the article (a consent or bot page); the Internet Archive isn’t letting the check in"
+   "note": "HTTP 503; the Internet Archive isn’t letting the check in"
   },
   {
    "where": "impacts:practices[2].sources[1]#0",
@@ -3315,15 +6727,10 @@
    "status": "found"
   },
   {
-   "where": "impacts:tiles[1].sources[1]#0",
-   "url": "https://www.nbcnews.com/news/us-news/naacp-musk-xai-supercomputer-colossus-memphis-tennessee-rcna213490",
-   "status": "found"
-  },
-  {
    "where": "impacts:tiles[2].sources[0]#0",
    "url": "https://www.nature.com/articles/s43588-024-00712-6",
    "status": "down",
-   "note": "the page that loaded wasn’t the article (a consent or bot page); the Internet Archive isn’t letting the check in"
+   "note": "HTTP 503; the Internet Archive isn’t letting the check in"
   },
   {
    "where": "impacts:tiles[3].sources[0]#0",
@@ -3358,12 +6765,6 @@
   },
   {
    "where": "series:metrics.co2.points[1].sources[1]#0",
-   "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
-   "status": "down",
-   "note": "HTTP 403; the Internet Archive isn’t letting the check in"
-  },
-  {
-   "where": "series:metrics.electricity.backfill.sources[0]#0",
    "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
    "status": "down",
    "note": "HTTP 403; the Internet Archive isn’t letting the check in"
