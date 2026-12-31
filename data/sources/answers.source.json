@@ -4,6 +4,24 @@
   "corrections": [
     {
       "date": "2026-12-31",
+      "page": "/missing",
+      "pageName": "The missing numbers",
+      "text": "Four cards called figures missing that had been published, in whole or in part, and three of them had a letter asking an office for something already public. Germany’s register adds up what data centres reported. Google gives the water of its site near Middenmeer. Ireland’s biggest data centres report theirs to the environment agency. Southaven’s mayor has counted the turbines. The cards and letters now say so."
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "memphis",
+      "numberStood": true,
+      "text": "The page said Hum found no published count of the turbines still running in Southaven. The city’s mayor gave one on 1 December 2026: 45 in use the day before."
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "bill-dollars",
+      "numberStood": true,
+      "text": "The page said Hum found no figure in dollars a month outside the PJM states. There is one US-wide estimate, and Hum’s own pages on Georgia, Ireland and Great Britain have others. The page now says so."
+    },
+    {
+      "date": "2026-12-31",
       "slug": "ai-total",
       "numberStood": true,
       "text": "The answer said nobody publishes a world figure for AI alone. The IEA has an estimate for data centres focused on AI, 155 TWh in 2025, and Gartner has one for AI servers. Hum’s own page of forecasts already quoted Gartner’s. Both are now in the answer, and Hum’s own sum, 129 to 184 TWh, fits the IEA’s."
@@ -1370,48 +1388,45 @@
           "refusal": "They may say the readings are commercially confidential, or belong to somebody else. You can ask them to look again (an “internal review”), and then complain to the Information Commissioner.",
           "subject": "Request for environmental information: the figures behind two charts on data centres’ water use",
           "letter": "Dear Environment Agency,\n\nYour “Water resources data and modelling technical report” (version 1.1, August 2026) has two charts of the water used by data centres in England. I would like to ask for the numbers behind them, under the Environmental Information Regulations 2004.\n\n1. The yearly totals behind the chart of data centres’ water use by region, for each region and each year shown.\n2. The monthly totals behind the chart of data centres’ water use by month, for England and, if you hold them, for each region.\n3. The number of data centres counted in each region.\n\nI am asking for totals, not for figures about any named site or company. If a total covers so few sites that you cannot release it, please join it with a neighbouring region and say so.\n\nI am asking only for information you already hold, not for new analysis. If you hold part of it, or in a different form, that would still help. A spreadsheet would be ideal. If another body holds it, please tell me which.\n\nThank you for your time.\n\n[Your name]"
-        }
+        },
+        "searched": "2026-12-31"
       },
       {
         "id": "germany-total",
         "where": "Germany",
         "what": "How much electricity and water did all the data centres in Germany’s register report?",
         "holder": "Germany’s economy ministry (BMWE)",
-        "status": "open",
-        "known": "Germany’s data centres use about 21 TWh a year (2025), by an estimate. By early July 2026, 482 of them had reported their figures for 2025 to the ministry. What is public doesn’t cover them all, and Hum found no total.",
+        "status": "released",
+        "known": "That is about a third of the 21 TWh the government estimates for all of Germany. Hum has not found the water added up for the whole country.",
         "slug": "germany",
         "cites": [
+          "de_reg_72",
+          "de_reg_485",
           "de_strat_21",
-          "ml_de_482",
           "ml_de_part"
         ],
-        "ask": {
-          "law": "de-uig",
-          "who": "Anyone",
-          "fee": "Usually nothing for a simple answer.",
-          "page": "https://www.bundeswirtschaftsministerium.de/Navigation/DE/Service/Informationsfreiheit/informationsfreiheit.html",
-          "site": "https://fragdenstaat.de/",
-          "refusal": "They may name business secrets, or say nobody has added the figures up. You can object, and then go to an administrative court.",
-          "subject": "Antrag nach dem UIG: Summen aus dem Energieeffizienzregister für Rechenzentren, Berichtsjahre 2023 bis 2025",
-          "letter": "Sehr geehrte Damen und Herren,\n\nnach dem Umweltinformationsgesetz (UIG) bitte ich um folgende Angaben aus dem Energieeffizienzregister für Rechenzentren, jeweils für die Berichtsjahre 2023, 2024 und 2025:\n\n1. die Zahl der Rechenzentren, die an den Bund gemeldet haben,\n2. die Summe ihres gemeldeten Stromverbrauchs in Gigawattstunden,\n3. die Summe ihres gemeldeten Wasserverbrauchs in Kubikmetern,\n4. die Zahl der Rechenzentren, deren Angaben nicht im öffentlichen Teil des Registers stehen, und die Summen aus 2 und 3 nur für diese Gruppe.\n\nIch bitte nur um Summen, nicht um Angaben zu einzelnen Rechenzentren oder Betreibern.\n\nEs geht mir um Informationen, die bereits vorliegen, nicht um eine neue Auswertung. Falls keine Summen vorliegen, genügt mir ein Export der Angaben ohne Namen und Standorte. Auch eine Teilantwort hilft mir. Falls eine andere Stelle die Daten hat, bitte ich um Weiterleitung oder einen Hinweis.\n\nSollte die Auskunft gebührenpflichtig sein, bitte ich vorab um eine Schätzung der Kosten.\n\nVielen Dank für Ihre Mühe.\n\n[Ihr Name]",
-          "language": "German",
-          "lang": "de",
-          "english": "Dear Sir or Madam,\n\nUnder the German environmental information act (UIG), I would like to ask for the following from the energy efficiency register for data centres, for each of the reporting years 2023, 2024 and 2025:\n\n1. the number of data centres that reported to the federal government,\n2. the sum of the electricity use they reported, in gigawatt-hours,\n3. the sum of the water use they reported, in cubic metres,\n4. the number of data centres whose figures are not in the public part of the register, and the sums from 2 and 3 for that group alone.\n\nI am asking only for sums, not for figures about single data centres or operators.\n\nI am asking for information you already hold, not for a new study. If no sums exist, an export of the entries without names and locations is enough. A partial answer would still help. If another office has the data, please pass this on or tell me which.\n\nIf there is a charge, please send me an estimate first.\n\nThank you for your time.\n\n[Your name]",
-          "note": "Hum’s German has not been checked by a native speaker. The English version is below."
-        }
+        "calcs": [
+          "de_reg_twh",
+          "de_reg_third"
+        ],
+        "date": "2026-10-02",
+        "figure": "7.2 TWh, from 485 data centres, for 2025",
+        "happened": "The register now has a statistics page that adds up what was reported, electricity and water. A study that read it in October 2026 found 7.2 TWh of electricity for 2025, from 485 data centres. It says about 2,000 should have reported."
       },
       {
         "id": "ireland-sites",
         "where": "Ireland",
-        "what": "How much public water goes to each data centre in Ireland?",
+        "what": "How much public water goes to each data centre in Ireland, beyond the biggest?",
         "holder": "Uisce Éireann, the public water company",
         "status": "open",
-        "known": "The company gives a total for 57 data centres: 6.5 million litres a day at the peak in July 2026. Hum found no figure for a single site.",
+        "known": "The water company gives a total for 57 data centres: 6.5 million litres a day at the peak in July 2026. The largest also report their own use to the environment agency. For 2025 that was 556 million litres at Meta’s campus and 398 million at Equinix’s, The Journal found. For most of the others there is no figure.",
         "slug": "ireland",
         "cites": [
           "mn_ie_57",
           "mn_ie_peak",
-          "ml_ie_commercial"
+          "ml_ie_commercial",
+          "ie_j_two",
+          "ie_j_epa"
         ],
         "ask": {
           "law": "ie-aie",
@@ -1420,9 +1435,10 @@
           "page": "https://www.water.ie/about-us/freedom-of-information",
           "refusal": "For single sites they may say it is commercially confidential. You can ask them to look again, and then appeal to the Commissioner for Environmental Information.",
           "subject": "AIE request: water supplied to data centres, 2021 to 2026",
-          "letter": "Dear Uisce Éireann,\n\nI am making this request under the European Communities (Access to Information on the Environment) Regulations 2007 to 2018.\n\n1. The total volume of water supplied from the public network to the data centres you have identified, in cubic metres, for each year from 2021 to 2025, and for each month of 2026 so far.\n2. The number of data centres each total covers.\n3. The same totals by county or by water resource zone.\n4. If it can be released, the yearly volume for each site or campus. A list without names (“Site 1, Site 2”) would be enough.\n\nIf part 4 cannot be released, please still send parts 1 to 3.\n\nI am asking only for information you already hold, not for new analysis. A spreadsheet would be ideal, and a partial answer would still help.\n\nThank you for your time.\n\n[Your name]\n[Your address or email for the reply]",
+          "letter": "Dear Uisce Éireann,\n\nI am making this request under the European Communities (Access to Information on the Environment) Regulations 2007 to 2018.\n\n1. The total volume of water supplied from the public network to the data centres you have identified, in cubic metres, for each year from 2021 to 2025, and for each month of 2026 so far.\n2. The number of data centres each total covers.\n3. The same totals by county or by water resource zone.\n4. If it can be released, the yearly volume for each site or campus that does not already report its water use to the Environmental Protection Agency. A list without names (“Site 1, Site 2”) would be enough.\n\nIf part 4 cannot be released, please still send parts 1 to 3.\n\nI am asking only for information you already hold, not for new analysis. A spreadsheet would be ideal, and a partial answer would still help.\n\nThank you for your time.\n\n[Your name]\n[Your address or email for the reply]",
           "note": "Hum’s own check could not open the office’s page, because the site turned it away. It may open for you."
-        }
+        },
+        "searched": "2026-12-31"
       },
       {
         "id": "spain-count",
@@ -1430,18 +1446,20 @@
         "what": "Which data centres are in Spain’s official 0.3%?",
         "holder": "Spain’s energy ministry (MITECO)",
         "status": "open",
-        "known": "The EU’s statistics office says 0.3% of Spain’s electricity in 2024. A consultancy’s figure comes to about 2.4%, about 8 times as much. Hum found no explanation of what the official figure counts.",
+        "known": "The EU’s statistics office says 0.3% of Spain’s electricity in 2024, or 716 GWh. A consultancy’s figure comes to about 2.4%, about 8 times as much. Hum found no explanation of which data centres the official figure counts.",
         "slug": "spain",
         "cites": [
           "es_eurostat",
           "es_dnv_twh",
           "es_ree_2024",
           "ml_es_holder",
-          "ml_es_source"
+          "ml_es_source",
+          "es_eu_gwh"
         ],
         "calcs": [
           "es_share_2024",
-          "es_gap"
+          "es_gap",
+          "es_eu_716"
         ],
         "ask": {
           "law": "es-27",
@@ -1450,12 +1468,13 @@
           "page": "https://transparencia.gob.es/derecho-acceso/solicite-informacion-publica",
           "refusal": "A list of named sites is likely to be refused, so the letter asks for the count and the method. You can complain, free of charge, to the Consejo de Transparencia y Buen Gobierno.",
           "subject": "Solicitud de información ambiental: consumo eléctrico de los centros de datos comunicado a Eurostat (2024)",
-          "letter": "A la Subdirección General de Prospectiva, Estrategia y Normativa en Materia de Energía:\n\nAl amparo de la Ley 27/2006 y, en lo que proceda, de la Ley 19/2013, solicito la siguiente información sobre la Estadística Anual de Consumo Energético en el Sector Servicios (operación 23109):\n\n1. El consumo eléctrico de los centros de datos comunicado a Eurostat para 2024, en GWh, y para 2025 si ya se ha comunicado.\n2. El número de centros de datos, o de puntos de suministro, que incluye cada cifra.\n3. El criterio para considerar que un consumidor es un centro de datos: umbral de potencia, código CNAE u otro.\n4. La nota metodológica o el documento que explique el cálculo.\n\nNo pido el nombre ni los datos de ningún centro concreto; me bastan los totales.\n\nSolicito solo información que ya exista, no un análisis nuevo. Una respuesta parcial también me sería útil. Si la información está en otro organismo, como el IDAE, les agradecería que le remitieran la solicitud.\n\nMuchas gracias por su atención.\n\n[Su nombre]",
+          "letter": "A la Subdirección General de Prospectiva, Estrategia y Normativa en Materia de Energía:\n\nAl amparo de la Ley 27/2006 y, en lo que proceda, de la Ley 19/2013, solicito la siguiente información sobre la Estadística Anual de Consumo Energético en el Sector Servicios (operación 23109):\n\n1. El número de centros de datos, o de puntos de suministro, que incluye la cifra de consumo eléctrico de 2024 publicada por Eurostat.\n2. La misma cifra para 2025, en GWh, si ya se ha calculado, y el número de centros que incluye.\n3. El criterio para considerar que un consumidor es un centro de datos: umbral de potencia, código CNAE u otro.\n4. La nota metodológica o el documento que explique el cálculo.\n\nNo pido el nombre ni los datos de ningún centro concreto; me bastan los totales.\n\nSolicito solo información que ya exista, no un análisis nuevo. Una respuesta parcial también me sería útil. Si la información está en otro organismo, como el IDAE, les agradecería que le remitieran la solicitud.\n\nMuchas gracias por su atención.\n\n[Su nombre]",
           "language": "Spanish",
           "lang": "es",
-          "english": "To the Sub-directorate General for Energy Foresight, Strategy and Regulation:\n\nUnder Ley 27/2006 and, where it applies, Ley 19/2013, I would like to ask for the following about the yearly statistics on energy use in the services sector (operation 23109):\n\n1. The electricity use of data centres reported to Eurostat for 2024, in GWh, and for 2025 if it has already been reported.\n2. The number of data centres, or supply points, that each figure includes.\n3. The test for counting a consumer as a data centre: a power threshold, a CNAE activity code or something else.\n4. The methodology note or document that explains the calculation.\n\nI am not asking for the name or the figures of any single site; totals are enough.\n\nI am asking only for information that already exists, not for new analysis. A partial answer would still help. If another body, such as IDAE, holds the information, I would be grateful if you passed the request on.\n\nThank you for your time.\n\n[Your name]",
+          "english": "To the Sub-directorate General for Energy Foresight, Strategy and Regulation:\n\nUnder Ley 27/2006 and, where it applies, Ley 19/2013, I would like to ask for the following about the yearly statistics on energy use in the services sector (operation 23109):\n\n1. The number of data centres, or supply points, included in the 2024 electricity figure that Eurostat has published.\n2. The same figure for 2025, in GWh, if it has been worked out, and the number of data centres it includes.\n3. The test for counting a consumer as a data centre: a power threshold, a CNAE activity code or something else.\n4. The methodology note or document that explains the calculation.\n\nI am not asking for the name or the figures of any single site; totals are enough.\n\nI am asking only for information that already exists, not for new analysis. A partial answer would still help. If another body, such as IDAE, holds the information, I would be grateful if you passed the request on.\n\nThank you for your time.\n\n[Your name]",
           "note": "Hum’s Spanish has not been checked by a native speaker. The English version is below."
-        }
+        },
+        "searched": "2026-12-31"
       },
       {
         "id": "bengaluru-water",
@@ -1504,7 +1523,8 @@
           "refusal": "They may call it private customer data again, so the letter asks for a total. You can appeal inside the city first, and then complain to the Information Regulator.",
           "subject": "PAIA request (Form 2): electricity supplied to data centres, 2021/22 to 2025/26",
           "letter": "Description of the record, for Form 2:\n\nRecords that show, for each municipal financial year from 2021/22 to 2025/26:\n\n1. The number of data centres supplied with electricity by the City of Tshwane.\n2. The total electricity supplied to them, in MWh.\n3. The total water supplied to them, in kilolitres.\n\nI am asking for totals across all of these customers. I am not asking for the name, address or account of any customer, or for any personal information.\n\nIf the records cover only some of the customers or years, please provide that part under section 28 of the Act. If the totals are not held but unnamed readings for each property are, those would answer the request. If another body holds the records, please transfer the request under section 20.\n\nI would like the records by email, as a spreadsheet if possible.\n\n[Your name]"
-        }
+        },
+        "searched": "2026-12-31"
       },
       {
         "id": "santiago-wells",
@@ -1534,7 +1554,8 @@
           "lang": "es",
           "english": "To the Dirección General de Aguas:\n\nUnder Ley 20.285, I would like to ask for the following about the Santiago Metropolitan Region:\n\n1. The codes of the wells and intakes registered in the software for monitoring actual extraction whose owners are companies that run data centres, including any of Google’s in Quilicura and Cerrillos.\n2. The total volume reported for them, in cubic metres, for each year from 2020 to 2025 and for 2026 so far.\n3. The flow allowed by the water rights attached to them, in litres per second.\n4. For wells that do not report, whether a resolution orders monitoring, and the date it must start.\n\nIf you cannot tell which owners run data centres, the data for the wells in Google’s name in those two districts is enough.\n\nI am asking only for information that already exists, not for new analysis. A partial answer would still help, ideally as a spreadsheet. If it is already published, I would be grateful for the link and the well codes.\n\nThank you for your time.\n\n[Your name]",
           "note": "Hum’s own check could not open the office’s page, because the site turned it away. It may open for you. Hum’s Spanish has not been checked by a native speaker. The English version is below."
-        }
+        },
+        "searched": "2026-12-31"
       },
       {
         "id": "mesa-water",
@@ -1542,11 +1563,13 @@
         "what": "How much of Mesa’s water goes to data centres?",
         "holder": "City of Mesa",
         "status": "open",
-        "known": "All of Mesa’s industry together used around 6 percent of the city’s drinking water in 2024. The data centres’ own part of that isn’t published.",
+        "known": "All of Mesa’s industry together used around 6 percent of the city’s drinking water in 2024. Two companies give a figure for their own sites: in 2025 Meta’s took in 81 million gallons and Google’s 19.4 million. The city hasn’t published a total for all of its data centres.",
         "slug": "phoenix-water",
         "cites": [
           "phx_mesa_industrial",
-          "ml_mesa_budget"
+          "ml_mesa_budget",
+          "mesa_meta",
+          "mesa_google"
         ],
         "ask": {
           "law": "az-records",
@@ -1556,20 +1579,22 @@
           "refusal": "They may call it private customer information, or say that no record sorts customers this way. There is no office to appeal to, only a court, so try a narrower question first.",
           "subject": "Public records request: water delivered to data centers, 2020 to 2025",
           "letter": "Dear City of Mesa,\n\nUnder Arizona’s public records law (A.R.S. 39-121 and following), I would like copies of existing records that show:\n\n1. The total water the City delivered to data centers, in gallons, for each calendar year from 2020 to 2025: drinking water, and reclaimed or other water if any.\n2. The number of data center customers each total covers.\n3. The total yearly water allowance, in gallons or acre-feet, set for data centers under the Large Customer Sustainable Water Allowance.\n\nTotals are enough. I am not asking for customer names, addresses or payment information. If one total would reveal a single customer, please combine it with another year or group and say so.\n\nIf no record gives a total, unnamed yearly readings for these customers would answer the request. If only part of this exists, please send that part.\n\nThis request is not for a commercial purpose. I would like the records by email. Please tell me before doing any work that carries a fee.\n\nThank you for your time.\n\n[Your name]"
-        }
+        },
+        "searched": "2026-12-31"
       },
       {
         "id": "southaven-turbines",
         "where": "Southaven, Mississippi",
-        "what": "How many of the 69 temporary gas turbines by Memphis still run?",
+        "what": "How many of the 69 temporary gas turbines by Memphis still run, by the state’s own count?",
         "holder": "Mississippi Department of Environmental Quality",
         "status": "open",
-        "known": "Mississippi has let up to 69 run without permits since August 2025. The company must clear them all by July 2027. Hum found no count of how many still run.",
+        "known": "Mississippi has let up to 69 run without permits since August 2025. The company must clear them all by July 2027. Southaven’s mayor said that 45 were in use on 30 November 2026, and that 12 would be left by the end of December. Hum found no count from the state.",
         "slug": "memphis",
         "cites": [
           "mem_69",
           "mem_july27",
-          "ml_ms_order"
+          "ml_ms_order",
+          "mem_45"
         ],
         "ask": {
           "law": "ms-records",
@@ -1578,21 +1603,24 @@
           "page": "https://www.mdeq.ms.gov/about-mdeq/public-records-request/",
           "refusal": "They may say that the running hours are confidential, or that they have no record. The count is harder to refuse. You can ask the state’s Ethics Commission to look at a refusal.",
           "subject": "Public records request: temporary turbines at MZX Tech LLC, 2875 Stanton Road, Southaven (DeSoto County)",
-          "letter": "Dear Public Records Office,\n\nFacility: MZX Tech LLC, 2875 Stanton Road, Southaven, DeSoto County (Agency Interest 12592).\n\nUnder the Mississippi Public Records Act, I would like copies of these existing records about the temporary or mobile turbines at this facility:\n\n1. The Agreed Order on their removal, with any schedule and amendments.\n2. The latest record that shows how many temporary turbines are on site, how many are operating and how many have been removed, with its date.\n3. Reports or messages the facility has sent to MDEQ since August 1, 2026 about turbines removed or shut down.\n4. Any record of operating hours or fuel use for these turbines, by month, since August 1, 2025.\n\nIf time is short, items 1 and 2 matter most. If a record is partly confidential, please send the rest. If MDEQ holds no record for an item, please say so.\n\nI would like the records by email. If the cost is likely to be more than $25, please send me an estimate first.\n\nThank you for your time.\n\n[Your name]"
-        }
+          "letter": "Dear Public Records Office,\n\nFacility: MZX Tech LLC, 2875 Stanton Road, Southaven, DeSoto County (Agency Interest 12592).\n\nUnder the Mississippi Public Records Act, I would like copies of these existing records about the temporary or mobile turbines at this facility:\n\n1. The latest record that shows how many temporary turbines are on site, how many are operating and how many have been removed, with its date.\n2. Reports or messages the facility has sent to MDEQ since September 1, 2026 about turbines removed or shut down.\n3. Any record of operating hours or fuel use for these turbines, by month, since August 1, 2025.\n\nIf time is short, item 1 matters most. If a record is partly confidential, please send the rest. If MDEQ holds no record for an item, please say so.\n\nI would like the records by email. If the cost is likely to be more than $25, please send me an estimate first.\n\nThank you for your time.\n\n[Your name]"
+        },
+        "searched": "2026-12-31"
       },
       {
         "id": "middenmeer-water",
         "where": "Near Middenmeer, Netherlands",
-        "what": "How much water do the data centres near Middenmeer use, Google’s among them?",
+        "what": "How much water do all the data centres near Middenmeer use together?",
         "holder": "Netherlands Enterprise Agency (RVO)",
         "status": "open",
-        "known": "Microsoft reported 31,071 m³ of drinking water for its largest site there in 2025. Hum found no figure for Google’s. Companies can mark an answer as a business secret, and then it isn’t published.",
+        "known": "Microsoft reported 31,071 m³ of drinking water for its largest site there in 2025. Google’s own report says its site took in about 51,000 m³. Nobody has published a total for all of them. Companies can mark an answer as a business secret, and then it isn’t published.",
         "slug": "netherlands-water",
         "cites": [
           "nl_rvo_ms1",
           "ml_nl_secret",
-          "ml_nl_weigh"
+          "ml_nl_weigh",
+          "nl_g_midden",
+          "dw_google_note"
         ],
         "ask": {
           "law": "nl-woo",
@@ -1606,7 +1634,11 @@
           "lang": "nl",
           "english": "Dear Sir or Madam,\n\nUnder the Dutch open government act (Woo), I would like to ask for the following from the reports made by data centres (the duty to report on data centres’ energy efficiency), for each of the reporting years 2023, 2024 and 2025:\n\n1. The total water use and the total drinking water use, in cubic metres, of all reporting data centres in the municipality of Hollands Kroon together, and the number of data centres in that total.\n2. The same totals for the province of North Holland.\n3. For the data centres in Hollands Kroon that marked their water use as a business secret: how many there are, and the reasons they gave, as far as these can be made public.\n\nTotals are enough. If the total for Hollands Kroon cannot be made public, I would still like the total for the province.\n\nI am asking only for information you already have, not for new analysis. A partial answer would still help, ideally as a spreadsheet. If another organisation holds it, please tell me which.\n\nThank you for your time.\n\n[Your name]",
           "note": "Hum’s Dutch has not been checked by a native speaker. The English version is below."
-        }
+        },
+        "calcs": [
+          "nl_g_midden_m3"
+        ],
+        "searched": "2026-12-31"
       },
       {
         "id": "northern-ireland-water",
@@ -1795,12 +1827,12 @@
         "status": "not-held",
         "date": "2026-09-08",
         "happened": "A member of parliament asked. The government doesn’t hold the number. It says that the vast majority of data centres run on the grid.",
-        "known": "72.8 GW of data centres are in the queue for the grid, but the government could not say how many projects that is.",
+        "known": "Nobody has counted them. The energy regulator counted 373 data-centre projects in the queue for the grid in December 2026, 75.8 GW in all, but not how many plan to use gas. The gas networks have said they were handling 46 applications from data-centre developers.",
         "slug": "uk",
         "cites": [
           "mn_uk_gas",
-          "mn_uk_gw",
-          "mn_uk_count"
+          "uk_ofgem_373",
+          "uk_gas_46"
         ]
       }
     ]
@@ -3215,26 +3247,10 @@
       "kind": "estimate",
       "checked": "page"
     },
-    "mn_uk_gw": {
-      "publisher": "UK government, written answers in Parliament, September and November 2026",
-      "quote": "72.8 GW of capacity allocated to data centres in the GB connection queue",
-      "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1937341",
-      "retrieved": "2026-12-27",
-      "kind": "measured",
-      "checked": "page"
-    },
     "mn_uk_gas": {
       "publisher": "UK government, written answers in Parliament, September and November 2026",
       "quote": "The Government does not hold information on the exact number of data centres that are powered by gas, however the vast majority of these assets are powered by the grid.",
       "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1935139",
-      "retrieved": "2026-12-27",
-      "kind": "report",
-      "checked": "page"
-    },
-    "mn_uk_count": {
-      "publisher": "UK government, written answers in Parliament, September and November 2026",
-      "quote": "It is not currently possible to provide a count of individual projects.",
-      "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1937341",
       "retrieved": "2026-12-27",
       "kind": "report",
       "checked": "page"
@@ -3765,14 +3781,6 @@
       "url": "https://www.gesetze-im-internet.de/uig_2005/BJNR370410004.html",
       "retrieved": "2026-12-27",
       "kind": "rule",
-      "checked": "page"
-    },
-    "ml_de_482": {
-      "publisher": "netzpolitik.org, 2026, in German",
-      "quote": "Anfang Juli hatten laut Wirtschaftsministerium insgesamt gerade mal 482 Rechenzentren ihre Verbrauchsdaten für das Berichtsjahr 2025 an das Nationale Rechenzentrumsregister gemeldet.",
-      "url": "https://netzpolitik.org/2026/intransparente-rechenzentren-ein-armutszeugnis-fuer-die-bundesregierung/",
-      "retrieved": "2026-12-27",
-      "kind": "report",
       "checked": "page"
     },
     "ml_cl_who": {
@@ -12206,6 +12214,126 @@
       "retrieved": "2026-12-31",
       "kind": "report",
       "checked": "page"
+    },
+    "de_reg_485": {
+      "publisher": "Fraunhofer ISI for AlgorithmWatch and Umweltinstitut München, October 2026, reading the statistics page of Germany’s data-centre register, in German",
+      "quote": "Es enthält aber nur Daten von 485 Rechenzentren, bei geschätzt 2000 meldepflichtigen Rechenzentren.",
+      "url": "https://algorithmwatch.org/wp-content/uploads/2026/10/ISI_EnEfG-PUE_final_layout.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "de_reg_72": {
+      "publisher": "Fraunhofer ISI for AlgorithmWatch and Umweltinstitut München, October 2026, reading the statistics page of Germany’s data-centre register, in German",
+      "quote": "Insgesamt ist für 2025 nur ein Stromverbrauch von 7,2 Terawattstunden (TWh) im Register gemeldet.",
+      "url": "https://algorithmwatch.org/wp-content/uploads/2026/10/ISI_EnEfG-PUE_final_layout.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nl_g_midden": {
+      "publisher": "Google 2026 Environmental Report, water by site in 2025: taken in, returned, used up",
+      "quote": "Middenmeer, Netherlands Million gallons 13.6 4.3 9.3 <1",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "ie_j_two": {
+      "publisher": "The Journal Investigates, 24 July 2026, from yearly reports to Ireland’s Environmental Protection Agency, on 2025",
+      "quote": "These two campuses used over 954 million litres of water between them last year – 556 million litres for Meta’s campus and 398 million litres for Equinix’s campus.",
+      "url": "https://www.thejournal.ie/investigates-data-centre-water-use-7110966-Jul2026/",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ie_j_epa": {
+      "publisher": "The Journal Investigates, 24 July 2026, from yearly reports to Ireland’s Environmental Protection Agency, on 2025",
+      "quote": "Only the largest data centres are required to report this information to the EPA each year",
+      "url": "https://www.thejournal.ie/investigates-data-centre-water-use-7110966-Jul2026/",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mem_45": {
+      "publisher": "Memphis Report, 2 December 2026, on what the mayor of Southaven told the city’s Board of Aldermen",
+      "quote": "SpaceXAI will be down to 21 temporary gas turbines at its Southaven power plant by the end of this week and 12 by the end of December, from 45 in use on Nov. 30",
+      "url": "https://memphisreport.com/2026/12/02/southaven-mayor-spacexai-temporary-turbines-45-to-12-64-foot-wall-dec-2-2026/",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "es_eu_gwh": {
+      "publisher": "Eurostat, dataset isoc_env_ict_nrg (electricity used by data centres, Spain, 2024, in GWh), updated 27 July 2026",
+      "quote": "Data centres' electricity consumption … 716.263",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_env_ict_nrg?format=JSON&lang=EN&geo=ES",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mesa_meta": {
+      "publisher": "Meta, 2026 Sustainability Report, water taken in by site, million gallons, 2021 to 2025",
+      "quote": "Mesa (AZ) – – – 15 81",
+      "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "mesa_google": {
+      "publisher": "Google 2026 Environmental Report, water by site in 2025: taken in, returned, used up",
+      "quote": "Mesa, AZ Million gallons 19.4",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "cl_g_sb": {
+      "publisher": "Google 2026 Environmental Report, water by site in 2025: taken in, returned, used up",
+      "quote": "San Bernardo, Chile 231 Million gallons 0.9 0.8 0.1",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "uk_ofgem_373": {
+      "publisher": "Ofgem, analysis of the grid queue, December 2026",
+      "quote": "The identified data centre connections queue comprises 75.8GW across 373 projects",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-12/Queue-analysis-publication.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "uk_gas_46": {
+      "publisher": "Future Energy Networks (Britain’s gas networks), on the site of the gas engineers’ institution IGEM, 2026",
+      "quote": "Gas networks are currently processing 46 applications from data centre developers",
+      "url": "https://www.igem.org.uk/resource/data-centre-gas-connections-enquiries-surge-amid-electricity-grid-queues.html",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bd_ncea": {
+      "publisher": "National Center for Energy Analytics, a US think tank, August 2026: what happens to home bills when a utility’s data-centre capacity doubles",
+      "quote": "For a typical household, this translates to an increase of less than $1 per month.",
+      "url": "https://energyanalytics.org/research/dont-blame-the-data-centers",
+      "retrieved": "2026-12-31",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "air_southaven": {
+      "publisher": "Qiang and others, November 2026, a study not yet checked by other scientists, on the temporary turbines in Southaven",
+      "quote": "we estimate that the fleet causes about 4.4 premature deaths per year, more than 80% outside Mississippi",
+      "url": "https://arxiv.org/html/2611.06115v1",
+      "retrieved": "2026-12-31",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "gp_gem189": {
+      "publisher": "Global Energy Monitor, 2026: planned US gas capacity meant for data centres",
+      "quote": "now counts 189 gigawatts (GW) of gas-fired capacity in the U.S. across the announced, pre-construction, and construction phases",
+      "url": "https://globalenergymonitor.org/research/us-gas-power-proposals-tied-data-centers-nearly-double-six-months",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -12308,11 +12436,6 @@
       "text": "The chart writes 1,7 and 3,5 with decimal commas: 1.7 to 3.5 TWh. 3.5 ÷ 249 TWh = about 1.4% at most",
       "expr": "(3+5/10)/(248811/1000)*100",
       "result": 1.41
-    },
-    "es_eu_twh": {
-      "text": "0.3% of 248,811 GWh (about 249 TWh) = about 0.75 TWh in 2024. The 0.3 is rounded, so this is rough",
-      "expr": "0.3/100*248811/1000",
-      "result": 0.746
     },
     "ca2_57": {
       "text": "57,000 GWh = 57 TWh",
@@ -13686,6 +13809,26 @@
       "text": "7.16 billion videos, rounded: about 7 billion",
       "expr": "7.16",
       "result": 7.16
+    },
+    "de_reg_twh": {
+      "text": "German writes 7.2 as 7,2. So the register had 7.2 TWh for 2025",
+      "expr": "7+2/10",
+      "result": 7.2
+    },
+    "de_reg_third": {
+      "text": "7.2 of an estimated 21 TWh ≈ a third",
+      "expr": "7.2/21*100",
+      "result": 34.29
+    },
+    "nl_g_midden_m3": {
+      "text": "13.6 million US gallons × 3.785 litres ≈ 51,000 m³ of drinking water taken in",
+      "expr": "13.6*1e6*3785/1000/1000",
+      "result": 51476
+    },
+    "es_eu_716": {
+      "text": "716.263 GWh ≈ 716 GWh, or about 0.72 TWh",
+      "expr": "716.263/1000",
+      "result": 0.7163
     }
   },
   "ladder": [
@@ -14299,7 +14442,8 @@
         "bills_73",
         "bills_9"
       ],
-      "keys": "electric electricity bill bills price prices cost raise raising rise rising higher pjm ohio virginia maryland pennsylvania jersey illinois"
+      "keys": "electric electricity bill bills price prices cost raise raising rise rising higher pjm ohio virginia maryland pennsylvania jersey illinois",
+      "searched": "2026-12-31"
     },
     {
       "slug": "blackouts",
@@ -14349,7 +14493,8 @@
         "tx_sb6_shed"
       ],
       "calcs": [],
-      "keys": "blackout blackouts brownout outage outages rolling shortage grid fail failure collapse crash lights reliability pjm nerc maryland; will the grid fail; will the lights go out; can the grid handle ai; power cut; power cuts; power outage; power outages; power shortage"
+      "keys": "blackout blackouts brownout outage outages rolling shortage grid fail failure collapse crash lights reliability pjm nerc maryland; will the grid fail; will the lights go out; can the grid handle ai; power cut; power cuts; power outage; power outages; power shortage",
+      "searched": "2026-12-31"
     },
     {
       "slug": "power-mix",
@@ -14690,7 +14835,8 @@
         "water_17_l"
       ],
       "keys": "potable tap drinking drought local water supply town potable cooling; ai water; ai water use; ai water usage; ai water consumption; data center water use",
-      "news": "2026-12-31"
+      "news": "2026-12-31",
+      "searched": "2026-12-31"
     },
     {
       "slug": "efficiency-rebound",
@@ -15513,7 +15659,7 @@
       "you": false,
       "why": "Utilities and regulators have tied specific new gas plants to data centres in public filings. How much gas would have been built anyway is less clear.",
       "dontknow": [
-        "How many of the new gas plants planned across the US exist because of data centres. Hum hasn’t found a full count it could check.",
+        "How many of the new gas plants planned across the US exist because of data centres. Global Energy Monitor, which tracks them, counts 189 GW of planned gas capacity meant for data centres, not the number of plants, and says it is uncertain how and when it will be built.",
         "Whether all the data centres utilities are planning for will be built. If some aren’t, some plants may not be needed.",
         "Hum couldn’t open Entergy’s filing to the Louisiana regulator itself, so its words here are as quoted by POWER magazine.",
         "Georgia Power’s approved plan may differ from the more than 3,600 MW of gas it asked for. Hum hasn’t checked the final mix."
@@ -15538,12 +15684,14 @@
         "gas_gp_largeload",
         "gas_gp_dc",
         "gas_iea_driver",
-        "gas_iea_us"
+        "gas_iea_us",
+        "gp_gem189"
       ],
       "calcs": [
         "la_ten"
       ],
-      "keys": "gas plant plants louisiana georgia meta entergy"
+      "keys": "gas plant plants louisiana georgia meta entergy",
+      "searched": "2026-12-31"
     },
     {
       "slug": "coal-kept-open",
@@ -15661,7 +15809,8 @@
         "uk_wrc_l"
       ],
       "keys": "delete deleting emails photos storage cloud uk drought",
-      "news": "2026-12-31"
+      "news": "2026-12-31",
+      "searched": "2026-12-31"
     },
     {
       "slug": "smaller-models",
@@ -16285,7 +16434,7 @@
       "plain": "In the eastern US grid, estimates say about $9 to $11 a month. For most places, nobody has published a figure.",
       "reveal": "Three estimates for the PJM grid land between $9 and $11 a month. They are estimates, not measured bills, and most places have none.",
       "answer": "It depends where you live, and for most places nobody has published a figure. The best evidence is from PJM, the eastern US grid that covers all or parts of Ohio, Virginia, Maryland, Pennsylvania, New Jersey, Illinois and other states. PJM’s market monitor estimates data centres added $9.95 per MWh to wholesale power costs in the first nine months of 2026. For a home buying 899 kWh a month, the US average, that is about $9 a month by Hum’s sum, if the cost passes straight through. A University of Pennsylvania researcher told FactCheck.org that higher capacity costs added about $16 a month in Ohio and $18 in western Maryland, with 63% of that due to data centres: about $10 and $11. Maryland’s consumer advocate put the whole capacity increase over two auctions at $10.43 to $20.81 a month, depending on the utility, and says most of the new demand came from data centres.",
-      "world": "Virginia has a forecast, not a bill: the state’s audit commission said data-centre growth could add $14 to $37 a month to a typical Dominion Energy home’s generation and transmission costs by 2040, before inflation. It found today’s rates charge data centres their share. Outside PJM, Hum found no published dollars-a-month figure. Across US states, Berkeley Lab found prices generally fell where demand grew most, and says data-centre load doesn’t appear to change that.",
+      "world": "Virginia has a forecast, not a bill: the state’s audit commission said data-centre growth could add $14 to $37 a month to a typical Dominion Energy home’s generation and transmission costs by 2040, before inflation. It found today’s rates charge data centres their share. Outside PJM there are few figures. One US-wide study, by a think tank, estimates that when a utility’s data-centre capacity doubles, a typical home’s bill goes up by less than $1 a month. Across US states, Berkeley Lab found prices generally fell where demand grew most, and says data-centre load doesn’t appear to change that.",
       "you": false,
       "dontknow": [
         "Nobody has measured the data-centre share of a real household bill. Every figure here compares real costs with an estimate of costs without data centres.",
@@ -16294,7 +16443,7 @@
         "The Maryland figures are rough estimates of the whole capacity increase, not only the part caused by data centres.",
         "The monitor’s estimates lean on forecast data-centre load, and it calls the accuracy of those forecasts highly questionable.",
         "Virginia’s figure is a forecast for 2040 that leaves out distribution costs. It covers Dominion Energy customers only.",
-        "For most US states, and for other countries, Hum found no published dollars-a-month figure."
+        "For most US states Hum found no figure of their own in dollars a month. Georgia, Ireland and Great Britain have estimates, on their own pages."
       ],
       "next": {
         "deeper": "bills",
@@ -16317,7 +16466,8 @@
         "bd_jlarc_excl",
         "bills_imm_forecast",
         "bills_lbnl_growth",
-        "bills_lbnl_dc"
+        "bills_lbnl_dc",
+        "bd_ncea"
       ],
       "calcs": [
         "bd_pjm_month",
@@ -16329,7 +16479,8 @@
         "US evidence",
         "what-if estimates"
       ],
-      "keys": "dollars month monthly household home cost money how much extra pjm ohio virginia maryland pennsylvania jersey illinois dominion bge pepco capacity rates"
+      "keys": "dollars month monthly household home cost money how much extra pjm ohio virginia maryland pennsylvania jersey illinois dominion bge pepco capacity rates",
+      "searched": "2026-12-31"
     },
     {
       "slug": "ai-at-work",
@@ -16561,7 +16712,7 @@
         ]
       },
       "dontknow": [
-        "Nobody publishes a metered total for all German data centres. The 21 TWh is an estimate.",
+        "Nobody publishes a metered total for all German data centres. The 21 TWh is an estimate. The federal register had 7.2 TWh for 2025 by October 2026, from 485 data centres, when about 2,000 should have reported.",
         "How fast it will grow. Forecasts for the mid-2030s run from about 42 TWh to 115 TWh. The regulator itself says it is doubtful that every reported project will be built.",
         "How much of it is AI. The strategy says about 15% of German data centres are used for AI or high-performance computing, but gives no electricity figure for them.",
         "Whether the rules will stay as they are. The government’s strategy says it plans to propose changes to the Energy Efficiency Act in 2026.",
@@ -16592,13 +16743,17 @@
         "de_bt_2035",
         "de_bitkom_2014",
         "iea_15",
-        "iea_485"
+        "iea_485",
+        "de_reg_485",
+        "de_reg_72"
       ],
       "calcs": [
-        "de_world_share"
+        "de_world_share",
+        "de_reg_twh"
       ],
       "chips": [],
-      "keys": "germany german deutschland frankfurt rhein main de-cix rechenzentren enefg berlin europe"
+      "keys": "germany german deutschland frankfurt rhein main de-cix rechenzentren enefg berlin europe",
+      "searched": "2026-12-31"
     },
     {
       "slug": "texas",
@@ -17015,7 +17170,7 @@
       "result": "Between 0.3% and 2.4% in 2024: the figures don’t agree",
       "plain": "Somewhere between 0.3% and 2.4% in 2024. The EU’s statistics office has the lowest figure, a consultancy the highest. Projects with grid permits add up to far more than is running today.",
       "reveal": "0.3%, in the figures of the EU’s statistics office. A consultancy’s estimate is about 8 times as high. Hum found no explanation for the gap.",
-      "answer": "Between 0.3% and 2.4% in 2024, because the published figures don’t agree. Eurostat, the EU’s statistics office, has the lowest: 0.3% of Spain’s electricity in 2024. That is about 0.75 TWh (Hum’s arithmetic). The association of Spanish electricity companies estimated 1.7 to 3.5 TWh, or about 0.7% to 1.4%. The consultancy DNV has the highest: more than 6 TWh. Red Eléctrica, the grid operator, put the country’s total demand that year at 248,811 GWh, about 249 TWh, so that is about 2.4%. The highest is about 8 times the lowest, and Hum found no explanation of the gap. DNV expects about 12 TWh in 2030 and says it could reach 26 TWh in 2050. Those are forecasts. DNV says new sites, especially around Madrid and Barcelona, have driven the growth so far. The bigger story is what has been asked for. The government says data-centre projects have been given rights to connect more than 12 GW to the grid since 2021. That is capacity, not energy, and a permit is not a building. For scale, the highest demand on mainland Spain’s grid in 2025 was 40,070 MW, about 40 GW. So the permits add up to about 30% of that peak. Spain’s own AI strategy expects data centres to need only 3.5 to 4 GW of electricity demand in 2030. The permits are more than 3 times that. The IEA says the projects planned in Spain are seven times larger on average than the data centres running today. New rules became law on 20 November 2026. Data centres that ask for 10 MW or more, and connect after that, have to cover 80% of their electricity use with new renewable power, matched hour by hour, and meet strict limits for energy and water. Data centres with 500 kW or more of computing power have to send their energy and water data to the ministry every year, to be published.",
+      "answer": "Between 0.3% and 2.4% in 2024, because the published figures don’t agree. Eurostat, the EU’s statistics office, has the lowest: 0.3% of Spain’s electricity in 2024. That is about 0.72 TWh. The association of Spanish electricity companies estimated 1.7 to 3.5 TWh, or about 0.7% to 1.4%. The consultancy DNV has the highest: more than 6 TWh. Red Eléctrica, the grid operator, put the country’s total demand that year at 248,811 GWh, about 249 TWh, so that is about 2.4%. The highest is about 8 times the lowest, and Hum found no explanation of the gap. DNV expects about 12 TWh in 2030 and says it could reach 26 TWh in 2050. Those are forecasts. DNV says new sites, especially around Madrid and Barcelona, have driven the growth so far. The bigger story is what has been asked for. The government says data-centre projects have been given rights to connect more than 12 GW to the grid since 2021. That is capacity, not energy, and a permit is not a building. For scale, the highest demand on mainland Spain’s grid in 2025 was 40,070 MW, about 40 GW. So the permits add up to about 30% of that peak. Spain’s own AI strategy expects data centres to need only 3.5 to 4 GW of electricity demand in 2030. The permits are more than 3 times that. The IEA says the projects planned in Spain are seven times larger on average than the data centres running today. New rules became law on 20 November 2026. Data centres that ask for 10 MW or more, and connect after that, have to cover 80% of their electricity use with new renewable power, matched hour by hour, and meet strict limits for energy and water. Data centres with 500 kW or more of computing power have to send their energy and water data to the ministry every year, to be published.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). Depending on which figure is right, Spain is far below that or well above it.",
       "you": false,
       "why": "The government says Spain attracts data centres because of where it sits, its climate and its lead in renewable power. That is why requests have run far ahead of what is built.",
@@ -17074,19 +17229,21 @@
         "es_iea_seven",
         "es_iea_peak",
         "es_iea_notall",
-        "iea_15"
+        "iea_15",
+        "es_eu_gwh"
       ],
       "calcs": [
-        "es_eu_twh",
         "es_aelec_low",
         "es_aelec_share",
         "es_gap",
         "es_share_2024",
         "es_peak_share",
-        "es_permits_x"
+        "es_permits_x",
+        "es_eu_716"
       ],
       "chips": [],
-      "keys": "spain spanish espana españa madrid barcelona aragon aragón zaragoza iberia red electrica redeia miteco centros de datos europe"
+      "keys": "spain spanish espana españa madrid barcelona aragon aragón zaragoza iberia red electrica redeia miteco centros de datos europe",
+      "searched": "2026-12-31"
     },
     {
       "slug": "brazil",
@@ -17522,7 +17679,7 @@
       "dontknow": [
         "No city around Phoenix publishes how much water its data centres use, or their share of the city’s water. Goodyear says Microsoft’s water use is proprietary and can’t be shared.",
         "The area-wide figures are estimates by Ceres and Bluefield Research, reported by journalists. No water agency has published a measured total.",
-        "In Mesa, where Apple and Meta run data centres, all industrial users together took about 6 percent of the city’s drinking water in 2024. The data centres’ own part of that isn’t published.",
+        "In Mesa, where Apple and Meta run data centres, all industrial users together took about 6 percent of the city’s drinking water in 2024. The city doesn’t publish the data centres’ own part. By the companies’ own reports for 2025, Meta’s site there took in 81 million gallons and Google’s 19.4 million.",
         "Ceres’ projections assume data centres keep being built at today’s pace. That may not happen."
       ],
       "next": {
@@ -17548,7 +17705,9 @@
         "phx_aps_peak",
         "phx_asu_requests",
         "phx_goodyear_private",
-        "phx_mesa_industrial"
+        "phx_mesa_industrial",
+        "mesa_meta",
+        "mesa_google"
       ],
       "calcs": [
         "phx_farm_ratio",
@@ -17609,7 +17768,7 @@
         ]
       },
       "dontknow": [
-        "No official body (the CRU, the ESRI, EirGrid or a government department) has published what data centres add to a household’s bill, in euro or as a percentage.",
+        "No official body (the CRU, the ESRI, EirGrid or a government department) has published its own estimate of what data centres add to a household’s bill.",
         "The €360 and the €295 to €644 come from one model, commissioned by campaign groups. They cover wholesale prices only, not network charges.",
         "The CRU’s tariff tables don’t name data centres. Hum assumes they are among the largest energy users.",
         "The ESRI’s only estimate is several years old: data-centre growth raised homes’ share of renewable subsidies by 3% to 7%. That levy is now €0.51 a month for homes."
@@ -17646,7 +17805,8 @@
         "one model",
         "network charges"
       ],
-      "keys": "ireland irish dublin cork bill bills electricity price prices cost costs esb cru network charges tariffs pso levy household euro"
+      "keys": "ireland irish dublin cork bill bills electricity price prices cost costs esb cru network charges tariffs pso levy household euro",
+      "searched": "2026-12-31"
     },
     {
       "slug": "uk-bills",
@@ -17713,7 +17873,8 @@
         "rules being written",
         "estimates disagree"
       ],
-      "keys": "uk united kingdom britain british great britain gb england scotland scottish wales london energy bill bills price cap ofgem neso network charges ai growth zones pounds household cost"
+      "keys": "uk united kingdom britain british great britain gb england scotland scottish wales london energy bill bills price cap ofgem neso network charges ai growth zones pounds household cost",
+      "searched": "2026-12-31"
     },
     {
       "slug": "georgia-bills",
@@ -17776,7 +17937,8 @@
         "US evidence",
         "disputed"
       ],
-      "keys": "georgia atlanta georgia power southern company psc public service commission bill bills rates rate freeze price prices cost data centers douglas county fayette"
+      "keys": "georgia atlanta georgia power southern company psc public service commission bill bills rates rate freeze price prices cost data centers douglas county fayette",
+      "searched": "2026-12-31"
     },
     {
       "slug": "queretaro",
@@ -17991,7 +18153,7 @@
         "These deaths are modelled, not counted. The range of 559 to 740 covers only how strongly pollution affects health. It leaves out doubts about how much pollution there was and where it went.",
         "How many of these deaths are due to AI. The studies count everything data centres do.",
         "What happens right beside a data centre. The 2026 study leaves out backup generators, and says it probably underestimates the harm close to large sites.",
-        "In Memphis, the researchers used figures from the company, and there are no permanent air monitors in the nearest neighbourhoods. Hum found no published count of deaths there.",
+        "In Memphis, the researchers used figures from the company, and there are no permanent air monitors in the nearest neighbourhoods. For the temporary turbines across the state line in Southaven, one study not yet checked by other scientists estimates about 4.4 early deaths a year. It is a model, not a count.",
         "Hum found no estimate like this for other countries. Where the electricity is cleaner, the harm should be smaller."
       ],
       "next": {
@@ -18016,12 +18178,14 @@
         "ap_mem_company",
         "ap_nbc_turbines",
         "ap_selc_30m",
-        "ap_selc_41"
+        "ap_selc_41",
+        "air_southaven"
       ],
       "calcs": [
         "ap_day"
       ],
-      "keys": "air pollution polluting pollute smog fumes exhaust health sick illness asthma lungs breathe breathing deaths die dying killing cancer xai memphis colossus turbines musk; premature deaths; is it safe to live near a data centre"
+      "keys": "air pollution polluting pollute smog fumes exhaust health sick illness asthma lungs breathe breathing deaths die dying killing cancer xai memphis colossus turbines musk; premature deaths; is it safe to live near a data centre",
+      "searched": "2026-12-31"
     },
     {
       "slug": "coding-agents",
@@ -18447,7 +18611,7 @@
       "result": "One Google site: about 541 million litres in 2025. All sites: nobody knows",
       "plain": "Nobody publishes the total. One Google site used up about 541 million litres in 2025, about 17% more than the year before. After a court ruling, Google’s next site there is to be cooled with air, not water.",
       "reveal": "About 541 million litres, or about 1.5 million a day, by Google’s own count. Nobody publishes a total for all of Santiago’s data centres.",
-      "answer": "Nobody publishes a total, so nobody can say how much of Santiago’s water data centres take. One company gives a figure for one site. Google says its data centre in Quilicura, on the edge of Santiago, used up 143.0 million US gallons in 2025, about 541 million litres. That is about 17% more than in 2024. It took in more, 278.2 million gallons, and sent about half of that back. Google also says its water projects put more water back into the Maipo river basin in 2025 than this site used up. The biggest argument was about a second Google site, in Cerrillos. The original plan was to pump 169 litres a second from the aquifer under central Santiago, BioBioChile reports. In February 2024 an environmental court partly cancelled its approval, because the file didn’t show that the aquifer would be safe. Google dropped that design. In July 2026 it handed in a new plan that cools with air instead. A researcher at Andrés Bello University says cooling with air uses more electricity. The authorities have said the new plan can go ahead without a full environmental assessment. That is because of a rule change in January 2026: a site can now store up to 1,000 tonnes of fuel before it needs one, up from 80. Residents and other groups object, and have asked the Inter-American Commission on Human Rights to make Chile explain the change. On electricity, the grid operator expects data centres’ demand to grow from 325 MW in 2025 to 1,207 MW in 2030, about 3.7 times.",
+      "answer": "Nobody publishes a total, so nobody can say how much of Santiago’s water data centres take. One company gives figures for its own two sites, and one of them uses far more than the other. Google says its data centre in Quilicura, on the edge of Santiago, used up 143.0 million US gallons in 2025, about 541 million litres. That is about 17% more than in 2024. It took in more, 278.2 million gallons, and sent about half of that back. Google also says its water projects put more water back into the Maipo river basin in 2025 than this site used up. The biggest argument was about a second Google site, in Cerrillos. The original plan was to pump 169 litres a second from the aquifer under central Santiago, BioBioChile reports. In February 2024 an environmental court partly cancelled its approval, because the file didn’t show that the aquifer would be safe. Google dropped that design. In July 2026 it handed in a new plan that cools with air instead. A researcher at Andrés Bello University says cooling with air uses more electricity. The authorities have said the new plan can go ahead without a full environmental assessment. That is because of a rule change in January 2026: a site can now store up to 1,000 tonnes of fuel before it needs one, up from 80. Residents and other groups object, and have asked the Inter-American Commission on Human Rights to make Chile explain the change. On electricity, the grid operator expects data centres’ demand to grow from 325 MW in 2025 to 1,207 MW in 2030, about 3.7 times.",
       "world": "Data centres worldwide used about 1.5% of electricity in 2024 (IEA). In Chile it is less than 1% of the country’s energy, by the industry association’s own estimate.",
       "you": false,
       "why": "Chile has 36 data centres running and another 34 planned, most of them around Santiago. That is also where water is short: studies by the University of Chile find that more is pumped from the region’s aquifers than flows back in.",
@@ -18502,7 +18666,8 @@
         "cl_cidh",
         "cl_rule_date",
         "cl_rights",
-        "iea_15"
+        "iea_15",
+        "cl_g_sb"
       ],
       "calcs": [
         "cl_l_2025",
@@ -18513,7 +18678,8 @@
         "cl_tonnes"
       ],
       "chips": [],
-      "keys": "chile chilean santiago quilicura cerrillos google agua acuífero aquifer drought sequía mosacat centros de datos latin america south america"
+      "keys": "chile chilean santiago quilicura cerrillos google agua acuífero aquifer drought sequía mosacat centros de datos latin america south america",
+      "searched": "2026-12-31"
     },
     {
       "slug": "india-water",
@@ -18595,7 +18761,8 @@
         "inw_grow"
       ],
       "chips": [],
-      "keys": "india indian water paani bengaluru bangalore whitefield karnataka visakhapatnam vizag andhra pradesh google adani chennai mumbai hyderabad noida groundwater borewell tanker court drinking"
+      "keys": "india indian water paani bengaluru bangalore whitefield karnataka visakhapatnam vizag andhra pradesh google adani chennai mumbai hyderabad noida groundwater borewell tanker court drinking",
+      "searched": "2026-12-31"
     },
     {
       "slug": "louisiana",
@@ -18727,7 +18894,8 @@
         "af_share"
       ],
       "chips": [],
-      "keys": "south africa load shedding loadshedding eskom johannesburg cape town durban pretoria isando teraco blackouts power cuts coal water western cape gauteng"
+      "keys": "south africa load shedding loadshedding eskom johannesburg cape town durban pretoria isando teraco blackouts power cuts coal water western cape gauteng",
+      "searched": "2026-12-31"
     },
     {
       "slug": "china",
@@ -19388,7 +19556,7 @@
       },
       "dontknow": [
         "How the court case ends. In early December 2026 the judge had not ruled on stopping the turbines, and Hum found no later decision when it checked.",
-        "How many of the 69 turbines still run now that Colossus 2 is on the grid. Hum found no published count.",
+        "How many of the 69 turbines still run now that Colossus 2 is on the grid. Southaven’s mayor said it was 45 on 30 November 2026 and would be 12 by the end of December. Hum found no count from the state.",
         "How much electricity these sites use in a year. Nobody publishes it. “Nearly a gigawatt” is Elon Musk’s own figure, and WSMV reports it without a number from TVA.",
         "What the turbines do to people’s health nearby. The MIT study measures what comes out, not what people breathe. Hum’s answer on air pollution covers what is known.",
         "How much water the sites use now. The city’s utility said in 2024 that the first one could take up to a million gallons a day. Work on a plant to reuse wastewater stopped in April 2026, and the company promised to restart in early 2027.",
@@ -19433,7 +19601,8 @@
         "mem_noise",
         "mem_gen",
         "mem_four",
-        "mem_dec"
+        "mem_dec",
+        "mem_45"
       ],
       "calcs": [],
       "chips": [
@@ -19603,7 +19772,7 @@
       },
       "dontknow": [
         "The full total for 2025. About two thirds of the data centres that report marked some of their figures as business secrets, and the government says its water figures can be better.",
-        "What Google’s site near Middenmeer uses. Hum found no figure for it in the public file.",
+        "What all the data centres near Middenmeer use together. By Google’s own report, its site there took in about 51,000 m³ of drinking water in 2025. The public Dutch file has no figure for it.",
         "Whether the reported figures are exact. Companies fill them in themselves.",
         "How much drinking water they take on the hottest day. The figures are for a whole year.",
         "What the planned sites will really use. The Amsterdam figures come from a planning application, not from a meter."
@@ -19635,17 +19804,21 @@
         "nl_w_minister",
         "nl_gov_secret",
         "nl_w_better",
-        "dw_google_total"
+        "dw_google_total",
+        "nl_g_midden",
+        "dw_google_note"
       ],
       "calcs": [
         "nl_w_commas",
         "nl_w_people",
         "nl_w_iron",
         "nl_w_equinix_x",
-        "dw_potable_share"
+        "dw_potable_share",
+        "nl_g_midden_m3"
       ],
       "chips": [],
-      "keys": "netherlands dutch holland nederland middenmeer hollands kroon wieringermeer noord-holland north holland haarlem amsterdam eemshaven drinkwater drinking water tap water cooling pwn vitens microsoft google equinix drought"
+      "keys": "netherlands dutch holland nederland middenmeer hollands kroon wieringermeer noord-holland north holland haarlem amsterdam eemshaven drinkwater drinking water tap water cooling pwn vitens microsoft google equinix drought",
+      "searched": "2026-12-31"
     },
     {
       "slug": "france",
@@ -19920,7 +20093,8 @@
         "wp_or_before"
       ],
       "calcs": [],
-      "keys": "water pollution polluted polluting pollute contaminated contamination contaminate poison poisoned toxic dirty muddy brown tap water well wells groundwater aquifer nitrate nitrates bacteria sewage sewer chemicals pfas meta georgia newton county morgan county mansfield amazon oregon morrow county boardman cheyenne wyoming; is it safe to drink"
+      "keys": "water pollution polluted polluting pollute contaminated contamination contaminate poison poisoned toxic dirty muddy brown tap water well wells groundwater aquifer nitrate nitrates bacteria sewage sewer chemicals pfas meta georgia newton county morgan county mansfield amazon oregon morrow county boardman cheyenne wyoming; is it safe to drink",
+      "searched": "2026-12-31"
     }
   ]
 }

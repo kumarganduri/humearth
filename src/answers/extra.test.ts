@@ -287,7 +287,7 @@ describe('how much electricity AI uses', () => {
   });
   it('says plainly that it is an estimate', () => {
     expect(a.plain).toContain('These are estimates');
-    expect(a.dontknow[0]).toContain('no published world figure');
+    expect(a.dontknow[0]).toContain('Where AI ends');
   });
 });
 

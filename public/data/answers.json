@@ -1,5 +1,5 @@
 {
-  "contentHash": "e49892fe14501899",
+  "contentHash": "64b6dea3b3dd99e7",
   "builtAt": "2026-12-31",
   "launch": "2026-10-18",
   "deck": [
@@ -838,7 +838,11 @@
     "pv_sora",
     "oai_co2",
     "hw_anthropic",
-    "ss_frontier"
+    "ss_frontier",
+    "nl_g_midden",
+    "mesa_meta",
+    "mesa_google",
+    "cl_g_sb"
   ],
   "answers": [
     {
@@ -2023,7 +2027,7 @@
       },
       "result": "About $9 to $11 a month in the eastern US grid. Most places have no figure",
       "reveal": "Three estimates for the PJM grid land between $9 and $11 a month. They are estimates, not measured bills, and most places have none.",
-      "world": "Virginia has a forecast, not a bill: the state’s audit commission said data-centre growth could add $14 to $37 a month to a typical Dominion Energy home’s generation and transmission costs by 2040, before inflation. It found today’s rates charge data centres their share. Outside PJM, Hum found no published dollars-a-month figure. Across US states, Berkeley Lab found prices generally fell where demand grew most, and says data-centre load doesn’t appear to change that.",
+      "world": "Virginia has a forecast, not a bill: the state’s audit commission said data-centre growth could add $14 to $37 a month to a typical Dominion Energy home’s generation and transmission costs by 2040, before inflation. It found today’s rates charge data centres their share. Outside PJM there are few figures. One US-wide study, by a think tank, estimates that when a utility’s data-centre capacity doubles, a typical home’s bill goes up by less than $1 a month. Across US states, Berkeley Lab found prices generally fell where demand grew most, and says data-centre load doesn’t appear to change that.",
       "you": false,
       "share": "What do data centres add to a home electricity bill? In the eastern US grid (PJM), estimates land around $9 to $11 a month. Virginia’s forecast is $14 to $37 a month by 2040. Most places have no published figure."
     },

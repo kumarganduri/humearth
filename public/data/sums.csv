@@ -19,7 +19,6 @@ nl_ms_share,"NOS writes 1,17 TWh with a Dutch decimal comma. 1.17 TWh ÷ 112 TWh
 es_gap,2.4% ÷ 0.3% = about 8 times,6/(248811/1000)*100/0.3,8.04,,https://humearth.org/q/spain
 es_aelec_low,1.7 TWh ÷ 249 TWh = about 0.7% at least,(1+7/10)/(248811/1000)*100,0.683,,https://humearth.org/q/spain
 es_aelec_share,"The chart writes 1,7 and 3,5 with decimal commas: 1.7 to 3.5 TWh. 3.5 ÷ 249 TWh = about 1.4% at most",(3+5/10)/(248811/1000)*100,1.41,,https://humearth.org/q/spain
-es_eu_twh,"0.3% of 248,811 GWh (about 249 TWh) = about 0.75 TWh in 2024. The 0.3 is rounded, so this is rough",0.3/100*248811/1000,0.746,,https://humearth.org/q/spain
 ca2_57,"57,000 GWh = 57 TWh",57000/1000,57,,https://humearth.org/q/california
 ca2_40,"40,000 GWh = 40 TWh",40000/1000,40,,https://humearth.org/q/california
 ca2_share,"10.8 TWh (data centres, 2023) ÷ 281 TWh (all of California’s electricity, 2024: nearly 281,000 GWh) ≈ 3.8%",10.8*1000/281000*100,3.84,,https://humearth.org/q/california
@@ -278,3 +277,7 @@ ca_126,126 kilojoules ÷ 3.6 = 35 Wh a task,126/3.6,35,,https://humearth.org/q/c
 ca_27,"2,715.6 milliwatt-hours ≈ 2.7 Wh a task",2715.6/1000,2.716,,https://humearth.org/q/coding-agents
 pv_twh,724 GWh ≈ 0.7 TWh; 7.16 billion ≈ 7 billion,724/1000,0.724,,https://humearth.org/q/pictures-and-video
 pv_7,"7.16 billion videos, rounded: about 7 billion",7.16,7.16,,https://humearth.org/q/pictures-and-video
+de_reg_twh,"German writes 7.2 as 7,2. So the register had 7.2 TWh for 2025",7+2/10,7.2,,https://humearth.org/q/germany
+de_reg_third,7.2 of an estimated 21 TWh ≈ a third,7.2/21*100,34.29,,
+nl_g_midden_m3,"13.6 million US gallons × 3.785 litres ≈ 51,000 m³ of drinking water taken in",13.6*1e6*3785/1000/1000,51476,,https://humearth.org/q/netherlands-water
+es_eu_716,"716.263 GWh ≈ 716 GWh, or about 0.72 TWh",716.263/1000,0.7163,,https://humearth.org/q/spain
