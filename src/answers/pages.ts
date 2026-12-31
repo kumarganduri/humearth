@@ -10,6 +10,7 @@ import { correctionsBody } from './data';
 import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
 import { pageCard, topicCard } from './cards';
 import { CONVERT_PATH, convertBody } from './convert';
+import { waterParts } from './water';
 import { PLANNED_PATH, plannedBody } from './planned';
 import { LETTER_PATH, letterBody } from './letter';
 import { READ_PATH, readBody } from './read';
@@ -172,7 +173,7 @@ export function answerPages(src: AnswersSource): Record<string, string> {
   });
   out['convert.html'] = pageShell({
     title: 'What does that number mean? · Hum', description: 'Turn the MW, GW and TWh in news about data centres into phone charges, homes and a share of the world’s data centres. Every yardstick is sourced.',
-    path: CONVERT_PATH, ...pageCard('convert', src), body: convertBody(src), script: '/src/convert.ts',
+    path: CONVERT_PATH, ...pageCard('convert', src), body: convertBody(src, waterParts(src)), script: '/src/convert.ts',
   });
   out['planned.html'] = pageShell({
     title: 'A data centre is planned near you · Hum', description: 'Type its size in MW or GW and get one sheet: how many homes that is, what is known about water, noise, bills and jobs, and questions to ask at the meeting.',

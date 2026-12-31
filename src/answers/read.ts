@@ -14,7 +14,8 @@ import { ENERGY_UNITS, energyText, HOURS_A_YEAR, isPower, lines, POWER_UNITS, ty
 import { READ_MAX, READ_MIN, READ_PATH, type LocalHome } from './pure';
 import { esc, homesData, SITE } from './bits';
 import { replyLink } from './reply';
-import type { AnswersSource, GlossaryTerm, Rung, Stamp } from './types';
+import type { AnswersSource, GlossaryTerm, Rung, Stamp, WaterData } from './types';
+import { foundWords, waterData, waterIn } from './water';
 
 export { READ_MAX, READ_MIN, READ_PATH };
 
@@ -150,11 +151,13 @@ export interface ReadData {
   answers: { slug: string; q: string; stamp?: Stamp; /** The claim the stamp is about, as people say it. */ heard?: string; plain: string }[];
   glossary: Pick<GlossaryTerm, 'id' | 'term' | 'plain'>[];
   ladder: Rung[];
+  water: WaterData;
 }
 export const readData = (src: AnswersSource): ReadData => ({
   answers: src.answers.map((a) => ({ slug: a.slug, q: a.q, ...(a.stamp ? { stamp: a.stamp, heard: a.heard! } : {}), plain: a.plain })),
   glossary: (src.glossary ?? []).map(({ id, term, plain }) => ({ id, term, plain })),
   ladder: src.ladder,
+  water: waterData(src),
 });
 
 export type Kind = 'claim' | 'size' | 'slip' | 'word';
@@ -231,6 +234,11 @@ function readParagraph(p: string, rules: Rule[], d: ReadData, seen: Set<string>,
     const said = sizeWords(wh, power, d.ladder, home);
     if (said) { seen.add(key); out.push({ kind: 'size', start, end, quote: p.slice(start, end), text: said }); }
   }
+  // Water, in a story about data centres or AI.
+  if (seen.has('about')) for (const f of waterIn(p)) {
+    const key = `water:${Math.round(f.litres)}:${f.per}`, said = seen.has(key) ? '' : foundWords(f, d.water);
+    if (said) { seen.add(key); out.push({ kind: 'size', start: f.start, end: f.end, quote: f.quote, text: said }); }
+  }
   for (const [id, re] of WORDS) {
     const g = d.glossary.find((x) => x.id === id), m = re.exec(p);
     if (!g || !m || seen.has(`word:${id}`)) continue;
@@ -248,7 +256,7 @@ export function read(input: string, d: ReadData, home?: LocalHome | null): Readi
   const text = input.slice(0, READ_MAX).replace(/\r/g, '').replace(/\u00a0/g, ' ');
   const seen = new Set<string>(), count: Record<Kind, number> = { claim: 0, size: 0, slip: 0, word: 0 };
   let n = 0;
-  const rules = rulesFor(text, d);
+  const rules = rulesFor(text, d); if (DC.test(text) || AI.test(text)) seen.add('about');
   const paragraphs = text.split(/\n+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean).map((p) => {
     const notes = readParagraph(p, rules, d, seen, home).map((x) => ({ ...x, n: ++n }));
     for (const x of notes) count[x.kind]++;

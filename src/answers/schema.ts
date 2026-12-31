@@ -234,6 +234,23 @@ export function validatePromises(src: AnswersSource, slugs: Set<string>): string
   });
   return errs;
 }
+/** Water yardsticks: each equals its sum, each number in a note is in a quote or a sum, and each site's figure stands beside its name in the quote. */
+export function validateWater(src: AnswersSource): string[] {
+  const w = src.water as unknown, errs: string[] = [];
+  if (!isObj(w) || !Array.isArray(w.yardsticks) || !isObj(w.sites) || !Array.isArray(w.sites.mgal)) return ['water: yardsticks and sites required'];
+  for (const k of ['pool', 'family', 'golf', 'google']) if (!w.yardsticks.some((y) => isObj(y) && y.key === k)) errs.push(`water.yardsticks: "${k}" is missing`);
+  for (const y of src.water.yardsticks) {
+    const s = src.sources[y.source], c = src.calcs[y.calc], key = `water[${y.key}]`;
+    if (!s || !c) { errs.push(`${key}: a known source and sum`); continue; }
+    if (!close(c.result, y.l, 1e-6)) errs.push(`${key}.l: must equal its sum (${c.result})`);
+    for (const n of numbersIn(y.note)) if (![...numbersIn(s.quote), ...numbersIn(s.publisher), ...numbersIn(c.text)].some((p) => close(p, n, 1e-9))) errs.push(`${key}.note: ${n} is not in its quote or sum`);
+  }
+  const s = src.sources[src.water.sites.source], parts = s?.quote.split(' … ') ?? [];
+  if (parts.length !== src.water.sites.mgal.length) errs.push('water.sites: one part of the quote for each site');
+  for (const [name, m] of src.water.sites.mgal) if (!parts.some((p) => p.startsWith(name.split(',')[0]!) && numbersIn(p.split(' ').at(-1)!).includes(m))) errs.push(`water.sites: ${name} ${m} is not in the quote`);
+  return errs;
+}
+
 export function validateMissing(src: AnswersSource, slugs: Set<string>): string[] {
   const m = src.missing as unknown;
   if (m === undefined) return [];
@@ -307,6 +324,7 @@ export function validateAnswersSource(input: unknown): string[] {
     if (c.page !== undefined && (!str(c.page) || !/^\/[a-z0-9./#-]*$/.test(c.page) || !str(c.pageName))) errs.push(`${key}.page: a path on this site ("/about") with a pageName`);
     if ((c.slug === undefined) === (c.page === undefined)) errs.push(`${key}: name the answer (slug) or the page (page, pageName), not both`);
   });
+  errs.push(...validateWater(src));
   errs.push(...validateMissing(src, slugs));
   errs.push(...validatePromises(src, slugs));
   errs.push(...validateForecasts(src));

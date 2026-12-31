@@ -12525,6 +12525,38 @@
       "retrieved": "2027-01-01",
       "kind": "dataset",
       "checked": "dataset"
+    },
+    "w_g_sites": {
+      "publisher": "Google, 2026 Environmental Report, water taken in at each data-centre location in 2025, million US gallons",
+      "quote": "Ashburn, VA Million gallons 76.5 … Berkeley County, SC Million gallons 988.5 … Bristow, VA Million gallons 359.6 … Council Bluffs, IA Million gallons 1,746.4 … The Dalles, OR Million gallons 654.3 … Douglas County, GA Potable water Reclaimed wastewater Million gallons 440.6 … Dublin, Ireland 226 Million gallons 0.5 … Eemshaven, Netherlands Potable water Non-potable water 227 Million gallons 532.2 … Frankfurt, Germany Million gallons 1.2 … Fredericia, Denmark Million gallons 88.8 … Hamina, Finland Million gallons 4.3 … Hanau, Germany Million gallons 3.4 … Henderson, NV Million gallons 401.7 … Inzai, Japan Million gallons 94.6 … Jackson County, AL Million gallons 191.0 … Lancaster, OH Million gallons 307.1 … Leesburg, VA Million gallons 238.1 … Lenoir, NC Million gallons 378.3 … Lockbourne, OH Million gallons 460.8 … Mayes County, OK Million gallons 1,396.7 … Mesa, AZ Million gallons 19.4 … Middenmeer, Netherlands Million gallons 13.6 … Midlothian, TX Million gallons 263.6 … Montgomery County, TN Million gallons 499.5 … Montreal, Canada 228 Million gallons 0.3 … New Albany, OH Million gallons 1,008.1 … New Haven, IN Million gallons 62.2 … Omaha, NE Million gallons 241.8 … Papillion, NE Million gallons 677.8 … Pflugerville, TX 229 Million gallons 0.4 … Phoenix, AZ 230 Million gallons 0.5 … Quilicura, Chile Million gallons 278.2 … Red Oak, TX Million gallons 67.0 … San Bernardo, Chile 231 Million gallons 0.9 … St. Ghislain, Belgium Potable water Non-potable water 232 Million gallons 714.4 … Sterling, VA Million gallons 258.4 … Storey County, NV 233 Million gallons 66.7 … Sydney, Australia 234 Million gallons 1.4 … Wilmer, TX 235 Million gallons 2.6 … Winschoten, Netherlands Million gallons 0.1",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "w_golf": {
+      "publisher": "Google, 2026 Environmental Report, note on golf courses, from the US Golf Association",
+      "quote": "The average annual irrigation for Southwest U.S. golf courses is 459 acre-feet (or around 150 million gallons).",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "w_epa_home": {
+      "publisher": "US Environmental Protection Agency, WaterSense",
+      "quote": "The average American family uses more than 300 gallons of water per day at home.",
+      "url": "https://www.epa.gov/watersense/how-we-use-water",
+      "retrieved": "2027-01-01",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "w_pool": {
+      "publisher": "Microsoft, 2026 Environmental Data Fact Sheet",
+      "quote": "One Olympic-sized swimming pool is assumed to contain 2.5 ML (2,500 cubic meters) of water",
+      "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "estimate",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -14035,6 +14067,26 @@
       "text": "19 TWh ÷ 1,027.4 TWh = about 1.8%, against Ember’s wider count of all the electricity Japan used",
       "expr": "19/1027.4*100",
       "result": 1.849
+    },
+    "w_family_l": {
+      "text": "300 gallons a day × 3.785 litres a gallon × 365 days ≈ 414,000 litres a year",
+      "expr": "300*3785/1000*365",
+      "result": 414458
+    },
+    "w_pool_l": {
+      "text": "2,500 m³ × 1,000 litres = 2.5 million litres",
+      "expr": "2500*1000",
+      "result": 2500000
+    },
+    "w_golf_l": {
+      "text": "150 million US gallons × 3.785 litres ≈ 568 million litres a year",
+      "expr": "150*1e6*3785/1000",
+      "result": 567750000
+    },
+    "w_google_l": {
+      "text": "13,562 million US gallons × 3.785 litres ≈ 51 billion litres in 2025",
+      "expr": "13562*1e6*3785/1000",
+      "result": 51332170000
     }
   },
   "ladder": [
@@ -20369,5 +20421,208 @@
       "keys": "water pollution polluted polluting pollute contaminated contamination contaminate poison poisoned toxic dirty muddy brown tap water well wells groundwater aquifer nitrate nitrates bacteria sewage sewer chemicals pfas meta georgia newton county morgan county mansfield amazon oregon morrow county boardman cheyenne wyoming; is it safe to drink",
       "searched": "2026-12-31"
     }
-  ]
+  ],
+  "water": {
+    "yardsticks": [
+      {
+        "key": "pool",
+        "l": 2500000,
+        "label": "An Olympic swimming pool",
+        "note": "2.5 million litres, as Microsoft counts them",
+        "source": "w_pool",
+        "calc": "w_pool_l"
+      },
+      {
+        "key": "family",
+        "l": 414458,
+        "label": "A US family’s water at home for a year",
+        "note": "300 gallons a day; the US environment agency says “more than 300”",
+        "source": "w_epa_home",
+        "calc": "w_family_l"
+      },
+      {
+        "key": "golf",
+        "l": 567750000,
+        "label": "A golf course in the dry US Southwest for a year",
+        "note": "about 150 million gallons, from the US Golf Association",
+        "source": "w_golf",
+        "calc": "w_golf_l"
+      },
+      {
+        "key": "google",
+        "l": 51332170000,
+        "label": "All of Google’s data centres for a year",
+        "note": "13,562 million gallons taken in, in 2025, by Google’s own report",
+        "source": "dw_google_total",
+        "calc": "w_google_l"
+      }
+    ],
+    "sites": {
+      "source": "w_g_sites",
+      "year": 2025,
+      "who": "Google",
+      "mgal": [
+        [
+          "Council Bluffs, Iowa",
+          1746.4
+        ],
+        [
+          "Mayes County, Oklahoma",
+          1396.7
+        ],
+        [
+          "New Albany, Ohio",
+          1008.1
+        ],
+        [
+          "Berkeley County, South Carolina",
+          988.5
+        ],
+        [
+          "St. Ghislain, Belgium",
+          714.4
+        ],
+        [
+          "Papillion, Nebraska",
+          677.8
+        ],
+        [
+          "The Dalles, Oregon",
+          654.3
+        ],
+        [
+          "Eemshaven, Netherlands",
+          532.2
+        ],
+        [
+          "Montgomery County, Tennessee",
+          499.5
+        ],
+        [
+          "Lockbourne, Ohio",
+          460.8
+        ],
+        [
+          "Douglas County, Georgia",
+          440.6
+        ],
+        [
+          "Henderson, Nevada",
+          401.7
+        ],
+        [
+          "Lenoir, North Carolina",
+          378.3
+        ],
+        [
+          "Bristow, Virginia",
+          359.6
+        ],
+        [
+          "Lancaster, Ohio",
+          307.1
+        ],
+        [
+          "Quilicura, Chile",
+          278.2
+        ],
+        [
+          "Midlothian, Texas",
+          263.6
+        ],
+        [
+          "Sterling, Virginia",
+          258.4
+        ],
+        [
+          "Omaha, Nebraska",
+          241.8
+        ],
+        [
+          "Leesburg, Virginia",
+          238.1
+        ],
+        [
+          "Jackson County, Alabama",
+          191
+        ],
+        [
+          "Inzai, Japan",
+          94.6
+        ],
+        [
+          "Fredericia, Denmark",
+          88.8
+        ],
+        [
+          "Ashburn, Virginia",
+          76.5
+        ],
+        [
+          "Red Oak, Texas",
+          67
+        ],
+        [
+          "Storey County, Nevada",
+          66.7
+        ],
+        [
+          "New Haven, Indiana",
+          62.2
+        ],
+        [
+          "Mesa, Arizona",
+          19.4
+        ],
+        [
+          "Middenmeer, Netherlands",
+          13.6
+        ],
+        [
+          "Hamina, Finland",
+          4.3
+        ],
+        [
+          "Hanau, Germany",
+          3.4
+        ],
+        [
+          "Wilmer, Texas",
+          2.6
+        ],
+        [
+          "Sydney, Australia",
+          1.4
+        ],
+        [
+          "Frankfurt, Germany",
+          1.2
+        ],
+        [
+          "San Bernardo, Chile",
+          0.9
+        ],
+        [
+          "Dublin, Ireland",
+          0.5
+        ],
+        [
+          "Phoenix, Arizona",
+          0.5
+        ],
+        [
+          "Pflugerville, Texas",
+          0.4
+        ],
+        [
+          "Montreal, Canada",
+          0.3
+        ],
+        [
+          "Winschoten, Netherlands",
+          0.1
+        ]
+      ]
+    }
+  }
 }

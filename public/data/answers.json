@@ -1,5 +1,5 @@
 {
-  "contentHash": "e1817505beef4cf8",
+  "contentHash": "1b3d233ed9ee0d94",
   "builtAt": "2026-12-31",
   "launch": "2026-10-18",
   "deck": [
@@ -842,7 +842,8 @@
     "nl_g_midden",
     "mesa_meta",
     "mesa_google",
-    "cl_g_sb"
+    "cl_g_sb",
+    "w_g_sites"
   ],
   "answers": [
     {

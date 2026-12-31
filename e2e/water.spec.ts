@@ -1,0 +1,10 @@
+import { expect, test } from '@playwright/test';
+
+test('water: a headline’s number beside real data centres, by link, by search and in a story', async ({ page }) => {
+  await page.goto('/convert#n=5&u=Mgal%2Fd');
+  await expect(page.locator('#cv-u')).toHaveValue('Mgal/d'); await expect(page.locator('#cv-card')).toContainText('Google’s site in Council Bluffs, Iowa'); await expect(page.locator('#cv-note')).toContainText('Taken in, or used up?');
+  await page.locator('#cv-n').fill('50'); await expect(page.locator('#cv-card')).toContainText('times the water of Google’s thirstiest site'); await expect(page).toHaveURL(/#n=50&u=Mgal%2Fd$/);
+  await page.locator('#cv-u').selectOption('MW'); await expect(page.locator('#cv-note')).toContainText('Usually a ceiling'); await expect(page.locator('#cv-card')).toContainText('Homes');
+  await page.goto('/'); await page.locator('#q').fill('5 million gallons a day'); await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/convert#n=5&u=Mgal%2Fd');
+  await page.goto('/read'); await page.locator('#rd-t').fill('The data centre would use 5 million gallons of water a day, the council heard.'); await page.locator('#rd-go').click(); await expect(page.locator('.k-size')).toContainText('Council Bluffs');
+});

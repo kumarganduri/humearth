@@ -4,7 +4,8 @@ import { expect, test, type Page } from '@playwright/test';
 // "Reply to someone who said this", on every claim's page: a tone, a message to edit, Copy and Share.
 
 const box = (page: Page) => page.getByLabel('Your message.');
-const open = async (page: Page, slug = 'flight') => { await page.goto(`/q/${slug}#reply`); await expect(box(page)).toHaveValue(/^I /); };
+// The page glides down to #reply. On a slow machine a click could land while it was still moving (CI, 1 January 2027).
+const open = async (page: Page, slug = 'flight') => { await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(`/q/${slug}#reply`); await expect(box(page)).toHaveValue(/^I /); };
 
 test('A link opens the page at the reply, and the message follows the tone', async ({ page }) => {
   await open(page);

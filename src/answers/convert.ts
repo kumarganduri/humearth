@@ -151,23 +151,24 @@ export function amountFromHash(hash: string): Amount | null {
 }
 
 /** The page body (inside pageShell). */
-export function convertBody(src: AnswersSource): string {
+export function convertBody(src: AnswersSource, water: { options: string; preset: string; how: string; data: unknown }): string {
+  const waterOptions = water.options;
   const rungs = src.ladder;
   const used = rungs.filter((r) => COUNTED[r.key] || SHARED[r.key] || r.key === 'homeyear');
   const all = rungs.find((r) => r.key === 'all');
   const opt = (u: Unit) => `<option value="${u}"${u === START.u ? ' selected' : ''}>${u}</option>`;
   const preset = (a: Amount, label = amountText(a)) => `<button type="button" class="btn quiet preset" data-n="${a.n}" data-u="${a.u}" aria-pressed="${a.n === START.n && a.u === START.u}">${esc(label)}</button>`;
   const worldPreset = all ? preset({ n: all.wh / ENERGY_UNITS.TWh, u: 'TWh' }, `${energyText(all.wh)}: every data centre, for a year`) : '';
-  const data = JSON.stringify({ rungs: rungs.map(({ key, wh, label, note }) => ({ key, wh, label, note })) }).replace(/</g, '\\u003c');
+  const data = JSON.stringify({ water: water.data, rungs: rungs.map(({ key, wh, label, note }) => ({ key, wh, label, note })) }).replace(/</g, '\\u003c');
   const how = used.map((r) => {
     const s = src.sources[r.source]!;
     return `<li>${esc(r.label)}: <span class="num">${esc(energyText(r.wh))}</span>. ${esc(upper(r.note))}. <a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.publisher.split(/[,(]/)[0]!.trim())}</a></li>`;
   }).join('');
   return `<article class="answer year convert" aria-labelledby="cv-h">
 <h1 id="cv-h">What does that number mean?</h1>
-<p class="lede">News about data centres comes in megawatts and terawatt-hours. Type the number and see it as phone charges, homes and a share of the world’s data centres.</p>
-<div class="cv-in js-only" role="group" aria-label="The number to convert"><div><label for="cv-n">Number</label><input id="cv-n" type="text" inputmode="decimal" autocomplete="off" value="${START.n}" disabled></div><div><label for="cv-u">Unit</label><select id="cv-u" disabled><optgroup label="An amount of electricity">${(Object.keys(ENERGY_UNITS) as Unit[]).map(opt).join('')}</optgroup><optgroup label="A size, running all year">${(Object.keys(POWER_UNITS) as Unit[]).map(opt).join('')}</optgroup></select></div></div>
-<div class="presets js-only" role="group" aria-label="Try">${EXAMPLES.map((a) => preset(a)).join('')}${worldPreset}</div>
+<p class="lede">News about data centres comes in megawatts and terawatt-hours. Type the number and see it as phone charges, homes and a share of the world’s data centres. Water works too: “5 million gallons a day” beside data centres that publish theirs.</p>
+<div class="cv-in js-only" role="group" aria-label="The number to convert"><div><label for="cv-n">Number</label><input id="cv-n" type="text" inputmode="decimal" autocomplete="off" value="${START.n}" disabled></div><div><label for="cv-u">Unit</label><select id="cv-u" disabled><optgroup label="An amount of electricity">${(Object.keys(ENERGY_UNITS) as Unit[]).map(opt).join('')}</optgroup><optgroup label="A size, running all year">${(Object.keys(POWER_UNITS) as Unit[]).map(opt).join('')}</optgroup>${waterOptions}</select></div></div>
+<div class="presets js-only" role="group" aria-label="Try">${EXAMPLES.map((a) => preset(a)).join('')}${worldPreset}${water.preset}</div>
 <noscript><p class="muted">With scripts off this shows one example: a site of ${esc(amountText(START))}.</p></noscript>
 <section class="y-card" id="cv-card" aria-label="In everyday things">${convertCardHtml(START, rungs)}</section>
 <p class="sr-only" id="cv-say" role="status"></p>
@@ -178,7 +179,8 @@ export function convertBody(src: AnswersSource): string {
 <p>kW, MW and GW are a size: how much power something can draw at one moment. Wh, kWh, MWh, GWh and TWh are an amount: power used over time. A headline about “a 1 GW data centre” gives its size. To turn a size into an amount, Hum multiplies it by the ${HOURS_A_YEAR.toLocaleString('en-US')} hours in a year, as if the site never dropped below full power. More in <a href="/glossary#mw">the glossary</a> and in <a href="/q/big-data-centre">how much one big data centre uses</a>.</p>
 <h2>What Hum compares with</h2>
 <ul class="plain">${how}</ul>
-<p>These are the rungs of Hum’s size ladder. If the browser says which country you are in, the home is a typical home there. Every count is rounded to two figures: the yardsticks are estimates, so more would be false precision.</p>
+${water.how}
+<p>For electricity, these are the rungs of Hum’s size ladder. If the browser says which country you are in, the home is a typical home there. Every count is rounded to two figures: the yardsticks are estimates, so more would be false precision.</p>
 <p class="src">For your own use of AI, not a headline’s number: <a href="/your-ai-year">Your year of AI</a>.</p>
 <script type="application/json" id="convert-data">${data}</script>
 ${homesData(src)}

@@ -6,6 +6,7 @@
 
 import { amountText, CONVERT_PATH, convertHash, readAmount, toWh, typedNumber, UNITS, type Amount, type Unit } from './convert';
 import { closest, matches, withoutSlips } from './pure';
+import { waterAsked, waterHash, waterText } from './water';
 import type { Findable } from './types';
 
 /** Rows shown before "Show all". */
@@ -102,6 +103,12 @@ export function find<T extends Findable>(q: string, items: T[], languages: reado
     const place = NAMED.test(size.rest) ? matches(size.rest.replace(new RegExp(`\\b${size.unit}\\b`), ' '), items, 2) : [];
     const more = [...new Set([...place, ...matches(size.rest, items, Infinity)])].filter((x) => x.href !== CONVERT_PATH);
     return { hits: [amountRow(size), ...ownFirst(more, q, languages)], instead: null, near: false };
+  }
+  // "5 million gallons a day": the converter with that number, then what matches the other words (at least the water answers).
+  const wet = waterAsked(q);
+  if (wet) {
+    const rest = matches(q.replace(/[\d.,]+|\b(?:thousand|million|billion|gallons?|lit(?:er|re)s?|cubic|met(?:er|re)s?|acre|feet|a|per|each|every|day|year)\b/gi, ' ').trim() || 'water', items, Infinity).filter((x) => x.href !== CONVERT_PATH);
+    return { hits: [{ href: `${CONVERT_PATH}${waterHash(wet)}`, q: `${waterText(wet).replace(/^./, (c) => c.toUpperCase())}: next to real data centres`, sub: 'Hum’s converter, with your number filled in' }, ...ownFirst(rest, q, languages)], instead: null, near: false };
   }
   let hits = matches(q, items, Infinity);
   const instead = hits.length ? null : withoutSlips(q, items);

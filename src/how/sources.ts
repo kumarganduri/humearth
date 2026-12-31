@@ -43,6 +43,7 @@ export function describe(where: string, files: Record<string, unknown>): { title
     const id = path.replace(/^sources\./, '');
     const used: Used[] = a.answers.filter((x) => x.cites.includes(id)).map((x) => ({ href: `/q/${x.slug}`, label: x.q }));
     if (a.ladder.some((r) => r.source === id)) used.push({ href: '/#zoom', label: 'The size ladder on the front page' });
+    if (a.water && (a.water.sites.source === id || a.water.yardsticks.some((y) => y.source === id))) used.push({ href: '/convert', label: 'What does that number mean? (water)' });
     if (missingCites(a).has(id)) used.push({ href: MISSING_PATH, label: 'The missing numbers' });
     if (forecastCites(a).has(id)) used.push({ href: FORECASTS_PATH, label: 'Forecasts, marked' });
     if (promiseCites(a).has(id)) used.push({ href: PROMISES_PATH, label: 'Promises, with dates' });

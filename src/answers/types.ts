@@ -167,7 +167,13 @@ export interface Rung {
   calc?: string;
 }
 
+/** Yardsticks for water, in litres, and what the sites of one company that publishes them took in (million US gallons a year). */
+export interface WaterData {
+  yardsticks: { key: 'pool' | 'family' | 'golf' | 'google'; l: number; label: string; note: string; source: string; calc: string }[];
+  sites: { source: string; year: number; who: string; mgal: [site: string, million: number][] };
+}
 export interface AnswersSource {
+  water: WaterData;
   sources: Record<string, AnswerSource>;
   calcs: Record<string, Calc>;
   ladder: Rung[];
