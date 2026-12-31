@@ -10,13 +10,13 @@
 .derived { text-decoration: underline dotted; text-underline-offset: 4px; }
 
 /* 1. the planet */
-.fd-hero { max-width: 1120px; margin: 0 auto; display: grid; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: 8px 32px; padding-block: 8px 24px; }
+.fd-hero { max-width: 1120px; margin: 0 auto; display: grid; grid-template-rows: auto auto auto 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: 8px 32px; padding-block: 8px 24px; }
 .fd-hero h1 { font: 400 clamp(2.4rem, 5.6vw, 4.2rem)/1.04 var(--display); letter-spacing: -.005em; margin: 0; text-wrap: balance; }
 .fd-hero h1 .dc { color: var(--color-data-centres); }
-.fd-job { font: 400 clamp(1.35rem, 3.4vw, 1.7rem)/1.25 var(--display); color: var(--color-ai); margin-top: 16px !important; max-width: 36ch; text-wrap: balance; }
-.fd-hero .find { margin-top: 20px; max-width: 520px; }
+.fd-job { font: 400 clamp(1.35rem, 3.4vw, 1.7rem)/1.25 var(--display); color: var(--color-ai); margin-top: 16px !important; max-width: 40ch; text-wrap: pretty; }
+.fd-hero .find { margin-top: 20px; max-width: 540px; }
 .fd-hero .find label { margin-top: 0; }
-.fd-hero .find input { scroll-margin-top: 44px; }
+.fd-hero .find textarea { scroll-margin-top: 44px; }
 .near-link { margin-top: 10px !important; }
 .fd-lang { margin-bottom: 12px !important; } .fd-lang a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--color-data-centres); }
 .more-links { margin-top: 0 !important; display: flex; flex-wrap: wrap; gap: 0 20px; }
@@ -24,8 +24,12 @@
 .near-link a { display: inline-flex; gap: .35em; align-items: center; min-height: 44px; color: var(--color-data-centres); font-weight: 700; }
 .fd-job a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 /* Wide: words on the left, the planet, its legend and the counter down the right. Phones: planet, words, counter. */
-.fd-text { grid-column: 1; grid-row: 1 / 4; }
-.fd-globe, .fd-legend, .counter { grid-column: 2; }
+.fd-text { grid-column: 1; grid-row: 1 / 5; }
+.fd-planet, .fd-globe, .fd-legend, .counter { grid-column: 2; }
+.fd-planet { max-width: 460px; justify-self: center; text-align: center; }
+.fd-planet .fd-fact { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.fd-planet .fd-go { justify-content: center; }
+.dc { color: var(--color-data-centres); }
 .counter { justify-self: center; width: 100%; padding: 16px 18px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); max-width: 460px; }
 .counter .k, .counter .how { font-size: .875rem; color: var(--color-text-muted); }
 .ctr-hold { min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-text-muted); font: 400 .8125rem/1 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -48,7 +52,7 @@
 .go.quiet:hover { background: color-mix(in srgb, var(--color-data-centres) 12%, transparent); }
 .go { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: var(--rounded-md); background: var(--color-data-centres); color: var(--color-on-primary); font-weight: 700; text-decoration: none; }
 .go:hover { background: color-mix(in srgb, var(--color-data-centres) 85%, white); }
-.fd-globe { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 600px; justify-self: center; container-type: size; }
+.fd-globe { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 440px; justify-self: center; container-type: size; }
 /* A dim sphere holds the globe's place while the map loads (same geometry as fitGlobe); the canvas paints over it. */
 .fd-globe::before { content: ''; position: absolute; width: 88cqmin; aspect-ratio: 1; left: calc(50cqw - 44cqmin); top: calc(50cqh - 44cqmin); border-radius: 50%; background: #0E131C; }
 .fd-globe.off { display: none; }
@@ -66,10 +70,11 @@
 .fd-legend .sw-hub { background: var(--color-ai); }
 @media (max-width: 760px) {
   .fd-hero { grid-template-columns: minmax(0, 1fr); }
-  .fd-text, .fd-globe, .fd-legend, .counter { grid-column: 1; grid-row: auto; }
-  .fd-legend { order: -1; justify-content: center; margin-top: -4px; font-size: .75rem; }
+  .fd-text, .fd-planet, .fd-globe, .fd-legend, .counter { grid-column: 1; grid-row: auto; }
+  .fd-planet { margin-top: 48px; }
+  .fd-legend { justify-content: center; margin-top: -4px; font-size: .75rem; }
   .counter { margin-top: 12px; }
-  .fd-globe { order: -1; max-width: 230px; margin-top: -8px; }
+  .fd-globe { max-width: 300px; }
   .fd-hero h1 { font-size: clamp(2rem, 8.4vw, 2.6rem); }
   .fd-job { font-size: 1.3rem; margin-top: 10px !important; }
   .fd-hero .find { margin-top: 14px; }
@@ -78,7 +83,6 @@
 /* A phone with the browser's bars showing: the planet gives way, so the two things to do are on the first screen. */
 @media (max-width: 760px) and (max-height: 740px) {
   .front-door { padding-top: 0; }
-  .fd-globe { max-width: 165px; }
   .fd-legend { gap: 2px 12px; }
   .fd-hero h1 { font-size: 1.85rem; }
   .fd-job { font-size: 1.12rem; margin-top: 8px !important; }
@@ -134,8 +138,8 @@
 
 /* 5. the lookup */
 .find label { display: block; font-weight: 700; margin: 12px 0 8px; }
-.find input { width: 100%; min-height: 52px; padding: 0 16px; border-radius: var(--rounded-md); border: 1.5px solid #5C6573; background: var(--color-surface); color: var(--color-text); font: inherit; }
-.find input:focus { border-color: var(--color-focus); }
+.find textarea { display: block; width: 100%; min-height: 52px; max-height: 40vh; padding: 12px 16px; resize: none; field-sizing: content; border-radius: var(--rounded-md); border: 1.5px solid #5C6573; background: var(--color-surface); color: var(--color-text); font: inherit; }
+.find textarea:focus { border-color: var(--color-focus); }
 .find .note { font-size: .9rem; min-height: 1.4em; overflow-wrap: anywhere; }
 .picks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
 .picks li { border-bottom: 1px solid var(--color-rule); }
@@ -148,5 +152,9 @@
 
 /* "Send this question" under a search that found nothing: the exact text, then one button. */
 .ask-box { margin: 10px 0; padding: 14px 16px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); display: grid; gap: 10px; font-size: .95rem; }
-.ask-box[hidden] { display: none; }
+.ask-box[hidden], .one-do[hidden], .one-do .go[hidden] { display: none; }
+/* More than a few words: what Hum can do with it. */
+.one-do { margin: 12px 0; display: grid; gap: 10px; }
+.one-do .go { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.one-do .go.quiet { border: 1px solid var(--color-data-centres); }
 .ask-box blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--color-data-centres); font-weight: 700; overflow-wrap: anywhere; }

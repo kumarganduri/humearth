@@ -12,10 +12,11 @@ import './analytics';
 import './base.css';
 import './answers.css';
 import './front.css';
-import { homeFor, searchFromHash, searchHash, timesFit, type LocalHome } from './answers/pure';
+import { homeFor, READ_MAX, searchFromHash, searchHash, timesFit, type LocalHome } from './answers/pure';
 import { find, foundNote, FOUND_SHOWN } from './answers/find';
 import { energy, esc, findRow, FIND_SHOWN, FIND_START, REPO } from './answers/bits';
 import { holdShare, holdWords, homesIn, MAX_LIGHTS } from './answers/hold';
+import { carry, offerFor } from './answers/onebox';
 import { sayer } from './answers/say';
 import { bindShares } from './answers/share';
 import { cleanAsk } from './ask/clean';
@@ -221,11 +222,11 @@ function startTakeaway() {
 type Data = AnswersFile;
 
 function startLookup() {
-  const input = $<HTMLInputElement>('q'), list = $('picks'), note = $('q-note');
+  const input = $<HTMLTextAreaElement>('q'), list = $('picks'), note = $('q-note');
   if (!input || !list || !note) return;
   let data: Data | null = null;
   const first = note.textContent ?? '';
-  const ask = askBox();
+  const ask = askBox(), more = moreBox(input);
   // The count changes with every letter: a screen reader hears it once, when the typing stops.
   const say = sayer('q-say');
   const tell = (text: string, aloud = true) => { note.textContent = text; if (aloud) say(text); };
@@ -268,6 +269,9 @@ function startLookup() {
   });
   input.addEventListener('input', async () => {
     const v = input.value.trim();
+    // A whole text is never put in the address, never searched for, and never offered to be sent.
+    if (more(v)) { keepLink(''); ask.hide(); list.hidden = true; note.hidden = true; say(''); return; }
+    list.hidden = false; note.hidden = false;
     keepLink(v);
     if (!data && v) tell('Looking…', false);
     const d = await load().catch(() => null);
@@ -303,6 +307,33 @@ function startLookup() {
     }
   });
   fromLink();
+}
+
+/** The box holds a story or an answer with links: say what Hum can do with it, and take it there after the #. */
+function moreBox(input: HTMLTextAreaElement): (v: string) => boolean {
+  const box = $('one'), said = $('one-say'), go = $<HTMLButtonElement>('one-go'), or = $<HTMLButtonElement>('one-or');
+  if (!box || !said || !go || !or) return () => false;
+  let offer: ReturnType<typeof offerFor> = null;
+  const take = (x: { path: '/read' | '/where' } | null | undefined) => { if (x) location.href = carry(x.path, input.value, READ_MAX); };
+  go.addEventListener('click', () => take(offer?.go)); or.addEventListener('click', () => take(offer?.or));
+  // Enter is for the lookup's first answer, or for taking a text where it belongs. Shift and Enter still make a new line.
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    e.preventDefault(); if (offer) take(offer.go); else $('picks')?.querySelector('a')?.focus();
+  });
+  // Links in something copied from a page are only in its HTML: a plain paste would lose them, and with them the sources.
+  input.addEventListener('paste', (e) => {
+    const html = e.clipboardData?.getData('text/html'); if (!html || !/<a\s[^>]*href=["']?https?:/i.test(html)) return;
+    e.preventDefault(); const plain = e.clipboardData!.getData('text/plain'), at = [input.selectionStart, input.selectionEnd] as const;
+    const put = (t: string) => { input.setRangeText(t, at[0], at[1], 'end'); input.dispatchEvent(new Event('input')); };
+    void import('./where/parse').then(({ markdownOf }) => put(markdownOf(new DOMParser().parseFromString(html, 'text/html').body).slice(0, READ_MAX)), () => put(plain));
+  });
+  return (v) => {
+    offer = offerFor(v); box.hidden = !offer; if (!offer) return false;
+    if (said.textContent !== offer.say) said.textContent = offer.say;
+    go.hidden = !offer.go; or.hidden = !offer.or; go.textContent = offer.go?.label ?? ''; or.textContent = offer.or?.label ?? '';
+    return true;
+  };
 }
 
 /** "Send this question": nothing leaves the page until the visitor presses it, and only the text shown is sent. */

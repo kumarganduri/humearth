@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 // Hum v4: the front door's card deck, search, answer pages (prebuilt, readable with scripts off), Today, topics.
 
-test('front door: the planet first, a counter that climbs, and the globe once the map arrives', async ({ page }) => {
+test('front door: one question, then the planet, a counter that climbs, and the globe once the map arrives', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText('about as much electricity as France');
+  await expect(page.locator('h1')).toContainText('Check it.'); await expect(page.locator('.fd-fact')).toContainText('about as much electricity as France');
   await expect(page.locator('#globe canvas')).toBeVisible();
   const first = Number((await page.locator('#ctr').textContent())!.replace(/,/g, ''));
   await page.waitForTimeout(600);
@@ -16,8 +16,7 @@ for (const [w, h] of [[390, 664], [375, 667], [1280, 720]] as const) {
   test(`front door at ${w}x${h}: what Hum is, and the first thing to do, without scrolling`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
     await page.goto('/');
-    const b = (await page.locator('a.go[href="/guess"]').boundingBox())!;
-    expect(b.y + b.height).toBeLessThanOrEqual(h);
+    for (const what of ['#q', '#picks li:nth-child(1)', '#picks li:nth-child(2)']) { const b = (await page.locator(what).boundingBox())!; expect(b.y + b.height, what).toBeLessThanOrEqual(h); }
   });
 }
 
