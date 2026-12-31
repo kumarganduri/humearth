@@ -4,6 +4,24 @@
   "corrections": [
     {
       "date": "2026-12-31",
+      "slug": "ai-total",
+      "numberStood": true,
+      "text": "The answer said nobody publishes a world figure for AI alone. The IEA has an estimate for data centres focused on AI, 155 TWh in 2025, and Gartner has one for AI servers. Hum’s own page of forecasts already quoted Gartner’s. Both are now in the answer, and Hum’s own sum, 129 to 184 TWh, fits the IEA’s."
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "coding-agents",
+      "numberStood": true,
+      "text": "The answer said nobody has published a measurement of coding agents. No company has for its own tool, but researchers have measured agents running open models. Their figures are now in the answer."
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "pictures-and-video",
+      "numberStood": true,
+      "text": "The answer said nobody publishes how many AI pictures and videos are made. OpenAI has given a weekly count of pictures since September 2026, and a study from November 2026 estimates the videos and their electricity. It also spoke of the app Sora as if it still ran: it closed in April 2026."
+    },
+    {
+      "date": "2026-12-31",
       "slug": "drinking-water",
       "numberStood": true,
       "text": "The answer said Microsoft doesn’t publish how much of its data-centre water is drinking water. It does, for each place where it owns a data centre, in a table from July 2026. The answer now gives those figures, and uses Google’s and Amazon’s reports for 2025."
@@ -12084,6 +12102,110 @@
       "retrieved": "2026-12-31",
       "kind": "measured",
       "checked": "page"
+    },
+    "ai_iea_155": {
+      "publisher": "Our World in Data, July 2026, on the IEA’s Key Questions on Energy and AI (2026)",
+      "quote": "The IEA estimates that AI-focused data centers consumed 155 TWh in 2025. That’s 0.49% of global electricity.",
+      "url": "https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use",
+      "retrieved": "2026-12-31",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ai_iea_line": {
+      "publisher": "Our World in Data, July 2026, on the IEA’s Key Questions on Energy and AI (2026)",
+      "quote": "The distinction between the two is not always clean-cut",
+      "url": "https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ai_pue": {
+      "publisher": "Berkeley Lab, United States Data Center Energy Usage Report, 2025 update (June 2026). PUE is all the electricity a site uses, divided by the part that reaches its computers",
+      "quote": "we estimate an average national PUE of 1.145 in 2024 for facilities serving AI equipment",
+      "url": "https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update",
+      "retrieved": "2026-12-31",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ca_blackwell": {
+      "publisher": "“Where Does the Energy Go? Profiling LLM Agent Inference on Blackwell GPUs”, preprint, December 2026; kilojoules for one software-repair task on a whole server doing one task at a time",
+      "quote": "Qwen3.8-27B SWE 79.0 12.9 967 32,868",
+      "url": "https://arxiv.org/pdf/2609.29707",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ca_blackwell_oss": {
+      "publisher": "“Where Does the Energy Go? Profiling LLM Agent Inference on Blackwell GPUs”, preprint, December 2026; kilojoules for one software-repair task on a whole server doing one task at a time",
+      "quote": "gpt-oss-20b SWE 37.0 2.6 126 10,118",
+      "url": "https://arxiv.org/pdf/2609.29707",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ca_laptop": {
+      "publisher": "AgentStop, preprint, May 2026: a coding agent on a laptop, average of 500 software-repair tasks, energy in milliwatt-hours",
+      "quote": "Overall 500 (100%) 493.6 22.7k/7.4k 2715.6",
+      "url": "https://arxiv.org/html/2605.15206",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "pv_world": {
+      "publisher": "“Measured from the feed: the unsustainable growth of AI video generation”, preprint, November 2026",
+      "quote": "The 7.16 billion videos estimated for 2026 (the median of the Monte Carlo runs) require a fleet of 72.6k GPUs, consume 724 GWh of electricity",
+      "url": "https://arxiv.org/html/2611.17938",
+      "retrieved": "2026-12-31",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "pv_images": {
+      "publisher": "OpenAI, 8 September 2026",
+      "quote": "Every week, people create more than 3 billion images across ChatGPT Images",
+      "url": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pv_sora": {
+      "publisher": "OpenAI help page on the end of Sora",
+      "quote": "The Sora web and app experiences were discontinued on April 26, 2026.",
+      "url": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "oai_co2": {
+      "publisher": "OpenAI, report on energy and water use, 9 December 2026: median, 90th percentile and mean for one question",
+      "quote": "Emissions (g CO2e, U.S. only) 0.15 g 1.5 g 1.5 g",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "hw_anthropic": {
+      "publisher": "Anthropic, Economic Index report, March 2026, on conversations with Claude between November 2025 and February 2026",
+      "quote": "Coursework fell from 19% to 12% of conversations",
+      "url": "https://www.anthropic.com/research/economic-index-march-2026-report",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "ss_frontier": {
+      "publisher": "OpenAI, The State of Enterprise AI, 2025 report; “frontier” means the top 5% of users at work",
+      "quote": "Frontier workers generate 6x more messages than the median worker",
+      "url": "https://cdn.openai.com/pdf/7ef17d82-96bf-4dd1-9df2-228f7f377a29/the-state-of-enterprise-ai_2025-report.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "us_eia872": {
+      "publisher": "W.Media, on the US Energy Information Administration’s proposed Data Center Energy Consumption Survey, November 2026",
+      "quote": "would cover U.S. facilities with an information technology design capacity of at least 1 MW",
+      "url": "https://w.media/u-s-energy-information-administration-proposes-annual-survey-of-u-s-data-center-energy-use/",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -13529,6 +13651,41 @@
       "text": "The four that used the most in 2025/26: 22,033.29 + 19,553.21 + 14,834.76 + 14,059.99 = 70,481 m³, about 68% of 103,850.03 m³ (rounded, 103,850)",
       "expr": "(22033.29+19553.21+14834.76+14059.99)/103850.03*100",
       "result": 67.87
+    },
+    "ai_third": {
+      "text": "155 of 485 TWh ≈ 32%, about a third",
+      "expr": "155/485*100",
+      "result": 31.96
+    },
+    "ai_pue_add": {
+      "text": "A PUE of 1.145 means 14.5% on top of what the computers use",
+      "expr": "(1.145-1)*100",
+      "result": 14.5
+    },
+    "ca_967": {
+      "text": "967 kilojoules ÷ 3.6 ≈ 269 Wh a task",
+      "expr": "967/3.6",
+      "result": 268.6
+    },
+    "ca_126": {
+      "text": "126 kilojoules ÷ 3.6 = 35 Wh a task",
+      "expr": "126/3.6",
+      "result": 35
+    },
+    "ca_27": {
+      "text": "2,715.6 milliwatt-hours ≈ 2.7 Wh a task",
+      "expr": "2715.6/1000",
+      "result": 2.716
+    },
+    "pv_twh": {
+      "text": "724 GWh ≈ 0.7 TWh; 7.16 billion ≈ 7 billion",
+      "expr": "724/1000",
+      "result": 0.724
+    },
+    "pv_7": {
+      "text": "7.16 billion videos, rounded: about 7 billion",
+      "expr": "7.16",
+      "result": 7.16
     }
   },
   "ladder": [
@@ -13689,7 +13846,8 @@
         "chatgpt_year_twh"
       ],
       "chips": [],
-      "keys": "energy power watt per prompt query message chat phone battery charge"
+      "keys": "energy power watt per prompt query message chat phone battery charge",
+      "searched": "2026-12-31"
     },
     {
       "slug": "google-search",
@@ -13776,7 +13934,8 @@
         "ten_x"
       ],
       "chips": [],
-      "keys": "googling search engine gemini overview"
+      "keys": "googling search engine gemini overview",
+      "searched": "2026-12-31"
     },
     {
       "slug": "bottle-of-water",
@@ -13831,7 +13990,8 @@
         "water_17_l"
       ],
       "chips": [],
-      "keys": "drink drinks litre liter thirsty waste wasting wasted"
+      "keys": "drink drinks litre liter thirsty waste wasting wasted",
+      "searched": "2026-12-31"
     },
     {
       "slug": "netflix",
@@ -13961,7 +14121,8 @@
       ],
       "calcs": [],
       "chips": [],
-      "keys": "thinking tokens token long deep research"
+      "keys": "thinking tokens token long deep research",
+      "searched": "2026-12-31"
     },
     {
       "slug": "my-year",
@@ -13987,7 +14148,7 @@
       "you": true,
       "dontknow": [
         "Use is very uneven. OpenAI gives a median and an average for one question, but not for one person’s year.",
-        "The grids behind ChatGPT’s data centres aren’t published, so the world average stands in.",
+        "OpenAI doesn’t say which grids its data centres use. For its US sites it gives 0.15 g of CO₂e for a typical question and 1.5 g for an average one. Hum’s sums use the world-average grid and come out close to that.",
         "Training, chips and buildings aren’t counted here.",
         "This uses the grid’s average. Extra demand is often met by dirtier power plants, so the real figure could be higher."
       ],
@@ -14006,7 +14167,8 @@
         "gcp",
         "un",
         "iea_ai50",
-        "owid_flight"
+        "owid_flight",
+        "oai_co2"
       ],
       "calcs": [
         "user_kwh_mean",
@@ -14018,8 +14180,11 @@
         "person_t",
         "flight_kg"
       ],
-      "chips": ["company figures"],
-      "keys": "footprint personal me guilty carbon year co2 emissions; how many people use chatgpt; chatgpt users"
+      "chips": [
+        "company figures"
+      ],
+      "keys": "footprint personal me guilty carbon year co2 emissions; how many people use chatgpt; chatgpt users",
+      "searched": "2026-12-31"
     },
     {
       "slug": "big-tech-emissions",
@@ -14072,7 +14237,8 @@
       ],
       "you": false,
       "keys": "google microsoft meta amazon net zero",
-      "news": "2026-12-31"
+      "news": "2026-12-31",
+      "searched": "2026-12-31"
     },
     {
       "slug": "bills",
@@ -14256,7 +14422,7 @@
       "rung": "all",
       "dontknow": [
         "Nobody keeps an official count of the world’s data centres.",
-        "There’s no world figure for AI’s share; the US one stands in."
+        "AI’s part of the total isn’t metered. The IEA estimates that data centres focused on AI used about 155 TWh in 2025. Gartner counts only servers built for AI, and says 95 TWh."
       ],
       "next": {
         "deeper": "power-mix",
@@ -14272,14 +14438,17 @@
         "lbnl_ai",
         "iea_us",
         "iea_cn",
-        "lbnl_us"
+        "lbnl_us",
+        "ai_iea_155",
+        "fc_gartner26_ai"
       ],
       "calcs": [
         "ai_share_low",
         "ai_share_high"
       ],
       "chips": [],
-      "keys": "world global total percent share france"
+      "keys": "world global total percent share france",
+      "searched": "2026-12-31"
     },
     {
       "slug": "ai-total",
@@ -14298,15 +14467,15 @@
         "right": 1
       },
       "result": "Roughly as much as Sweden",
-      "plain": "Roughly as much as Sweden uses in a year. That is about a third of what all data centres use. It is an estimate: nobody publishes a world count for AI alone.",
-      "reveal": "About 129 to 184 TWh in 2025, by Hum’s sums. Sweden’s electricity demand that year was 136.6 TWh.",
-      "answer": "About 129 to 184 TWh in 2025, by Hum’s own estimate. Sweden’s electricity demand that year was 136.6 TWh. Hum starts from all the world’s data centres, which used about 485 TWh in 2025 (IEA). In the US, servers built for AI used about 26.5% to 38% of data centres’ electricity in 2024, from Berkeley Lab figures reported by MIT Technology Review. Hum applies that US share to the whole world. The world’s real share is probably lower, so read this as a rough size, not a measurement.",
-      "world": "In 2024 that was roughly 0.4% to 0.6% of all the electricity the world used, and it is growing fast. AI-focused data centres used 50% more in 2025, and the IEA expects their use to triple by 2030.",
+      "plain": "Roughly as much as Sweden uses in a year. That is about a third of what all data centres use. These are estimates: nobody meters AI on its own.",
+      "reveal": "About 155 TWh in 2025 at data centres focused on AI, by the IEA’s estimate. Sweden’s electricity demand that year was 136.6 TWh.",
+      "answer": "About 155 TWh in 2025 at data centres focused on AI, by the IEA’s estimate, as Our World in Data reports it. That is about a third of the 485 TWh that all the world’s data centres used. Sweden’s electricity demand that year was 136.6 TWh. Hum’s own sum gives a similar size, about 129 to 184 TWh. In the US, servers built for AI used about 26.5% to 38% of data centres’ electricity in 2024, from Berkeley Lab figures reported by MIT Technology Review, and Hum applies that US share to the whole world. The research firm Gartner counts only servers built for AI, and says 95 TWh. All of these are estimates, not measurements.",
+      "world": "That was about 0.49% of all the electricity the world used in 2025, and it is growing fast. AI-focused data centres used 50% more in 2025 than the year before, and the IEA expects their use to triple by 2030.",
       "you": false,
       "rung": "ai",
       "dontknow": [
-        "There’s no published world figure for AI alone, so the US share stands in for it.",
-        "The US figure counts the AI servers themselves. How much of the cooling is for AI isn’t published.",
+        "Where AI ends. Data centres focused on AI and other data centres can’t always be told apart, so each estimate draws its own line.",
+        "The US share counts the AI servers themselves. Berkeley Lab estimates that cooling and power distribution add about 14.5% at sites with AI equipment.",
         "AI that runs on phones and laptops isn’t counted: these figures are for data centres only."
       ],
       "next": {
@@ -14314,7 +14483,7 @@
         "bigger": "world-share",
         "closer": "one-question"
       },
-      "share": "All the world’s AI used roughly 129 to 184 TWh of electricity in 2025, by Hum’s sums: about as much as Sweden. Nobody publishes an exact count.",
+      "share": "Data centres focused on AI used about 155 TWh of electricity in 2025, by the IEA’s estimate: more than Sweden’s demand that year, and about a third of what all data centres used.",
       "cites": [
         "iea_485",
         "lbnl_ai",
@@ -14322,18 +14491,23 @@
         "iea_15",
         "iea_ai50",
         "aigrowth_triple",
-        "ember_se"
+        "ember_se",
+        "ai_iea_155",
+        "ai_iea_line",
+        "fc_gartner26_ai",
+        "ai_pue"
       ],
       "calcs": [
         "ai_total_low",
         "ai_total_high",
         "ai_share_low",
         "ai_share_high",
-        "ai_world_low",
-        "ai_world_high"
+        "ai_third",
+        "ai_pue_add"
       ],
       "chips": [],
-      "keys": "total world global artificial intelligence sweden country; ai use; ai usage; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume; ai co2; ai co2 emissions; ai carbon; ai emissions; ai pollution"
+      "keys": "total world global artificial intelligence sweden country; ai use; ai usage; ai energy; ai electricity; ai power; ai total energy; ai total electricity; ai energy consumption; ai electricity consumption; ai power consumption; ai energy usage; ai electricity usage; ai power usage; ai energy demand; ai electricity demand; ai energy consume; ai electricity consume; ai power consume; ai co2; ai co2 emissions; ai carbon; ai emissions; ai pollution",
+      "searched": "2026-12-31"
     },
     {
       "slug": "can-ai-cut-emissions",
@@ -14655,8 +14829,8 @@
       "result": "About 90 Wh for one short video clip, like boiling a litre of water. A picture takes far less",
       "plain": "An AI picture uses about as much as a few text questions. One short video clip used about 5 phone charges in a lab test, and far more on another model.",
       "reveal": "In one lab test, a short clip from an open video model used about 90 Wh (Hugging Face). Boiling a litre of water takes about 99 Wh.",
-      "answer": "In lab tests on specific open models, one AI picture used about 0.63 to 1.22 Wh, a few typical text questions’ worth (MIT Technology Review estimates). One short video clip used about 90 Wh on one open model (Hugging Face), about 5 phone charges, and about 940 Wh on another (MIT Technology Review). The models and settings differ, so they can’t be ranked. Apps like Sora and Veo don’t publish per-video figures.",
-      "world": "Nobody publishes how many AI pictures and videos are made, or what they use in total. All the world’s data centres, of which AI is one part, used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030.",
+      "answer": "In lab tests on specific open models, one AI picture used about 0.63 to 1.22 Wh, a few typical text questions’ worth (MIT Technology Review estimates). One short video clip used about 90 Wh on one open model (Hugging Face), about 5 phone charges, and about 940 Wh on another (MIT Technology Review). The models and settings differ, so they can’t be ranked. Google publishes no figure per video for Veo, and OpenAI never gave one for Sora, which closed in April 2026.",
+      "world": "Nobody has a full count. OpenAI says people make more than 3 billion pictures a week with its tools. One preprint estimates about 7 billion AI videos in 2026, and about 0.7 TWh of electricity to make them. All the world’s data centres, of which AI is one part, used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030.",
       "you": true,
       "points": {
         "title": "Lab tests on specific open models (not comparable with each other)",
@@ -14707,7 +14881,10 @@
         "hf_video",
         "epa_phone",
         "nist",
-        "iea_485"
+        "iea_485",
+        "pv_world",
+        "pv_images",
+        "pv_sora"
       ],
       "calcs": [
         "pics_img_std_wh",
@@ -14716,10 +14893,13 @@
         "pics_img_q",
         "pics_vid_phones",
         "phone_wh",
-        "kettle_wh"
+        "kettle_wh",
+        "pv_twh",
+        "pv_7"
       ],
       "chips": [],
-      "keys": "image images picture pictures photo art drawing video videos sora generate generation make making create; dall e; dalle; midjourney"
+      "keys": "image images picture pictures photo art drawing video videos sora generate generation make making create; dall e; dalle; midjourney",
+      "searched": "2026-12-31"
     },
     {
       "slug": "please-thank-you",
@@ -14742,7 +14922,7 @@
       "rung": "question",
       "why": "It treats an offhand reply from OpenAI’s CEO as if it were a measured bill.",
       "dontknow": [
-        "Nobody has published how many ChatGPT messages are only pleasantries.",
+        "How many ChatGPT messages are only thank-yous. OpenAI’s study of how people use it counts greetings and small talk together.",
         "OpenAI hasn’t published what a very short reply uses.",
         "Hum read Altman’s reply as TechCrunch quoted it; the post on X can’t be opened without signing in."
       ],
@@ -14764,7 +14944,8 @@
       "calcs": [
         "chatgpt_year_twh"
       ],
-      "keys": "polite manners thanks"
+      "keys": "polite manners thanks",
+      "searched": "2026-12-31"
     },
     {
       "slug": "renewable-claims",
@@ -14837,7 +15018,8 @@
       "calcs": [
         "rc_scope2_ratio"
       ],
-      "keys": "renewable green greenwashing clean certificates offsets"
+      "keys": "renewable green greenwashing clean certificates offsets",
+      "searched": "2026-12-31"
     },
     {
       "slug": "should-i-stop",
@@ -14860,8 +15042,8 @@
       "why": "It’s true of the total, not of one person’s text questions. The total depends on heavy uses like video, on everything else data centres do, and on the power behind them.",
       "dontknow": [
         "OpenAI measured its own service, and nobody outside has checked the data.",
-        "Nobody publishes how use is spread across people. A few people use far more than the rest.",
-        "The grids behind ChatGPT’s data centres aren’t published, so the world average stands in.",
+        "How energy use is spread across ordinary people. At work, OpenAI says, its heaviest users send 6 times as many messages as the typical one.",
+        "OpenAI doesn’t say which grids its data centres use. For its US sites it gives 0.15 g of CO₂e for a typical question and 1.5 g for an average one. Hum’s sums use the world-average grid and come out close to that.",
         "Training, chips and buildings aren’t counted in one person’s share."
       ],
       "next": {
@@ -14880,7 +15062,9 @@
         "hf_video",
         "iea_485",
         "iea_ai50",
-        "iea_half"
+        "iea_half",
+        "oai_co2",
+        "ss_frontier"
       ],
       "calcs": [
         "user_kwh_mean",
@@ -14896,7 +15080,8 @@
         "stop_car_km",
         "stop_heavy_km"
       ],
-      "keys": "bad harm guilty guilt destroying stop quit worth environment environmental impact boycott car driving; global warming; climate change"
+      "keys": "bad harm guilty guilt destroying stop quit worth environment environmental impact boycott car driving; global warming; climate change",
+      "searched": "2026-12-31"
     },
     {
       "slug": "training-vs-using",
@@ -14949,7 +15134,8 @@
       "chips": [
         "company figures"
       ],
-      "keys": "training train model models inference openai anthropic google"
+      "keys": "training train model models inference openai anthropic google",
+      "searched": "2026-12-31"
     },
     {
       "slug": "big-data-centre",
@@ -15139,7 +15325,8 @@
         "count_hyper_share",
         "count_growth"
       ],
-      "keys": "count number many hyperscale"
+      "keys": "count number many hyperscale",
+      "searched": "2026-12-31"
     },
     {
       "slug": "us-share",
@@ -15195,7 +15382,7 @@
         ]
       },
       "dontknow": [
-        "Nobody meters every US data centre. Berkeley Lab builds its figure from how many servers are sold and how much power each draws, and it revised earlier years down slightly in its 2025 update.",
+        "Nobody meters every US data centre. In November 2026 the US energy agency proposed a yearly survey of the ones of 1 MW and over. Berkeley Lab builds its figure from how many servers are sold and how much power each draws, and it revised earlier years down slightly in its 2025 update.",
         "The 2030 figures are forecasts, and they disagree. The IEA’s 2025 forecast for US data centres was about 430 TWh, well below Berkeley Lab’s 649 TWh. The IEA also says data centres make nearly half of US electricity-demand growth to 2030, where Berkeley Lab says 33%."
       ],
       "next": {
@@ -15216,13 +15403,15 @@
         "usshare_iea_half",
         "aigrowth_lbnl55",
         "iea_us",
-        "aigrowth_lbnl_driver"
+        "aigrowth_lbnl_driver",
+        "us_eia872"
       ],
       "calcs": [
         "usshare_x"
       ],
       "chips": [],
-      "keys": "america american usa united states us"
+      "keys": "america american usa united states us",
+      "searched": "2026-12-31"
     },
     {
       "slug": "is-ai-the-reason",
@@ -15553,7 +15742,8 @@
         "small_bloom_energy",
         "small_bloom_params"
       ],
-      "keys": "mini flash small smaller model models gemini claude gpt which better greener anthropic openai"
+      "keys": "mini flash small smaller model models gemini claude gpt which better greener anthropic openai",
+      "searched": "2026-12-31"
     },
     {
       "slug": "jobs",
@@ -16215,7 +16405,8 @@
         "toKwh": 1,
         "as": "share",
         "what": "the whole company’s text questions in a year"
-      }
+      },
+      "searched": "2026-12-31"
     },
     {
       "slug": "virginia",
@@ -17170,8 +17361,8 @@
       "dontknow": [
         "10 questions a day and 190 school days are Hum’s assumptions. Your children’s real use could be far lower or higher.",
         "OpenAI measured its own service. A question with a long document attached costs more: about 2.5 Wh, by Epoch AI’s estimate.",
-        "Nobody publishes how much AI use is homework, or how much is by children.",
-        "The grids behind ChatGPT’s data centres aren’t published, so the world average stands in.",
+        "How much of all AI use is homework, or by children. Anthropic counted 12% of conversations with Claude as coursework in February 2026, and Hum found no figure for children.",
+        "OpenAI doesn’t say which grids its data centres use. For its US sites it gives 0.15 g of CO₂e for a typical question and 1.5 g for an average one. Hum’s sums use the world-average grid and come out close to that.",
         "Training the models, making chips, building data centres and the water they use aren’t counted here."
       ],
       "next": {
@@ -17194,7 +17385,9 @@
         "epoch_long",
         "nber",
         "iea_ai50",
-        "iea_485"
+        "iea_485",
+        "oai_co2",
+        "hw_anthropic"
       ],
       "calcs": [
         "hw_q",
@@ -17215,7 +17408,8 @@
       "chips": [
         "company figures"
       ],
-      "keys": "kids children child school homework student students pupil pupils teen teenager teenagers parent parents son daughter study revision essay family; my kids"
+      "keys": "kids children child school homework student students pupil pupils teen teenager teenagers parent parents son daughter study revision essay family; my kids",
+      "searched": "2026-12-31"
     },
     {
       "slug": "what-can-i-do",
@@ -17237,7 +17431,7 @@
       "you": true,
       "why": "It’s true of heavy uses like video and thinking modes, not of everyday questions. The largest choices, what is built, where, on what power and what gets published, are made by companies, regulators and local planners, and people can push on those.",
       "dontknow": [
-        "Few AI companies publish energy figures for each model, and video apps like Sora and Veo publish none per video.",
+        "Few AI companies publish energy figures for each model, and Hum found none per video.",
         "The figures for video, thinking modes and model size come from tests of open models. The big apps may differ.",
         "Mistral AI’s figures and advice are a company’s own.",
         "Nobody can yet say how much people’s choices change what gets built."
@@ -17848,7 +18042,7 @@
       "result": "About 2 to 32 phone charges a session, by two users’ estimates",
       "plain": "Far more than a chat question: about 2 to 32 phone charges for one session. That comes from two people who checked their own logs. No company has published its own figure.",
       "reveal": "One user puts a task at about 150 Wh, or 8 phone charges. That is about 455 typical ChatGPT questions. It is that user’s own estimate, not a measurement.",
-      "answer": "Far more than a chat question, but nobody has published a measurement. The best figures come from two people who looked at the records of their own work with Claude Code, a coding agent, and worked out the energy. Simon Couch, who works in software, puts a typical session at about 41 Wh. Zeke Hausfather, a climate scientist, puts it at about 600 Wh. That is about 2 to 32 phone charges. The gap is wide because they work in different ways and made different assumptions. Hausfather estimates about 150 Wh for each task typed in. That is as much as about 455 typical ChatGPT questions. An agent uses more because it works in many steps, and goes back over all its earlier work at each step. OpenAI’s own figure for an average question, 2.9 Wh, includes its coding tool, Codex. It gives no separate figure for Codex.",
+      "answer": "Far more than a chat question, but no company has published a measurement of its own coding tool. The best figures for one come from two people who looked at the records of their own work with Claude Code, a coding agent, and worked out the energy. Simon Couch, who works in software, puts a typical session at about 41 Wh. Zeke Hausfather, a climate scientist, puts it at about 600 Wh. That is about 2 to 32 phone charges. The gap is wide because they work in different ways and made different assumptions. Hausfather estimates about 150 Wh for each task typed in. That is as much as about 455 typical ChatGPT questions. An agent uses more because it works in many steps, and goes back over all its earlier work at each step. OpenAI’s own figure for an average question, 2.9 Wh, includes its coding tool, Codex. It gives no separate figure for Codex. Researchers have measured agents running open models on set repair tasks. One small model took about 2.7 Wh a task on a laptop. Two others took about 35 and 269 Wh on a whole server that did one task at a time, which is more than a busy, shared server would need.",
       "world": "For a heavy user it adds up. Hausfather’s average day came to about 3 kWh, about 11% of what a US home uses in a day. A full year would be about 1.1 MWh, about a tenth of a US home’s electricity. Hausfather says people who work this way probably use AI far more than most.",
       "you": false,
       "points": {
@@ -17910,7 +18104,10 @@
         "oai_use",
         "oai_mean",
         "epa_phone",
-        "epoch_home"
+        "epoch_home",
+        "ca_blackwell",
+        "ca_blackwell_oss",
+        "ca_laptop"
       ],
       "calcs": [
         "ca_low",
@@ -17919,13 +18116,17 @@
         "ca_q",
         "ca_day_home",
         "phone_wh",
-        "home_day_wh"
+        "home_day_wh",
+        "ca_967",
+        "ca_126",
+        "ca_27"
       ],
       "chips": [
         "users’ own estimates",
         "not measured"
       ],
-      "keys": "coding code coder agent agents agentic claude codex cursor copilot programming programmer developer software engineer vibe token tokens session; claude code; ai agent; ai agents; vibe coding"
+      "keys": "coding code coder agent agents agentic claude codex cursor copilot programming programmer developer software engineer vibe token tokens session; claude code; ai agent; ai agents; vibe coding",
+      "searched": "2026-12-31"
     },
     {
       "slug": "home-values",

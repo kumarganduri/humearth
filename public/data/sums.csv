@@ -134,8 +134,8 @@ ai_share_low,"53 ÷ 200 TWh = 26.5% (US, 2024)",53/200*100,26.5,,https://humeart
 ai_share_high,"76 ÷ 200 TWh = 38% (US, 2024)",76/200*100,38,,https://humearth.org/q/world-share https://humearth.org/q/ai-total
 ai_total_low,"485 TWh × 26.5% ≈ 129 TWh (the US low share, used for the world)",485*26.5/100,128.5,,https://humearth.org/q/ai-total
 ai_total_high,"485 TWh × 38% ≈ 184 TWh (the US high share, used for the world)",485*38/100,184.3,,https://humearth.org/q/ai-total
-ai_world_low,1.5% × 26.5% ≈ 0.4% of the world’s electricity (2024),1.5*26.5/100,0.3975,,https://humearth.org/q/ai-total
-ai_world_high,1.5% × 38% ≈ 0.6% of the world’s electricity (2024),1.5*38/100,0.57,,https://humearth.org/q/ai-total
+ai_world_low,1.5% × 26.5% ≈ 0.4% of the world’s electricity (2024),1.5*26.5/100,0.3975,,
+ai_world_high,1.5% × 38% ≈ 0.6% of the world’s electricity (2024),1.5*38/100,0.57,,
 kettle_wh,"1,000 g × (100 − 15) °C × 4.184 J ÷ 3,600 ≈ 99 Wh to heat a litre of water from 15 °C to boiling",1000*(100-15)*4.184/3600,98.8,"tap water starts at about 15 °C; a litre of water weighs about 1,000 g",https://humearth.org/q/pictures-and-video https://humearth.org/q/homework
 home_day_wh,"28,000 Wh = 28 kWh",28000,28000,,https://humearth.org/q/coding-agents
 home_year_wh,"10,500 kWh = 10.5 MWh",10500*1000,10500000,,
@@ -271,3 +271,10 @@ dw_douglas_share,394.3 ÷ 440.6 million gallons ≈ 89% reclaimed wastewater in 
 bte_apple_mt,"Apple’s total for fiscal 2025, 15,300,000 tonnes of CO₂e before offsets, is 15.3 million tonnes, the same as the year before.",15300000/1e6,15.3,,https://humearth.org/q/big-tech-emissions
 uk_wrc_l,"1,879,000 m³ × 1,000 litres = 1,879 million litres",1879000*1000/1e6,1879,,https://humearth.org/q/delete-emails
 mn_uu_top4,"The four that used the most in 2025/26: 22,033.29 + 19,553.21 + 14,834.76 + 14,059.99 = 70,481 m³, about 68% of 103,850.03 m³ (rounded, 103,850)",(22033.29+19553.21+14834.76+14059.99)/103850.03*100,67.87,,
+ai_third,"155 of 485 TWh ≈ 32%, about a third",155/485*100,31.96,,https://humearth.org/q/ai-total
+ai_pue_add,A PUE of 1.145 means 14.5% on top of what the computers use,(1.145-1)*100,14.5,,https://humearth.org/q/ai-total
+ca_967,967 kilojoules ÷ 3.6 ≈ 269 Wh a task,967/3.6,268.6,,https://humearth.org/q/coding-agents
+ca_126,126 kilojoules ÷ 3.6 = 35 Wh a task,126/3.6,35,,https://humearth.org/q/coding-agents
+ca_27,"2,715.6 milliwatt-hours ≈ 2.7 Wh a task",2715.6/1000,2.716,,https://humearth.org/q/coding-agents
+pv_twh,724 GWh ≈ 0.7 TWh; 7.16 billion ≈ 7 billion,724/1000,0.724,,https://humearth.org/q/pictures-and-video
+pv_7,"7.16 billion videos, rounded: about 7 billion",7.16,7.16,,https://humearth.org/q/pictures-and-video

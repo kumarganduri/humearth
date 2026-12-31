@@ -286,7 +286,7 @@ describe('how much electricity AI uses', () => {
     expect(src.sources.ember_se!.quote).toContain(`${sweden.toFixed(1)} TWh`);
   });
   it('says plainly that it is an estimate', () => {
-    expect(a.plain).toContain('It is an estimate');
+    expect(a.plain).toContain('These are estimates');
     expect(a.dontknow[0]).toContain('no published world figure');
   });
 });

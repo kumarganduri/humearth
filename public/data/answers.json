@@ -1,5 +1,5 @@
 {
-  "contentHash": "f766cb9fa6edf546",
+  "contentHash": "e49892fe14501899",
   "builtAt": "2026-12-31",
   "launch": "2026-10-18",
   "deck": [
@@ -833,7 +833,12 @@
     "bte_amazon_total",
     "bte_meta_45",
     "bte_meta_re",
-    "bte_apple"
+    "bte_apple",
+    "pv_images",
+    "pv_sora",
+    "oai_co2",
+    "hw_anthropic",
+    "ss_frontier"
   ],
   "answers": [
     {
@@ -1137,10 +1142,10 @@
         "right": 1
       },
       "result": "Roughly as much as Sweden",
-      "reveal": "About 129 to 184 TWh in 2025, by Hum’s sums. Sweden’s electricity demand that year was 136.6 TWh.",
-      "world": "In 2024 that was roughly 0.4% to 0.6% of all the electricity the world used, and it is growing fast. AI-focused data centres used 50% more in 2025, and the IEA expects their use to triple by 2030.",
+      "reveal": "About 155 TWh in 2025 at data centres focused on AI, by the IEA’s estimate. Sweden’s electricity demand that year was 136.6 TWh.",
+      "world": "That was about 0.49% of all the electricity the world used in 2025, and it is growing fast. AI-focused data centres used 50% more in 2025 than the year before, and the IEA expects their use to triple by 2030.",
       "you": false,
-      "share": "All the world’s AI used roughly 129 to 184 TWh of electricity in 2025, by Hum’s sums: about as much as Sweden. Nobody publishes an exact count."
+      "share": "Data centres focused on AI used about 155 TWh of electricity in 2025, by the IEA’s estimate: more than Sweden’s demand that year, and about a third of what all data centres used."
     },
     {
       "slug": "can-ai-cut-emissions",
@@ -1291,7 +1296,7 @@
       },
       "result": "About 90 Wh for one short video clip, like boiling a litre of water. A picture takes far less",
       "reveal": "In one lab test, a short clip from an open video model used about 90 Wh (Hugging Face). Boiling a litre of water takes about 99 Wh.",
-      "world": "Nobody publishes how many AI pictures and videos are made, or what they use in total. All the world’s data centres, of which AI is one part, used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030.",
+      "world": "Nobody has a full count. OpenAI says people make more than 3 billion pictures a week with its tools. One preprint estimates about 7 billion AI videos in 2026, and about 0.7 TWh of electricity to make them. All the world’s data centres, of which AI is one part, used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030.",
       "you": true,
       "share": "One short AI video clip used about 90 Wh in a lab test on an open model (Hugging Face), about as much as boiling a litre of water. One AI picture: about 0.63 to 1.22 Wh (MIT Technology Review).",
       "points": {
