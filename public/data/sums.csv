@@ -145,13 +145,13 @@ ten_x,"2.9 Wh ÷ 0.3 Wh ≈ 9.7, which became “10 times”",2.9/0.3,9.67,,http
 bte_ms_mt,"Microsoft’s fiscal 2025 total, 20,290,000 tonnes of CO₂e, is 20.29 million tonnes.",20290000/1e6,20.29,,https://humearth.org/q/big-tech-emissions
 bills_73,"The monitor’s $7,271,197,971 is about $7.3 billion.",7271197971/1e9,7.3,,https://humearth.org/q/bills
 bills_9,$9.95 of the $111.61 per MWh wholesale cost is about 9%.,9.95/111.61*100,8.915,,https://humearth.org/q/bills
-dw_total_l,"9,866 million US gallons × 3.785 litres a gallon ≈ 37 billion litres",9866*1e6*3785/1000/1e9,37.34,,https://humearth.org/q/drinking-water
-dw_potable_l,"7,699 million US gallons × 3.785 litres a gallon ≈ 29 billion litres",7699*1e6*3785/1000/1e9,29.14,,https://humearth.org/q/drinking-water
-dw_nonpotable_l,"1,289 million US gallons × 3.785 litres a gallon ≈ 4.9 billion litres",1289*1e6*3785/1000/1e9,4.879,,https://humearth.org/q/drinking-water
-dw_reclaimed_l,877 million US gallons × 3.785 litres a gallon ≈ 3.3 billion litres,877*1e6*3785/1000/1e9,3.319,,https://humearth.org/q/drinking-water
-dw_potable_share,"7,699 ÷ 9,866 million gallons ≈ 78% potable",7699/9866*100,78.04,,https://humearth.org/q/drinking-water https://humearth.org/q/netherlands-water
-dw_reclaimed_share,"877 ÷ 9,866 million gallons ≈ 9% reclaimed wastewater",877/9866*100,8.889,,https://humearth.org/q/drinking-water
-dw_nonpotable_share,"1,289 ÷ 9,866 million gallons ≈ 13% other non-potable water",1289/9866*100,13.07,,https://humearth.org/q/drinking-water
+dw_total_l,"13,562 million US gallons × 3.785 litres a gallon ≈ 51 billion litres",13562*1e6*3785/1000/1e9,51.33,,https://humearth.org/q/drinking-water
+dw_potable_l,"10,949 million US gallons × 3.785 ≈ 41 billion litres",10949*1e6*3785/1000/1e9,41.44,,https://humearth.org/q/drinking-water
+dw_nonpotable_l,"1,695 million US gallons × 3.785 ≈ 6.4 billion litres",1695*1e6*3785/1000/1e9,6.416,,https://humearth.org/q/drinking-water
+dw_reclaimed_l,918 million US gallons × 3.785 ≈ 3.5 billion litres,918*1e6*3785/1000/1e9,3.475,,https://humearth.org/q/drinking-water
+dw_potable_share,"10,949 ÷ 13,562 million gallons ≈ 81% potable",10949/13562*100,80.73,,https://humearth.org/q/drinking-water https://humearth.org/q/netherlands-water
+dw_reclaimed_share,"918 ÷ 13,562 million gallons ≈ 7% reclaimed wastewater",918/13562*100,6.77,,https://humearth.org/q/drinking-water
+dw_nonpotable_share,"1,695 ÷ 13,562 million gallons ≈ 12% other water that isn’t drinking-quality",1695/13562*100,12.5,,https://humearth.org/q/drinking-water
 eff_double,"970 TWh in 2035 ÷ 485 TWh in 2025 = 2, about double",970/485,2,,https://humearth.org/q/efficiency-rebound
 pics_img_std_wh,"2,282 J ÷ 3,600 ≈ 0.63 Wh",2282/3600,0.634,,https://humearth.org/q/pictures-and-video https://humearth.org/q/homework
 pics_img_hq_wh,"4,402 J ÷ 3,600 ≈ 1.22 Wh",4402/3600,1.223,,https://humearth.org/q/pictures-and-video https://humearth.org/q/homework
@@ -267,3 +267,7 @@ phx_farm_ratio,"580,000 acre-feet ÷ (385 million gallons × 2,777 acre-feet ÷ 
 phx_farm_future,"580,000 acre-feet ÷ (11,000 + 44,500 acre-feet) ≈ 10",580000/(11000+44500),10.45,,https://humearth.org/q/phoenix-water
 qro_aq_qro,"65.556761 million m³ a year, rounded: about 65.6 million m³",65.556761,65.6,,https://humearth.org/q/queretaro
 qro_aq_sjr,"56.892701 million m³ a year, rounded: about 56.9 million m³",56.892701,56.9,,https://humearth.org/q/queretaro
+dw_douglas_share,394.3 ÷ 440.6 million gallons ≈ 89% reclaimed wastewater in Douglas County,394.3/440.6*100,89.49,,https://humearth.org/q/drinking-water
+bte_apple_mt,"Apple’s total for fiscal 2025, 15,300,000 tonnes of CO₂e before offsets, is 15.3 million tonnes, the same as the year before.",15300000/1e6,15.3,,https://humearth.org/q/big-tech-emissions
+uk_wrc_l,"1,879,000 m³ × 1,000 litres = 1,879 million litres",1879000*1000/1e6,1879,,https://humearth.org/q/delete-emails
+mn_uu_top4,"The four that used the most in 2025/26: 22,033.29 + 19,553.21 + 14,834.76 + 14,059.99 = 70,481 m³, about 68% of 103,850.03 m³ (rounded, 103,850)",(22033.29+19553.21+14834.76+14059.99)/103850.03*100,67.87,,

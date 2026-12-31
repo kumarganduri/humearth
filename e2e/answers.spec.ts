@@ -21,14 +21,15 @@ for (const [w, h] of [[390, 664], [375, 667], [1280, 720]] as const) {
   });
 }
 
-test('front door: four things to do, and each link opens its page', async ({ page }) => {
+test('front door: four reasons to come, at most four links each, and every one opens a page that exists', async ({ page, request }) => {
   await page.goto('/');
-  await expect(page.locator('[aria-labelledby="do-h"] .fd-do a')).toHaveCount(4);
-  for (const [path, title] of [['/your-ai-year#y-c-h', 'Your year of AI'], ['/lighter', 'Use AI with less energy'], ['/letter', 'Write to the people who decide'], ['/anywhere', 'Hum on any page']] as const) {
-    await page.goto('/');
-    await page.locator(`.fd-do a[href="${path}"]`).click();
-    await expect(page.locator('h1')).toHaveText(title);
-  }
+  await expect(page.locator('.door')).toHaveCount(4);
+  const doors = await page.locator('.door').evaluateAll((ds) => ds.map((d) => [...d.querySelectorAll('a')].map((a) => a.getAttribute('href')!)));
+  for (const links of doors) { expect(links.length).toBeGreaterThan(0); expect(links.length).toBeLessThanOrEqual(4); }
+  const all = doors.flat(); expect(new Set(all).size).toBe(all.length);
+  for (const path of all) expect((await request.get(path)).status(), path).toBe(200);
+  await page.locator('.door a[href="/letter"]').click();
+  await expect(page.locator('h1')).toHaveText('Write to the people who decide');
 });
 
 test('front door: five sizes, from one question to all the world’s data centres', async ({ page }) => {

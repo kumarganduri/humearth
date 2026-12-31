@@ -65,7 +65,7 @@ export const WORDS: Record<string, Words> = {
     open: 'I looked this up, and you’re right that they’re rising.',
     ask: 'Did it say how much of that is AI?',
     short: ['By their own reports', 'Neither says how much'],
-    numbers: ['Google’s emissions counted', 'Microsoft’s total emissions', 'Neither company says'],
+    numbers: ['Google’s emissions counted', 'Amazon’s rose', 'Google and Microsoft don’t say'],
   },
   bills: {
     open: 'I looked this up. It’s true in some places.',
@@ -88,9 +88,9 @@ export const WORDS: Record<string, Words> = {
   'drinking-water': {
     open: 'I looked this up, and you’re mostly right, at Google at least.',
     ask: 'Do you know which companies that’s about?',
-    short: ['About 78% of the water', 'Some sites run'],
-    numbers: ['In 2024, Google’s data centres', 'About 29 billion litres', 'Another 9%', 'It differs from place', 'Amazon, Microsoft and Meta'],
-    asking: ['About 78% of the water', 'Amazon, Microsoft and Meta'],
+    short: ['About 81% of the water', 'Some sites run'],
+    numbers: ['In 2025, Google’s data centres', 'About 41 billion litres', 'Another 7%', 'It differs from place', 'Microsoft gives a figure'],
+    asking: ['About 81% of the water', 'Microsoft gives a figure'],
   },
   'efficiency-rebound': {
     open: 'I looked this up. Better chips do help, but not enough on their own.',

@@ -400,33 +400,28 @@ const FITS: Record<string, (x: string) => string> = {
   all: (x) => `About ${x} US homes for a year.`,
 };
 
+/** "What brings you here?": the front door's last band. Until 31 December 2026 there were four bands here, 26 links sorted
+ *  by what Hum had built; now it is sorted by why somebody came. A new page goes under one of these or stays in
+ *  "Everything on Hum": a door holds four links at most (tested). */
+export const DOORS: [why: string, links: [href: string, label: string][]][] = [
+  ['I heard something about AI', [['/claims', 'Claims, checked'], ['/read', 'Read a news story with Hum'], ['/where', 'Check an AI’s sources'], ['/anywhere', 'Hum on any news site']]],
+  ['I use AI', [['/your-ai-year', 'Your year of AI'], ['/lighter', 'Use AI with less energy'], ['/for-ai', 'Let your assistant look things up here']]],
+  ['A data centre is planned near me', [['/near-a-data-centre', 'What neighbours ask'], ['/planned', 'Its size in everyday terms'], ['/place', 'Find your place'], ['/letter', 'Write to the people who decide']]],
+  ['I need to teach or quote this', [['/press', 'For journalists'], ['/for-teachers', 'Hum in the classroom'], ['/promises', 'Promises, with dates'], ['/missing', 'The missing numbers']]],
+];
+const doorsBand = (src: AnswersSource) => `<section class="fd-band" aria-labelledby="doors-h">
+  <h2 id="doors-h">What brings you here?</h2>
+  <div class="doors">${DOORS.map(([why, links], i) => `<nav class="door" aria-labelledby="door-${i}"><h3 id="door-${i}">${esc(why)}</h3><ul>${links.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul></nav>`).join('')}</div>
+  <p class="more-links"><a href="/topics">All ${src.answers.length} answers, by topic</a><a href="/today">Today’s question</a><a href="/topics" id="lucky">A random answer</a><a href="/about#everything">Everything on Hum</a></p>
+  <p class="status">Each source shows the date its quote was checked on its page.</p>
+</section>`;
+
 /** The front door's body (inlined into index.html). Everything is prebuilt and reads with scripts off; the
  *  script turns the globe, runs the counter, stamps the claims and filters the lookup.
  *
  *    the planet (globe, headline, what Hum does, the lookup, live counter)  ->  claims people repeat (tap to
  *    stamp)  ->  one question out to the planet (size ladder, area-true)  ->  three things to remember  ->  topics */
-/** The front door's way into /missing: three figures nobody has yet, and the last one that came out. */
-function missingBand(src: AnswersSource): string {
-  const open = missingWith(src, 'open'), out = missingWith(src, 'released').sort((a, b) => b.date!.localeCompare(a.date!))[0];
-  if (!open.length) return '';
-  return `<section class="fd-band" aria-labelledby="miss-h">
-  <h2 id="miss-h">Numbers nobody has published</h2>
-  <p class="muted">An office somewhere often has them. In many places, the law says you may ask.</p>
-  <ul class="fd-do">${open.slice(0, 3).map((m) => `<li><a href="${missingUrl(m.id)}"><span class="big">${esc(m.what)}</span><span class="line">${esc(m.where)}. Who to ask: ${esc(m.holder)}</span></a></li>`).join('')}</ul>
-  ${out ? `<p>One that came out because somebody asked: <a href="${missingUrl(out.id)}">${esc(out.what)}</a> <b class="num">${esc(out.figure!)}</b></p>` : ''}
-  <p class="more-links"><a href="${MISSING_PATH}">All the missing numbers</a></p>
-</section>`;
-}
 
-/** The three ways Hum keeps itself, and everybody else, checkable. */
-const watchBand = (src: AnswersSource): string => `<section class="fd-band" aria-labelledby="watch-h">
-  <h2 id="watch-h">Don’t take anyone’s word for it</h2>
-  <ul class="fd-do">
-  <li><a href="/night"><span class="big">What is still on at four in the morning?</span><span class="line">Hum weighed 65 parts of the US grid on their quietest nights. Hear Virginia rise.</span></a></li>
-  ${src.promises?.length ? `<li><a href="${PROMISES_PATH}"><span class="big">Who said what, by when?</span><span class="line">Companies and governments name a date. Hum writes it down, then what happened.</span></a></li>` : ''}
-  <li><a href="/witness"><span class="big">Did the source change its words?</span><span class="line">Hum looks every week, in a record nobody can quietly change. Try to cheat it.</span></a></li>
-  <li><a href="${AI_PATH}"><span class="big">Does your AI know its own numbers?</span><span class="line">Plug Hum into Claude, ChatGPT or another assistant, and it can look them up.</span></a></li></ul>
-</section>`;
 
 export function homeBody(src: AnswersSource): string {
   const bySlug = new Map(src.answers.map((a) => [a.slug, a]));
@@ -438,7 +433,6 @@ export function homeBody(src: AnswersSource): string {
   const claims = FRONT_CLAIMS.map((s) => bySlug.get(s)!);
   const stamped = src.answers.filter((a) => a.stamp);
   const n = (s: string) => stamped.filter((a) => a.stamp === s).length;
-  const counts = CATEGORIES.map((c) => [c, src.answers.filter((a) => a.cat === c).length] as const).filter(([, k]) => k > 0);
   const one = bySlug.get('one-question')!, world = bySlug.get('world-share')!;
 
   const zoomSteps = steps.map((r, i) => {
@@ -504,22 +498,7 @@ export function homeBody(src: AnswersSource): string {
   <div class="share-row js-only"><button type="button" class="btn solid" id="copy-take">Copy these three</button><span class="muted" id="copied" aria-live="polite"></span></div>
 </section>
 
-${missingBand(src)}
-${watchBand(src)}
-
-<section class="fd-band" aria-labelledby="do-h">
-  <h2 id="do-h">What you can do</h2>
-  <ul class="fd-do">
-    <li><a href="/your-ai-year#y-c-h"><span class="big">Change your own year</span><span class="line">Set how you use AI, switch on a change, and see what it saves.</span></a></li>
-    <li><a href="/lighter"><span class="big">Use AI with less energy</span><span class="line">Habits that help, with settings to paste into ChatGPT or a coding agent.</span></a></li>
-    <li><a href="/letter"><span class="big">Write to the people who decide</span><span class="line">A polite, sourced letter to your council, your electricity company or an AI company.</span></a></li>
-    <li><a href="/anywhere"><span class="big">Check any news story</span><span class="line">One click on a news site opens the story here, with Hum’s notes beside it.</span></a></li>
-  </ul>
-</section>
-
-<section class="fd-band" aria-labelledby="topics-h"><h2 id="topics-h">Browse by topic</h2><div class="shelves">${counts.map(([c, k]) => `<a href="/topics/${topicSlug(c)}"><span>${esc(c)}</span><span class="num muted">${k}</span></a>`).join('')}</div>
-<p class="more-links"><a href="/today">Today’s question</a><a href="/earth">The Earth</a><a href="/place">Your place</a><a href="/convert">Convert a number</a><a href="/your-ai-year">Your year of AI</a><a href="/topics" id="lucky">A random answer</a></p>
-<p class="status">${src.answers.length} reviewed answers. Each source shows the date its quote was checked on its page.</p></section>`;
+${doorsBand(src)}`;
 }
 
 /** Today's page, prebuilt for the day it's built (CI rebuilds just after midnight UTC), so the card is there before

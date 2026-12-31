@@ -1,6 +1,6 @@
 {
-  "contentHash": "6ab3f5cbc1aa6111",
-  "builtAt": "2026-12-27",
+  "contentHash": "1102be8ed4a447fc",
+  "builtAt": "2026-12-31",
   "launch": "2026-10-18",
   "deck": [
     "one-question",
@@ -823,7 +823,17 @@
     "gab_gp_180",
     "qro_msft_wells",
     "qro_msft_cooling",
-    "qro_mexdc_water"
+    "qro_mexdc_water",
+    "dw_ms_note",
+    "dw_ms_quincy",
+    "dw_ms_antonio",
+    "dw_ms_singapore",
+    "dw_amazon_total",
+    "bte_amazon_16",
+    "bte_amazon_total",
+    "bte_meta_45",
+    "bte_meta_re",
+    "bte_apple"
   ],
   "answers": [
     {
@@ -1084,7 +1094,7 @@
       },
       "result": "Mostly fossil fuels: coal about 30%, gas 26%",
       "reveal": "Coal is the largest single source at about 30%, then renewables at 27%, gas at 26% and nuclear at 15%.",
-      "world": "Looking ahead, the IEA expects renewables to meet about half of the growth in data-centre demand.",
+      "world": "In its 2025 report, the IEA expected renewables to meet about half of the growth in data-centre demand.",
       "you": false,
       "share": "The world’s data centres run mostly on fossil fuels: about 30% coal and 26% gas, with 27% renewables and 15% nuclear (IEA, Energy and AI 2025)."
     },
@@ -1178,31 +1188,31 @@
       "heard": "“Data centres use drinking water.”",
       "heardFrom": "news coverage and planning debates",
       "stamp": "PARTLY",
-      "result": "Mostly, at Google: about 78% of its data-centre water was drinking-quality",
-      "reveal": "Google’s data centres took in about 37 billion litres of water in 2024, and about 29 billion of it was potable, by Google’s own report.",
+      "result": "Mostly, at Google: about 81% of its data-centre water was drinking-quality",
+      "reveal": "Google’s data centres took in about 51 billion litres of water in 2025, and about 41 billion of it was potable, by Google’s own report.",
       "world": "Across the US, data centres consumed about 17 billion US gallons (about 64 billion litres) of water on site in a recent year (a Berkeley Lab estimate). Nobody publishes how much of that was drinking water.",
       "you": false,
-      "share": "Google’s data centres drew about 29 billion litres of potable, drinking-quality water in 2024, about 78% of their total, by Google’s own report. Some sites run on reclaimed wastewater.",
+      "share": "Google’s data centres drew about 41 billion litres of potable, drinking-quality water in 2025, about 81% of their total, by Google’s own report. Some sites run on reclaimed wastewater.",
       "points": {
-        "title": "Where Google’s data centres got their water, 2024",
+        "title": "Where Google’s data centres got their water, 2025",
         "unit": "billion litres withdrawn",
         "items": [
           {
-            "value": 29.14,
+            "value": 41.44,
             "label": "Potable (drinking-quality)",
-            "how": "Google’s table, converted from 7,699 million gallons",
+            "how": "Google’s table, converted from 10,949 million gallons",
             "source": "dw_google_total"
           },
           {
-            "value": 4.879,
+            "value": 6.416,
             "label": "Other non-potable water",
-            "how": "Google’s table, converted from 1,289 million gallons",
+            "how": "Google’s table, converted from 1,695 million gallons",
             "source": "dw_google_total"
           },
           {
-            "value": 3.319,
+            "value": 3.475,
             "label": "Reclaimed wastewater",
-            "how": "Google’s table, converted from 877 million gallons",
+            "how": "Google’s table, converted from 918 million gallons",
             "source": "dw_google_total"
           }
         ]
@@ -3517,7 +3527,7 @@
       },
       "result": "About a thousandth of the country’s drinking water",
       "reveal": "About 1 million cubic metres a year, or 0.09%, by the government’s figure. Microsoft’s two sites near Middenmeer reported 37,143 m³ for 2025, about what 870 people use at home in a year.",
-      "world": "It differs a lot from place to place. Across all of Google’s data centres in the world, 78% of the water taken in 2024 was drinking-quality, by the company’s own figures. At Eemshaven it was none.",
+      "world": "It differs a lot from place to place. Across all of Google’s data centres in the world, 81% of the water taken in 2025 was drinking-quality, by the company’s own figures. At Eemshaven it was none.",
       "you": false,
       "share": "Cooling data centres takes about a thousandth of the Netherlands’ drinking water. Microsoft’s two sites near Middenmeer reported about 37 million litres for 2025, about what 870 people use at home in a year.",
       "points": {

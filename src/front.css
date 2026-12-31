@@ -118,14 +118,14 @@
 .s-nobody { color: var(--color-ai); }
 
 /* 4. the takeaway */
-/* What you can do: three rows, each a whole link. */
-.fd-do { list-style: none; margin: 8px 0 0; padding: 0; }
-.fd-do li { border-top: 1px solid var(--color-rule); }
-.fd-do li:last-child { border-bottom: 1px solid var(--color-rule); }
-.fd-do a { display: grid; gap: 4px; padding: 16px 0; text-decoration: none; }
-.fd-do .big { font: 400 clamp(1.35rem, 3.8vw, 1.65rem)/1.2 var(--display); color: var(--color-data-centres); }
-.fd-do a:hover .big { text-decoration: underline; text-underline-offset: 4px; }
-.fd-do .line { color: var(--color-text-muted); font-size: .95rem; }
+/* "What brings you here?": four doors, each a short list of links. */
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: 32px 40px; margin-top: 8px; }
+.door h3 { margin: 0 0 8px; font: 400 clamp(1.35rem, 3.8vw, 1.65rem)/1.2 var(--display); }
+.door ul { list-style: none; margin: 0; padding: 0; }
+.door li { border-top: 1px solid var(--color-rule); }
+.door li:last-child { border-bottom: 1px solid var(--color-rule); }
+.door a { display: flex; align-items: center; min-height: 48px; color: var(--color-data-centres); text-decoration: none; }
+.door a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .take { margin-top: 16px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); padding: 4px 22px; }
 .take > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--color-rule); }
 .take > div:first-child { border-top: 0; }
@@ -147,8 +147,6 @@
 .picks a:hover .q { text-decoration: underline; }
 .picks .r { grid-column: 1 / -1; font-size: .875rem; color: var(--color-text-muted); }
 .picks .st { font: 600 .75rem/1.6 var(--num); letter-spacing: .05em; }
-.front-door .shelves { margin-top: 8px; }
-.front-door .shelves a { color: var(--color-text); }
 .front-door .status { margin-top: 24px !important; }
 
 /* "Send this question" under a search that found nothing: the exact text, then one button. */

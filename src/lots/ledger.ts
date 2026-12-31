@@ -30,8 +30,9 @@ export const stands = (a: Facts) => JSON.stringify([a.slug, a.stamp ?? null, num
 export async function update(ledger: Lot[], src: Answers, today: string): Promise<Lot[]> {
   const out = ledger.map((l) => ({ ...l })), codes = new Set(out.map((l) => l.code)), now = new Map(src.answers.map((a) => [a.slug, a]));
   const close = (l: Lot, end: End) => {
-    // A correction for this answer, made while the lot was open: Hum was wrong. Otherwise the world moved, or the source did.
-    const c = (src.corrections ?? []).filter((x) => x.slug === l.slug && x.date > l.from && x.date <= today).sort((a, b) => b.date.localeCompare(a.date)), wrong = end === 'changed' && c.length > 0;
+    // A correction for this answer, made while the lot was open: Hum was wrong. (Not when the correction says the number
+    // itself was right and the mistake was elsewhere on the page: a false recall is a false statement too.) Otherwise the world moved, or the source did.
+    const c = (src.corrections ?? []).filter((x) => x.slug === l.slug && !x.numberStood && x.date > l.from && x.date <= today).sort((a, b) => b.date.localeCompare(a.date)), wrong = end === 'changed' && c.length > 0;
     Object.assign(l, { to: today, end: wrong ? 'wrong' : end, ...(wrong ? { note: c.filter((x) => x.date === c[0]!.date).map((x) => x.text).join('\n') } : {}) });
   };
   for (const l of out) if (!l.to) { const a = now.get(l.slug); if (!a) close(l, 'gone'); else if (stands(a) !== stands(l)) close(l, 'changed'); }

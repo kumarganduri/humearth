@@ -1,5 +1,5 @@
 // npm run check:quotes [-- --issue] [-- --write]
-// The freshness watch: downloads every page Hum quotes (HTML or PDF), checks each quote is still there, and
+// The freshness watch: downloads every page Hum quotes (HTML, PDF or .xlsx), checks each quote is still there, and
 // reports. With --issue (the weekly GitHub Action) it updates one "Freshness watch" issue and the run summary;
 // with --write it saves every result to data/freshness.json, which the site's /sources page is built from.
 // It never fails the build over a source: a changed page is news for a person, not a broken site.
@@ -8,6 +8,7 @@ import type { AnswersSource } from '../src/answers/types';
 import { fingerprint, witness, type Look } from '../src/witness/log';
 import { nearest } from './lib/nearest';
 import { dueMarkdown, dueSoon, NEWS_DAYS, newsMarkdown, overdue } from './lib/news';
+import { sheetText } from './lib/sheet';
 import { loadWitness, saveWitness, stamp } from './lib/witness-files';
 import { appendFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { archiveAgeDays, ARCHIVE_MAX_DAYS, ARCHIVE_REFUSED, freshnessFile, collectQuotes, decide, HAND_DAYS, dropRunningHeaders, htmlText, isSavedCopy, issueBody, lacksArticle, looksBlocked, matchQuote, readState, summaryMarkdown, type Result, type State } from './lib/freshness';
@@ -41,6 +42,7 @@ async function fetchText(url: string): Promise<{ text: string } | { down: string
     const bytes = new Uint8Array(await res.arrayBuffer());
     const isPdf = /pdf/i.test(res.headers.get('content-type') ?? '') || new TextDecoder().decode(bytes.slice(0, 5)) === '%PDF-';
     if (isPdf && res.ok) return { text: await pdfText(bytes) };
+    if (res.ok && bytes[0] === 0x50 && bytes[1] === 0x4b && /\.xlsx(?:$|[?#])/i.test(url)) return { text: sheetText(bytes) };
     const body = new TextDecoder().decode(bytes);
     if (looksBlocked(res.status, body)) return { down: `HTTP ${res.status}${res.status < 400 ? ', bot check' : ''}` };
     return { text: htmlText(body) };

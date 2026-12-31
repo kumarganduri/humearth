@@ -303,6 +303,9 @@ export interface Correction {
   text: string;
   /** The answer it was in ... */
   slug?: string;
+  /** The answer’s short result was right when it was given, and the mistake was elsewhere on its page: its number code
+   *  is closed as changed, not recalled. */
+  numberStood?: true;
   /** ... or another page of the site ("/about"), with the name to show for it. */
   page?: string;
   pageName?: string;

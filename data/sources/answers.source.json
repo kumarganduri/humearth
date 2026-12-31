@@ -3,6 +3,18 @@
   "launch": "2026-10-18",
   "corrections": [
     {
+      "date": "2026-12-31",
+      "slug": "drinking-water",
+      "numberStood": true,
+      "text": "The answer said Microsoft doesn’t publish how much of its data-centre water is drinking water. It does, for each place where it owns a data centre, in a table from July 2026. The answer now gives those figures, and uses Google’s and Amazon’s reports for 2025."
+    },
+    {
+      "date": "2026-12-31",
+      "page": "/missing",
+      "pageName": "The missing numbers",
+      "text": "Two cards on water in England left out figures that had been published. For the North West, the page gave the water company’s total of 146,074 m³ and said use had hardly moved in six years. The company had since sent a lower total for the same year, 103,850 m³. For England, the page didn’t mention the Environment Agency’s own count of August 2026. Both cards now show them."
+    },
+    {
       "date": "2026-12-27",
       "slug": "spain",
       "text": "The answer also said that new rules for data centres were only a draft, for sites above 1 MW. They became law on 20 November 2026, and the main ones start at 10 MW. The answer now says so."
@@ -310,7 +322,8 @@
       "slug": "big-tech-emissions",
       "cites": [
         "pr_meta_2030",
-        "pr_meta_re"
+        "pr_meta_re",
+        "bte_meta_re"
       ]
     },
     {
@@ -1317,14 +1330,17 @@
       {
         "id": "england-water",
         "where": "England",
-        "what": "How much metered water do data centres use in each part of England?",
+        "what": "How much water do data centres use in each region of England, month by month?",
         "holder": "Environment Agency",
         "status": "open",
-        "known": "One study estimates about 1,879,000 m³ a year for all of England. The Environment Agency has used meter readings from around 200 data centres, but Hum found no figure for each area.",
+        "known": "In August 2026 the Environment Agency counted about 1,125 million litres in 2024–25, at around 200 data centres. It calls that too low, and puts the total between 1,760 and 3,530 million. The South East used 937 million litres of what it counted. Every other region is only a line on a chart, and so is every month.",
         "slug": "delete-emails",
         "cites": [
-          "ml_uk_wrc",
-          "ml_ea_metered",
+          "ea_dc_total",
+          "ea_dc_range",
+          "ea_dc_wrse",
+          "ea_dc_chart",
+          "ea_dc_month",
           "ml_ea_page"
         ],
         "ask": {
@@ -1334,8 +1350,8 @@
           "page": "https://www.gov.uk/guidance/environment-agency-make-a-request-for-information-under-foi-or-eir",
           "site": "https://www.whatdotheyknow.com/",
           "refusal": "They may say the readings are commercially confidential, or belong to somebody else. You can ask them to look again (an “internal review”), and then complain to the Information Commissioner.",
-          "subject": "Request for environmental information: metered water use by data centres in England",
-          "letter": "Dear Environment Agency,\n\nI would like to ask for the following under the Environmental Information Regulations 2004.\n\n1. The total metered volume of mains water used by data centres in England in 2024–25, and the number of sites that total covers.\n2. The same total for each other financial year you hold, from 2020–21 onwards.\n3. The 2024–25 total split by water company area.\n4. The 2024–25 total split by month.\n\nI am asking for totals, not for figures about any named site or company. If a total covers so few sites that you cannot release it, please join it with a neighbouring area and say so.\n\nI am asking only for information you already hold, not for new analysis. If you hold part of it, or in a different form, that would still help. A spreadsheet would be ideal. If another body holds it, please tell me which.\n\nThank you for your time.\n\n[Your name]"
+          "subject": "Request for environmental information: the figures behind two charts on data centres’ water use",
+          "letter": "Dear Environment Agency,\n\nYour “Water resources data and modelling technical report” (version 1.1, August 2026) has two charts of the water used by data centres in England. I would like to ask for the numbers behind them, under the Environmental Information Regulations 2004.\n\n1. The yearly totals behind the chart of data centres’ water use by region, for each region and each year shown.\n2. The monthly totals behind the chart of data centres’ water use by month, for England and, if you hold them, for each region.\n3. The number of data centres counted in each region.\n\nI am asking for totals, not for figures about any named site or company. If a total covers so few sites that you cannot release it, please join it with a neighbouring region and say so.\n\nI am asking only for information you already hold, not for new analysis. If you hold part of it, or in a different form, that would still help. A spreadsheet would be ideal. If another body holds it, please tell me which.\n\nThank you for your time.\n\n[Your name]"
         }
       },
       {
@@ -1603,14 +1619,18 @@
         "what": "How much water goes to data centres around Manchester and Liverpool?",
         "holder": "United Utilities, the water company",
         "status": "released",
-        "date": "2026-09-07",
-        "figure": "146,074 m³ in 2025/26",
-        "happened": "That is about 146 million litres for 35 premises. In 2019/20 it was about 153,199 m³, so it has hardly moved in six years. One early enquiry, for four planned data centres, asked for up to 3,685 m³ a day.",
-        "known": "Some meters also serve other premises, and some readings are estimates. The company doesn’t know who owns the sites. The enquiry is not an application, and none has followed.",
+        "date": "2026-10-12",
+        "figure": "103,850 or 146,074 m³ in 2025/26",
+        "happened": "The company has given two totals for the same year. In September 2026 it said 146,074 m³. In October it sent a list of 35 data centres that adds up to 103,850 m³. It didn’t say why they differ. By the list, four sites used about 68% of the water. One early enquiry, for four planned data centres, asked for a total of 3,685 m³ a day.",
+        "known": "The list gives each site’s area, not its name, and the company says it doesn’t know who owns them. Some readings are estimates, and in an earlier answer some meters also served other premises. The enquiry is not an application, and none has followed.",
         "slug": "drinking-water",
         "cites": [
           "mn_uu_years",
-          "mn_uu_35",
+          "mn_uu_list",
+          "mn_uu_25",
+          "mn_uu_31",
+          "mn_uu_5",
+          "mn_uu_7",
           "mn_uu_enquiry",
           "mn_uu_none",
           "mn_uu_landlord",
@@ -1619,7 +1639,8 @@
         ],
         "calcs": [
           "mn_uu_l",
-          "mn_uu_day"
+          "mn_uu_day",
+          "mn_uu_top4"
         ]
       },
       {
@@ -3176,14 +3197,6 @@
       "kind": "estimate",
       "checked": "page"
     },
-    "mn_uu_35": {
-      "publisher": "United Utilities (water company for North West England), answers to information requests, 2026",
-      "quote": "A total of 35 premises have been identified and are included in the figures within Appendix 1.",
-      "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/eir-731-pdf_redacted.pdf",
-      "retrieved": "2026-12-27",
-      "kind": "report",
-      "checked": "page"
-    },
     "mn_uk_gw": {
       "publisher": "UK government, written answers in Parliament, September and November 2026",
       "quote": "72.8 GW of capacity allocated to data centres in the GB connection queue",
@@ -3710,14 +3723,6 @@
       "url": "https://www.gov.uk/guidance/environment-agency-make-a-request-for-information-under-foi-or-eir",
       "retrieved": "2026-12-27",
       "kind": "rule",
-      "checked": "page"
-    },
-    "ml_ea_metered": {
-      "publisher": "The Ecologist, 1 July 2026",
-      "quote": "Using metered water usage data from around 200 data centres from 2024-5, the Environment Agency identified a clear summer peak in water demand from data centres",
-      "url": "https://theecologist.org/2026/jul/01/data-centres-cooling-drives-heatwave-demand",
-      "retrieved": "2026-12-27",
-      "kind": "report",
       "checked": "page"
     },
     "ml_de_who": {
@@ -8121,34 +8126,34 @@
       "checked": "page"
     },
     "dw_google_total": {
-      "publisher": "Google 2025 Environmental Report (data-centre water table, data for 2024; limited assurance by Ernst & Young)",
-      "quote": "Data centers total Million gallons 9,866 2,079 7,787 51 Potable water 7,699 Non-potable water 1,289 Reclaimed wastewater 877",
-      "url": "https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf",
-      "retrieved": "2026-10-25",
+      "publisher": "Google 2026 Environmental Report (data-centre water table, data for 2025)",
+      "quote": "Data centers total Potable water Non-potable water Reclaimed wastewater Million gallons 13,562 10,949 1,695 918",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2026-12-31",
       "kind": "company_claim",
       "checked": "page"
     },
     "dw_google_note": {
-      "publisher": "Google 2025 Environmental Report (data-centre water table, data for 2024; limited assurance by Ernst & Young)",
+      "publisher": "Google 2026 Environmental Report (data-centre water table, data for 2025)",
       "quote": "Unless otherwise specified, water withdrawals are potable water.",
-      "url": "https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf",
-      "retrieved": "2026-10-25",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2026-12-31",
       "kind": "company_claim",
       "checked": "page"
     },
     "dw_google_douglas": {
-      "publisher": "Google 2025 Environmental Report (data-centre water table, data for 2024; limited assurance by Ernst & Young)",
-      "quote": "Douglas County, GA Million gallons 444.1 77.2 366.9 2.4 Potable water 7.4 Reclaimed wastewater 436.7",
-      "url": "https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf",
-      "retrieved": "2026-10-25",
+      "publisher": "Google 2026 Environmental Report (data-centre water table, data for 2025)",
+      "quote": "Douglas County, GA Potable water Reclaimed wastewater Million gallons 440.6 46.3 394.3",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2026-12-31",
       "kind": "company_claim",
       "checked": "page"
     },
     "dw_amazon": {
-      "publisher": "Amazon (About Amazon, data-centre water)",
-      "quote": "We already operate 26 facilities using 100% reclaimed water",
-      "url": "https://www.aboutamazon.com/news/sustainability/amazon-data-center-water-usage",
-      "retrieved": "2026-10-25",
+      "publisher": "Amazon, 2025 Sustainability Report (published 2026)",
+      "quote": "In 2025, 26 Amazon data centers used reclaimed water for cooling, preserving 849 million liters of potable water for communities and ecosystems.",
+      "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+      "retrieved": "2026-12-31",
       "kind": "company_claim",
       "checked": "page"
     },
@@ -11919,6 +11924,166 @@
       "retrieved": "2026-12-13",
       "kind": "rule",
       "checked": "page"
+    },
+    "dw_ms_note": {
+      "publisher": "Microsoft, 2026 Environmental Data Fact Sheet (table of its own data centres by place, fiscal year 2025)",
+      "quote": "The percentage of total water withdrawal that comes from recycled/reused and/or non-potable sources used to reduce demand for potable water. A “blank” indicates a location that currently does not have this as a water source.",
+      "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "dw_ms_quincy": {
+      "publisher": "Microsoft, 2026 Environmental Data Fact Sheet (table of its own data centres by place, fiscal year 2025)",
+      "quote": "Quincy (WA) United States of America 1,381,569 1,292 74 517 833",
+      "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "dw_ms_antonio": {
+      "publisher": "Microsoft, 2026 Environmental Data Fact Sheet (table of its own data centres by place, fiscal year 2025)",
+      "quote": "San Antonio (TX) United States of America 1,440,710 420 79 168 922",
+      "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "dw_ms_singapore": {
+      "publisher": "Microsoft, 2026 Environmental Data Fact Sheet (table of its own data centres by place, fiscal year 2025)",
+      "quote": "Singapore Singapore 338,845 423 99 169",
+      "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "dw_amazon_total": {
+      "publisher": "Amazon, 2025 Sustainability Report (published 2026)",
+      "quote": "In 2025, Amazon’s global leased, owned, and shared data centers withdrew 9.4 billion liters of water.",
+      "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bte_amazon_16": {
+      "publisher": "Amazon, 2025 Sustainability Report (published 2026)",
+      "quote": "From 2024 to 2025, absolute emissions increased 16% and carbon intensity increased 3%.",
+      "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bte_amazon_total": {
+      "publisher": "Amazon, 2025 Sustainability Report (published 2026), emissions chart in million metric tons CO2e, 2024 and 2025",
+      "quote": "69.55 MMTCO2e 80.85 MMTCO2e",
+      "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bte_meta_45": {
+      "publisher": "Meta, 2026 Sustainability Report",
+      "quote": "In 2025, our net emissions were 11.8 million metric tonnes (MT) CO2e. This represented a year-over-year increase of 45%, driven primarily by Scope 3 categories 1 and 2 — purchased goods and services and capital goods, respectively.",
+      "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bte_meta_re": {
+      "publisher": "Meta, 2026 Sustainability Report",
+      "quote": "We are re-evaluating our timelines, sequencing, and interim milestones — including the 2030 timeframe for our net zero emissions goal",
+      "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bte_apple": {
+      "publisher": "Apple, 2026 Environmental Progress Report (fiscal years 2025, 2024, 2023, 2022, 2021)",
+      "quote": "Total gross carbon footprint (without offsets) (metric tons CO2e)14 15,300,000 15,300,000 16,100,000 20,600,000 23,200,000",
+      "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "ea_dc_total": {
+      "publisher": "Environment Agency, Water resources data and modelling technical report, version 1.1, August 2026",
+      "quote": "According to our list of ~200 data centres, overall data centre water consumption in the 2024-2025 financial year is (under)estimated at 1125 megalitres (Ml).",
+      "url": "https://assets.publishing.service.gov.uk/media/6a8d94ab9a177a1decf9794e/Water-resources-data-and-modelling-technical-report-Appendix-National-Framework-for-Water-Resources-2026.pdf.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ea_dc_range": {
+      "publisher": "Environment Agency, Water resources data and modelling technical report, version 1.1, August 2026",
+      "quote": "This produced a lower bound estimate of 1760 Ml to an upper bound estimate of 3530 Ml in 2024-25.",
+      "url": "https://assets.publishing.service.gov.uk/media/6a8d94ab9a177a1decf9794e/Water-resources-data-and-modelling-technical-report-Appendix-National-Framework-for-Water-Resources-2026.pdf.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ea_dc_wrse": {
+      "publisher": "Environment Agency, Water resources data and modelling technical report, version 1.1, August 2026",
+      "quote": "83% of the 24-25 water consumption observed was consumed by data centres in the already water-scarce WRSE region (937 Ml)",
+      "url": "https://assets.publishing.service.gov.uk/media/6a8d94ab9a177a1decf9794e/Water-resources-data-and-modelling-technical-report-Appendix-National-Framework-for-Water-Resources-2026.pdf.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ea_dc_chart": {
+      "publisher": "Environment Agency, Water resources data and modelling technical report, version 1.1, August 2026",
+      "quote": "Figure 2.27 is a stacked line chart showing the total water consumption in Ml/year of data centres by region from 2018-19 to 2024-25.",
+      "url": "https://assets.publishing.service.gov.uk/media/6a8d94ab9a177a1decf9794e/Water-resources-data-and-modelling-technical-report-Appendix-National-Framework-for-Water-Resources-2026.pdf.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ea_dc_month": {
+      "publisher": "Environment Agency, Water resources data and modelling technical report, version 1.1, August 2026",
+      "quote": "Figure 2.28 is a combination chart with columns denoting the monthly water consumption of data centres in England",
+      "url": "https://assets.publishing.service.gov.uk/media/6a8d94ab9a177a1decf9794e/Water-resources-data-and-modelling-technical-report-Appendix-National-Framework-for-Water-Resources-2026.pdf.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mn_uu_list": {
+      "publisher": "United Utilities (water company for North West England), list of 35 data centres, answer to an information request, October 2026",
+      "quote": "Total Water Consumption (m3): 98,647.02 101,476.13 103,850.03",
+      "url": "https://unitedutilities.com/globalassets/missing-eirs/eir-1010---appendix-a.xlsx",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_uu_25": {
+      "publisher": "United Utilities (water company for North West England), list of 35 data centres, answer to an information request, October 2026",
+      "quote": "Data Centre 25 Manchester 25,353.44 21,949.71 22,033.29",
+      "url": "https://unitedutilities.com/globalassets/missing-eirs/eir-1010---appendix-a.xlsx",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_uu_31": {
+      "publisher": "United Utilities (water company for North West England), list of 35 data centres, answer to an information request, October 2026",
+      "quote": "Data Centre 31 Halton 17,154.14 18,841.03 19,553.21",
+      "url": "https://unitedutilities.com/globalassets/missing-eirs/eir-1010---appendix-a.xlsx",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_uu_5": {
+      "publisher": "United Utilities (water company for North West England), list of 35 data centres, answer to an information request, October 2026",
+      "quote": "Data Centre 5 Liverpool 14,834.44 15,074.01 14,834.76",
+      "url": "https://unitedutilities.com/globalassets/missing-eirs/eir-1010---appendix-a.xlsx",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mn_uu_7": {
+      "publisher": "United Utilities (water company for North West England), list of 35 data centres, answer to an information request, October 2026",
+      "quote": "Data Centre 7 Manchester 0 11,026.63 14,059.99",
+      "url": "https://unitedutilities.com/globalassets/missing-eirs/eir-1010---appendix-a.xlsx",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -12686,39 +12851,39 @@
       "result": 8.915
     },
     "dw_total_l": {
-      "text": "9,866 million US gallons × 3.785 litres a gallon ≈ 37 billion litres",
-      "expr": "9866*1e6*3785/1000/1e9",
-      "result": 37.34
+      "text": "13,562 million US gallons × 3.785 litres a gallon ≈ 51 billion litres",
+      "expr": "13562*1e6*3785/1000/1e9",
+      "result": 51.33
     },
     "dw_potable_l": {
-      "text": "7,699 million US gallons × 3.785 litres a gallon ≈ 29 billion litres",
-      "expr": "7699*1e6*3785/1000/1e9",
-      "result": 29.14
+      "text": "10,949 million US gallons × 3.785 ≈ 41 billion litres",
+      "expr": "10949*1e6*3785/1000/1e9",
+      "result": 41.44
     },
     "dw_nonpotable_l": {
-      "text": "1,289 million US gallons × 3.785 litres a gallon ≈ 4.9 billion litres",
-      "expr": "1289*1e6*3785/1000/1e9",
-      "result": 4.879
+      "text": "1,695 million US gallons × 3.785 ≈ 6.4 billion litres",
+      "expr": "1695*1e6*3785/1000/1e9",
+      "result": 6.416
     },
     "dw_reclaimed_l": {
-      "text": "877 million US gallons × 3.785 litres a gallon ≈ 3.3 billion litres",
-      "expr": "877*1e6*3785/1000/1e9",
-      "result": 3.319
+      "text": "918 million US gallons × 3.785 ≈ 3.5 billion litres",
+      "expr": "918*1e6*3785/1000/1e9",
+      "result": 3.475
     },
     "dw_potable_share": {
-      "text": "7,699 ÷ 9,866 million gallons ≈ 78% potable",
-      "expr": "7699/9866*100",
-      "result": 78.04
+      "text": "10,949 ÷ 13,562 million gallons ≈ 81% potable",
+      "expr": "10949/13562*100",
+      "result": 80.73
     },
     "dw_reclaimed_share": {
-      "text": "877 ÷ 9,866 million gallons ≈ 9% reclaimed wastewater",
-      "expr": "877/9866*100",
-      "result": 8.889
+      "text": "918 ÷ 13,562 million gallons ≈ 7% reclaimed wastewater",
+      "expr": "918/13562*100",
+      "result": 6.77
     },
     "dw_nonpotable_share": {
-      "text": "1,289 ÷ 9,866 million gallons ≈ 13% other non-potable water",
-      "expr": "1289/9866*100",
-      "result": 13.07
+      "text": "1,695 ÷ 13,562 million gallons ≈ 12% other water that isn’t drinking-quality",
+      "expr": "1695/13562*100",
+      "result": 12.5
     },
     "eff_double": {
       "text": "970 TWh in 2035 ÷ 485 TWh in 2025 = 2, about double",
@@ -13344,6 +13509,26 @@
       "text": "56.892701 million m³ a year, rounded: about 56.9 million m³",
       "expr": "56.892701",
       "result": 56.9
+    },
+    "dw_douglas_share": {
+      "text": "394.3 ÷ 440.6 million gallons ≈ 89% reclaimed wastewater in Douglas County",
+      "expr": "394.3/440.6*100",
+      "result": 89.49
+    },
+    "bte_apple_mt": {
+      "text": "Apple’s total for fiscal 2025, 15,300,000 tonnes of CO₂e before offsets, is 15.3 million tonnes, the same as the year before.",
+      "expr": "15300000/1e6",
+      "result": 15.3
+    },
+    "uk_wrc_l": {
+      "text": "1,879,000 m³ × 1,000 litres = 1,879 million litres",
+      "expr": "1879000*1000/1e6",
+      "result": 1879
+    },
+    "mn_uu_top4": {
+      "text": "The four that used the most in 2025/26: 22,033.29 + 19,553.21 + 14,834.76 + 14,059.99 = 70,481 m³, about 68% of 103,850.03 m³ (rounded, 103,850)",
+      "expr": "(22033.29+19553.21+14834.76+14059.99)/103850.03*100",
+      "result": 67.87
     }
   },
   "ladder": [
@@ -13851,13 +14036,14 @@
       "result": "Rising, yes. How much is AI, they don’t say",
       "plain": "Partly. By their own reports, Google’s emissions rose 18% in 2025 and Microsoft’s 25% as it built more data centres. Neither says how much of the rise is AI.",
       "reveal": "Google’s emissions rose 18% in 2025, and Microsoft’s 25% in its 2025 fiscal year, by their own reports.",
-      "answer": "Their emissions are rising, by their own 2026 reports. Google’s emissions counted toward its climate goal rose 18% in 2025, to about 14.5 million tonnes of CO₂e, 81% above 2019, while its electricity consumption grew 37%. Its electricity-related (scope 2) emissions fell 3%. Microsoft’s total emissions rose 25% in its 2025 fiscal year, to 20.29 million tonnes, mainly from expanding its data centres and no longer counting renewable certificates that add no new power. Neither company says how much of the rise is AI.",
+      "answer": "At four of the big five, emissions are rising, by their own latest reports: Google, Microsoft, Amazon and Meta. Apple’s are level. Google’s emissions counted toward its climate goal rose 18% in 2025, to about 14.5 million tonnes of CO₂e, 81% above 2019, while its electricity consumption grew 37%. Its electricity-related (scope 2) emissions fell 3%. Microsoft’s total emissions rose 25% in its 2025 fiscal year, to 20.29 million tonnes, mainly from expanding its data centres and no longer counting renewable certificates that add no new power. Amazon’s rose 16% in 2025, to 80.85 million tonnes. Meta’s net emissions rose 45% in 2025, to 11.8 million tonnes, mostly from things it bought and built, and it is re-evaluating its goal of net zero by 2030. Apple’s total stayed at 15.3 million tonnes, before offsets. Google and Microsoft don’t say how much of the rise is AI, and Hum found no such figure in the other reports.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "why": "That emissions are rising is true. That AI is the cause is the part the companies don’t break out.",
       "dontknow": [
-        "Neither company separates AI from its other data-centre work.",
+        "None of these reports gives the part that is AI, as far as Hum could find.",
         "Google’s figure counts only the emissions inside the boundary of its climate goal; its full footprint is larger.",
         "Microsoft’s figure uses its own “management’s criteria” for some supply-chain emissions; its strict Greenhouse Gas Protocol total for the same year is higher.",
+        "The five totals can’t be compared with each other: each company counts in its own way, and Meta’s is after the clean energy it buys on paper.",
         "These are the companies’ own figures, only partly reviewed by outside auditors."
       ],
       "next": {
@@ -13871,15 +14057,22 @@
         "bte_google_scope2",
         "bte_ms_25",
         "bte_ms_total",
+        "bte_amazon_16",
+        "bte_amazon_total",
+        "bte_meta_45",
+        "bte_meta_re",
+        "bte_apple",
         "iea_485",
         "ember_fr",
         "iea_15"
       ],
       "calcs": [
-        "bte_ms_mt"
+        "bte_ms_mt",
+        "bte_apple_mt"
       ],
       "you": false,
-      "keys": "google microsoft meta amazon net zero"
+      "keys": "google microsoft meta amazon net zero",
+      "news": "2026-12-31"
     },
     {
       "slug": "bills",
@@ -14012,11 +14205,11 @@
       "plain": "Mostly fossil fuels. Worldwide, about 30% of their electricity comes from coal and 26% from gas; renewables give 27% and nuclear 15%.",
       "reveal": "Coal is the largest single source at about 30%, then renewables at 27%, gas at 26% and nuclear at 15%.",
       "answer": "Mostly fossil fuels. By the IEA’s estimate (Energy and AI, 2025), the electricity data centres use worldwide comes about 30% from coal, 26% from gas, 27% from renewables (mainly wind, solar and hydro) and 15% from nuclear. It’s shaped by where data centres are: the US used 45% of the total and China 25%. That’s the grid they draw from, not what companies buy on paper, which is why “fully renewable” claims can differ.",
-      "world": "Looking ahead, the IEA expects renewables to meet about half of the growth in data-centre demand.",
+      "world": "In its 2025 report, the IEA expected renewables to meet about half of the growth in data-centre demand.",
       "you": false,
       "dontknow": [
         "The IEA page doesn’t give the exact year for this split.",
-        "No industry-wide figure exists for renewables bought through contracts."
+        "How much renewable electricity data centres buy through contracts, all together. News reports say the IEA’s newest outlook has a figure. Hum hasn’t read it yet."
       ],
       "next": {
         "deeper": "big-tech-emissions",
@@ -14035,7 +14228,8 @@
       ],
       "calcs": [],
       "chips": [],
-      "keys": "coal gas renewables solar wind nuclear clean dirty fossil"
+      "keys": "coal gas renewables solar wind nuclear clean dirty fossil",
+      "news": "2026-12-31"
     },
     {
       "slug": "world-share",
@@ -14256,39 +14450,39 @@
       "chips": [
         "company figures"
       ],
-      "result": "Mostly, at Google: about 78% of its data-centre water was drinking-quality",
-      "plain": "Partly, and mostly yes where we know. About 78% of the water Google’s data centres took in during 2024 was drinking-quality. Some sites run on cleaned wastewater instead.",
-      "reveal": "Google’s data centres took in about 37 billion litres of water in 2024, and about 29 billion of it was potable, by Google’s own report.",
-      "answer": "At Google, mostly yes. Amazon, Microsoft and Meta don’t publish the split. In 2024, Google’s data centres took in about 37 billion litres of water. About 29 billion litres of that, or 78%, was drinking-quality. Another 9% was cleaned wastewater, and the other 13% was water that isn’t drinking-quality. It differs from place to place. In Douglas County, Georgia, almost all of Google’s water was cleaned wastewater. Amazon says 26 of its sites use only cleaned wastewater, but it gives no figure for all its sites together. These are the companies’ own figures.",
+      "result": "Mostly, at Google: about 81% of its data-centre water was drinking-quality",
+      "plain": "Partly, and mostly yes where we know. About 81% of the water Google’s data centres took in during 2025 was drinking-quality. Some sites run on cleaned wastewater instead.",
+      "reveal": "Google’s data centres took in about 51 billion litres of water in 2025, and about 41 billion of it was potable, by Google’s own report.",
+      "answer": "At Google, mostly yes. In 2025, Google’s data centres took in about 51 billion litres of water. About 41 billion litres of that, or 81%, was drinking-quality. Another 7% was cleaned wastewater, and the other 12% was water that isn’t drinking-quality. It differs from place to place. In Douglas County, Georgia, about 89% of Google’s water was cleaned wastewater. Microsoft gives a figure for each place, not a total. In Quincy, Washington, 74% of its water was not drinking water. In San Antonio it was 79%, and in Singapore 99%. It lists none anywhere else. Amazon says its data centres took in 9.4 billion litres in 2025, and that 26 of them used cleaned wastewater for cooling. It doesn’t say how much of the total was drinking water, and nor does Meta. These are the companies’ own figures.",
       "world": "Across the US, data centres consumed about 17 billion US gallons (about 64 billion litres) of water on site in a recent year (a Berkeley Lab estimate). Nobody publishes how much of that was drinking water.",
       "you": false,
       "points": {
-        "title": "Where Google’s data centres got their water, 2024",
+        "title": "Where Google’s data centres got their water, 2025",
         "unit": "billion litres withdrawn",
         "items": [
           {
-            "value": 29.14,
+            "value": 41.44,
             "label": "Potable (drinking-quality)",
-            "how": "Google’s table, converted from 7,699 million gallons",
+            "how": "Google’s table, converted from 10,949 million gallons",
             "source": "dw_google_total"
           },
           {
-            "value": 4.879,
+            "value": 6.416,
             "label": "Other non-potable water",
-            "how": "Google’s table, converted from 1,289 million gallons",
+            "how": "Google’s table, converted from 1,695 million gallons",
             "source": "dw_google_total"
           },
           {
-            "value": 3.319,
+            "value": 3.475,
             "label": "Reclaimed wastewater",
-            "how": "Google’s table, converted from 877 million gallons",
+            "how": "Google’s table, converted from 918 million gallons",
             "source": "dw_google_total"
           }
         ]
       },
-      "why": "True for most of Google’s water, but not for every site: some run mostly on reclaimed wastewater, and most companies don’t publish the split.",
+      "why": "True for most of Google’s water, but not for every site: some run mostly on reclaimed wastewater, and most companies don’t publish a full split.",
       "dontknow": [
-        "Amazon, Microsoft and Meta don’t publish what share of their data-centre water is drinking-quality.",
+        "Amazon and Meta don’t publish what share of their data-centre water is drinking-quality. Microsoft gives the share that isn’t, by place, for the data centres it owns.",
         "No independent figure says how much of all data centres’ water is drinking water.",
         "Google’s split is for water withdrawn. It doesn’t say how much of the potable water was later returned as discharge."
       ],
@@ -14297,11 +14491,16 @@
         "bigger": "world-share",
         "closer": "bills"
       },
-      "share": "Google’s data centres drew about 29 billion litres of potable, drinking-quality water in 2024, about 78% of their total, by Google’s own report. Some sites run on reclaimed wastewater.",
+      "share": "Google’s data centres drew about 41 billion litres of potable, drinking-quality water in 2025, about 81% of their total, by Google’s own report. Some sites run on reclaimed wastewater.",
       "cites": [
         "dw_google_total",
         "dw_google_note",
         "dw_google_douglas",
+        "dw_ms_quincy",
+        "dw_ms_antonio",
+        "dw_ms_singapore",
+        "dw_ms_note",
+        "dw_amazon_total",
         "dw_amazon",
         "lbnl_water"
       ],
@@ -14313,9 +14512,11 @@
         "dw_potable_share",
         "dw_reclaimed_share",
         "dw_nonpotable_share",
+        "dw_douglas_share",
         "water_17_l"
       ],
-      "keys": "potable tap drinking drought local water supply town potable cooling; ai water; ai water use; ai water usage; ai water consumption; data center water use"
+      "keys": "potable tap drinking drought local water supply town potable cooling; ai water; ai water use; ai water usage; ai water consumption; data center water use",
+      "news": "2026-12-31"
     },
     {
       "slug": "efficiency-rebound",
@@ -15235,7 +15436,7 @@
         "Nobody has measured whether deleting files makes a data centre use any less water. Drives may keep running either way, and copies can stay in backups.",
         "Hum’s sums count the drive only, not the servers, network and cooling around it, so the true figure is somewhat higher, though still tiny next to a leak.",
         "A per-email water figure said to come from the Environment Agency appears in news stories, but Hum couldn’t find it on any government page.",
-        "How much water all UK data centres use. One study estimates about 1,879,000 m³ a year for England. Hum found no measured total for the whole UK."
+        "How much water all UK data centres use. For England, the Environment Agency counted about 1,125 million litres in 2024–25 at around 200 data centres. It calls that too low, and puts the total between 1,760 and 3,530 million. Another study estimates about 1,879 million litres a year."
       ],
       "next": {
         "deeper": "bottle-of-water",
@@ -15256,7 +15457,9 @@
         "del_li_power",
         "del_masley",
         "epa_phone",
-        "lbnl_water"
+        "lbnl_water",
+        "ea_dc_total",
+        "ea_dc_range"
       ],
       "calcs": [
         "del_photos_wh",
@@ -15265,9 +15468,11 @@
         "del_photos_ml_low",
         "del_photos_ml_high",
         "del_loo_ratio",
-        "water_17_l"
+        "water_17_l",
+        "uk_wrc_l"
       ],
-      "keys": "delete deleting emails photos storage cloud uk drought"
+      "keys": "delete deleting emails photos storage cloud uk drought",
+      "news": "2026-12-31"
     },
     {
       "slug": "smaller-models",
@@ -16839,7 +17044,8 @@
         "af_ng_pue"
       ],
       "chips": [],
-      "keys": "nigeria nigerian lagos abuja kenya nairobi south africa johannesburg cape town egypt cairo ghana accra morocco ethiopia african continent diesel generator generators megawatt capacity"
+      "keys": "nigeria nigerian lagos abuja kenya nairobi south africa johannesburg cape town egypt cairo ghana accra morocco ethiopia african continent diesel generator generators megawatt capacity",
+      "news": "2026-12-31"
     },
     {
       "slug": "uae",
@@ -19168,7 +19374,7 @@
       "plain": "Not across the country: cooling data centres takes about a thousandth of the drinking water. It can matter more in one place, and on hot, dry days, because that is when cooling needs water most.",
       "reveal": "About 1 million cubic metres a year, or 0.09%, by the government’s figure. Microsoft’s two sites near Middenmeer reported 37,143 m³ for 2025, about what 870 people use at home in a year.",
       "answer": "Not across the country, by the figures there are. The government says cooling data centres takes about 1 million cubic metres (m³) of drinking water a year, about 0.09% of all the drinking water used. Statistics Netherlands (CBS) found around 0.9 million m³ a year from 2018 to 2022, in a first study. The worry began near Middenmeer, in the municipality of Hollands Kroon in North Holland, where Microsoft and Google built very large sites. In 2021 a newspaper reported an estimate by officials: two data centres there used 4.6 million m³ of drinking water a year. The province said it had not published the study because the sample was too small and the conclusions were not well enough supported. PWN, the local water company, gave a much lower figure: 650,000 m³ in 2020 for all the companies it supplies with cooling water, or 0.6% of its deliveries. Now data centres have to report their own figures. For 2025, Microsoft reported 31,071 m³ of drinking water for its largest site in Hollands Kroon and 6,072 m³ for its second. Together that is about 37 million litres, about what 870 people use at home in a year (Hum’s arithmetic). Microsoft says these sites are cooled with water for less than 5% of the year. A bigger site does not always take more water. An older Iron Mountain data centre in Haarlem reported 124,000 m³ of drinking water. That is about 4 times as much as Microsoft’s largest site, with about a tenth of the electricity. Google’s site at Eemshaven, in Groningen, reported 2,001,013 m³ of water, but none of it was drinking water: it is cooled with surface water cleaned for industry. Local worries remain, for two reasons. The first is timing. Cooling needs most water on the hottest days, and at one data centre PWN saw a summer peak of twice the average month. In a shortage, though, cooling water is cut off first. The second is what comes next. In Amsterdam, Equinix’s plan asks for 274 million litres of water a year in its first stage and 1.1 billion litres when it is complete. That first stage alone is about 7 times what Microsoft’s two sites reported. Water companies can refuse. By law they do not have to deliver drinking water for industrial use, and one of them, Vitens, has decided not to connect new data centres in its area. In 2022 the minister for water said it is not desirable to cool data centres with drinking water.",
-      "world": "It differs a lot from place to place. Across all of Google’s data centres in the world, 78% of the water taken in 2024 was drinking-quality, by the company’s own figures. At Eemshaven it was none.",
+      "world": "It differs a lot from place to place. Across all of Google’s data centres in the world, 81% of the water taken in 2025 was drinking-quality, by the company’s own figures. At Eemshaven it was none.",
       "you": false,
       "points": {
         "title": "Drinking water three data centres reported for 2025",

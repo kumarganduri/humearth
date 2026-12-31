@@ -43,6 +43,8 @@ describe('the ledger', () => {
   it('knows a recall from a change: only a correction published while the lot was open', async () => {
     const one = await update([], S([a()]), '2027-01-01'), next = a({ result: 'About 9%', plain: '9%.' });
     expect((await update(one, S([next], [{ slug: 'x', date: '2027-02-01', text: 'It said 5%.' }]), '2027-02-01'))[0]).toMatchObject({ end: 'wrong', note: 'It said 5%.' });
+    // A mistake elsewhere on the page doesn’t recall a number that was right.
+    const other = (await update(one, S([next], [{ slug: 'x', date: '2027-02-01', text: 'Another line was wrong.', numberStood: true }]), '2027-02-01'))[0]!; expect(other.end).toBe('changed'); expect(other.note).toBeUndefined();
     for (const c of [{ slug: 'x', date: '2026-12-01', text: 'old' }, { slug: 'y', date: '2027-02-01', text: 'another' }]) expect((await update(one, S([next], [c]), '2027-02-01'))[0]!.end, c.text).toBe('changed');
   });
   it('a number that only gained company still holds: no false alarm', async () => {
@@ -107,7 +109,7 @@ describe('what goes out', () => {
     expect(badgeSvg(lot('spain', false), real)).toContain('Recalled'); expect(badgeSvg(lot('ireland'), real)).toContain('23%');
   });
   it('a code’s page starts with what it stands for, and warns about a different number beside it', () => { const h = lotBody(lot('spain', false), real); expect(h.indexOf('stands for')).toBeLessThan(h.indexOf('The number now')); expect(h).toContain('isn’t Hum’s, whatever the code says'); });
-  it('the feed has every recall', () => { const x = recallsXml(real); for (const l of moved(real)) expect(x).toContain(`/n/${l.code.toLowerCase()}`); expect(codeBody(real)).toContain('Recalled (5)'); });
+  it('the feed has every recall', () => { const x = recallsXml(real); for (const l of moved(real)) expect(x).toContain(`/n/${l.code.toLowerCase()}`); expect(codeBody(real)).toContain(`Recalled (${real.filter((l) => l.end === 'wrong').length})`); });
   it('sends every way of typing an address to one page', () => {
     const p = c.toLowerCase(); expect(routeFor(p)).toBeNull(); expect(routeFor(`${p}.svg`)).toBeNull();
     for (const t of [c, shown(c), `${shown(c)}.html`, `%20${c}`]) expect(routeFor(t), t).toBe(`/n/${p}`);
