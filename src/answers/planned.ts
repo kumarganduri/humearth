@@ -114,13 +114,17 @@ export function plannedBody(src: AnswersSource): string {
 <div class="presets js-only" role="group" aria-label="Try a size">${SIZE_EXAMPLES.map(preset).join('')}</div>
 <p class="muted no-print js-only">News stories give the size in MW or GW. Hum doesn’t send the number you type anywhere: it stays on this page.</p>
 <noscript><p class="muted no-print">With scripts off this sheet is for one size: ${esc(amountText(a))}. The rest is the same for any size.</p></noscript>
-<p class="jump no-print"><a href="#known">What is known</a><a href="#ask">Questions to ask</a><a href="#take">Copy or print</a></p>
+<p class="jump no-print"><a href="#ask">Questions to ask</a><a href="#known">What is known</a><a href="#take">Copy or print</a></p>
 
 <h2 id="pl-title">${esc(sheetTitle(a))}</h2>
 <section class="y-card" id="pl-card" aria-label="How big that is">${sizeCardHtml(a, data.rungs)}</section>
 <p class="sr-only" id="pl-say" role="status"></p>
 <div id="pl-notes"><p class="say">${esc(POWER_NOTE)}</p>
 <p class="src"><span id="pl-from">${yardstickLine(data.from)}</span> <span class="no-print">How that compares with other sites: <a href="${answerUrl('big-data-centre')}">${esc(get('big-data-centre').q)}</a></span></p></div>
+
+<h2 id="ask">Questions to ask at the meeting</h2>
+<ol class="pl-ask">${QUESTIONS.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
+<p class="no-print"><a class="all-topic" href="/letter">Can’t go to the meeting? Put your questions in a letter</a></p>
 
 <h2 id="known">What is known</h2>
 <p>From data centres already running or being built. Yours may be different.</p>
@@ -137,10 +141,6 @@ ${KNOWN.map(get).map((x) => `<div><dt><a href="${answerUrl(x.slug)}">${esc(x.q)}
 <li><b>How much water it will use.</b> That depends on how it is cooled, on the weather, and on whether you count water taken or <a href="/glossary#water-use">water that doesn’t come back</a>.</li>
 <li><b>Who pays for the grid it needs.</b> That depends on local rules and on its deal with the power company.</li>
 </ul>
-
-<h2 id="ask">Questions to ask at the meeting</h2>
-<ol class="pl-ask">${QUESTIONS.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
-<p class="no-print"><a class="all-topic" href="/letter">Can’t go to the meeting? Put your questions in a letter</a></p>
 
 <section class="pl-take" id="pl-take" aria-labelledby="take"><h2 id="take">Copy it, send it, print it</h2>
 <p class="pl-story" id="pl-story">${storyHtml(a, data.rungs)}</p>

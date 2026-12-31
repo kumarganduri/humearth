@@ -280,9 +280,6 @@ ${a.type === 'claim' ? `<p class="claimline">The claim: ${esc(a.heard!)}</p>` : 
 ${verdict}
 <p class="short"><span class="k">In plain words</span>${esc(a.plain)}</p>
 <div class="full"><p class="k">In more detail</p>${paragraphs(afterPlain(a)).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-<p class="dates muted">${datesLine(a, src)}</p>
-${correctionNote(a.slug, src)}
-${codeLine(a.slug, src)}
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
 ${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
 ${placeLine(a.slug)}
@@ -302,6 +299,9 @@ ${a.why ? `<details><summary>${a.stamp === 'NO' || a.stamp === 'PARTLY' ? 'Why t
 <details class="no-print"><summary>Put this on your site</summary><div><p>This code shows the answer’s card with a link back to its sources.</p><pre class="embed" id="embed-code" tabindex="0"><code>${esc(embedCode(a))}</code></pre><p class="js-only"><button type="button" class="btn" data-copy="embed-code">Copy the code</button> <span class="muted" id="embed-done" aria-live="polite"></span></p><p class="muted">The card is a plain picture and a link. No script from Hum runs on your page, and Hum sets no cookies.</p></div></details>
 ${UNITS_HTML}
 </div>
+<p class="dates muted">${datesLine(a, src)}</p>
+${correctionNote(a.slug, src)}
+${codeLine(a.slug, src)}
 ${wordsLine(a, src)}
 ${replySection(a)}
 <section aria-labelledby="send-h"><h2 id="send-h">Send this answer</h2><p class="muted">${esc(a.share)}</p>${shareHtml(a.share, sharedUrl(a.slug, src))}</section>

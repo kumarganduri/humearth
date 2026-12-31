@@ -8,7 +8,7 @@ export function toCompare(claim: string, look: string[] = []): Check {
   const used = look.join(' '), must: string[] = [], add = (x: string) => { if (x && !must.some((y) => y.includes(x) || x.includes(y)) && !used.includes(x)) must.push(x); };
   for (const m of claim.matchAll(/(?:\p{Lu}[\p{L}.’'-]*)(?:\s+(?:of|the|and|de|von)\s+(?=\p{Lu})|\s+(?=\p{Lu}))?(?:\p{Lu}[\p{L}.’'-]*(?:\s+(?=\p{Lu}))?)*/gu)) {
     const words = m[0].trim().split(/\s+/); while (words.length && SKIP.has(words[0]!)) words.shift();
-    if (/^(?:[kMGT]?Wh|[kMG]W|CO[2₂]e?|AI)$/.test(words.join(' '))) continue; // a unit, or what every sentence here is about
+    if (/^(?:[kMGT]?Wh|[kMG]W|CO[2₂]e?|AI)$/.test(words.join(' ').replace(/[.,]$/, ''))) continue; // a unit, or what every sentence here is about
     if (words.length === 1 && /^\**:/.test(claim.slice(m.index + m[0].trimEnd().length))) continue; // a label: "**Water:** …"
     if (/(?:^|[.:;!?–—•]\s*|[“"(]\s*|\*\*\s*)$/.test(claim.slice(0, m.index)) && words.length === 1 && /^\p{Lu}\p{Ll}+$/u.test(words[0]!) && words.length === m[0].trim().split(/\s+/).length) continue; // only a capital because the sentence starts there
     add(words.join(' ').replace(/[’']s$|[.,]$/g, ''));

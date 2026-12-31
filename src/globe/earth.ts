@@ -2,7 +2,7 @@
 // first screen stays small: d3-geo + world.json + hubs.json arrive only when the page is up.
 //
 //   canvas (2D, orthographic) ── countries ── lit amber when data centres' middle figure passes them (flash on crossing)
-//                              ├─ hubs ─────── glows sized by power capacity (today's figure; no per-hub history)
+//                              ├─ hubs ─────── cream dots sized by power capacity (today's figure; no per-hub history)
 //                              └─ input ────── drag to turn (horizontal; vertical swipes still scroll the page),
 //                                              tap a country for its note; auto-turn pauses on touch,
 //                                              when off-screen, when the tab is hidden, and with reduced motion
@@ -48,7 +48,7 @@ export function fitGlobe(w: number, h: number, wide: boolean): { scale: number; 
   return { scale: Math.min(w * 0.31, h * 0.44), cx: w * 0.64, cy: h * 0.5 };
 }
 
-/** Hub glow radius in px: area grows with capacity (sqrt), so a hub twice as big doesn't look four times as big. */
+/** Hub radius in px, before the globe's own scale: area grows with capacity (sqrt), so a hub twice as big doesn't look four times as big. */
 export const hubRadius = (mw: number, maxMw: number) => 2 + 9 * Math.sqrt(Math.max(0, mw) / maxMw);
 
 /** Flash strength 0..1, fading over 900 ms after a country is passed. */
@@ -157,15 +157,15 @@ export function createGlobe(o: GlobeOptions): Globe {
       if (geoDistance([hub.lon, hub.lat], centre) >= Math.PI / 2) continue; // far side
       const p = proj([hub.lon, hub.lat]);
       if (!p) continue;
-      const r = hubRadius(hub.mw.mid, maxMw) * 3;
-      const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r);
-      g.addColorStop(0, rgba(C.ai, 0.95));
-      g.addColorStop(0.25, rgba(C.dc, 0.6));
-      g.addColorStop(1, rgba(C.dc, 0));
-      ctx.fillStyle = g;
+      // A plain cream dot, with a dark edge so neighbours stay apart. Until 1 January 2027 it was an amber glow, the colour
+      // that means "uses less than data centres", so the United States looked lit as one of them.
       ctx.beginPath();
-      ctx.arc(p[0], p[1], r, 0, Math.PI * 2);
+      ctx.arc(p[0], p[1], hubRadius(hub.mw.mid, maxMw) * 0.62, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(C.ai, 0.92);
       ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#0E131C';
+      ctx.stroke();
     }
     dirty = flashing;
   };
