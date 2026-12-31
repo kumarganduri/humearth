@@ -120,7 +120,7 @@ Pick the subreddit that matches the answer you lead with. Check each one's rules
 > - United States: about 4.7% in 2024 (Berkeley Lab).
 > - Ireland: about 23% of metered electricity in 2025 (Central Statistics Office).
 > - Great Britain: about 2% in 2024, by the government's first official count.
-> - Virginia: about a quarter in 2023 (EPRI estimate).
+> - Virginia: about 31% in 2025, by the state’s own energy plan.
 >
 > Several countries publish nothing official, and where that's the case the page says so and labels whatever estimate exists.
 >

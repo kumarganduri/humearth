@@ -4,6 +4,42 @@
   "corrections": [
     {
       "date": "2026-12-31",
+      "slug": "ohio",
+      "numberStood": true,
+      "text": "The answer said a bill in Ohio would add a tax of $50,000 per megawatt. Later reports on the bill sent to the governor say at least $25,000 a year, for data centres with a new local tax break."
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "spain",
+      "numberStood": true,
+      "text": "The answer said Hum found no explanation for the gap between the figures. Spain’s data-centre association had explained why the highest one is high. The answer now says so."
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "chile",
+      "numberStood": true,
+      "text": "The answer said Hum found no yearly total for the electricity of Chile’s data centres. The grid operator has an estimate, about 0.9 TWh in 2025, now in the answer."
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "loudoun",
+      "numberStood": true,
+      "text": "The answer said nobody has published what Loudoun’s home tax rate would be without data centres. County staff did, in 2022. Their figure is now in the answer."
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "virginia",
+      "numberStood": true,
+      "text": "The answer said Hum found no official figure for Virginia after 2023. The state’s energy plan of October 2026 has one: about 31% in 2025. It now leads the answer."
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "singapore",
+      "numberStood": true,
+      "text": "The answer said Hum could find no official figure after 2020. A minister gave Parliament one for 2024 in October 2026: about 6.5 TWh, slightly more than 10%. It is the same number Hum had from a news report, and it now leads the answer."
+    },
+    {
+      "date": "2026-12-31",
       "page": "/missing",
       "pageName": "The missing numbers",
       "text": "Four cards called figures missing that had been published, in whole or in part, and three of them had a letter asking an office for something already public. Germany’s register adds up what data centres reported. Google gives the water of its site near Middenmeer. Ireland’s biggest data centres report theirs to the environment agency. Southaven’s mayor has counted the turbines. The cards and letters now say so."
@@ -1403,11 +1439,13 @@
           "de_reg_72",
           "de_reg_485",
           "de_strat_21",
-          "ml_de_part"
+          "ml_de_part",
+          "de_btd_7218"
         ],
         "calcs": [
           "de_reg_twh",
-          "de_reg_third"
+          "de_reg_third",
+          "de_btd"
         ],
         "date": "2026-10-02",
         "figure": "7.2 TWh, from 485 data centres, for 2025",
@@ -9601,14 +9639,6 @@
       "kind": "estimate",
       "checked": "page"
     },
-    "sg_2024": {
-      "publisher": "Eco-Business (news site, Singapore), 8 October 2026 (consumption; it does not name its source for the 2024 figure)",
-      "quote": "Data centres consumed about 6.5 terawatt-hour (TWh) of electricity in 2024, slightly more than a tenth of Singapore’s total and up from about 7 per cent in 2020.",
-      "url": "https://www.eco-business.com/news/singapore-sets-southeast-asias-first-binding-data-centre-rules-building-demand-for-clean-energy/",
-      "retrieved": "2026-11-14",
-      "kind": "report",
-      "checked": "page"
-    },
     "sg_pause": {
       "publisher": "Singapore Economic Development Board (EDB) and IMDA, joint press release (20 July 2022)",
       "quote": "The Government informed the industry of a temporary pause in the growth of DCs in 2019 and embarked on a review.",
@@ -9687,14 +9717,6 @@
       "url": "https://www.mti.gov.sg/newsroom/written-reply-to-pq-on-electricity-consumption-when-data-centres--capacities-rise-by-a-third-and-impact-on-singapore-s-greenhouse-emissions/",
       "retrieved": "2026-11-14",
       "kind": "rule",
-      "checked": "page"
-    },
-    "sg_min2024": {
-      "publisher": "Singapore Ministry of Trade and Industry, speech by Senior Minister of State Low Yen Ling (June 2024)",
-      "quote": "DCs are collectively our biggest indirect carbon emitters, contributing up to 82% of Singapore’s I&C sector emissions and 7% of our total electricity consumption.",
-      "url": "https://www.mti.gov.sg/newsroom/speech-by-sms-low-yen-ling-at-st-engineering-data-centre-groundbreaking-ceremony/",
-      "retrieved": "2026-11-14",
-      "kind": "estimate",
       "checked": "page"
     },
     "bd_pjm_states": {
@@ -12344,6 +12366,150 @@
       "retrieved": "2026-12-31",
       "kind": "report",
       "checked": "page"
+    },
+    "va_plan_31": {
+      "publisher": "2026 Virginia Energy Plan, October 2026, by the state’s energy agency",
+      "quote": "Data centers now account for approximately 31% of Virginia’s annual electricity consumption as of 2025",
+      "url": "https://www.energy.virginia.gov/public/documents/Virginia%20Energy%20Plan/2026_Virginia_Energy_Plan.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "va_tax": {
+      "publisher": "Virginia budget amendment, 2026: a tax on data centres’ electricity",
+      "quote": "an electricity consumption tax at the rate of $0.011/kWh of all electricity consumed at each data center per month",
+      "url": "https://budget.lis.virginia.gov/amendment/2026/2/HB30/Introduced/CR/3-5.24/1c/",
+      "retrieved": "2026-12-31",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "va_tax_paid": {
+      "publisher": "Virginia Department of Accounts, revenue report for October 2026",
+      "quote": "Data Center Consumption Tax",
+      "url": "https://www.finance.virginia.gov/media/governorvirginiagov/secretary-of-finance/pdf/master-revenue-reports/2026-Oct-10-Page.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ldn_no_dc": {
+      "publisher": "Loudoun County Administrator’s staff memo, May 2022",
+      "quote": "Assuming the same level of service, without this industry, the real property tax would have needed to be $1.430 per $100 of assessed value compared to the TY 2022 adopted rate of $0.895 per $100 of assessed value.",
+      "url": "https://loudoun.granicus.com/MetaViewer.php?view_id=86&clip_id=6978&meta_id=211829",
+      "retrieved": "2026-12-31",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "or_full_23": {
+      "publisher": "ECOnorthwest and the University of Virginia’s Cooper Center, full study of Oregon’s data centres, September 2026",
+      "quote": "In 2025, modeled data center consumption was equivalent to approximately 23 percent of statewide retail electricity sales.",
+      "url": "https://virginia.box.com/shared/static/etwyj5wvqybsrn3u2i7xpp05zs86jwzr.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "or_full_why": {
+      "publisher": "ECOnorthwest and the University of Virginia’s Cooper Center, full study of Oregon’s data centres, September 2026",
+      "quote": "Because directly observed annual facility-level electricity consumption data are unavailable",
+      "url": "https://virginia.box.com/shared/static/etwyj5wvqybsrn3u2i7xpp05zs86jwzr.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "oh_25k": {
+      "publisher": "WTAP, 22 December 2026, on the bill sent to the governor",
+      "quote": "Data centers that receive a new local property tax break would pay at least $25,000 a year per megawatt of peak demand.",
+      "url": "https://www.wtap.com/2026/12/22/ohio-data-center-bill-heads-dewine/",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "sg_min_65": {
+      "publisher": "Singapore’s Ministry of Digital Development and Information, a minister’s speech to Parliament, 7 October 2026",
+      "quote": "In terms of actual electricity use, in 2024, data centres used about 6.5 terawatt-hours of electricity, slightly more than 10% of Singapore’s total consumption.",
+      "url": "https://www.mddi.gov.sg/newsroom/closing-speech-by-sms-tan-kiat-how-for-the-second-reading-of-the-digital-infrastructure-bill/",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "cl_cen_twh": {
+      "publisher": "Coordinador Eléctrico Nacional (Chile’s grid operator), long-term demand projection, October 2026, in Spanish",
+      "quote": "cuya demanda considerada aumenta desde aproximadamente 0.9 TWh/año en 2025 hasta un rango de 3.66-4.13 TWh/año en 2046",
+      "url": "https://www.coordinador.cl/wp-content/uploads/2026/10/20261007-INF-proy-demanda-26-46-v01.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "fr_ai_13": {
+      "publisher": "Arcep, France’s telecoms regulator, report on AI and the environment, May 2026, quoting the state agency ADEME, in French",
+      "quote": "ADEME estime par exemple que la part de l’IA dans la consommation électrique des centres de données en France est de 13 % pour l’année 2025 en tenant compte des centres de données à l’étranger servant des usages français",
+      "url": "https://www.arcep.fr/uploads/tx_gspublication/rapport-IA-et-environnement_210526.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ns_go_shroud": {
+      "publisher": "Great Oak residents, presentation to Prince William County’s advisory group, 23 October 2024",
+      "quote": "Shrouds were doubled and of little benefit (~1 dBA)",
+      "url": "https://www.pwcva.gov/assets/2024-10/Great%20Oak%20Update%20-%20DCOAG%2023%20Oct.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ns_go_fans": {
+      "publisher": "Great Oak residents, presentation to Prince William County’s advisory group, 23 October 2024",
+      "quote": "Noise reduced by about 10 dBA (58-65 dBA to 48-55 dBA range)",
+      "url": "https://www.pwcva.gov/assets/2024-10/Great%20Oak%20Update%20-%20DCOAG%2023%20Oct.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ns_go_better": {
+      "publisher": "Great Oak residents, presentation to Prince William County’s advisory group, 23 October 2024",
+      "quote": "After 2.5 years the AWS data center noise in Great Oak is better but not resolved",
+      "url": "https://www.pwcva.gov/assets/2024-10/Great%20Oak%20Update%20-%20DCOAG%2023%20Oct.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "es_dc_why": {
+      "publisher": "SpainDC (Spain’s data-centre association), yearly report 2025, on why DNV’s figure is higher than its own, in Spanish",
+      "quote": "La diferencia clave es que nosotros no sólo hemos tenido en cuenta el PUE y el factor de carga, sino también la utilización de la capacidad.",
+      "url": "https://spaindc.com/wp-content/uploads/2025/09/SpainDC-Informe-Anual-2025_.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "br_ccee": {
+      "publisher": "TeleSíntese, December 2026, on a study by NIC.br with the government’s energy planner EPE, from power-market records, in Portuguese",
+      "quote": "Essas instalações consumiram 2,17 terawatts-hora (TWh) em 2025",
+      "url": "https://telesintese.com.br/data-centers-usam-apenas-45-da-carga-eletrica-contratada/",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "br_126": {
+      "publisher": "TeleSíntese, December 2026, on a study by NIC.br with the government’s energy planner EPE, from power-market records, in Portuguese",
+      "quote": "O levantamento identificou 126 unidades consumidoras",
+      "url": "https://telesintese.com.br/data-centers-usam-apenas-45-da-carga-eletrica-contratada/",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nl_nota": {
+      "publisher": "Dutch government, public summary of its national planning document (Nota Ruimte), November 2026, in Dutch",
+      "quote": "zoals grootschalige bedrijfsvestigingen voor maakindustrie, logistiek, datacenters of clusters daarvan",
+      "url": "https://www.ruimtelijkeordening.nl/site/binaries/site-content/collections/documents/2026/11/16/publiekssamenvatting-nota-ruimte/publiekssamenvatting-nota-ruimte.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
+    },
+    "de_btd_7218": {
+      "publisher": "German Federal Government, answer to a question in parliament (Bundestag 21/7180), July 2026, in German",
+      "quote": "energieverbrauch in Höhe von 7.218 Gigawattstunden gemeldet",
+      "url": "https://dserver.bundestag.de/btd/21/071/2107180.pdf",
+      "retrieved": "2026-12-31",
+      "kind": "measured",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -13839,6 +14005,16 @@
       "text": "716.263 GWh ≈ 716 GWh, or about 0.72 TWh",
       "expr": "716.263/1000",
       "result": 0.7163
+    },
+    "br_217": {
+      "text": "Portuguese writes 2.17 as 2,17: 2.17 TWh in 2025",
+      "expr": "2+17/100",
+      "result": 2.17
+    },
+    "de_btd": {
+      "text": "German writes 7,218 as 7.218: 7,218 GWh ≈ 7.2 TWh",
+      "expr": "7.218*1000/1000",
+      "result": 7.218
     }
   },
   "ladder": [
@@ -14640,6 +14816,7 @@
       },
       "share": "Data centres focused on AI used about 155 TWh of electricity in 2025, by the IEA’s estimate: more than Sweden’s demand that year, and about a third of what all data centres used.",
       "cites": [
+        "ai_iea_155",
         "iea_485",
         "lbnl_ai",
         "lbnl_us",
@@ -14647,7 +14824,6 @@
         "iea_ai50",
         "aigrowth_triple",
         "ember_se",
-        "ai_iea_155",
         "ai_iea_line",
         "fc_gartner26_ai",
         "ai_pue"
@@ -14734,7 +14910,7 @@
       "you": false,
       "dontknow": [
         "Nobody publishes a count of how many people live within earshot of a data centre.",
-        "Hum hasn’t found a published follow-up on whether Amazon’s new fans and shrouds quietened Great Oak.",
+        "How quiet Great Oak is today. In October 2024 residents said, from their own measurements, that Amazon’s shrouds did little, about 1 decibel, and that the new fans cut the noise by about 10. They called it better but not resolved.",
         "Rules keep changing: in 2023 Prince William County still exempted air-conditioning noise, and was weighing whether to change that."
       ],
       "next": {
@@ -14758,14 +14934,18 @@
         "noise_ffx_study",
         "noise_ffx_generators",
         "noise_chandler_ambient",
-        "noise_chandler_generators"
+        "noise_chandler_generators",
+        "ns_go_shroud",
+        "ns_go_fans",
+        "ns_go_better"
       ],
       "calcs": [],
       "chips": [
         "US evidence",
         "depends on local rules"
       ],
-      "keys": "noise loud sound hum humming neighbour neighbor virginia fairfax arizona chandler living near"
+      "keys": "noise loud sound hum humming neighbour neighbor virginia fairfax arizona chandler living near",
+      "searched": "2026-12-31"
     },
     {
       "slug": "drinking-water",
@@ -15994,7 +16174,8 @@
         "jobs_meta_per_job",
         "jobs_sqm"
       ],
-      "keys": "jobs work workers employment economy local"
+      "keys": "jobs work workers employment economy local",
+      "searched": "2026-12-31"
     },
     {
       "slug": "heat-reuse",
@@ -16049,7 +16230,8 @@
       "calcs": [
         "heat_fortum_twh"
       ],
-      "keys": "heat heating warm district waste denmark finland europe"
+      "keys": "heat heating warm district waste denmark finland europe",
+      "searched": "2026-12-31"
     },
     {
       "slug": "ireland",
@@ -16156,7 +16338,8 @@
       "chips": [
         "counted from meters"
       ],
-      "keys": "ireland irish republic dublin eirgrid cso cru esb percent share country europe grid connection moratorium"
+      "keys": "ireland irish republic dublin eirgrid cso cru esb percent share country europe grid connection moratorium",
+      "searched": "2026-12-31"
     },
     {
       "slug": "uk",
@@ -16258,7 +16441,8 @@
         "Great Britain only",
         "first official count"
       ],
-      "keys": "uk united kingdom britain british great britain england scotland wales london slough neso desnz national grid percent share country"
+      "keys": "uk united kingdom britain british great britain england scotland wales london slough neso desnz national grid percent share country",
+      "searched": "2026-12-31"
     },
     {
       "slug": "india",
@@ -16339,7 +16523,8 @@
         "in_8000"
       ],
       "chips": [],
-      "keys": "india indian mumbai navi mumbai chennai hyderabad bengaluru bangalore delhi noida pune maharashtra bharat coal megawatt capacity"
+      "keys": "india indian mumbai navi mumbai chennai hyderabad bengaluru bangalore delhi noida pune maharashtra bharat coal megawatt capacity",
+      "searched": "2026-12-31"
     },
     {
       "slug": "singapore",
@@ -16358,10 +16543,10 @@
         ],
         "right": 1
       },
-      "result": "About 7% in 2020, and reported at just over a tenth by 2024",
-      "plain": "About 7% in 2020, by the government’s count. A news report puts it at just over a tenth in 2024, almost twice as much.",
-      "reveal": "The government’s figure for 2020 was 3.40 TWh. A news report puts 2024 at about 6.5 TWh, about 1.9 times as much.",
-      "answer": "About 7% of Singapore’s electricity consumption in 2020, or 3.40 TWh, the government told Parliament. In 2019 it was 5.3%, or 2.75 TWh. Eco-Business, a news site, reports about 6.5 TWh in 2024, slightly more than a tenth of the country’s total. That is about 1.9 times the 2020 figure. Singapore is small and short of land and clean power. So in 2019 the government paused new data centres. It lifted the pause in 2022, but new capacity is handed out in small lots: about 80 MW in the first round, and at least 300 MW more planned. In August 2026 it gave out 200 MW, to four companies. Singapore already has more than 70 data centres, with over 1.4 GW of capacity between them. Capacity (MW or GW) is the most power they can draw at once, not the energy they use in a year (TWh). About 94% of Singapore’s electricity was generated from natural gas in 2024. A new law will license every data centre of at least 3 MW and set energy-efficiency rules.",
+      "result": "Slightly more than 10% in 2024",
+      "plain": "Slightly more than 10% in 2024, by the government’s count. In 2020 it was about 7%, so it has grown fast.",
+      "reveal": "The government’s figures: 3.40 TWh in 2020 and about 6.5 TWh in 2024, about 1.9 times as much.",
+      "answer": "Slightly more than 10% of Singapore’s electricity consumption in 2024, or about 6.5 TWh, a minister told Parliament. That is about 1.9 times the 2020 figure of 3.40 TWh, which was about 7%. In 2019 it was 5.3%, or 2.75 TWh. Singapore is small and short of land and clean power. So in 2019 the government paused new data centres. It lifted the pause in 2022, but new capacity is handed out in small lots: about 80 MW in the first round, and at least 300 MW more planned. In August 2026 it gave out 200 MW, to four companies. Singapore already has more than 70 data centres, with over 1.4 GW of capacity between them. Capacity (MW or GW) is the most power they can draw at once, not the energy they use in a year (TWh). About 94% of Singapore’s electricity was generated from natural gas in 2024. A new law will license every data centre of at least 3 MW and set energy-efficiency rules.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Singapore’s share is several times that, because it is a small country and a hub for the region.",
       "you": false,
       "why": "Singapore is a business and internet hub for Southeast Asia, so many companies want their servers there. The country relies heavily on imported natural gas for its power, so more data centres mostly means burning more gas.",
@@ -16383,14 +16568,14 @@
           },
           {
             "value": 6.5,
-            "label": "2024, news report",
-            "how": "Slightly more than a tenth",
-            "source": "sg_2024"
+            "label": "2024, government",
+            "how": "Slightly more than 10% of Singapore’s electricity",
+            "source": "sg_min_65"
           }
         ]
       },
       "dontknow": [
-        "Hum could not find an official figure for any year after 2020. The 2024 figure is from a news report that doesn’t name its source. Ministers were still quoting 7% in 2024.",
+        "Hum found no official figure for 2025.",
         "The government was asked in Parliament in 2025 what share data centres will use once capacity grows. Its written reply gave no percentage.",
         "Nobody knows yet how much of the new capacity will run on low-carbon power, which Singapore would mostly have to import."
       ],
@@ -16399,11 +16584,11 @@
         "bigger": "world-share",
         "closer": "big-data-centre"
       },
-      "share": "Data centres used about 7% of Singapore’s electricity in 2020 (government figure). A 2024 news report puts it at just over a tenth.",
+      "share": "Data centres used slightly more than 10% of Singapore’s electricity in 2024, up from about 7% in 2020 (government figures).",
       "cites": [
+        "sg_min_65",
         "sg_200",
         "sg_2020",
-        "sg_2024",
         "sg_pause",
         "sg_lift",
         "sg_80",
@@ -16414,14 +16599,14 @@
         "sg_law",
         "sg_passed",
         "sg_pq2025",
-        "iea_15",
-        "sg_min2024"
+        "iea_15"
       ],
       "calcs": [
         "sg_x"
       ],
       "chips": [],
-      "keys": "singapore singaporean sg moratorium pause ban jurong asean southeast asia imda natural gas island city"
+      "keys": "singapore singaporean sg moratorium pause ban jurong asean southeast asia imda natural gas island city",
+      "searched": "2026-12-31"
     },
     {
       "slug": "bill-dollars",
@@ -16586,15 +16771,15 @@
         ],
         "right": 2
       },
-      "result": "About a quarter, more than in any other US state",
-      "plain": "About a quarter in 2023, more than in any other US state. Across the whole US, data centres use about 4.7%.",
-      "reveal": "EPRI estimates 25.59% in 2023, or about 33.9 TWh. Across the whole US the share was about 4.7% in 2024.",
-      "answer": "About a quarter. EPRI, a US electricity research institute, estimates that data centres used 25.59% of the electricity consumed in Virginia in 2023. That is about 33.9 TWh (Hum’s arithmetic). EPRI says data centres use more power in Virginia than in any other state. Dominion Energy, Virginia’s biggest power company, said in October 2025 that more than 25% of its Virginia sales go to data centres. The reason is Northern Virginia, the largest data-centre market in the world. It holds 13% of the world’s reported data-centre capacity, a state audit found. Loudoun County alone has about half of Virginia’s data-centre industry. For years this did not show: the state’s energy demand was flat from 2006 to 2020. Then it climbed. From 2019 to 2023, electricity sales to commercial customers grew by 14 billion kWh, the most of any US state. A forecast made for the state’s auditors says Virginia’s demand for power would double within 10 years if nothing held it back, with data centres the main driver. EPRI’s own simple projection puts data centres at 36% of Virginia’s electricity by 2030, averaged across its four scenarios, and almost 50% in the highest one.",
+      "result": "About 31% in 2025, by the state’s own energy plan",
+      "plain": "About 31% in 2025, by the state’s own energy plan. A research institute put it at about a quarter in 2023. Across the whole US, data centres use about 4.7%.",
+      "reveal": "The state’s energy plan says about 31% in 2025. EPRI, a research institute, estimates 25.59% in 2023, or about 33.9 TWh. Across the whole US the share was about 4.7% in 2024.",
+      "answer": "Close to a third. The state’s energy plan of October 2026 says data centres used about 31% of the electricity consumed in Virginia in 2025. It doesn’t say how that was worked out. EPRI, a US electricity research institute, estimates that data centres used 25.59% of the electricity consumed in Virginia in 2023. That is about 33.9 TWh (Hum’s arithmetic). EPRI says data centres use more power in Virginia than in any other state. Dominion Energy, Virginia’s biggest power company, said in October 2025 that more than 25% of its Virginia sales go to data centres. The reason is Northern Virginia, the largest data-centre market in the world. It holds 13% of the world’s reported data-centre capacity, a state audit found. Loudoun County alone has about half of Virginia’s data-centre industry. For years this did not show: the state’s energy demand was flat from 2006 to 2020. Then it climbed. From 2019 to 2023, electricity sales to commercial customers grew by 14 billion kWh, the most of any US state. A forecast made for the state’s auditors says Virginia’s demand for power would double within 10 years if nothing held it back, with data centres the main driver. EPRI’s own simple projection puts data centres at 36% of Virginia’s electricity by 2030, averaged across its four scenarios, and almost 50% in the highest one.",
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). Virginia’s share is far above both.",
       "you": false,
       "why": "Northern Virginia was an early home of the internet, and data centres like to sit close to each other. So one state ended up with 13% of the world’s reported data-centre capacity, and about half of that state’s industry is in a single county, Loudoun.",
       "points": {
-        "title": "Share of electricity consumption used by data centres (Virginia 2023; US and world 2024)",
+        "title": "Share of electricity consumption used by data centres (Virginia 2023 and 2025; US and world 2024)",
         "unit": "% of electricity",
         "items": [
           {
@@ -16614,11 +16799,17 @@
             "label": "Virginia, 2023",
             "how": "EPRI estimate",
             "source": "va_epri_row"
+          },
+          {
+            "value": 31,
+            "label": "Virginia, 2025",
+            "how": "The state’s energy plan",
+            "source": "va_plan_31"
           }
         ]
       },
       "dontknow": [
-        "Nobody meters every data centre in Virginia and publishes the total. EPRI’s figure is an estimate for 2023, and Hum found no official state figure for later years.",
+        "No measured total is published for Virginia. The 31% and the 25.59% come from different places and may not be worked out the same way. Since 2026 the state has taxed data centres on each kilowatt-hour they use, so it should have a count, but Hum has found only the money collected.",
         "Dominion’s “more than 25%” covers only Dominion’s own sales. It leaves out data centres served by electric co-operatives, where the state’s auditors expect most of the growth (about 60%).",
         "The 2030 figures are simple projections, not plans. EPRI applied national growth rates to every state, and says growth is unlikely to be spread evenly.",
         "The forecast that demand would double within 10 years assumes nothing holds data centres back. The auditors say building enough power stations and power lines for that would be very difficult."
@@ -16628,8 +16819,9 @@
         "bigger": "world-share",
         "closer": "bills"
       },
-      "share": "Data centres use about a quarter of Virginia’s electricity (EPRI, 2023). Across the whole US it’s about 4.7%.",
+      "share": "Data centres used about 31% of Virginia’s electricity in 2025, by the state’s own energy plan. Across the whole US it’s about 4.7%.",
       "cites": [
+        "va_plan_31",
         "va_epri_quarter",
         "va_epri_row",
         "va_epri_most",
@@ -16648,13 +16840,16 @@
         "va_jlarc_difficult",
         "va_eia_14",
         "usshare_2024",
-        "iea_15"
+        "iea_15",
+        "va_tax",
+        "va_tax_paid"
       ],
       "calcs": [
         "va_twh"
       ],
       "chips": [],
-      "keys": "virginia loudoun ashburn dominion northern nova data center alley state usa america"
+      "keys": "virginia loudoun ashburn dominion northern nova data center alley state usa america",
+      "searched": "2026-12-31"
     },
     {
       "slug": "germany",
@@ -16755,11 +16950,13 @@
         "iea_15",
         "iea_485",
         "de_reg_485",
-        "de_reg_72"
+        "de_reg_72",
+        "de_btd_7218"
       ],
       "calcs": [
         "de_world_share",
-        "de_reg_twh"
+        "de_reg_twh",
+        "de_btd"
       ],
       "chips": [],
       "keys": "germany german deutschland frankfurt rhein main de-cix rechenzentren enefg berlin europe",
@@ -16864,7 +17061,8 @@
         "tx_queue_x"
       ],
       "chips": [],
-      "keys": "texas ercot dallas fort worth houston austin san antonio abilene stargate oncor centerpoint puc large load crypto bitcoin mining queue interconnection state usa america; senate bill 6; sb 6"
+      "keys": "texas ercot dallas fort worth houston austin san antonio abilene stargate oncor centerpoint puc large load crypto bitcoin mining queue interconnection state usa america; senate bill 6; sb 6",
+      "searched": "2026-12-31"
     },
     {
       "slug": "oregon",
@@ -16928,7 +17126,7 @@
       },
       "dontknow": [
         "Nobody meters every data centre in Oregon and publishes the total. The two statewide figures are estimates and they are far apart: 11.39% for 2023 (EPRI) and about 23% for 2025 (ECOnorthwest).",
-        "Hum could not find the full ECOnorthwest study online, so the 23% is quoted from OPB’s report. The 14.0 TWh is from the authors’ own preliminary slides of July 2026, which may differ from the final study.",
+        "The 23% is worked out from the size of each site, not read from meters. The full study of September 2026 says figures by site aren’t available.",
         "The PUC’s 15 percent covers only investor-owned power companies. The PUC says it lacks visibility into data centres outside their territories.",
         "Water use is hard to see. Oregon’s Data Center Advisory Committee heard that non-disclosure agreements can make it difficult for the public to learn how much city water one data centre uses. The Dalles figure came out through a public records request.",
         "The 2030 figures are forecasts, and the forecasters use different methods.",
@@ -16962,7 +17160,9 @@
         "or_dcac_nda",
         "or_epri_draw",
         "usshare_2024",
-        "iea_15"
+        "iea_15",
+        "or_full_23",
+        "or_full_why"
       ],
       "calcs": [
         "or_twh",
@@ -16970,7 +17170,8 @@
         "or_water_l"
       ],
       "chips": [],
-      "keys": "oregon the dalles hillsboro prineville boardman umatilla morrow portland pge portland general electric pacific power pacificorp bpa bonneville google amazon power act hb 3546 water columbia state usa america"
+      "keys": "oregon the dalles hillsboro prineville boardman umatilla morrow portland pge portland general electric pacific power pacificorp bpa bonneville google amazon power act hb 3546 water columbia state usa america",
+      "searched": "2026-12-31"
     },
     {
       "slug": "canada",
@@ -17070,7 +17271,8 @@
       "chips": [
         "an estimate, not a count"
       ],
-      "keys": "canada canadian ontario quebec québec alberta british columbia bc toronto montreal montréal vancouver calgary edmonton hydro hydro-québec hydro-quebec ieso aeso cer nrcan percent share country province"
+      "keys": "canada canadian ontario quebec québec alberta british columbia bc toronto montreal montréal vancouver calgary edmonton hydro hydro-québec hydro-quebec ieso aeso cer nrcan percent share country province",
+      "searched": "2026-12-31"
     },
     {
       "slug": "australia",
@@ -17158,7 +17360,8 @@
         "main eastern grid only",
         "forecasts are forecasts"
       ],
-      "keys": "australia australian aussie nem aemo esoo new south wales nsw sydney victoria melbourne queensland brisbane south australia adelaide tasmania western australia perth canberra percent share country state"
+      "keys": "australia australian aussie nem aemo esoo new south wales nsw sydney victoria melbourne queensland brisbane south australia adelaide tasmania western australia perth canberra percent share country state",
+      "searched": "2026-12-31"
     },
     {
       "slug": "spain",
@@ -17179,8 +17382,8 @@
       },
       "result": "Between 0.3% and 2.4% in 2024: the figures don’t agree",
       "plain": "Somewhere between 0.3% and 2.4% in 2024. The EU’s statistics office has the lowest figure, a consultancy the highest. Projects with grid permits add up to far more than is running today.",
-      "reveal": "0.3%, in the figures of the EU’s statistics office. A consultancy’s estimate is about 8 times as high. Hum found no explanation for the gap.",
-      "answer": "Between 0.3% and 2.4% in 2024, because the published figures don’t agree. Eurostat, the EU’s statistics office, has the lowest: 0.3% of Spain’s electricity in 2024. That is about 0.72 TWh. The association of Spanish electricity companies estimated 1.7 to 3.5 TWh, or about 0.7% to 1.4%. The consultancy DNV has the highest: more than 6 TWh. Red Eléctrica, the grid operator, put the country’s total demand that year at 248,811 GWh, about 249 TWh, so that is about 2.4%. The highest is about 8 times the lowest, and Hum found no explanation of the gap. DNV expects about 12 TWh in 2030 and says it could reach 26 TWh in 2050. Those are forecasts. DNV says new sites, especially around Madrid and Barcelona, have driven the growth so far. The bigger story is what has been asked for. The government says data-centre projects have been given rights to connect more than 12 GW to the grid since 2021. That is capacity, not energy, and a permit is not a building. For scale, the highest demand on mainland Spain’s grid in 2025 was 40,070 MW, about 40 GW. So the permits add up to about 30% of that peak. Spain’s own AI strategy expects data centres to need only 3.5 to 4 GW of electricity demand in 2030. The permits are more than 3 times that. The IEA says the projects planned in Spain are seven times larger on average than the data centres running today. New rules became law on 20 November 2026. Data centres that ask for 10 MW or more, and connect after that, have to cover 80% of their electricity use with new renewable power, matched hour by hour, and meet strict limits for energy and water. Data centres with 500 kW or more of computing power have to send their energy and water data to the ministry every year, to be published.",
+      "reveal": "0.3%, in the figures of the EU’s statistics office. A consultancy’s estimate is about 8 times as high. The industry says the highest one counts capacity that stands unused.",
+      "answer": "Between 0.3% and 2.4% in 2024, because the published figures don’t agree. Eurostat, the EU’s statistics office, has the lowest: 0.3% of Spain’s electricity in 2024. That is about 0.72 TWh. The association of Spanish electricity companies estimated 1.7 to 3.5 TWh, or about 0.7% to 1.4%. The consultancy DNV has the highest: more than 6 TWh. Red Eléctrica, the grid operator, put the country’s total demand that year at 248,811 GWh, about 249 TWh, so that is about 2.4%. The highest is about 8 times the lowest. The data-centre association says DNV’s is higher because it doesn’t allow for capacity that stands unused. Hum found no explanation for Eurostat’s low figure. DNV expects about 12 TWh in 2030 and says it could reach 26 TWh in 2050. Those are forecasts. DNV says new sites, especially around Madrid and Barcelona, have driven the growth so far. The bigger story is what has been asked for. The government says data-centre projects have been given rights to connect more than 12 GW to the grid since 2021. That is capacity, not energy, and a permit is not a building. For scale, the highest demand on mainland Spain’s grid in 2025 was 40,070 MW, about 40 GW. So the permits add up to about 30% of that peak. Spain’s own AI strategy expects data centres to need only 3.5 to 4 GW of electricity demand in 2030. The permits are more than 3 times that. The IEA says the projects planned in Spain are seven times larger on average than the data centres running today. New rules became law on 20 November 2026. Data centres that ask for 10 MW or more, and connect after that, have to cover 80% of their electricity use with new renewable power, matched hour by hour, and meet strict limits for energy and water. Data centres with 500 kW or more of computing power have to send their energy and water data to the ministry every year, to be published.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). Depending on which figure is right, Spain is far below that or well above it.",
       "you": false,
       "why": "The government says Spain attracts data centres because of where it sits, its climate and its lead in renewable power. That is why requests have run far ahead of what is built.",
@@ -17209,7 +17412,7 @@
         ]
       },
       "dontknow": [
-        "Which figure is right. Eurostat’s 0.3% and DNV’s 2.4% are for the same year. They may not count the same data centres, but Hum found no explanation.",
+        "Which figure is right. Eurostat’s 0.3% and DNV’s 2.4% are for the same year. The industry has explained why DNV’s is high, but Hum found nothing on which data centres Eurostat’s counts.",
         "How much will be built. Permits and announcements are not data centres. The IEA says that if every announced project were built, data-centre capacity in countries like Spain would be around 10% of today’s peak demand, and that not all of them will be completed. Grid permits add up to more than that.",
         "How much water Spain’s data centres use. Hum found no official figure, for the country or for regions such as Aragón.",
         "How much of it is AI. Nobody publishes that for Spain."
@@ -17240,7 +17443,8 @@
         "es_iea_peak",
         "es_iea_notall",
         "iea_15",
-        "es_eu_gwh"
+        "es_eu_gwh",
+        "es_dc_why"
       ],
       "calcs": [
         "es_aelec_low",
@@ -17275,7 +17479,7 @@
       "result": "About 1.7% in 2024, by an industry estimate",
       "plain": "About 1.7% in 2024, by a tech industry estimate, not a count from meters. Government planners expect about 3.1% by 2036.",
       "reveal": "That’s 11.3 TWh, by Brazil’s tech industry association. The government’s planners forecast 30 TWh a year by 2036.",
-      "answer": "About 1.7% of Brazil’s electricity consumption in 2024, by an estimate from Brasscom, the country’s tech industry association. That is 11.3 TWh out of 650.4 TWh. It is a calculation, not a count from meters, and there is no official figure for today. Brazil’s Energy Research Office (EPE) plans the country’s energy with the government, and it publishes forecasts. In its plan to 2036, data centres use 30 TWh a year by 2036. That would be about 3.1% of the 979 TWh Brazil is forecast to use that year (Hum’s arithmetic). EPE calls data centres the main driver of growth in electricity use by shops and services. Its chart of big new loads shows data centres at 3 TWh in 2026, so its forecast is a rise of about 10 times in ten years. EPE says requests from data-centre projects to connect to the main grid went up in 2025. It also says the real growth will depend on how fast the planned investments happen. In September 2026 Brazil passed a law called Redata that gives data centres tax breaks. To qualify, a data centre must cover all of its electricity demand with renewable or low-emission sources. It must also use no more than five hundredths of a litre of water per kWh, checked every year.",
+      "answer": "About 1.7% of Brazil’s electricity consumption in 2024, by an estimate from Brasscom, the country’s tech industry association. That is 11.3 TWh out of 650.4 TWh. It is a calculation, not a count from meters, and there is no official total. A study with the government’s energy planner found 2.17 TWh in 2025 in power-market records, but only for 126 supply points that buy on the open market. Brazil’s Energy Research Office (EPE) plans the country’s energy with the government, and it publishes forecasts. In its plan to 2036, data centres use 30 TWh a year by 2036. That would be about 3.1% of the 979 TWh Brazil is forecast to use that year (Hum’s arithmetic). EPE calls data centres the main driver of growth in electricity use by shops and services. Its chart of big new loads shows data centres at 3 TWh in 2026, so its forecast is a rise of about 10 times in ten years. EPE says requests from data-centre projects to connect to the main grid went up in 2025. It also says the real growth will depend on how fast the planned investments happen. In September 2026 Brazil passed a law called Redata that gives data centres tax breaks. To qualify, a data centre must cover all of its electricity demand with renewable or low-emission sources. It must also use no more than five hundredths of a litre of water per kWh, checked every year.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). If the industry estimate is right, Brazil’s 1.7% is close to the world average.",
       "you": false,
       "why": "EPE says Brazil’s electricity is among the most renewable in the world. That draws data-centre companies that want clean power, and the Redata law is meant to draw more.",
@@ -17305,16 +17509,20 @@
         "br_epe_renewable",
         "br_redata_energy",
         "br_redata_water",
-        "iea_15"
+        "iea_15",
+        "br_ccee",
+        "br_126"
       ],
       "calcs": [
         "br_brasscom_en",
         "br_share_2036",
         "br_large_2026",
-        "br_x10"
+        "br_x10",
+        "br_217"
       ],
       "chips": [],
-      "keys": "brazil brazilian brasil sao paulo são paulo rio de janeiro ceara ceará fortaleza epe redata latin america south america"
+      "keys": "brazil brazilian brasil sao paulo são paulo rio de janeiro ceara ceará fortaleza epe redata latin america south america",
+      "searched": "2026-12-31"
     },
     {
       "slug": "africa",
@@ -17403,7 +17611,8 @@
       ],
       "chips": [],
       "keys": "nigeria nigerian lagos abuja kenya nairobi south africa johannesburg cape town egypt cairo ghana accra morocco ethiopia african continent diesel generator generators megawatt capacity",
-      "news": "2026-12-31"
+      "news": "2026-12-31",
+      "searched": "2026-12-31"
     },
     {
       "slug": "uae",
@@ -17463,7 +17672,7 @@
         "Hum could not find an official figure from the UAE government or its power and water companies for how much electricity data centres use. The 3 TWh is one research firm’s estimate.",
         "The estimates don’t fit together. Added up, the UAE and Saudi estimates are about 3.4 times the IEA’s figure for the whole Middle East. They may count different things.",
         "Nobody knows how much of the announced capacity will be built, or how hard it will run. The IEA says the delay or cancellation of a single project could change the outlook for the region.",
-        "Hum found no figures for Qatar, Kuwait, Bahrain or Oman."
+        "Hum found no official or measured figures for Qatar, Kuwait, Bahrain or Oman."
       ],
       "next": {
         "deeper": "new-gas-plants",
@@ -17501,7 +17710,8 @@
         "ae_gap"
       ],
       "chips": [],
-      "keys": "uae united arab emirates emirati dubai abu dhabi sharjah saudi arabia riyadh qatar doha kuwait bahrain oman gulf gcc middle east stargate g42 khazna openai humain desert"
+      "keys": "uae united arab emirates emirati dubai abu dhabi sharjah saudi arabia riyadh qatar doha kuwait bahrain oman gulf gcc middle east stargate g42 khazna openai humain desert",
+      "searched": "2026-12-31"
     },
     {
       "slug": "homework",
@@ -17728,7 +17938,8 @@
         "local rules",
         "growing fast"
       ],
-      "keys": "phoenix arizona az mesa chandler tempe goodyear tucson scottsdale maricopa srp salt river project aps desert drought colorado river water"
+      "keys": "phoenix arizona az mesa chandler tempe goodyear tucson scottsdale maricopa srp salt river project aps desert drought colorado river water",
+      "searched": "2026-12-31"
     },
     {
       "slug": "ireland-bills",
@@ -18045,7 +18256,8 @@
         "industry figures",
         "grid strain"
       ],
-      "keys": "queretaro querétaro mexico méxico mexican colon colón el marques el marqués san juan del rio cfe conagua latin america water agua centros de datos drought sequia sequía aquifer aquifers"
+      "keys": "queretaro querétaro mexico méxico mexican colon colón el marques el marqués san juan del rio cfe conagua latin america water agua centros de datos drought sequia sequía aquifer aquifers",
+      "searched": "2026-12-31"
     },
     {
       "slug": "loudoun",
@@ -18096,7 +18308,7 @@
       },
       "dontknow": [
         "Nobody publishes how many of the county’s noise complaints are about data centres.",
-        "Nobody has published what the home tax rate would be without data centres, or what the new power lines and substations will cost Loudoun households.",
+        "What the new power lines and substations will cost Loudoun households: Hum found no figure. On tax, county staff worked out in 2022 that without data centres the rate would have had to be $1.43 per $100 of value that year instead of $0.895, to pay for the same services. Hum found no newer county figure.",
         "The county gives data centres’ share of drinking water on an average day, not on the hottest days, when cooling needs the most.",
         "The 952 million gallons is the Piedmont Environmental Council’s figure; the council campaigns on how land in the region is used."
       ],
@@ -18128,14 +18340,16 @@
         "ldn_pause",
         "va_jlarc_13",
         "va_epri_quarter",
-        "va_epri_row"
+        "va_epri_row",
+        "ldn_no_dc"
       ],
       "calcs": [],
       "chips": [
         "county figures",
         "local costs"
       ],
-      "keys": "loudoun county ashburn sterling leesburg data center alley northern virginia nova tax taxes budget revenue noise substations substation power lines transmission generators loudoun water reclaimed"
+      "keys": "loudoun county ashburn sterling leesburg data center alley northern virginia nova tax taxes budget revenue noise substations substation power lines transmission generators loudoun water reclaimed",
+      "searched": "2026-12-31"
     },
     {
       "slug": "air-pollution",
@@ -18425,7 +18639,8 @@
         "US evidence",
         "mostly Virginia"
       ],
-      "keys": "diesel generator generators backup back-up emergency engine engines fumes smoke exhaust test testing hours permit permits nitrogen virginia california; backup power; diesel fumes"
+      "keys": "diesel generator generators backup back-up emergency engine engines fumes smoke exhaust test testing hours permit permits nitrogen virginia california; backup power; diesel fumes",
+      "searched": "2026-12-31"
     },
     {
       "slug": "everyday-things",
@@ -18600,7 +18815,8 @@
         "four sites measured",
         "satellite paper not peer-reviewed"
       ],
-      "keys": "heat hot hotter heating warm warmer warming temperature temperatures degrees island islands neighbourhood neighborhood nearby next door downwind phoenix arizona chandler mesa summer waste weather climate local; heat island; heat islands; data heat island; urban heat island"
+      "keys": "heat hot hotter heating warm warmer warming temperature temperatures degrees island islands neighbourhood neighborhood nearby next door downwind phoenix arizona chandler mesa summer waste weather climate local; heat island; heat islands; data heat island; urban heat island",
+      "searched": "2026-12-31"
     },
     {
       "slug": "chile",
@@ -18646,7 +18862,7 @@
       "dontknow": [
         "How much water all of Santiago’s data centres use together. Hum found no official total. A resident who follows the issue says that people know the companies’ water rights, but not how much they really pump.",
         "What Google’s new Cerrillos site will use in practice. It isn’t built, and residents say Google still holds its rights to the water there.",
-        "How much electricity Chile’s data centres use in a year. The grid operator’s published forecast is in MW, which is demand at one moment, and Hum couldn’t find a yearly total.",
+        "How much electricity Chile’s data centres really use. The grid operator takes about 0.9 TWh for 2025, and expects 3.66 to 4.13 TWh a year by 2046. The first is its estimate, not a count from meters.",
         "How much of any of this is for AI."
       ],
       "next": {
@@ -18677,7 +18893,8 @@
         "cl_rule_date",
         "cl_rights",
         "iea_15",
-        "cl_g_sb"
+        "cl_g_sb",
+        "cl_cen_twh"
       ],
       "calcs": [
         "cl_l_2025",
@@ -18843,7 +19060,8 @@
         "la_reg_share"
       ],
       "chips": [],
-      "keys": "louisiana meta hyperion richland parish holly ridge rayville entergy gas plants pointe coupee baton rouge new orleans bills water aquifer jobs facebook"
+      "keys": "louisiana meta hyperion richland parish holly ridge rayville entergy gas plants pointe coupee baton rouge new orleans bills water aquifer jobs facebook",
+      "searched": "2026-12-31"
     },
     {
       "slug": "south-africa",
@@ -19019,7 +19237,8 @@
         "cn_total_twh"
       ],
       "chips": [],
-      "keys": "china chinese prc beijing shanghai shenzhen guangdong inner mongolia guizhou gansu ningxia nea caict eastern data western computing 中国 数据中心 算力 用电量 asia"
+      "keys": "china chinese prc beijing shanghai shenzhen guangdong inner mongolia guizhou gansu ningxia nea caict eastern data western computing 中国 数据中心 算力 用电量 asia",
+      "searched": "2026-12-31"
     },
     {
       "slug": "japan",
@@ -19120,7 +19339,8 @@
         "jp_tepco_peak"
       ],
       "chips": [],
-      "keys": "japan japanese nippon tokyo osaka inzai chiba akishima hino koto occto tepco kansai hokkaido tomakomai kyushu meti 日本 データセンター 電力 消費電力 asia"
+      "keys": "japan japanese nippon tokyo osaka inzai chiba akishima hino koto occto tepco kansai hokkaido tomakomai kyushu meti 日本 データセンター 電力 消費電力 asia",
+      "searched": "2026-12-31"
     },
     {
       "slug": "malaysia",
@@ -19215,7 +19435,8 @@
         "my_approved_peak"
       ],
       "chips": [],
-      "keys": "malaysia malaysian kuala lumpur kl selangor cyberjaya negeri sembilan penang sarawak sabah johor tnb tenaga nasional suruhanjaya tenaga energy commission pusat data elektrik tariff tarif bil asean southeast asia"
+      "keys": "malaysia malaysian kuala lumpur kl selangor cyberjaya negeri sembilan penang sarawak sabah johor tnb tenaga nasional suruhanjaya tenaga energy commission pusat data elektrik tariff tarif bil asean southeast asia",
+      "searched": "2026-12-31"
     },
     {
       "slug": "johor-water",
@@ -19307,7 +19528,8 @@
         "my_joh_x"
       ],
       "chips": [],
-      "keys": "johor johor bahru jb kulai sedenak gelang patah iskandar puteri pasir gudang ulu tiram malaysia water span ranhill saj reclaimed water air pusat data drought tier 1 tier 2"
+      "keys": "johor johor bahru jb kulai sedenak gelang patah iskandar puteri pasir gudang ulu tiram malaysia water span ranhill saj reclaimed water air pusat data drought tier 1 tier 2",
+      "searched": "2026-12-31"
     },
     {
       "slug": "ohio",
@@ -19328,7 +19550,7 @@
       "result": "About 6% in 2024-25, by Hum’s sum from a Harvard-led study. An older estimate is far lower",
       "plain": "About 6% in 2024-25, by Hum’s sum from a Harvard-led study of the largest sites. An older estimate said 1.58% in 2023. Nobody measures the total. Far more is under contract.",
       "reveal": "The study puts Ohio’s 38 largest data centres at about 9 TWh in a year, out of roughly 150 TWh used in the state. EPRI had estimated 1.58% for all of them in 2023.",
-      "answer": "Nobody measures it, and the estimates are far apart. A Harvard-led study, published in November 2026, looked only at the largest data centres. It estimates that 38 of them in Ohio used about 9 TWh in the year to April 2025. That is about 6% of Ohio’s electricity (Hum’s arithmetic). Grist reports that the study is likely an undercount, because it covers only the large sites its authors could verify. EPRI, a US electricity research institute, had a much lower figure for 2023: 1.58%, or about 2.4 TWh, for all of the state’s data centres. The power company’s own figure falls between the two. AEP Ohio says demand from data centres in central Ohio grew from 100 MW in 2020 to around 600 MW in 2024. At full power all year, 600 MW would come to about 5.3 TWh. More is coming, but how much is disputed. An Ohio State University study says six big companies could use more than 15 TWh a year in Ohio by 2030, about one-tenth of all the electricity sold there in 2024. That is a scenario, not a precise forecast. AEP Ohio, the state’s largest power company, has signed contracts for 17.8 GW of data-centre demand, to come online by 2035. A contract is not a building, and critics question these forecasts. In July 2025 the state regulator, PUCO, approved a rule for new, large data centres in AEP Ohio’s area. They must pay for at least 85% of the capacity they sign up for, for up to 12 years, even if they use less. Amazon, Google, Microsoft and Meta opposed the deal behind it. Requests then fell from 30 GW to 5.6 GW, E&E News reports. For homes, a University of Pennsylvania researcher estimates that data centres added about $10 a month to bills in Ohio between mid-2025 and mid-2026. Some sites bring their own power. In 2025 the state’s siting board approved, or was asked for, over 2,000 MW of plants that serve one user directly. In June 2026 it approved a 250 MW gas plant for a Meta data centre in Licking County. On 17 December 2026 lawmakers passed a data-centre bill and sent it to the governor. It would cap tax breaks at 50%, add a tax of $50,000 per megawatt of peak demand, require separate electricity rates and water reports, and ban secrecy agreements with local officials.",
+      "answer": "Nobody measures it, and the estimates are far apart. A Harvard-led study, published in November 2026, looked only at the largest data centres. It estimates that 38 of them in Ohio used about 9 TWh in the year to April 2025. That is about 6% of Ohio’s electricity (Hum’s arithmetic). Grist reports that the study is likely an undercount, because it covers only the large sites its authors could verify. EPRI, a US electricity research institute, had a much lower figure for 2023: 1.58%, or about 2.4 TWh, for all of the state’s data centres. The power company’s own figure falls between the two. AEP Ohio says demand from data centres in central Ohio grew from 100 MW in 2020 to around 600 MW in 2024. At full power all year, 600 MW would come to about 5.3 TWh. More is coming, but how much is disputed. An Ohio State University study says six big companies could use more than 15 TWh a year in Ohio by 2030, about one-tenth of all the electricity sold there in 2024. That is a scenario, not a precise forecast. AEP Ohio, the state’s largest power company, has signed contracts for 17.8 GW of data-centre demand, to come online by 2035. A contract is not a building, and critics question these forecasts. In July 2025 the state regulator, PUCO, approved a rule for new, large data centres in AEP Ohio’s area. They must pay for at least 85% of the capacity they sign up for, for up to 12 years, even if they use less. Amazon, Google, Microsoft and Meta opposed the deal behind it. Requests then fell from 30 GW to 5.6 GW, E&E News reports. For homes, a University of Pennsylvania researcher estimates that data centres added about $10 a month to bills in Ohio between mid-2025 and mid-2026. Some sites bring their own power. In 2025 the state’s siting board approved, or was asked for, over 2,000 MW of plants that serve one user directly. In June 2026 it approved a 250 MW gas plant for a Meta data centre in Licking County. On 17 December 2026 lawmakers passed a data-centre bill and sent it to the governor. It would cap tax breaks at 50%, make data centres with a new local tax break pay at least $25,000 a year per megawatt of peak demand, require separate electricity rates and water reports, and ban secrecy agreements with local officials.",
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). By Hum’s sum Ohio is above both. By EPRI’s older estimate it was close to the world’s average.",
       "you": false,
       "why": "Most of Ohio’s data centres are in the middle of the state, around Columbus. The state’s consumer advocate says land, power lines and nearby customers draw them there. The state also gives them tax breaks, worth nearly $1.6 billion in 2025. In May 2026 the governor stopped taking new requests for them while lawmakers studied the issue.",
@@ -19405,7 +19627,8 @@
         "oh_tax_16",
         "oh_tax_pause",
         "usshare_2024",
-        "iea_15"
+        "iea_15",
+        "oh_25k"
       ],
       "calcs": [
         "oh_share",
@@ -19415,7 +19638,8 @@
         "bd_ohio"
       ],
       "chips": [],
-      "keys": "ohio columbus new albany licking county cleveland cincinnati dayton toledo akron central ohio aep firstenergy duke puco occ hb 646 house bill 646 tariff meta google amazon intel state usa america"
+      "keys": "ohio columbus new albany licking county cleveland cincinnati dayton toledo akron central ohio aep firstenergy duke puco occ hb 646 house bill 646 tariff meta google amazon intel state usa america",
+      "searched": "2026-12-31"
     },
     {
       "slug": "california",
@@ -19516,7 +19740,8 @@
         "ca2_57"
       ],
       "chips": [],
-      "keys": "california santa clara silicon valley san jose san francisco bay area los angeles vernon monterey park sacramento san diego imperial county pg&e pge edison sce svp cec caiso cpuc ab 1577 sb 887 sb 886 newsom ca state usa america"
+      "keys": "california santa clara silicon valley san jose san francisco bay area los angeles vernon monterey park sacramento san diego imperial county pg&e pge edison sce svp cec caiso cpuc ab 1577 sb 887 sb 886 newsom ca state usa america",
+      "searched": "2026-12-31"
     },
     {
       "slug": "memphis",
@@ -19620,7 +19845,8 @@
         "court case still open",
         "company and critics disagree"
       ],
-      "keys": "memphis tennessee xai x.ai elon musk musk grok colossus colossus 2 spacex spacexai southaven mississippi desoto shelby county boxtown whitehaven turbines turbine gas permit permits illegal lawsuit naacp selc mlgw tva data center supercomputer usa america"
+      "keys": "memphis tennessee xai x.ai elon musk musk grok colossus colossus 2 spacex spacexai southaven mississippi desoto shelby county boxtown whitehaven turbines turbine gas permit permits illegal lawsuit naacp selc mlgw tva data center supercomputer usa america",
+      "searched": "2026-12-31"
     },
     {
       "slug": "netherlands",
@@ -19686,7 +19912,7 @@
         "What data centres add to household bills. The grid operators put the cost of a bigger grid at more than 200 billion euros up to 2040 and expect energy bills to rise. Hum found no official figure for the data-centre part.",
         "What Google’s sites use. About two thirds of the data centres that must report marked some of their figures as business secrets.",
         "The full total. CBS leaves out computer rooms that universities, hospitals and other organisations run for themselves. It estimates those at 142 GWh in 2025.",
-        "What the new national rules will say. The government promised a plan for autumn 2026. Hum found no published text when it checked in late December 2026.",
+        "What the new national rules will say. The government promised a plan for autumn 2026. The public summary of its national planning document, from November 2026, names data centres among the things to find room for, but Hum found no new rule in it.",
         "How much of it is AI. Nobody publishes that for the Netherlands."
       ],
       "next": {
@@ -19725,7 +19951,8 @@
         "nl_cbs_mix",
         "nl_cbs_fossil",
         "iea_15",
-        "iea_485"
+        "iea_485",
+        "nl_nota"
       ],
       "calcs": [
         "nl_ms_share",
@@ -19733,7 +19960,8 @@
         "nl_world"
       ],
       "chips": [],
-      "keys": "netherlands dutch holland nederland amsterdam middenmeer hollands kroon eemshaven groningen haarlemmermeer schiphol lelystad zeewolde tennet netcongestie grid congestion netbeheer cbs microsoft google equinix datacenters europe"
+      "keys": "netherlands dutch holland nederland amsterdam middenmeer hollands kroon eemshaven groningen haarlemmermeer schiphol lelystad zeewolde tennet netcongestie grid congestion netbeheer cbs microsoft google equinix datacenters europe",
+      "searched": "2026-12-31"
     },
     {
       "slug": "netherlands-water",
@@ -19900,7 +20128,7 @@
         "How much of the 14 GW will be built, and how hard those sites will run.",
         "What data centres will add to household bills in France. Hum found no official estimate.",
         "How much water each site takes. Arcep’s figure covers the operators it questions, not every data centre in France.",
-        "How much of it is AI. Hum found no official figure for France."
+        "How much of it is AI is only an estimate. The state agency ADEME puts it at 13% for 2025, counting data centres abroad that serve people in France."
       ],
       "next": {
         "deeper": "power-mix",
@@ -19933,14 +20161,16 @@
         "fr_law_date",
         "fr_marseille_rte",
         "fr_marseille_moratoire",
-        "iea_15"
+        "iea_15",
+        "fr_ai_13"
       ],
       "calcs": [
         "fr_commas",
         "fr_world"
       ],
       "chips": [],
-      "keys": "france french français paris île-de-france ile-de-france marseille lyon lille dunkerque hauts-de-france fouju châteauroux rte ademe arcep edf nuclear centres de données europe"
+      "keys": "france french français paris île-de-france ile-de-france marseille lyon lille dunkerque hauts-de-france fouju châteauroux rte ademe arcep edf nuclear centres de données europe",
+      "searched": "2026-12-31"
     },
     {
       "slug": "sweden",
@@ -20050,7 +20280,8 @@
         "se_queue_share"
       ],
       "chips": [],
-      "keys": "sweden swedish sverige stockholm skellefteå skelleftea luleå lulea timrå timra torsboda sundsvall gävle gavle sandviken staffanstorp svenska kraftnät svk vattenfall energimyndigheten google edgeconnex microsoft meta facebook nordic norway finland datorhall europe"
+      "keys": "sweden swedish sverige stockholm skellefteå skelleftea luleå lulea timrå timra torsboda sundsvall gävle gavle sandviken staffanstorp svenska kraftnät svk vattenfall energimyndigheten google edgeconnex microsoft meta facebook nordic norway finland datorhall europe",
+      "searched": "2026-12-31"
     },
     {
       "slug": "water-pollution",

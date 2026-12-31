@@ -281,3 +281,5 @@ de_reg_twh,"German writes 7.2 as 7,2. So the register had 7.2 TWh for 2025",7+2/
 de_reg_third,7.2 of an estimated 21 TWh ≈ a third,7.2/21*100,34.29,,
 nl_g_midden_m3,"13.6 million US gallons × 3.785 litres ≈ 51,000 m³ of drinking water taken in",13.6*1e6*3785/1000/1000,51476,,https://humearth.org/q/netherlands-water
 es_eu_716,"716.263 GWh ≈ 716 GWh, or about 0.72 TWh",716.263/1000,0.7163,,https://humearth.org/q/spain
+br_217,"Portuguese writes 2.17 as 2,17: 2.17 TWh in 2025",2+17/100,2.17,,https://humearth.org/q/brazil
+de_btd,"German writes 7,218 as 7.218: 7,218 GWh ≈ 7.2 TWh",7.218*1000/1000,7.218,,https://humearth.org/q/germany

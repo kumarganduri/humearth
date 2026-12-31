@@ -1,5 +1,5 @@
 {
-  "contentHash": "5751918746862e3e",
+  "contentHash": "b6b1a22a6f64bd6b",
   "builtAt": "2026-12-31",
   "launch": "2026-10-18",
   "deck": [
@@ -1979,11 +1979,11 @@
         ],
         "right": 1
       },
-      "result": "About 7% in 2020, and reported at just over a tenth by 2024",
-      "reveal": "The government’s figure for 2020 was 3.40 TWh. A news report puts 2024 at about 6.5 TWh, about 1.9 times as much.",
+      "result": "Slightly more than 10% in 2024",
+      "reveal": "The government’s figures: 3.40 TWh in 2020 and about 6.5 TWh in 2024, about 1.9 times as much.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Singapore’s share is several times that, because it is a small country and a hub for the region.",
       "you": false,
-      "share": "Data centres used about 7% of Singapore’s electricity in 2020 (government figure). A 2024 news report puts it at just over a tenth.",
+      "share": "Data centres used slightly more than 10% of Singapore’s electricity in 2024, up from about 7% in 2020 (government figures).",
       "points": {
         "title": "Electricity used by Singapore’s data centres (consumption)",
         "unit": "TWh a year",
@@ -2002,9 +2002,9 @@
           },
           {
             "value": 6.5,
-            "label": "2024, news report",
-            "how": "Slightly more than a tenth",
-            "source": "sg_2024"
+            "label": "2024, government",
+            "how": "Slightly more than 10% of Singapore’s electricity",
+            "source": "sg_min_65"
           }
         ]
       }
@@ -2069,13 +2069,13 @@
         ],
         "right": 2
       },
-      "result": "About a quarter, more than in any other US state",
-      "reveal": "EPRI estimates 25.59% in 2023, or about 33.9 TWh. Across the whole US the share was about 4.7% in 2024.",
+      "result": "About 31% in 2025, by the state’s own energy plan",
+      "reveal": "The state’s energy plan says about 31% in 2025. EPRI, a research institute, estimates 25.59% in 2023, or about 33.9 TWh. Across the whole US the share was about 4.7% in 2024.",
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). Virginia’s share is far above both.",
       "you": false,
-      "share": "Data centres use about a quarter of Virginia’s electricity (EPRI, 2023). Across the whole US it’s about 4.7%.",
+      "share": "Data centres used about 31% of Virginia’s electricity in 2025, by the state’s own energy plan. Across the whole US it’s about 4.7%.",
       "points": {
-        "title": "Share of electricity consumption used by data centres (Virginia 2023; US and world 2024)",
+        "title": "Share of electricity consumption used by data centres (Virginia 2023 and 2025; US and world 2024)",
         "unit": "% of electricity",
         "items": [
           {
@@ -2095,6 +2095,12 @@
             "label": "Virginia, 2023",
             "how": "EPRI estimate",
             "source": "va_epri_row"
+          },
+          {
+            "value": 31,
+            "label": "Virginia, 2025",
+            "how": "The state’s energy plan",
+            "source": "va_plan_31"
           }
         ]
       }
@@ -2388,7 +2394,7 @@
         "right": 0
       },
       "result": "Between 0.3% and 2.4% in 2024: the figures don’t agree",
-      "reveal": "0.3%, in the figures of the EU’s statistics office. A consultancy’s estimate is about 8 times as high. Hum found no explanation for the gap.",
+      "reveal": "0.3%, in the figures of the EU’s statistics office. A consultancy’s estimate is about 8 times as high. The industry says the highest one counts capacity that stands unused.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). Depending on which figure is right, Spain is far below that or well above it.",
       "you": false,
       "share": "How much of Spain’s electricity do data centres use? Between 0.3% and 2.4% in 2024: the EU’s figure and a consultancy’s are about 8 times apart. Projects with grid permits add up to more than 12 GW.",
