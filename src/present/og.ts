@@ -11,7 +11,7 @@ import { aiRates, perRequest, requestsPerSecond, simGrids, simulate2030, todayTW
 import { START_ROTATION } from '../globe/earth';
 import { esc, formatMt, formatNumber } from './format';
 import { cardText as drawn, wrapEven } from '../answers/og';
-import { dateWords } from '../answers/render';
+import { dateWords } from '../answers/bits';
 import { resultRange } from './share-preview';
 import { passedFor } from './earth';
 import type { HeroData } from './hero';

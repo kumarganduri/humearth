@@ -7,7 +7,7 @@
 //
 // Hum never sends a request. It takes no side: a figure that makes data centres look good counts the same as one that doesn't.
 
-import { answerUrl, dateWords, esc } from './render';
+import { answerUrl, dateWords, esc } from './bits';
 import type { AnswersSource, MissingAsk, MissingNumber, MissingStatus } from './types';
 
 export const MISSING_PATH = '/missing';

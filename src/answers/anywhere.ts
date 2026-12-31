@@ -13,7 +13,7 @@
 // tab opens empty and the address is only ever set inside it, where the site's click counters don't look.
 
 import { READ_MAX, READ_MIN, READ_PATH, type Browser } from './pure';
-import { esc, SITE } from './render';
+import { esc, SITE } from './bits';
 
 export const ANYWHERE_PATH = '/anywhere';
 export const BUTTON_NAME = 'Read with Hum';

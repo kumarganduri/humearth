@@ -69,7 +69,7 @@ browser:  main.ts ─► fetch series.json ─► slider / Play ─► charts/ra
 
 ## Performance
 - **D10 / 9A:** Instrument Serif 400 latin is self-hosted and preloaded, with a size-adjusted Georgia fallback. Atkinson Next and Mono load normally.
-- **Budget:** first-screen JS stays at or under 90 KB gzipped with no three.js. Lighthouse: LCP at most 2.5 s, CLS at most 0.1.
+- **Budget:** first-screen JS stays at or under 90 KB gzipped with no three.js (25 KB since 31 December 2026). Lighthouse: LCP at most 2.5 s, CLS at most 0.1.
 
 ## Tests (all required)
 - **Unit:**

@@ -1,7 +1,7 @@
 // The bookmark: takes what is selected on any page, with its links, to /where. Same rules as src/answers/anywhere.ts: it loads
 // nothing, the text goes after the # (never sent to a server), and the address is only ever set inside an empty tab, out of
 // reach of the page's own scripts. A comment has a line to itself, and every statement ends in ; or }.
-import { SITE } from '../answers/render';
+import { SITE } from '../answers/bits';
 import { MAX_TEXT } from './parse';
 
 const CODE = String.raw`(() => {

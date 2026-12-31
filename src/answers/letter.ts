@@ -11,7 +11,7 @@
 import { amountText, lines, toWh, type Amount } from './convert';
 import { plannedData, QUESTIONS, readSize, SIZE_UNITS, sizeProblem, sizeUrl } from './planned';
 import type { LocalHome } from './pure';
-import { answerUrl, esc, homesData, sentencesOf, SITE } from './render';
+import { answerUrl, esc, homesData, sentencesOf, SITE } from './bits';
 import type { AnswersSource, Rung } from './types';
 
 export const LETTER_PATH = '/letter';

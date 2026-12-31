@@ -8,7 +8,7 @@
 
 import { amountFromHash, amountText, an, convertCardHtml, convertHash, energyText, lines, POWER_NOTE, readAmount, toWh, type Amount, type Unit } from './convert';
 import type { LocalHome } from './pure';
-import { answerUrl, esc, homesData, SITE } from './render';
+import { answerUrl, esc, homesData, SITE } from './bits';
 import type { Answer, AnswerSource, AnswersSource, Rung } from './types';
 
 export const PLANNED_PATH = '/planned';

@@ -1,6 +1,6 @@
 // /witness ("What the sources said, and when"): the page, and the file its browser check loads (public/data/witness.json).
 // Every count and date comes from data/witness/, which only the weekly check writes.
-import { esc } from '../answers/render';
+import { esc } from '../answers/bits';
 import { day, type QuoteRow } from '../how/sources';
 import { covered, LATE_DAYS, type Checkpoint, type Line, type Witness, type WitnessEvent } from './log';
 

@@ -10,38 +10,17 @@
 
 import { shown } from '../lots/code';
 import { lotPath } from '../lots/words';
-import { esc } from '../present/format';
+import { answerUrl, dateWords, endStop, energy, esc, homesData, ICON, sentencesOf, SITE, topicSlug } from './bits';
 import { needsClaim } from './og';
 import { replySection } from './reply';
 import { missingLine } from './missing';
 import { placesOf, placeUrl } from './places';
 import type { Answer, AnswerSource, AnswersSource, Calc, Category, Correction, Points, Range, Rung, Stamp } from './types';
 
-export { esc };
-export const SITE = 'https://humearth.org';
-export const answerUrl = (slug: string) => `/q/${slug}`;
-export const topicSlug = (c: Category | string) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export { answerUrl, dateWords, endStop, energy, esc, homesData, ICON, sentencesOf, SITE, topicSlug };
 
-export const ICON: Record<Stamp, string> = { YES: '✓', NO: '✕', PARTLY: '◐', 'NOBODY KNOWS': '?' };
 export const CLAIM_CHOICES: [Stamp, string][] = [['YES', 'True'], ['PARTLY', 'Partly true'], ['NO', 'False'], ['NOBODY KNOWS', 'Nobody knows']];
 const PROV: Record<string, string> = { measured: 'Measured', estimate: 'Estimated', company_claim: 'Company says so', forecast: 'Forecast', dataset: 'Data row', rule: 'Rule or law', report: 'News report' };
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-/** "18 Oct 2026" from "2026-10-18", the same everywhere (no locale or time zone involved). */
-export function dateWords(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  return `${d} ${MONTHS[m! - 1]} ${y}`;
-}
-
-/** Energy in the unit that keeps it short, without thousands separators ("28 kWh", not "28,000 Wh"). */
-export function energy(wh: number): string {
-  const f = (v: number) => String(v >= 20 ? Math.round(v) : v >= 10 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100);
-  if (wh >= 1e12) return `${f(wh / 1e12)} TWh`;
-  if (wh >= 1e9) return `${f(wh / 1e9)} GWh`;
-  if (wh >= 1e6) return `${f(wh / 1e6)} MWh`;
-  if (wh >= 1e3) return `${f(wh / 1e3)} kWh`;
-  return `${f(wh)} Wh`;
-}
 
 /** How much bigger a rung is than the one above it, in words. */
 export function timesWords(r: number): string {
@@ -152,8 +131,6 @@ export function citeText(a: Answer, sources: Record<string, AnswerSource>, code?
   return `${first.publisher}, as quoted in Hum, “${a.q}”, ${SITE}${answerUrl(a.slug)} (quote checked ${dateWords(first.retrieved)}${code ? `; number code Hum ${shown(code)}` : ''}).`;
 }
 
-/** A sentence with one stop at its end, whether or not the text already has it. */
-export const endStop = (s: string) => (/[.!?][”"’)]?$/.test(s) ? s : `${s}.`);
 /** The result in words, for link previews and pictures' alt text: the claim where the question isn't it, Hum's verdict,
  *  the result. "NO. No, for ordinary chatting" says no twice, so a result that opens with its own verdict carries on from it. */
 export function resultLine(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'heard'>): string {
@@ -260,20 +237,6 @@ export function placeLine(slug: string): string {
   return placesOf(slug).map((p) => `<p class="no-print"><a class="all-topic" href="${placeUrl(p.slug)}">Everything Hum knows about data centres ${esc(p.where)}</a></p>`).join('\n');
 }
 
-/** A text's sentences. A stop after a single capital ("D.C.", "U.S.") doesn't end one. */
-export function sentencesOf(text: string): string[] {
-  const sentences: string[] = [];
-  let from = 0;
-  for (const m of text.matchAll(/[.!?][”")]?\s+(?=[A-Z“"(])/g)) {
-    if (/(?:^|[^A-Za-z])[A-Z]$/.test(text.slice(Math.max(0, m.index - 2), m.index))) continue;
-    const end = m.index + m[0].length;
-    sentences.push(text.slice(from, end).trimEnd());
-    from = end;
-  }
-  sentences.push(text.slice(from));
-  return sentences;
-}
-
 /** An answer's text in paragraphs of two or three sentences. Nothing is dropped or reworded: joined with spaces it is
  *  the text again. */
 export function paragraphs(text: string, max = 260): string[] {
@@ -361,9 +324,3 @@ export function topicPage(cat: Category, answers: Answer[]): string {
 <ul class="rows">${list.map(answerRow).join('')}</ul></section>`;
 }
 
-/** The typical home in each country, for comparisons in the visitor's own country (a JSON data block: the CSP
- *  allows it, and it is not a script). */
-export function homesData(src: AnswersSource): string {
-  const homes = (src.homes ?? []).map((h) => ({ langs: h.langs, label: h.label, kwh: h.kwh, year: h.year, by: src.sources[h.source]!.publisher.split(/[,(]/)[0]!.trim() }));
-  return homes.length ? `<script type="application/json" id="homes-data">${JSON.stringify(homes).replace(/</g, '\\u003c')}</script>` : '';
-}

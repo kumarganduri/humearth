@@ -1,6 +1,6 @@
 // /night ("What never sleeps"): the night floor of US grid zones, the test on Ireland that it failed, and what may be read into it.
 // Every figure is worked out from data/night/ (scripts/night.ts). It must never be called an amount of data-centre electricity.
-import { dateWords, esc } from '../answers/render';
+import { dateWords, esc } from '../answers/bits';
 import { change, LIMIT, MIN_MW, MIN_NIGHTS, note, SINCE, testDutch, testIreland, testShift, type BritainNight, type EuropeNight, type IrelandNight, type UsNight, type Years } from './floor';
 import { EUROPE, ZONES } from './zones';
 

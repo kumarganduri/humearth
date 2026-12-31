@@ -8,7 +8,7 @@
 //
 // Pure strings: build time only. src/reply.ts wakes the box in the browser.
 
-import { answerUrl, endStop, esc, sentencesOf, SITE } from './render';
+import { answerUrl, endStop, esc, sentencesOf, SITE } from './bits';
 import type { Answer, Stamp } from './types';
 
 export type Tone = 'short' | 'numbers' | 'asking';

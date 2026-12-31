@@ -4,7 +4,8 @@
 //   quizBody      /quiz      ten guesses drawn from the deck (src/quiz.ts plays them); quizEndHtml is the score
 
 import type { Answer, AnswersSource, Findable, GlossaryTerm } from './types';
-import { answerRow, dateWords, energy, esc, ICON, SITE } from './render';
+import { dateWords, energy, esc, ICON, SITE } from './bits';
+import { answerRow } from './render';
 import { QUIZ_SIZE, quizHash, quizPool, type QuizKind } from './pure';
 
 /* ---------- glossary ---------- */

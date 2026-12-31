@@ -37,7 +37,7 @@ jobs:
 
       - name: Build
         run: npx vite build
-      - name: First-screen budget (<= 90 KB gz, no three.js)
+      - name: First-screen budget (every page, no three.js)
         run: npm run check:budget
 
       - name: Install Chromium and WebKit (Safari's engine) for E2E

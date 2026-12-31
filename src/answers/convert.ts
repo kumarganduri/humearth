@@ -8,7 +8,7 @@
 // of a year. That is a ceiling, and the page says so.
 
 import type { AnswersSource, Rung } from './types';
-import { esc, homesData, SITE } from './render';
+import { esc, homesData, SITE } from './bits';
 import type { LocalHome } from './pure';
 
 export const CONVERT_PATH = '/convert';

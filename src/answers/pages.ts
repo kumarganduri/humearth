@@ -4,6 +4,7 @@
 
 import { CATEGORIES, type Answer, type AnswersFile, type AnswersSource, type Findable } from './types';
 import { answerPage, answerRow, cardHtml, dateWords, energy, esc, fitSentences, homesData, resultLine, sentencesOf, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
+import { FIND_SHOWN, FIND_START, findRow, REPO, stampClass } from './bits';
 import { teachBody } from './teach';
 import { correctionsBody } from './data';
 import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
@@ -23,6 +24,8 @@ import { briefBody, checkedClaims, claimsBody, claimsLd, glossaryLd, kindsHtml, 
 import { holdHtml } from './hold';
 import { PLACE_PATH, PLACES, placeUrl } from './places';
 import { dotLine, timesFit, todaySlug } from './pure';
+
+export { FIND_SHOWN, FIND_START, findRow, REPO };
 
 export const NAV_LINKS: [href: string, label: string][] = [
   ['/guess', 'Guess'],
@@ -315,9 +318,6 @@ ${NEAR_GROUPS.map(([h, slugs]) => `<h2>${esc(h)}</h2><ul class="rows">${slugs.ma
 <p class="muted">Missing a question about your area? <a href="${REPO}/issues/new" rel="noopener noreferrer">Tell Hum what to check next</a>.</p></section>`;
 }
 
-
-export const REPO = 'https://github.com/kumarganduri/humearth';
-
 /** /about: who makes Hum, who pays, how an answer is made, how to report an error. */
 export function aboutBody(src: AnswersSource): string {
   return `<article class="answer about">
@@ -392,9 +392,6 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
 export const ZOOM_RUNGS = ['question', 'phone', 'home', 'homeyear', 'all'];
 /** The claims people repeat most, to tap and stamp. */
 export const FRONT_CLAIMS = ['bottle-of-water', 'google-search', 'netflix', 'reasoning', 'please-thank-you', 'delete-emails'];
-/** What the lookup lists before anyone types (the first FIND_SHOWN), and when nothing matches. */
-export const FIND_SHOWN = 3;
-export const FIND_START = ['should-i-stop', 'bottle-of-water', 'one-question', 'bills', 'world-share', 'power-mix', 'drinking-water', 'reasoning'];
 const SECONDS_A_YEAR = 365 * 24 * 3600;
 /** How each rung holds the one before it, in words ("about 56 questions charge one phone"). */
 const FITS: Record<string, (x: string) => string> = {
@@ -402,14 +399,6 @@ const FITS: Record<string, (x: string) => string> = {
   home: (x) => `About ${x} phone charges.`,
   all: (x) => `About ${x} US homes for a year.`,
 };
-
-
-const stampClass = (s: string) => `s-${s === 'NOBODY KNOWS' ? 'nobody' : s.toLowerCase()}`;
-
-/** One row of the lookup list (also built in the browser as people type). */
-export function findRow(a: Pick<Answer, 'slug' | 'q' | 'stamp' | 'result'>): string {
-  return `<li><a href="/q/${a.slug}"><span class="q">${esc(a.q)}</span>${a.stamp ? `<span class="st ${stampClass(a.stamp)}">${esc(a.stamp)}</span>` : '<span></span>'}<span class="r">${esc(a.result)}</span></a></li>`;
-}
 
 /** The front door's body (inlined into index.html). Everything is prebuilt and reads with scripts off; the
  *  script turns the globe, runs the counter, stamps the claims and filters the lookup.

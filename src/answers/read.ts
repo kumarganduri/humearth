@@ -12,7 +12,7 @@
 
 import { ENERGY_UNITS, energyText, HOURS_A_YEAR, isPower, lines, POWER_UNITS, typedNumber, type Unit } from './convert';
 import { READ_MAX, READ_MIN, READ_PATH, type LocalHome } from './pure';
-import { esc, homesData, SITE } from './render';
+import { esc, homesData, SITE } from './bits';
 import { replyLink } from './reply';
 import type { AnswersSource, GlossaryTerm, Rung, Stamp } from './types';
 

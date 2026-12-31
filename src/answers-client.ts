@@ -5,7 +5,7 @@
 import './analytics';
 import './base.css';
 import './answers.css';
-import { esc, SITE } from './answers/render';
+import { esc, SITE } from './answers/bits';
 import { bindShares } from './answers/share';
 import { play } from './answers/play';
 import { safeLocalStorage } from './legacy';

@@ -1,5 +1,5 @@
 // /code ("Does this number still hold?"), a page and a small picture for every lot, and the recall feed. Built from the ledger.
-import { answerUrl, dateWords, esc, SITE } from '../answers/render';
+import { answerUrl, dateWords, esc, SITE } from '../answers/bits';
 import { shown } from './code';
 import { heir, stateOf, type Lot } from './ledger';
 import { lotPath, STATES } from './words';

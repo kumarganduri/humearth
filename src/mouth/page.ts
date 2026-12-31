@@ -1,5 +1,5 @@
 // /for-ai ("Plug Hum into your AI") and the plain files assistants and crawlers read: llms.txt and one JSON file an answer.
-import { esc } from '../answers/render';
+import { esc } from '../answers/bits';
 import type { AnswersSource } from '../answers/types';
 import { HOME, type MachineData } from './data';
 import { TOOLS } from './tools';
