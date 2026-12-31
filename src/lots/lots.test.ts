@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { AnswersSource } from '../answers/types';
@@ -6,6 +7,7 @@ import { answerPage } from '../answers/render';
 import { ALPHABET, codeOf, near, shown, tidy, valid } from './code';
 import { auditLots, heir, numbersOf, openLots, stands, stateOf, update, type Answers, type Lot } from './ledger';
 import { badgeSvg, codeBody, lotBody, moved, recallsXml } from './page';
+import { onRequestGet } from '../../functions/n/[code]';
 import { routeFor } from './route';
 import { look, sayLot, scan } from './scan';
 
@@ -115,6 +117,20 @@ describe('what goes out', () => {
     for (const t of [c, shown(c), `${shown(c)}.html`, `%20${c}`]) expect(routeFor(t), t).toBe(`/n/${p}`);
     expect(routeFor(`${c}.svg`)).toBe(`/n/${p}.svg`); expect(routeFor('nonsense')).toBe('/code'); expect(routeFor('%E0%A4%A')).toBe('/code');
     expect(routeFor(`${c.slice(0, 5)}${c[5] === 'Z' ? 'Y' : 'Z'}`)).toMatch(/^\/code#/); expect(routeFor('//evil.example')).toBe('/code');
+  });
+  it('the server does it too, and leaves real pages alone', async () => {
+    const ask = async (code: string) => onRequestGet({ request: new Request(`https://humearth.org/n/${encodeURIComponent(code)}`), params: { code }, next: async () => new Response('the page') });
+    const r = await ask(shown(c)); expect(r.status).toBe(302); expect(r.headers.get('location')).toBe(`https://humearth.org/n/${c.toLowerCase()}`);
+    expect(await (await ask(c.toLowerCase())).text()).toBe('the page');
+    for (const odd of ['//evil.example', 'https://evil.example', '..%2f..', '']) expect(new URL((await ask(odd)).headers.get('location')!).host, odd).toBe('humearth.org');
+  });
+  it('two codes in one text: the digits of one are never read as numbers beside the other', () => {
+    const l = lot('ireland'), r = scan(`Data centres used 23% of Ireland’s electricity (Hum ${shown(l.code)}), Spain’s was recalled, Hum ${shown(lot('spain', false).code)}.`, real);
+    expect(r).toHaveLength(2); expect(r[0]).not.toHaveProperty('odd');
+  });
+  it('no source file is hidden from git by a rule meant for built pages', () => {
+    const hidden = execFileSync('git', ['ls-files', '--others', '--ignored', '--exclude-standard', '--', 'functions', 'src', 'scripts', 'e2e', 'docs', 'data'], { encoding: 'utf8' }).split('\n').filter((f) => f && !/\.generated\.html$|\.DS_Store$/.test(f));
+    expect(hidden).toEqual([]);
   });
   it('numbers are read as people write them', () => { expect(numbersOf('1,200 MW, 0.3% and 1\u00a0200')).toEqual(['0.3', '1200']); expect(stands({ slug: 'a', result: '1,200', plain: '' })).toBe(stands({ slug: 'a', result: '1200', plain: '' })); });
 });

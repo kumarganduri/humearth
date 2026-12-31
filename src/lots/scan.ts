@@ -31,13 +31,14 @@ const WORDS: Record<string, string> = { zero: '0', one: '1', two: '2', three: '3
 
 export function scan(text: string, ledger: Lot[], max = 100): Seen[] {
   const out: Seen[] = [], done = new Set<string>();
+  const bare = text.replace(WRITTEN, (m) => ' '.repeat(m.length)); // the 57 in another code, XRP-M57, is not a number beside this one
   for (const m of text.matchAll(WRITTEN)) {
     if (out.length >= max) break;
     const typed = m[1]!, s = look(typed, ledger, m.index); if (!s) continue;
     // Without its address, a word that happens to be six characters long ("Hum should") isn't a code: a real one has a digit or a dash.
     if (!/humearth\.org\/n\/|#n-/i.test(m[0]) && s.kind !== 'lot' && !(/\d/.test(typed) && (/[-‐-―]/.test(typed) || valid(s.code) || (s.kind === 'slip' && s.near.length > 0)))) continue;
     if (s.kind === 'lot') {
-      const said = beside(text, m.index, m.index + m[0].length), found = numbersOf(said), own = new Set([...numbersOf(`${s.lot.result} ${s.lot.plain}`), ...(s.now ? numbersOf(`${s.now.result} ${s.now.plain}`) : [])]);
+      const said = beside(bare, m.index, m.index + m[0].length), found = numbersOf(said), own = new Set([...numbersOf(`${s.lot.result} ${s.lot.plain}`), ...(s.now ? numbersOf(`${s.now.result} ${s.now.plain}`) : [])]);
       const spelt = (said.toLowerCase().match(/[a-z]+/g) ?? []).map((w) => WORDS[w]).filter((x): x is string => !!x);
       const years = (n: string) => /^(?:19|20)\d\d$/.test(n);
       const told = found.filter((n) => !years(n));
