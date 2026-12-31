@@ -12,7 +12,7 @@ describe('shared /2030 link previews', () => {
     expect(p.description).toMatch(/^60% clean-power deals, 40% world average; 50% of the IEA’s efficiency gains\. Emissions .+ Try yours on Hum\.$/);
   });
   it('matches what the page itself shows for the same link (same model)', () => {
-    expect(sharedPreview('?mix=world:100', d)!.title).toBe('My 2030: 449 million tonnes of CO₂ from data centres');
+    expect(sharedPreview('?mix=world:100', d)!.title).toBe('My 2030: 435 million tonnes of CO₂ from data centres');
   });
   it('a result under 100 is a whole number in the title, like the number on its card', () => {
     const p = sharedPreview('?mix=clean:100&eff=100', d)!;
@@ -33,8 +33,8 @@ describe('shared /2030 link previews', () => {
 describe('personal preview images', () => {
   it('a shared link points at the card for its whole-number result', () => {
     const p = sharedPreview('?mix=world:40,clean:60&eff=50', d)!;
-    expect(p.image).toBe('/og/2030/227.png');
-    expect(p.imageAlt).toContain('227 million tonnes of CO₂ a year');
+    expect(p.image).toBe('/og/2030/222.png');
+    expect(p.imageAlt).toContain('222 million tonnes of CO₂ a year');
   });
   it('the range covers every result the page can make; values outside it are clamped', () => {
     const { min, max } = resultRange(d.series, d.constants, d.grids);

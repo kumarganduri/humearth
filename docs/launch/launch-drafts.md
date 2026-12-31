@@ -161,7 +161,7 @@ Use this or 2a in one community, not both.
 > For about 4 typical questions a day (OpenAI's usage paper gives about 26 a week for each user), a year comes to:
 >
 > - Electricity: about 480 Wh, around 25 phone charges.
-> - CO₂: about 227 g.
+> - CO₂: about 220 g.
 > - Water: about 1.22 litres, counting the water power plants use.
 >
 > That's for typical questions. OpenAI's average question uses about 9 times more, because heavy users give it long, hard jobs, so the range runs up to about 4,220 Wh. Video changes the picture most: one short AI video uses about as much electricity as 270 typical questions.

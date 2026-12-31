@@ -16,7 +16,7 @@ export interface MachineAnswer {
   claim?: string; verdict?: Stamp;
   /** The code of its number: say it with the number, and it can be checked for ever (/code). */
   code?: string;
-  plain: string; answer: string; compared: string; why?: string; unknown: string[]; sums: string[]; sources: MachineSource[];
+  plain: string; answer: string; compared: string; why?: string; unknown: string[]; /** The day Hum last searched for what `unknown` says is not published. */ searched?: string; sums: string[]; sources: MachineSource[];
   added: string; news?: string;
 }
 export interface MachineData {
@@ -36,7 +36,7 @@ export function machineData(src: AnswersSource, built: string, night?: MachineDa
     built, lots, read: readData(src), ...(night ? { night } : {}),
     answers: src.answers.map((a) => ({
       slug: a.slug, url: `${HOME}/q/${a.slug}`, q: a.q, topic: a.cat, keys: a.keys, ...(a.stamp ? { claim: a.heard, verdict: a.stamp } : {}), ...(src.codes?.[a.slug] ? { code: shown(src.codes[a.slug]!) } : {}),
-      plain: a.plain, answer: a.answer, compared: a.world, ...(a.why ? { why: a.why } : {}), unknown: a.dontknow, sums: a.calcs.map((k) => src.calcs[k]!.text),
+      plain: a.plain, answer: a.answer, compared: a.world, ...(a.why ? { why: a.why } : {}), unknown: a.dontknow, ...(a.searched ? { searched: a.searched } : {}), sums: a.calcs.map((k) => src.calcs[k]!.text),
       sources: a.cites.map(cite),
       added: a.added, ...(a.news ? { news: a.news } : {}),
     })),

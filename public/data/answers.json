@@ -1,5 +1,5 @@
 {
-  "contentHash": "1102be8ed4a447fc",
+  "contentHash": "f766cb9fa6edf546",
   "builtAt": "2026-12-31",
   "launch": "2026-10-18",
   "deck": [
@@ -992,7 +992,7 @@
       "reveal": "One passenger’s 1,000 km domestic flight is about 1.6 million typical questions.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
-      "share": "One passenger’s 1,000 km domestic flight is about 0.8 to 1.6 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid)."
+      "share": "One passenger’s 1,000 km domestic flight is about 0.9 to 1.6 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid)."
     },
     {
       "slug": "reasoning",
@@ -2042,7 +2042,7 @@
       "reveal": "That assumes 20 text questions per working day at 0.33 Wh each, OpenAI’s figure for a typical one. A 1,000-person company comes to about 1,650 kWh a year.",
       "world": "One company’s share is small, but the total keeps growing: electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate.",
       "you": true,
-      "share": "A 1,000-person company asking an AI assistant 20 typical text questions each per working day: about 1,650 kWh and 780 kg of CO₂ a year (Hum’s sums from company figures). That’s about 16% of one US home’s electricity. Coding agents and video add far more."
+      "share": "A 1,000-person company asking an AI assistant 20 typical text questions each per working day: about 1,650 kWh and 760 kg of CO₂ a year (Hum’s sums from company figures). That’s about 16% of one US home’s electricity. Coding agents and video add far more."
     },
     {
       "slug": "virginia",
@@ -2916,7 +2916,7 @@
       "reveal": "The beef in one burger makes about 6.8 kg of CO₂e. A year of typical questions makes about 0.2 kg of CO₂, or 1.8 kg at OpenAI’s average.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
-      "share": "Is one beef burger worse for the climate than a year of ChatGPT? Yes, for ordinary chatting: about 6.8 kg of CO₂e against 0.2 to 1.8 kg of CO₂. A year of heavy AI coding, about 520 kg, is far worse (Hum’s sums).",
+      "share": "Is one beef burger worse for the climate than a year of ChatGPT? Yes, for ordinary chatting: about 6.8 kg of CO₂e against 0.2 to 1.8 kg of CO₂. A year of heavy AI coding, about 500 kg, is far worse (Hum’s sums).",
       "points": {
         "title": "One year of ChatGPT beside everyday things (kg of CO₂ or CO₂e)",
         "unit": "kg",

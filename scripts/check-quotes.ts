@@ -7,7 +7,7 @@
 import type { AnswersSource } from '../src/answers/types';
 import { fingerprint, witness, type Look } from '../src/witness/log';
 import { nearest } from './lib/nearest';
-import { dueMarkdown, dueSoon, NEWS_DAYS, newsMarkdown, overdue } from './lib/news';
+import { dueMarkdown, dueSoon, NEWS_DAYS, newsMarkdown, overdue, unsearched, unsearchedMarkdown } from './lib/news';
 import { sheetText } from './lib/sheet';
 import { loadWitness, saveWitness, stamp } from './lib/witness-files';
 import { appendFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -132,12 +132,12 @@ if (process.argv.includes('--write')) {
   writeFileSync('data/freshness.json', `${JSON.stringify(freshnessFile(results, today), null, 1)}\n`);
   console.log('wrote data/freshness.json');
 }
-const old = overdue(files.answers as AnswersSource, today), dates = dueMarkdown(dueSoon(files.answers as AnswersSource, today));
+const old = overdue(files.answers as AnswersSource, today), dates = dueMarkdown(dueSoon(files.answers as AnswersSource, today)), absent = unsearchedMarkdown(unsearched(files.answers as AnswersSource, today));
 if (old.length) console.log(`not checked for news in ${NEWS_DAYS} days: ${old.map((a) => a.slug).join(', ')}`);
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMarkdown(d, today) + dates + newsMarkdown(old));
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMarkdown(d, today) + dates + newsMarkdown(old) + absent);
 if (withIssue) {
-  const body = issueBody(d, today).replace('\n\n<!-- freshness-state', `\n${dates}${newsMarkdown(old)}\n<!-- freshness-state`);
-  const state = d.problems.length || old.length ? 'open' : 'closed';
+  const body = issueBody(d, today).replace('\n\n<!-- freshness-state', `\n${dates}${newsMarkdown(old)}${absent}\n<!-- freshness-state`);
+  const state = d.problems.length || old.length || absent ? 'open' : 'closed';
   if (issue) await api(`/issues/${issue.number}`, { method: 'PATCH', body: JSON.stringify({ body, state }) });
   else {
     // First run: the issue is created even when all is well, because it also holds the state the next run reads.

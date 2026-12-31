@@ -40,7 +40,7 @@ describe('the outputs', () => {
     expect(outputsHtml(at(START.mix, 1), grids, 2024)).toMatch(/your efficiency saves <span class="derived">\d+<\/span>/);
   });
   it('every grid names its source', () => {
-    expect(grids.map(gridSource)).toEqual(['708 g/kWh · Ember, 2024', '560 g/kWh · Ember, 2024', '473 g/kWh · Ember, 2024', '384 g/kWh · Ember, 2024', '125 g/kWh · Google, market-based']);
+    expect(grids.map(gridSource)).toEqual(['670 g/kWh · Ember, 2025', '525 g/kWh · Ember, 2025', '458 g/kWh · Ember, 2025', '384 g/kWh · Ember, 2025', '125 g/kWh · Google, market-based']);
   });
 });
 

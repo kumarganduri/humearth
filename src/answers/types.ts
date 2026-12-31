@@ -118,6 +118,9 @@ export interface Answer {
   /** The day somebody last looked for news that would change it (YYYY-MM-DD). The weekly check lists fast-moving answers
    *  that are overdue (scripts/lib/news.ts): a quote can still be on its page long after the story has moved on. */
   news?: string;
+  /** The day Hum last searched for what this answer says is not published, or not known (YYYY-MM-DD). Shown on the page.
+   *  A quote can be checked by a script; "nobody publishes this" can only be checked by looking again. */
+  searched?: string;
   /** The answer in plain words: the verdict and one everyday comparison (phone charges, kettles, km), no energy units.
    *  Shown first on the answer page and on the front door's claim cards. */
   plain: string;
@@ -272,6 +275,8 @@ export interface MissingNumber {
   /** The office that has it, or should. */
   holder: string;
   status: MissingStatus;
+  /** The day Hum last looked for the figure on the office’s own pages (YYYY-MM-DD), so nobody asks for what is on a website. */
+  searched?: string;
   /** The best anyone can say today: the range the published figures leave. */
   known: string;
   /** What came back: the figure in big type, and what the office itself says about it. */

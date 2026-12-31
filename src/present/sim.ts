@@ -13,7 +13,7 @@ import { esc, formatMt, formatNumber } from './format';
 export const START: SimInput = { mix: { world: 100 }, efficiency: 0 };
 
 /** Where each grid's number comes from, shown under its slider. */
-export const gridSource = (g: SimGrid) => (g.key === 'clean' ? `${g.gCO2PerKWh} g/kWh · Google, market-based` : `${g.gCO2PerKWh} g/kWh · Ember, 2024`);
+export const gridSource = (g: SimGrid) => (g.key === 'clean' ? `${g.gCO2PerKWh} g/kWh · Google, market-based` : `${g.gCO2PerKWh} g/kWh · Ember, 2025`);
 
 /** The CO2 gauge's scale: every grid at full 2030 demand fits. */
 export const gaugeMax = (r: SimResult, grids: SimGrid[]) => niceMax((r.baseTWh * 1e9 * Math.max(...grids.map((g) => g.gCO2PerKWh))) / 1e12);
@@ -90,6 +90,6 @@ export function simPageHtml(c: Constants, s: SeriesFile, gridList: Grid[]): stri
   <p>If all of 2030’s ${formatNumber(r.baseTWh)} TWh came from one kind of grid, with no extra efficiency:</p>
   <div class="table-scroll"><table class="each"><thead><tr><th scope="col">Grid</th><th scope="col">g CO₂ per kWh</th><th scope="col">Million tonnes CO₂</th></tr></thead><tbody>${each}</tbody></table></div>
   <p>This starts from a forecast, and forecasts miss. <a href="/forecasts">See how the old ones did</a>.</p>
-  <p class="src">Grid intensities are 2024 figures (Ember; clean-power deals: Google’s market-based figure), so real 2030 grids should be cleaner and the totals lower: the IEA’s own path from ${co2Year} to 2035 passes about <span class="derived">${formatMt(s.metrics.co2.years.find((y) => y.year === 2030)!.mid.value!)}</span> million tonnes in 2030 (Hum’s sum between its two figures). To compare like with like, both years here use the same sum. Efficiency at 100% is the IEA’s High Efficiency case: about <span class="derived">${pct(r.efficiencyCut)}</span> less electricity than its base case (from its 2035 figures, ${formatNumber(c.values.dcHighEfficiency2035TWh.mid)} vs ${formatNumber(s.metrics.electricity.years.find((y) => y.year === 2035)!.mid.value!)} TWh). Water uses the middle litres per kWh. Dotted numbers are calculated. <a href="/how-we-know#grids">How we know</a></p>
+  <p class="src">Grid intensities are 2025 figures (Ember; clean-power deals: Google’s market-based figure), so real 2030 grids should be cleaner and the totals lower: the IEA’s own path from ${co2Year} to 2035 passes about <span class="derived">${formatMt(s.metrics.co2.years.find((y) => y.year === 2030)!.mid.value!)}</span> million tonnes in 2030 (Hum’s sum between its two figures). To compare like with like, both years here use the same sum. Efficiency at 100% is the IEA’s High Efficiency case: about <span class="derived">${pct(r.efficiencyCut)}</span> less electricity than its base case (from its 2035 figures, ${formatNumber(c.values.dcHighEfficiency2035TWh.mid)} vs ${formatNumber(s.metrics.electricity.years.find((y) => y.year === 2035)!.mid.value!)} TWh). Water uses the middle litres per kWh. Dotted numbers are calculated. <a href="/how-we-know#grids">How we know</a></p>
 </section>`;
 }

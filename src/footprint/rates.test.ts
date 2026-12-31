@@ -23,11 +23,11 @@ describe('aiRates: AI worldwide, per second', () => {
 });
 
 describe('perRequest: one request at the data centre', () => {
-  it('a typical question: 0.33 Wh, about 0.84 mL of water, 0.16 g CO2 at the middle', () => {
+  it('a typical question: 0.33 Wh, about 0.84 mL of water, 0.15 g CO2 at the middle', () => {
     const q = perRequest('question', c);
     expect(q.wh[1]).toBe(0.33);
     expect(q.waterMl[1]).toBeCloseTo(0.33 * waterLPerKWh(c)[1], 6);
-    expect(q.co2g[1]).toBeCloseTo((0.33 / 1000) * 473, 6);
+    expect(q.co2g[1]).toBeCloseTo((0.33 / 1000) * 458, 6);
   });
   it('a short video uses far more than a question, and AI does ~14.9 million questions\' worth a second', () => {
     expect(perRequest('video', c).wh[1] / perRequest('question', c).wh[1]).toBeGreaterThan(200);
@@ -41,10 +41,10 @@ describe('simulate2030: you run it', () => {
     expect(grids.find((g) => g.key === 'clean')!.gCO2PerKWh).toBe(c.values.gridGCO2PerKWh.low);
   });
 
-  it('all on the world-average grid, no efficiency: 950 TWh x 473 g = ~449 Mt', () => {
+  it('all on the world-average grid, no efficiency: 950 TWh x 458 g = ~435 Mt', () => {
     const r = simulate2030(s, c, grids, { mix: { world: 1 }, efficiency: 0 });
     expect(r.twh).toBe(950);
-    expect(r.mtCO2).toBeCloseTo((950e9 * 473) / 1e12, 6);
+    expect(r.mtCO2).toBeCloseTo((950e9 * 458) / 1e12, 6);
     expect(r.shares.world).toBe(1);
   });
 

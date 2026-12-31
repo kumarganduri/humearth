@@ -6,7 +6,7 @@ test('with JavaScript off: the starting point and the one-grid table, sliders di
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('/2030');
-  await expect(page.locator('#s-out .v.c')).toContainText('449');
+  await expect(page.locator('#s-out .v.c')).toContainText('435');
   await expect(page.locator('.each tbody tr')).toHaveCount(5);
   await expect(page.locator('#s-world')).toBeDisabled();
   await ctx.close();
@@ -28,7 +28,7 @@ test('moving to clean power and full efficiency cuts emissions below 2024; Start
     .toBeGreaterThan(0.95);
   await page.click('#s-reset');
   await expect(page.locator('#s-worldv')).toHaveText('100%');
-  await expect(page.locator('#s-out .v.c')).toContainText('449');
+  await expect(page.locator('#s-out .v.c')).toContainText('435');
 });
 
 test('every slider at zero falls back to an even split instead of breaking', async ({ page }) => {

@@ -1,4 +1,4 @@
-// The link preview for a shared /2030 link: "My 2030: 227 million tonnes of CO2 from data centres".
+// The link preview for a shared /2030 link: "My 2030: 222 million tonnes of CO2 from data centres".
 // Crawlers (WhatsApp, X, ...) don't run JavaScript, so functions/2030.ts computes this at the edge with the
 // same model as the page and rewrites the preview tags. Pure: tested in share-preview.test.ts.
 

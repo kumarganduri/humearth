@@ -10,7 +10,7 @@
 
 import { shown } from '../lots/code';
 import { lotPath } from '../lots/words';
-import { answerUrl, dateWords, endStop, energy, esc, homesData, ICON, sentencesOf, SITE, topicSlug } from './bits';
+import { answerUrl, dateWords, endStop, energy, esc, homesData, ICON, REPO, sentencesOf, SITE, topicSlug } from './bits';
 import { needsClaim } from './og';
 import { replySection } from './reply';
 import { missingLine } from './missing';
@@ -296,7 +296,7 @@ ${figureHtml(a, companies)}
 <div class="folds">
 ${a.rung ? `<details><summary>How big is that?</summary><div>${ladderHtml(src.ladder, a.rung)}</div></details>` : ''}
 ${a.why ? `<details><summary>${a.stamp === 'NO' || a.stamp === 'PARTLY' ? 'Why the claim misleads' : 'Behind the answer'}</summary><div><p>${esc(a.why)}</p></div></details>` : ''}
-<details><summary>What nobody knows yet</summary><div><ul class="plain">${a.dontknow.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
+<details><summary>What nobody knows yet</summary><div><ul class="plain">${a.dontknow.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>${a.searched ? `<p class="muted">Hum last searched for these on ${dateWords(a.searched)}. Seen a newer report? <a href="${REPO}/issues/new" rel="noopener noreferrer">Tell Hum</a>.</p>` : ''}</div></details>
 <details><summary>Sources (${a.cites.length})</summary><div>${sourcesHtml(a.cites, src.sources)}${calcsHtml(a.calcs, src.calcs)}</div></details>
 <details><summary>Cite this</summary><div><p>${esc(citeText(a, src.sources, src.codes?.[a.slug]))}</p><p class="muted">Cite the original source first; Hum is where you found it.</p></div></details>
 <details class="no-print"><summary>Put this on your site</summary><div><p>This code shows the answer’s card with a link back to its sources.</p><pre class="embed" id="embed-code" tabindex="0"><code>${esc(embedCode(a))}</code></pre><p class="js-only"><button type="button" class="btn" data-copy="embed-code">Copy the code</button> <span class="muted" id="embed-done" aria-live="polite"></span></p><p class="muted">The card is a plain picture and a link. No script from Hum runs on your page, and Hum sets no cookies.</p></div></details>

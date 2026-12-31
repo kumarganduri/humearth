@@ -27,7 +27,7 @@ describe('what would change it most', () => {
     expect(afterLine(u(0, 0, 1), ['videos'], c)).toMatch(/^Your year would be nothing instead of/);
   });
   it('puts the whole year next to one burger, whichever is bigger', () => {
-    expect(scaleLine(u(4, 0, 0), c, burgerKg)).toMatch(/one burger makes about 6\.8 kg of CO₂e: about 30 times as much\.$/);
+    expect(scaleLine(u(4, 0, 0), c, burgerKg)).toMatch(/one burger makes about 6\.8 kg of CO₂e: about 31 times as much\.$/);
     expect(scaleLine(u(100, 50, 20), c, burgerKg)).toMatch(/so your year is about [\d.]+ burgers\.$/);
     expect(scaleLine(u(0, 0, 0), c, burgerKg)).toBe('');
   });

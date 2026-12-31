@@ -94,7 +94,7 @@ export function buildPool(d: PoolData): Question[] {
   // "An India-like grid", "A US-like grid" (said "you"), "The world-average grid".
   const gridLabel = (name: string) => (/^world average$/i.test(name) ? 'The world-average grid' : `${/^[AEIO]/i.test(name) ? 'An' : 'A'} ${name}`);
   for (const [i, x] of gs.entries()) for (const y of gs.slice(i + 1)) {
-    push(out, { id: `grid-${x.key}-vs-${y.key}`, topic: 'grids', measure: 'CO2', a: single(gridLabel(x.name), x.gCO2PerKWh, 'g CO₂ per kWh'), b: single(gridLabel(y.name), y.gCO2PerKWh, 'g CO₂ per kWh'), source: { label: 'Ember (2024)', href: '/how-we-know#grids' } });
+    push(out, { id: `grid-${x.key}-vs-${y.key}`, topic: 'grids', measure: 'CO2', a: single(gridLabel(x.name), x.gCO2PerKWh, 'g CO₂ per kWh'), b: single(gridLabel(y.name), y.gCO2PerKWh, 'g CO₂ per kWh'), source: { label: 'Ember (2025)', href: '/how-we-know#grids' } });
   }
 
   // Hubs: power capacity, only between hubs measured the same way (sources count different things:

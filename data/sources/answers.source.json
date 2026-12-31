@@ -7662,18 +7662,18 @@
       "checked": "page"
     },
     "ember_473": {
-      "publisher": "Ember, Global Electricity Review 2025",
-      "quote": "Emissions intensity dropped by 2.3% to 473 grams of CO2 per kilowatt hour (gCO2/kWh)",
-      "url": "https://ember-energy.org/latest-insights/global-electricity-review-2025/global-electricity-trends/",
-      "retrieved": "2026-12-25",
+      "publisher": "Ember, Global Electricity Review 2026",
+      "quote": "China’s carbon intensity remains above the global average of 458 gCO2e/kWh",
+      "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/major-countries-and-regions/",
+      "retrieved": "2026-12-31",
       "kind": "measured",
       "checked": "page"
     },
     "ember_560": {
-      "publisher": "Ember, Global Electricity Review 2025",
-      "quote": "China's carbon intensity of electricity generation was 560 gCO2/kWh, down 4.1% from 2023",
-      "url": "https://ember-energy.org/latest-insights/global-electricity-review-2025/major-countries-and-regions/",
-      "retrieved": "2026-12-25",
+      "publisher": "Ember, Global Electricity Review 2026",
+      "quote": "The carbon intensity of China’s electricity generation fell to 525 gCO2e/kWh in 2025",
+      "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/major-countries-and-regions/",
+      "retrieved": "2026-12-31",
       "kind": "measured",
       "checked": "page"
     },
@@ -12488,24 +12488,24 @@
       }
     },
     "et_years": {
-      "text": "6.8 kg for the burger ÷ 0.21 kg for a typical year ≈ 32 years",
-      "expr": "6.78/0.2086",
-      "result": 32.5
+      "text": "6.8 kg for the burger ÷ 0.2 kg for a typical year ≈ 34 years",
+      "expr": "6.78/0.202",
+      "result": 33.56
     },
     "et_years_mean": {
-      "text": "6.8 kg for the burger ÷ 1.8 kg for a year at the average ≈ 3.7 years",
-      "expr": "6.78/1.833",
-      "result": 3.699
+      "text": "6.8 kg for the burger ÷ 1.8 kg for a year at the average ≈ 3.8 years",
+      "expr": "6.78/1.775",
+      "result": 3.82
     },
     "et_agent": {
-      "text": "520 kg for a year of heavy AI coding ÷ 6.8 kg for a burger ≈ 77 burgers",
-      "expr": "520.3/6.78",
-      "result": 76.74
+      "text": "500 kg for a year of heavy AI coding ÷ 6.8 kg for a burger ≈ 74 burgers",
+      "expr": "503.8/6.78",
+      "result": 74.31
     },
     "et_video": {
-      "text": "One 90 Wh AI video a day × 365 days × 473 g/kWh ≈ 16 kg of CO₂ a year",
-      "expr": "90*365*473/1e6",
-      "result": 15.54
+      "text": "One 90 Wh AI video a day × 365 days × 458 g/kWh ≈ 15 kg of CO₂ a year",
+      "expr": "90*365*458/1e6",
+      "result": 15.05
     },
     "et_coffee": {
       "text": "15 g of ground coffee a cup × 28.53 kg of CO₂e per kg ≈ 0.4 kg of CO₂e",
@@ -12526,9 +12526,9 @@
       }
     },
     "et_shower_kg": {
-      "text": "1.7 kWh × 473 g/kWh ≈ 0.8 kg of CO₂",
-      "expr": "1.7376*473/1000",
-      "result": 0.8219
+      "text": "1.7 kWh × 458 g/kWh ≈ 0.8 kg of CO₂",
+      "expr": "1.7376*458/1000",
+      "result": 0.7958
     },
     "et_shirt_kg": {
       "text": "A 250 g T-shirt × 14.1 kg of CO₂e per kg ≈ 3.5 kg of CO₂e",
@@ -12546,14 +12546,14 @@
       "result": 0.5363
     },
     "agent_kg": {
-      "text": "1.1 MWh × 473 g/kWh ≈ 520 kg of CO₂ a year",
-      "expr": "1.1*1000*473/1000",
-      "result": 520.3
+      "text": "1.1 MWh × 458 g/kWh ≈ 500 kg of CO₂ a year",
+      "expr": "1.1*1000*458/1000",
+      "result": 503.8
     },
     "agent_flights": {
-      "text": "520 kg ÷ 246 kg ≈ 2 of those flights",
-      "expr": "520.3/246",
-      "result": 2.115
+      "text": "500 kg ÷ 246 kg ≈ 2 of those flights",
+      "expr": "503.8/246",
+      "result": 2.048
     },
     "ap_day": {
       "text": "650 deaths a year ÷ 365 days ≈ 1.8 a day",
@@ -12627,13 +12627,13 @@
     },
     "stop_mean_km": {
       "text": "1.8 kg ÷ 400 g a mile × 1.609 km a mile ≈ 7 km",
-      "expr": "1.833*1000/400*1.609",
-      "result": 7.373
+      "expr": "1.775*1000/400*1.609",
+      "result": 7.14
     },
     "user_kg_mean": {
-      "text": "3.9 kWh × 473 g/kWh ≈ 1.8 kg of CO₂ a year",
-      "expr": "3.876*473/1000",
-      "result": 1.833
+      "text": "3.9 kWh × 458 g/kWh ≈ 1.8 kg of CO₂ a year",
+      "expr": "3.876*458/1000",
+      "result": 1.775
     },
     "user_kwh_mean": {
       "text": "26 × 52 weeks × 2.9 Wh ≈ 3.9 kWh a year, at OpenAI’s average",
@@ -12701,14 +12701,14 @@
       "result": 26.55
     },
     "q_co2": {
-      "text": "0.33 Wh × 473 g/kWh ≈ 0.16 g of CO₂",
-      "expr": "0.33*473/1000",
-      "result": 0.1561
+      "text": "0.33 Wh × 458 g/kWh ≈ 0.15 g of CO₂",
+      "expr": "0.33*458/1000",
+      "result": 0.1511
     },
     "q_co2_high": {
-      "text": "2.9 Wh × 560 g/kWh ≈ 1.6 g of CO₂",
-      "expr": "2.9*560/1000",
-      "result": 1.624
+      "text": "2.9 Wh × 525 g/kWh ≈ 1.5 g of CO₂",
+      "expr": "2.9*525/1000",
+      "result": 1.522
     },
     "flight_kg": {
       "text": "246 g × 1,000 km = 246 kg of CO₂e per passenger",
@@ -12719,9 +12719,9 @@
       }
     },
     "flight_q": {
-      "text": "246 kg ÷ 0.156 g ≈ 1.6 million questions",
-      "expr": "246*1000/0.1561",
-      "result": 1576000
+      "text": "246 kg ÷ 0.151 g ≈ 1.6 million questions",
+      "expr": "246*1000/0.1511",
+      "result": 1628000
     },
     "flight_co2_only": {
       "text": "246 ÷ 1.9 ≈ 129 g of CO₂ alone per km, so about 129 kg for 1,000 km",
@@ -12729,14 +12729,14 @@
       "result": 129.5
     },
     "flight_q_co2_only": {
-      "text": "129 kg ÷ 0.156 g ≈ 0.8 million questions",
-      "expr": "129.5*1000/0.1561",
-      "result": 829600
+      "text": "129 kg ÷ 0.151 g ≈ 0.9 million questions",
+      "expr": "129.5*1000/0.1511",
+      "result": 857000
     },
     "flight_q_high": {
-      "text": "129 kg ÷ 1.6 g ≈ 80,000 questions",
-      "expr": "129.5*1000/1.624",
-      "result": 79740
+      "text": "129 kg ÷ 1.5 g ≈ 85,000 questions",
+      "expr": "129.5*1000/1.522",
+      "result": 85090
     },
     "msgs_per_user": {
       "text": "18 billion ÷ 700 million ≈ 26 messages each a week",
@@ -12749,14 +12749,14 @@
       "result": 0.441
     },
     "user_kg": {
-      "text": "0.44 kWh × 473 g/kWh ≈ 0.2 kg of CO₂ a year",
-      "expr": "0.441*473/1000",
-      "result": 0.2086
+      "text": "0.44 kWh × 458 g/kWh ≈ 0.2 kg of CO₂ a year",
+      "expr": "0.441*458/1000",
+      "result": 0.202
     },
     "heavy_kg": {
-      "text": "50 questions a day × 365 × 0.33 Wh × 473 g/kWh ≈ 3 kg of CO₂ a year",
-      "expr": "50*365*0.33*473/1e6",
-      "result": 2.849,
+      "text": "50 questions a day × 365 × 0.33 Wh × 458 g/kWh ≈ 3 kg of CO₂ a year",
+      "expr": "50*365*0.33*458/1e6",
+      "result": 2.758,
       "assume": {
         "50": "a heavy user asking 50 questions a day"
       }
@@ -12922,13 +12922,13 @@
     },
     "stop_car_miles": {
       "text": "0.2 kg ÷ 400 g a mile ≈ half a mile of driving",
-      "expr": "0.2086*1000/400",
-      "result": 0.5215
+      "expr": "0.202*1000/400",
+      "result": 0.505
     },
     "stop_heavy_miles": {
       "text": "3 kg ÷ 400 g a mile ≈ 7 miles of driving",
-      "expr": "2.849*1000/400",
-      "result": 7.122
+      "expr": "2.758*1000/400",
+      "result": 6.895
     },
     "stop_video_q": {
       "text": "90 Wh ÷ 0.33 Wh ≈ 270 typical questions",
@@ -13104,13 +13104,13 @@
     },
     "stop_car_km": {
       "text": "half a mile × 1.609 km a mile ≈ 0.8 km",
-      "expr": "0.5215*1.609",
-      "result": 0.8391
+      "expr": "0.505*1.609",
+      "result": 0.8125
     },
     "stop_heavy_km": {
       "text": "7 miles × 1.609 km a mile ≈ 11 km",
-      "expr": "7.122*1.609",
-      "result": 11.46
+      "expr": "6.895*1.609",
+      "result": 11.09
     },
     "jobs_sqm": {
       "text": "250,000 square feet × 0.0929 m² a square foot ≈ 23,000 m²",
@@ -13198,9 +13198,9 @@
       "result": 1650
     },
     "work_kg": {
-      "text": "1,650 kWh × 473 g/kWh ≈ 780 kg of CO₂ a year",
-      "expr": "1650*473/1000",
-      "result": 780.5
+      "text": "1,650 kWh × 458 g/kWh ≈ 760 kg of CO₂ a year",
+      "expr": "1650*458/1000",
+      "result": 755.7
     },
     "work_seat_kwh": {
       "text": "20 questions × 250 working days × 0.33 Wh = 1,650 Wh, about 1.7 kWh per person a year",
@@ -13212,9 +13212,9 @@
       }
     },
     "work_seat_kg": {
-      "text": "1.65 kWh × 473 g/kWh ≈ 0.8 kg of CO₂ per person a year",
-      "expr": "1.65*473/1000",
-      "result": 0.7804
+      "text": "1.65 kWh × 458 g/kWh ≈ 0.8 kg of CO₂ per person a year",
+      "expr": "1.65*458/1000",
+      "result": 0.7557
     },
     "work_homes": {
       "text": "1,650 kWh ÷ 10,500 kWh ≈ 16% of one average US home’s yearly electricity",
@@ -13222,9 +13222,9 @@
       "result": 15.71
     },
     "work_flights": {
-      "text": "About 780 kg ÷ 246 kg per passenger on a 1,000 km flight ≈ 3 passengers",
-      "expr": "780.5/246",
-      "result": 3.173
+      "text": "About 760 kg ÷ 246 kg per passenger on a 1,000 km flight ≈ 3 passengers",
+      "expr": "755.7/246",
+      "result": 3.072
     },
     "work_low": {
       "text": "5,000,000 questions × 0.16 Wh = 800 kWh a year",
@@ -13481,14 +13481,14 @@
       "result": 27.27
     },
     "hw_kg": {
-      "text": "0.63 kWh × 473 g/kWh ≈ 0.3 kg of CO₂ a year",
-      "expr": "627*473/1e6",
-      "result": 0.2966
+      "text": "0.63 kWh × 458 g/kWh ≈ 0.3 kg of CO₂ a year",
+      "expr": "627*458/1e6",
+      "result": 0.2872
     },
     "hw_car_km": {
       "text": "0.3 kg ÷ 400 g a mile × 1.609 km a mile ≈ 1.2 km of driving",
-      "expr": "0.2966*1000/400*1.609",
-      "result": 1.193
+      "expr": "0.2872*1000/400*1.609",
+      "result": 1.155
     },
     "phx_farm_ratio": {
       "text": "580,000 acre-feet ÷ (385 million gallons × 2,777 acre-feet ÷ 905 million gallons) ≈ 491",
@@ -13889,7 +13889,7 @@
       "result": "Not for ordinary chatting. A year of heavy AI coding can be more",
       "plain": "Partly. Not for ordinary chatting: one passenger’s share of a 1,000 km flight warms the climate as much as about 1.6 million typical questions. But a year of heavy AI coding can pass it.",
       "reveal": "One passenger’s 1,000 km domestic flight is about 1.6 million typical questions.",
-      "answer": "Not for ordinary chatting. A 1,000 km domestic flight emits about 246 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.16 g of CO₂. So the flight equals about 1.6 million questions, or about 0.8 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.6 g a question, it’s about 80,000. Heavy coding is different. One heavy user of a coding agent, a climate scientist, estimates it takes about 1.1 MWh a year. On the world-average grid that is about 520 kg of CO₂, about as much as two of those flights.",
+      "answer": "Not for ordinary chatting. A 1,000 km domestic flight emits about 246 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.15 g of CO₂. So the flight equals about 1.6 million questions, or about 0.9 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.6 g a question, it’s about 85,000. Heavy coding is different. One heavy user of a coding agent, a climate scientist, estimates it takes about 1.1 MWh a year. On the world-average grid that is about 500 kg of CO₂, about as much as two of those flights.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "why": "It treats all AI use as the same. Chatting is tiny next to a flight; coding agents running most days are not.",
@@ -13901,7 +13901,7 @@
         "bigger": "world-share",
         "closer": "my-year"
       },
-      "share": "One passenger’s 1,000 km domestic flight is about 0.8 to 1.6 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid).",
+      "share": "One passenger’s 1,000 km domestic flight is about 0.9 to 1.6 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid).",
       "cites": [
         "ca_h_year",
         "oai_use",
@@ -16160,7 +16160,7 @@
       "result": "For typical text questions, about 1.7 kWh and 0.8 kg of CO₂ per person a year",
       "plain": "Not much for text. A 1,000-person company asking 20 questions each per working day uses about 16% of one US home’s yearly electricity. Long documents and thinking modes add much more.",
       "reveal": "That assumes 20 text questions per working day at 0.33 Wh each, OpenAI’s figure for a typical one. A 1,000-person company comes to about 1,650 kWh a year.",
-      "answer": "For plain text questions, not much. Take a company of 1,000 people, each asking 20 questions on 250 working days: 5,000,000 questions a year. At 0.33 Wh each, OpenAI’s figure for a typical question, that is about 1,650 kWh a year, about 16% of one average US home’s electricity. On the world-average grid it makes about 780 kg of CO₂, roughly 3 passengers on a 1,000 km flight. Other company figures give a similar size: Microsoft’s study says 0.16 to 0.60 Wh per question, which is 800 to 3,000 kWh, and Google’s 0.24 Wh sits inside that. Heavier work adds more. At OpenAI’s average of 2.9 Wh, which long, hard jobs pull up, the year comes to 14,500 kWh, about 1.4 US homes. If every question carried a long document (about 2.5 Wh, by Epoch AI’s estimate), the year would come to 12,500 kWh, about 1.2 US homes. Thinking modes used about 30 times more energy on average in Hugging Face’s tests of open models.",
+      "answer": "For plain text questions, not much. Take a company of 1,000 people, each asking 20 questions on 250 working days: 5,000,000 questions a year. At 0.33 Wh each, OpenAI’s figure for a typical question, that is about 1,650 kWh a year, about 16% of one average US home’s electricity. On the world-average grid it makes about 760 kg of CO₂, roughly 3 passengers on a 1,000 km flight. Other company figures give a similar size: Microsoft’s study says 0.16 to 0.60 Wh per question, which is 800 to 3,000 kWh, and Google’s 0.24 Wh sits inside that. Heavier work adds more. At OpenAI’s average of 2.9 Wh, which long, hard jobs pull up, the year comes to 14,500 kWh, about 1.4 US homes. If every question carried a long document (about 2.5 Wh, by Epoch AI’s estimate), the year would come to 12,500 kWh, about 1.2 US homes. Thinking modes used about 30 times more energy on average in Hugging Face’s tests of open models.",
       "world": "One company’s share is small, but the total keeps growing: electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate.",
       "you": true,
       "dontknow": [
@@ -16176,7 +16176,7 @@
         "bigger": "world-share",
         "closer": "my-year"
       },
-      "share": "A 1,000-person company asking an AI assistant 20 typical text questions each per working day: about 1,650 kWh and 780 kg of CO₂ a year (Hum’s sums from company figures). That’s about 16% of one US home’s electricity. Coding agents and video add far more.",
+      "share": "A 1,000-person company asking an AI assistant 20 typical text questions each per working day: about 1,650 kWh and 760 kg of CO₂ a year (Hum’s sums from company figures). That’s about 16% of one US home’s electricity. Coding agents and video add far more.",
       "cites": [
         "oai_use",
         "oai_mean",
@@ -18062,9 +18062,9 @@
       "heardFrom": "arguments about AI on social media",
       "stamp": "YES",
       "result": "Yes, for ordinary chatting. A year of heavy AI coding is far worse than a burger",
-      "plain": "Yes, for ordinary chatting. The beef in one burger warms the climate as much as about 32 years of typical ChatGPT questions, or 3.7 at OpenAI’s average. But a year of heavy AI coding equals about 77 burgers.",
+      "plain": "Yes, for ordinary chatting. The beef in one burger warms the climate as much as about 34 years of typical ChatGPT questions, or 3.8 at OpenAI’s average. But a year of heavy AI coding equals about 74 burgers.",
       "reveal": "The beef in one burger makes about 6.8 kg of CO₂e. A year of typical questions makes about 0.2 kg of CO₂, or 1.8 kg at OpenAI’s average.",
-      "answer": "Yes, for ordinary chatting. A year of typical ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. At OpenAI’s average, which long, hard jobs pull up, it is about 1.8 kg. The beef in one quarter-pound burger makes about 6.8 kg of CO₂e, using the world average for beef from a study of farms in 119 countries. CO₂e counts other warming gases too, and cattle give off a lot of methane. Even without the methane, the burger is about 4.1 kg. Other everyday things are closer. A cup of black coffee makes about 0.4 kg. An average hot shower makes about 0.8 kg. Each is more than a typical year of questions, but less than a year at the average. Making a cotton T-shirt takes about 3.5 to 8 kg. Heavy use of AI is different. One short AI video a day comes to about 16 kg a year. One heavy user of an AI coding agent, a climate scientist, estimated the electricity for a year of it. That comes to about 520 kg of CO₂, or about 77 burgers.",
+      "answer": "Yes, for ordinary chatting. A year of typical ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. At OpenAI’s average, which long, hard jobs pull up, it is about 1.8 kg. The beef in one quarter-pound burger makes about 6.8 kg of CO₂e, using the world average for beef from a study of farms in 119 countries. CO₂e counts other warming gases too, and cattle give off a lot of methane. Even without the methane, the burger is about 4.1 kg. Other everyday things are closer. A cup of black coffee makes about 0.4 kg. An average hot shower makes about 0.8 kg. Each is more than a typical year of questions, but less than a year at the average. Making a cotton T-shirt takes about 3.5 to 8 kg. Heavy use of AI is different. One short AI video a day comes to about 15 kg a year. One heavy user of an AI coding agent, a climate scientist, estimated the electricity for a year of it. That comes to about 500 kg of CO₂, or about 74 burgers.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "points": {
@@ -18123,7 +18123,7 @@
         "bigger": "world-share",
         "closer": "should-i-stop"
       },
-      "share": "Is one beef burger worse for the climate than a year of ChatGPT? Yes, for ordinary chatting: about 6.8 kg of CO₂e against 0.2 to 1.8 kg of CO₂. A year of heavy AI coding, about 520 kg, is far worse (Hum’s sums).",
+      "share": "Is one beef burger worse for the climate than a year of ChatGPT? Yes, for ordinary chatting: about 6.8 kg of CO₂e against 0.2 to 1.8 kg of CO₂. A year of heavy AI coding, about 500 kg, is far worse (Hum’s sums).",
       "cites": [
         "oai_use",
         "oai_mean",

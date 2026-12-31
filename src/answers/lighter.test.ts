@@ -22,7 +22,7 @@ describe('/lighter', () => {
   it('says how small chatting is, how big agents are, and what nobody has measured', () => {
     const html = lighterBody(src);
     expect(html).toContain('makes about 0.2 kg of CO₂');
-    expect(html).toContain('makes about 520 kg of CO₂');
+    expect(html).toContain('makes about 500 kg of CO₂');
     expect(html).toContain('Nobody has measured what these habits save in the big apps');
   });
   it('the text to paste is short, plain and holds no figures', () => {

@@ -120,6 +120,7 @@ function validateAnswer(a: Answer, src: AnswersSource, slugs: Set<string>, rungs
   // The day the answer first went on Hum: What’s new and the feed are ordered by it.
   if (!str(a.added) || !DATE.test(a.added) || Number.isNaN(Date.parse(a.added))) errs.push(`${key}.added: the day it was added, YYYY-MM-DD`);
   else if (str(src.launch) && a.added < src.launch) errs.push(`${key}.added: ${a.added} is before the launch (${src.launch})`);
+  if (a.searched !== undefined && (!str(a.searched) || !DATE.test(a.searched) || Number.isNaN(Date.parse(a.searched)) || a.searched < a.added)) errs.push(`${key}.searched: the day Hum last searched for what it says is not published, YYYY-MM-DD, not before it was added`);
   if (a.news !== undefined && (!str(a.news) || !DATE.test(a.news) || Number.isNaN(Date.parse(a.news)) || a.news < a.added)) errs.push(`${key}.news: the day it was last checked for news, YYYY-MM-DD, not before it was added`);
   if (!CATEGORIES.includes(a.cat)) errs.push(`${key}.cat: unknown category`);
   if (a.type === 'claim') {
@@ -255,6 +256,7 @@ export function validateMissing(src: AnswersSource, slugs: Set<string>): string[
     for (const f of ['where', 'what', 'holder', 'known'] as const) if (!str(x[f])) errs.push(`${key}.${f}: required`);
     if (!MISSING_STATUS.includes(x.status as never)) errs.push(`${key}.status: one of ${MISSING_STATUS.join(', ')}`);
     if (!str(x.slug) || !slugs.has(x.slug)) errs.push(`${key}.slug: unknown answer "${x.slug}"`);
+    if (x.searched !== undefined && (!str(x.searched) || !DATE.test(x.searched) || Number.isNaN(Date.parse(x.searched)))) errs.push(`${key}.searched: the day Hum last looked for it, YYYY-MM-DD`);
     cited(key, x.cites);
     for (const c of Array.isArray(x.calcs) ? x.calcs : []) if (!src.calcs?.[c as string]) errs.push(`${key}.calcs: unknown sum "${c}"`);
     const open = x.status === 'open', back = !open && x.status !== 'waiting';

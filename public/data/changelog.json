@@ -297,5 +297,24 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "constantsVersion": 13,
+    "changes": [
+      {
+        "key": "gridGCO2PerKWh",
+        "from": [
+          125,
+          473,
+          560
+        ],
+        "to": [
+          125,
+          458,
+          525
+        ]
+      }
+    ]
   }
 ]

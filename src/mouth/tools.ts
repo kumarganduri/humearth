@@ -45,7 +45,7 @@ export function full(a: MachineAnswer): string {
   return [
     a.q, ...(a.verdict ? [`The claim: ${a.claim}\nHum’s verdict: ${a.verdict}`] : []), `In plain words: ${a.plain}`, a.answer, `Compared with the world: ${a.compared}`, ...(a.why ? [`Why: ${a.why}`] : []),
     ...(a.sums.length ? [`Hum’s own sums:\n${a.sums.map((s) => `- ${s}`).join('\n')}`] : []),
-    `What nobody knows yet:\n${a.unknown.map((s) => `- ${s}`).join('\n')}`,
+    `What nobody knows yet${a.searched ? ` (Hum last searched on ${a.searched})` : ''}:\n${a.unknown.map((s) => `- ${s}`).join('\n')}`,
     `Sources, each quote as published:\n${a.sources.map((s) => `- ${s.publisher}: “${s.quote}” ${s.url} (read on the page ${s.checked})`).join('\n')}`,
     `${dated(a)} Cite as: Hum, “${a.q}”, ${a.url}${a.code ? `, number code Hum ${a.code}` : ''}`,
   ].join('\n\n');
