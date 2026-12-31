@@ -1482,13 +1482,14 @@
         "what": "How much water does Bengaluru’s water board supply to data centres?",
         "holder": "Bangalore Water Supply and Sewerage Board (BWSSB)",
         "status": "open",
-        "known": "There are two estimates: about 4 million litres a day for the whole state, and about 20 million for the city alone. In April 2026 the board said it had not tracked this, and had only recently been told to start.",
+        "known": "The board’s records showed about 129,000 litres a month for five data centres in late 2025, a magazine reported. Estimates are far higher: about 4 million litres a day for the whole state, and about 20 million for the city alone. In April 2026 the board said it had not tracked this, and had only recently been told to start.",
         "slug": "india-water",
         "cites": [
           "inw_blr_state",
           "inw_blr_20",
           "ml_in_nottracked",
-          "ml_in_told"
+          "ml_in_told",
+          "in_blr_five"
         ],
         "calcs": [
           "inw_blr_m"
@@ -1502,7 +1503,8 @@
           "subject": "RTI application: water supplied to data centres, 2023–24 to 2025–26",
           "letter": "To the Public Information Officer, BWSSB\n\nUnder the Right to Information Act 2005, please provide from existing records:\n\n1. The number of data centres with a BWSSB water connection, and the date of that count.\n2. The total water supplied to them, in kilolitres, for each year from 2023–24 to 2025–26: (a) Cauvery water, (b) treated used water.\n3. A copy of any instruction received in 2026 to collect data on water supplied to data centres, and of the latest figures collected.\n\nTotals are enough. I am not asking for the details of any single customer. If only part of this is held, please provide that part. If another authority holds it, please transfer the application under section 6(3).\n\nI am a citizen of India. The fee of ₹10 is paid.\n\n[Your name]\n[Your address]",
           "note": "Hum’s own check could not open the office’s page, because the site turned it away. It may open for you."
-        }
+        },
+        "searched": "2026-12-31"
       },
       {
         "id": "tshwane-power",
@@ -12334,6 +12336,14 @@
       "retrieved": "2026-12-31",
       "kind": "report",
       "checked": "page"
+    },
+    "in_blr_five": {
+      "publisher": "Down To Earth, 6 November 2025, on the records of Bengaluru’s water board",
+      "quote": "Its records show that five data centres in Bengaluru collectively receive around 1.29 lakh litres (129,000 L) of water monthly.",
+      "url": "https://www.downtoearth.org.in/science-technology/indias-digital-thirst-how-bengalurus-tech-dreams-are-colliding-with-a-worsening-water-crisis",
+      "retrieved": "2026-12-31",
+      "kind": "report",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -18751,7 +18761,8 @@
         "inw_hc_oct",
         "inw_hc_rural",
         "in_share",
-        "iea_15"
+        "iea_15",
+        "in_blr_five"
       ],
       "calcs": [
         "inw_day",
