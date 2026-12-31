@@ -33,6 +33,6 @@ test('with scripts off, the cards and the requests are all there', async ({ brow
 
 test('the front door leads to it', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'All the missing numbers' }).click();
-  await expect(page).toHaveURL(/\/missing$/);
+  await page.locator('.door a[href="/missing"]').click();
+  await expect(page.locator('h1')).toContainText('missing numbers');
 });
