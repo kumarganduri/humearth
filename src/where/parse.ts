@@ -12,6 +12,7 @@ export interface Claim { text: string; url: string; host: string; /** What the b
 const URL_ = /https?:\/\/[^\s<>"'`\]]+/g;
 /** An address without what was stuck to its end, and without the trackers AI tools add. Null for anything that isn't a public web page. */
 export function cleanUrl(raw: string): string | null {
+  if (raw.length > 4000) return null; // no page a reader is sent to has an address like that
   let s = raw.replace(/[.,;:!?*_~]+$/, ''); while (/\)$/.test(s) && (s.match(/\(/g) ?? []).length < (s.match(/\)/g) ?? []).length) s = s.slice(0, -1);
   try {
     const u = new URL(s.replace(/[.,;:!?]+$/, '')); if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.') || u.username || u.password) return null;
@@ -25,7 +26,8 @@ export function cleanUrl(raw: string): string | null {
 function sentences(line: string): string[] {
   const out: string[] = []; let from = 0;
   for (const m of line.matchAll(/[.!?]["”’)\]*]*(?:\s*\u0001\d+\u0002)*\s+(?=[\p{Lu}\d“"‘([*])/gu)) {
-    if (/(?:\b(?:[A-Z]|No|Nos|vs|approx|ca|Dr|Mr|Ms|Mrs|St|Inc|Ltd|Co|Fig|p|pp|e\.g|i\.e|etc)|^\s*\d+)$/.test(line.slice(from, m.index))) continue;
+    // Only the few characters before the stop are looked at: the whole line each time made a long one slow.
+    if (/\b(?:[A-Z]|No|Nos|vs|approx|ca|Dr|Mr|Ms|Mrs|St|Inc|Ltd|Co|Fig|p|pp|e\.g|i\.e|etc)$/.test(line.slice(Math.max(from, m.index - 12), m.index)) || (m.index - from < 40 && /^\s*\d+$/.test(line.slice(from, m.index)))) continue;
     out.push(line.slice(from, m.index + m[0].length)); from = m.index + m[0].length;
   }
   out.push(line.slice(from)); return out;
@@ -99,15 +101,16 @@ export function markdownOf(body: { childNodes: ArrayLike<unknown> }): string {
 
 export const MAX_TEXT = 60_000, MAX_CLAIMS = 60;
 export function claimsIn(input: string): Claim[] {
-  let text = input.slice(0, MAX_TEXT).replace(/\r/g, '').replace(/[\u0001\u0002]/g, '');
+  let text = input.slice(0, MAX_TEXT).replace(/\r/g, '').replace(/[\u0001\u0002]/g, '').replace(/[^\S\n]{2,}/g, ' ');
+  // Every "anything up to a bracket" below has a limit, so text made of nothing but brackets can’t freeze the page.
   const urls: string[] = [], keep = (raw: string) => { const u = cleanUrl(raw); if (!u) return ' '; let i = urls.indexOf(u); if (i < 0) i = urls.push(u) - 1; return `\u0001${i}\u0002`; };
   // Footnotes at the end: "[1]: https://…", "[1] Title https://…", "1. Title: https://…"
   const notes = new Map<string, string[]>();
-  text = text.split('\n').map((l) => { const m = /^\s*(?:\[\^?(\d{1,3})\]:?|(\d{1,3})[.)])\s+(.*)$/.exec(l), found = m && [...m[3]!.matchAll(URL_)].map((x) => cleanUrl(x[0])).filter((x): x is string => !!x); if (!m || !found?.length || m[3]!.replace(URL_, '').replace(/\[[^\]]*\]\(\s*\)/g, '').trim().split(/\s+/).length > 25) return l; notes.set((m[1] ?? m[2])!, found); return ''; }).join('\n');
-  text = text.replace(/[\u0003\u0004]/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-    .replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\(\s*<?(https?:\/\/(?:[^\s()<>]|\([^\s()<>]*\))+)>?(?:\s+"[^"]*")?\s*\)/g, (_, label: string, u: string) => `\u0003${label.replace(/[\u0003\u0004]/g, '')}\u0004${keep(u)}`)
-    .replace(URL_, (u) => { const tail = /[).,;:!?]+$/.exec(u)?.[0] ?? ''; return `${keep(u)}${cleanUrl(u) && u.endsWith(tail) && !/\)$/.test(cleanUrl(u)!) ? tail : ''}`; })
-    .replace(/\[\^?(\d{1,3}(?:\s*[,–-]\s*\d{1,3})*)\]|【(\d{1,3})[^】]*】/g, (all, a: string, b: string) => { const ks = (a ?? b).split(/\s*[,–-]\s*/).filter((k) => notes.has(k)); return ks.length ? ks.flatMap((k) => notes.get(k)!).map(keep).join('') : all; });
+  text = text.split('\n').map((l) => { const m = /^\s*(?:\[\^?(\d{1,3})\]:?|(\d{1,3})[.)])\s+(.*)$/.exec(l), found = m && [...m[3]!.matchAll(URL_)].map((x) => cleanUrl(x[0])).filter((x): x is string => !!x); if (!m || !found?.length || m[3]!.replace(URL_, '').replace(/\[[^\]]{0,300}\]\(\s*\)/g, '').trim().split(/\s+/).length > 25) return l; notes.set((m[1] ?? m[2])!, found); return ''; }).join('\n');
+  text = text.replace(/[\u0003\u0004]/g, '').replace(/!\[[^\]]{0,600}\]\([^)]{0,4000}\)/g, ' ')
+    .replace(/\[((?:[^[\]]|\[[^\]]{0,300}\]){0,600})\]\(\s*<?(https?:\/\/(?:[^\s()<>]|\([^\s()<>]*\))+)>?(?:\s+"[^"]*")?\s*\)/g, (_, label: string, u: string) => `\u0003${label.replace(/[\u0003\u0004]/g, '')}\u0004${keep(u)}`)
+    .replace(URL_, (u) => { const tail = /[).,;:!?]+$/.exec(u.slice(-40))?.[0] ?? ''; return `${keep(u)}${cleanUrl(u) && u.endsWith(tail) && !/\)$/.test(cleanUrl(u)!) ? tail : ''}`; })
+    .replace(/\[\^?(\d{1,3}(?:\s*[,–-]\s*\d{1,3})*)\]|【(\d{1,3})[^】]{0,80}】/g, (all, a: string, b: string) => { const ks = (a ?? b).split(/\s*[,–-]\s*/).filter((k) => notes.has(k)); return ks.length ? ks.flatMap((k) => notes.get(k)!).map(keep).join('') : all; });
   // A link's words: part of the sentence ("the [new report](…) says"), or only the name of the source ("… of its power [CSO](…).")?
   // Only a name when it is short, stands before a stop, another link or a new sentence, and nothing before it leads into it ("by the …").
   const LEADS = /(?:^|[\s(])(?:the|a|an|by|to|from|of|in|on|at|per|with|and|or|see|via|says?|is|was|are|were|for|this|that|its|their)\s*$/i;

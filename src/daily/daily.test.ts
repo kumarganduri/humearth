@@ -25,6 +25,9 @@ describe('the question pool', () => {
   it('hubs are only compared with hubs measured the same way', () => {
     for (const q of pool.filter((x) => x.topic === 'hubs')) expect(q.a.unit).toBe(q.b.unit);
   });
+  it('every card in the pool is typeset like the rest, not only today’s: a card saying “CO2” stopped the build of 29 December 2026', () => {
+    for (const q of pool) expect([statement(q), revealB(q), ask(q), q.source.label].join(' '), q.id).not.toMatch(/\bCO2\b|[A-Za-z]'[A-Za-z]/);
+  });
   it('reads as English: verbs agree, grids have the right article', () => {
     const all = pool.map((q) => `${statement(q)} ${ask(q)} ${revealB(q)}`).join('\n');
     expect(all).not.toMatch(/questions uses|data centres in \d{4}( \(forecast\))? uses|An US/);

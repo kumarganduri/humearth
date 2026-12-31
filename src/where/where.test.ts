@@ -61,8 +61,9 @@ describe('the address', () => {
     for (const c of claimsIn(`Click 23% [x](javascript:alert(1)) and 24% [y](${A}"onmouseover="x) here.`)) expect(c.href).toMatch(/^https:\/\/a\.example\/report[^"<>]*$/);
   });
   it('stays quick and small on text made to hurt', () => {
-    const t = performance.now(); for (const x of ['['.repeat(60_000), `[a](${'('.repeat(30_000)}`, `23% ${A} `.repeat(3000), '. A'.repeat(20_000), `“${'x'.repeat(59_000)}`, '1,'.repeat(30_000), `[${'[]'.repeat(20_000)}](${A})`]) expect(claimsIn(x).length).toBeLessThanOrEqual(MAX_CLAIMS);
-    expect(performance.now() - t).toBeLessThan(3000);
+    const t = performance.now(); for (const x of ['['.repeat(60_000), `[a](${'('.repeat(30_000)}`, `23% ${A} `.repeat(3000), '. A'.repeat(20_000), `“${'x'.repeat(59_000)}`, '1,'.repeat(30_000), `[${'[]'.repeat(20_000)}](${A})`,
+      '[[]'.repeat(20_000), '【1'.repeat(30_000), '!['.repeat(30_000), '![]('.repeat(15_000), `1. ${'['.repeat(50_000)} ${A}`, `a${' '.repeat(59_000)}b 23% ${A}`, `${A}/${'.'.repeat(59_000)}a`, `${A}/${')'.repeat(59_000)}a`, `23%${'\n'.repeat(59_000)}${A}`]) expect(claimsIn(x).length).toBeLessThanOrEqual(MAX_CLAIMS);
+    expect(performance.now() - t).toBeLessThan(1500); // took 2 s of the 3 it was allowed until 31 December 2026
   });
 });
 

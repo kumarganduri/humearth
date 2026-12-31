@@ -16,7 +16,8 @@ Drafts for Kumar to post in their own name. Nothing here has been posted. What t
 - The calculator is a second possible lead for communities about AI tools (draft 2d). It hasn't been through a test round with visitors, so I can't say how it compares with the bottle-of-water answer.
 - The question box saves questions only once its storage is set up in Cloudflare. Until then it offers GitHub instead. Lines that mention it are marked **[once the question box is on]**; leave them out before that.
 - The lesson plan for teachers hasn't been tried in a classroom, and its page says so. Don't describe it as tested.
-- The source check page gets its first saved results after the next weekly run. Look at https://humearth.org/sources before you post a link to it.
+- The source check page has results since the weekly run of 28 December: 1,114 quotes found, 0 changed, 0 missing, 51 saved copies, and 160 on pages the script couldn’t read. Say “every page that lets it in”, never “every quote”.
+- **Show me where** (https://humearth.org/where) and the number codes (https://humearth.org/code) are on the site only once the release of 31 December is out: open both before you link to them. Nobody outside has used either yet.
 - The About page says since 26 December that Hum is built with heavy use of an AI coding assistant, Claude, which also read most of the quotes. The Hacker News comment says it too: keep that line in, because the public code history shows it anyway.
 
 ---
