@@ -41,3 +41,13 @@ test('the bookmark takes a selection with its links, and cleans the address', as
   const [tab] = await Promise.all([page.context().waitForEvent('page'), page.evaluate(code)]);
   await expect(tab.locator('.wh-t')).toHaveText('Prices rose 12% last year.'); expect(tab.url()).toBe(`${baseURL}/where`);
 });
+
+test('a claim Hum has checked says so under it, with the claim named; a “not” gets no verdict', async ({ page }) => {
+  await page.goto('/where');
+  await page.locator('#wh-in').fill(`ChatGPT uses a lot. Each question takes ten times the energy of a Google search [a](${PAGE}). A data centre does not raise electricity bills [b](${PAGE}). Lisbon is the capital of Portugal [c](${PAGE}).`);
+  await page.getByRole('button', { name: 'Show me where', exact: true }).click();
+  const rows = page.locator('.wh-claim'); await expect(rows).toHaveCount(3);
+  await expect(rows.nth(0).locator('.wh-known')).toContainText('Hum has checked a claim like this'); await expect(rows.nth(0).locator('.rd-stamp')).toHaveText('PARTLY'); await expect(rows.nth(0).locator('.wh-known a')).toHaveAttribute('href', '/q/google-search');
+  await expect(rows.nth(1).locator('.wh-known')).toContainText('Hum has a page on this'); await expect(rows.nth(1).locator('.rd-stamp')).toHaveCount(0);
+  await expect(rows.nth(2).locator('.wh-known')).toHaveCount(0);
+});

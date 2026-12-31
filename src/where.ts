@@ -43,10 +43,13 @@ function row(c: Claim, i: number): HTMLElement {
   return s;
 }
 /** Under each claim that is like one Hum has checked: that claim, Hum's verdict on it, and the way to the sources. The rules
- *  are the news reader's, loaded only when somebody has pasted something. Nothing leaves the browser. */
+ *  are the news reader's. They are asked for as the page opens, beside its own work, so that from the moment somebody pastes,
+ *  this page asks the network for nothing at all (tested). */
+const rules = import('./answers/read').catch(() => null);
 async function known(text: string, rows: HTMLElement[]): Promise<void> {
   try {
-    const { checkedAmong } = await import('./answers/read'), d = JSON.parse($('wh-checked').textContent!) as import('./answers/read').ReadData;
+    const r = await rules; if (!r) return;
+    const { checkedAmong } = r, d = JSON.parse($('wh-checked').textContent!) as import('./answers/read').ReadData;
     checkedAmong(shown.map((c) => c.text), text, d).forEach((n, i) => {
       const a = n && d.answers.find((x) => x.slug === n.slug); if (!a || !rows[i]?.isConnected) return;
       const p = el('p', '', 'wh-known'), link = el('a', n.turned || !a.heard ? a.q : a.heard); link.href = `/q/${a.slug}`;
