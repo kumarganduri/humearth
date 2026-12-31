@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { EXAMPLE, markedHtml, notesText, PLACES, read, readBody, readData, READ_MAX, READ_MIN, readingHtml, RULES, summary, textFromHash, unitOf, WORDS } from './read';
+import { checkedAmong, EXAMPLE, markedHtml, notesText, PLACES, read, readBody, readData, READ_MAX, READ_MIN, readingHtml, RULES, summary, textFromHash, turnedBy, unitOf, WORDS } from './read';
 import type { AnswersSource } from './types';
 
 const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource;
@@ -252,5 +252,34 @@ describe('burgers and warm neighbourhoods', () => {
   it('stays quiet about lunch, global warming and heated homes', () => {
     for (const s of ['He asked ChatGPT for a burger recipe.', 'Staff at the AI firm get free coffee.']) expect(slugs(s), s).not.toContain('everyday-things');
     for (const s of ['The data centre will heat 2,000 homes nearby.', 'Global warming will make data centres harder to cool.']) expect(slugs(s), s).not.toContain('heat-island');
+  });
+});
+
+// A press release said its campus would use "almost no water", and got the verdict on "Data centres use drinking water".
+describe('a sentence that says no', () => {
+  const about = 'The new AI data centre is planned outside town. ';
+  const SAYS_NO = ['The campus uses almost no water.', 'Residents will not see any increase in their electricity bills because of the data centre.', 'Our data centre will never cause blackouts.', 'Data centres don’t lower home values nearby.', 'ChatGPT does not use a bottle of water for every email it writes.', 'The data centre will bring power without raising anyone’s electricity bills.'];
+  it('never carries a verdict that is about the opposite', () => {
+    for (const t of SAYS_NO) {
+      const n = notes(about + t).filter((x) => x.kind === 'claim' && t.includes(x.quote)); expect(n.length, t).toBeGreaterThan(0);
+      for (const x of n) { expect(x.turned, t).toBe(true); expect(x.text, t).toContain('may say the opposite'); expect(x.text).toContain(d.answers.find((a) => a.slug === x.slug)!.heard!); }
+      const html = readingHtml(read(about + t, d), d); expect(html, t).not.toContain('rd-stamp'); expect(notesText(read(about + t, d), d), t).not.toMatch(/ (?:YES|NO|PARTLY)\. /);
+    }
+  });
+  it('and a plain one names the claim its verdict is about', () => {
+    const html = readingHtml(read('Data centres are pushing up electricity bills for everyone.', d), d);
+    expect(html).toContain('rd-stamp'); expect(html).toContain(d.answers.find((a) => a.slug === 'bills')!.heard!.replace(/&/g, '&amp;'));
+  });
+  it('knows a “not” that turns nothing round', () => {
+    for (const t of ['It is not only the bills.', 'No doubt it uses water.', 'Data centres push up bills.']) expect(turnedBy(t), t).toBeNull();
+    for (const t of ['It won’t.', "It isn't true.", 'That is a myth.', 'With zero water.']) expect(turnedBy(t), t).not.toBeNull();
+  });
+  it('the plain claim still gets its note when a “no” sentence came first', () => {
+    const n = notes('Data centres will not raise electricity bills, says the firm. Critics say data centres raise electricity bills.').filter((x) => x.slug === 'bills');
+    expect(n.map((x) => !!x.turned)).toEqual([true, false]);
+  });
+  it('tells /where which claims Hum has checked, by what the whole answer is about', () => {
+    const all = 'ChatGPT uses more energy than you think. Each question uses about ten times a Google search. Paris is in France.';
+    expect(checkedAmong(['Each question takes 10 times the energy of a Google search.', 'Paris is in France.'], all, d).map((n) => n?.slug ?? null)).toEqual(['google-search', null]);
   });
 });

@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { AnswersSource } from '../answers/types';
 import { buttonAddress, buttonSource } from './button';
-import { toCompare } from './compare';
 import { bySite, csv, KEY, load, mark, markOf, references, save, search, type Entry, type Store } from './notebook';
+import { toCompare } from './compare';
 import { exampleFrom, whereBody } from './page';
 import { claimsIn, cleanUrl, lookFor, MAX_CLAIMS, sourceLink, spellings } from './parse';
 
@@ -101,4 +101,11 @@ it('the example: two claims that hold and one that doesn’t, on pages that say 
 });
 it('the button is one line, loads nothing, and never puts the text where a server sees it', () => {
   const a = decodeURIComponent(buttonAddress().slice('javascript:'.length)); expect(a).not.toMatch(/\n|\/\/ |fetch|XMLHttp|import|src=/); expect(a).toContain("'/where#t='"); expect(() => new Function(a)).not.toThrow(); expect(buttonSource()).toContain('noreferrer');
+});
+
+describe('what to compare', () => {
+  it('a sentence’s first word is not a name, after a label either', () => {
+    for (const t of ['Each response uses about a bottle of water.', '**Water:** Each response uses about a bottle of water.', '1. Every query takes 3 Wh.', 'Water: Both sites use it.']) expect(toCompare(t).must, t).toEqual([]);
+    expect(toCompare('In 2025, Ireland used 23%.').must).toEqual(expect.arrayContaining(['Ireland', '2025']));
+  });
 });

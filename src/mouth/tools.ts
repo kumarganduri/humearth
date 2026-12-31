@@ -111,12 +111,12 @@ export const TOOLS: Tool[] = [
   },
   {
     name: 'check_text', title: 'Check a text for claims Hum knows',
-    description: 'Give it a news story, a post or a draft of your own answer. It finds sentences that make claims Hum has checked, puts sizes like “400 MW” in everyday terms, and catches unit slips like “MW per hour”. It matches words, not meaning: a sentence that says the opposite of a claim matches too, so compare it with the claim in the note. No note means no match, not that a sentence is right.',
+    description: 'Give it a news story, a post or a draft of your own answer. It finds sentences that make claims Hum has checked, puts sizes like “400 MW” in everyday terms, and catches unit slips like “MW per hour”. It matches words, not meaning. A sentence with “no” or “not” in it gets no verdict, because it may say the opposite of the claim: compare the two yourself. No note means no match, not that a sentence is right.',
     inputSchema: object({ text: text(`The text to check. Only the first ${TEXT_MAX.toLocaleString('en-US')} characters are read, about 2,000 words`) }, ['text']),
     run: (args, d) => {
       const given = str(args.text, Infinity), t = firstSizes(given.slice(0, TEXT_MAX)), cut = given.length > t.length;
       if (t.length < 20) return no('Give at least a sentence.');
-      const all = read(t, d.read).paragraphs.flatMap((p) => p.notes), notes = all.slice(0, NOTES_MAX).map((n) => { const a = n.slug ? bySlug(d, n.slug) : undefined; return { kind: n.kind, said: n.quote, note: n.text, ...(a ? { claim: a.claim ?? null, verdict: a.verdict ?? null, url: a.url, id: a.slug } : {}) }; });
+      const all = read(t, d.read).paragraphs.flatMap((p) => p.notes), notes = all.slice(0, NOTES_MAX).map((n) => { const a = n.slug ? bySlug(d, n.slug) : undefined; return { kind: n.kind, said: n.quote, note: n.text, ...(a ? { claim: a.claim ?? null, verdict: n.turned ? null : (a.verdict ?? null), ...(n.turned ? { maybe_opposite: true } : {}), url: a.url, id: a.slug } : {}) }; });
       const end = `${cut ? ` Only the first ${t.length.toLocaleString('en-US')} characters were read: send the rest separately.` : ''}${all.length > notes.length ? ` Showing the first ${NOTES_MAX} of ${all.length} notes.` : ''}`, extra = { cut, found: all.length };
       if (!notes.length) return { text: `No match with anything Hum has checked. That does not mean the text is right or wrong.${end}`, data: { notes: [], ...extra } };
       return { text: `${notes.map((n) => `“${n.said}”\n${n.kind === 'claim' ? (n.verdict ? `Close to a claim Hum has checked: ${n.claim} Hum’s verdict on that claim: ${n.verdict}. If the sentence says the opposite of that claim, this verdict isn’t about it. ` : 'Hum has an answer about this: ') : ''}${n.note}${n.url ? `\n${n.url}` : ''}`).join('\n\n')}\n\nThese are matches of words, not a judgement of the whole text.${end}`, data: { notes, ...extra } };

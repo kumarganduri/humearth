@@ -184,7 +184,7 @@ test.describe('with scripts off', () => {
     await expect(page.locator('.full')).toContainText('University of California, Riverside');
     await expect(page.locator('.verdict-row .stamp')).toContainText('PARTLY');
     await expect(page.locator('.short')).toContainText('In plain words');
-    await expect(page.locator('.short')).toContainText('One 2024 estimate did say so, for an older model');
+    await expect(page.locator('.short')).toContainText('one bottle of water covers about 40 to 75 questions');
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('#zoom-steps li')).toHaveCount(5);

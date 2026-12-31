@@ -59,7 +59,7 @@ export function renderValues(c: Constants): string {
 <thead><tr><th scope="col">What</th><th scope="col">Low</th><th scope="col"><abbr title="Middle">Mid</abbr></th><th scope="col">High</th><th scope="col" class="unit-col">Unit</th></tr></thead>
 <tbody>${VALUE_KEYS.map((k) => valueRow(c.values[k])).join('')}</tbody>
 </table></div>
-<p>AI’s share of all data-centre electricity is the United States’ 2024 share, ${num(c.values.aiShareOfDataCentres.low * 100)}–${num(c.values.aiShareOfDataCentres.high * 100)}%, used as our estimate for the world: nobody publishes a world figure in words. The real world share is probably lower.</p>
+<p>AI’s share of all data-centre electricity is the United States’ 2024 share, ${num(c.values.aiShareOfDataCentres.low * 100)}–${num(c.values.aiShareOfDataCentres.high * 100)}%, used as our estimate for the world. The IEA’s own estimate for data centres focused on AI falls inside that range: <a href="/q/ai-total">see the answer</a>.</p>
 <p class="muted">Constants version ${c.constantsVersion} · ${esc(c.contentHash)} · built ${esc(c.builtAt)}</p>`;
 }
 

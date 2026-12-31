@@ -147,18 +147,18 @@ export function unitOf(w: string): Unit | null {
 }
 
 export interface ReadData {
-  answers: { slug: string; q: string; stamp?: Stamp; plain: string }[];
+  answers: { slug: string; q: string; stamp?: Stamp; /** The claim the stamp is about, as people say it. */ heard?: string; plain: string }[];
   glossary: Pick<GlossaryTerm, 'id' | 'term' | 'plain'>[];
   ladder: Rung[];
 }
 export const readData = (src: AnswersSource): ReadData => ({
-  answers: src.answers.map((a) => ({ slug: a.slug, q: a.q, ...(a.stamp ? { stamp: a.stamp } : {}), plain: a.plain })),
+  answers: src.answers.map((a) => ({ slug: a.slug, q: a.q, ...(a.stamp ? { stamp: a.stamp, heard: a.heard! } : {}), plain: a.plain })),
   glossary: (src.glossary ?? []).map(({ id, term, plain }) => ({ id, term, plain })),
   ladder: src.ladder,
 });
 
 export type Kind = 'claim' | 'size' | 'slip' | 'word';
-export interface Note { n: number; kind: Kind; start: number; end: number; quote: string; slug?: string; id?: string; text: string }
+export interface Note { n: number; kind: Kind; start: number; end: number; quote: string; slug?: string; id?: string; text: string; /** The sentence says “no” or “not”: Hum’s verdict would be about the opposite, so none is shown. */ turned?: true }
 
 /** A size in everyday words: two comparisons at most. */
 export function sizeWords(wh: number, power: boolean, ladder: Rung[], home?: LocalHome | null): string {
@@ -174,13 +174,20 @@ export function sizeWords(wh: number, power: boolean, ladder: Rung[], home?: Loc
   return `At that rate all year, about ${said}.${site ? ' A real site runs below its full size.' : ''}`;
 }
 
-interface Rule { slug: string; plain: string; all: RegExp[] }
+/** The word that may turn a sentence round, or null. “The campus uses almost no water” must never carry the verdict on
+ *  “Data centres use drinking water”: until 1 January 2027 it did, and a press release got a stamp that wasn’t about it. */
+export function turnedBy(sentence: string): string | null {
+  const s = sentence.replace(/\bnot (?:only|just|merely)\b|\bno (?:doubt|wonder|surprise|longer than)\b/gi, ' ');
+  return /\b(?:no|not|never|none|nobody|nothing|without|hardly|barely|neither|nor|cannot|zero|myth|untrue|debunked|false(?:ly)?)\b|\b(?:ca|wo|do|does|did|is|are|was|were|has|have|had|would|could|should)n[’']t\b/i.exec(s)?.[0] ?? null;
+}
+
+interface Rule { slug: string; plain: string; heard?: string; all: RegExp[] }
 /** The rules that can match in this story: what it is about is worked out once, not again for every sentence. */
 function rulesFor(story: string, d: ReadData): Rule[] {
   const by = new Map(d.answers.map((a) => [a.slug, a])), about = new Map([...ABOUT].map((re) => [re, re.test(story)]));
   return RULES.flatMap(([slug, ...all]) => {
     const a = by.get(slug);
-    return a && all.every((re) => about.get(re) ?? true) ? [{ slug, plain: a.plain, all: all.filter((re) => !ABOUT.has(re)) }] : [];
+    return a && all.every((re) => about.get(re) ?? true) ? [{ slug, plain: a.plain, heard: a.heard, all: all.filter((re) => !ABOUT.has(re)) }] : [];
   });
 }
 
@@ -193,15 +200,19 @@ function readParagraph(p: string, rules: Rule[], d: ReadData, seen: Set<string>,
     if (text.length < 12 || text.length > 700) continue; // a "sentence" this long is a page's menus, not prose
     const taken: string[] = []; // a claim noted earlier in the story takes no place, but still speaks for its group
     let added = 0;
-    for (const { slug, plain, all } of rules) {
+    const no = turnedBy(text);
+    for (const { slug, plain, heard, all } of rules) {
       if (added === 2) break;
       if (taken.includes(slug) || SAME_THING.some((g) => g.includes(slug) && taken.some((t) => g.includes(t)))) continue;
       if (!all.every((re) => re.test(text))) continue;
       taken.push(slug);
-      if (seen.has(slug)) continue;
-      seen.add(slug);
+      const turned = !!no && !!heard && !turnedBy(heard), key = turned ? `turned:${slug}` : slug;
+      if (seen.has(key)) continue;
+      seen.add(key);
       added++;
-      out.push({ kind: 'claim', start: at, end: at + text.length, quote: text, slug, text: plain });
+      out.push({ kind: 'claim', start: at, end: at + text.length, quote: text, slug, ...(turned
+        ? { turned: true as const, text: `This sentence has a “${no!.toLowerCase()}” in it, so it may say the opposite of the claim Hum has checked: ${heard} Hum’s verdict is about that claim, not this sentence.` }
+        : { text: plain }) });
     }
   }
   for (const m of p.matchAll(SIZE)) {
@@ -249,6 +260,12 @@ export function read(input: string, d: ReadData, home?: LocalHome | null): Readi
   return { paragraphs, places, count, about };
 }
 
+/** For /where: which of these claims is one Hum has checked? `all` is the whole answer, which says what it is about. */
+export function checkedAmong(claims: string[], all: string, d: ReadData): (Note | null)[] {
+  const about = `${AI.test(all) ? 'AI ' : ''}${DC.test(all) ? 'data centres ' : ''}`;
+  return claims.map((c) => read(`${c.replace(/\s+/g, ' ').replace(/([^.!?])$/, '$1.')}${about ? `\n${about}` : ''}`, d).paragraphs[0]?.notes.find((n) => n.kind === 'claim') ?? null);
+}
+
 /* ---------- on the page ---------- */
 
 const many = (n: number, one: string, more: string) => `${n} ${n === 1 ? one : more}`;
@@ -281,10 +298,11 @@ const LEAD: Record<Kind, string> = { claim: 'Hum has checked a claim like this',
 export function noteHtml(x: Note, d: ReadData): string {
   const a = x.slug ? d.answers.find((y) => y.slug === x.slug) : undefined;
   const g = x.id ? d.glossary.find((y) => y.id === x.id) : undefined;
-  const lead = x.kind === 'claim' && !a?.stamp ? 'Hum has a page on this' : g ? g.term : LEAD[x.kind];
+  const lead = x.kind === 'claim' && (!a?.stamp || x.turned) ? 'Hum has a page on this' : g ? g.term : LEAD[x.kind];
   const more = a ? `<a href="/q/${a.slug}">See the sources</a>` : x.kind === 'size' ? '<a href="/convert">Convert another</a>' : g ? `<a href="/glossary#${g.id}">Glossary</a>` : '';
-  const reply = a?.stamp ? `<p class="rd-links">${more}${replyLink(a.slug, `this, note ${x.n}`)}</p>` : '';
-  return `<li id="n${x.n}" class="rd-note k-${x.kind}"><p class="rd-lead"><a href="#r${x.n}" class="rd-back num" aria-label="Back to the text, note ${x.n}">${x.n}</a> ${esc(lead)}${a?.stamp ? ` <span class="rd-stamp s-${a.stamp === 'NOBODY KNOWS' ? 'nobody' : a.stamp.toLowerCase()}">${esc(a.stamp)}</span>` : ''}</p><p>${esc(x.text)}${reply ? '' : ` ${more}`}</p>${reply}</li>`;
+  const stamp = x.turned ? undefined : a?.stamp;
+  const reply = stamp ? `<p class="rd-links">${more}${replyLink(a!.slug, `this, note ${x.n}`)}</p>` : '';
+  return `<li id="n${x.n}" class="rd-note k-${x.kind}"><p class="rd-lead"><a href="#r${x.n}" class="rd-back num" aria-label="Back to the text, note ${x.n}">${x.n}</a> ${esc(lead)}</p>${stamp ? `<p class="rd-heard">${esc(a!.heard ?? a!.q)} <span class="rd-stamp s-${stamp === 'NOBODY KNOWS' ? 'nobody' : stamp.toLowerCase()}">${esc(stamp)}</span></p>` : ''}<p>${esc(x.text)}${reply ? '' : ` ${more}`}</p>${reply}</li>`;
 }
 
 export function readingHtml(r: Reading, d: ReadData): string {
@@ -300,7 +318,7 @@ ${r.places.length ? `<h2 class="rd-h">Places in this story</h2><ul class="rows">
 export function notesText(r: Reading, d: ReadData): string {
   const by = new Map(d.answers.map((a) => [a.slug, a]));
   const cut = (s: string) => (s.length > 140 ? `${s.slice(0, 137).trimEnd()}…` : s);
-  return `${r.paragraphs.flatMap((p) => p.notes).map((x) => { const a = x.slug ? by.get(x.slug) : undefined; return `“${cut(x.quote)}”\n${a?.stamp ? `${a.stamp}. ` : ''}${x.text}${a ? ` ${SITE}/q/${a.slug}` : ''}`; }).join('\n\n')}\n\nRead with Hum: ${SITE}${READ_PATH}`;
+  return `${r.paragraphs.flatMap((p) => p.notes).map((x) => { const a = x.slug ? by.get(x.slug) : undefined; return `“${cut(x.quote)}”\n${a?.stamp && !x.turned ? `The claim Hum checked: ${a.heard} ${a.stamp}. ` : ''}${x.text}${a ? ` ${SITE}/q/${a.slug}` : ''}`; }).join('\n\n')}\n\nRead with Hum: ${SITE}${READ_PATH}`;
 }
 
 /** Made up by Hum from things people say, and the page says so. */

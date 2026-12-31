@@ -1,6 +1,6 @@
 {
-  "constantsVersion": 13,
-  "contentHash": "c30de8478c1a349b",
+  "constantsVersion": 14,
+  "contentHash": "2bbab365b8d9d633",
   "builtAt": "2026-12-31",
   "values": {
     "textPromptWh": {
@@ -221,7 +221,7 @@
           "retrieved": "2026-10-02",
           "supports": "low,mid,high",
           "checked": "page",
-          "note": "US 2024 share, used as our estimate for the world (no quotable global figure exists; the IEA shows one only in a chart). The world share is probably lower. Mid is the middle of the range."
+          "note": "US 2024 share, used as our estimate for the world. The IEA’s estimate for data centres focused on AI, 155 TWh in 2025, is about 32% of the world total, in the middle of this range. Mid is the middle of the range."
         }
       ]
     },

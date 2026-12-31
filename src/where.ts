@@ -37,15 +37,29 @@ function row(c: Claim, i: number): HTMLElement {
   // The verdict comes after the look: a lit-up number convinces people even when it is about something else.
   const then = el('div', '', 'wh-then'), k = toCompare(c.text, c.look); then.hidden = markOf(notes, { claim: c.text, url: c.url }) === null;
   const ask = el('p', c.kind === 'none' ? 'Read it there. ' : 'Now read the whole sentence that lit up. '); if (k.must.length) { ask.append('Is it also about '); k.must.forEach((x, j) => ask.append(j ? (j === k.must.length - 1 ? ' and ' : ', ') : '', el('b', x))); ask.append('? '); }
-  if (k.soft.length) ask.append('Does it say ', el('b', `“${k.soft.join('” and “')}”`), ' too? '); if (c.kind !== 'none') ask.append('If nothing lit up, that’s your answer for now.');
+  if (k.soft.length) ask.append('Does it say ', el('b', `“${k.soft.join('” and “')}”`), ' too? '); if (c.kind !== 'none') ask.append('If nothing lit up, search the page for it yourself: it may be there in other words.');
   then.append(ask, marks({ claim: c.text, url: c.url })); s.append(then);
   const opened = () => { then.hidden = false; }; for (const a of s.querySelectorAll('a')) { a.addEventListener('click', opened); a.addEventListener('auxclick', opened); }
   return s;
 }
+/** Under each claim that is like one Hum has checked: that claim, Hum's verdict on it, and the way to the sources. The rules
+ *  are the news reader's, loaded only when somebody has pasted something. Nothing leaves the browser. */
+async function known(text: string, rows: HTMLElement[]): Promise<void> {
+  try {
+    const { checkedAmong } = await import('./answers/read'), d = JSON.parse($('wh-checked').textContent!) as import('./answers/read').ReadData;
+    checkedAmong(shown.map((c) => c.text), text, d).forEach((n, i) => {
+      const a = n && d.answers.find((x) => x.slug === n.slug); if (!a || !rows[i]?.isConnected) return;
+      const p = el('p', '', 'wh-known'), link = el('a', n.turned || !a.heard ? a.q : a.heard); link.href = `/q/${a.slug}`;
+      p.append(n.turned || !a.stamp ? 'Hum has a page on this: ' : 'Hum has checked a claim like this: ', link); if (!n.turned && a.stamp) p.append(' ', el('span', a.stamp, `rd-stamp s-${a.stamp === 'NOBODY KNOWS' ? 'nobody' : a.stamp.toLowerCase()}`), ` ${a.plain}`);
+      rows[i]!.append(p);
+    });
+  } catch { /* the page does its own job without it */ }
+}
 function show(text: string, focus = true): void {
-  shown = claimsIn(text); out.hidden = false;
+  shown = claimsIn(text); out.hidden = false; const rows = shown.map(row);
   const h = el('h2', shown.length ? `${shown.length} claim${shown.length === 1 ? '' : 's'} with a source` : 'No links in there'); h.tabIndex = -1;
-  out.replaceChildren(h, ...(shown.length ? shown.map(row) : [el('p', 'Copy the answer from the page itself, so its links come along. If it had none, that tells you something too: ask it for its sources.')]));
+  out.replaceChildren(h, ...(shown.length ? rows : [el('p', 'Copy the answer from the page itself, so its links come along. If it had none, that tells you something too: ask it for its sources.'), (() => { const p = el('p', 'You can still paste it into '), a = el('a', 'Read it with Hum'); a.href = '/read'; p.append(a, ', which knows the claims Hum has checked.'); return p; })()]));
+  void known(text, rows);
   if (focus) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start' }); }
   say(h.textContent!);
 }

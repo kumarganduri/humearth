@@ -112,10 +112,6 @@
 .fd-claim.open .stamp-big { animation: slam .38s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes slam { from { transform: rotate(-16deg) scale(2.1); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .fd-claim.open .stamp-big { animation: none; } }
-.s-no { color: var(--color-warning); }
-.s-yes { color: var(--color-success); }
-.s-partly { color: var(--color-data-centres); }
-.s-nobody { color: var(--color-ai); }
 
 /* 4. the takeaway */
 /* "What brings you here?": four doors, each a short list of links. */

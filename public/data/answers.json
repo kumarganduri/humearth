@@ -1,5 +1,5 @@
 {
-  "contentHash": "b6b1a22a6f64bd6b",
+  "contentHash": "e1817505beef4cf8",
   "builtAt": "2026-12-31",
   "launch": "2026-10-18",
   "deck": [
@@ -387,7 +387,7 @@
       "href": "/where",
       "q": "Show me where it says that",
       "sub": "Paste an AI’s answer, and open each source at the very words",
-      "keys": "check verify citation citations sources links ai answer chatgpt perplexity gemini claude hallucination hallucinate made up fake reference proof highlight where"
+      "keys": "check verify citation citations sources links ai answer chatgpt perplexity gemini claude hallucination hallucinate made up fake reference proof highlight where trust lying lies wrong; can i trust chatgpt; can i trust ai; is chatgpt lying; is ai lying; is chatgpt right; is this true; check an ai answer"
     },
     {
       "href": "/code",
@@ -953,14 +953,14 @@
       "slug": "bottle-of-water",
       "q": "Does ChatGPT use a bottle of water for every email it writes?",
       "cat": "Comparisons and myths",
-      "keys": "drink drinks litre liter thirsty waste wasting wasted",
+      "keys": "drink drinks litre liter thirsty waste wasting wasted question prompt query message glass cup gallon; bottle of water per question; water per question; water per prompt; water per query",
       "type": "claim",
       "heard": "“ChatGPT drinks a bottle of water for every email it writes.”",
       "heardFrom": "viral since 2024",
       "stamp": "PARTLY",
-      "result": "Only by one 2024 estimate, for an older model",
+      "result": "Today, one bottle covers about 40 to 75 questions",
       "reveal": "The bottle comes from a 2024 estimate for GPT-4: 519 ml for a 100-word email. The same researcher now estimates roughly 7 to 12 ml for an average question.",
-      "world": "Water is felt locally. In a recent year, US data centres used about 17 billion US gallons (about 64 billion litres) on site, and about 211 billion gallons (800 billion litres) more through the power plants that supplied them (Berkeley Lab estimates).",
+      "world": "Water is felt locally. In 2023, US data centres used about 17 billion US gallons (about 64 billion litres) on site, and about 211 billion gallons (800 billion litres) more through the power plants that supplied them (Berkeley Lab estimates).",
       "you": true,
       "share": "“A bottle of water per ChatGPT email” was one 2024 estimate, for GPT-4. The researcher behind it now estimates roughly 7 to 12 ml for an average question: 40 to 75 questions to a bottle.",
       "range": {
@@ -1199,7 +1199,7 @@
       "stamp": "PARTLY",
       "result": "Mostly, at Google: about 81% of its data-centre water was drinking-quality",
       "reveal": "Google’s data centres took in about 51 billion litres of water in 2025, and about 41 billion of it was potable, by Google’s own report.",
-      "world": "Across the US, data centres consumed about 17 billion US gallons (about 64 billion litres) of water on site in a recent year (a Berkeley Lab estimate). Nobody publishes how much of that was drinking water.",
+      "world": "Across the US, data centres consumed about 17 billion US gallons (about 64 billion litres) of water on site in 2023 (a Berkeley Lab estimate). Nobody publishes how much of that was drinking water.",
       "you": false,
       "share": "Google’s data centres drew about 41 billion litres of potable, drinking-quality water in 2025, about 81% of their total, by Google’s own report. Some sites run on reclaimed wastewater.",
       "points": {
@@ -1238,7 +1238,7 @@
       "stamp": "NO",
       "result": "Not on their own",
       "reveal": "Each AI answer uses far less energy than it did, but use is growing faster, so the total keeps rising.",
-      "world": "The world’s data centres used about 485 TWh in 2025, about as much electricity as France uses in a year. The IEA expects that to roughly double to 950 TWh by 2030.",
+      "world": "The world’s data centres used about 485 TWh in 2025, about as much electricity as France uses in a year. In April 2026 the IEA expected that to roughly double, to about 950 TWh by 2030.",
       "you": false,
       "share": "More efficient chips won’t fix AI’s energy use on their own: energy per AI task is falling fast, yet data-centre electricity grew 17% in 2025, and even the IEA’s High Efficiency case reaches about 970 TWh by 2035.",
       "points": {
@@ -1300,7 +1300,7 @@
       },
       "result": "About 90 Wh for one short video clip, like boiling a litre of water. A picture takes far less",
       "reveal": "In one lab test, a short clip from an open video model used about 90 Wh (Hugging Face). Boiling a litre of water takes about 99 Wh.",
-      "world": "Nobody has a full count. OpenAI says people make more than 3 billion pictures a week with its tools. One preprint estimates about 7 billion AI videos in 2026, and about 0.7 TWh of electricity to make them. All the world’s data centres, of which AI is one part, used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030.",
+      "world": "Nobody has a full count. OpenAI says people make more than 3 billion pictures a week with its tools. One preprint estimates about 7 billion AI videos in 2026, and about 0.7 TWh of electricity to make them. All the world’s data centres, of which AI is one part, used about 485 TWh in 2025, and in April 2026 the IEA expected about 950 TWh by 2030.",
       "you": true,
       "share": "One short AI video clip used about 90 Wh in a lab test on an open model (Hugging Face), about as much as boiling a litre of water. One AI picture: about 0.63 to 1.22 Wh (MIT Technology Review).",
       "points": {
@@ -1394,7 +1394,7 @@
       "stamp": "PARTLY",
       "result": "Not for everyday questions: your share is small. The total is big, and growing",
       "reveal": "A year of typical questions makes about 0.2 kg of CO₂, about 0.8 km in a US car. The total is what’s large: data centres used about 485 TWh in 2025.",
-      "world": "All the world’s data centres consumed about 485 TWh of electricity in 2025, and the IEA expects about 950 TWh by 2030. Electricity use by AI-focused data centres grew 50% in 2025. How much CO₂ that makes depends on where the power comes from: the IEA expects renewables to meet half of the growth.",
+      "world": "All the world’s data centres consumed about 485 TWh of electricity in 2025, and in April 2026 the IEA expected about 950 TWh by 2030. Electricity use by AI-focused data centres grew 50% in 2025. How much CO₂ that makes depends on where the power comes from: the IEA expects renewables to meet half of the growth.",
       "you": true,
       "share": "Is using ChatGPT bad for the planet? Partly: a year of typical questions makes about 0.2 kg of CO₂, about 0.8 km in a US car (Hum’s sums). The total is the big part: data centres used about 485 TWh in 2025 (IEA)."
     },
@@ -1601,7 +1601,7 @@
       "stamp": "YES",
       "result": "Yes, the biggest single reason, but not the only one",
       "reveal": "AI-type servers make up almost half of the expected growth to 2030. Ordinary servers, other equipment and cooling make up the rest.",
-      "world": "The world’s data centres used about 485 TWh in 2025. The IEA expects 950 TWh by 2030, and expects electricity use by AI-focused data centres to triple in that time.",
+      "world": "The world’s data centres used about 485 TWh in 2025. In April 2026 the IEA expected 950 TWh by 2030. It expects electricity use by AI-focused data centres to triple in that time.",
       "you": false,
       "share": "AI is the biggest single reason data-centre electricity is growing, but not the only one: the IEA expects AI-type servers to make almost half of the growth to 2030.",
       "points": {
@@ -1677,7 +1677,7 @@
       "stamp": "NO",
       "result": "No. The saving is far too small to notice",
       "reveal": "Keeping 1,000 photos for a year uses about 160 to 470 ml of water, by Hum’s sums. A leaky loo can waste 200 to 400 litres a day.",
-      "world": "What did help: Yorkshire Water reported a 10% fall in home water use after its hosepipe ban, up to 80 million litres a day. Data-centre water is real but local: US data centres consumed about 17 billion US gallons (about 64 billion litres) on site in a recent year (a Berkeley Lab estimate).",
+      "world": "What did help: Yorkshire Water reported a 10% fall in home water use after its hosepipe ban, up to 80 million litres a day. Data-centre water is real but local: US data centres consumed about 17 billion US gallons (about 64 billion litres) on site in 2023 (a Berkeley Lab estimate).",
       "you": true,
       "share": "Deleting old emails and photos won’t help in a drought. Keeping 1,000 photos for a year uses about 160 to 470 ml of water, by Hum’s sums. A leaky loo can waste 200 to 400 litres a day."
     },
@@ -2582,7 +2582,7 @@
       "stamp": "PARTLY",
       "result": "Skip heavy uses like AI video. Companies and planners make the big choices",
       "reveal": "One short AI video clip used about 90 Wh in a lab test, as much as about 270 typical questions. A whole year of typical ChatGPT questions makes about 0.2 kg of CO₂.",
-      "world": "What gets built, where, and on what power shapes the total far more than one person’s questions. All the world’s data centres used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030. Even where EU rules require data centres to report their energy use, about 36% of the estimated number covered did so in the first round, by the European Commission’s count.",
+      "world": "What gets built, where, and on what power shapes the total far more than one person’s questions. All the world’s data centres used about 485 TWh in 2025, and in April 2026 the IEA expected about 950 TWh by 2030. Even where EU rules require data centres to report their energy use, about 36% of the estimated number covered did so in the first round, by the European Commission’s count.",
       "you": true,
       "share": "What can you do about AI’s energy use? Skip AI videos you don’t need: one short clip used about 90 Wh in a lab test, as much as about 270 typical questions. And speak up when a data centre is planned near you."
     },
@@ -2786,7 +2786,7 @@
       },
       "result": "They pay about 39% of the county’s budget. Neighbours live with the noise",
       "reveal": "$1.2 billion in property tax in fiscal year 2026: 39% of the county’s overall budget. The adopted budget for 2027 counts on $1.3 billion, 40%.",
-      "world": "Northern Virginia holds 13 percent of the world’s reported data-centre capacity, and data centres used about a quarter of Virginia’s electricity in 2023, by EPRI’s estimate.",
+      "world": "Northern Virginia holds 13 percent of the world’s reported data-centre capacity, and data centres used about 31% of Virginia’s electricity in 2025, by the state’s energy plan.",
       "you": false,
       "share": "Data centres pay about 39% of Loudoun County’s budget. Neighbours live with the noise, the power lines and 95 existing and proposed substations.",
       "points": {
@@ -3438,7 +3438,7 @@
       },
       "result": "In Memphis, yes, for 15. Just over the state line, up to 69 have run without one",
       "reveal": "Mississippi called them “temporary” and “mobile”, so exempt. In October 2026 a federal judge disagreed and let the NAACP’s lawsuit go ahead. It is not a final ruling. The company has agreed to remove all 69 by July 2027.",
-      "world": "Few data centres have run this way so far. In June 2026, about 2 GW of gas generators powered four US data centres, xAI’s sites among them, Grist reports. Another 143 GW of gas plants are proposed for US data centres. Many may never be built.",
+      "world": "Few data centres have run this way so far. In June 2026, about 2 GW of gas generators powered four US data centres, xAI’s sites among them, Grist reports. Another 143 GW of gas plants are proposed for US data centres, by the count of the Environmental Integrity Project, a watchdog group. Global Energy Monitor counts 189 GW. Many may never be built.",
       "you": false,
       "share": "xAI’s first Memphis data centre has a permit for 15 gas turbines. Across the state line, up to 69 ran without one. A judge says they were not exempt; the case goes on. The company has agreed to remove them by July 2027.",
       "points": {

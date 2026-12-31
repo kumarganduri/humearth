@@ -206,7 +206,7 @@ try {
   // Show me where: paste an answer with links, open each source at the words.
   writeFileSync('where.html', pageShell({
     title: 'Show me where it says that: check an AI answer’s links · Hum', description: 'Paste an AI’s answer. Every claim gets a button that opens its source at the exact words, lit up. Nothing you paste leaves your browser.',
-    path: WHERE_PATH, ...pageCard('where', src), body: whereBody(exampleFrom(src)), script: '/src/where.ts',
+    path: WHERE_PATH, ...pageCard('where', src), body: whereBody(exampleFrom(src), src), script: '/src/where.ts',
   }));
   // One page and one small picture for every code there ever was, the checker, and the feed of recalls.
   for (const l of lots) {

@@ -39,7 +39,7 @@ export const WORDS: Record<string, Words> = {
   'bottle-of-water': {
     open: 'I looked this up, and it does come from somewhere.',
     ask: 'Do you know where that comes from?',
-    short: ['One 2024 estimate', 'The newer estimate'],
+    short: ['Not today’s ChatGPT', 'One 2024 estimate'],
     numbers: ['In 2024 the Washington Post', 'The researcher behind it', 'The same researcher now', 'That is about 40'],
   },
   netflix: {

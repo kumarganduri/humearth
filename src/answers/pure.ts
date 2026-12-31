@@ -145,7 +145,8 @@ export function matches<T extends Findable>(q: string, items: T[], max = 6): T[]
       return { a, s: full.reduce((n, w) => n + weight.get(w)!, 0) + near.reduce((n, w) => n + weight.get(w)! / 2, 0), t: words.filter((w) => has(title, w)).length };
     })
     .filter((x) => x.s > 0 && x.s >= total / 2)
-    .sort((x, y) => y.s - x.s || Number(!!y.a.slug) - Number(!!x.a.slug) || y.t - x.t) // on a tie, answers come before the site's pages, and the answer whose question names the words comes first
+    // Somebody who says “water” wants water: “water per question” found only the electricity of one until 1 January 2027.
+    .sort((x, y) => y.s - x.s || (words.includes('water') ? Number(/\bwater\b/i.test(y.a.q)) - Number(/\bwater\b/i.test(x.a.q)) : 0) || Number(!!y.a.slug) - Number(!!x.a.slug) || y.t - x.t) // on a tie, answers come before the site's pages, and the answer whose question names the words comes first
     .map((x) => x.a)
     .filter((a) => !exact.includes(a))
     .reduce((out, a) => [...out, a], exact)

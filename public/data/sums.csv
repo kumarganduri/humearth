@@ -283,3 +283,4 @@ nl_g_midden_m3,"13.6 million US gallons × 3.785 litres ≈ 51,000 m³ of drinki
 es_eu_716,"716.263 GWh ≈ 716 GWh, or about 0.72 TWh",716.263/1000,0.7163,,https://humearth.org/q/spain
 br_217,"Portuguese writes 2.17 as 2,17: 2.17 TWh in 2025",2+17/100,2.17,,https://humearth.org/q/brazil
 de_btd,"German writes 7,218 as 7.218: 7,218 GWh ≈ 7.2 TWh",7.218*1000/1000,7.218,,https://humearth.org/q/germany
+jp_share_ember,"19 TWh ÷ 1,027.4 TWh = about 1.8%, against Ember’s wider count of all the electricity Japan used",19/1027.4*100,1.849,,https://humearth.org/q/japan
