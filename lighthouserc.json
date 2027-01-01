@@ -16,7 +16,7 @@
         "/sources.html",
         "/convert.html",
         "/guess.html",
-        "/promises.html", "/where.html", "/code.html",
+        "/promises.html", "/where.html", "/code.html", "/es/q/queretaro.html",
         "/witness.html"
       ],
       "numberOfRuns": 3,
