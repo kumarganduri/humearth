@@ -67,8 +67,9 @@ export interface YearResult {
   perActivityWh: Record<Activity, number>;
 }
 
-export function yearResult(u: Partial<Record<keyof Usage, unknown>>, c: Constants): YearResult {
-  const usage = clampUsage(u);
+/** `exact`: take the counts as they are. Half of three pictures a week is one and a half, which a slider can’t say. */
+export function yearResult(u: Partial<Record<keyof Usage, unknown>>, c: Constants, exact = false): YearResult {
+  const usage = exact ? (u as Usage) : clampUsage(u);
   const r = weeklyRange(usage, c);
   const by = (f: (l: Level) => number) => Object.fromEntries(LEVELS.map((l) => [l, f(l) * WEEKS])) as Record<Level, number>;
   return {

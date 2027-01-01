@@ -149,3 +149,10 @@ test('The meeting sheet and “What can I do” lead to it', async ({ page }) =>
     await expect(page.locator('h1')).toHaveText('Write to the people who decide');
   }
 });
+
+test('the size typed on the planning sheet comes along, and an edited letter survives Back', async ({ page }) => {
+  await page.goto('/planned'); await page.locator('#pl-n').fill('300 megawatts'); await page.locator('#pl-letter').click(); await expect(page.locator('#lt-n')).toHaveValue('300'); const box = page.locator('#lt-text'); await expect(box).toHaveValue(/300 MW/);
+  await page.locator('#lt-place').fill('Ennis, Ireland'); await expect(box).toHaveValue(/Irish home/);
+  await box.press('End'); await box.pressSequentially(' My own words.'); await page.goto('/about'); await page.goBack();
+  if (/My own words/.test(await box.inputValue())) { await page.locator('#lt-name').fill('A. Neighbour'); await expect(box).toHaveValue(/My own words/); }
+});

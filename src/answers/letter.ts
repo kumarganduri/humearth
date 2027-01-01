@@ -10,7 +10,7 @@
 
 import { amountText, lines, toWh, type Amount } from './convert';
 import { plannedData, QUESTIONS, readSize, SIZE_UNITS, sizeProblem, sizeUrl } from './planned';
-import type { LocalHome } from './pure';
+import { homeFor, type LocalHome } from './pure';
 import { answerUrl, esc, homesData, sentencesOf, SITE } from './bits';
 import type { AnswersSource, Rung } from './types';
 
@@ -178,6 +178,16 @@ export const NO_NAME = '[Your name]';
 function site(c: Choices, where = inPlace(tidy(c.place))): string {
   const project = tidy(c.project);
   return `${project ? `${project}, ` : ''}the ${c.size ? `${amountText(c.size)} ` : ''}data centre${c.running ? '' : ' planned'}${where}`;
+}
+
+/** Whose homes a councillor would count in: those of the place typed. Null is the United States (the yardstick without a
+ *  country of its own), undefined a place Hum can't tell, where the browser's country is the better guess. */
+const AT: [region: string | null, name: RegExp][] = [
+  ['GB', /\b(?:northern ireland|england|scotland|wales|u\.?k\.?|united kingdom|(?:great )?britain)\b/i], ['IE', /\b(?:ireland|dublin)\b/i], ['DE', /\b(?:germany|deutschland)\b/i], ['FR', /\bfrance\b/i], ['ES', /\b(?:spain|españa)/i], ['IN', /\bindia\b/i], ['CA', /\b(?:canada|ontario|qu[eé]bec|alberta|british columbia)\b/i], ['BR', /\bbra[sz]il\b/i],
+  [null, /\b(?:usa|u\.s\.a?\.?|united states|alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new (?:hampshire|jersey|mexico|york)|(?:north|south) (?:carolina|dakota)|ohio|oklahoma|oregon|pennsylvania|rhode island|tennessee|texas|utah|vermont|virginia|washington|wisconsin|wyoming)\b/i], [null, /,\s*[A-Z]{2}$/],
+];
+export function homeAt(place: string, homes: LocalHome[], own: LocalHome | null): LocalHome | null {
+  const at = AT.find(([, re]) => re.test(place.trim())); return !at ? own : at[0] ? homeFor(homes, [`x-${at[0]}`]) : null;
 }
 
 /** The size in homes: the converter's own sum. */

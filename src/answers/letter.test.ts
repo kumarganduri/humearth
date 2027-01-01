@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { amountText, lines, toWh } from './convert';
-import { factsFor, letter, letterBody, letterData, mailLink, MAX_FACTS, MAX_FIELD, MAX_MAIL, NO_NAME, paperHtml, placeId, questionsOf, SAMPLE, sizeOf, START_ABOUT, START_LETTER, tidy, TOPICS, WHO, type Choices, type To } from './letter';
+import { factsFor, homeAt, letter, letterBody, letterData, mailLink, MAX_FACTS, MAX_FIELD, MAX_MAIL, NO_NAME, paperHtml, placeId, questionsOf, SAMPLE, sizeOf, START_ABOUT, START_LETTER, tidy, TOPICS, WHO, type Choices, type To } from './letter';
 import { answerPages, answersFile, sitemapXml } from './pages';
 import { plannedBody, QUESTIONS, sizeUrl } from './planned';
 import { matches, type LocalHome } from './pure';
@@ -182,5 +182,13 @@ describe('the page', () => {
     const f = answersFile(src, 'x', 'now');
     const all: Findable[] = [...f.answers, ...f.pages];
     for (const q of ['write a letter', 'write to my council', 'email my council']) expect(matches(q, all)[0]?.href, q).toBe('/letter');
+  });
+});
+
+describe('whose homes the letter counts in', () => {
+  const homes = [{ langs: ['en-GB'], label: 'gb', kwh: 1, year: '', by: '' }, { langs: ['en-IE'], label: 'ie', kwh: 1, year: '', by: '' }], gb = homes[0]!;
+  it('the homes of the place typed, whatever the browser says', () => {
+    expect(homeAt('Ennis, Ireland', homes, gb)?.label).toBe('ie'); expect(homeAt('Belfast, Northern Ireland', homes, null)?.label).toBe('gb'); expect(homeAt('Ashburn, Virginia', homes, gb)).toBeNull(); expect(homeAt('Gary, IN', homes, gb)).toBeNull();
+    expect(homeAt('Upper Marling', homes, gb)).toBe(gb); expect(homeAt('', homes, null)).toBeNull();
   });
 });

@@ -43,7 +43,7 @@ describe('the journey', () => {
 describe('the words', () => {
   it('the end sentence: the request, then AI worldwide per second as calculated figures', () => {
     expect(endSentence('question', c, s)).toBe(
-      'That was one question: about <b>0.33 Wh</b> of electricity. Right now AI around the world uses about <b class="derived">4.92 MWh every second</b>: the same as <b class="derived">14.9 million</b> of your questions, every second.',
+      'That was one question: about <b>0.33 Wh</b> of electricity. Right now AI around the world uses about <b class="derived">4.92 MWh every second</b>: the same as <b class="derived">15 million</b> of your questions, every second.',
     );
     expect(endSentence('video', c, s)).toContain('one short video: about <b>90 Wh</b>');
   });

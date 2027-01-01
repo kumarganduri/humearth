@@ -133,6 +133,8 @@ function start(c: Constants, s: SeriesFile) {
       $('q-end').innerHTML = `${endSentence(kind, c, s)} ${warmSentence(kind, c, Number($('warm').dataset.boilWh))}`;
       running = false;
       send.disabled = false;
+      // Large text, a small window: the sentence this was all for would be below the edge, with nothing to say so.
+      const end = $('q-end'); if (end.getBoundingClientRect().bottom > innerHeight) end.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
     };
     frame = requestAnimationFrame(step);
   });

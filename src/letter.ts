@@ -9,7 +9,8 @@ import './analytics';
 import './base.css';
 import './answers.css';
 import './letter.css';
-import { aboutFor, letter, mailLink, NO_NAME, paperHtml, placeFromHash, questionsOf, sizeOf, WHO, type Choices, type Letter, type LetterData, type To } from './answers/letter';
+import { aboutFor, homeAt, letter, mailLink, NO_NAME, paperHtml, placeFromHash, questionsOf, sizeOf, WHO, type Choices, type Letter, type LetterData, type To } from './answers/letter';
+import { sizeFromHash } from './answers/planned';
 import { homeFor, type LocalHome } from './answers/pure';
 import { sayer } from './answers/say';
 
@@ -19,17 +20,19 @@ function start() {
   const form = $<HTMLFormElement>('lt-form'), box = $<HTMLTextAreaElement>('lt-text');
   const data = JSON.parse($('letter-data').textContent!) as LetterData;
   const homes = $('homes-data')?.textContent;
-  const home = homes ? homeFor(JSON.parse(homes) as LocalHome[], navigator.languages ?? [navigator.language]) : null;
+  const all = homes ? (JSON.parse(homes) as LocalHome[]) : [], own = homeFor(all, navigator.languages ?? [navigator.language]);
+  const here = () => homeAt($<HTMLInputElement>('lt-place').value, all, own);
   const num = $<HTMLInputElement>('lt-n'), unit = $<HTMLSelectElement>('lt-u'), sizeSay = $('lt-size-say'), ask = $('lt-ask'), subject = $('lt-subject'), mail = $<HTMLAnchorElement>('lt-mail'), done = $('lt-done');
   const say = sayer('lt-say');
   const value = (id: string) => $<HTMLInputElement>(id).value;
   const picked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((i) => i.value);
-  /** The text Hum last put in the box: anything else there is the visitor's own. */
-  let written = box.value;
+  /** The text Hum last put in the box: anything else there is the visitor's own. It starts as the page's own letter, not as what is in
+   *  the box: after Back, a browser puts an edited letter there again, and taking that for Hum's own once let the next tick wipe it. */
+  let written = box.defaultValue;
 
   const choices = (): Choices => {
     const to = picked('to')[0] as To;
-    return { to, about: picked(to), running: picked('when')[0] === 'running', place: value('lt-place'), project: value('lt-project'), name: value('lt-name'), size: sizeOf(num.value, unit.value, data.rungs, home).size };
+    return { to, about: picked(to), running: picked('when')[0] === 'running', place: value('lt-place'), project: value('lt-project'), name: value('lt-name'), size: sizeOf(num.value, unit.value, data.rungs, here()).size };
   };
   const inBox = (): Letter => ({ subject: subject.textContent!, text: box.value });
   /** The box has changed: its height, the copy for paper, the email link. */
@@ -45,7 +48,7 @@ function start() {
     done.textContent = '';
   };
   const write = () => {
-    const l = letter(choices(), data, home);
+    const l = letter(choices(), data, here());
     subject.textContent = l.subject;
     box.value = l.text;
     written = box.value;
@@ -53,7 +56,7 @@ function start() {
     follow();
   };
   const change = () => {
-    const c = choices(), { problem } = sizeOf(num.value, unit.value, data.rungs, home), n = questionsOf(c).length;
+    const c = choices(), { problem } = sizeOf(num.value, unit.value, data.rungs, here()), n = questionsOf(c).length;
     for (const t of form.querySelectorAll<HTMLElement>('.lt-topics')) t.hidden = t.dataset.to !== c.to;
     $('lt-site').hidden = c.to === 'ai';
     $('lt-find').textContent = WHO.find(([to]) => to === c.to)![3];
@@ -67,8 +70,9 @@ function start() {
 
   /** A link from a place's page: its name in the box, and what Hum has facts on there ticked. */
   const fromLink = () => {
+    const size = sizeFromHash(location.hash); if (size) { num.value = String(size.n); unit.value = size.u; } // from /planned
     const place = placeFromHash(location.hash);
-    if (!place) return false;
+    if (!place) return !!size;
     $<HTMLInputElement>('lt-place').value = place;
     for (const to of ['council', 'power'] as const) {
       const about = aboutFor(to, place, data);
@@ -99,7 +103,8 @@ function start() {
   for (const f of form.querySelectorAll('fieldset')) f.disabled = false;
   box.disabled = false;
   box.rows = 8; // from here on its height follows the text
-  if (fromLink()) write(); else follow();
+  const edited = box.value !== written;
+  if (edited) { fromLink(); ask.hidden = false; follow(); } else if (fromLink()) write(); else follow();
   let width = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; const said = done.textContent; follow(); done.textContent = said; } });
 }

@@ -15,10 +15,11 @@ export interface Change { key: ChangeKey; label: string; /** Middle Wh a year. *
 
 const less: Record<ChangeKey, (u: Usage) => Usage> = {
   videos: (u) => ({ ...u, videosPerWeek: 0 }),
-  pictures: (u) => ({ ...u, picturesPerWeek: Math.floor(u.picturesPerWeek / 2) }),
-  questions: (u) => ({ ...u, questionsPerDay: Math.floor(u.questionsPerDay / 2) }),
+  // Exactly half, as the button says (an average over the year: three a week becomes three a fortnight). One becomes none.
+  pictures: (u) => ({ ...u, picturesPerWeek: u.picturesPerWeek > 1 ? u.picturesPerWeek / 2 : 0 }),
+  questions: (u) => ({ ...u, questionsPerDay: u.questionsPerDay > 1 ? u.questionsPerDay / 2 : 0 }),
 };
-const wh = (u: Usage, c: Constants) => yearResult(u, c).wh.mid;
+const wh = (u: Usage, c: Constants) => yearResult(u, c, true).wh.mid;
 const kwh = (n: number) => { const s = energyOf({ low: n, mid: n, high: n }); return `${formatNumber(s.r.mid)} ${s.unit}`; };
 
 /** What this person could do less of, from their own week. Nothing they don't do is offered. */
@@ -47,20 +48,21 @@ export function afterLine(u: Usage, on: ChangeKey[], c: Constants): string {
 }
 
 /** All of someone's AI year next to one burger, so the effort goes where it counts. */
-export function scaleLine(u: Usage, c: Constants, burgerKg: number): string {
-  const kg = yearResult(u, c).co2g.mid / 1000;
+export function scaleLine(u: Usage, c: Constants, burgerKg: number, left = false): string {
+  const kg = yearResult(u, c, true).co2g.mid / 1000;
   if (kg === 0) return '';
   const all = co2Of({ low: kg * 1000, mid: kg * 1000, high: kg * 1000 }), x = burgerKg / kg;
   const next = x >= 1.5 ? `about ${about(x)} times as much` : x > 1 / 1.5 ? 'about as much' : `so your year is about ${about(1 / x)} burgers`;
-  return `All of it together makes about ${formatNumber(all.r.mid)} ${all.unit} of CO₂ a year. The beef in one burger makes about ${about(burgerKg)} kg of CO₂e: ${next}.`;
+  return `${left ? 'What is left' : 'All of it together'} makes about ${formatNumber(all.r.mid)} ${all.unit} of CO₂ a year. The beef in one burger makes about ${about(burgerKg)} kg of CO₂e: ${next}.`;
 }
 
 export function changeHtml(u: Usage, on: ChangeKey[], c: Constants, burgerKg: number): string {
   const list = changes(u, c);
   if (!list.length) return '<p class="muted">Move a slider above zero to see what you could change.</p>';
+  const on_ = on.filter((k) => list.some((x) => x.key === k)), then = scaleLine(after(u, on_), c, burgerKg, on_.length > 0);
   const rows = list.map((x) => `<li><button type="button" class="chg" data-change="${x.key}" aria-pressed="${on.includes(x.key)}"><span class="box" aria-hidden="true"></span><span class="w">${esc(x.label)}</span><span class="s num">saves ${esc(kwh(x.savedWh))} a year</span></button></li>`).join('');
   return `<ul class="chgs">${rows}</ul>
 <p class="chg-after" id="y-after">${esc(afterLine(u, on.filter((k) => list.some((x) => x.key === k)), c))}</p>
-<p class="chg-scale">${esc(scaleLine(u, c, burgerKg))} <a href="/q/everyday-things">AI next to everyday things</a>.</p>
+<p class="chg-scale">${esc(then)} <a href="/q/everyday-things">AI next to everyday things</a>.</p>
 <p><a href="/lighter">Settings that cut it without asking less</a></p>`;
 }

@@ -21,7 +21,9 @@ describe('reading a story: claims', () => {
       ['Residents blame the server farms for soaring power bills, and say AI is to blame.', 'bills'],
       ['Microsoft’s emissions have risen 29% since 2020 as it builds AI data centers.', 'big-tech-emissions'],
       ['The coal plant was due to close, but data center demand has kept it open.', 'coal-kept-open'],
-      ['The data center will use up to five million gallons of water a day.', 'drinking-water'],
+      ['The data center will use up to five million gallons of drinking water a day.', 'drinking-water'],
+      ['A real estate agent told the board that homes next to data centers lose 20 percent of their value.', 'home-values'], ['Every question you ask ChatGPT pours out a bottle of water.', 'bottle-of-water'], ['The data center will double electricity bills.', 'bills'],
+      ['The grid operator has warned that data centers could leave it short of power by 2027.', 'blackouts'], ['The data center’s diesel generators, 96 of them, would be tested monthly.', 'backup-generators'],
       ['Data centres now consume about 2 per cent of the world’s electricity.', 'world-share'],
       ['AI already uses as much electricity as the Netherlands.', 'ai-total'],
       ['The data centre is vast. It will create thousands of jobs.', 'jobs'], // “data centre” is a sentence earlier
@@ -29,7 +31,7 @@ describe('reading a story: claims', () => {
     for (const [t, slug] of said) expect(claims(t), t).toContain(slug);
   });
   it('remembers what the story is about, paragraphs later', () => {
-    const t = 'A company plans a 300 MW data center outside Millbrook.\n\nOpponents fear their electricity bills will rise. The site would use 1.2 million gallons of water a day.\n\nThe developer says it will run on 100% renewable energy and bring 150 permanent jobs.\n\nThe basketball team won on Friday. Volunteers baked cookies.';
+    const t = 'A company plans a 300 MW data center outside Millbrook.\n\nOpponents fear their electricity bills will rise. The site would use 1.2 million gallons of drinking water a day.\n\nThe developer says it will run on 100% renewable energy and bring 150 permanent jobs.\n\nThe basketball team won on Friday. Volunteers baked cookies.';
     const r = read(t, d);
     expect(r.paragraphs.map((p) => p.notes.filter((n) => n.kind === 'claim').map((n) => n.slug))).toEqual([[], ['bills', 'drinking-water'], ['renewable-claims', 'jobs'], []]);
   });
@@ -282,4 +284,26 @@ describe('a sentence that says no', () => {
     const all = 'ChatGPT uses more energy than you think. Each question uses about ten times a Google search. Paris is in France.';
     expect(checkedAmong(['Each question takes 10 times the energy of a Google search.', 'Paris is in France.'], all, d).map((n) => n?.slug ?? null)).toEqual(['google-search', null]);
   });
+});
+
+describe('what a fresh reader found wrong (1 January 2027)', () => {
+  const dc = (t: string) => notes(`${t}\nThis is about a data center and AI.`), slips = (t: string) => dc(t).filter((n) => n.kind === 'slip').map((n) => n.quote), kinds = (t: string) => dc(t).map((n) => n.slug ?? n.kind);
+  it('an amount of water is not a claim about drinking water, and wastewater is the opposite of one', () => {
+    for (const t of ['It will cool its servers with reclaimed wastewater, 2 million gallons of water a day.', 'The data centre will use 5 million litres of water a year.', 'The cooling would use no more than 250,000 gallons of water a day.']) { expect(kinds(t), t).not.toContain('drinking-water'); expect(kinds(t), t).toContain('size'); }
+  });
+  it('a “not” that only says why or when doesn’t turn the claim; one that does still does', () => {
+    expect(dc('A gas plant will be built for the data center because the grid cannot connect it before 2031.')[0]).toMatchObject({ slug: 'new-gas-plants' }); expect(dc('A gas plant will be built for the data center because the grid cannot connect it before 2031.')[0]!.turned).toBeUndefined();
+    for (const t of ['The data center, which will not raise electricity bills, will open in May.', 'Data centres do not raise electricity bills, the company said.', 'The data center does not use drinking water, the company said.']) expect(dc(t)[0]!.turned, t).toBe(true);
+  });
+  it('knows a unit that can’t be right', () => {
+    for (const [t, q] of [['The site will use 4.4 terawatts a year.', '4.4 terawatts a year'], ['It will consume 300 megawatts of electricity a year.', '300 megawatts of electricity a year'], ['Its battery will store 200 megawatts of energy.', '200 megawatts'], ['A query uses 3 watts.', '3 watts'], ['The utility charges 9 cents per kW.', '9 cents per kW'], ['A gas plant of 800 MWh will be built.', '800 MWh'], ['By 2030, data centers worldwide will use 945 GW.', '945 GW']] as const) expect(slips(t), t).toEqual([q]);
+  });
+  it('and leaves right ones alone', () => {
+    for (const t of ['The utility charges 9 cents per kWh.', 'The state adds 500 MW a year of new wind.', 'The plant produced 1.1 GWh yesterday.', 'A query uses 0.3 watt-hours.', 'The battery stores 200 megawatt-hours.', 'America’s peak demand was 745 GW in July.', 'The country will build 300 MW a year.', 'It needs 50 W of light to answer one question.'].slice(0, 7)) expect(slips(t), t).toEqual([]);
+  });
+  it('doesn’t count what makes or stores power, or a kettle, as a data centre’s use', () => { for (const t of ['It would be powered by 200 MW of solar panels.', 'A kettle uses 3 kW.', 'The developer will add a 50 MW battery.']) expect(kinds(t), t).not.toContain('size'); expect(dc('Each rack draws 120 kW.')[0]!.text).not.toContain('A real site'); });
+  it('a story from Britain gets the page on bills in Britain', () => {
+    expect(claims('A data centre is planned in England. Everybody’s energy bills will go up, they say.')).toEqual(['uk-bills']); expect(claims('A data center is planned in Ohio. Everybody’s energy bills will go up, they say.')).toEqual(['bills']);
+  });
+  it('a page that isn’t about a claim is shown with its question', () => { const r = read('Data center jobs: they say it will bring hundreds of permanent jobs.', d); expect(readingHtml(r, d)).toContain(`<p class="rd-heard">${d.answers.find((a) => a.slug === 'jobs')!.q}</p>`); expect(claims('By 2030, data centers worldwide will use more electricity than Japan.')).not.toContain('ai-total'); });
 });

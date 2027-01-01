@@ -42,7 +42,7 @@ test('Hum in the classroom: claims to vote on, their pages, and the verdicts shu
   await page.goto('/for-teachers');
   await expect(page.locator('h1')).toHaveText('Hum in the classroom');
   await expect(page.locator('.teach-claims li')).toHaveCount(6);
-  await expect(page.locator('.teach .rows a')).toHaveCount(6);
+  await expect(page.locator('.teach-pages a')).toHaveCount(6); await expect(page.locator('.teach-pages')).not.toContainText(/PARTLY|NOBODY KNOWS/); await expect(page.locator('.teach a[href^="/quiz#claims="]')).toBeVisible();
   await expect(page.locator('.teach-key ol')).toBeHidden();
   await page.locator('.teach-key summary').click();
   await expect(page.locator('.teach-key ol li')).toHaveCount(6);

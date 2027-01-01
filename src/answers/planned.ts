@@ -41,9 +41,9 @@ export const QUESTIONS = [
 
 /** A typed size, or null. Takes "300 MW" pasted whole, and "1,5" as people write one and a half in much of Europe. */
 export function readSize(raw: unknown, unit: unknown): Amount | null {
-  const m = /^([\d.,\s]+?)\s*(mw|gw)?$/i.exec(String(raw ?? '').trim());
+  const m = /^([\d.,\s]+?)[\s-]*(mw|gw|megawatts?|gigawatts?)?$/i.exec(String(raw ?? '').trim());
   if (!m) return null;
-  const u = (m[2]?.toUpperCase() ?? unit) as Unit;
+  const u = (m[2] ? `${m[2][0]!.toUpperCase()}W` : unit) as Unit;
   return SIZE_UNITS.includes(u) ? readAmount(m[1], u) : null;
 }
 
@@ -124,7 +124,7 @@ ${inSpanish ? '<p class="no-print"><a href="/es/cerca" hreflang="es" lang="es">L
 
 <h2 id="ask">Questions to ask at the meeting</h2>
 <ol class="pl-ask">${QUESTIONS.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
-<p class="no-print"><a class="all-topic" href="/letter">Can’t go to the meeting? Put your questions in a letter</a></p>
+<p class="no-print"><a class="all-topic" id="pl-letter" href="/letter">Can’t go to the meeting? Put your questions in a letter</a></p>
 
 <h2 id="known">What is known</h2>
 <p>From data centres already running or being built. Yours may be different.</p>

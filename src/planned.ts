@@ -43,6 +43,7 @@ function start() {
     if (!ok) return;
     from.innerHTML = yardstickLine(data.from, home);
     story.innerHTML = storyHtml(a, data.rungs, home);
+    $<HTMLAnchorElement>('pl-letter')!.href = `/letter${convertHash(a)}`; // the letter starts with this size
     share.dataset.shareText = sheetShare(a, data.rungs, home);
     share.dataset.shareUrl = url.textContent = sizeUrl(a);
     share.querySelector('.share-done')!.textContent = done.textContent = '';
@@ -51,7 +52,7 @@ function start() {
   const set = (a: Amount, keep = true) => { num.value = String(a.n); unit.value = a.u; update(keep); };
 
   num.addEventListener('input', () => update());
-  unit.addEventListener('change', () => { num.value = num.value.replace(/\s*[mg]w\s*$/i, ''); update(); }); // the menu wins over a unit typed in the box
+  unit.addEventListener('change', () => { num.value = num.value.replace(/[\s-]*(?:[mg]w|(?:mega|giga)watts?)\s*$/i, ''); update(); }); // the menu wins over a unit typed in the box
   for (const b of presets) b.addEventListener('click', () => set({ n: Number(b.dataset.n), u: b.dataset.u as Amount['u'] }));
   const fromLink = () => { const a = sizeFromHash(location.hash); if (a) { set(a, false); kept = convertHash(a); } return !!a; };
   // A jump down the page (#ask) takes the size out of the address: put it back, or a reload would lose it.

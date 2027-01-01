@@ -86,7 +86,7 @@ export function endSentence(kind: RequestKind, c: Constants, s: SeriesFile): str
   const f = perRequest(kind, c);
   const rates = aiRates(s, c);
   const per = requestsPerSecond(f, rates);
-  return `That was one ${k.noun}: about <b>${formatNumber(f.wh[1])} Wh</b> of electricity. Right now AI around the world uses about <b class="derived">${formatNumber(rates.whPerSecond[1] / 1e6)} MWh every second</b>: the same as <b class="derived">${formatNumber(per)}</b> of your ${k.noun}s, every second.`;
+  return `That was one ${k.noun}: about <b>${formatNumber(f.wh[1])} Wh</b> of electricity. Right now AI around the world uses about <b class="derived">${formatNumber(rates.whPerSecond[1] / 1e6)} MWh every second</b>: the same as <b class="derived">${formatNumber(Number(per.toPrecision(2)))}</b> of your ${k.noun}s, every second.`;
 }
 
 function staticTable(c: Constants): string {
@@ -123,6 +123,6 @@ ${warmHtml(c, boilWh)}
 <section class="col" aria-labelledby="t-h">
   <h2 id="t-h">All three, side by side</h2>
   ${staticTable(c)}
-  <p class="src">Per request, counted at the data centre (not your phone). Electricity: Google and OpenAI (questions); MIT Technology Review and Hugging Face researchers (pictures, short videos). Water: on-site cooling plus water used at power plants. CO₂: from a very clean grid to the world average (middle) and China’s grid (Ember, Google). Real requests vary a lot, so every figure has a range. <a href="/how-we-know#numbers">How we know</a></p>
+  <p class="src">Per request, counted at the data centre (not your phone). Electricity: Google and OpenAI (questions); MIT Technology Review and Hugging Face researchers (pictures, short videos). Water: on-site cooling plus water used at power plants. CO₂: from Google’s figure after its clean-power deals to the world average (middle) and China’s grid (Ember, Google). Real requests vary a lot, so every figure has a range. <a href="/how-we-know#numbers">How we know</a></p>
 </section>`;
 }

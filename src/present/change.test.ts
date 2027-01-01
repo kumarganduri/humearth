@@ -26,6 +26,10 @@ describe('what would change it most', () => {
     expect(afterLine(u(20, 0, 1), [], c)).toBe('Switch one on to see what it changes.');
     expect(afterLine(u(0, 0, 1), ['videos'], c)).toMatch(/^Your year would be nothing instead of/);
   });
+  it('half is half, for odd numbers too, and the burger line follows the switches', () => {
+    for (const [v, k] of [[u(0, 3, 0), 'pictures'], [u(0, 5, 0), 'pictures'], [u(3, 0, 0), 'questions'], [u(7, 0, 0), 'questions']] as [Usage, ChangeKey][]) expect(afterLine(v, [k], c), JSON.stringify(v)).toMatch(/: 50% less\.$/);
+    expect(changeHtml(u(4, 0, 0), [], c, burgerKg)).toContain('All of it together makes'); expect(changeHtml(u(4, 0, 0), ['questions'], c, burgerKg)).toMatch(/What is left makes about [\d.]+ .*about 62 times as much/); expect(changeHtml(u(1, 0, 0), ['questions'], c, burgerKg)).not.toContain('What is left');
+  });
   it('puts the whole year next to one burger, whichever is bigger', () => {
     expect(scaleLine(u(4, 0, 0), c, burgerKg)).toMatch(/one burger makes about 6\.8 kg of CO₂e: about 31 times as much\.$/);
     expect(scaleLine(u(100, 50, 20), c, burgerKg)).toMatch(/so your year is about [\d.]+ burgers\.$/);

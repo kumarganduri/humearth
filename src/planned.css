@@ -31,6 +31,7 @@
   .planned .jump { gap: 0 12pt; font-size: inherit; }
   .planned .jump a { min-height: 0; }
   .pl-ask { gap: 5pt; }
+  #known { break-before: page; } /* page one is the size and the questions: enough on its own for a meeting */
   .planned .gloss > div, .planned li, .y-card, .pl-places { break-inside: avoid; }
   .pl-paper { display: block; border-top: 1px solid; padding-top: 7pt; margin-top: 7pt !important; }
 }
