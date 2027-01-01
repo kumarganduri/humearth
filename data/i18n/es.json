@@ -54,6 +54,47 @@
       },
       "of": "29cf241622a6"
     },
+    "google-search": {
+      "dec": ",",
+      "q": "¿Preguntar a ChatGPT gasta 10 veces más energía que una búsqueda en Google?",
+      "heard": "“Preguntar a ChatGPT gasta 10 veces la energía de una búsqueda en Google.”",
+      "result": "Para una pregunta típica, no. Solo se acerca el promedio de OpenAI, que incluye programación",
+      "plain": "En parte. Una pregunta típica gasta más o menos lo mismo que una búsqueda en Google en 2009. El promedio de OpenAI, que los trabajos largos y difíciles hacen subir, es unas 10 veces eso. Google no ha publicado una cifra más nueva de sus búsquedas.",
+      "answer": "Depende de qué pregunta sea. Lo de las 10 veces viene del informe de 2024 de la Agencia Internacional de la Energía (AIE): 2,9 Wh por una petición a ChatGPT frente a 0,3 Wh por una búsqueda en Google. El número de ChatGPT parte de un cálculo de unos 3 Wh hecho por de Vries (2023). El de la búsqueda es de la propia Google, de 2009. En diciembre de 2026, OpenAI publicó sus propias mediciones. Una pregunta típica, la mediana, gasta 0,33 Wh: casi lo mismo que aquella cifra antigua de la búsqueda. El promedio es de 2,9 Wh, pero cuenta también la herramienta de programación de OpenAI, y unos pocos trabajos largos y difíciles lo hacen subir: nueve de cada diez preguntas gastan 2,7 Wh o menos. Así que la frase es falsa para una pregunta típica. Solo el promedio se acerca. Nadie ha publicado cuánto gasta hoy una búsqueda.",
+      "world": "Todos los centros de datos del mundo, de los que la IA es una parte, usaron unos 485 TWh en 2025. Es más o menos la electricidad que Francia usa en un año, y cerca del 1,5 % de la del mundo. La AIE espera que se duplique, más o menos, para 2030.",
+      "why": "Trata todas las preguntas como si fueran iguales, cuando unas pocas gastan mucho más que el resto. Y las compara con una cifra de búsqueda de 2009.",
+      "dontknow": [
+        "Google no ha publicado cuánto gasta hoy una búsqueda, ni con sus resúmenes de IA ni sin ellos.",
+        "La cifra de Google de 2009 es de “una búsqueda”, no de una típica. Comparada con el promedio de OpenAI, y no con su mediana, la frase se sostiene más o menos."
+      ],
+      "points": {
+        "title": "Cifras publicadas, medidas de maneras distintas (no se pueden comparar)",
+        "unit": "Wh por pregunta",
+        "items": [
+          [
+            "Google, mediana de Gemini",
+            "cuenta las máquinas en espera y la refrigeración"
+          ],
+          [
+            "OpenAI, pregunta típica (mediana)",
+            "sus propias mediciones, con máquinas en espera y refrigeración"
+          ],
+          [
+            "Un modelo abierto grande, MIT Technology Review",
+            "un solo modelo, calculado por la revista"
+          ],
+          [
+            "OpenAI, promedio",
+            "lo suben los trabajos largos y difíciles; incluye programación"
+          ],
+          [
+            "La cifra detrás de las “10 veces” (AIE 2024, a partir de de Vries 2023)",
+            "un cálculo de los primeros tiempos"
+          ]
+        ]
+      },
+      "of": "c08157caa21c"
+    },
     "should-i-stop": {
       "dec": ",",
       "q": "¿Debería dejar de usar ChatGPT para ayudar al planeta?",
@@ -70,6 +111,122 @@
         "El entrenamiento, los chips y los edificios no están contados en la parte de cada persona."
       ],
       "of": "85377741d7fb"
+    },
+    "world-share": {
+      "dec": ",",
+      "q": "¿Qué parte de la electricidad del mundo usan los centros de datos?",
+      "result": "Cerca del 1,5 %",
+      "plain": "Cerca del 1,5 % en 2024. En 2025, los centros de datos del mundo ya usaban más o menos tanta electricidad como toda Francia en un año.",
+      "answer": "Unos 415 TWh en 2024, según el cálculo de la Agencia Internacional de la Energía (AIE), y unos 485 TWh en 2025. La IA es solo una parte. En Estados Unidos, los servidores hechos para la IA usaron entre el 26,5 % y el 38 % de la electricidad de los centros de datos en 2024. Los centros de datos no están repartidos por igual en el mundo. De toda la electricidad que usaron en 2024, a Estados Unidos le tocó el 45 %, a China el 25 % y a Europa el 15 %. Por eso, en algunos lugares, como Irlanda o el norte de Virginia, usan una parte mucho mayor de la electricidad local.",
+      "world": "En abril de 2026, la AIE esperaba que los centros de datos usaran unos 950 TWh en 2030, cerca del doble que en 2025. Su informe más nuevo, de noviembre, habla de unos 1 000 TWh en 2030 y 1 500 TWh en 2035, según cuenta Eco-Business.",
+      "dontknow": [
+        "Nadie lleva una cuenta oficial de los centros de datos del mundo.",
+        "La parte de la IA no se mide con medidores. La AIE calcula que los centros de datos dedicados a la IA usaron unos 155 TWh en 2025. Gartner cuenta solo los servidores hechos para la IA, y dice 95 TWh."
+      ],
+      "of": "0ae6cb7760d6"
+    },
+    "drinking-water": {
+      "dec": ",",
+      "q": "¿Los centros de datos usan agua potable?",
+      "heard": "“Los centros de datos usan agua potable.”",
+      "result": "En Google, sobre todo sí: cerca del 81 % del agua de sus centros de datos era potable",
+      "plain": "En parte, y donde se sabe, sobre todo sí. Cerca del 81 % del agua que tomaron los centros de datos de Google en 2025 era potable. Algunos centros funcionan con aguas residuales tratadas.",
+      "answer": "En Google, sobre todo sí. En 2025, los centros de datos de Google tomaron unos 51 000 millones de litros de agua. De ellos, unos 41 000 millones de litros, el 81 %, eran de agua potable. Otro 7 % eran aguas residuales tratadas, y el 12 % restante, agua no potable. Cambia de un lugar a otro. En el condado de Douglas, en Georgia, cerca del 89 % del agua de Google eran aguas residuales tratadas. Microsoft da una cifra por lugar, no un total. En Quincy, en el estado de Washington, el 74 % de su agua no era potable. En San Antonio era el 79 %, y en Singapur, el 99 %. No indica nada de los demás lugares. Amazon dice que sus centros de datos tomaron 9 400 millones de litros en 2025, y que 26 de ellos usaron aguas residuales tratadas para enfriar. No dice qué parte del total era agua potable, y Meta tampoco lo dice. Son cifras de las propias empresas.",
+      "world": "En todo Estados Unidos, los centros de datos consumieron en sus instalaciones unos 17 000 millones de galones (unos 64 000 millones de litros) de agua en 2023, según un cálculo del Berkeley Lab. Nadie publica cuánta de esa agua era potable.",
+      "why": "Es verdad para la mayor parte del agua de Google, pero no para todos sus centros: algunos usan sobre todo aguas residuales tratadas, y la mayoría de las empresas no publica el reparto completo.",
+      "dontknow": [
+        "Amazon y Meta no publican qué parte del agua de sus centros de datos es potable. Microsoft da la parte que no lo es, por lugar, para los centros de datos que son suyos.",
+        "Ninguna cifra independiente dice qué parte del agua de todos los centros de datos es potable.",
+        "El reparto de Google es del agua que toma. No dice cuánta del agua potable devolvió después."
+      ],
+      "points": {
+        "title": "De dónde sacaron el agua los centros de datos de Google en 2025",
+        "unit": "miles de millones de litros tomados",
+        "items": [
+          [
+            "Agua potable",
+            "tabla de Google, a partir de 10 949 millones de galones"
+          ],
+          [
+            "Otra agua no potable",
+            "tabla de Google, a partir de 1 695 millones de galones"
+          ],
+          [
+            "Aguas residuales tratadas",
+            "tabla de Google, a partir de 918 millones de galones"
+          ]
+        ]
+      },
+      "of": "4ec05d2cc7ae"
+    },
+    "data-centre-noise": {
+      "dec": ",",
+      "q": "¿Por qué quienes viven cerca de un centro de datos oyen un zumbido constante, y qué tan fuerte puede ser?",
+      "result": "Sobre todo, las máquinas que enfrían. Un condado de Virginia permite hasta 55 decibeles de noche",
+      "plain": "Sobre todo son las máquinas que enfrían, que funcionan día y noche. Un condado de Estados Unidos permite hasta 55 decibeles de noche, más o menos como una conversación, pero los vecinos dicen que no para nunca.",
+      "answer": "Sobre todo, el enfriamiento. Los centros de datos tienen máquinas para enfriar funcionando día y noche, y en Chandler, Arizona, los vecinos descubrieron que un zumbido agudo venía del aire acondicionado de uno de ellos. En Estados Unidos los límites son locales. El condado de Fairfax, en Virginia, permite 60 dBA de ruido continuo de día en zonas residenciales y 55 de noche; desde 2024, un centro de datos nuevo tiene que demostrar que cumple, con un estudio de ruido hecho con el enfriamiento al máximo. Chandler exige que los nuevos no hagan más ruido que el que ya se medía en la zona. Los dos fijan horas de día para las pruebas habituales de los generadores de emergencia.",
+      "world": "Cerca de un grupo de centros de datos de Amazon en el condado de Prince William, en Virginia, las mediciones encontraron el ruido por debajo del límite diurno de 60 decibeles del condado más o menos la mitad del tiempo. Aun así, los vecinos decían que el zumbido constante, sobre todo de noche, les quitaba el sueño. Amazon estaba amortiguando el ruido de sus equipos de enfriamiento, informó el periódico local.",
+      "dontknow": [
+        "Nadie publica cuántas personas viven tan cerca de un centro de datos como para oírlo.",
+        "Cuánto ruido hay hoy en Great Oak. En octubre de 2024, los vecinos dijeron, con sus propias mediciones, que las cubiertas que puso Amazon hicieron poco, cerca de 1 decibel, y que los ventiladores nuevos bajaron el ruido unos 10. Dijeron que estaba mejor, pero no resuelto.",
+        "Las reglas siguen cambiando: en 2023, el condado de Prince William aún dejaba fuera el ruido del aire acondicionado, y estudiaba si cambiarlo."
+      ],
+      "of": "b05638361bfd"
+    },
+    "home-values": {
+      "dec": ",",
+      "q": "¿Un centro de datos cerca hará que mi casa valga menos?",
+      "heard": "“Un centro de datos cerca hará que tu casa valga menos.”",
+      "result": "Puede ser, si es grande y está muy cerca, pero los estudios no coinciden",
+      "plain": "En parte. Un estudio de Estados Unidos encontró que las casas a menos de una milla de un centro de datos nuevo y grande perdieron unos 7 dólares de cada 100 de su valor. Otros no encontraron pérdida, o incluso precios más altos cerca.",
+      "answer": "En parte. Los estudios no coinciden, y miran cosas distintas. Un documento de trabajo de la Universidad de California en Berkeley estudió casas cercanas a centros de datos nuevos y grandes, y las comparó con zonas parecidas que tuvieron uno más tarde. Los precios a menos de una milla (cerca de 1,6 km) bajaron un 7,2 % en promedio, y a menos de 3 millas, un 3 %. Una tesis de estudiante de Princeton sobre Virginia y Texas encontró una bajada menor, del 1,3 al 1,8 %, cerca de centros medianos y grandes. Cerca de los pequeños no encontró un efecto claro. Otros estudios no encontraron pérdida. Realtor.com, un sitio de venta de casas, comparó 43 zonas postales de Estados Unidos que recibieron un centro de datos grande con zonas parecidas que no. El valor de las casas se movió igual en las dos. La Universidad George Mason estudió las ventas de casas de 2023 en el norte de Virginia, que tiene muchos centros de datos. Las casas más cercanas a uno se vendieron más caras, incluso teniendo en cuenta cosas como el tamaño y la antigüedad. Una de las personas que firman el estudio dice que parte de la razón puede ser que hay cosas útiles cerca, y una buena planificación.",
+      "world": "Los estudios de zonas más amplias tampoco coinciden. Un documento de trabajo de Estados Unidos encontró que los precios de las casas subieron en los condados donde crecieron los centros de datos, y que la electricidad subió después. Otro encontró que, tres años después del anuncio de un centro de datos, los precios de las casas habían crecido 3,1 puntos porcentuales menos que en los lugares sin uno. Los precios de todo un condado también pueden subir mientras las calles más cercanas pierden valor.",
+      "why": "“Hará” es demasiado seguro. Las pérdidas más claras están cerca de los centros de datos grandes, y el estudio de Berkeley las encontró mayores alrededor del primer centro grande de una zona. Los centros pequeños, y los lugares que ya tienen muchos, pueden no notar ninguna pérdida.",
+      "dontknow": [
+        "Ningún estudio puede decir qué pasará con tu casa. Son promedios, y todos son de Estados Unidos.",
+        "La mayoría de estos estudios son documentos de trabajo recientes, así que puede que otros expertos aún no los hayan revisado. Hum leyó los resúmenes de los de Berkeley y Princeton, no los textos completos.",
+        "El estudio de la Universidad George Mason cubre un solo año, 2023, y no tenía datos sobre el estado de las casas. Realtor.com miró zonas postales enteras, no las casas de al lado.",
+        "Los centros de datos nuevos son más grandes y están en otro tipo de lugares. Realtor.com dice que su propio resultado puede no valer para ellos.",
+        "Importa quién pagó. Un estudio de Indiana que no encontró una diferencia real lo encargó una empresa de centros de datos, Sabey."
+      ],
+      "of": "48c2c381fa5a"
+    },
+    "jobs": {
+      "dec": ",",
+      "q": "¿Cuántos empleos fijos crea un centro de datos?",
+      "result": "Unos 50 en un edificio grande, la mitad de contratistas",
+      "plain": "Unos 50 en un centro de datos grande, y la mitad son de empresas contratistas. Construirlo ocupa a unas 1 500 personas en el momento de más trabajo, 30 veces más.",
+      "answer": "No muchos para su tamaño. La industria dijo a JLARC, el organismo que audita al estado de Virginia, que un centro de datos típico de 250 000 pies cuadrados (unos 23 000 m²) tiene unas 50 personas a tiempo completo. Es una persona por cada 5 000 pies cuadrados, frente a una por cada 650 en algunos almacenes. Cerca de la mitad trabaja para contratistas, como electricistas y personal de seguridad. Construirlo ocupa a mucha más gente: unas 1 500 personas en la obra en el momento de más trabajo, durante 12 a 18 meses. La rebaja del impuesto a las ventas de Virginia pide 50 empleos que paguen al menos el 150 % del salario promedio local, pero una empresa puede sumar todos sus centros de datos de un mismo condado. Los campus de IA más grandes prometen más. En Luisiana, Meta está invirtiendo más de 50 000 millones de dólares en un solo campus, y el estado espera unos 7 500 empleos de construcción en el momento de más trabajo y unos 1 000 empleos de operación. Son más de 50 millones de dólares de inversión por cada empleo fijo (cuentas de Hum).",
+      "world": "El norte de Virginia es el mayor mercado de centros de datos del mundo. Ahí, el personal de los centros de datos y los contratistas sumaban más de 8 000 empleos a tiempo completo en un año reciente (el ejercicio FY23). Contando a quienes construyen, a los proveedores y a los comercios donde se gastan esos sueldos, JLARC calculó que la industria sostiene unos 74 000 empleos al año, algo más del 1 % de los del estado. El 80 % viene de la construcción.",
+      "dontknow": [
+        "La cifra de 50 personas la dieron las empresas de centros de datos, no es una cuenta de cada centro.",
+        "Las empresas de Virginia informan de los empleos de todos sus centros de un condado juntos, así que ahí nadie publica los empleos por edificio.",
+        "Los 1 000 empleos de operación de Meta son lo que se espera. Hum no ha encontrado una cifra publicada de cuánta gente trabaja hoy en el campus de Luisiana.",
+        "No se ha medido si los centros de datos para IA necesitan más o menos personal que los antiguos."
+      ],
+      "points": {
+        "title": "Construirlo y hacerlo funcionar",
+        "unit": "personas o empleos",
+        "items": [
+          [
+            "Virginia: construir un centro de datos, en el momento de más trabajo",
+            "cifra de la industria recogida por JLARC"
+          ],
+          [
+            "Virginia: hacerlo funcionar, a tiempo completo",
+            "cifra de la industria recogida por JLARC; cerca de la mitad son contratistas"
+          ],
+          [
+            "Meta, Luisiana: empleos de construcción en el momento de más trabajo",
+            "lo que se espera, según el anuncio del estado"
+          ],
+          [
+            "Meta, Luisiana: empleos de operación",
+            "lo que se espera, según el anuncio del estado"
+          ]
+        ]
+      },
+      "of": "c30270314c9f"
     },
     "queretaro": {
       "dec": ".",
