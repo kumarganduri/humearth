@@ -17,5 +17,5 @@ test('what never sleeps: another place, its link, and the note starts and stops'
   await page.reload();
   await expect(page.locator('#nt-name')).toHaveText('Omaha, Nebraska');
   await page.locator('#nt-q').fill('seattle');
-  await expect(page.locator('#nt-hits')).toContainText('No zone with that name');
+  await expect(page.locator('#nt-hits')).toContainText('no night figures for a place with that name');
 });

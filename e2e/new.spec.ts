@@ -11,7 +11,7 @@ test('What’s new lists the answers newest first and offers the feed', async ({
   for (let i = 1; i < days.length; i++) expect(time(days[i - 1]!)).toBeGreaterThan(time(days[i]!));
   expect(await page.locator('main .rows a').count()).toBeGreaterThanOrEqual(55);
   await page.locator('main .rows a').first().click();
-  await expect(page).toHaveURL(/\/q\/[a-z-]+$/);
+  await expect(page).toHaveURL(/\/q\/[a-z0-9-]+$/);
 });
 
 test('the feed is served, parses as XML and links only to pages that exist', async ({ page, request }) => {
