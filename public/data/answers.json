@@ -857,6 +857,34 @@
       "sub": "Evita los usos pesados, como los videos con IA. Las grandes decisiones las toman las empresas y las autoridades que dan los permisos",
       "keys": "Lo que más importa es que uses menos la IA.  consejos ahorrar reducir",
       "lang": "es"
+    },
+    {
+      "href": "/es/q/by-2030",
+      "q": "¿Cuánta electricidad usarán los centros de datos y la IA en 2030?",
+      "sub": "Más o menos tanta como Japón, si las previsiones se cumplen",
+      "keys": "previsión futuro consumo crecimiento",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/bitcoin",
+      "q": "¿La IA usa más electricidad que Bitcoin?",
+      "sub": "Más o menos la misma en 2025, y probablemente un poco menos",
+      "keys": "criptomonedas minería cripto",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/golf-courses",
+      "q": "¿Los centros de datos usan menos agua que los campos de golf?",
+      "sub": "Sí, en el conjunto de Estados Unidos. Mucha menos en sus instalaciones, y no tanta menos si se cuenta su electricidad",
+      "keys": "Los centros de datos usan menos agua que los campos de golf de Estados Unidos.  césped riego regar",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/big-tech-electricity",
+      "q": "¿Cuánta electricidad usan Google, Microsoft, Meta y Amazon?",
+      "sub": "Solo Google, más o menos tanta como Nueva Zelanda. Amazon no lo dice",
+      "keys": "consumo empresas tecnológicas grandes",
+      "lang": "es"
     }
   ],
   "companies": [

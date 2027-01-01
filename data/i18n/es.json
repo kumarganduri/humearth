@@ -505,6 +505,147 @@
         "Nadie puede decir todavía cuánto influyen las decisiones de la gente en lo que se construye."
       ],
       "of": "6120be4cccf5"
+    },
+    "by-2030": {
+      "dec": ",",
+      "q": "¿Cuánta electricidad usarán los centros de datos y la IA en 2030?",
+      "result": "Más o menos tanta como Japón, si las previsiones se cumplen",
+      "plain": "Cerca del doble que en 2025, según la previsión más reciente de la Agencia Internacional de la Energía. Es más o menos lo que usó Japón en 2025. La IA sería cerca de la mitad. Gartner espera más, y nadie puede estar seguro.",
+      "answer": "Unos 1 000 TWh en 2030, según el informe de previsiones más reciente de la Agencia Internacional de la Energía (AIE), de noviembre de 2026. Es cerca del doble de los 485 TWh que usaron los centros de datos del mundo en 2025, y se acerca a la demanda de electricidad de Japón ese año, 1 027,4 TWh. En abril de 2026 la AIE esperaba 950 TWh. La consultora Gartner espera más: por encima de 1 200 TWh, según cuenta Tom’s Hardware. Las dos calculan que la IA será para entonces cerca de la mitad del total. Solo para Estados Unidos, el Berkeley Lab prevé 649 TWh, con un margen de 521 a 843. Cuenta a su manera y da más que la cifra de la AIE para Estados Unidos, así que no se puede comparar con el total mundial. Todas son previsiones, y dependen de cuántos de los centros de datos planeados se construyan de verdad.",
+      "world": "En abril de 2026, la previsión de la AIE para 2030 era cerca del 3 % de la electricidad del mundo. Más allá hay menos certeza: unos 1 500 TWh en 2035 en el informe más reciente. Su informe de 2025 daba para 2035 un margen de 700 a 1 700 TWh.",
+      "dontknow": [
+        "Cuántos de los centros de datos planeados se construirán. Muchos esperan años para conectarse a la red, y algunos planes se abandonan.",
+        "Cuánto usan hoy. Para 2025, la AIE dice 485 TWh y Gartner, 447 TWh. El Energy Institute dice unos 790 TWh, pero incluye la minería de criptomonedas y lo calcula de otra manera.",
+        "Cuánta menos electricidad necesitará cada respuesta para entonces, y cuántas más pedirá la gente. Las dos cosas cambian rápido."
+      ],
+      "points": {
+        "title": "Los centros de datos del mundo, ahora y en 2030 (TWh al año)",
+        "unit": "TWh",
+        "items": [
+          [
+            "2025, AIE",
+            "estimación"
+          ],
+          [
+            "2030, AIE en abril de 2026",
+            "previsión"
+          ],
+          [
+            "2030, AIE en noviembre de 2026",
+            "previsión"
+          ],
+          [
+            "2030, Gartner",
+            "previsión: “superará” esta cifra"
+          ]
+        ]
+      },
+      "of": "a71009ecde61"
+    },
+    "bitcoin": {
+      "dec": ",",
+      "q": "¿La IA usa más electricidad que Bitcoin?",
+      "result": "Más o menos la misma en 2025, y probablemente un poco menos",
+      "plain": "En 2025 estaban cerca. La IA usó algo más que Suecia en un año, y Bitcoin probablemente algo más que eso. La IA crece mucho más rápido. Todos los centros de datos juntos usaron unas dos veces y media lo que Bitcoin.",
+      "answer": "Estaban cerca, y Bitcoin probablemente iba un poco por delante. Los centros de datos dedicados a la IA usaron unos 155 TWh en 2025, según la estimación de la AIE que recoge Our World in Data. Gartner cuenta solo los servidores hechos para la IA, sin su refrigeración, y dice 95 TWh, que subirían a 175 TWh en 2026. La Universidad de Cambridge calculó que Bitcoin iba a un ritmo de 183 TWh al año a finales de diciembre de 2024, y de unos 190 TWh al año en diciembre de 2025. La cifra más nueva es provisional, según cuenta crypto.news. El ritmo de Bitcoin sube y baja: en junio de 2024 era de 138. La IA crece mucho más rápido. Sus centros de datos usaron un 50 % más en 2025 que el año anterior, así que puede que ya vaya por delante. Todos los centros de datos del mundo, para todo lo que hacen, usaron unos 485 TWh en 2025. Es unas 2,6 veces el ritmo de Bitcoin a finales de ese año. Para hacerse una idea, la demanda de electricidad de Suecia en 2025 fue de 136,6 TWh.",
+      "world": "Fíjate en qué cuenta cada cifra. Los 485 TWh de la AIE para los centros de datos dejan fuera la minería de criptomonedas. La cifra del Energy Institute para el mismo año, unos 790 TWh, la incluye. Por eso dos totales del mismo año pueden ser muy distintos y los dos honestos.",
+      "dontknow": [
+        "Nadie mide con contadores ninguna de las dos cosas. Cambridge calcula lo de Bitcoin a partir de la potencia de cálculo de la red y de una encuesta a empresas de minería. Su 183 sale de lo primero y su 190 de lo segundo, así que los dos no muestran con exactitud cuánto creció Bitcoin.",
+        "La cifra más nueva de Cambridge es provisional y aún puede cambiar. Hum todavía no ha encontrado su informe completo.",
+        "Dónde termina la IA. Los centros de datos dedicados a la IA también hacen otras tareas, y los normales hacen funcionar algo de IA.",
+        "Esto es solo Bitcoin. Our World in Data calcula que toda la minería de criptomonedas usa de 150 a 200 TWh al año."
+      ],
+      "points": {
+        "title": "La IA y Bitcoin, según quién hizo la cuenta (TWh al año)",
+        "unit": "TWh",
+        "items": [
+          [
+            "Servidores de IA, 2025",
+            "Gartner"
+          ],
+          [
+            "Centros de datos de IA, 2025",
+            "AIE"
+          ],
+          [
+            "Bitcoin, diciembre de 2024",
+            "índice de Cambridge; el ritmo de ese mes, como si durara un año"
+          ],
+          [
+            "Bitcoin, diciembre de 2025",
+            "Cambridge, provisional; el ritmo de ese mes"
+          ]
+        ]
+      },
+      "of": "fb746bcd09c5"
+    },
+    "golf-courses": {
+      "dec": ",",
+      "q": "¿Los centros de datos usan menos agua que los campos de golf?",
+      "heard": "“Los centros de datos usan menos agua que los campos de golf de Estados Unidos.”",
+      "result": "Sí, en el conjunto de Estados Unidos. Mucha menos en sus instalaciones, y no tanta menos si se cuenta su electricidad",
+      "plain": "Sí, en el conjunto de Estados Unidos, con cifras de 2023 y 2024. El golf usa unas 31 veces el agua que los centros de datos usan en sus instalaciones, pero solo cerca del doble si se cuenta el agua que hay detrás de su electricidad. Esa diferencia puede desaparecer.",
+      "answer": "Sí, sumando todo Estados Unidos. Los campos de golf usaron allí unos 531 000 millones de galones de agua en 2024, según una encuesta de la asociación de quienes se encargan de cuidarlos. Los centros de datos del país usaron unos 17 000 millones de galones en sus instalaciones en 2023, según la estimación del Berkeley Lab. Es decir, el golf usa unas 31 veces lo que ellos. Pero los centros de datos también necesitan electricidad, y producirla consumió otros 211 000 millones de galones. Contando las dos cosas, el golf usa unas 2,3 veces lo que ellos. La mayor parte del agua del golf salió de pozos, lagos y estanques, y cerca del 18 % era reciclada. Los centros de datos sacaron cerca del 97 % del agua de sus instalaciones de la red pública, según un análisis. Regar alrededor de las casas de Estados Unidos, sobre todo césped y jardines, gasta mucho más que cualquiera de los dos: casi 8 000 millones de galones al día. Pero el total de un país entero dice poco de un pueblo concreto. En The Dalles, Oregón, un tercio del agua de la ciudad iba a los centros de datos de Google en 2024.",
+      "world": "Puede que esto no dure. Si las centrales eléctricas siguen usando tanta agua por cada unidad de electricidad como en 2023, el agua que hay detrás de la electricidad de los centros de datos de Estados Unidos superaría a la del golf en 2028, según una cuenta de Hum con la previsión del Berkeley Lab. En sus instalaciones, los centros de datos seguirían muy por debajo.",
+      "why": "Es verdad en los totales del país. Deja fuera el agua que se usa para producir la electricidad, y no dice nada de un lugar concreto con poca agua.",
+      "dontknow": [
+        "Los dos lados no cuentan lo mismo. La cifra del golf es agua que se echa sobre el césped, y una parte vuelve al suelo. La de los centros de datos es agua que se consume del todo. Así que la ventaja del golf es menor de lo que parece, y nadie ha medido cuánto.",
+        "El agua que hay detrás de la electricidad depende de cómo se cuente. La cifra del Berkeley Lab para Estados Unidos es de unos 800 000 millones de litros. La de la AIE para el mundo entero es casi el 40 % de 885 000 millones de litros, que es mucho menos.",
+        "Nadie ha medido el total de los centros de datos. El gobierno de Estados Unidos no ha hecho un recuento completo, y estas cifras salen de un modelo. Son de 2023, y los centros de datos han crecido desde entonces.",
+        "Cuánta es para la IA. Estas cifras son de todos los centros de datos."
+      ],
+      "points": {
+        "title": "Agua usada en Estados Unidos (miles de millones de galones al año)",
+        "unit": "mil millones de galones",
+        "items": [
+          [
+            "Centros de datos, en sus instalaciones",
+            "2023, agua consumida; Berkeley Lab"
+          ],
+          [
+            "Centros de datos, con su electricidad",
+            "2023, agua consumida; cuenta de Hum con cifras del Berkeley Lab"
+          ],
+          [
+            "Campos de golf",
+            "2024, agua echada al suelo; la encuesta de la asociación del golf"
+          ]
+        ]
+      },
+      "of": "296f92927c75"
+    },
+    "big-tech-electricity": {
+      "dec": ",",
+      "q": "¿Cuánta electricidad usan Google, Microsoft, Meta y Amazon?",
+      "result": "Solo Google, más o menos tanta como Nueva Zelanda. Amazon no lo dice",
+      "plain": "Solo Google usó en 2025 más o menos tanta como Nueva Zelanda. Microsoft usó un poco menos, y Meta cerca de la mitad que Google. Amazon no publica su total. Ninguna dice cuánta es para la IA.",
+      "answer": "Google usó 43,6 TWh de electricidad en 2025, según su propio informe. La demanda de Nueva Zelanda ese año fue de 44,3 TWh. Microsoft usó 37 TWh en su año fiscal hasta junio de 2025, y Meta usó 24,8 TWh en 2025. Casi toda es para centros de datos: el 97 % en Google y el 99 % en Meta. Microsoft no da ese reparto. Amazon no dijo cuánta usó en su informe de 2025, como señaló el medio Trellis. En las tres sube rápido. Google usó un 37 % más que el año anterior, Meta un 35 % más y Microsoft un 24 % más. Google usa ahora 2,4 veces lo que usaba en 2021. Ninguna dice cuánta es para la IA. Google dijo en 2024 que separar la IA del resto de su trabajo “no tendrá sentido”.",
+      "world": "Juntas, las tres usaron unos 105 TWh. Es cerca del 22 % de los 485 TWh que la AIE estima para todos los centros de datos del mundo en 2025, aunque incluye las oficinas de las empresas.",
+      "dontknow": [
+        "El total de Amazon. Su propio informe de 2025 da porcentajes y emisiones, pero ninguna cantidad de electricidad.",
+        "Cuánta es para la IA. Ninguna empresa da una cifra.",
+        "Cuánta se cuenta dos veces si se suman OpenAI o Anthropic. Funcionan en centros de datos de otras empresas, así que una parte de su consumo ya está en estos totales. Nadie publica cuánta.",
+        "Qué deja fuera cada una exactamente. En los sitios que alquila, Google cuenta aquí sus computadoras, pero no la refrigeración."
+      ],
+      "points": {
+        "title": "Electricidad usada en un año, según el informe de cada empresa (TWh)",
+        "unit": "TWh",
+        "items": [
+          [
+            "Google",
+            "2025, toda la empresa"
+          ],
+          [
+            "Microsoft",
+            "de julio de 2024 a junio de 2025, toda la empresa"
+          ],
+          [
+            "Meta",
+            "2025, toda la empresa"
+          ]
+        ]
+      },
+      "of": "d8b69099cb0a"
     }
   }
 }
