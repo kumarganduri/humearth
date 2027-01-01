@@ -58,3 +58,15 @@ test('an answer without links: a request to paste back to the AI', async ({ page
   await expect(page.locator('#wh-out h2')).toHaveText('No links in there'); await page.locator('#wh-out').getByRole('button', { name: 'Copy the request' }).click();
   await expect(page.locator('#wh-out [role=status]')).toContainText('Copied'); expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('word for word');
 });
+
+test('what has no link, or a broken one, is listed under the claims', async ({ page }) => {
+  await page.goto('/where'); await page.locator('#wh-in').fill('In Ireland data centres used 22% of the power. Una pregunta gasta 0,34 Wh (www.energy.gov/x). It was 5% there [CBS](https://www.cbs.nl/x). It is 40% here (htp://bad.example/x).');
+  await page.getByRole('button', { name: 'Show me where', exact: true }).click(); const out = page.locator('#wh-out');
+  await expect(out.locator('h2')).toHaveText('2 claims with a link'); await expect(out.locator('.wh-claim').first().getByRole('link').first()).toHaveAttribute('href', /energy\.gov\/x#:~:text=0\.34/);
+  await expect(out.locator('.wh-rest h3')).toHaveText(['1 link that can’t be opened', '2 statements with a number and no link']); await expect(out.locator('.wh-rest')).toContainText(['htp://bad.example/x', 'In Ireland data centres used 22% of the power.']);
+});
+
+test('an answer without links can go on to the news reader', async ({ page }) => {
+  await page.goto('/where'); await page.locator('#wh-in').fill('ChatGPT uses a bottle of water for every question people ask it, according to a study.'); await page.getByRole('button', { name: 'Show me where', exact: true }).click();
+  await page.getByRole('link', { name: 'read this answer with Hum' }).click(); await expect(page).toHaveURL(/\/read$/); await expect(page.locator('main')).toContainText('ChatGPT uses a bottle of water for every question');
+});

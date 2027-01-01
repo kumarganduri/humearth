@@ -78,6 +78,8 @@ export interface Findable {
   keys?: string;
   /** One line shown under the title in results. */
   sub?: string;
+  /** Written in this language: found by searches in it, and only by them. */
+  lang?: 'es';
 }
 
 /** An answer's quantity, in kWh = calc result x toKwh, compared with a typical home in the visitor's country. */

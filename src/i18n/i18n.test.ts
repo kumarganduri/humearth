@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { answerPage } from '../answers/render';
-import { answerPages, sitemapXml } from '../answers/pages';
-import type { AnswersSource } from '../answers/types';
+import { find } from '../answers/find';
+import { answerPages, answersFile, sitemapXml } from '../answers/pages';
+import type { AnswersSource, Findable } from '../answers/types';
 import { nbsp, numbersEn, numbersEs, translationErrors, type Spanish } from './check';
 import { placeBody } from '../answers/place';
 import { PLACES } from '../answers/places';
@@ -58,4 +59,13 @@ describe('the way to the Spanish pages', () => {
     expect(['queretaro', 'chile', 'spain'].every((s) => have.has(s))).toBe(true);
     expect(plannedBody(src, true)).toContain('href="/es/cerca"'); expect(plannedBody(src)).not.toContain('/es/');
   });
+});
+
+describe('searching in Spanish', () => {
+  const file = answersFile(src, 'x', 'now', ['India', 'Ireland'], es), items: Findable[] = [...file.answers, ...file.pages], top = (q: string) => { const h = find(q, items).hits[0]; return h?.href ?? `/q/${h?.slug}`; };
+  it('finds the Spanish answer first', () => {
+    for (const [q, to] of [['botella de agua', 'bottle-of-water'], ['cuánta agua gasta ChatGPT', 'bottle-of-water'], ['empleos', 'jobs'], ['valor de mi casa', 'home-values'], ['ruido', 'data-centre-noise'], ['apagones', 'blackouts'], ['factura de la luz', 'bills'], ['agua potable', 'drinking-water'], ['por favor y gracias', 'please-thank-you'], ['cuánta energía consume la ia', 'one-question'], ['avión', 'flight']] as const) expect([q, top(q)]).toEqual([q, `/es/q/${to}`]);
+    expect(find('agua Querétaro', items).hits.map((h) => h.href ?? h.slug)).toEqual(expect.arrayContaining(['/es/q/queretaro']));
+  });
+  it('and a search in English never sees them', () => { for (const q of ['chatgpt', 'netflix', 'water', 'bottle of water', 'jobs', 'chile', 'queretaro', 'google', 'data centres in spain', 'is ai bad for the planet', 'virginia', 'no', 'meta']) expect(find(q, items).hits.filter((h) => h.lang), q).toEqual([]); });
 });

@@ -97,7 +97,23 @@ export interface Found<T> {
   near: boolean;
 }
 
-export function find<T extends Findable>(q: string, items: T[], languages: readonly string[] = []): Found<T> {
+/** A search in Spanish: some word of it is in the Spanish answers and in none of the English ones, and no word is the other way round. */
+const LITTLE_ES = new Set('de la el los las del un una en y o a al que por para con se es son mi tu su me lo cual como cuanto cuanta cuantos cuantas donde hay si no mas esta estan'.split(' '));
+const wordsOf = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+function inSpanish<T extends Findable>(q: string, es: T[], en: T[]): T[] {
+  const words = [...new Set(wordsOf(q))].filter((w) => !LITTLE_ES.has(w)); if (!words.length || !es.length) return [];
+  const bag = (l: T[]) => new Set(l.flatMap((x) => wordsOf(`${x.q} ${x.keys ?? ''}`))), a = bag(es), b = bag(en), has = (s: Set<string>, w: string) => s.has(w) || (w.length >= 5 && [...s].some((x) => x.startsWith(w.slice(0, -1))));
+  const only = words.filter((w) => has(a, w) && (w === 'agua' || !b.has(w))), other = words.filter((w) => b.has(w) && !has(a, w));
+  if (!only.length || other.length) return [];
+  // The English search drops English endings and small words, so this one is its own: a rare word counts for more, and half of them must be there.
+  const hay = es.map((x) => bag([x])), weight = new Map(words.map((w) => [w, Math.log((es.length + 1) / (hay.filter((h) => has(h, w)).length || es.length + 1)) + 0.1])), all = [...weight.values()].reduce((n, x) => n + x, 0);
+  const title = (x: T) => { const t = new Set(wordsOf(x.q)); return words.filter((w) => has(t, w)).length; };
+  return es.map((x, i) => ({ x, s: words.filter((w) => has(hay[i]!, w)).reduce((n, w) => n + weight.get(w)!, 0) })).filter((r) => r.s > 0 && r.s >= all / 2).sort((a, b) => b.s - a.s || title(b.x) - title(a.x)).map((r) => r.x);
+}
+
+export function find<T extends Findable>(q: string, all: T[], languages: readonly string[] = []): Found<T> {
+  const es = all.filter((x) => x.lang === 'es'), items = es.length ? all.filter((x) => !x.lang) : all, spanish = inSpanish(q, es, items);
+  if (spanish.length) return { hits: [...spanish, ...matches(q, items, Infinity)], instead: null, near: false }; // a place's English page may say more
   const size = amountIn(q);
   if (size) {
     // "300 MW Virginia": the place's own answer too, which the unit would otherwise drown out.

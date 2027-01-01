@@ -327,7 +327,8 @@
       "href": "/es/cerca",
       "q": "¿Planean un centro de datos cerca de ti?",
       "sub": "Eight questions for the meeting, in Spanish, to share",
-      "keys": "centro de datos centros cerca reunión reunion preguntas agua electricidad ruido vecinos planean"
+      "keys": "reunión preguntas vecinos planean proyecto barrio pueblo ayuntamiento municipio",
+      "lang": "es"
     },
     {
       "href": "/letter",
@@ -694,6 +695,160 @@
       "q": "Hum’s sum: in plain words",
       "sub": "A number Hum worked out from published ones.",
       "keys": "hums sum"
+    },
+    {
+      "href": "/es/q/bottle-of-water",
+      "q": "¿ChatGPT gasta una botella de agua por cada correo que escribe?",
+      "sub": "Hoy, una botella alcanza para unas 40 a 75 preguntas",
+      "keys": "ChatGPT se bebe una botella de agua por cada correo que escribe.  bebe toma litros",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/one-question",
+      "q": "¿Cuánta electricidad gasta una pregunta a ChatGPT?",
+      "sub": "Una pregunta típica gasta cerca del 2 % de una carga de teléfono",
+      "keys": "consumo consume energía luz ia inteligencia artificial pregunta",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/google-search",
+      "q": "¿Preguntar a ChatGPT gasta 10 veces más energía que una búsqueda en Google?",
+      "sub": "Para una pregunta típica, no. Solo se acerca el promedio de OpenAI, que incluye programación",
+      "keys": "Preguntar a ChatGPT gasta 10 veces la energía de una búsqueda en Google.",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/should-i-stop",
+      "q": "Para ayudar al planeta, ¿debería dejar de usar ChatGPT?",
+      "sub": "Por las preguntas de cada día, no: tu parte es pequeña. El total es grande, y crece",
+      "keys": "Usar ChatGPT es malo para el planeta.  contamina medio ambiente planeta ecológico mal",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/world-share",
+      "q": "¿Qué parte de la electricidad del mundo usan los centros de datos?",
+      "sub": "Cerca del 1,5 %",
+      "keys": "consumo total mundial",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/drinking-water",
+      "q": "¿Los centros de datos usan agua potable?",
+      "sub": "En Google, la mayor parte: cerca del 81 % del agua de sus centros de datos era potable",
+      "keys": "Los centros de datos usan agua potable.  gastan consumen",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/data-centre-noise",
+      "q": "¿Por qué quienes viven cerca de un centro de datos oyen un zumbido constante, y cuánto ruido puede haber?",
+      "sub": "Sobre todo, las máquinas que enfrían. Un condado de Virginia permite hasta 55 decibeles de noche",
+      "keys": "ruidos sonido",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/home-values",
+      "q": "¿Un centro de datos cerca hará que mi casa valga menos?",
+      "sub": "Puede ser, si es grande y está muy cerca, pero los estudios no coinciden",
+      "keys": "Un centro de datos cerca hará que tu casa valga menos.  valor precio vivienda viviendas propiedad casas",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/jobs",
+      "q": "¿Cuántos empleos permanentes crea un centro de datos?",
+      "sub": "Unos 50 en un edificio grande, la mitad, de empresas contratistas",
+      "keys": "trabajo trabajos puestos empleo",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/queretaro",
+      "q": "¿Los centros de datos se están quedando con el agua y la luz de Querétaro?",
+      "sub": "Del agua no se sabe: nadie publica cuánta usan. El problema más claro es la red eléctrica",
+      "keys": "méxico sequía",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/chile",
+      "q": "¿Los centros de datos se están llevando el agua de Santiago?",
+      "sub": "Un centro de Google: unos 541 millones de litros en 2025. Todos juntos: nadie lo sabe",
+      "keys": "quilicura cerrillos",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/spain",
+      "q": "¿Qué parte de la electricidad de España usan los centros de datos?",
+      "sub": "Entre el 0,3 % y el 2,4 % en 2024: las cifras no coinciden",
+      "keys": "",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/blackouts",
+      "q": "¿Los centros de datos van a causar apagones?",
+      "sub": "Un riesgo real en algunos lugares, pero hasta ahora no ha ocurrido",
+      "keys": "Los centros de datos de IA van a causar apagones.  apagón cortes luz corte",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/bills",
+      "q": "¿Los centros de datos están haciendo que yo pague más por la luz?",
+      "sub": "Depende de dónde vivas. En el este de Estados Unidos, el supervisor de la red dice que hicieron subir algunos precios",
+      "keys": "Los centros de datos están haciendo que todos paguemos más por la luz.  factura recibo cuenta boleta tarifa precio subir sube cara",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/netflix",
+      "q": "¿Es peor preguntarle algo a ChatGPT que ver Netflix?",
+      "sub": "No: una hora de streaming gasta tanta electricidad como unas 27 a 230 preguntas",
+      "keys": "Una pregunta a ChatGPT gasta más energía que una hora de Netflix.",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/flight",
+      "q": "¿Usar IA es peor para el clima que tomar un vuelo?",
+      "sub": "Para el uso normal del chat, no. Un año de programar mucho con IA puede ser peor",
+      "keys": "Usar IA es tan malo para el clima como volar.  avión volar",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/power-mix",
+      "q": "¿Los centros de datos funcionan con carbón, gas o energías renovables?",
+      "sub": "Sobre todo con combustibles fósiles: carbón, cerca del 30 %, y gas, el 26 %",
+      "keys": "renovable fuente fuentes",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/please-thank-you",
+      "q": "¿Decirle “por favor” y “gracias” a ChatGPT desperdicia energía?",
+      "sub": "Un poco. Lo de las “decenas de millones de dólares” era una broma",
+      "keys": "Decirle por favor y gracias a ChatGPT cuesta decenas de millones de dólares en electricidad.",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/water-pollution",
+      "q": "¿Los centros de datos contaminan el agua potable?",
+      "sub": "En unos pocos lugares hay gente que dice que sí. Una empresa, que lo niega, llegó a un acuerdo por 20,5 millones de dólares",
+      "keys": "Los centros de datos están contaminando nuestra agua potable.  contaminación pozos",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/air-pollution",
+      "q": "¿Muere gente por la contaminación del aire de los centros de datos?",
+      "sub": "Sí, según las mejores estimaciones: unas 650 muertes prematuras en Estados Unidos en 2023",
+      "keys": "La contaminación de los centros de datos está matando a gente.  contaminan salud humo",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/pictures-and-video",
+      "q": "¿Cuánta electricidad gasta crear una imagen o un video con IA?",
+      "sub": "Unos 90 Wh por un video corto, como hervir un litro de agua. Una imagen gasta mucho menos",
+      "keys": "imágenes videos vídeo foto fotos",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/what-can-i-do",
+      "q": "¿Qué puedo hacer de verdad ante la energía que gasta la IA?",
+      "sub": "Evita los usos pesados, como los videos con IA. Las grandes decisiones las toman las empresas y las autoridades que dan los permisos",
+      "keys": "Lo que más importa es que uses menos la IA.  consejos ahorrar reducir",
+      "lang": "es"
     }
   ],
   "companies": [

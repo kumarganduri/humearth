@@ -27,3 +27,11 @@ test('the Share button answers in Spanish', async ({ page, browserName }) => {
   await page.goto('/es/q/chile'); await page.getByRole('button', { name: 'Compartir' }).click(); await expect(page.locator('.share-done')).toHaveText('Copiado. Pégalo donde quieras.');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('https://humearth.org/es/q/chile');
 });
+
+test('a search in Spanish finds the Spanish answer', async ({ page }) => {
+  await page.goto('/'); await page.locator('#q').fill('botella de agua'); const first = page.locator('a[href="/es/q/bottle-of-water"]').first(); await expect(first).toBeVisible(); await expect(first).toHaveAttribute('lang', 'es');
+});
+for (const path of ['/es/cerca', '/q/ireland', '/claims']) test(`${path} prints dark on white`, async ({ page }) => {
+  await page.emulateMedia({ media: 'print' }); await page.goto(path);
+  expect(await page.evaluate(() => [getComputedStyle(document.documentElement).backgroundColor, getComputedStyle(document.querySelector('h1')!).color, getComputedStyle(document.querySelector('main p')!).color])).toEqual(['rgb(255, 255, 255)', 'rgb(0, 0, 0)', 'rgb(0, 0, 0)']);
+});

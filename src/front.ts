@@ -286,7 +286,7 @@ function startLookup() {
     const all: Findable[] = [...d.answers, ...(d.pages ?? [])];
     const found = find(v, all, navigator.languages ?? [navigator.language]), { hits } = found;
     if (hits.length) {
-      const row = (h: Findable) => (h.href ? `<li><a href="${esc(h.href)}"><span class="q">${esc(h.q)}</span><span></span><span class="r">${esc(h.sub ?? '')}</span></a></li>` : findRow(bySlug.get(h.slug!)!));
+      const row = (h: Findable) => (h.href ? `<li><a href="${esc(h.href)}"${h.lang ? ' lang="es" hreflang="es"' : ''}><span class="q">${esc(h.q)}</span><span></span><span class="r">${esc(h.sub ?? '')}</span></a></li>` : findRow(bySlug.get(h.slug!)!));
       const show = (n: number) => {
         const cut = n < hits.length;
         list.innerHTML = hits.slice(0, n).map(row).join('') + (cut && !found.near ? `<li><button type="button" class="btn quiet" id="q-all">Show all ${hits.length}</button></li>` : '');

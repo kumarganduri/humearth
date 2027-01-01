@@ -171,9 +171,9 @@ try {
   // Place names search can send to The Earth: the countries and hubs that page actually shows.
   const places = [...readJson<CountriesFile>(COUNTRIES_OUT)!.countries.map((c) => c.name), ...readJson<HubsFile>(HUBS_OUT)!.hubs.flatMap((h) => [h.name, h.country])];
   src.codes = Object.fromEntries([...openLots(lots)].map(([slug, l]) => [slug, l.code]));
-  const answersJson = `${JSON.stringify(answersFile(src, answersHash, prevAnswers?.contentHash === answersHash ? prevAnswers.builtAt : today, places), null, 2)}\n`;
   // Hum in Spanish: the numbers must be the English ones, or the build stops. When only the English words have moved on, the page says so.
   const es = readJson<Spanish>('data/i18n/es.json')!, bySlug = new Map(src.answers.map((a) => [a.slug, a]));
+  const answersJson = `${JSON.stringify(answersFile(src, answersHash, prevAnswers?.contentHash === answersHash ? prevAnswers.builtAt : today, places, es), null, 2)}\n`;
   const esErrs = Object.entries(es.answers).flatMap(([slug, t]) => translationErrors(slug, t, bySlug.get(slug)));
   if (esErrs.length) throw new Error(`data/i18n/es.json:\n${esErrs.map((e) => `  - ${e}`).join('\n')}`);
   const stale = new Set(Object.entries(es.answers).filter(([slug, t]) => t.of !== sealOf(bySlug.get(slug)!)).map(([slug]) => slug));

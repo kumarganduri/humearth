@@ -2,7 +2,7 @@
 // answer, what nobody knows, the sources with their own words. Everything else on Hum is a click away, in English, and says so.
 import { esc, SITE } from '../answers/bits';
 import { paragraphs } from '../answers/render';
-import type { Answer, AnswersSource, Stamp } from '../answers/types';
+import type { Answer, AnswersSource, Findable, Stamp } from '../answers/types';
 import { nbsp, type Spanish, type Translated } from './check';
 
 export const ES_PATH = '/es', esUrl = (slug: string) => `/es/q/${slug}`;
@@ -71,14 +71,23 @@ export function esNearBody(es: Spanish): string {
 <h2 id="preguntas">Ocho preguntas para la reunión</h2>
 <ol class="plain">${QUESTIONS_ES.map((x) => `<li>${t_(x)}</li>`).join('')}</ol>
 <div class="share" data-share-text="${t_(q)}" data-share-url="${SITE}${ES_NEAR}"><button type="button" class="btn solid">Comparte las preguntas</button> <span class="share-done muted" aria-live="polite"></span></div>
-<h2>Lo que se sabe</h2>
+<h2 class="no-print">¿Es en uno de estos lugares?</h2>
+<p class="more-links no-print">${PLACES_ES.filter(([s]) => es.answers[s]).map(([s, n]) => `<a href="${esUrl(s)}">${n}</a>`).join(' · ')}</p>
+<h2>Lo que se sabe de quienes viven cerca de uno</h2>
 <p>Viene de centros de datos que ya funcionan o se están construyendo. El tuyo puede ser distinto.</p>
 <dl class="gloss">${KNOWN_ES.filter((s) => es.answers[s]).map((s) => `<div><dt><a href="${esUrl(s)}">${t_(es.answers[s]!.q)}</a></dt><dd><p>${t_(es.answers[s]!.plain)}</p></dd></div>`).join('')}</dl>
 <h2>Lo que el tamaño no dice</h2>
 <p>Las noticias dan el tamaño en megavatios (MW) o gigavatios (GW). Es lo máximo que puede usar en un momento, no lo que gastará en un año.</p>
 <ul class="plain"><li><b>Cuánta electricidad usará de verdad.</b> Depende de cuántas horas funcione, y con cuánta carga.</li><li><b>Cuánta agua usará.</b> Depende de cómo se enfríe, del clima y de si se cuenta el agua que recibe o la que no devuelve.</li><li><b>Quién paga la red que necesita.</b> Depende de las reglas del lugar y de su acuerdo con la empresa eléctrica.</li></ul>
-<h2>¿Es en uno de estos lugares?</h2>
-<p class="more-links">${PLACES_ES.filter(([s]) => es.answers[s]).map(([s, n]) => `<a href="${esUrl(s)}">${n}</a>`).join(' · ')}</p>
 <p><a class="all-topic" href="/planned" hreflang="en">Calcula a cuántos hogares equivale su tamaño, en inglés</a></p>
 ${TRANSLATED}</article>`;
 }
+
+/** What people who search in Spanish type, beside the words of the question and the claim. */
+const KEYS_ES: Record<string, string> = {
+  'one-question': 'consumo consume energía luz ia inteligencia artificial pregunta', 'should-i-stop': 'contamina medio ambiente planeta ecológico mal', jobs: 'trabajo trabajos puestos empleo', 'home-values': 'valor precio vivienda viviendas propiedad casas',
+  bills: 'factura recibo cuenta boleta tarifa precio subir sube cara', blackouts: 'apagón cortes luz corte', 'data-centre-noise': 'ruidos sonido', flight: 'avión volar', 'pictures-and-video': 'imágenes videos vídeo foto fotos', queretaro: 'méxico sequía', chile: 'quilicura cerrillos', 'power-mix': 'renovable fuente fuentes',
+  'world-share': 'consumo total mundial', 'what-can-i-do': 'consejos ahorrar reducir', 'bottle-of-water': 'bebe toma litros', 'drinking-water': 'gastan consumen', 'water-pollution': 'contaminación pozos', 'air-pollution': 'contaminan salud humo',
+};
+/** The Spanish answers, as the front door's search finds them. */
+export const esFindables = (es: Spanish): Findable[] => Object.entries(es.answers).map(([slug, t]) => ({ href: esUrl(slug), q: nbsp(t.q), sub: nbsp(t.result), keys: `${t.heard ?? ''} ${KEYS_ES[slug] ?? ''}`.replace(/[;“”]/g, ' ').trim(), lang: 'es' }));

@@ -195,6 +195,12 @@ ul.plain { margin: 0; padding-left: 20px; }
   .nav, .foot, .share, .cardnav, .search, .skip-link, .no-print { display: none !important; }
   .teach-key:not([open]) { display: none; }
   .folds details > div { display: flex !important; }
+  /* Dark ink on white paper: browsers leave the night background out and would print its pale words on nothing. A chart's bars keep their colours. */
+  :root:has(.answer, .topic) { color-scheme: light !important; }
+  :root:has(.answer, .topic), body:has(.answer, .topic) { background: #fff !important; }
+  .answer, .answer :not([class*="bar"]):not([class*="dot"]):not(svg):not(svg *), .topic, .topic * { color: #000 !important; border-color: #999 !important; }
+  .answer :is(.short, .card, .embed, .wh-ask, details, section, article, blockquote, table, .y-card, .pl-places) { background: none !important; }
+  .answer h2 { break-after: avoid; } .answer li, .answer .gloss > div { break-inside: avoid; }
 }
 
 /* 44px targets for standalone links (DESIGN.md), found by e2e/targets.spec.ts */

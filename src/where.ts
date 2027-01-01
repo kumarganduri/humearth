@@ -65,9 +65,9 @@ async function copyAsk(done: HTMLElement): Promise<void> {
 }
 $('wh-copy').addEventListener('click', () => void copyAsk($('wh-copied')));
 /** The request, with its button. */
-function askAgain(): HTMLElement {
+function askAgain(words = true): HTMLElement {
   const w = el('div'), b = el('button', 'Copy the request', 'btn solid'), p = el('p', '', 'wh-do'), d = el('span', '', 'muted'); b.type = 'button'; d.setAttribute('role', 'status');
-  b.addEventListener('click', () => void copyAsk(d)); p.append(b, ' ', d); w.append(el('blockquote', $('wh-ask').textContent!, 'wh-ask'), p); return w;
+  b.addEventListener('click', () => void copyAsk(d)); p.append(b, ' ', d); w.append(...(words ? [el('blockquote', $('wh-ask').textContent!, 'wh-ask')] : []), p); return w;
 }
 /** The same text in the news reader, which needs no links. It travels after the #, which browsers never send to a server. */
 function toRead(text: string): HTMLElement {
@@ -78,8 +78,8 @@ function show(text: string, focus = true): void {
   const { claims, of, bare, broken } = readPasted(text); shown = claims; out.hidden = false; const rows = shown.map(row), rest: HTMLElement[] = [];
   const h = el('h2', shown.length ? `${plural(of, 'claim')} with a link` : 'No links in there'); h.tabIndex = -1;
   if (of > shown.length) rest.push(el('p', `These are the first ${shown.length}. Paste the rest of the answer on its own to see the others.`));
-  if (broken.length) { const w = el('section', '', 'wh-rest'), u = el('ul', '', 'plain'); u.append(...broken.slice(0, 10).map((x) => el('li', x.slice(0, 200)))); w.append(el('h3', `${plural(broken.length, 'link')} that can’t be opened`), el('p', 'They aren’t real web addresses, so they back up nothing.'), u); rest.push(w); }
-  if (shown.length && bare.length) { const w = el('section', '', 'wh-rest'), u = el('ul', '', 'plain'); u.append(...bare.slice(0, 20).map((x) => el('li', x))); w.append(el('h3', `${plural(bare.length, 'statement')} with a number and no link`), u, ...(bare.length > 20 ? [el('p', `And ${bare.length - 20} more.`)] : []), el('p', 'The source may be a link nearby. If not, ask the AI:'), askAgain()); rest.push(w); }
+  if (broken.length) { const w = el('section', '', 'wh-rest'), u = el('ul', '', 'plain'); u.append(...broken.slice(0, 10).map((x) => el('li', x.slice(0, 200)))); w.append(el('h3', `${plural(broken.length, 'link')} that can’t be opened`), el('p', 'An address like this leads nowhere, so it backs up nothing.'), u); rest.push(w); }
+  if (shown.length && bare.length) { const w = el('section', '', 'wh-rest'), u = el('ul', '', 'plain'); u.append(...bare.slice(0, 20).map((x) => el('li', x))); w.append(el('h3', `${plural(bare.length, 'statement')} with a number and no link`), u, ...(bare.length > 20 ? [el('p', `And ${bare.length - 20} more.`)] : []), el('p', 'The source may be a link nearby. If not, ask the AI for one. Hum has the words ready:'), askAgain(false)); rest.push(w); }
   out.replaceChildren(h, ...(shown.length ? rows : [el('p', 'Copy the answer from the page itself, so its links come along. If it had none, ask again with this:'), askAgain(), toRead(text)]), ...rest);
   void known(text, rows);
   if (focus) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start' }); }

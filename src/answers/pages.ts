@@ -6,7 +6,7 @@ import { CATEGORIES, type Answer, type AnswersFile, type AnswersSource, type Fin
 import { answerPage, answerRow, cardHtml, dateWords, energy, esc, fitSentences, homesData, resultLine, sentencesOf, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
 import { FIND_SHOWN, FIND_START, findRow, REPO, stampClass } from './bits';
 import { nbsp, type Spanish } from '../i18n/check';
-import { ES_NEAR, ES_PATH, esAnswerBody, esHomeBody, esNearBody, esUrl, FOOTER_ES, NAV_ES, STAMP_ES } from '../i18n/page';
+import { ES_NEAR, ES_PATH, esAnswerBody, esFindables, esHomeBody, esNearBody, esUrl, FOOTER_ES, NAV_ES, STAMP_ES } from '../i18n/page';
 import { teachBody } from './teach';
 import { correctionsBody } from './data';
 import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
@@ -369,7 +369,7 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
     ...PLACES.map((p) => ({ href: placeUrl(p.slug), q: `Data centres ${p.where}: everything Hum knows`, sub: 'On one page, with what nobody has published and what you can do', keys: `place ${p.names.join(' ')}` })),
     { href: '/planned', q: 'A data centre is planned near you: a sheet for its size', sub: 'Type the MW: how many homes that is, what is known, and questions to ask at the meeting', keys: 'planned proposed proposal coming meeting council hearing question questions ask resident residents objection sheet handout print town village size megawatts mw gw; questions to ask; what should i ask; what to ask at the meeting' },
     { href: ES_PATH, q: 'Hum en español', sub: 'The first answers in Spanish, for Mexico, Chile, Spain and everyone else', keys: 'spanish español espanol castellano idioma language translation translated; en español; in spanish' },
-    { href: ES_NEAR, q: '¿Planean un centro de datos cerca de ti?', sub: 'Eight questions for the meeting, in Spanish, to share', keys: 'centro de datos centros cerca reunión reunion preguntas agua electricidad ruido vecinos planean' },
+    { href: ES_NEAR, q: '¿Planean un centro de datos cerca de ti?', sub: 'Eight questions for the meeting, in Spanish, to share', keys: 'reunión preguntas vecinos planean proyecto barrio pueblo ayuntamiento municipio', lang: 'es' },
     { href: '/letter', q: 'Write to the people who decide: a letter to your council, power company or an AI company', sub: 'Three taps, then a short, polite letter with questions and sourced facts, to copy, email or print', keys: 'write letter email official officials council councillor planner regulator utility complain complaint object objection contact template sample ask company publish figures; write a letter; letter to my council; write to my council; email my council; who do i write to' },
     { href: '/your-ai-year', q: 'Your year of AI: a calculator', sub: 'Your own electricity, CO₂ and water for a year, from how much you use AI', keys: 'calculator calculate footprint personal mine me my year yearly annual own usage habit habits estimate work out; usage; my usage; ai usage; my ai usage' },
     { href: '/2030', q: '2030: what could data centres’ CO₂ be?', sub: 'Mix the power sources and see the total change', keys: 'future forecast forecasts prediction projection scenario 2035' },
@@ -532,10 +532,10 @@ export function todayBody(data: string, src: AnswersSource, day: number): string
 }
 
 /** public/data/answers.json: what the browser needs for cards, search and Today. */
-export function answersFile(src: AnswersSource, contentHash: string, builtAt: string, places: string[] = []): AnswersFile & { companies: string[] } {
+export function answersFile(src: AnswersSource, contentHash: string, builtAt: string, places: string[] = [], es: Spanish = { answers: {} }): AnswersFile & { companies: string[] } {
   return {
     contentHash, builtAt, launch: src.launch, deck: src.deck, ...(src.today ? { today: src.today } : {}),
-    pages: searchPages(places, src.glossary),
+    pages: [...searchPages(places, src.glossary), ...esFindables(es)],
     companies: Object.entries(src.sources).filter(([, s]) => s.kind === 'company_claim').map(([k]) => k),
     answers: src.answers.map(({ slug, q, cat, keys, type, heard, heardFrom, stamp, guess, result, reveal, world, you, share, points, range }) =>
       ({ slug, q, cat, keys, type, heard, heardFrom, stamp, guess, result, reveal, world, you, share, points, range })),

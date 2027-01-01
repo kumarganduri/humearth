@@ -37,7 +37,7 @@ export const WORDS: Record<string, Words> = {
     numbers: ['The 10 times came', 'In December 2026 OpenAI', 'A typical question, the median', 'The average is 2.9'],
   },
   'bottle-of-water': {
-    open: 'I looked this up, and it does come from somewhere.',
+    open: 'I looked this up. That was about an older model.',
     ask: 'Do you know where that comes from?',
     short: ['Not today’s ChatGPT', 'One 2024 estimate'],
     numbers: ['In 2024 the Washington Post', 'The researcher behind it', 'The same researcher now', 'That is about 40'],
