@@ -187,9 +187,9 @@ export const WORDS: Record<string, Words> = {
   'golf-courses': {
     open: 'I looked this up, and you’re right, added up across the US.',
     ask: 'Does that count the water used to make their electricity?',
-    short: ['Golf uses about 31', 'Count the water behind'],
+    short: ['Golf uses about 31'],
     numbers: ['Golf courses there used', 'US data centres used about 17 billion gallons', 'But data centres also need', 'Count both, and golf'],
-    asking: ['Golf uses about 31', 'In one town'],
+    asking: ['Golf uses about 31', 'That gap may close'],
   },
   'everyday-things': {
     open: 'I looked this up. You’re right for ordinary chatting, but not for heavy AI coding.',

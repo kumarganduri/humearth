@@ -1,5 +1,5 @@
 {
-  "contentHash": "c9aca75a3b601934",
+  "contentHash": "9dfca6a347a57a92",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -1292,7 +1292,7 @@
       },
       "result": "Mostly fossil fuels: coal about 30%, gas 26%",
       "reveal": "Coal is the largest single source at about 30%, then renewables at 27%, gas at 26% and nuclear at 15%.",
-      "world": "In its 2025 report, the IEA expected renewables to meet about half of the growth in data-centre demand. Its newest outlook, from November 2026, says coal and gas supply about 60% of data centres’ electricity, as Eco-Business reports it.",
+      "world": "In its 2025 report, the IEA expected renewables to meet about half of the growth in data-centre demand. Its newest outlook, from November 2026, says coal and gas supply about 60% of data centres’ electricity.",
       "you": false,
       "share": "The world’s data centres run mostly on fossil fuels: about 30% coal and 26% gas, with 27% renewables and 15% nuclear (IEA, Energy and AI 2025)."
     },
@@ -1314,7 +1314,7 @@
       },
       "result": "About 1.5%",
       "reveal": "About 415 TWh in 2024, and 485 TWh in 2025: about as much as France uses in a year.",
-      "world": "In April 2026 the IEA expected data centres to use about 950 TWh by 2030, roughly double 2025. Its newest outlook, from November, puts it at about 1,000 TWh by 2030 and 1,500 TWh by 2035, as Eco-Business reports it.",
+      "world": "In April 2026 the IEA expected data centres to use about 950 TWh by 2030, roughly double 2025. Its newest outlook, from November, puts it at about 1,000 TWh by 2030 and 1,500 TWh by 2035.",
       "you": false,
       "share": "Data centres used about 1.5% of the world’s electricity in 2024 (IEA). By 2025 that was about as much as France uses in a year, and the IEA expects it to roughly double by 2030."
     },
@@ -1351,7 +1351,7 @@
       "stamp": "NOBODY KNOWS",
       "result": "It could, in a forecast. Nobody has measured it",
       "reveal": "In the IEA’s wide-adoption scenario, AI tools cut around 5% of energy-related emissions in 2035. That depends on uptake the IEA says has no momentum yet.",
-      "world": "Data centres’ own emissions, from the electricity they consume, were about 180 million tonnes of CO₂ in the IEA’s 2025 report, heading for 300 Mt by 2035 in that report’s Base Case and up to 500 Mt in its Lift-Off Case. Its newest outlook, from November 2026, expects them to rise 70% by 2030, as Eco-Business reports it. In the 2025 report that stayed below 1.5% of energy-sector emissions.",
+      "world": "Data centres’ own emissions, from the electricity they consume, were about 180 million tonnes of CO₂ in the IEA’s 2025 report, heading for 300 Mt by 2035 in that report’s Base Case and up to 500 Mt in its Lift-Off Case. Its newest outlook, from November 2026, expects them to rise 70% by 2030. In the 2025 report that stayed below 1.5% of energy-sector emissions.",
       "you": false,
       "share": "Will AI cut more emissions than it causes? In an IEA scenario, yes: around 5% of energy-related emissions in 2035 if AI tools are widely used. But that’s a forecast, and the IEA calls AI “not a silver bullet”."
     },
@@ -1388,7 +1388,7 @@
       "stamp": "PARTLY",
       "result": "Mostly, at Google: about 81% of its data-centre water was drinking-quality",
       "reveal": "Google’s data centres took in about 51 billion litres of water in 2025, and about 41 billion of it was potable, by Google’s own report.",
-      "world": "Across the US, data centres consumed about 17 billion US gallons (about 64 billion litres) of water on site in 2023 (a Berkeley Lab estimate). Nobody publishes how much of that was drinking water.",
+      "world": "Across the US, data centres consumed about 17 billion US gallons (about 64 billion litres) of water on site in 2023 (a Berkeley Lab estimate). Worldwide it was 240 billion litres in 2025, by the IEA’s estimate. Nobody publishes how much of that was drinking water.",
       "you": false,
       "share": "Google’s data centres drew about 41 billion litres of potable, drinking-quality water in 2025, about 81% of their total, by Google’s own report. Some sites run on reclaimed wastewater.",
       "points": {
@@ -3942,8 +3942,8 @@
           {
             "value": 1000,
             "label": "2030, IEA in November 2026",
-            "how": "forecast, as Eco-Business reports it",
-            "source": "iea_weo_eb"
+            "how": "forecast",
+            "source": "weo_1000"
           },
           {
             "value": 1200,
@@ -3970,11 +3970,11 @@
         ],
         "right": 1
       },
-      "result": "About as much, in 2025",
-      "reveal": "AI-focused data centres used about 155 TWh in 2025. Bitcoin’s pace went from about 138 TWh a year in June 2024 to about 190 in December 2025.",
+      "result": "About as much in 2025, and probably a little less",
+      "reveal": "AI-focused data centres used about 155 TWh in 2025. Bitcoin’s pace was about 183 TWh a year when 2025 began, and about 190 when it ended.",
       "world": "Watch what a figure counts. The IEA’s 485 TWh for data centres leaves crypto mining out. The Energy Institute’s figure for the same year, about 790 TWh, puts it in. So two totals for the same year can differ a lot, and both be honest.",
       "you": false,
-      "share": "Does AI use more electricity than Bitcoin? In 2025 they were about the same: about 155 TWh for AI-focused data centres (IEA), and a pace of 138 to 190 TWh a year for Bitcoin (Cambridge). AI is growing faster.",
+      "share": "Does AI use more electricity than Bitcoin? In 2025 they were close: about 155 TWh for AI-focused data centres (IEA), and a pace of about 183 to 190 TWh a year for Bitcoin (Cambridge). AI is growing much faster.",
       "points": {
         "title": "AI and Bitcoin, by who counted (TWh a year)",
         "unit": "TWh",
@@ -3992,10 +3992,10 @@
             "source": "ai_iea_155"
           },
           {
-            "value": 138,
-            "label": "Bitcoin, June 2024",
-            "how": "Cambridge; the pace that month, as if for a year",
-            "source": "fc_btc"
+            "value": 183,
+            "label": "Bitcoin, December 2024",
+            "how": "Cambridge’s index; the pace that month, as if for a year",
+            "source": "btc_183"
           },
           {
             "value": 190,
@@ -4017,7 +4017,7 @@
       "stamp": "YES",
       "result": "Yes, across the US. By a lot on site, and by much less once their electricity is counted",
       "reveal": "US golf courses used about 531 billion gallons in 2024. US data centres used about 17 billion on site in 2023, and about 228 billion with the water used to make their electricity.",
-      "world": "The gap is likely to shrink, because data centres are growing fast. By 2030, those in the US could use 60 to 110 billion gallons a year on site, by one early study.",
+      "world": "This may not last. If power plants keep using as much water for each unit of electricity as in 2023, the water behind US data centres’ electricity would pass golf by 2028, by Hum’s sum from Berkeley Lab’s forecast. On site, data centres would stay far below it.",
       "you": false,
       "share": "Do data centres use less water than golf courses? Yes, across the US: golf uses about 31 times as much as data centres use on site, and about 2.3 times as much with the water for their electricity. One town can be different.",
       "points": {

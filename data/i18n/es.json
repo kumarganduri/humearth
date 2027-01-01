@@ -118,13 +118,13 @@
       "result": "Cerca del 1,5 %",
       "plain": "Cerca del 1,5 % en 2024. En 2025, los centros de datos del mundo ya usaban más o menos tanta electricidad como toda Francia en un año.",
       "answer": "Unos 415 TWh en 2024, según la estimación de la Agencia Internacional de la Energía (AIE), y unos 485 TWh en 2025. La IA es solo una parte. En Estados Unidos, los servidores hechos para la IA usaron más o menos entre el 26,5 % y el 38 % de la electricidad de los centros de datos en 2024. Los centros de datos no están repartidos por igual en el mundo. De toda la electricidad que usaron en 2024, el 45 % correspondió a Estados Unidos, el 25 % a China y el 15 % a Europa. Por eso, en unos pocos lugares, como Irlanda o el norte de Virginia, usan una parte mucho mayor de la electricidad local.",
-      "world": "En abril de 2026, la AIE esperaba que los centros de datos usaran unos 950 TWh en 2030, más o menos el doble que en 2025. Su informe de previsiones más reciente, de noviembre, habla de unos 1 000 TWh en 2030 y 1 500 TWh en 2035, según cuenta Eco-Business.",
+      "world": "En abril de 2026, la AIE esperaba que los centros de datos usaran unos 950 TWh en 2030, más o menos el doble que en 2025. Su informe de previsiones más reciente, de noviembre, habla de unos 1 000 TWh en 2030 y 1 500 TWh en 2035.",
       "dontknow": [
         "Nadie lleva una cuenta oficial de los centros de datos del mundo.",
         "Ningún medidor registra por separado la parte de la IA. La AIE estima que los centros de datos dedicados a la IA usaron unos 155 TWh en 2025. Gartner cuenta solo los servidores hechos para la IA, y dice 95 TWh.",
         "No todos coinciden en el total. La cifra del Energy Institute para 2025 es de unos 790 TWh, no 485. Incluye la minería de criptomonedas y calcula el resto de otra manera."
       ],
-      "of": "47526c5dc672"
+      "of": "e68caa977dca"
     },
     "drinking-water": {
       "dec": ",",
@@ -133,7 +133,7 @@
       "result": "En Google, la mayor parte: cerca del 81 % del agua de sus centros de datos era potable",
       "plain": "En parte, y donde se sabe, la mayor parte del agua lo es. Cerca del 81 % del agua que recibieron los centros de datos de Google en 2025 era potable. Algunos centros funcionan, en cambio, con aguas residuales tratadas.",
       "answer": "En Google, la mayor parte del agua lo es. En 2025, los centros de datos de Google recibieron unos 51 000 millones de litros de agua. De ellos, unos 41 000 millones de litros, el 81 %, eran de agua potable. Otro 7 % eran aguas residuales tratadas, y el 12 % restante, agua no potable. Cambia de un lugar a otro. En el condado de Douglas, en Georgia, cerca del 89 % del agua de Google eran aguas residuales tratadas. Microsoft da una cifra por lugar, no un total. En Quincy, en el estado de Washington, el 74 % de su agua no era potable. En San Antonio era el 79 %, y en Singapur, el 99 %. No registra agua no potable en ningún otro lugar. Amazon dice que sus centros de datos recibieron 9 400 millones de litros en 2025, y que 26 de ellos usaron aguas residuales tratadas para enfriar. No dice qué parte del total era agua potable, y Meta tampoco lo dice. Son cifras de las propias empresas.",
-      "world": "En todo Estados Unidos, los centros de datos consumieron en sus instalaciones unos 17 000 millones de galones (unos 64 000 millones de litros) de agua en 2023, según una estimación del Berkeley Lab. Nadie publica cuánta de esa agua era potable.",
+      "world": "En todo Estados Unidos, los centros de datos consumieron en sus instalaciones unos 17 000 millones de galones (unos 64 000 millones de litros) de agua en 2023, según una estimación del Berkeley Lab. En todo el mundo fueron 240 000 millones de litros en 2025, según la AIE. Nadie publica cuánta de esa agua era potable.",
       "why": "Es verdad para la mayor parte del agua de Google, pero no para todos sus centros: algunos usan sobre todo aguas residuales tratadas, y la mayoría de las empresas no publica el reparto completo.",
       "dontknow": [
         "Amazon y Meta no publican qué parte del agua de sus centros de datos es potable. Microsoft da la parte que no lo es, por lugar, para los centros de datos que son suyos.",
@@ -158,7 +158,7 @@
           ]
         ]
       },
-      "of": "4ec05d2cc7ae"
+      "of": "6ab696aec15b"
     },
     "data-centre-noise": {
       "dec": ",",
@@ -396,12 +396,12 @@
       "result": "Sobre todo con combustibles fósiles: carbón, cerca del 30 %, y gas, el 26 %",
       "plain": "Sobre todo con combustibles fósiles. En todo el mundo, cerca del 30 % de su electricidad viene del carbón y el 26 %, del gas; las renovables dan el 27 % y la nuclear, el 15 %.",
       "answer": "Sobre todo con combustibles fósiles. Según la estimación de la Agencia Internacional de la Energía (AIE), en su informe Energy and AI, de 2025, cerca del 30 % de la electricidad que usan los centros de datos del mundo viene del carbón; el 26 %, del gas; el 27 %, de las renovables (sobre todo eólica, solar e hidroeléctrica), y el 15 %, de la nuclear. Influye dónde están los centros de datos: Estados Unidos usó el 45 % del total y China, el 25 %. Esa es la mezcla de la red de la que toman la electricidad, no lo que las empresas compran sobre el papel. Por eso puede ser distinta de lo que dicen las empresas que se anuncian como “totalmente renovables”.",
-      "world": "En su informe de 2025, la AIE esperaba que las renovables cubrieran cerca de la mitad del aumento de la demanda de los centros de datos. Su informe de previsiones más reciente, de noviembre de 2026, dice que el carbón y el gas dan cerca del 60 % de la electricidad de los centros de datos, según cuenta Eco-Business.",
+      "world": "En su informe de 2025, la AIE esperaba que las renovables cubrieran cerca de la mitad del aumento de la demanda de los centros de datos. Su informe de previsiones más reciente, de noviembre de 2026, dice que el carbón y el gas dan cerca del 60 % de la electricidad de los centros de datos.",
       "dontknow": [
         "La página de la AIE no dice de qué año exacto es este reparto.",
-        "Cuánta electricidad renovable compran los centros de datos mediante contratos. El informe de previsiones más reciente de la AIE dice que los contratos equivalen a casi la mitad de la demanda de los centros de datos comerciales, según una noticia. Hum no ha leído el informe en sí."
+        "Cuánta de la electricidad renovable que pagan los centros de datos les llega de verdad. La AIE dice que los contratos equivalen a casi la mitad de la demanda de los centros de datos comerciales. Un contrato no es lo mismo que la electricidad que llega."
       ],
-      "of": "1e86e6aa710f"
+      "of": "89a1549d2538"
     },
     "please-thank-you": {
       "dec": ",",
