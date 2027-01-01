@@ -1,5 +1,5 @@
 {
-  "contentHash": "9dfca6a347a57a92",
+  "contentHash": "9aad17334048359c",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -1255,7 +1255,7 @@
       "stamp": "PARTLY",
       "result": "It depends where you live. In the eastern US, the grid’s monitor says they raised some prices",
       "reveal": "In the PJM grid of the eastern US, the independent market monitor calls data-centre load growth the primary reason capacity prices jumped.",
-      "world": "Across US states from 2019 to 2025, Berkeley Lab found those with the highest demand growth generally saw average prices fall after inflation, and says data-centre load doesn’t appear to change that. In PJM, the market monitor’s estimates point to data centres pushing capacity costs up.",
+      "world": "Across US states from 2019 to 2025, Berkeley Lab found those with the highest demand growth generally saw average prices fall after inflation, and says data-centre load doesn’t appear to change that. In PJM, the market monitor’s estimates point to data centres pushing capacity costs up. The International Energy Agency (IEA) says analysis doesn’t yet show a clear link between growth in data centres and rising electricity prices. It says a data centre can raise other people’s bills if everyone pays for the new lines and power plants it needs, and can ease them if it uses spare capacity and pays its share.",
       "you": false,
       "share": "PJM’s independent market monitor estimates data-centre load raised the eastern US grid’s 2026/2027 capacity auction revenue by $7.3 billion (82.1%). What reaches your bill depends on your utility and state."
     },
@@ -1388,7 +1388,7 @@
       "stamp": "PARTLY",
       "result": "Mostly, at Google: about 81% of its data-centre water was drinking-quality",
       "reveal": "Google’s data centres took in about 51 billion litres of water in 2025, and about 41 billion of it was potable, by Google’s own report.",
-      "world": "Across the US, data centres consumed about 17 billion US gallons (about 64 billion litres) of water on site in 2023 (a Berkeley Lab estimate). Worldwide it was 240 billion litres in 2025, by the IEA’s estimate. Nobody publishes how much of that was drinking water.",
+      "world": "Across the US, data centres consumed about 17 billion US gallons (about 64 billion litres) of water on site in 2023 (a Berkeley Lab estimate). Worldwide it was 240 billion litres in 2025, by the IEA’s estimate. Nobody publishes how much of that was drinking water. The IEA says around 30% of the world’s data-centre capacity, built and planned, is in places where water is already under high stress.",
       "you": false,
       "share": "Google’s data centres drew about 41 billion litres of potable, drinking-quality water in 2025, about 81% of their total, by Google’s own report. Some sites run on reclaimed wastewater.",
       "points": {
@@ -1687,7 +1687,7 @@
       },
       "result": "More than 8,000, but nobody keeps an official count",
       "reveal": "The IEA counted more than 8,000 in its 2024 report. About 1,360 are giant ‘hyperscale’ ones, and those hold 48% of all data-centre capacity.",
-      "world": "The giants are still growing: Synergy says almost 800 more hyperscale data centres are in the pipeline, enough to double their capacity in about three years.",
+      "world": "The giants are still growing: Synergy says almost 800 more hyperscale data centres are in the pipeline, enough to double their capacity in about three years. Counted by power instead, the IEA says all the world’s data centres together can draw 120 GW, nearly 80% of it in China, the European Union and the United States. It expects another 120 GW to be built by the end of the decade.",
       "you": false,
       "share": "There’s no official count of the world’s data centres. The IEA counted more than 8,000. About 1,360 are giant ‘hyperscale’ ones, and those hold 48% of all data-centre capacity (Synergy Research Group).",
       "points": {
@@ -1836,7 +1836,7 @@
       "stamp": "YES",
       "result": "Yes, in named cases, like Meta’s data centre in Louisiana",
       "reveal": "Regulators have approved ten gas plants for Meta’s site: three of 754 MW each in August 2025, and seven more, about 5,300 MW, in December 2026.",
-      "world": "The IEA calls new demand from data centres a significant near-term driver of growth for gas-fired and coal-fired power, from both existing and new plants. In the US, it expects gas to be the largest source of extra electricity for data centres, adding over 130 TWh a year by 2030.",
+      "world": "The IEA calls new demand from data centres a significant near-term driver of growth for gas-fired and coal-fired power, from both existing and new plants. In the US, it expects gas to be the largest source of extra electricity for data centres, adding over 130 TWh a year by 2030. It counted about 180 GW of gas power planned to supply US data centres in August 2026, against 11 GW in Canada and 4 GW in the rest of the world. Gas turbines are in short supply, so it expects most of it to start only in the 2030s.",
       "you": false,
       "share": "Yes, in named cases: Louisiana has approved ten gas plants for Meta’s data centre there, seven of them in December 2026. The IEA calls data centres a significant near-term driver of new gas power."
     },

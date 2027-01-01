@@ -133,7 +133,7 @@
       "result": "En Google, la mayor parte: cerca del 81 % del agua de sus centros de datos era potable",
       "plain": "En parte, y donde se sabe, la mayor parte del agua lo es. Cerca del 81 % del agua que recibieron los centros de datos de Google en 2025 era potable. Algunos centros funcionan, en cambio, con aguas residuales tratadas.",
       "answer": "En Google, la mayor parte del agua lo es. En 2025, los centros de datos de Google recibieron unos 51 000 millones de litros de agua. De ellos, unos 41 000 millones de litros, el 81 %, eran de agua potable. Otro 7 % eran aguas residuales tratadas, y el 12 % restante, agua no potable. Cambia de un lugar a otro. En el condado de Douglas, en Georgia, cerca del 89 % del agua de Google eran aguas residuales tratadas. Microsoft da una cifra por lugar, no un total. En Quincy, en el estado de Washington, el 74 % de su agua no era potable. En San Antonio era el 79 %, y en Singapur, el 99 %. No registra agua no potable en ningún otro lugar. Amazon dice que sus centros de datos recibieron 9 400 millones de litros en 2025, y que 26 de ellos usaron aguas residuales tratadas para enfriar. No dice qué parte del total era agua potable, y Meta tampoco lo dice. Son cifras de las propias empresas.",
-      "world": "En todo Estados Unidos, los centros de datos consumieron en sus instalaciones unos 17 000 millones de galones (unos 64 000 millones de litros) de agua en 2023, según una estimación del Berkeley Lab. En todo el mundo fueron 240 000 millones de litros en 2025, según la AIE. Nadie publica cuánta de esa agua era potable.",
+      "world": "En todo Estados Unidos, los centros de datos consumieron en sus instalaciones unos 17 000 millones de galones (unos 64 000 millones de litros) de agua en 2023, según una estimación del Berkeley Lab. En todo el mundo fueron 240 000 millones de litros en 2025, según la AIE. Nadie publica cuánta de esa agua era potable. La AIE dice que cerca del 30 % de la capacidad de los centros de datos del mundo, la que ya existe y la planeada, está en lugares donde el agua ya está sometida a mucha presión.",
       "why": "Es verdad para la mayor parte del agua de Google, pero no para todos sus centros: algunos usan sobre todo aguas residuales tratadas, y la mayoría de las empresas no publica el reparto completo.",
       "dontknow": [
         "Amazon y Meta no publican qué parte del agua de sus centros de datos es potable. Microsoft da la parte que no lo es, por lugar, para los centros de datos que son suyos.",
@@ -158,7 +158,7 @@
           ]
         ]
       },
-      "of": "6ab696aec15b"
+      "of": "3da56beacb2e"
     },
     "data-centre-noise": {
       "dec": ",",
@@ -350,7 +350,7 @@
       "result": "Depende de dónde vivas. En el este de Estados Unidos, el supervisor de la red dice que hicieron subir algunos precios",
       "plain": "En parte. En la red que cubre partes de Ohio, Virginia, Pensilvania y otros estados, las estimaciones dicen que los centros de datos suman unos 9 a 11 dólares al mes a la factura de la luz de un hogar. En la mayoría de los lugares no hay ninguna cifra.",
       "answer": "Depende de dónde vivas. Los datos más claros vienen de PJM, la red eléctrica de una parte del este de Estados Unidos. PJM organiza subastas en las que se paga a las centrales eléctricas por estar listas cuando la demanda es más alta. Los precios de esas subastas se dispararon, y el supervisor independiente de la red dice que la causa principal es el crecimiento de los centros de datos. Estima que los centros de datos, los que ya existen y los planeados, sumaron 7 300 millones de dólares a la subasta de 2026/2027. En los primeros nueve meses de 2026, dice, representaron cerca del 9 % del costo mayorista de la electricidad, el precio que se paga antes de venderla a los hogares. Para un hogar que usa el promedio de Estados Unidos, 899 kWh al mes, son unos 9 dólares al mes, si ese costo pasa entero a la factura. Las cifras de una persona que investiga en la Universidad de Pensilvania dan unos 11 dólares al mes en el oeste de Maryland. En total, según dijo el supervisor antes de la subasta de diciembre, los centros de datos habían sumado 29 400 millones de dólares al costo de estas subastas, una parte para años que aún no han llegado. Son estimaciones de lo que habría pasado sin ellos, no facturas medidas. Cuánto de eso llega a tu factura depende de tu estado y de tu empresa eléctrica.",
-      "world": "Al comparar los estados de Estados Unidos entre 2019 y 2025, el Berkeley Lab encontró que, en general, los precios promedio bajaron, descontada la inflación, en los estados donde más creció la demanda, y dice que el consumo de los centros de datos no parece cambiar eso. En PJM, las estimaciones del supervisor del mercado apuntan a que los centros de datos hacen subir los costos de capacidad.",
+      "world": "Al comparar los estados de Estados Unidos entre 2019 y 2025, el Berkeley Lab encontró que, en general, los precios promedio bajaron, descontada la inflación, en los estados donde más creció la demanda, y dice que el consumo de los centros de datos no parece cambiar eso. En PJM, las estimaciones del supervisor del mercado apuntan a que los centros de datos hacen subir los costos de capacidad. La Agencia Internacional de la Energía (AIE) dice que los análisis aún no muestran una relación clara entre el crecimiento de los centros de datos y la subida de los precios de la electricidad. Dice que un centro de datos puede encarecer la factura de los demás si entre todos se pagan las líneas y centrales nuevas que necesita, y puede aliviarla si usa capacidad que ya sobraba y paga su parte.",
       "why": "Es verdad en algunas regiones, pero se dice como si lo fuera en todas partes.",
       "dontknow": [
         "Nadie ha medido qué parte de lo que sube la factura de un hogar concreto se debe a los centros de datos; las cifras del supervisor comparan las subastas reales con un mundo sin el consumo de los centros de datos.",
@@ -359,7 +359,7 @@
         "El Berkeley Lab advierte que lo que pasó hasta ahora (más demanda, precios más bajos) puede no mantenerse a medida que se acelera el crecimiento de los centros de datos.",
         "Hum aún no ha revisado las estimaciones de la propia PJM ni las de las empresas eléctricas sobre el efecto en la factura."
       ],
-      "of": "35f49f87a959"
+      "of": "0bd893c4dffa"
     },
     "netflix": {
       "dec": ",",
