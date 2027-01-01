@@ -4,7 +4,8 @@ import { answerPage } from '../answers/render';
 import { answerPages, sitemapXml } from '../answers/pages';
 import type { AnswersSource } from '../answers/types';
 import { nbsp, numbersEn, numbersEs, translationErrors, type Spanish } from './check';
-import { dayEs, TRANSLATED } from './page';
+import { QUESTIONS } from '../answers/planned';
+import { dayEs, esNearBody, QUESTIONS_ES, TRANSLATED } from './page';
 
 const read = <T>(f: string) => JSON.parse(readFileSync(f, 'utf8')) as T;
 const src = read<AnswersSource>('data/sources/answers.source.json'), es = read<Spanish>('data/i18n/es.json'), by = new Map(src.answers.map((a) => [a.slug, a]));
@@ -39,4 +40,11 @@ describe('the Spanish pages', () => {
     expect(sitemapXml(src, es)).toContain('https://humearth.org/es/q/chile'); expect(sitemapXml(src)).not.toContain('/es');
   });
   it('say so when the English has moved on', () => { expect(answerPages(src, es, new Set(['chile']))['es/q/chile.html']).toContain('cambió después de esta traducción'); expect(pages['es/q/chile.html']).not.toContain('cambió después'); });
+});
+
+describe('the eight questions in Spanish', () => {
+  it('are /planned’s, one for one, and are shared as a list a chat can take', () => {
+    expect(QUESTIONS_ES).toHaveLength(QUESTIONS.length); QUESTIONS_ES.forEach((q, i) => { expect(q).toMatch(/^¿.*\?$/); expect((q.match(/\?/g) ?? []).length, q).toBe((QUESTIONS[i]!.match(/\?/g) ?? []).length); });
+    const h = esNearBody(es); expect(h).toContain('8. ¿Publicarán'); expect(h).toContain('data-share-url="https://humearth.org/es/cerca"'); expect(h).toContain('/es/q/queretaro'); expect(h).not.toMatch(/undefined/);
+  });
 });

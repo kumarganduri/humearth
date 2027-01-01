@@ -6,7 +6,7 @@ import { CATEGORIES, type Answer, type AnswersFile, type AnswersSource, type Fin
 import { answerPage, answerRow, cardHtml, dateWords, energy, esc, fitSentences, homesData, resultLine, sentencesOf, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
 import { FIND_SHOWN, FIND_START, findRow, REPO, stampClass } from './bits';
 import { nbsp, type Spanish } from '../i18n/check';
-import { ES_PATH, esAnswerBody, esHomeBody, esUrl, FOOTER_ES, NAV_ES, STAMP_ES } from '../i18n/page';
+import { ES_NEAR, ES_PATH, esAnswerBody, esHomeBody, esNearBody, esUrl, FOOTER_ES, NAV_ES, STAMP_ES } from '../i18n/page';
 import { teachBody } from './teach';
 import { correctionsBody } from './data';
 import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
@@ -56,7 +56,7 @@ export const EVERYTHING: [heading: string, links: [href: string, name: string, w
   ['Look it up', [['/missing', 'The missing numbers', 'Figures nobody publishes, who has them, and how to ask'], ['/promises', 'Promises, with dates', 'Who said what would happen, by when, and what did'], ['/forecasts', 'Forecasts, marked', 'What they said data centres would use, and what came'], ['/topics', 'All topics', 'Every answer, by topic'], ['/claims', 'Claims, checked', 'Every verdict in one list'], ['/in-brief', 'In brief', 'Every answer in a line or two'], ['/near-a-data-centre', 'Living near a data centre', 'Noise, water, bills, jobs'], ['/place', 'Your place', 'Your country, state or county on one page'], ['/planned', 'A data centre is planned near you', 'One sheet for its size, with questions for the meeting'], ['/glossary', 'Glossary', 'The words and units'], ['/new', 'What’s new', 'The latest answers, and a feed']]],
   ['See it', [['/night', 'What never sleeps', 'Weigh a place at four in the morning, and hear it rise'], ['/earth', 'The Earth', 'Data centres next to countries'], ['/live', 'Live', 'What AI uses while you watch'], ['/question', 'One question', 'Follow it from your phone and back'], ['/2030', '2030', 'Choose the power, see the CO₂'], ['/daily', 'More or less?', 'A daily pair to compare']]],
   ['Check Hum', [['/how-we-know', 'How we know', 'The method and every source'], ['/sources', 'Source check', 'What a weekly script found, and couldn’t read'], ['/witness', 'What the sources said, and when', 'A record nobody can quietly change, Hum included'], ['/sums', 'Hum’s sums', 'Every sum, to retype'], ['/corrections', 'Corrections', 'What Hum got wrong and fixed'], ['/code', 'Does this number still hold?', 'Type in the code next to any number of Hum’s']]],
-  ['Other languages', [['/es', 'Hum en español', 'The first answers in Spanish, for Mexico, Chile, Spain and everyone else']]],
+  ['Other languages', [['/es', 'Hum en español', 'The first answers in Spanish, for Mexico, Chile, Spain and everyone else'], ['/es/cerca', '¿Planean uno cerca de ti?', 'Eight questions for the meeting, in Spanish, to share']]],
   ['Use it', [['/letter', 'Write a letter', 'To your council, your power company or an AI company'], ['/for-teachers', 'For teachers', 'A lesson to print'], ['/press', 'For journalists', 'Key figures and how to quote them'], ['/open-data', 'Open data', 'Everything as files'], ['/for-ai', 'Plug Hum into your AI', 'Sourced answers inside Claude, ChatGPT and others']]],
 ];
 
@@ -127,6 +127,7 @@ export function answerPages(src: AnswersSource, es: Spanish = { answers: {} }, s
     const a = src.answers.find((x) => x.slug === slug)!, word = a.stamp ? `${STAMP_ES[a.stamp][1]}. ` : '';
     out[`es/q/${slug}.html`] = pageShell({ title: `${nbsp(t.q)} · Hum`, description: fitSentences(nbsp(`${word}${t.result}.`), sentencesOf(nbsp(t.plain))), path: esUrl(slug), ogImage: `/og/es/${slug}.png`, ogAlt: nbsp(`${t.q} ${word}${t.result}.`), body: esAnswerBody(a, t, src, stale.has(slug)), other, langs: both(slug) });
   }
+  if (Object.keys(es.answers).length) out['es/cerca.html'] = pageShell({ title: '¿Planean un centro de datos cerca de ti? Ocho preguntas para la reunión · Hum', description: 'Qué preguntar en la reunión sobre electricidad, agua, ruido, empleos e impuestos, y lo que se sabe de quienes ya viven cerca de uno.', path: ES_NEAR, ogImage: '/og/es/cerca.png', ogAlt: '¿Planean un centro de datos cerca de ti? Ocho preguntas para la reunión.', body: esNearBody(es), other, langs: [['en', '/planned'], ['es', ES_NEAR]] });
   if (Object.keys(es.answers).length) out['es.html'] = pageShell({ title: 'Hum en español: la electricidad y el agua de la IA, con fuentes', description: 'Lo que se dice sobre la electricidad y el agua de la IA y los centros de datos, comprobado, con la fuente de cada número.', path: ES_PATH, ogImage: '/og/es/bottle-of-water.png', ogAlt: nbsp(es.answers['bottle-of-water']?.q ?? 'Hum en español'), body: esHomeBody(src, es), other, langs: [['en', '/'], ['es', ES_PATH]] });
   for (const a of src.answers) {
     out[`q/${a.slug}.html`] = pageShell({
@@ -257,7 +258,7 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 /** sitemap.xml: every page a search engine should know, answers with the date they were last verified. */
 export function sitemapXml(src: AnswersSource, es: Spanish = { answers: {} }): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
-  const urls: [string, string?][] = [['/'], ...(Object.keys(es.answers).length ? [[ES_PATH] as [string], ...Object.keys(es.answers).map((s): [string] => [esUrl(s)])] : []), ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
+  const urls: [string, string?][] = [['/'], ...(Object.keys(es.answers).length ? [[ES_PATH] as [string], [ES_NEAR] as [string], ...Object.keys(es.answers).map((s): [string] => [esUrl(s)])] : []), ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
     ['/today'], [MISSING_PATH], ['/night'], ['/where'], ['/code'], ...(src.forecasts?.length ? [[FORECASTS_PATH] as [string]] : []), [AI_PATH], ['/witness'], ...(src.promises?.length ? [[PROMISES_PATH] as [string]] : []), ['/your-ai-year'], ['/lighter'], ['/sources'], ['/near-a-data-centre'], [PLACE_PATH], ...PLACES.map((p): [string] => [placeUrl(p.slug)]), ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/anywhere'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }

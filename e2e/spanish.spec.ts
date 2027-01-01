@@ -14,7 +14,7 @@ test('an English browser sees no Spanish on the front page, and can find it on t
   await page.goto('/'); await expect(page.locator('.fd-lang')).toHaveCount(0);
   await page.goto('/q/chile'); await page.getByRole('link', { name: 'Léelo en español' }).click(); await expect(page).toHaveURL(/\/es\/q\/chile$/);
 });
-for (const path of ['/es', '/es/q/bottle-of-water', '/es/q/spain']) test(`${path}: accessible, no wider than a small phone, and its picture exists`, async ({ page, request }) => {
+for (const path of ['/es', '/es/cerca', '/es/q/bottle-of-water', '/es/q/spain']) test(`${path}: accessible, no wider than a small phone, and its picture exists`, async ({ page, request }) => {
   await page.setViewportSize({ width: 320, height: 640 }); await page.goto(path);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   const bad = (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'); expect(bad.map((v) => v.id)).toEqual([]);

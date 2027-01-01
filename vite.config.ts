@@ -64,7 +64,7 @@ function generatedPages(): Record<string, string> {
     const abs = resolve(import.meta.dirname, `${page}.html`);
     if (existsSync(abs)) out[page] = abs;
   }
-  for (const dir of ['q', 'topics', 'place', 'n', 'es/q']) {
+  for (const dir of ['q', 'topics', 'place', 'n', 'es', 'es/q']) {
     const abs = resolve(import.meta.dirname, dir);
     if (!existsSync(abs)) continue;
     for (const f of readdirSync(abs)) if (f.endsWith('.html')) out[`${dir}/${f.slice(0, -5)}`] = resolve(abs, f);

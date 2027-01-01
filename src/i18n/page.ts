@@ -44,6 +44,41 @@ export function esHomeBody(src: AnswersSource, es: Spanish): string {
   return `<section class="topic"><h1>¿Te han dicho algo sobre la electricidad o el agua de la IA?</h1>
 <p class="lede">Hum lo comprueba y muestra de dónde sale cada número. Ninguna empresa lo financia.</p>
 <ul class="rows">${list.map(([slug, t]) => { const s = by.get(slug)!.stamp; return `<li><a href="${esUrl(slug)}"><span>${t_(t.q)}</span>${s ? `<span class="s"><span aria-hidden="true">${STAMP_ES[s][0]}</span> ${STAMP_ES[s][1]}</span>` : '<span></span>'}<span class="sub">${t_(t.result)}</span></a></li>`; }).join('')}</ul>
+<p><a class="all-topic" href="/es/cerca">¿Planean un centro de datos cerca de ti? Ocho preguntas para la reunión</a></p>
 <p>Son las primeras ${list.length} respuestas en español. <a href="/topics" hreflang="en">Las ${src.answers.length} respuestas de Hum están en inglés</a>: el traductor de tu navegador puede ayudarte con ellas.</p>
 ${TRANSLATED}</section>`;
+}
+
+/** /es/cerca: for somebody who has just heard that one is planned nearby. The questions are /planned's, in Spanish. */
+export const ES_NEAR = '/es/cerca';
+export const QUESTIONS_ES = [
+  '¿Cuánta electricidad esperan usar en un año, no solo a plena potencia?',
+  '¿De dónde vendrá esa electricidad? ¿Hace falta una central nueva, y dónde?',
+  '¿Quién paga las líneas eléctricas y las subestaciones nuevas? ¿Y quién paga si el proyecto se reduce o se va?',
+  '¿De dónde saldrá el agua para la refrigeración? ¿Cuánta usarán el día más caluroso?',
+  '¿Cuál es el límite de ruido de noche, en la casa más cercana? ¿Quién lo comprueba?',
+  '¿Cada cuánto probarán los generadores de emergencia, y a qué hora? ¿Qué combustible queman?',
+  '¿Cuántos empleos permanentes habrá, y cuántos impuestos locales pagarán? ¿Está por escrito?',
+  '¿Publicarán cada año cuánta electricidad y agua usan, para que cualquiera pueda comprobarlo?',
+];
+const KNOWN_ES = ['drinking-water', 'data-centre-noise', 'jobs', 'home-values'], PLACES_ES: [slug: string, name: string][] = [['queretaro', 'Querétaro'], ['chile', 'Santiago de Chile'], ['spain', 'España']];
+export function esNearBody(es: Spanish): string {
+  const q = `Preguntas para la reunión sobre el centro de datos:\n${QUESTIONS_ES.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n`;
+  return `<article class="answer">
+<p class="crumb"><a href="/es">Hum en español</a></p>
+<h1>¿Planean un centro de datos cerca de ti?</h1>
+<p class="short">Estas son las preguntas que conviene llevar a la reunión, y lo que se sabe de quienes ya viven cerca de uno.</p>
+<h2 id="preguntas">Ocho preguntas para la reunión</h2>
+<ol class="plain">${QUESTIONS_ES.map((x) => `<li>${t_(x)}</li>`).join('')}</ol>
+<div class="share" data-share-text="${t_(q)}" data-share-url="${SITE}${ES_NEAR}"><button type="button" class="btn solid">Comparte las preguntas</button> <span class="share-done muted" aria-live="polite"></span></div>
+<h2>Lo que se sabe</h2>
+<p>Viene de centros de datos que ya funcionan o se están construyendo. El tuyo puede ser distinto.</p>
+<dl class="gloss">${KNOWN_ES.filter((s) => es.answers[s]).map((s) => `<div><dt><a href="${esUrl(s)}">${t_(es.answers[s]!.q)}</a></dt><dd><p>${t_(es.answers[s]!.plain)}</p></dd></div>`).join('')}</dl>
+<h2>Lo que el tamaño no dice</h2>
+<p>Las noticias dan el tamaño en megavatios (MW) o gigavatios (GW). Es lo máximo que puede usar en un momento, no lo que gastará en un año.</p>
+<ul class="plain"><li><b>Cuánta electricidad usará de verdad.</b> Depende de cuántas horas funcione, y con cuánta carga.</li><li><b>Cuánta agua usará.</b> Depende de cómo se enfríe, del clima y de si se cuenta el agua que recibe o la que no devuelve.</li><li><b>Quién paga la red que necesita.</b> Depende de las reglas del lugar y de su acuerdo con la empresa eléctrica.</li></ul>
+<h2>¿Es en uno de estos lugares?</h2>
+<p class="more-links">${PLACES_ES.filter(([s]) => es.answers[s]).map(([s, n]) => `<a href="${esUrl(s)}">${n}</a>`).join(' · ')}</p>
+<p><a class="all-topic" href="/planned" hreflang="en">Calcula a cuántos hogares equivale su tamaño, en inglés</a></p>
+${TRANSLATED}</article>`;
 }

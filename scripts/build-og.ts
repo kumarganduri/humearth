@@ -92,6 +92,10 @@ for (const [slug, t] of Object.entries(es.answers)) {
   const a = answers.find((x) => x.slug === slug)!, img = draw(answerCardSvg({ ...a, q: nbsp(t.q), result: nbsp(t.result), heard: t.heard }, undefined, { stamp: a.stamp ? STAMP_ES[a.stamp][1] : '', path: '/es/q/', foot: 'cada número con su fuente' })).render();
   writeFileSync(`dist/og/es/${slug}.png`, Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256)));
 }
+{
+  const img = draw(answerCardSvg({ slug: 'cerca', q: '¿Planean un centro de datos cerca de ti?', result: 'Ocho preguntas para la reunión, y lo que se sabe' }, undefined, { stamp: '', path: '/es/', foot: 'cada número con su fuente' })).render();
+  writeFileSync('dist/og/es/cerca.png', Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256)));
+}
 console.log(`wrote dist/og/q/*.png (${answers.length} answer cards, ${Object.keys(es.answers).length} in Spanish)`);
 
 // The generated pages that aren't answers (/quiz, /convert, /claims…): one card each.
