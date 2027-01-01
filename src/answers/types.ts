@@ -172,8 +172,11 @@ export interface WaterData {
   yardsticks: { key: 'pool' | 'family' | 'golf' | 'google'; l: number; label: string; note: string; source: string; calc: string }[];
   sites: { source: string; year: number; who: string; mgal: [site: string, million: number][] };
 }
+/** Yardsticks for CO₂, in tonnes. */
+export interface Co2Data { yardsticks: { key: 'car' | 'person' | 'flight' | 'microsoft'; t: number; label: string; note: string; source: string; calc?: string }[] }
 export interface AnswersSource {
   water: WaterData;
+  co2: Co2Data;
   sources: Record<string, AnswerSource>;
   calcs: Record<string, Calc>;
   ladder: Rung[];

@@ -12557,6 +12557,14 @@
       "retrieved": "2027-01-01",
       "kind": "estimate",
       "checked": "page"
+    },
+    "co2_car": {
+      "publisher": "US EPA, Greenhouse Gas Emissions from a Typical Passenger Vehicle",
+      "quote": "A typical passenger vehicle emits about 4.6 metric tons of carbon dioxide per year.",
+      "url": "https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle",
+      "retrieved": "2027-01-01",
+      "kind": "estimate",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -14087,6 +14095,11 @@
       "text": "13,562 million US gallons × 3.785 litres ≈ 51 billion litres in 2025",
       "expr": "13562*1e6*3785/1000",
       "result": 51332170000
+    },
+    "co2_flight_t": {
+      "text": "246 kg for one passenger on a 1,000 km flight = 0.246 tonnes",
+      "expr": "246/1000",
+      "result": 0.246
     }
   },
   "ladder": [
@@ -20624,5 +20637,39 @@
         ]
       ]
     }
+  },
+  "co2": {
+    "yardsticks": [
+      {
+        "key": "car",
+        "t": 4.6,
+        "label": "A US car for a year",
+        "note": "about 4.6 tonnes of CO₂, by the US environment agency",
+        "source": "co2_car"
+      },
+      {
+        "key": "person",
+        "t": 4.76,
+        "label": "An average person’s CO₂ from fossil fuels for a year",
+        "note": "38.1 billion tonnes shared among 8 billion people",
+        "source": "gcp",
+        "calc": "person_t"
+      },
+      {
+        "key": "flight",
+        "t": 0.246,
+        "label": "One passenger’s share of a 1,000 km flight",
+        "note": "246 kg of CO₂e, by UK government factors",
+        "source": "owid_flight",
+        "calc": "co2_flight_t"
+      },
+      {
+        "key": "microsoft",
+        "t": 20290000,
+        "label": "All of Microsoft for a year",
+        "note": "20,290,000 tonnes of CO₂e in its 2025 fiscal year, by its own report",
+        "source": "bte_ms_total"
+      }
+    ]
   }
 }

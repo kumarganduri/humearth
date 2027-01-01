@@ -251,6 +251,20 @@ export function validateWater(src: AnswersSource): string[] {
   return errs;
 }
 
+/** CO₂ yardsticks: each is in its quote or equals its sum, and so is every number in its note. */
+export function validateCo2(src: AnswersSource): string[] {
+  const y = (src.co2 as unknown as { yardsticks?: unknown } | undefined)?.yardsticks; if (!Array.isArray(y)) return ['co2: yardsticks required'];
+  const errs: string[] = [];
+  for (const k of ['car', 'person', 'flight', 'microsoft']) if (!src.co2.yardsticks.some((x) => x.key === k)) errs.push(`co2: "${k}" is missing`);
+  for (const x of src.co2.yardsticks) {
+    const s = src.sources[x.source], c = x.calc ? src.calcs[x.calc] : null, key = `co2[${x.key}]`; if (!s || (x.calc && !c)) { errs.push(`${key}: a known source, and a known sum`); continue; }
+    const pool = [...numbersIn(s.quote), ...numbersIn(s.publisher), ...(c ? [c.result, ...numbersIn(c.text)] : [])];
+    if (c ? !close(c.result, x.t, 1e-6) : !pool.some((p) => close(p, x.t, 1e-9))) errs.push(`${key}.t: not in its quote, and not its sum`);
+    for (const n of numbersIn(x.note)) if (!pool.some((p) => close(p, n, 1e-9))) errs.push(`${key}.note: ${n} is not in its quote or sum`);
+  }
+  return errs;
+}
+
 export function validateMissing(src: AnswersSource, slugs: Set<string>): string[] {
   const m = src.missing as unknown;
   if (m === undefined) return [];
@@ -324,7 +338,7 @@ export function validateAnswersSource(input: unknown): string[] {
     if (c.page !== undefined && (!str(c.page) || !/^\/[a-z0-9./#-]*$/.test(c.page) || !str(c.pageName))) errs.push(`${key}.page: a path on this site ("/about") with a pageName`);
     if ((c.slug === undefined) === (c.page === undefined)) errs.push(`${key}: name the answer (slug) or the page (page, pageName), not both`);
   });
-  errs.push(...validateWater(src));
+  errs.push(...validateWater(src), ...validateCo2(src));
   errs.push(...validateMissing(src, slugs));
   errs.push(...validatePromises(src, slugs));
   errs.push(...validateForecasts(src));

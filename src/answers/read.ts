@@ -14,7 +14,8 @@ import { ENERGY_UNITS, energyText, HOURS_A_YEAR, isPower, lines, POWER_UNITS, ty
 import { READ_MAX, READ_MIN, READ_PATH, type LocalHome } from './pure';
 import { esc, homesData, SITE } from './bits';
 import { replyLink } from './reply';
-import type { AnswersSource, GlossaryTerm, Rung, Stamp, WaterData } from './types';
+import type { AnswersSource, Co2Data, GlossaryTerm, Rung, Stamp, WaterData } from './types';
+import { co2Data, co2In, foundCo2Words } from './co2';
 import { foundWords, waterData, waterIn } from './water';
 
 export { READ_MAX, READ_MIN, READ_PATH };
@@ -152,12 +153,14 @@ export interface ReadData {
   glossary: Pick<GlossaryTerm, 'id' | 'term' | 'plain'>[];
   ladder: Rung[];
   water: WaterData;
+  co2: Co2Data;
 }
 export const readData = (src: AnswersSource): ReadData => ({
   answers: src.answers.map((a) => ({ slug: a.slug, q: a.q, ...(a.stamp ? { stamp: a.stamp, heard: a.heard! } : {}), plain: a.plain })),
   glossary: (src.glossary ?? []).map(({ id, term, plain }) => ({ id, term, plain })),
   ladder: src.ladder,
   water: waterData(src),
+  co2: co2Data(src),
 });
 
 export type Kind = 'claim' | 'size' | 'slip' | 'word';
@@ -237,6 +240,10 @@ function readParagraph(p: string, rules: Rule[], d: ReadData, seen: Set<string>,
   // Water, in a story about data centres or AI.
   if (seen.has('about')) for (const f of waterIn(p)) {
     const key = `water:${Math.round(f.litres)}:${f.per}`, said = seen.has(key) ? '' : foundWords(f, d.water);
+    if (said) { seen.add(key); out.push({ kind: 'size', start: f.start, end: f.end, quote: f.quote, text: said }); }
+  }
+  if (seen.has('about')) for (const f of co2In(p)) {
+    const key = `co2:${f.t}`, said = seen.has(key) ? '' : foundCo2Words(f, d.co2);
     if (said) { seen.add(key); out.push({ kind: 'size', start: f.start, end: f.end, quote: f.quote, text: said }); }
   }
   for (const [id, re] of WORDS) {

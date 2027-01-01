@@ -10,6 +10,7 @@ import { sayZone } from '../night/page';
 import { KINDS, OUTCOMES } from '../answers/promises';
 import { askedWords, wordsOf } from '../answers/pure';
 import { read } from '../answers/read';
+import { CO2_NOTE, CO2_UNITS, co2Hash, co2Lead, co2Lines, readCo2, tonnes } from '../answers/co2';
 import { readWater, WATER_NOTE, WATER_UNITS, waterHash, waterLead, waterLines } from '../answers/water';
 import { HOME, type MachineAnswer, type MachineData } from './data';
 
@@ -196,14 +197,16 @@ export const TOOLS: Tool[] = [
     },
   },
   {
-    name: 'size', title: 'Put an amount of energy, power or water in everyday terms',
-    description: 'Turns an amount like 300 MW or 2 TWh into homes, phone charges and a share of what all the world’s data centres use, with Hum’s sourced yardsticks. A size in kW, MW or GW is taken as drawn every hour of a year, which is a ceiling. Water works too (Mgal/d is million US gallons a day, ML megalitres, acft/y acre-feet a year): it is set beside US homes and 40 real data centres that publish theirs.',
-    inputSchema: object({ amount: { type: 'number', description: 'The number, like 300' }, unit: { type: 'string', enum: [...UNITS, ...Object.keys(WATER_UNITS)], description: 'Its unit' } }, ['amount', 'unit']),
+    name: 'size', title: 'Put an amount of energy, power, water or CO₂ in everyday terms',
+    description: 'Turns an amount like 300 MW or 2 TWh into homes, phone charges and a share of what all the world’s data centres use, with Hum’s sourced yardsticks. A size in kW, MW or GW is taken as drawn every hour of a year, which is a ceiling. Water works too (Mgal/d is million US gallons a day, ML megalitres, acft/y acre-feet a year): it is set beside US homes and 40 real data centres that publish theirs. And CO₂ (t, kt, Mt or kg-co2), beside cars and people.',
+    inputSchema: object({ amount: { type: 'number', description: 'The number, like 300' }, unit: { type: 'string', enum: [...UNITS, ...Object.keys(WATER_UNITS), ...Object.keys(CO2_UNITS)], description: 'Its unit' } }, ['amount', 'unit']),
     run: (args, d) => {
       const w = readWater(args.amount, args.unit);
       if (w) { const said = waterLines(w, d.read.water).map((l) => ({ what: l.label, text: `${l.big} ${l.rest}`.trim(), note: l.note })); return { text: `${waterLead(w)}\n${said.map((l) => `- ${l.text}`).join('\n')}\n\n${WATER_NOTE}\n${HOME}/convert${waterHash(w)}`, data: { amount: w.n, unit: w.u, lines: said } }; }
+      const c = readCo2(args.amount, args.unit);
+      if (c) { const said = co2Lines(tonnes(c), d.read.co2).map((l) => ({ what: l.label, text: `${l.big} ${l.rest}`.trim(), note: l.note })); return { text: `${co2Lead(c)}\n${said.map((l) => `- ${l.text}`).join('\n')}\n\n${CO2_NOTE}\n${HOME}/convert${co2Hash(c)}`, data: { amount: c.n, unit: c.u, lines: said } }; }
       const a = readAmount(args.amount, args.unit);
-      if (!a) return no(`Give an amount above zero and one of these units: ${[...UNITS, ...Object.keys(WATER_UNITS)].join(', ')}.`);
+      if (!a) return no(`Give an amount above zero and one of these units: ${[...UNITS, ...Object.keys(WATER_UNITS), ...Object.keys(CO2_UNITS)].join(', ')}.`);
       const said = lines(toWh(a), d.read.ladder).map((l) => ({ what: l.label, text: `${l.big} ${l.rest}`.trim(), note: l.note }));
       const power = isPower(a.u);
       return { text: `${amountText(a)}${power ? ' drawn every hour of a year' : ''} is about:\n${said.map((l) => `- ${l.text}`).join('\n')}${power ? `\n\n${POWER_NOTE}` : ''}\n${HOME}/convert#n=${a.n}&u=${a.u}`, data: { amount: a.n, unit: a.u, ceiling: power, lines: said } };

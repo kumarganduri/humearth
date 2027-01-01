@@ -6,6 +6,7 @@
 
 import { amountText, CONVERT_PATH, convertHash, readAmount, toWh, typedNumber, UNITS, type Amount, type Unit } from './convert';
 import { closest, matches, withoutSlips } from './pure';
+import { co2Asked, co2Hash, co2Text } from './co2';
 import { waterAsked, waterHash, waterText } from './water';
 import type { Findable } from './types';
 
@@ -109,6 +110,11 @@ export function find<T extends Findable>(q: string, items: T[], languages: reado
   if (wet) {
     const rest = matches(q.replace(/[\d.,]+|\b(?:thousand|million|billion|gallons?|lit(?:er|re)s?|cubic|met(?:er|re)s?|acre|feet|a|per|each|every|day|year)\b/gi, ' ').trim() || 'water', items, Infinity).filter((x) => x.href !== CONVERT_PATH);
     return { hits: [{ href: `${CONVERT_PATH}${waterHash(wet)}`, q: `${waterText(wet).replace(/^./, (c) => c.toUpperCase())}: next to real data centres`, sub: 'Hum’s converter, with your number filled in' }, ...ownFirst(rest, q, languages)], instead: null, near: false };
+  }
+  const gas = co2Asked(q);
+  if (gas) {
+    const rest = matches('CO₂ emissions', items, Infinity).filter((x) => x.href !== CONVERT_PATH);
+    return { hits: [{ href: `${CONVERT_PATH}${co2Hash(gas)}`, q: `${co2Text(gas).replace(/^./, (c) => c.toUpperCase())}: what that means in cars`, sub: 'Hum’s converter, with your number filled in' }, ...ownFirst(rest, q, languages)], instead: null, near: false };
   }
   let hits = matches(q, items, Infinity);
   const instead = hits.length ? null : withoutSlips(q, items);

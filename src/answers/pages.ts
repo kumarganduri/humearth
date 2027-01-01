@@ -13,6 +13,7 @@ import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
 import { pageCard, topicCard } from './cards';
 import { CONVERT_PATH, convertBody } from './convert';
 import { waterParts } from './water';
+import { co2Parts } from './co2';
 import { PLANNED_PATH, plannedBody } from './planned';
 import { LETTER_PATH, letterBody } from './letter';
 import { READ_PATH, readBody } from './read';
@@ -115,6 +116,9 @@ ${p.body}
 `;
 }
 
+/** Water and CO₂ beside electricity on /convert. */
+export const both2 = (w: ReturnType<typeof waterParts>, c: ReturnType<typeof co2Parts>) => ({ options: w.options + c.options, preset: w.preset + c.preset, how: w.how + c.how, data: { ...w.data, co2: c.data } });
+
 /** Everything build-data writes for the answers: file path -> contents. */
 export function answerPages(src: AnswersSource, es: Spanish = { answers: {} }, stale: Set<string> = new Set()): Record<string, string> {
   const out: Record<string, string> = {}, both = (slug: string): [string, string][] | undefined => (es.answers[slug] ? [['en', `/q/${slug}`], ['es', esUrl(slug)]] : undefined);
@@ -182,7 +186,7 @@ export function answerPages(src: AnswersSource, es: Spanish = { answers: {} }, s
   });
   out['convert.html'] = pageShell({
     title: 'What does that number mean? · Hum', description: 'Turn the MW, GW and TWh in news about data centres into phone charges, homes and a share of the world’s data centres. Every yardstick is sourced.',
-    path: CONVERT_PATH, ...pageCard('convert', src), body: convertBody(src, waterParts(src)), script: '/src/convert.ts',
+    path: CONVERT_PATH, ...pageCard('convert', src), body: convertBody(src, both2(waterParts(src), co2Parts(src))), script: '/src/convert.ts',
   });
   out['planned.html'] = pageShell({
     title: 'A data centre is planned near you · Hum', description: 'Type its size in MW or GW and get one sheet: how many homes that is, what is known about water, noise, bills and jobs, and questions to ask at the meeting.',

@@ -166,7 +166,7 @@ export function convertBody(src: AnswersSource, water: { options: string; preset
   }).join('');
   return `<article class="answer year convert" aria-labelledby="cv-h">
 <h1 id="cv-h">What does that number mean?</h1>
-<p class="lede">News about data centres comes in megawatts and terawatt-hours. Type the number and see it as phone charges, homes and a share of the world’s data centres. Water works too: “5 million gallons a day” beside data centres that publish theirs.</p>
+<p class="lede">News about data centres comes in megawatts and terawatt-hours. Type the number and see it as phone charges, homes and a share of the world’s data centres. Water works too, beside data centres that publish theirs, and so does CO₂, in cars.</p>
 <div class="cv-in js-only" role="group" aria-label="The number to convert"><div><label for="cv-n">Number</label><input id="cv-n" type="text" inputmode="decimal" autocomplete="off" value="${START.n}" disabled></div><div><label for="cv-u">Unit</label><select id="cv-u" disabled><optgroup label="An amount of electricity">${(Object.keys(ENERGY_UNITS) as Unit[]).map(opt).join('')}</optgroup><optgroup label="A size, running all year">${(Object.keys(POWER_UNITS) as Unit[]).map(opt).join('')}</optgroup>${waterOptions}</select></div></div>
 <div class="presets js-only" role="group" aria-label="Try">${EXAMPLES.map((a) => preset(a)).join('')}${worldPreset}${water.preset}</div>
 <noscript><p class="muted">With scripts off this shows one example: a site of ${esc(amountText(START))}.</p></noscript>

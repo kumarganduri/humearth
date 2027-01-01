@@ -7,6 +7,8 @@ import { matches, QUIZ_SIZE, quizHash, quizPick, quizPool, quizSeed, quizSeedFro
 import { answerPage, embedCode } from './render';
 import { validateAnswersSource } from './schema';
 import { waterParts } from './water';
+import { co2Parts } from './co2';
+import { both2 } from './pages';
 import type { AnswersSource, Findable, GlossaryTerm } from './types';
 
 const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource;
@@ -77,7 +79,7 @@ describe('the converter', () => {
     expect(amountFromHash('#zoom')).toBeNull();
   });
   it('is prebuilt with its example, its sources and no inline styles', () => {
-    const html = convertBody(src, waterParts(src));
+    const html = convertBody(src, both2(waterParts(src), co2Parts(src)));
     expect(html).toContain(convertCardHtml(START, src.ladder));
     expect(html).not.toMatch(/\sstyle=/);
     for (const k of ['question', 'phone', 'homeyear', 'all']) expect(html).toContain(src.sources[rung(k).source]!.url.replace(/&/g, '&amp;'));
