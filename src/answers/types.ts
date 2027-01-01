@@ -144,6 +144,8 @@ export interface Answer {
   /** One sentence shown under the result after a guess. */
   reveal: string;
   answer: string;
+  /** Small headings inside a long answer: how the first sentence under each begins, and the heading (heads.ts). */
+  heads?: [start: string, words: string][];
   /** The bigger picture: the total, written for this card. */
   world: string;
   /** Shows "What this means for you" (answers about one person's use). */

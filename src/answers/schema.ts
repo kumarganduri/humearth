@@ -6,6 +6,7 @@
 //   answers ── cites / calcs / links ────┘
 
 import { leadErrors } from './lead';
+import { headErrors } from './heads';
 import { CATEGORIES, MISSING_STATUS, PROVENANCE, STAMPS, type Answer, type AnswersSource, type Calc } from './types';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -132,6 +133,7 @@ function validateAnswer(a: Answer, src: AnswersSource, slugs: Set<string>, rungs
     const g = a.guess;
     if (!g || !str(g.prompt) || !Array.isArray(g.options) || g.options.length !== 4 || !Number.isInteger(g.right) || g.right < 0 || g.right > 3) errs.push(`${key}.guess: prompt, 4 options and a right index required`);
   } else errs.push(`${key}.type: claim | how-much`);
+  if (str(a.answer)) errs.push(...headErrors(a.answer, a.heads, key));
   if (!Array.isArray(a.chips)) errs.push(`${key}.chips: array required`);
   if (!Array.isArray(a.dontknow) || a.dontknow.length === 0) errs.push(`${key}.dontknow: say what nobody knows yet`);
   if (typeof a.you !== 'boolean') errs.push(`${key}.you: boolean required`);

@@ -1,6 +1,7 @@
 // Hum in Spanish: /es, and /es/q/{slug} for each answer with a translation in data/i18n/es.json. Plain pages on purpose: the
 // answer, what nobody knows, the sources with their own words. Everything else on Hum is a click away, in English, and says so.
 import { esc, SITE } from '../answers/bits';
+import { partsHtml } from '../answers/heads';
 import { paragraphs } from '../answers/render';
 import type { Answer, AnswersSource, Findable, Stamp } from '../answers/types';
 import { nbsp, type Spanish, type Translated } from './check';
@@ -27,7 +28,7 @@ export function esAnswerBody(a: Answer, t: Translated, src: AnswersSource, stale
 ${t.heard ? `<p class="claimline">Lo que se dice: ${t_(t.heard)}</p>` : ''}
 ${s ? `<div class="verdict-row"><span class="stamp"><span aria-hidden="true">${s[0]}</span> ${s[1]} <span class="who">El veredicto de Hum</span></span></div>` : ''}
 <p class="short"><span class="k">En pocas palabras</span>${t_(t.plain)}</p>
-<div class="full"><p class="k">Con más detalle</p>${paragraphs(t.answer).map((p) => `<p>${t_(p)}</p>`).join('')}</div>
+<div class="full"><p class="k">Con más detalle</p>${partsHtml(t.answer, t.heads, paragraphs, nbsp)}</div>
 <p class="world"><span class="k">El panorama</span>${t_(t.world)}</p>
 ${a.points ? `<section aria-label="${t_(t.points!.title)}"><h2>${t_(t.points!.title)}</h2><dl class="gloss">${a.points.items.map((p, i) => `<div><dt>${t_(t.points!.items[i]![0])}</dt><dd><p><span class="num">${esc(number(p.value, t.dec))}</span> ${t_(t.points!.unit)}. ${t_(t.points!.items[i]![1].replace(/^./, (c) => c.toUpperCase()))}.</p></dd></div>`).join('')}</dl></section>` : ''}
 ${t.why ? `<h2>${a.stamp === 'NO' || a.stamp === 'PARTLY' ? 'Por qué la frase engaña' : 'Detrás de la respuesta'}</h2><p>${t_(t.why)}</p>` : ''}

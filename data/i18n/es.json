@@ -181,6 +181,20 @@
       "result": "Puede ser, si es grande y está muy cerca, pero los estudios no coinciden",
       "plain": "En parte. Un estudio de Estados Unidos encontró que las casas a menos de una milla de un centro de datos nuevo y grande perdieron unos 7 dólares de cada 100 de su valor. Otros no vieron ninguna pérdida, o vieron incluso precios más altos cerca.",
       "answer": "En parte. Los estudios no coinciden, y miran cosas distintas. Un documento de trabajo de la Universidad de California en Berkeley estudió casas cercanas a centros de datos nuevos y grandes, y las comparó con zonas parecidas que tuvieron uno más tarde. Los precios a menos de una milla (cerca de 1,6 km) bajaron un 7,2 % en promedio, y a menos de 3 millas, un 3 %. Una tesis de grado de la Universidad de Princeton sobre Virginia y Texas encontró una bajada menor, del 1,3 al 1,8 %, cerca de centros medianos y grandes. Cerca de los pequeños no encontró un efecto claro. Otros estudios no encontraron pérdida. Realtor.com, un portal inmobiliario, comparó 43 zonas postales de Estados Unidos que recibieron un centro de datos grande con zonas parecidas que no lo recibieron. El valor de las casas cambió de la misma manera en unas y otras. La Universidad George Mason estudió las ventas de casas de 2023 en el norte de Virginia, que tiene muchos centros de datos. Las casas más cercanas a uno se vendieron más caras, incluso teniendo en cuenta cosas como el tamaño y la antigüedad. Una de las personas que firman el estudio dice que parte de la explicación pueden ser los servicios útiles que hay cerca y una buena planificación. Un documento de trabajo sobre el condado de Loudoun, en la misma zona, encontró lo contrario: las casas a menos de media milla de un centro de datos ya anunciado se vendieron cerca de un 2,8 % más baratas que otras parecidas algo más lejos, según Newsweek.",
+      "heads": [
+        [
+          "Un documento de trabajo de",
+          "Estudios que ven una bajada"
+        ],
+        [
+          "Otros estudios no",
+          "Estudios que no ven pérdida"
+        ],
+        [
+          "Un documento de trabajo sobre",
+          "El condado de Loudoun"
+        ]
+      ],
       "world": "Los estudios de zonas más amplias tampoco coinciden. Un documento de trabajo de Estados Unidos encontró que los precios de las casas subieron en los condados donde crecieron los centros de datos, y que el precio de la electricidad subió después. Otro encontró que, tres años después del anuncio de un centro de datos, los precios de las casas habían crecido 3,1 puntos porcentuales menos que en los lugares sin uno. Los precios de todo un condado también pueden subir mientras las calles más cercanas pierden valor.",
       "why": "La palabra “hará” es demasiado segura. Las pérdidas más claras están cerca de los centros de datos grandes, y el estudio de Berkeley encontró pérdidas mayores alrededor del primer centro grande de una zona. Los centros pequeños, y algunos lugares que ya tienen muchos, pueden no notar ninguna pérdida.",
       "dontknow": [
@@ -235,6 +249,20 @@
       "result": "Del agua no se sabe: nadie publica cuánta usan. El problema más claro es la red eléctrica",
       "plain": "Del agua, nadie lo sabe: ningún centro de datos de ahí publica cuánta usa, y el estado empezará a publicarlo apenas en 2027. El problema más claro es una red eléctrica vieja que no da abasto.",
       "answer": "En parte, y sobre el agua nadie puede decirlo, porque nadie publica las cifras. Querétaro es el centro de la industria mexicana de centros de datos: tiene 202 MW de la capacidad en operación del país, el 72 % del total, según un estudio de la industria. El estado registra 12 instalaciones con 250 MW, y otras 18 por construirse. La asociación de la industria espera que la capacidad en el estado crezca casi siete veces para 2031. El agua ya escaseaba antes del auge. Las cifras oficiales de la CONAGUA muestran que del acuífero del Valle de Querétaro se saca más agua de la que puede dar, unos 65.6 millones de metros cúbicos al año de más, y del acuífero del Valle de San Juan del Río, unos 56.9 millones. En diciembre de 2026, el 49.2 % del estado tenía algún grado de sequía, aunque un 40.6 % del estado estaba solo anormalmente seco. Cuánta agua usan los centros de datos no se sabe. No están obligados a informarlo: la Secretaría de Desarrollo Sustentable del estado dice que no tienen las mismas obligaciones de informar sobre su consumo de agua que algunas fábricas y que, por estar clasificados como prestadores de servicios, no necesitan una manifestación de impacto ambiental. El estado dice que publicará su consumo de agua desde 2027. Lo que existe es parcial. Microsoft tiene una concesión para extraer 25 millones de litros al año para una de sus dos unidades de centros de datos, equivalentes al 24 % del agua de manantial asignada a ese municipio para uso público. Microsoft dice que compra agua de pozos privados y que solo usa agua para enfriar durante menos del 15 % del año. Otros centros de datos reciben agua del estado o de las concesiones que ya tienen los parques industriales, dice la CONAGUA. La asociación de la industria dice que todos los centros de datos de México juntos usan 833 614 litros al mes, porque el 98 % se enfría con aire. Es su propia cifra, sin auditar. Una estimación muy repetida, de una investigación de El País, dice que los nuevos centros de datos podrían usar 15 000 millones de litros al año, el 13 % de lo que usa la zona metropolitana. Es un escenario hipotético, no una medición. La CONAGUA dice que no tiene procedimientos de sanción contra centros de datos por mal uso del agua. La electricidad es el problema más claro. La red, ya vieja, no alcanza para la industria ni para los pueblos cercanos, que a veces pasan días sin luz, pero expertos y representantes de la industria dicen que los centros de datos no causan los apagones. La Comisión Federal de Electricidad (CFE), que es una empresa pública, está agregando 26.8 MW de capacidad en Querétaro, con una subestación nueva que dará 2 MW a Amazon. Al cierre de abril había agregado 91.5 MW para la industria, y espera cerca de mil megawatts más de proyectos en marcha. Algunas instalaciones terminadas han esperado hasta dos años para conectarse a la red, dice una persona que presidió la Comisión Reguladora de Energía.",
+      "heads": [
+        [
+          "El agua ya escaseaba",
+          "El agua"
+        ],
+        [
+          "Cuánta agua usan",
+          "Lo que se sabe de su agua"
+        ],
+        [
+          "La electricidad es el",
+          "La electricidad"
+        ]
+      ],
       "world": "Según cifras de la industria, México tiene 279 MW de centros de datos en operación, y 212 MW están en Querétaro, muy por delante de los 27.6 MW de la Zona Metropolitana del Valle de México y los 24 MW de Monterrey.",
       "dontknow": [
         "Ningún centro de datos de Querétaro publica cuánta agua usa, y ninguna autoridad publica un total. El estado dice que empezará en 2027.",
@@ -269,6 +297,20 @@
       "result": "Un centro de Google: unos 541 millones de litros en 2025. Todos juntos: nadie lo sabe",
       "plain": "Nadie publica el total. Un centro de Google consumió unos 541 millones de litros en 2025, cerca de un 17 % más que el año anterior. Tras un fallo judicial, está previsto que el próximo centro de Google ahí se enfríe con aire, no con agua.",
       "answer": "Nadie publica un total, así que nadie puede decir qué parte del agua de Santiago usan los centros de datos. Una empresa da cifras de sus dos centros, y uno usa mucha más que el otro. Google dice que su centro de datos de Quilicura, en las afueras de Santiago, consumió 143,0 millones de galones en 2025, unos 541 millones de litros. Es cerca de un 17 % más que en 2024. En total recibió 278,2 millones de galones y devolvió más o menos la mitad. Google también dice que sus proyectos de agua devolvieron a la cuenca del río Maipo, en 2025, más de lo que consumió este centro. La mayor discusión fue por otro centro de Google, en Cerrillos. El plan original era sacar 169 litros por segundo del Acuífero Santiago Central, según BioBioChile. En febrero de 2024, un tribunal ambiental anuló en parte su permiso ambiental, porque el expediente no demostraba que el acuífero estaría a salvo. Google abandonó ese diseño. En julio de 2026 presentó un plan nuevo, que enfría con aire. Según una persona que investiga en la Universidad Andrés Bello, enfriar con aire gasta más electricidad. Las autoridades han dicho que el nuevo plan puede seguir sin una evaluación ambiental completa. Eso se debe a un cambio de reglas de enero de 2026: ahora un centro puede guardar hasta 1 000 toneladas de combustible sin necesitarla; el límite anterior era de 80. Vecinos y otros grupos se oponen, y han pedido a la Comisión Interamericana de Derechos Humanos que exija a Chile explicar el cambio. En cuanto a la electricidad, el Coordinador Eléctrico Nacional, que opera la red, espera que la demanda de los centros de datos pase de 325 MW en 2025 a 1 207 MW en 2030, es decir, que se multiplique por cerca de 3,7.",
+      "heads": [
+        [
+          "Google dice que su",
+          "El centro de Google en Quilicura"
+        ],
+        [
+          "La mayor discusión fue",
+          "La discusión de Cerrillos"
+        ],
+        [
+          "En cuanto a la",
+          "La electricidad"
+        ]
+      ],
       "world": "Los centros de datos de todo el mundo usaron cerca del 1,5 % de la electricidad en 2024 (AIE). En Chile es menos del 1 % de la energía del país, según una estimación de la propia asociación de la industria.",
       "why": "Chile tiene 36 centros de datos en operación y otros 34 planificados, la mayoría alrededor de Santiago. Es también donde falta el agua: estudios de la Universidad de Chile muestran que de los acuíferos de la región se saca más de lo que vuelve a entrar.",
       "dontknow": [
@@ -299,6 +341,20 @@
       "result": "Entre el 0,3 % y el 2,4 % en 2024: las cifras no coinciden",
       "plain": "Entre el 0,3 % y el 2,4 % en 2024. La oficina de estadística de la UE da la cifra más baja, y una consultora, la más alta. Los proyectos con permiso de conexión suman mucho más que lo que funciona hoy.",
       "answer": "Entre el 0,3 % y el 2,4 % en 2024, porque las cifras publicadas no coinciden. Eurostat, la oficina de estadística de la UE, da la más baja: el 0,3 % de la electricidad de España en 2024. Son unos 0,72 TWh. La asociación española de empresas eléctricas estimó entre 1,7 y 3,5 TWh, es decir, más o menos entre el 0,7 % y el 1,4 %. La consultora DNV da la más alta: más de 6 TWh. Red Eléctrica, el operador del sistema eléctrico, cifró la demanda total de ese año en 248 811 GWh, unos 249 TWh, así que la cifra de DNV equivale a cerca del 2,4 %. La más alta es unas 8 veces la más baja. La asociación de centros de datos dice que la de DNV es más alta porque no descuenta la capacidad que está sin usar. Hum no encontró una explicación de la cifra tan baja de Eurostat. DNV espera unos 12 TWh en 2030 y dice que el consumo podría llegar a 26 TWh en 2050. Son previsiones. DNV dice que el crecimiento hasta ahora viene de nuevas instalaciones, sobre todo cerca de Madrid y Barcelona. Lo más importante es lo que se ha pedido. El Gobierno dice que desde 2021 se han otorgado a proyectos de centros de datos derechos para conectar más de 12 GW a la red. Eso es capacidad, no energía, y un permiso no es un edificio. Para comparar, la demanda máxima de la red peninsular en 2025 fue de 40 070 MW, unos 40 GW. Los permisos suman, pues, cerca del 30 % de ese máximo. La estrategia de IA del propio Gobierno espera que los centros de datos necesiten solo de 3,5 a 4 GW de demanda eléctrica en 2030. Los permisos son más de 3 veces eso. La AIE dice que los proyectos previstos en España son, de media, siete veces más grandes que los centros de datos que funcionan hoy. El 20 de noviembre de 2026 se aprobó un real decreto con nuevas reglas. Los centros de datos que pidan 10 MW o más, y se conecten después de su entrada en vigor, tienen que cubrir el 80 % de su electricidad con nueva energía renovable, hora a hora, y cumplir límites estrictos de energía y agua. Los que tengan 500 kW o más de potencia de tecnología de la información deben enviar cada año al ministerio sus datos de energía y agua, para que se publiquen.",
+      "heads": [
+        [
+          "DNV espera unos",
+          "Las previsiones"
+        ],
+        [
+          "Lo más importante es",
+          "Lo que se ha pedido"
+        ],
+        [
+          "El 20 de noviembre",
+          "Las reglas"
+        ]
+      ],
       "world": "En todo el mundo, los centros de datos usaron cerca del 1,5 % de la electricidad en 2024 (AIE). Según qué cifra sea la buena, España está muy por debajo o bastante por encima.",
       "why": "El Gobierno dice que España atrae centros de datos por su ubicación geográfica, su clima y su liderazgo en energías renovables. Por eso las solicitudes van muy por delante de lo construido.",
       "dontknow": [
@@ -443,6 +499,16 @@
       "result": "Sí, según las mejores estimaciones: unas 650 muertes prematuras en Estados Unidos en 2023",
       "plain": "Sí, según las mejores estimaciones: unas 650 muertes prematuras en Estados Unidos en 2023, casi dos al día. La mayor parte de la contaminación viene de las centrales eléctricas que les dan electricidad, y que a menudo están lejos.",
       "answer": "Sí, según las mejores estimaciones. Nadie puede señalar cada muerte: los equipos científicos calculan el número con modelos informáticos. El estudio más reciente salió en noviembre de 2026. Para 2023, calcula unas 650 muertes prematuras en Estados Unidos, en un rango de 559 a 740. Un estudio anterior, de la Universidad de California en Riverside, Caltech y otros, obtuvo unas 433 para el mismo año. Los dos cuentan todos los centros de datos, no solo la IA. La mayor parte de la contaminación viene de las centrales eléctricas que dan electricidad a los centros de datos, sobre todo las que queman gas y carbón, no de los propios edificios. La contaminación viaja, así que también afecta a gente que vive lejos de cualquier centro de datos. De lo que pasa cerca de uno se sabe menos. En Memphis, xAI hizo funcionar turbinas de gas junto a su centro de datos, y esas turbinas sueltan gases que ayudan a formar esmog. Un equipo de la Universidad de Memphis calculó que la contaminación por partículas finas en los alrededores subiría solo cerca de un 1 %. Los datos de satélite no mostraron un cambio significativo alrededor de ese primer centro. Pero cerca del segundo centro de la empresa, que es más grande y está una milla más allá del límite del estado, un equipo del MIT encontró un fuerte aumento de esos gases después de que empezara a funcionar. Midieron los gases, no las muertes. Una organización de defensa legal que se opone a las turbinas de xAI no está de acuerdo en lo que respecta a una zona más amplia: dice que las 41 turbinas permanentes previstas ahí podrían causar daños a la salud por más de 30 millones de dólares al año.",
+      "heads": [
+        [
+          "El estudio más reciente",
+          "Lo que calculan los estudios"
+        ],
+        [
+          "De lo que pasa",
+          "Lo que pasa cerca de uno"
+        ]
+      ],
       "world": "En el estudio más reciente, a los centros de datos les correspondió el 3,8 % de la electricidad generada en Estados Unidos, pero causaron el 5,3 % de las muertes por la contaminación del aire de las centrales eléctricas. Eso se debe a que gran parte de la electricidad adicional que usaron vino de combustibles fósiles. La previsión del equipo de Riverside es de unas 1 300 muertes en 2028 si los centros de datos crecen rápido.",
       "why": "Dos equipos de investigación distintos, con modelos diferentes, encuentran cientos de muertes prematuras al año en Estados Unidos. Pero la gente suele imaginar a los vecinos de un centro de datos. Las estimaciones tratan sobre todo de las centrales eléctricas, y de personas repartidas por muchos estados.",
       "dontknow": [

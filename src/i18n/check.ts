@@ -1,9 +1,10 @@
 // A translation may change every word and not one number. This compares the numbers of an answer's Spanish text with the
 // English it stands for, field by field, whatever way each language writes them: "17 billion gallons" is "17 000 millones
 // de galones", and 2.4 is 2,4. Pure; the build stops when one differs. (Good words are another matter: a person checks those.)
+import { headErrors, type Head } from '../answers/heads';
 import type { Answer } from '../answers/types';
 
-export interface Translated { dec: ',' | '.'; /** Fingerprint of the English text it was made from. */ of?: string; q: string; heard?: string; result: string; plain: string; answer: string; world: string; why?: string; dontknow: string[]; points?: { title: string; unit: string; items: [label: string, how: string][] } }
+export interface Translated { dec: ',' | '.'; /** Fingerprint of the English text it was made from. */ of?: string; q: string; heard?: string; result: string; plain: string; answer: string; /** Headings inside a long answer, as in the English. */ heads?: Head[]; world: string; why?: string; dontknow: string[]; points?: { title: string; unit: string; items: [label: string, how: string][] } }
 export interface Spanish { answers: Record<string, Translated> }
 
 const EN: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
@@ -41,5 +42,7 @@ export function translationErrors(slug: string, t: Translated, a: Answer | undef
   else a.dontknow.forEach((x, i) => same(`dontknow[${i}]`, x, t.dontknow[i]));
   if (!a.points !== !t.points || (a.points && a.points.items.length !== t.points!.items.length)) errs.push(`${key}.points: one row for each English one`);
   else if (a.points) { same('points.title', a.points.title, t.points!.title); a.points.items.forEach((x, i) => { same(`points[${i}].label`, x.label, t.points!.items[i]![0]); same(`points[${i}].how`, x.how, t.points!.items[i]![1]); }); }
+  errs.push(...headErrors(t.answer, t.heads, key));
+  if (a.heads && t.heads?.length !== a.heads.length) errs.push(`${key}.heads: ${a.heads.length} in English, ${t.heads?.length ?? 0} here`);
   return errs;
 }

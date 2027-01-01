@@ -11,6 +11,7 @@
 import { shown } from '../lots/code';
 import { lotPath } from '../lots/words';
 import { isSum } from './lead';
+import { partsHtml } from './heads';
 import { answerUrl, dateWords, endStop, energy, esc, homesData, ICON, REPO, sentencesOf, SITE, topicSlug } from './bits';
 import { needsClaim } from './og';
 import { replySection } from './reply';
@@ -281,7 +282,7 @@ export function answerPage(a: Answer, src: AnswersSource, inSpanish = false): st
 ${a.type === 'claim' ? `<p class="claimline">The claim: ${esc(a.heard!)}</p>` : ''}
 ${verdict}
 <p class="short"><span class="k">In plain words</span>${esc(a.plain)}</p>
-<div class="full"><p class="k">In more detail</p>${paragraphs(afterPlain(a)).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+<div class="full"><p class="k">In more detail</p>${partsHtml(afterPlain(a), a.heads, paragraphs)}</div>
 <p class="world"><span class="k">The bigger picture</span>${esc(a.world)}</p>
 ${a.local && src.calcs[a.local.calc] ? `<p class="local" id="local" data-kwh="${src.calcs[a.local.calc]!.result * a.local.toKwh}" data-as="${a.local.as}" data-what="${esc(a.local.what)}" hidden></p>${homesData(src)}` : ''}
 ${placeLine(a.slug)}

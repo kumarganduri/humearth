@@ -1,5 +1,5 @@
 {
-  "contentHash": "3446cd866e474f7d",
+  "contentHash": "93713e2e23462bf2",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -2450,7 +2450,7 @@
       "slug": "oregon",
       "q": "How much of Oregon’s electricity do data centres use?",
       "cat": "Near you",
-      "keys": "oregon the dalles hillsboro prineville boardman umatilla morrow portland pge portland general electric pacific power pacificorp bpa bonneville google amazon power act hb 3546 water columbia state usa america pause kotek",
+      "keys": "oregon the dalles hillsboro prineville boardman umatilla morrow portland pge portland general electric pacific power pacificorp bpa bonneville google amazon power act hb 3546 water columbia state usa america pause kotek moratorium ban permits",
       "type": "how-much",
       "guess": {
         "prompt": "What share of Oregon’s electricity did data centres use in 2023, by EPRI’s estimate?",

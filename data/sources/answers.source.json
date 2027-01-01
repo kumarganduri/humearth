@@ -17417,6 +17417,20 @@
       "plain": "Partly. Some US coal plants that were due to close are staying open, and data centres are one of the reasons given, usually alongside others such as old plants retiring.",
       "reveal": "Georgia kept two big coal plants running as data centres grow. US emergency orders for coal plants in Michigan, Indiana, Minnesota, Washington, Colorado and Florida all name data centres, among other reasons.",
       "answer": "Partly. Some US coal plants that were due to close are still open, and data centres are one of the reasons given, usually alongside others. In Georgia, regulators approved Georgia Power’s plan to keep its Bowen and Scherer coal plants running. Together they make 4,000 MW, and they had been due to shut in 2028 and 2035. Georgia Power points to about 8,500 MW of growth in electricity use over six years, and the regulators’ chairman linked the plan to data centre construction in Georgia. Separately, the US Department of Energy has used emergency orders to keep coal units open in several states, Michigan, Washington, Colorado and Florida among them. Its order for Michigan’s 1,420 MW J.H. Campbell plant names rising demand from new data centres, together with old power plants retiring. Its announcements for the plants in Washington, Colorado and Florida talk about grid reliability and don’t mention data centres. But the orders themselves do. The current ones for those plants, and for two in Indiana, all name growing demand from data centres, alongside other reasons. In September 2026 a federal appeals court ruled the first Campbell order unlawful. In December the court refused to look at it again. But a newer order, which the ruling doesn’t cover, keeps the plant open to February 12, 2027. In December 2026 the department also ordered a coal unit in Minnesota, due to close at the end of the year, to stay open until March 31. That order names demand from data centres and manufacturing, together with old plants retiring.",
+      "heads": [
+        [
+          "In Georgia, regulators",
+          "Georgia"
+        ],
+        [
+          "Separately, the US Department",
+          "Federal emergency orders"
+        ],
+        [
+          "In September 2026 a federal",
+          "What a court said"
+        ]
+      ],
       "world": "The Department of Energy says more than 17 gigawatts of US coal power were saved from going offline in 2025, for all its reasons, not only data centres. Worldwide, the IEA says coal supplies about 30% of the electricity data centres use, and nearly 70% in China.",
       "you": false,
       "why": "Data centres are named as a reason for keeping many coal plants open, but rarely the only one.",
@@ -18336,6 +18350,20 @@
       "plain": "About 31% in 2025, by the state’s own energy plan. A research institute put it at about a quarter in 2023. Across the whole US, data centres use about 4.7%.",
       "reveal": "The state’s energy plan says about 31% in 2025. EPRI, a research institute, estimates 25.59% in 2023, or about 33.9 TWh. Across the whole US the share was about 4.7% in 2024.",
       "answer": "Close to a third. The state’s energy plan of October 2026 says data centres used about 31% of the electricity consumed in Virginia in 2025. It doesn’t say how that was worked out. EPRI, a US electricity research institute, estimates that data centres used 25.59% of the electricity consumed in Virginia in 2023. That is about 33.9 TWh (Hum’s arithmetic). In 2024 EPRI said data centres use more power in Virginia than in any other state. Its 2026 update puts Texas level with it, if crypto mining is counted. Dominion Energy, Virginia’s biggest power company, said in October 2025 that more than 25% of its Virginia sales go to data centres. The reason is Northern Virginia, the largest data-centre market in the world. It holds 13% of the world’s reported data-centre capacity, a state audit found. Loudoun County alone has about half of Virginia’s data-centre industry. For years this did not show: the state’s energy demand was flat from 2006 to 2020. Then it climbed. From 2019 to 2023, electricity sales to commercial customers grew by 14 billion kWh, the most of any US state. A forecast made for the state’s auditors says Virginia’s demand for power would double within 10 years if nothing held it back, with data centres the main driver. EPRI’s own simple projection puts data centres at 36% of Virginia’s electricity by 2030, averaged across its four scenarios, and almost 50% in the highest one.",
+      "heads": [
+        [
+          "The reason is Northern Virginia",
+          "Why Virginia"
+        ],
+        [
+          "For years this did not show",
+          "How it has grown"
+        ],
+        [
+          "A forecast made for",
+          "What is forecast"
+        ]
+      ],
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). Virginia’s share is far above both.",
       "you": false,
       "why": "Northern Virginia was an early home of the internet, and data centres like to sit close to each other. So one state ended up with 13% of the world’s reported data-centre capacity, and about half of that state’s industry is in a single county, Loudoun.",
@@ -18437,6 +18465,20 @@
       "plain": "About 4% of Germany’s electricity in 2025, by the estimate the government uses. More than a third of its data centres, by size, are around Frankfurt.",
       "reveal": "About 21 TWh in 2025, by the estimate the German government uses. More than a third of the capacity is around Frankfurt.",
       "answer": "About 4% of Germany’s gross electricity consumption in 2025, or about 21 TWh. Gross consumption is everything the country uses, including what is lost in the grid. The figure is an estimate by the Borderstep Institute, and the German government uses it in its 2026 data-centre strategy. Use has grown: the industry group Bitkom put it at 12 billion kWh (12 TWh) in 2014 and 20 billion kWh in 2024. Germany is Europe’s biggest data-centre market. More than a third of its capacity sits around Frankfurt, which grew up beside the DE-CIX internet exchange and the city’s banks. Germany also has its own rules. Under its Energy Efficiency Act, data centres have had to cover 50% of their electricity with renewable power since 2024, counted over the year. It was to be 100% from 2027. A law published at the end of December 2026 moves that to 2028 for sites with 10 megawatts or more of computing, and to 2030 for smaller ones, down to 500 kilowatts. It is now in force. Data centres that open from July 2026 must reuse at least 10% of their energy, for example as heat for buildings. That rises to 15% for those that open from July 2027 and to 20% from July 2028, and the new law keeps these steps. Operators must also publish their energy data every year and send it to a federal register. What comes next is uncertain. A study for the economy ministry says German data centres could use about 42 TWh in 2035. The grid regulator plans for about 80 to 115 TWh by 2037, based on projects that companies have reported.",
+      "heads": [
+        [
+          "Germany is Europe’s biggest",
+          "Where they are"
+        ],
+        [
+          "Germany also has its own rules",
+          "The rules"
+        ],
+        [
+          "What comes next is uncertain",
+          "What is forecast"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Germany’s 4% is well above the world average. Germany’s 21 TWh is about 4.3% of the 485 TWh that all the world’s data centres used in 2025 (Hum’s arithmetic).",
       "you": false,
       "points": {
@@ -18552,6 +18594,24 @@
       "plain": "About a twentieth in 2023, close to the US average. It is growing fast: requests to connect add up to about 5.5 times the main grid’s highest demand in 2024.",
       "reveal": "EPRI estimates 4.59% in 2023, or about 21.8 TWh. Across the whole US the share was about 4.7% in 2024.",
       "answer": "About a twentieth, on the latest state estimate. EPRI, a US electricity research institute, estimates that data centres used 4.59% of the electricity consumed in Texas in 2023. That is about 21.8 TWh (Hum’s arithmetic). Only Virginia’s data centres used more. But Texas industry uses so much power that the share stayed close to the US average. It is growing fast. The US Energy Information Administration (EIA) says electricity consumption is growing faster in Texas than anywhere else in the US. ERCOT, the main Texas grid, carries 90% of the state’s load. In October 2024 the EIA forecast that ERCOT’s biggest flexible users, sites that can draw 75 megawatts or more, would use 54 billion kWh in 2025. That would be about 10% of the electricity consumed on ERCOT. This group counts crypto mines as well as data centres. In July 2025 the EIA forecast that demand on ERCOT would rise 7% in 2025 and 14% in 2026, as large data centres and crypto mines switch on. Far more is waiting. By September 2026, big users asking to connect to ERCOT added up to 474 GW, about 90% of it data centres, Utility Dive reported. That is about 5.5 times ERCOT’s highest demand in 2024, which was 86 GW. A GW measures power at one moment, not energy over a year, and a request is not a building. Texas passed a law in 2025, Senate Bill 6. It covers sites asking for more than 75 megawatts. They must pay towards the cost of connecting them, and share in power cuts when supply runs short. In 2026 the governor paused new data-centre connections and ordered an audit of the requests (EIA). ERCOT published it in December. The developers of 429 planned sites, crypto mines included, ask for about 177 GW, and two-thirds of the sites have no customer under contract yet, Utility Dive reported. EPRI’s simple projections for 2030 put data centres between 5.47% and 10.64% of Texas’s electricity.",
+      "heads": [
+        [
+          "The US Energy Information",
+          "How fast it is growing"
+        ],
+        [
+          "Far more is waiting",
+          "The queue"
+        ],
+        [
+          "Texas passed a law",
+          "The rules"
+        ],
+        [
+          "EPRI’s simple projections",
+          "What is forecast"
+        ]
+      ],
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). In Virginia it was 25.59% in 2023 (EPRI).",
       "you": false,
       "why": "EPRI says Texas draws data centres because it is business-friendly and has plenty of land. Its challenges are grid reliability and how fast the grid can expand. From 2019 to 2023, electricity sales to commercial customers in Texas grew by 13 billion kWh. Only Virginia added more.",
@@ -18657,6 +18717,28 @@
       "plain": "More than a tenth in 2023, by one estimate. A newer study says almost a quarter in 2025. Nobody measures the total directly.",
       "reveal": "EPRI estimates 11.39% in 2023, or about 6.4 TWh. A 2026 study by ECOnorthwest puts it at about 23% of Oregon’s electricity sales in 2025.",
       "answer": "More than a tenth, and maybe close to a quarter. The estimates differ a lot. EPRI, a US electricity research institute, estimates that data centres used 11.39% of the electricity consumed in Oregon in 2023. That is about 6.4 TWh (Hum’s arithmetic), the fifth most of any state. A newer study, by the consultancy ECOnorthwest and the University of Virginia, estimates 14.0 TWh in 2025. OPB, Oregon’s public broadcaster, reports that the study puts this at about 23% of Oregon’s electricity sales. That is about 2.2 times EPRI’s figure for two years earlier. Growth explains part of the gap. Different methods explain the rest: EPRI says its sources vary most for Oregon. In its 2026 update, EPRI says Virginia is the only state where data centres use over 20% of electricity today. So EPRI still puts Oregon below that. The state regulator has its own estimate, for part of the state. The Oregon Public Utility Commission (PUC) says data centres are roughly 15 percent of the load of Oregon’s investor-owned power companies. It expects 25 percent by 2030. That load grew about 36 percent a year since 2021. The Northwest Power and Conservation Council expects data-centre load across the Pacific Northwest to roughly double by 2030, mostly on public power, which the PUC does not regulate. Oregon passed a law in 2025, the POWER Act (HB 3546). It puts data centres over 20 megawatts in their own price class, with contracts of at least 10 years. After the PUC applied it to Portland General Electric, data centres’ rates rose 29 percent on average and home rates fell 1.3 percent. In July 2026 Hillsboro became the first Oregon city to pause new data-centre applications, for 120 days. In November it made the pause six months longer. In October 2026 the governor told the state’s environment agency to stop granting air and water permits for new or bigger data centres until 1 July 2027. Looking ahead, ECOnorthwest expects 24.8 TWh by 2030. EPRI’s 2026 update says Oregon could pass 20% by 2030 in its middle scenario. Water matters locally too. In The Dalles, Google used 434.4 million gallons (about 1.6 billion litres) of water in 2024, OPB reports from city records. That was a third of the city’s water.",
+      "heads": [
+        [
+          "The state regulator has",
+          "What the regulator says"
+        ],
+        [
+          "Oregon passed a law",
+          "Who pays"
+        ],
+        [
+          "In July 2026 Hillsboro",
+          "The pauses"
+        ],
+        [
+          "Looking ahead, ECOnorthwest",
+          "What is forecast"
+        ],
+        [
+          "Water matters locally",
+          "Water"
+        ]
+      ],
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). Oregon is well above both on every estimate.",
       "you": false,
       "why": "EPRI says Oregon draws data centres with low electricity rates, low-carbon power, a mild climate, tax incentives and skilled workers. Its challenges include the pace of growth.",
@@ -18750,7 +18832,7 @@
         "or_water_l"
       ],
       "chips": [],
-      "keys": "oregon the dalles hillsboro prineville boardman umatilla morrow portland pge portland general electric pacific power pacificorp bpa bonneville google amazon power act hb 3546 water columbia state usa america pause kotek",
+      "keys": "oregon the dalles hillsboro prineville boardman umatilla morrow portland pge portland general electric pacific power pacificorp bpa bonneville google amazon power act hb 3546 water columbia state usa america pause kotek moratorium ban permits",
       "searched": "2027-01-01"
     },
     {
@@ -18774,6 +18856,24 @@
       "plain": "About 2.1% in 2023, by the government’s estimate. Another review says 1% or less, and nobody has counted it from electricity meters.",
       "reveal": "The 2.1% is from Natural Resources Canada, up from 1.4% in 2021. A 2025 review puts it at 0.5% to 1%. Nobody has counted it from meters.",
       "answer": "About 2.1% of Canada’s electricity consumption in 2023, by an estimate from Natural Resources Canada, a federal department. That was up from 1.4% in 2021. It comes from a market study the department paid for. It is not a count from electricity meters. Not everyone agrees. A 2025 review for an energy-efficiency programme set up under the IEA says Canada’s data centres likely use 3 to 6 TWh a year, or 0.5% to 1% of national electricity use. So the government’s figure is about 2 to 4 times the review’s. Most data centres are in a few cities. In 2024 the Canada Energy Regulator reported an estimated 239 across the country, with 81 in Toronto and 48 in Montreal. The department put the power they draw at 520 MW in the Montreal market, 320 MW in Toronto and 46 MW in Vancouver. Megawatts measure power at one moment, not energy over a year. What comes next is uncertain. The regulator’s baseline scenario assumes Canada adds 1.5 GW of data-centre load by 2030 and 3.5 GW by 2050. Its Higher scenario assumes 12 GW by 2050, which adds about 100 TWh to yearly electricity demand. The regulator says it does not give odds for any of its scenarios. The provinces have their own forecasts. Ontario’s grid operator expects data centres to make up 8.6% of the province’s demand in 2050. Hydro-Québec expects data-centre demand to grow by 4.1 TWh from 2023 to 2032. In Alberta, companies have asked to connect roughly 19,565 MW of new data-centre load. That is more than the most power the whole province has ever used in one hour, and about 16 times the 1,200 MW the grid operator allowed in its first stage. In December 2026 that operator stopped signing new contracts with large data centres that don’t bring power plants of their own, while it works out how much the grid can take. “Large” now starts at 20 MW, down from 75 MW.",
+      "heads": [
+        [
+          "Not everyone agrees",
+          "A lower estimate"
+        ],
+        [
+          "Most data centres are",
+          "Where they are"
+        ],
+        [
+          "What comes next is uncertain",
+          "What is forecast"
+        ],
+        [
+          "In Alberta, companies",
+          "Alberta’s queue"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Next door in the US it was 4.7% (Berkeley Lab).",
       "you": false,
       "why": "Canada draws data-centre builders with low electricity prices, above all in Quebec and British Columbia, where hydro power is plentiful. Over 80% of its electricity comes from sources that don’t emit, and the cool climate cuts cooling costs (Canada Energy Regulator).",
@@ -18879,6 +18979,20 @@
       "plain": "About 3% of the main grid’s electricity in 2025-26, about twice the world share. The grid operator expects 13% by 2035-36.",
       "reveal": "That’s approximately 5 TWh, by the grid operator AEMO. New South Wales and Victoria have 96% of it.",
       "answer": "About 3% of the electricity consumed on Australia’s main grid in 2025-26, or approximately 5 TWh. The figure is from the Australian Energy Market Operator (AEMO), which runs that grid. The year runs from July to June. The grid is called the National Electricity Market (NEM). It covers eastern and south-eastern Australia. Western Australia has its own separate market. AEMO counts around 165 data centres on the main grid. Their average draw rose from nearly 200 MW in January 2018 to more than 700 MW in June 2026, about 3.5 times as much. Megawatts measure power at one moment, not energy over a year. Nearly all of it is in two states: New South Wales has 66% and Victoria has 30%. For the whole country, two months earlier, AEMO said 162 working data centres, mostly in Sydney and Melbourne, use around 2% of grid-supplied electricity. AEMO’s main forecast is that data-centre use triples to around 15 TWh by 2029-30, or 7.8% of the main grid’s consumption. By 2035-36 it reaches around 34 TWh, or 13%. Even then, AEMO does not expect data centres to be the grid’s largest user. These are forecasts, and they have moved. In 2025 AEMO expected approximately 12 TWh, or around 6%, by 2030. The queue is far bigger than what gets built. There are 225 projects in development with 67 GW of capacity between them, but 36% of the projects on the 2025 list were cancelled. Data centres also use much less than they sign up for: on average about 27% of their grid connection.",
+      "heads": [
+        [
+          "AEMO counts around",
+          "Where they are"
+        ],
+        [
+          "AEMO’s main forecast",
+          "What is forecast"
+        ],
+        [
+          "The queue is far bigger",
+          "The queue"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). The share on Australia’s main grid is about twice that.",
       "you": false,
       "points": {
@@ -18972,6 +19086,20 @@
       "plain": "Somewhere between 0.3% and 2.4% in 2024. The EU’s statistics office has the lowest figure, a consultancy the highest. Projects with grid permits add up to far more than is running today.",
       "reveal": "0.3%, in the figures of the EU’s statistics office. A consultancy’s estimate is about 8 times as high. The industry says the highest one counts capacity that stands unused.",
       "answer": "Between 0.3% and 2.4% in 2024, because the published figures don’t agree. Eurostat, the EU’s statistics office, has the lowest: 0.3% of Spain’s electricity in 2024. That is about 0.72 TWh. The association of Spanish electricity companies estimated 1.7 to 3.5 TWh, or about 0.7% to 1.4%. The consultancy DNV has the highest: more than 6 TWh. Red Eléctrica, the grid operator, put the country’s total demand that year at 248,811 GWh, about 249 TWh, so that is about 2.4%. The highest is about 8 times the lowest. The data-centre association says DNV’s is higher because it doesn’t allow for capacity that stands unused. Hum found no explanation for Eurostat’s low figure. DNV expects about 12 TWh in 2030 and says it could reach 26 TWh in 2050. Those are forecasts. DNV says new sites, especially around Madrid and Barcelona, have driven the growth so far. The bigger story is what has been asked for. The government says data-centre projects have been given rights to connect more than 12 GW to the grid since 2021. That is capacity, not energy, and a permit is not a building. For scale, the highest demand on mainland Spain’s grid in 2025 was 40,070 MW, about 40 GW. So the permits add up to about 30% of that peak. Spain’s own AI strategy expects data centres to need only 3.5 to 4 GW of electricity demand in 2030. The permits are more than 3 times that. The IEA says the projects planned in Spain are seven times larger on average than the data centres running today. New rules became law on 20 November 2026. Data centres that ask for 10 MW or more, and connect after that, have to cover 80% of their electricity use with new renewable power, matched hour by hour, and meet strict limits for energy and water. Data centres with 500 kW or more of computing power have to send their energy and water data to the ministry every year, to be published.",
+      "heads": [
+        [
+          "DNV expects about",
+          "What is forecast"
+        ],
+        [
+          "The bigger story is",
+          "What has been asked for"
+        ],
+        [
+          "New rules became law",
+          "The rules"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). Depending on which figure is right, Spain is far below that or well above it.",
       "you": false,
       "why": "The government says Spain attracts data centres because of where it sits, its climate and its lead in renewable power. That is why requests have run far ahead of what is built.",
@@ -19072,6 +19200,16 @@
       "plain": "About 1.7% in 2024, by a tech industry estimate, not a count from meters. Government planners expect about 3.1% by 2036.",
       "reveal": "That’s 11.3 TWh, by Brazil’s tech industry association. The government’s planners forecast 30 TWh a year by 2036.",
       "answer": "About 1.7% of Brazil’s electricity consumption in 2024, by an estimate from Brasscom, the country’s tech industry association. That is 11.3 TWh out of 650.4 TWh. It is a calculation, not a count from meters, and there is no official total. A study with the government’s energy planner found 2.17 TWh in 2025 in power-market records, but only for 126 supply points that buy on the open market. Brazil’s Energy Research Office (EPE) plans the country’s energy with the government, and it publishes forecasts. In its plan to 2036, data centres use 30 TWh a year by 2036. That would be about 3.1% of the 979 TWh Brazil is forecast to use that year (Hum’s arithmetic). EPE calls data centres the main driver of growth in electricity use by shops and services. Its chart of big new loads shows data centres at 3 TWh in 2026, so its forecast is a rise of about 10 times in ten years. EPE says requests from data-centre projects to connect to the main grid went up in 2025. It also says the real growth will depend on how fast the planned investments happen. In September 2026 Brazil passed a law called Redata that gives data centres tax breaks. To qualify, a data centre must cover all of its electricity demand with renewable or low-emission sources. It must also use no more than five hundredths of a litre of water per kWh, checked every year.",
+      "heads": [
+        [
+          "Brazil’s Energy Research Office",
+          "What is forecast"
+        ],
+        [
+          "In September 2026 Brazil",
+          "The rules"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). If the industry estimate is right, Brazil’s 1.7% is close to the world average.",
       "you": false,
       "why": "EPE says Brazil’s electricity is among the most renewable in the world. That draws data-centre companies that want clean power, and the Redata law is meant to draw more.",
@@ -19139,6 +19277,20 @@
       "plain": "A tiny amount: about 0.33% of the world’s data-centre electricity, though Africa has 19% of the world’s people. Nobody publishes a figure for Nigeria.",
       "reveal": "That’s an IEA estimate. It is about 0.33% of the world’s data-centre electricity. Nigeria publishes no yearly figure, only capacity: 56.1 MW in 2025, by one research firm.",
       "answer": "About 1.6 TWh in 2025 for the whole continent. That is an estimate by the International Energy Agency (IEA). It is about 0.33% of the 485 TWh that data centres used worldwide. Africa has 19% of the world’s people and uses 3.1% of the world’s electricity, by Ember, an energy research group. The IEA expects 2.9 TWh by 2030, about 1.8 times as much. That is a projection, not a measurement. Per person it is tiny: less than 1 kWh a year in 2024, against around 540 kWh in the United States. South Africa is far ahead of the rest of the continent. The IEA expects it to pass 25 kWh per person in 2030. Nobody publishes how much electricity Nigeria’s data centres use in a year. What exists is capacity: the most power they can draw at one moment. Estate Intel, a research firm, puts Nigeria at 56.1 MW in 2025 and expects over 218 MW by 2030, as reported by Nairametrics, a Nigerian news site. Capacity (MW) is not energy used over a year (TWh). Hum’s rough ceiling: 56.1 MW running flat out all year would use about 0.49 TWh, or 0.87 TWh if cooling comes on top. Real use is lower, because data centres don’t run flat out. Across Africa, the industry’s own association counts 360 MW of active capacity, which it says is 0.6% of the world’s. In Nigeria, a lot of the power doesn’t come from the grid. Aggreko, a company that rents out generators, says one large Lagos data centre ran on a diesel generator 95% of the time, because the grid was so unreliable. It later switched to gas generators.",
+      "heads": [
+        [
+          "South Africa is far",
+          "South Africa"
+        ],
+        [
+          "Nobody publishes how much",
+          "Nigeria"
+        ],
+        [
+          "In Nigeria, a lot",
+          "Diesel and gas generators"
+        ]
+      ],
       "world": "Data centres worldwide used about 485 TWh of electricity in 2025 (IEA). Africa’s 1.6 TWh is about 0.33% of that. The US used 45% in 2024.",
       "you": false,
       "why": "Africa’s data-centre association says power supply is now the main thing holding growth back, ahead of internet connections. Where the grid is unreliable, operators run their own generators, which costs more.",
@@ -19234,6 +19386,20 @@
       "plain": "About 2% of the UAE’s electricity in 2025, by one research firm’s estimate. There is no official figure, and planned AI campuses could use several times that.",
       "reveal": "That’s by Wood Mackenzie, a research firm. It expects over 6 TWh by 2030. Hum could not find an official UAE figure, and the estimates for the region don’t agree.",
       "answer": "About 3 TWh in 2025, by Wood Mackenzie, a research firm. That was approximately 2% of the UAE’s 173 TWh of electricity demand. It expects over 6 TWh by 2030, at least 2 times as much. Hum could not find a figure from the UAE government or its power companies. In Saudi Arabia, the research centre KAPSARC puts data centres at around 2.8 TWh in 2024, or 0.85% of the country’s electricity. It says that could reach between 10.2 and 42.2 TWh by 2030. The estimates don’t agree. The International Energy Agency (IEA) puts the whole Middle East at 1.7 TWh in 2025, less than the estimate for either country alone. What is planned is far bigger than what exists. The IEA counts 0.4 GW of data-centre capacity in the Middle East in 2025, and a pipeline of projects of almost 10 GW. In Abu Dhabi, G42 and OpenAI have announced Stargate UAE, a 1 GW cluster inside a campus planned for 5 GW. The first 200 MW was expected to go live in 2026. On 8 December its developer said the two buildings were finished and being tested. Hum has found no word since that they are running. These are announcements, not measurements. Capacity (MW or GW) is the most power a site can draw at once, not the energy it uses in a year (TWh). Hum’s rough ceiling: 1 GW running flat out all year would use 8.76 TWh, about 2.9 times what all the UAE’s data centres used in 2025. The full 5 GW would use 43.8 TWh, about 25% of the UAE’s electricity demand in 2025. Real use would be lower. G42 says the campus will be powered by nuclear, solar and natural gas. Abu Dhabi is also building a 1 GW gas power plant that will supply data centres. Today 68% of the UAE’s electricity comes from fossil fuels and 32% from low-carbon sources, by Ember, an energy research group.",
+      "heads": [
+        [
+          "In Saudi Arabia, the",
+          "Saudi Arabia"
+        ],
+        [
+          "What is planned is far",
+          "What is planned"
+        ],
+        [
+          "G42 says the campus",
+          "Where the electricity comes from"
+        ]
+      ],
       "world": "Data centres worldwide used about 485 TWh of electricity in 2025 (IEA). The UAE’s 3 TWh is roughly 0.62% of that. The two figures come from different sources.",
       "you": false,
       "why": "The UAE and Saudi Arabia want to become hubs for AI, and they have the money and the energy to try. US companies such as OpenAI and Oracle are building there with local partners such as G42.",
@@ -19577,6 +19743,16 @@
       "plain": "Probably a little. One model, commissioned by campaign groups, says an average home paid about €360 extra from 2015 to 2023. No official body has put a figure on it.",
       "reveal": "Seán Fearon’s model for Friends of the Earth Ireland puts it at about €360 per home over 2015 to 2023, through higher wholesale prices. The regulator says data centres pay their fair proportion of network charges.",
       "answer": "Probably a little, through more than one route, but no official body has put a euro figure on it. Data centres used 23% of Ireland’s metered electricity in 2025, up from 5% in 2015, by the Central Statistics Office’s count. The first route is the wholesale price that every supplier pays. A study by Seán Fearon of the Autonomous University of Barcelona, commissioned by Friends of the Earth Ireland and Beyond Fossil Fuels, estimates that the average household paid about €360 more between 2015 and 2023 because data centres pushed prices up: up to €715 million across all homes. For 2025 to 2034 it projects a further €295 to €644 per home, depending on how fast data centres grow. The author says the results are model estimates, not predictions. In December 2026 the government’s energy department said the effect in that report, outside the energy crisis of 2021 and 2022, is less than 2% a year. A November 2024 memo from the Department of Public Expenditure, released to RTÉ under freedom of information, said the sector’s demand was “placing upward pressure on electricity prices”, but gave no number. The second route is the grid. The regulator, the CRU, says data centres carry their fair proportion of network charges. Most of those charges are billed per unit of electricity, so the biggest users pay the most, and spreading costs over more demand can lower the cost per unit. Even so, under the CRU’s plan for the next five years a typical home’s network charges rise from €384 to €442 a year by 2029-30, or €490 in its high case, while the largest energy users’ fall by 20%. Over the past few years it went the other way: from 2020 to 2026, network tariffs rose 175% for large energy users and 45% for homes, a CRU commissioner told an Oireachtas committee. A Trinity College Dublin report says it is not possible to tell how much households pay towards data centres through network charges, because the charges are not transparent enough.",
+      "heads": [
+        [
+          "The first route is",
+          "The price of electricity"
+        ],
+        [
+          "The second route is",
+          "The cost of the grid"
+        ]
+      ],
       "world": "Ireland is an outlier: no other country Hum has checked comes close to data centres using 23% of its electricity. An EirGrid forecast had their share of national demand rising from 22% in 2024 to 31% by 2034. Its newer one, on Hum’s page about Ireland, has it rising sooner.",
       "you": false,
       "points": {
@@ -19668,6 +19844,24 @@
       "plain": "Nobody official has put a figure on it. Estimates point both ways: one for the tech industry says £35 a year off bills by 2035, one by the Scottish Greens says £317 a year more.",
       "reveal": "Ofgem and the government have no £-per-household figure. Estimates run from £35 a year less (Boston Consulting Group, quoted by the tech industry) to £317 a year more (the Scottish Greens).",
       "answer": "Nobody official knows yet. Ofgem, the government and the grid operator NESO have not published what data centres add to a household’s bill. It depends on who pays for the grid they need, and Ofgem is still writing those rules: it says it wants “a fair allocation of the cost of connecting new large-scale demand”. Under today’s rules, homes do share some of the cost. A business connecting to the local network no longer pays towards upgrading the wider network: 100% of those reinforcement costs are recovered through network charges that every bill payer pays. Even techUK, the tech industry’s trade body, says data centres’ need for more grid increases network charges on consumer bills. The queue is huge. Requests to connect new demand surged from 41 gigawatts to 125GW in under a year. Data centres make up 75.8GW of it, across 373 projects, though only 8.2GW is due to connect by 2030. For scale, Britain’s whole peak demand was 45 GW. Ofgem says the costs of speculative projects holding a place in the queue are borne by consumers, and has proposed a refundable fee of £237,500 to £712,500 per megawatt to weed them out. The government is also cutting electricity costs for data centres in its AI Growth Zones from April 2027: up to £24 per MWh off in Scotland, £16 in Cumbria and £14 in the North East, worth up to £80 million a year to a 500 MW data centre. It says this will cost other billpayers nothing, but hasn’t published how. If taxes cover it instead, ordinary people still pay, The Register points out. The two £ estimates point opposite ways. Boston Consulting Group, quoted by techUK, estimated that connecting 14 GW of data centres would cut £35 from every household’s yearly bill by 2035, by spreading grid costs over more users. The Scottish Greens, who oppose the projects, calculated that bills would rise by £317 a year if all 30 hyperscale data centres proposed for Scotland were built.",
+      "heads": [
+        [
+          "Under today’s rules",
+          "Who pays today"
+        ],
+        [
+          "The queue is huge",
+          "The queue"
+        ],
+        [
+          "The government is also cutting",
+          "Discounts for data centres"
+        ],
+        [
+          "The two £ estimates",
+          "Two estimates that disagree"
+        ]
+      ],
       "world": "What is moving bills now is the price of energy itself. From January 2027 the price cap for a typical home rises from £1,723 to £2,166 a year, and wholesale costs make up 56% of it. Network costs were £463 of the £1,641 cap in April 2026.",
       "you": false,
       "dontknow": [
@@ -19740,6 +19934,20 @@
       "plain": "Nobody has worked it out. The main charges are frozen until the end of 2028. After that it is disputed: regulators’ staff say new power plants could cost a home about $20 a month.",
       "reveal": "Bills rose about $43 a month since 2023; $16 of that was fuel. Georgia Power has agreed that data centres’ payments will put “downward pressure” of at least $15.00 a month on a typical bill in 2029 to 2031. That isn’t a promise that bills will fall.",
       "answer": "Nobody has worked it out, and the real test comes after 2028. Rate increases approved by the Georgia Public Service Commission added an average of $43 a month to Georgia Power customers’ bills since 2023. Part of that was a $16-a-month rise for fuel from June 2023, after gas prices jumped. Base rates are now frozen through December 31, 2028. Only fuel costs and storm repairs, mostly from Hurricane Helene, were left outside the freeze, and a deal on those in 2026 cut the average home bill by $4.03 a month. In December 2026 the commission ordered the utility’s largest customers, data centres among them, to pay their share of fuel costs. Homes and small businesses had been covering part of it: nearly $329 million from 2023 to 2025, by the commission staff’s estimate. Data centres are why Georgia Power is building so much. Its forecast has peak demand growing by 9,354 MW, from 16,236 MW to 25,590 MW, and in December 2025 the commission voted 5-0 to let it add 9,885 megawatts of new power. The utility has signed contracts with data centres for 7,900 megawatts. Who pays is the open question. Since January 2025, new customers using more than 100 megawatts can be charged on special terms, including the cost of power plants and lines built for them as construction goes ahead. The commission ordered that their payments must put “downward pressure” of at least $8.50 a month on the bill of a typical home using 1,000 kWh a month in 2029, 2030 and 2031, and Georgia Power has since agreed to raise that to $15.00. The utility describes it as about $180 a year in savings. But the commission’s own staff put the cost of the new plants at $3.4 billion a year, about $20 a month for a typical home before counting what data centres pay, and warned that without signed contracts “there is no guarantee those costs will not be passed on to existing customers”.",
+      "heads": [
+        [
+          "Base rates are now frozen",
+          "The freeze"
+        ],
+        [
+          "Data centres are why",
+          "Why so much is being built"
+        ],
+        [
+          "Who pays is the open",
+          "Who pays"
+        ]
+      ],
       "world": "Georgia isn’t part of PJM, the eastern US grid where estimates of data centres’ effect on bills already exist. Georgia Power plans and charges for its own power plants, so what homes pay depends on the commission’s decisions.",
       "you": false,
       "dontknow": [
@@ -19806,6 +20014,20 @@
       "plain": "For water, nobody knows: no data centre there publishes its use, and the state only starts publishing in 2027. The clearer strain is an old power grid that can’t keep up.",
       "reveal": "No measured figure exists. Microsoft holds a permit for 25 million litres a year at one site, and the industry says all of Mexico’s data centres use 833,614 litres a month. The state will publish data centres’ water use from 2027.",
       "answer": "Partly, and for water nobody can say, because nobody publishes the numbers. Querétaro is the centre of Mexico’s data-centre industry: it holds 202 MW of the country’s operating capacity, 72% of the total, by an industry study. The state counts 12 sites with 250 MW, and 18 more waiting to be built. The industry association expects capacity there to grow almost sevenfold by 2031. Water was short before the boom. CONAGUA’s official figures show more water is drawn from the Valle de Querétaro aquifer than it can give, by about 65.6 million cubic metres a year, and from the Valle de San Juan del Río aquifer by about 56.9 million. In December 2026, 49.2% of the state was in some level of drought, though 40.6% was only abnormally dry. How much data centres take is unknown. They don’t have to report it: the state’s secretary for sustainable development says they don’t face the same water-reporting duties as some factories, and because they count as service providers they don’t need an environmental impact report. The state says it will publish their water use from 2027. What exists is partial. Microsoft holds a permit to pump 25 million litres a year for one of its two data-centre units, equal to 24% of the spring water allotted to that municipality for public use. Microsoft says it buys water from private wells and uses water for cooling less than 15% of the year. Other data centres get water from state supplies or industrial parks’ existing permits, CONAGUA says. The industry association says all of Mexico’s data centres together use 833,614 litres a month, because 98% are cooled by air. That is its own figure, not audited. A widely repeated estimate from an El País investigation, that the new data centres could use 15 billion litres a year, 13% of the metro area’s use, is a modelled what-if, not a measurement. CONAGUA says it has no sanction cases against data centres for misusing water. Electricity is the clearer strain. The ageing grid isn’t enough for industry or for nearby villages, which sometimes lose power for days, but experts and the industry say data centres don’t cause the blackouts. CFE, the state power company, is adding 26.8 MW of capacity in Querétaro, including a new substation supplying 2 MW to Amazon. It had added 91.5 MW for industry by April and expects close to a thousand megawatts more from projects under way. Some finished sites have waited up to two years for a grid connection, says a former head of Mexico’s energy regulator.",
+      "heads": [
+        [
+          "Water was short before",
+          "Water"
+        ],
+        [
+          "How much data centres take",
+          "What is known about their water"
+        ],
+        [
+          "Electricity is the clearer",
+          "Electricity"
+        ]
+      ],
       "world": "By industry figures, Mexico has 279 MW of data centres in operation, and 212 MW of them are in Querétaro, far ahead of greater Mexico City’s 27.6 MW and Monterrey’s 24 MW.",
       "you": false,
       "points": {
@@ -19908,6 +20130,24 @@
       "plain": "Data centres pay about 39% of Loudoun County’s budget, and the home tax rate has generally been cut each year for ten years. Neighbours live with the noise, power lines and substations.",
       "reveal": "$1.2 billion in property tax in fiscal year 2026: 39% of the county’s overall budget. The adopted budget for 2027 counts on $1.3 billion, 40%.",
       "answer": "A lot of money, and a lot of building. Loudoun County, in Northern Virginia, has about half of the state’s data-centre industry. In fiscal year 2026, data centres paid $1.2 billion in property tax, 39% of the county’s overall budget, and the adopted budget for 2027 counts on $1.3 billion, 40%. Over the past ten years, the county has generally lowered its real property tax rate every year, from $1.145 per $100 of value in 2016 to $0.805 in 2026. It also warns that when this revenue stops growing, it may have to raise property or vehicle tax rates unless spending is held back. The building goes on. 58.3 million square feet of data centres, in 245 buildings, are built or under construction. Another 33.8 million square feet (114 buildings) are approved, and 21 million (54 buildings) are going through approval. Together they use at least 3 gigawatts at any moment, according to PJM, the regional grid operator, and more than 4,000 backup generators are permitted to serve more than 200 data centres. For neighbours, the costs are local. Noise complaints are among the most persistent issues residents raise with the county, often about a constant tone; the limit at a home’s property line is 55 dBA. New power lines run on steel towers typically 150 to 180 feet tall, and the county had 95 existing and proposed substations as of March 2026. Data centres use 9% of the county’s drinking water on an average day. Loudoun Water also delivered more than 750 million gallons of treated wastewater for reuse, to roughly 40 customers, in 2025. The Piedmont Environmental Council, a conservation group, says data centres’ drinking-water use tripled over four years, to nearly 952 million gallons in 2025. The county has slowed things down. Since March 18, 2025, a new data centre needs special approval instead of being allowed by right, and on November 17, 2026 the board paused decisions on new data-centre and substation applications for up to 12 months.",
+      "heads": [
+        [
+          "In fiscal year 2026",
+          "Tax"
+        ],
+        [
+          "The building goes on",
+          "How much is being built"
+        ],
+        [
+          "For neighbours, the costs",
+          "What neighbours notice"
+        ],
+        [
+          "The county has slowed",
+          "The pause"
+        ]
+      ],
       "world": "Northern Virginia holds 13 percent of the world’s reported data-centre capacity, and data centres used about 31% of Virginia’s electricity in 2025, by the state’s energy plan.",
       "you": false,
       "points": {
@@ -20002,6 +20242,16 @@
       "plain": "Yes, by the best estimates: about 650 early deaths in the US in 2023, nearly two a day. Most of the pollution comes from the power plants that supply them, often far away.",
       "reveal": "The newest study estimates about 650 early US deaths in 2023, from the power plants that supply data centres. It is a computer model, not a count.",
       "answer": "Yes, by the best estimates. Nobody can point to each death: scientists work out the number with computer models. The newest study came out in November 2026. For 2023, it puts the number at about 650 early deaths in the US, in a range of 559 to 740. An earlier study, by UC Riverside, Caltech and others, got about 433 for the same year. Both count all data centres, not only AI. Most of this comes from the power plants that supply data centres, above all those burning gas and coal, not from the buildings themselves. The pollution travels, so people who live far from any data centre are affected too. Close to a data centre, less is known. In Memphis, xAI ran gas turbines beside its data centre, and they give off gases that help make smog. University of Memphis researchers worked out that fine-particle pollution nearby would rise by only about 1%. Satellite data showed no significant change around that first site. But near the company’s second and larger site, a mile over the state line, researchers at MIT found a strong rise in these gases after it began operating. They measured the gases, not deaths. A law group that opposes xAI’s turbines disagrees about the wider area: it says the 41 permanent turbines planned there could do over $30 million of harm to health a year.",
+      "heads": [
+        [
+          "The newest study came",
+          "What the studies count"
+        ],
+        [
+          "Close to a data centre",
+          "What happens close to one"
+        ]
+      ],
       "world": "In the newest study, data centres accounted for 3.8% of the electricity made in the US but caused 5.3% of the deaths from power-plant air pollution. That is because much of their extra electricity came from fossil fuels. The UC Riverside team’s forecast is about 1,300 deaths in 2028 if data centres grow fast.",
       "you": false,
       "why": "Separate research teams, using different models, both find hundreds of early deaths a year in the US. But people often picture the neighbours of a data centre. The estimates are mostly about power plants, and about people spread over many states.",
@@ -20172,6 +20422,20 @@
       "plain": "Partly. One US study found homes within a mile of a big new data centre lost about $7 in every $100 of value. Others found no loss, or even higher prices nearby.",
       "reveal": "One study found a 7.2% fall within a mile of big new data centres. Another found that homes nearer to data centres in Northern Virginia sold for more.",
       "answer": "Partly. The studies disagree, and they look at different things. A UC Berkeley working paper looked at homes near large new data centres, and compared them with similar areas that got one later. Prices within a mile (about 1.6 km) fell by 7.2% on average, and within 3 miles by 3%. A Princeton student’s thesis on Virginia and Texas found a smaller fall, 1.3 to 1.8%, near mid-size and large sites. It found no clear effect near small ones. Other studies found no loss. Realtor.com, a property website, compared 43 US ZIP code areas that gained a large data centre with similar areas that didn’t. Home values moved in the same way in both. George Mason University studied 2023 home sales in Northern Virginia, which has many data centres. Homes closer to a data centre sold for more, even after allowing for things like size and age. One of its authors says useful things nearby, and good planning, may be part of the reason. A working paper on Loudoun County, in the same area, found the opposite: homes within half a mile of a data centre that had been announced sold for about 2.8% less than similar ones a little farther away, Newsweek reports.",
+      "heads": [
+        [
+          "A UC Berkeley working",
+          "Studies that found a fall"
+        ],
+        [
+          "Other studies found no",
+          "Studies that found no loss"
+        ],
+        [
+          "A working paper on",
+          "Loudoun County"
+        ]
+      ],
       "world": "Studies of wider areas disagree too. One US working paper found that house prices rose in counties where data centres grew, and electricity prices rose later. Another found that three years after a data centre was announced, growth in house prices was 3.1 percentage points lower than in places without one. Prices across a whole county can also rise while the nearest streets lose value.",
       "you": false,
       "why": "The word “will” is too sure. The clearest losses are close to large data centres, and the Berkeley paper found bigger ones around the first large site in an area. Small sites, and some places that already have many, may see no loss at all.",
@@ -20495,6 +20759,20 @@
       "plain": "Nobody publishes the total. One Google site used up about 541 million litres in 2025, about 17% more than the year before. After a court ruling, Google’s next site there is to be cooled with air, not water.",
       "reveal": "About 541 million litres, or about 1.5 million a day, by Google’s own count. Nobody publishes a total for all of Santiago’s data centres.",
       "answer": "Nobody publishes a total, so nobody can say how much of Santiago’s water data centres take. One company gives figures for its own two sites, and one of them uses far more than the other. Google says its data centre in Quilicura, on the edge of Santiago, used up 143.0 million US gallons in 2025, about 541 million litres. That is about 17% more than in 2024. It took in more, 278.2 million gallons, and sent about half of that back. Google also says its water projects put more water back into the Maipo river basin in 2025 than this site used up. The biggest argument was about a second Google site, in Cerrillos. The original plan was to pump 169 litres a second from the aquifer under central Santiago, BioBioChile reports. In February 2024 an environmental court partly cancelled its approval, because the file didn’t show that the aquifer would be safe. Google dropped that design. In July 2026 it handed in a new plan that cools with air instead. A researcher at Andrés Bello University says cooling with air uses more electricity. The authorities have said the new plan can go ahead without a full environmental assessment. That is because of a rule change in January 2026: a site can now store up to 1,000 tonnes of fuel before it needs one, up from 80. Residents and other groups object, and have asked the Inter-American Commission on Human Rights to make Chile explain the change. On electricity, the grid operator expects data centres’ demand to grow from 325 MW in 2025 to 1,207 MW in 2030, about 3.7 times.",
+      "heads": [
+        [
+          "Google says its data",
+          "Google’s site in Quilicura"
+        ],
+        [
+          "The biggest argument was",
+          "The argument over Cerrillos"
+        ],
+        [
+          "On electricity, the grid",
+          "Electricity"
+        ]
+      ],
       "world": "Data centres worldwide used about 1.5% of electricity in 2024 (IEA). In Chile it is less than 1% of the country’s energy, by the industry association’s own estimate.",
       "you": false,
       "why": "Chile has 36 data centres running and another 34 planned, most of them around Santiago. That is also where water is short: studies by the University of Chile find that more is pumped from the region’s aquifers than flows back in.",
@@ -20588,6 +20866,16 @@
       "plain": "Nobody measures it. One industry estimate for all of India comes to about as much a day as the city of Visakhapatnam receives. More than half the sites are in places already short of water.",
       "reveal": "About 150 billion litres, by one industry estimate. It could be about 358 billion by 2030. Nobody has measured either.",
       "answer": "Nobody measures it, so nobody can say for sure. An industry estimate puts all of India’s data centres at about 150 billion litres of water in 2025, and about 358 billion by 2030. That is about 411 million litres a day in 2025, close to the 410 million that the city of Visakhapatnam receives. In March 2026 the government told Parliament that it had received no concerns about data centres’ water. In Bengaluru, the water board says it has not tracked the water it supplies to data centres. Its records showed about 129,000 litres a month for five of them in late 2025, a magazine reported. The state’s IT department estimates about 4 million litres a day for the 32 sites in Karnataka. A hydrologist at WELL Labs puts Bengaluru’s alone at about 20 million, five times as much. He says they mostly use groundwater. The biggest argument is in Visakhapatnam, where Google and Adani are building a $15 billion site. The city receives about 410 million litres a day and needs about 480 million, so it is already short of about 70 million. Google and its partner say they will cool with air to use less water. The state’s IT minister says the city’s drinking water won’t be touched, and that the water will come by pipeline from an industrial allocation. But local news reports that the state told the High Court it would come through the rural water supply scheme. Hum couldn’t find out which is right. In August 2026 the court refused to stop the building work, but questioned the approvals. In October it let the work go on at the developer’s own risk while the case continues.",
+      "heads": [
+        [
+          "In Bengaluru, the water",
+          "Bengaluru"
+        ],
+        [
+          "The biggest argument is",
+          "Visakhapatnam"
+        ]
+      ],
       "world": "India’s data centres used electricity equal to less than 1% of what the country generated in 2024, by one research firm’s estimate. Worldwide, data centres used about 1.5% of electricity (IEA).",
       "you": false,
       "why": "More than half of India’s data centres, running or planned, are in places where water is already under high stress. And no public body counts what they use, so residents, companies and officials argue with different numbers.",
@@ -20750,6 +21038,20 @@
       "plain": "Not now. Eskom has power to spare and is looking for buyers, data centres among them. But it warns that the country could run short after 2030, when old coal plants are due to have closed.",
       "reveal": "More than 550 days, since May 2025, by Eskom’s count. The power company now has more than it can sell.",
       "answer": "Not for now. By November 2026 the country had gone more than 550 days without load shedding, Eskom says. The power company has up to 5 GW to spare, for the first time in more than ten years. It is looking for buyers, and data centres are on its list: it expects around 2 GW of them to connect by its 2029 financial year. One research firm, Electron Intelligence, expects slower growth: about 7.77 TWh a year more by 2035. That is about 4.6% of what Eskom expects to sell in its financial year to March 2027. After 2030 it is less sure. Several of Eskom’s coal plants are due to close between 2027 and 2030, and Eskom itself says its studies show too little power after 2030. New data centres would add to what is needed. How many there are now depends on who counts. One news agency says more than 50, with 350 MW. A group of campaigners says more than 60, with about 500 MW. Water is the other worry. Teraco, the largest operator, says a site with closed-loop cooling uses about as much water in a year as an average restaurant. Five civil society groups aren’t convinced. By their estimate, sites proposed in Cape Town could use more than 4.4 billion litres a year with ordinary cooling, and they have asked for a national inquiry. There are no official statistics on what data centres use, for power or water.",
+      "heads": [
+        [
+          "After 2030 it is less",
+          "Later on"
+        ],
+        [
+          "How many there are",
+          "How many there are"
+        ],
+        [
+          "Water is the other",
+          "Water"
+        ]
+      ],
       "world": "Data centres used about 1.5% of the world’s electricity in 2024 (IEA). All of Africa’s used about 1.6 TWh in 2025, about 0.33% of the world’s data-centre electricity.",
       "you": false,
       "why": "Load shedding was brought in because ageing power plants and lines couldn’t keep up with demand. Now Eskom’s plants run better, and people buy less from it, partly because so many have put up solar panels. That is why there is power to spare.",
@@ -20817,6 +21119,16 @@
       "plain": "About 1.6% in 2025, says China’s energy agency. Its data agency says 1.9%. The energy agency expects about 6% in 2030. Independent forecasts are much lower.",
       "reveal": "The National Energy Administration says 170 TWh. The National Data Administration says 196 TWh. Neither explains the gap.",
       "answer": "Between 1.6% and 1.9% in 2025, by two government counts. China’s National Energy Administration says computing centres used 170 TWh, or 1.6% of all electricity used. The National Data Administration says computing facilities used 196 TWh, or 1.9%, and that this grew by 18.1% in a year. The two differ by 26 TWh, and Hum found no official explanation. Figures for 2024 also differ. Caixin, a Chinese business news site, reported 140 TWh. The International Energy Agency’s estimate was about 100 TWh. The energy agency also publishes monthly figures for a group it calls internet data services. That group used about 99 TWh from January to November 2026, 40.3% more than a year earlier. That is about 1% of China’s electricity (Hum’s arithmetic). It is well below the yearly counts, so it does not seem to cover every data centre. Forecasts are even further apart. The National Energy Administration expects about 800 TWh in 2030, around 6% of the country’s electricity. That is about 4.7 times its count for 2025. Rystad Energy, a consultancy, expects 289 TWh in 2030, counting projects announced so far. A BloombergNEF analyst expected 400 TWh, and not until 2035. China’s electricity is still mostly made from fossil fuels: 58% in 2025, down from about 62% in 2024, says Ember. A government plan from 2024 says more than 80% of the electricity for new data centres in the national computing hubs should be green by the end of 2025. Data centres are encouraged to buy green power and green certificates to raise their share. The energy agency says new data centres in places such as Horinger in Inner Mongolia and Qingyang in Gansu already get more than 80% of their electricity from green power. In April 2026 China’s leadership named digital infrastructure, for the first time, as one of five main areas for saving energy.",
+      "heads": [
+        [
+          "Forecasts are even further",
+          "What is forecast"
+        ],
+        [
+          "China’s electricity is still",
+          "Where the electricity comes from"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). China’s share is close to that. But China uses so much electricity, about 10,368 TWh in 2025, that a small share is a large amount.",
       "you": false,
       "why": "The agencies use different names for what they count: computing centres in one, computing facilities in use in the other. Hum could not check whether they cover the same sites.",
@@ -20935,6 +21247,24 @@
       "plain": "About 2.4% in 2024, by one estimate. Hum found no official count. By 2035 new data centres could add about 6% of all the electricity Japan uses today, says the national grid planner.",
       "reveal": "About 19 TWh, says the consultancy Wood Mackenzie. Another firm’s estimate for 2022 was less than half of that. Hum found no official count.",
       "answer": "About 2.4% in 2024, by one estimate. Hum found no official count. The consultancy Wood Mackenzie puts Japan’s data centres at 19 TWh in 2024. OCCTO, the body that plans the national grid, counts about 805 TWh for the whole country. Dividing one by the other gives about 2.4% (Hum’s arithmetic). Estimates disagree. Fuji Chimera, a research firm, told a government meeting that data centres used 8 TWh in fiscal 2022, a little over 0.8%. New and larger data centres will add to this. OCCTO expects 4.8 TWh more in fiscal 2026 and 49.4 TWh more by fiscal 2035. That extra alone is about 6% of what all of Japan uses today. In January 2026 OCCTO said building delays and design changes were pushing the growth back. The forecast adds about 6.6 GW to demand at the busiest time by 2035. The government wants more: over 20 GW of extra data-centre capacity by fiscal 2035. Capacity is the most a site can draw, not what it uses. Around 90% of Japan’s data centres are near Tokyo and Osaka, says the property firm JLL. By March 2025 data centres had applied to Tokyo’s grid company, TEPCO Power Grid, for about 12 GW. That is about 22% of the area’s highest demand, but an application is not a building. In places such as Inzai, near Tokyo, getting enough power will likely take 8 to 10 years, says an executive at NTT Data, a data-centre company. TEPCO Power Grid has asked to change its terms from April 2027, so that it can take back capacity that customers reserve and don’t use as planned. Since April 2026 data-centre companies must report their goals and results on energy, and new sites have an efficiency standard. In December 2026 the government promised guidelines by mid-2027 on noise, generator exhaust and waste heat. In Akishima, a Tokyo suburb, residents sued the developer GLP on 25 December 2026 to stop a site planned for eight data centres and some logistics centres. Their lawyers cite the developer’s own forecast of about 3.63 billion kWh a year, roughly six times what the city uses. GLP Japan declined to comment on the lawsuit. When Hum looked, at the end of 2026, there was no ruling.",
+      "heads": [
+        [
+          "New and larger data",
+          "What is forecast"
+        ],
+        [
+          "Around 90% of Japan’s",
+          "Where they are, and the queue"
+        ],
+        [
+          "Since April 2026 data-centre",
+          "The rules"
+        ],
+        [
+          "In Akishima, a Tokyo",
+          "The lawsuit in Akishima"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). By this estimate Japan’s 2.4% is above the world average. About 67% of Japan’s electricity was made from fossil fuels in 2025, says Ember.",
       "you": false,
       "why": "Data centres answer faster when they are close to the people who use them, so most are near big cities. As they have moved closer to homes, more residents have objected.",
@@ -21044,6 +21374,24 @@
       "plain": "9.28% in September 2026, says the energy regulator. That is about 1 part in 11, and it is growing fast. The government expects 31% in Peninsular Malaysia by 2035.",
       "reveal": "The Energy Commission gave the figure in September 2026. In 2025 it was 4% in Peninsular Malaysia, by the government’s figures.",
       "answer": "9.28%, the Energy Commission, Malaysia’s energy regulator, said in September 2026. That is about 1 part in 11. It can move with the weather, because cooling takes more energy when it is hot. Growth has been quick. The government’s figures put data centres at 4% of the electricity used in Peninsular Malaysia in 2025. In July 2026 the energy ministry expected 7% for 2026, about 10.5 TWh, and 31% by 2035, about 73 TWh. That would be about 7 times as much in nine years. It is a forecast, not a plan. By August 2026 data centres had approval for 12.3 GW of supply. For scale, the highest demand in Peninsular Malaysia is about 21.3 GW, so the approvals add up to about 58% of it. But approved is not built. The country has approved 117 data centres, and 55 are running. Those with contracts used 58.5% of the power they had contracted for in August 2026, about 1,374 MW. Who pays is an open question. Since July 2025 the largest users have had their own electricity price. Analysts think data centres pay around 60 sen a kWh, about a third more than the average base price of 45.40 sen. Ministers say data centres pay market rates without subsidies, and that their extra costs will not be unfairly passed on to other customers. The economist Anthony Dass warns that some wider costs could still be shared with households. Coal made 58.6% of Peninsular Malaysia’s electricity in 2025, and gas 33.1%. To meet the demand the government is keeping some existing power stations running for longer and asking for bids to build more gas power. Data centres must use at least 30% renewable energy, and the regulator is still writing the detailed rules. There is no fixed limit on how much electricity they may use, and the government says it does not plan a blanket ban on new ones.",
+      "heads": [
+        [
+          "Growth has been quick",
+          "How fast it is growing"
+        ],
+        [
+          "Who pays is an open",
+          "Who pays"
+        ],
+        [
+          "Coal made 58.6%",
+          "Where the electricity comes from"
+        ],
+        [
+          "Data centres must use",
+          "The rules"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). Malaysia’s share is several times that. Johor, the state next to Singapore, has more data-centre projects than any other: 55.",
       "you": false,
       "why": "Singapore paused new data centres between 2019 and 2022, and many companies looked elsewhere in the region. Johor is next door, with more land, power and water.",
@@ -21143,6 +21491,24 @@
       "plain": "Not today. Data centres running in Johor are approved for about 1% of its treated water. But the water minister expects demand by 2030 to reach nearly a fifth of what the state makes now.",
       "reveal": "The state approved 21 million litres a day for 19 data centres, out of 2,034 million it makes. The minister expects demand of 384 million litres a day by 2030.",
       "answer": "Not today, by the state’s own figures. In November 2026 Johor said it had approved 21 million litres of treated water a day for the 19 data centres running there. They had first asked for 73 million. The state makes about 2,034 million litres a day, so that is about 1%. The worry is what comes next. The federal water minister expects data centres in Johor to need 384 million litres a day by 2030. That is about 19% of the treated water the state makes now, and about 18 times what is approved for today’s sites. It is a forecast of demand, not a promise of supply. Johor has 55 data-centre projects at different stages, the most of any state. The state has tightened its rules. In November 2025 the state said it would stop approving Tier 1 and Tier 2 data centres, the more basic kinds, because of their water use. Officials also asked investors to hold back water-cooled expansions until mid-2027, the South China Morning Post reported. In March 2026 the chief minister said the state would approve new sites if they are cooled by air, which needs little water. In December 2026 the federal government said it would not consider a data centre where water is short or people who already use it could lose out. The water regulator, SPAN, has set no limit on the total volume. Data centres pay their own water price, RM5.30 to RM5.38 a cubic metre. Some use other water. DayOne treats river water, at most about 10 million litres a day. In February 2026 more than 50 people protested at a building site in Gelang Patah over pollution, health and water. ZDATA, whose data centre is on the site, says it is not the source of the dust or of water shortages. It says the site is designed to use reclaimed water, not the public supply. Two towns in Johor, Simpang Renggam and Benut, had water cuts of up to 48 hours in February 2026. The chief minister said dry weather was the cause and that no data centres are in those towns. He rejects claims that data centres will lead to water cuts.",
+      "heads": [
+        [
+          "The worry is what",
+          "What is forecast"
+        ],
+        [
+          "The state has tightened",
+          "The rules"
+        ],
+        [
+          "Data centres pay their",
+          "What they pay, and river water"
+        ],
+        [
+          "In February 2026 more",
+          "Protests and water cuts"
+        ]
+      ],
       "world": "Across Johor, Selangor and Negeri Sembilan, data centres reported using 28.68 million litres a day in January 2026. Approvals in the three states add up to 445.04 million litres a day by 2030. Approved water is not the same as water used.",
       "you": false,
       "why": "Data centres can need a lot of water to cool their computers. Parts of Johor had water cuts in a dry spell in early 2026, and residents worry about losing supply.",
@@ -21239,6 +21605,24 @@
       "plain": "About 6% in 2024-25, by Hum’s sum from a Harvard-led study of the largest sites. An older estimate said 1.58% in 2023. Nobody measures the total. Far more is under contract.",
       "reveal": "The study puts Ohio’s 38 largest data centres at about 9 TWh in a year, out of roughly 150 TWh used in the state. EPRI had estimated 1.58% for all of them in 2023.",
       "answer": "Nobody measures it, and the estimates are far apart. A Harvard-led study, published in November 2026, looked only at the largest data centres. It estimates that 38 of them in Ohio used about 9 TWh in the year to April 2025. That is about 6% of Ohio’s electricity (Hum’s arithmetic). Grist reports that the study is likely an undercount, because it covers only the large sites its authors could verify. EPRI, a US electricity research institute, had a much lower figure for 2023: 1.58%, or about 2.4 TWh, for all of the state’s data centres. The power company’s own figure falls between the two. AEP Ohio says demand from data centres in central Ohio grew from 100 MW in 2020 to around 600 MW in 2024. At full power all year, 600 MW would come to about 5.3 TWh. More is coming, but how much is disputed. An Ohio State University study says six big companies could use more than 15 TWh a year in Ohio by 2030, about one-tenth of all the electricity sold there in 2024. That is a scenario, not a precise forecast. AEP Ohio, the state’s largest power company, has signed contracts for 17.8 GW of data-centre demand, to come online by 2035. A contract is not a building, and critics question these forecasts. In July 2025 the state regulator, PUCO, approved a rule for new, large data centres in AEP Ohio’s area. They must pay for at least 85% of the capacity they sign up for, for up to 12 years, even if they use less. Amazon, Google, Microsoft and Meta opposed the deal behind it. Requests then fell from 30 GW to 5.6 GW, E&E News reports. For homes, a University of Pennsylvania researcher estimates that data centres added about $10 a month to bills in Ohio between mid-2025 and mid-2026. Some sites bring their own power. In 2025 the state’s siting board approved, or was asked for, over 2,000 MW of plants that serve one user directly. In June 2026 it approved a 250 MW gas plant for a Meta data centre in Licking County. On 31 December 2026 the governor signed a data-centre law. It should start to apply about 90 days later. Power companies won’t be allowed to charge other customers for what it costs to serve data centres. Many new ones over 100 MW will have to offset the power they take from the grid. New tax breaks will be capped at 50%, and water use will have to be reported. Secrecy agreements with local officials will be banned. Tax deals already signed stay as they are. Supporters called it historic. Critics said it gives large tax breaks without enough protection for the public.",
+      "heads": [
+        [
+          "More is coming, but",
+          "What is planned"
+        ],
+        [
+          "In July 2025 the",
+          "Who pays"
+        ],
+        [
+          "Some sites bring their",
+          "Their own power plants"
+        ],
+        [
+          "On 31 December 2026",
+          "The new law"
+        ]
+      ],
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). By Hum’s sum Ohio is above both. By EPRI’s older estimate it was close to the world’s average.",
       "you": false,
       "why": "Most of Ohio’s data centres are in the middle of the state, around Columbus. The state’s consumer advocate says land, power lines and nearby customers draw them there. The state also gives them tax breaks, worth nearly $1.6 billion in 2025. In May 2026 the governor stopped taking new requests for them while lawmakers studied the issue. The new law brings them back at half the size, and makes them automatic for sites that meet its conditions.",
@@ -21359,6 +21743,24 @@
       "plain": "About 3.7% in 2023, by one estimate, and another study comes out about the same. The state plans for far more by 2040. Nobody publishes a measured total, but a new law makes data centres report their use.",
       "reveal": "EPRI estimates 9.3 TWh. A report by Next 10 and a University of California researcher says 10.8 TWh, about 3.8% by Hum’s sum. Both are estimates, not meter readings.",
       "answer": "About 3.7% in 2023, by one estimate. That is from EPRI, a US electricity research institute: about 9.3 TWh, the third most of any state after Virginia and Texas. A second report, by the think tank Next 10 and a University of California researcher, says 10.8 TWh for the same year, up from 5.5 TWh in 2019. That is about 3.8% of the state’s electricity (Hum’s arithmetic). Its co-author says such reports are made “pretty much in the dark”, because there is almost no information. In one city the share is far higher. Santa Clara, in Silicon Valley, runs its own electricity company. It says its 58 data centres use 55% of the power. The state expects a lot more. The California Energy Commission plans for about 40 TWh a year from data centres by 2040, and 57 TWh in its high case. In December 2025 utilities had signed agreements for 5 GW, applications for 9.6 GW and first questions about 8.6 GW. A request is not a building, and some of the applications are for sites in Nevada. In early 2026 data centres made up about 2% of the highest demand on the state’s main grid. The commission expects 9% by 2040. In September 2026 the governor signed seven laws. Three move the cost of new power equipment from homes to data centres, three make them share facts such as their water use, and one ends their blanket exemptions from environmental review. Under one of them, data centres must report their energy use to the commission every month. The industry’s group warns that more rules could push data centres out of the state. Voters in Monterey Park, near Los Angeles, banned them in 2026. Data centres used 2,302 acre feet of water on site in 2023, Next 10’s report estimates, about what almost seven thousand California homes need in a year. Clean sources made 66% of California’s electricity in 2025, the state says, up from 62% the year before.",
+      "heads": [
+        [
+          "In one city the",
+          "Santa Clara"
+        ],
+        [
+          "The state expects a",
+          "What is planned"
+        ],
+        [
+          "In September 2026 the",
+          "The new laws"
+        ],
+        [
+          "Data centres used 2,302",
+          "Water and clean power"
+        ]
+      ],
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). California is above the world’s average and, on these estimates, a little below the country’s.",
       "you": false,
       "why": "Data centres grew up with Silicon Valley. Santa Clara says the world’s first modern data centre was built there in 1996, and that its electricity costs 33% to 57% less than its neighbours’.",
@@ -21464,6 +21866,28 @@
       "plain": "In Memphis, yes: for 15 turbines, since July 2025. Just over the state line, up to 69 have run without one. A judge says they were not exempt, but the case isn’t over. The company has agreed to remove them by July 2027.",
       "reveal": "Mississippi called them “temporary” and “mobile”, so exempt. In October 2026 a federal judge disagreed and let the NAACP’s lawsuit go ahead. It is not a final ruling. The company has agreed to remove all 69 by July 2027.",
       "answer": "In Memphis, yes. Across the state line, not for the temporary ones. xAI, Elon Musk’s AI company, is now part of SpaceX. In July 2025 the Shelby County Health Department gave xAI a permit for 15 gas turbines at its first Memphis data centre, Colossus 1. Before that it ran as many as 35 without one, says the Southern Environmental Law Center, a legal group acting against the company. The health department had said it had no power over “mobile” turbines that run for less than 364 days. The company said the site would be the lowest emitting of its kind in the country. Groups appealed, and in December 2025 the county’s air pollution board dismissed the appeal as moot, meaning there was nothing left to decide. The bigger dispute is just over the state line, in Southaven, Mississippi, where a gas plant powers the second data centre, Colossus 2. Mississippi has let up to 69 turbines run there without permits since August 2025, because it counted them as temporary and mobile. The NAACP, a civil rights group, sued in 2026. On 30 October 2026 a federal judge wrote that the plant “was not (and is not) exempted” from needing a permit, and let the case proceed. That is not a final ruling. The US Justice Department took the company’s side. Mississippi’s environment agency says the order does not bind it and can be appealed. In early December the judge had not yet decided whether to stop the turbines while the case goes on. The company has agreed with the agency to remove all 69 by July 2027. It is building 41 permanent turbines instead, and those have a permit. Opponents challenged it, and in November 2026 the state’s permit board kept it by 6 votes to 1. A study by MIT and Carbon Mapper, from satellite data, estimates that the Southaven plant gave off about 870 kilograms of nitrogen oxides an hour, gases that help make smog. That is 19 times what the researchers would expect with standard pollution controls. As of July 2026, 14 of the 69 turbines had such controls. The company says monitoring shows that the air meets federal standards. Neighbours in Southaven are suing over the noise. The sites also use the grid. TVA, the region’s public power company, approved 150 MW in 2024 and another 150 MW in February 2026. In November 2026 it connected Colossus 2, which Musk says adds nearly a gigawatt. In August 2026 TVA approved rates about 10% higher for data centres, phased in over three years. In October 2026 Memphis paused approvals of new data centres for 135 days, but those already running can continue. The city has promised 25% of the property tax xAI pays it to the neighbourhoods nearby: $3.3 million.",
+      "heads": [
+        [
+          "In July 2025 the Shelby",
+          "The first site, in Memphis"
+        ],
+        [
+          "The bigger dispute is",
+          "The second site, in Mississippi"
+        ],
+        [
+          "A study by MIT",
+          "What is in the air"
+        ],
+        [
+          "The sites also use",
+          "Power from the grid"
+        ],
+        [
+          "In October 2026 Memphis",
+          "Memphis’s pause and the tax"
+        ]
+      ],
       "world": "Few data centres have run this way so far. In June 2026, about 2 GW of gas generators powered four US data centres, xAI’s sites among them, Grist reports. Another 143 GW of gas plants are proposed for US data centres, by the count of the Environmental Integrity Project, a watchdog group. Global Energy Monitor counts 189 GW. Many may never be built.",
       "you": false,
       "why": "xAI didn’t wait for the grid. Fortune reported in January 2025 that it had fired up its own generators while the city’s utility worked on the first power it had asked for.",
@@ -21574,6 +21998,20 @@
       "plain": "About 5% of the Netherlands’ electricity in 2025, up from 1.5% in 2017. The power grid is full in many places, and data centres are almost a third of the power on the waiting list.",
       "reveal": "5,664 GWh, by the statistics office’s provisional count. In 2017 it was 1.5%. In 2024 only Ireland had a higher share in the EU.",
       "answer": "About 5% of the Netherlands’ electricity consumption in 2025: 5,664 GWh, or about 5.7 TWh. This is a provisional count by Statistics Netherlands (CBS), of electricity delivered to data centres over the public grid. In 2017 the share was 1.5%. There are about 200 data centres, but around 50 large ones take about 90% of the electricity. One Microsoft site near Middenmeer, in the province of North Holland, used 1.17 TWh in 2025. That is about 1% of all the electricity the country used. Google also has very large sites but does not publish what each one uses. It told the broadcaster NOS that this is information competitors could use. What people argue about most is the power grid. It is full in many places, so new users wait in a queue. In October 2026 the grid operators said data centres are almost a third of the power on the waiting list: 15 GW. They asked the government to choose where data centres can still go, and how many. The data centres’ trade body says the 15 GW says little about how many will be built. Because the wait is about ten years, it says, companies ask early and ask for a lot. In April 2026 a court ruled that TenneT, the national grid operator, did not have to connect one data centre straight away. TenneT had made promises, but no contract was signed. TenneT expects data centres to use 10% to 15% of Dutch electricity by 2030, DutchNews reports. There is a national rule for the very largest ones. Since 1 January 2024, a data centre that covers more than 10 hectares and also asks for 70 MW or more can only be built in parts of two municipalities: Hollands Kroon and Het Hogeland. A powerful one that covers less land is not caught by the rule, and that is the case for a new one in Amsterdam. In August 2026 the government said it was looking at making the rule stricter. The trade body says at least seven very large data centres are still coming. In 2025, 49% of what was generated in the Netherlands came from renewable sources and 48% from fossil fuels.",
+      "heads": [
+        [
+          "What people argue about",
+          "The full grid"
+        ],
+        [
+          "There is a national rule",
+          "The rules"
+        ],
+        [
+          "In 2025, 49% of",
+          "Where the electricity comes from"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA). The Dutch share that year, 4.6%, was about 3 times as high. The Netherlands’ 5.7 TWh is about 1.2% of the 485 TWh that all the world’s data centres used in 2025 (Hum’s arithmetic).",
       "you": false,
       "why": "Amsterdam is one of Europe’s big meeting points for internet traffic, with Frankfurt, London and Paris. But the government says that land, clean electricity and room on the power grid are all scarce.",
@@ -21692,6 +22130,24 @@
       "plain": "Not across the country: cooling data centres takes about a thousandth of the drinking water. It can matter more in one place, and on hot, dry days, because that is when cooling needs water most.",
       "reveal": "About 1 million cubic metres a year, or 0.09%, by the government’s figure. Microsoft’s two sites near Middenmeer reported 37,143 m³ for 2025, about what 870 people use at home in a year.",
       "answer": "Not across the country, by the figures there are. The government says cooling data centres takes about 1 million cubic metres (m³) of drinking water a year, about 0.09% of all the drinking water used. Statistics Netherlands (CBS) found around 0.9 million m³ a year from 2018 to 2022, in a first study. The worry began near Middenmeer, in the municipality of Hollands Kroon in North Holland, where Microsoft and Google built very large sites. In 2021 a newspaper reported an estimate by officials: two data centres there used 4.6 million m³ of drinking water a year. The province said it had not published the study because the sample was too small and the conclusions were not well enough supported. PWN, the local water company, gave a much lower figure: 650,000 m³ in 2020 for all the companies it supplies with cooling water, or 0.6% of its deliveries. Now data centres have to report their own figures. For 2025, Microsoft reported 31,071 m³ of drinking water for its largest site in Hollands Kroon and 6,072 m³ for its second. Together that is about 37 million litres, about what 870 people use at home in a year (Hum’s arithmetic). Microsoft says these sites are cooled with water for less than 5% of the year. A bigger site does not always take more water. An older Iron Mountain data centre in Haarlem reported 124,000 m³ of drinking water. That is about 4 times as much as Microsoft’s largest site, with about a tenth of the electricity. Google’s site at Eemshaven, in Groningen, reported 2,001,013 m³ of water, but none of it was drinking water: it is cooled with surface water cleaned for industry. Local worries remain, for two reasons. The first is timing. Cooling needs most water on the hottest days, and at one data centre PWN saw a summer peak of twice the average month. In a shortage, though, cooling water is cut off first. The second is what comes next. In Amsterdam, Equinix’s plan asks for 274 million litres of water a year in its first stage and 1.1 billion litres when it is complete. That first stage alone is about 7 times what Microsoft’s two sites reported. Water companies can refuse. By law they do not have to deliver drinking water for industrial use, and one of them, Vitens, has decided not to connect new data centres in its area. In 2022 the minister for water said it is not desirable to cool data centres with drinking water.",
+      "heads": [
+        [
+          "The worry began near",
+          "How the worry began"
+        ],
+        [
+          "Now data centres have",
+          "What companies now report"
+        ],
+        [
+          "Local worries remain, for",
+          "Why some still worry"
+        ],
+        [
+          "Water companies can refuse",
+          "Who can say no"
+        ]
+      ],
       "world": "It differs a lot from place to place. Across all of Google’s data centres in the world, 81% of the water taken in 2025 was drinking-quality, by the company’s own figures. At Eemshaven it was none.",
       "you": false,
       "points": {
@@ -21791,6 +22247,28 @@
       "plain": "About 1% to 1.5% in 2024, by the figures of Eurostat and the government’s statistics office. Another state agency counts more. Far more is planned, and nobody knows how much will be built.",
       "reveal": "4.3 to 6 TWh, by the ministry’s statistics office. The state agency ADEME counts 8.16 TWh. By November 2025, data centres had contracts for about 14 GW of grid connections.",
       "answer": "About 1% to 1.5% of the electricity used in mainland France in 2024, or 4.3 to 6 TWh. That is the estimate of SDES, the statistics office of the ecology ministry. It found 471 data centres that each use more than 1 GWh a year. Together they used 4.3 TWh, 7% more than the year before. Smaller ones are hard to find, so the top of the range is an estimate. The Paris region, Île-de-France, takes 63% of the electricity. Eurostat, the EU’s statistics office, has a figure inside that range: 1.1% of France’s electricity in 2024. ADEME, the state agency for ecological transition, counts more: 8.16 TWh in 2024. That would be about 1.8% of France’s electricity (Hum’s arithmetic). What is counted makes a big difference. RTE, the grid operator, says buildings made to be data centres use 4 to 5 TWh, and that the total is 5 to 10 TWh if you add the computer rooms inside companies and public offices. What is planned is far bigger. On 1 November 2025, data centres had contracts with RTE for about 14 GW of grid connections. That is capacity, not energy, and a contract is not a building. RTE also says the data centres already connected use about 20% of the power they signed for. So the forecasts are wide. In December 2025 RTE’s two main paths gave 21 and 32 TWh in 2035. A year later its range was 15 to 40 TWh, and it wrote that there is no agreement on the future level. ADEME’s figure for 2035 is about 36.7 TWh if today’s trend goes on. RTE says France draws data centres with a good grid, plentiful low-carbon electricity and industrial sites close to fast internet lines. About 95% of the electricity generated in France in 2025 was low-carbon. Each kWh caused 19.6 g of CO₂, against a European average of 175 g. Arcep, the telecoms regulator, collects water figures from 23 operators that run about 160 data centres. Together they took 575,000 cubic metres in 2024, almost all of it drinking water. That was 15% less than in 2023. With the water used to make their electricity, the total is about 6.5 million cubic metres. A law of 26 May 2026 lets the state name some data centres as projects of major national interest. That can speed up planning and grid connections. In some places there is resistance. In Marseille, an RTE manager said data centres had begun to compete with other local projects, such as electricity for ships in the port, and some Green politicians asked for a pause on new ones.",
+      "heads": [
+        [
+          "What is counted makes",
+          "Why the counts differ"
+        ],
+        [
+          "What is planned is far",
+          "What is planned"
+        ],
+        [
+          "RTE says France draws",
+          "Where the electricity comes from"
+        ],
+        [
+          "Arcep, the telecoms regulator",
+          "Water"
+        ],
+        [
+          "A law of 26 May",
+          "The new law, and resistance"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so France’s share is close to the world average or a little below it. Its 4.3 to 6 TWh is about 1% to 1.4% of the 415 TWh that all the world’s data centres used that year (Hum’s arithmetic).",
       "you": false,
       "points": {
@@ -21907,6 +22385,28 @@
       "plain": "About 2.1% of Sweden’s electricity in 2024. Far more has been asked for. In December 2026 the grid operator stopped answering big new requests until the end of June 2027.",
       "reveal": "About 3 TWh a year, by the grid operator’s figure. Far more has been asked for, and in December 2026 the grid operator paused its answers to big new users.",
       "answer": "About 2.1% of Sweden’s electricity consumption in 2024, in Eurostat figures published by the Dutch statistics office. Svenska kraftnät, Sweden’s grid operator, puts today’s level at 3 TWh a year. That is about 2.2% of the 136 TWh it expects the country to need in 2026 (Hum’s arithmetic). It is less than researchers expected. In 2022 the research institute RISE estimated 2.8 to 3.2 TWh, and thought it would reach 4.0 to 4.4 TWh by 2025. In the same Eurostat figures, neighbouring Finland is at 3.1% and Norway at 1.6%. What companies now ask for is much bigger. On 1 December 2026, requests for new connections to the national grid came to 28,250 MW, and data centres were 8,200 MW of that, about 29%. A request is not a building, and MW is the size of a connection, not the electricity used in a year. The broadcaster SVT counted 13 planned data centres. If all of them ran at full power all year, they would use almost a quarter of the electricity Sweden produces today. Two of the largest, Google’s near Timrå and EdgeConneX’s in Skellefteå, are each planned for up to 1,000 MW. On 3 December 2026 Svenska kraftnät paused its answers to big new users. Until 30 June 2027, nobody who asks for 50 MW or more gets a decision. It makes an exception for those who help bring new power production to the same area. It says that if use grows faster than power production and the grid, this could harm Sweden’s electricity supply and its ability to compete. Power prices are the other worry. Svenska kraftnät’s own simulations show that a small part of the projects in the queue would be enough to affect prices strongly, unless more power is built, the business channel EFN reports. In Skellefteå, more than 5,000 people have signed a petition against the EdgeConneX plan, and neighbours worry about noise. The company says it will meet the noise limits in its permit. On prices, EdgeConneX points to the local power company, which it says does not expect a big rise. Agreements already signed are not affected by the pause. Forecasts differ a lot. The bank SEB expects 9.3 TWh in 2030, about 3 times today’s use. Svenska kraftnät’s scenarios for 2050 run from 9 to 41 TWh. About 93% of the electricity generated in Sweden in 2025 came from water, nuclear, wind and sun. Since 1 July 2023, data centres no longer get the lower energy tax they used to have.",
+      "heads": [
+        [
+          "What companies now ask",
+          "The queue"
+        ],
+        [
+          "On 3 December 2026",
+          "The pause"
+        ],
+        [
+          "Power prices are the",
+          "Prices and protests"
+        ],
+        [
+          "Forecasts differ a lot",
+          "What is forecast"
+        ],
+        [
+          "About 93% of the",
+          "Clean power and tax"
+        ]
+      ],
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Sweden’s 2.1% is above the world average. In the Netherlands it was 4.6% and in Ireland 21.3%, all in the same Eurostat table.",
       "you": false,
       "points": {
@@ -22447,6 +22947,24 @@
       "plain": "2.84% in 2023, by one estimate. New York was the first US state to pause big new data centres, by the governor’s order in July 2026. A law signed that December widens the pause to smaller ones for a year.",
       "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. Hum found no newer electricity figure for the state.",
       "answer": "2.84% in 2023, or about 4.1 TWh, by an estimate from EPRI, a US electricity research institute. Hum found no measured figure and no newer one for electricity. There are more data centres now: EPRI’s 2026 update puts the computing capacity in the state, crypto mining included, at 633 MW in 2023 and 964 to 1,206 MW in 2024. Even so, data centres have not been what pushes demand up there, the grid operator, NYISO, said in August 2026. Much more is planned. In August 2026 data centres and crypto mines asking for 12 GW, in 40 projects, were waiting for the grid operator’s review. It expects only about 3 GW of large users, factories included, to be built in the next 10 years. In July 2026 New York became the first US state to pause new data centres. An order from the governor stopped state environmental permits for those of 50 MW or more until the state has finished studying their effects, with no fixed date. On 23 December 2026 the governor signed a law that reaches smaller ones too. For one year, the state’s environment department may not give permits to data centres of 20 MW or more. Ones already being built are not covered, and the July order still stands beside the law. The order does not stop towns and cities from giving their own approvals. Many reports give 36 MW instead. That is part of a change the governor and lawmakers have agreed on, and lawmakers still had to pass it when this was written. It would also make the pause last until six months after the state’s study is done. New York’s December law also tells power companies to set separate rates for large data centres, which must carry the whole cost of serving them. The law has critics on both sides. The state’s Business Council said the law sends a message that New York is not “open for business”. Food & Water Watch, which campaigns against data centres, said the governor “sold us out” by agreeing to weaken it.",
+      "heads": [
+        [
+          "There are more data centres",
+          "What is planned"
+        ],
+        [
+          "In July 2026 New York",
+          "The pause"
+        ],
+        [
+          "Many reports give 36",
+          "A different number in the news"
+        ],
+        [
+          "New York’s December law",
+          "Who pays"
+        ]
+      ],
       "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). New York’s figure is for a year earlier and comes from another institute, so compare them only roughly.",
       "you": false,
       "points": {
@@ -22543,6 +23061,24 @@
       "plain": "Hundreds of US towns and counties, New York State, Singapore and Amsterdam, among others. In the US, one tracker found 95 places that made their pause longer and 24 that let it lapse with no new rules.",
       "reveal": "One tracker found 95 US places that made a pause longer, and 24 that let it run out with no new rules.",
       "answer": "Hundreds of places have, and many pauses are still running. In the US it is mostly towns and counties. FracTracker, a non-profit critical of data centres, had counted 674 pauses passed there by mid-November 2026. Another, run by the adviser Metro Colo, says more than 900 local governments have a pause or ban in force now. The pace is picking up: in the first seven months of 2026 US states and towns adopted nearly five times as many as in all of 2025, the International Energy Agency (IEA) says. FracTracker found 95 places that made their pause longer, and 24 that let it run out with no new rules. More than 50 pauses have been replaced by lasting rules or bans. Whole states rarely do it. New York did in July 2026. Oregon’s governor did in October, until 1 July 2027. Oregon’s covers air and water permits. The governor of Texas ordered a pause on environmental permits on 21 September 2026 and lifted it on 13 November. Maine’s lawmakers passed a pause of 18 months, and the governor vetoed it. Voters in Monterey Park, California, banned data centres outright in June 2026, with 88.33% in favour. Elsewhere, Singapore paused new ones in 2019, and lifted that in 2022 with limits on how much can be built. Amsterdam paused them for a year in 2019, let them back under strict conditions in 2020, stopped new ones again at the end of 2023, and in 2025 moved to keep that going until 2035. Around Dublin there was no official ban, but the grid operator said in 2022 that it would connect no new ones until at least 2028. New national rules came in December 2025, and in May 2026 the grid operator still called the area fully constrained. In September 2026 Thailand held back 117 projects waiting for approval while it wrote new rules. It asked the builders of 49 more to stop, which it had no power to order.",
+      "heads": [
+        [
+          "The pace is picking",
+          "How long they last"
+        ],
+        [
+          "Whole states rarely do",
+          "Whole states"
+        ],
+        [
+          "Voters in Monterey Park",
+          "A ban by vote"
+        ],
+        [
+          "Elsewhere, Singapore paused",
+          "Outside the US"
+        ]
+      ],
       "world": "Do pauses slow the boom? So far only a little, by one estimate. SemiAnalysis, which sells forecasts to the industry, said in September 2026 that local pauses and New York’s order really delayed about 2.3 GW of planned US capacity. It expected 38 GW to open in the US in 2027. That was before Oregon’s pause and New York’s law. Pauses are only part of the picture: Metro Colo lists 97 projects blocked or stalled, and some of those were refused or withdrawn. Brookings, a US research institute, says pauses won’t slow the national momentum behind projects already under way.",
       "you": false,
       "dontknow": [
