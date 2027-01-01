@@ -20,3 +20,10 @@ for (const path of ['/es', '/es/q/bottle-of-water', '/es/q/spain']) test(`${path
   const bad = (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'); expect(bad.map((v) => v.id)).toEqual([]);
   const img = await page.locator('meta[property="og:image"]').getAttribute('content'); expect((await request.get(new URL(img!).pathname)).status()).toBe(200);
 });
+
+test('the Share button answers in Spanish', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium'); await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+  await page.goto('/es/q/chile'); await page.getByRole('button', { name: 'Compartir' }).click(); await expect(page.locator('.share-done')).toHaveText('Copiado. Pégalo donde quieras.');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('https://humearth.org/es/q/chile');
+});
