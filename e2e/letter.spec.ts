@@ -145,7 +145,7 @@ test('On paper it is only the letter, as edited, in black, on one page', async (
 test('The meeting sheet and “What can I do” lead to it', async ({ page }) => {
   for (const from of ['/planned', '/q/what-can-i-do']) {
     await page.goto(from);
-    await page.locator('main a[href="/letter"]').click();
+    await page.locator('main a[href^="/letter"]').click();
     await expect(page.locator('h1')).toHaveText('Write to the people who decide');
   }
 });

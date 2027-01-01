@@ -126,6 +126,12 @@ ${inSpanish ? '<p class="no-print"><a href="/es/cerca" hreflang="es" lang="es">L
 <ol class="pl-ask">${QUESTIONS.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
 <p class="no-print"><a class="all-topic" id="pl-letter" href="/letter">Can’t go to the meeting? Put your questions in a letter</a></p>
 
+<h2>What the size can’t tell you</h2>
+<ul class="plain">
+<li><b>How much electricity it will really use.</b> The size is the most it can draw at one moment. Its use in a year depends on how many hours it runs, and how hard.</li>
+<li><b>How much water it will use.</b> That depends on how it is cooled, on the weather, and on whether you count water taken or <a href="/glossary#water-use">water that doesn’t come back</a>.</li>
+<li><b>Who pays for the grid it needs.</b> That depends on local rules and on its deal with the power company.</li>
+</ul>
 <h2 id="known">What is known</h2>
 <p>From data centres already running or being built. Yours may be different.</p>
 <dl class="gloss brief">
@@ -134,14 +140,6 @@ ${KNOWN.map(get).map((x) => `<div><dt><a href="${answerUrl(x.slug)}">${esc(x.q)}
 </dl>
 <div class="pl-places no-print"><h3>Is it in one of these places?</h3>
 <p class="jump">${PLACES.map(([slug, name]) => `<a href="${answerUrl(get(slug).slug)}">${esc(name)}</a>`).join('')}</p></div>
-
-<h2>What the size can’t tell you</h2>
-<ul class="plain">
-<li><b>How much electricity it will really use.</b> The size is the most it can draw at one moment. Its use in a year depends on how many hours it runs, and how hard.</li>
-<li><b>How much water it will use.</b> That depends on how it is cooled, on the weather, and on whether you count water taken or <a href="/glossary#water-use">water that doesn’t come back</a>.</li>
-<li><b>Who pays for the grid it needs.</b> That depends on local rules and on its deal with the power company.</li>
-</ul>
-
 <section class="pl-take" id="pl-take" aria-labelledby="take"><h2 id="take">Copy it, send it, print it</h2>
 <p class="pl-story" id="pl-story">${storyHtml(a, data.rungs)}</p>
 <div class="pl-do js-only"><button type="button" class="btn solid" id="pl-copy">Copy for my story</button><div class="share" id="pl-share" data-share-text="${esc(sheetShare(a, data.rungs))}" data-share-url="${esc(sizeUrl(a))}"><button type="button" class="btn">Share</button> <span class="share-done muted" aria-live="polite"></span></div><button type="button" class="btn" id="pl-print">Print this sheet</button><span class="muted" id="pl-done" aria-live="polite"></span></div>

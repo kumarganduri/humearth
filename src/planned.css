@@ -24,7 +24,7 @@
   .planned h2 { font-size: 16pt; margin-top: 7pt; break-after: avoid; }
   .planned .y-card { padding: 8pt 10pt; gap: 6pt; }
   .planned .y-line { padding-top: 6pt; }
-  .planned .gloss > div { padding: 6pt 0; }
+  .planned .gloss > div { padding: 4pt 0; line-height: 1.36; }
   .planned .gloss dt a { padding: 0; }
   .planned a { text-decoration: none; }
   .planned .gloss a[href^="/q/"]::after { content: " humearth.org" attr(href); font: 400 8pt/1 var(--num); display: inline-block; margin-left: 6pt; }
