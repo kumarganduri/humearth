@@ -16,6 +16,22 @@
     <summary>Ireland, of the countries Hum has found figures for: 23% in 2025. Singapore is next, with about 10%. In the US, whose data centres use the most of all, it is under 5%.</summary>
   </entry>
   <entry>
+    <title>How much of Denmark’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/denmark" />
+    <id>https://humearth.org/q/denmark</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About 3.6% in 2025, going by what data centres report themselves. Not all of them do, so it may be more. Since November 2026 new ones can’t get a place on the main grid, for now.</summary>
+  </entry>
+  <entry>
+    <title>How much of Norway’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/norway" />
+    <id>https://humearth.org/q/norway</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About 2.4% in 2025, more than five times as much electricity as in 2020. Close to half of it went to mining cryptocurrency. In November 2026 the grid operator stopped reserving power for new ones, for now.</summary>
+  </entry>
+  <entry>
     <title>How much electricity will data centres and AI use by 2030?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/by-2030" />
     <id>https://humearth.org/q/by-2030</id>
@@ -390,21 +406,5 @@
     <published>2026-11-14T00:00:00Z</published>
     <updated>2026-11-14T00:00:00Z</updated>
     <summary>About 23% in 2025, up from 5% in 2015. Data centres now use more electricity than all the homes in Ireland’s towns and cities.</summary>
-  </entry>
-  <entry>
-    <title>How much of the UK’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/uk" />
-    <id>https://humearth.org/q/uk</id>
-    <published>2026-11-14T00:00:00Z</published>
-    <updated>2026-11-14T00:00:00Z</updated>
-    <summary>About 2% in Great Britain in 2024, by the first official count from electricity meters. In Slough, a town next to London, it was 65%.</summary>
-  </entry>
-  <entry>
-    <title>How much electricity do India’s data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/india" />
-    <id>https://humearth.org/q/india</id>
-    <published>2026-11-14T00:00:00Z</published>
-    <updated>2026-11-14T00:00:00Z</updated>
-    <summary>Less than 1% of the electricity made in India in 2024, by one research firm’s estimate. Worldwide, data centres use about 1.5% of all that is consumed. It could reach 2.6% by 2030.</summary>
   </entry>
 </feed>

@@ -312,3 +312,12 @@ bt_g_since,"Google: 43,586,600 ÷ 18,058,300 MWh ≈ 2.4 times 2021",43586600/18
 golf_flip,"211 billion gallons ÷ 176 TWh in 2023 × 464 TWh in 2028 ≈ 556 billion gallons, against golf’s 531 billion",211/176*464,556.3,,https://humearth.org/q/golf-courses
 ny_twh,"4,067,385 MWh ÷ 1,000,000 ≈ 4.1 TWh (New York’s data centres, 2023, EPRI)",4067385/1e6,4.07,,https://humearth.org/q/new-york
 ms_next,"Ireland’s share against the next highest in the same table of 2024 figures, the Netherlands: 21.3 / 4.6 = about 4.6 times.",21.3 / 4.6,4.63,,https://humearth.org/q/biggest-share
+no_share,"3.3 TWh (NVE writes 3,3) ÷ 138 TWh = about 2.4% of the electricity used in Norway in 2025",(3+3*100/1000)/138*100,2.39,,https://humearth.org/q/denmark https://humearth.org/q/norway
+no_growth,"3.3 TWh ÷ 0.6 TWh (NVE writes 3,3 and 0,6) = about 5.5 times as much in 2025 as in 2020",(3+3*100/1000)/(6*100/1000),5.5,,https://humearth.org/q/norway
+no_commas,"Norwegian texts write decimals with a comma: 89,9 is 89.9 and 1,5 TWh is 1.5 TWh. 8 TWh ÷ 3.3 TWh = about 2.4 times as much in 2030 as in 2025",8/(3+3*100/1000),2.42,,https://humearth.org/q/norway
+no_asked,"800 + 4,200 + 9,100 + 18,000 MW = 32,100 MW, against a highest demand of just over 25,000 MW: about 1.3 times",(800+(4*1000+200)+(9*1000+100)+18*1000)/(25*1000),1.28,,https://humearth.org/q/norway
+dk_twh,"4.3 PJ (the agency writes 4,3) ÷ 3.6 PJ per TWh = about 1.2 TWh in 2025",(4+3*100/1000)/3.6,1.19,,https://humearth.org/q/denmark
+dk_twh24,"2.8 PJ (the agency writes 2,8) ÷ 3.6 PJ per TWh = about 0.8 TWh in 2024",(2+8*100/1000)/3.6,0.78,,https://humearth.org/q/denmark
+dk_share,"4.3 PJ (4,300 TJ) ÷ 118,193 TJ = about 3.6% of the electricity Denmark’s homes, businesses and public services used in 2025",(4+3*100/1000)*1000/(118*1000+193)*100,3.64,,https://humearth.org/q/denmark
+dk_commas,"Danish texts write decimals with a comma: 4,5 TWh is 4.5 TWh, 3,9 TWh is 3.9 TWh, 17,1 TWh is 17.1 TWh and 75,6% is 75.6%. 17.1 ÷ 4.65 = about 3.7 times",(17+1*100/1000)/4.65,3.68,,https://humearth.org/q/denmark
+dk_commas2,"Danish texts write decimals with a comma: 8,5 TWh is 8.5 TWh and 10,2 TWh is 10.2 TWh, the forecasts for 2030 made in 2021 and 2022. 10.2 − 8.5 = 1.7 TWh more",(10+2*100/1000)-(8+5*100/1000),1.7,,https://humearth.org/q/denmark

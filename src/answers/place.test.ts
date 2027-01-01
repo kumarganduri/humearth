@@ -175,7 +175,7 @@ describe('the filter', () => {
     expect(f('Mexico').slugs).toEqual(['queretaro']);
     expect(f('Mexico').country?.name).toBe('Mexico');
     expect(f('it').country).toBeNull();
-    for (const q of ['Norway', 'xyz', '???', '<img src=x>']) expect(f(q), q).toEqual({ slugs: [], within: null, country: null });
+    for (const q of ['Portugal', 'xyz', '???', '<img src=x>']) expect(f(q), q).toEqual({ slugs: [], within: null, country: null });
   });
   it('sets a country next to the world’s data centres', () => {
     expect(nextToWorld({ name: 'France', twh: 480.572 }, 485, 2025)).toBe('All the world’s data centres together use about as much as France uses for everything: 485 TWh, next to 481 TWh (2025).');
@@ -188,7 +188,7 @@ describe('the filter', () => {
     expect(new Set(all).size).toBe(all.length);
   });
   it('opens the front page’s question box: a search that finds no answer, whole enough to send', () => {
-    for (const n of [...data.countries.map((c) => c.name), 'Norway', 'Kenya', 'California', 'Northern Ireland', 'Poland']) {
+    for (const n of [...data.countries.map((c) => c.name), 'Portugal', 'Kenya', 'California', 'Northern Ireland', 'Poland']) {
       const r = find(askToAdd(n), items, [], claimsLike(askToAdd(n)));
       expect(r.near || !r.hits.length, n).toBe(true);
       expect(cleanAsk(askToAdd(n))).toBe(askToAdd(n));

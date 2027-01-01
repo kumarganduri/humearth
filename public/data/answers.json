@@ -1,5 +1,5 @@
 {
-  "contentHash": "e1422df53e03ed54",
+  "contentHash": "7ed40eaa13cf847b",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -160,6 +160,18 @@
       "q": "Data centres in Sweden: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Sweden Sverige Stockholm Skellefteå Luleå Timrå Torsboda Sundsvall Gävle Sandviken Staffanstorp Gothenburg Göteborg Malmö"
+    },
+    {
+      "href": "/place/norway",
+      "q": "Data centres in Norway: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Norway Norge Noreg Oslo Narvik Bergen Trondheim Stavanger Tydal Rjukan Hamar Kristiansand Tromsø Skien"
+    },
+    {
+      "href": "/place/denmark",
+      "q": "Data centres in Denmark: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Denmark Danmark Copenhagen København Odense Aarhus Aalborg Viborg Fredericia Esbjerg Aabenraa Kassø Jutland"
     },
     {
       "href": "/place/spain",
@@ -1077,7 +1089,9 @@
     "bt_meta_dc",
     "bt_meta_35",
     "bt_g_noai",
-    "ms_is_lv"
+    "ms_is_lv",
+    "no_dnv",
+    "dk_ddi"
   ],
   "answers": [
     {
@@ -3949,7 +3963,7 @@
       "slug": "sweden",
       "q": "How much of Sweden’s electricity do data centres use?",
       "cat": "Near you",
-      "keys": "sweden swedish sverige stockholm skellefteå skelleftea luleå lulea timrå timra torsboda sundsvall gävle gavle sandviken staffanstorp svenska kraftnät svk vattenfall energimyndigheten google edgeconnex microsoft meta facebook nordic norway finland datorhall europe",
+      "keys": "sweden swedish sverige stockholm skellefteå skelleftea luleå lulea timrå timra torsboda sundsvall gävle gavle sandviken staffanstorp svenska kraftnät svk vattenfall energimyndigheten google edgeconnex microsoft meta facebook nordic finland datorhall europe",
       "type": "how-much",
       "guess": {
         "prompt": "What share of Sweden’s electricity did data centres use in 2024?",
@@ -4005,6 +4019,110 @@
             "label": "Netherlands",
             "how": "2024",
             "source": "se_cbs_21"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "denmark",
+      "q": "How much of Denmark’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "denmark danish danmark copenhagen odense aarhus viborg fredericia esbjerg aabenraa kasso energinet energistyrelsen meta facebook google apple microsoft nordic scandinavia pause moratorium queue datacenter datacentre jutland",
+      "type": "how-much",
+      "guess": {
+        "prompt": "In 2024 Denmark expected its data centres to use 17.1 TWh in 2030. What does it expect now?",
+        "options": [
+          "4.65 TWh",
+          "17.1 TWh",
+          "25 TWh",
+          "60 TWh"
+        ],
+        "right": 0
+      },
+      "result": "About 3.6% in 2025, going by what data centres report. The true share may be higher",
+      "reveal": "The 2026 forecast for 2030 is 4.65 TWh, down from 17.1 TWh two years earlier. Many early forecasts assumed that data centres would use all the power they sign up for.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Norway, where use is counted from meters, was at about 2.4% in 2025. Denmark’s electricity is among the cleaner ones: renewable sources covered 75.6% of its supply in 2025.",
+      "you": false,
+      "share": "Denmark’s data centres reported using about 3.6% of the country’s electricity in 2025. In two years the official forecast for 2030 fell from 17.1 to 4.65 TWh.",
+      "points": {
+        "title": "What Denmark expected its data centres to use in 2030, by the year of the forecast",
+        "unit": "TWh a year",
+        "items": [
+          {
+            "value": 8.5,
+            "label": "Made in 2021",
+            "how": "Danish Energy Agency",
+            "source": "dk_f22"
+          },
+          {
+            "value": 10.2,
+            "label": "Made in 2022",
+            "how": "Danish Energy Agency",
+            "source": "dk_f22"
+          },
+          {
+            "value": 17.1,
+            "label": "Made in 2024",
+            "how": "Danish Energy Agency",
+            "source": "dk_f24"
+          },
+          {
+            "value": 4.65,
+            "label": "Made in 2026",
+            "how": "Danish Energy Agency",
+            "source": "dk_f26"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "norway",
+      "q": "How much of Norway’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "norway norwegian norge noreg oslo narvik bergen trondheim stavanger tydal rjukan hamar statnett nve nkom elhub stargate nscale aker green mountain bulk crypto bitcoin nordic scandinavia pause datasenter datasentre",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What share of Norway’s electricity did data centres use in 2025?",
+        "options": [
+          "0.24%",
+          "2.4%",
+          "12%",
+          "24%"
+        ],
+        "right": 1
+      },
+      "result": "About 2.4% in 2025, counted from electricity meters",
+      "reveal": "About 3.3 TWh, from meter data. By the regulator’s figure, 45% of it goes to mining cryptocurrency.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA), so Norway’s share is higher. Norway makes more electricity than it uses, and 89.9% of it came from water power in 2025. NVE says that if new data centres are not matched by new power stations, they will help push up prices.",
+      "you": false,
+      "share": "Data centres used about 2.4% of Norway’s electricity in 2025. Close to half of that went to mining cryptocurrency, by a figure from the country’s communications regulator.",
+      "points": {
+        "title": "Electricity used by Norway’s data centres (NVE; forecast for 2030)",
+        "unit": "TWh a year",
+        "items": [
+          {
+            "value": 0.6,
+            "label": "2020",
+            "how": "metered",
+            "source": "no_row"
+          },
+          {
+            "value": 3.3,
+            "label": "2025",
+            "how": "metered",
+            "source": "no_33"
+          },
+          {
+            "value": 4,
+            "label": "2030, forecast made in 2023",
+            "how": "NVE",
+            "source": "no_la23"
+          },
+          {
+            "value": 8,
+            "label": "2030, forecast made in 2026",
+            "how": "NVE",
+            "source": "no_row"
           }
         ]
       }
@@ -4263,7 +4381,7 @@
       "slug": "pauses",
       "q": "Which places have paused or banned new data centres, and did it last?",
       "cat": "Growth and the future",
-      "keys": "pause paused pausing moratorium moratoria moratoriums ban banned bans bans on blocked stop stopped halt freeze towns counties cities states thailand bangkok amsterdam haarlemmermeer dublin monterey park maine texas vote ballot measure referendum opposition local against say no refuse reject can a town",
+      "keys": "pause paused pausing moratorium moratoria moratoriums ban banned bans bans on blocked stop stopped halt freeze towns counties cities states thailand bangkok amsterdam haarlemmermeer dublin monterey park maine texas vote ballot measure referendum opposition local against say no refuse reject can a town sweden norway",
       "type": "how-much",
       "guess": {
         "prompt": "Of the US towns and counties whose pause on data centres reached its end date, what did most do?",

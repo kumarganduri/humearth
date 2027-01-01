@@ -122,7 +122,7 @@ export const PLACES: [slug: string, name: RegExp][] = [
   ['ohio', /\bOhio\b/], ['new-york', /\bNew York\b(?! (?:Times|Post|Magazine|Stock|University|\())/], ['california', /\bCalifornia\b/], ['louisiana', /\bLouisiana\b/], ['memphis', /\bMemphis\b|\bSouthaven\b/],
   ['ireland', /\bIreland\b|\bDublin\b/], ['uk', /\bU\.?K\.?\b|\bBritain\b|\bEngland\b|\bScotland\b|\bWales\b/], ['germany', /\bGermany\b|\bFrankfurt\b/], ['spain', /\bSpain\b|\bAragon\b/], ['india', /\bIndia\b/], ['singapore', /\bSingapore\b/],
   ['canada', /\bCanada\b|\bAlberta\b|\bQuebec\b/], ['australia', /\bAustralia\b/], ['brazil', /\bBrazil\b/], ['queretaro', /\bQuer[ée]taro\b/], ['uae', /\bUAE\b|\bAbu Dhabi\b|\bDubai\b|\bEmirates\b/], ['south-africa', /\bSouth Africa\b|\bEskom\b/], ['africa', /\bNigeria\b|\bKenya\b/],
-  ['france', /\bFrance\b/], ['netherlands', /\bNetherlands\b|\bAmsterdam\b/], ['sweden', /\bSweden\b/], ['china', /\bChina\b/], ['japan', /\bJapan\b/], ['johor-water', /\bJohor\b/], ['malaysia', /\bMalaysia\b/], ['chile', /\bChile\b/],
+  ['france', /\bFrance\b/], ['netherlands', /\bNetherlands\b|\bAmsterdam\b/], ['sweden', /\bSweden\b/], ['norway', /\bNorway\b/], ['denmark', /\bDenmark\b|\bCopenhagen\b/], ['china', /\bChina\b/], ['japan', /\bJapan\b/], ['johor-water', /\bJohor\b/], ['malaysia', /\bMalaysia\b/], ['chile', /\bChile\b/],
 ];
 
 /** Words from the glossary worth a note, at their first use. */

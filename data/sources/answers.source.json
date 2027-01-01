@@ -1066,6 +1066,22 @@
         "or_july"
       ],
       "watch": "New rules for permits from the Oregon Department of Environmental Quality, or a longer pause"
+    },
+    {
+      "id": "norway-grid-pause-2027",
+      "who": "Statnett, Norway’s grid operator",
+      "what": "It reserves no more grid capacity for data centres. It expects to lift this by then.",
+      "kind": "rule",
+      "said": "2026-11-09",
+      "due": "2027-08-01",
+      "dueWords": "by 1 August 2027 at the latest",
+      "status": "open",
+      "slug": "norway",
+      "cites": [
+        "no_stop",
+        "no_until"
+      ],
+      "watch": "Statnett’s technical demands for data centres, and news that it reserves capacity again"
     }
   ],
   "forecasts": [
@@ -13773,6 +13789,294 @@
       "retrieved": "2027-01-02",
       "kind": "company_claim",
       "checked": "page"
+    },
+    "no_33": {
+      "publisher": "NVE (Norway’s energy regulator), Energibruksrapporten 2026, October 2026, in Norwegian",
+      "quote": "I 2025 var strømforbruket på 3,3 TWh",
+      "url": "https://publikasjoner.nve.no/rapport/2026/rapport2026_39.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "no_2015": {
+      "publisher": "NVE (Norway’s energy regulator), Energibruksrapporten 2026, October 2026, in Norwegian",
+      "quote": "I 2015 ble det brukt minimalt med strøm i norske datasentre",
+      "url": "https://publikasjoner.nve.no/rapport/2026/rapport2026_39.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "no_138": {
+      "publisher": "NVE (Norway’s energy regulator), report 17/2026 on the power market to 2030, May 2026, in Norwegian",
+      "quote": "med et samlet forbruk på 138 TWh",
+      "url": "https://publikasjoner.nve.no/rapport/2026/rapport2026_17.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "no_row": {
+      "publisher": "NVE (Norway’s energy regulator), report 17/2026 on the power market to 2030, May 2026, in Norwegian (table: TWh in 2020 to 2025, then the forecast for 2026 to 2030)",
+      "quote": "Datasentre 0,6 1,0 1,3 1,5 2,1 3,3 4,1 4,6 5,8 7,4 8,0",
+      "url": "https://publikasjoner.nve.no/rapport/2026/rapport2026_17.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "no_prices": {
+      "publisher": "NVE (Norway’s energy regulator), report 17/2026 on the power market to 2030, May 2026, in Norwegian",
+      "quote": "uten en tilsvarende økning i kraftproduksjonen, bidra til at kraftprisene i Norge øker",
+      "url": "https://publikasjoner.nve.no/rapport/2026/rapport2026_17.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "no_la23": {
+      "publisher": "NVE (Norway’s energy regulator), long-term power market analysis 2023, in Norwegian (table: TWh, twice for 2022, then 2030, 2035 and 2040)",
+      "quote": "Datasentre 1 1 4 5 8",
+      "url": "https://publikasjoner.nve.no/rapport/2023/rapport2023_25.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "no_stop": {
+      "publisher": "Statnett (Norway’s grid operator), news release, 9 November 2026, in Norwegian",
+      "quote": "Statnett innfører en midlertidig stans av ytterligere reservasjon av nettkapasitet til datasentre.",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/19134643/midlertidige-tiltak-for-fortsatt-forsvarlig-systemdrift?lang=no",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "no_until": {
+      "publisher": "Statnett (Norway’s grid operator), news release, 9 November 2026, in Norwegian",
+      "quote": "Den midlertidige stansen forventes opphevet senest 1. august 2027.",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/19134643/midlertidige-tiltak-for-fortsatt-forsvarlig-systemdrift?lang=no",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "no_mw": {
+      "publisher": "Statnett (Norway’s grid operator), news release, 9 November 2026, in Norwegian",
+      "quote": "800 MW datasenter er i dag tilknyttet nettet, 4 200 MW har fått reservert kapasitet, 9 100 MW står i kapasitetskø. I tillegg ligger det inne forespørsler om tilknytning av ytterligere 18 000 MW. Til sammenligning er det maksimale effektforbruket i Norge litt over 25 000 MW.",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/19134643/midlertidige-tiltak-for-fortsatt-forsvarlig-systemdrift?lang=no",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "no_notall": {
+      "publisher": "Statnett (Norway’s grid operator), news release, 9 November 2026, in Norwegian",
+      "quote": "Statnetts vedtak ikke innebærer en generell stans i tilknytning av datasentre. Anlegg som har fått nødvendige funksjonskrav godkjent, vil kunne tilknyttes. Tiltaket berører heller ikke eksisterende tilknytninger.",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/19134643/midlertidige-tiltak-for-fortsatt-forsvarlig-systemdrift?lang=no",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "no_crypto": {
+      "publisher": "NTB (news agency) in Teknisk Ukeblad, 12 December 2026, in Norwegian, giving the communications regulator Nkom’s figure",
+      "quote": "45 prosent av strømmen som brukes i norske datasentre, drøyt 1 prosent av Norges totale strømforbruk, går til utvinning av kryptovaluta",
+      "url": "https://www.tu.no/industri/datasentre-stortinget-med-lang-kravliste-til-regjeringen/7194003",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "no_demands": {
+      "publisher": "NTB (news agency) in Teknisk Ukeblad, 12 December 2026, in Norwegian",
+      "quote": "vedtok Stortinget en lang rekke krav til regjeringen",
+      "url": "https://www.tu.no/industri/datasentre-stortinget-med-lang-kravliste-til-regjeringen/7194003",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "no_licence": {
+      "publisher": "Teknisk Ukeblad, 3 December 2026, in Norwegian: the text the parties agreed on",
+      "quote": "Stortinget ber regjeringen utrede en nasjonal konsesjonsordning for datasentre",
+      "url": "https://www.tu.no/industri/datasenter-forlik-pa-stortinget-dette-ble-de-enige-om/7191426",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "no_hydro": {
+      "publisher": "Statistics Norway (SSB), 8 May 2026, in Norwegian (electricity generated in 2025)",
+      "quote": "med 89,9 prosent av den samlede kraftproduksjonen på 161,8 TWh",
+      "url": "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne-05052026",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "no_dnv": {
+      "publisher": "Norsk Datasenterindustri (the data centres’ trade body), 3 December 2026, in Norwegian, citing the consultancy DNV",
+      "quote": "DNV anslår at 12 prosent av datasenterprosjektene som har søkt om nettkapasitet, blir realisert de neste ti årene.",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/19163729/reagerer-sterkt-pa-nrk-dekning-bare-en-brokdel-av-datasenterplanene-i-norge-vil-bli-realisert?publisherId=17849441",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "no_codes": {
+      "publisher": "Elhub (Norway’s national meter data hub), in Norwegian",
+      "quote": "Næringskode 63.100 er bredere enn kun datasentre og kan inkludere andre virksomheter. Elhub verifiserer ikke næringskoder på målepunkter. Registrering er netteiernes ansvar, og Elhub kan derfor ikke garantere at alle datasentre er inkludert.",
+      "url": "https://elhub.no/data-og-innsikt/stromforbruk-i-datasentre",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "no_stargate": {
+      "publisher": "NVE (Norway’s energy regulator), method note on data-centre forecasts, 11 August 2026, in Norwegian",
+      "quote": "det planlagte datasenteret Stargate utenfor Narvik, som kan komme til å bruke over 1,5 TWh strøm i året",
+      "url": "https://www.nve.no/media/20262/metodenotat-framskriving-datasentre-2026.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "dk_rep": {
+      "publisher": "Danish Energy Agency, Energistatistik 2025, in Danish (electricity used by data centres, PJ, in 2024 and 2025, from the EU’s database)",
+      "quote": "Datacentre 2,8 4,3",
+      "url": "https://ens.dk/media/8794/download",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "dk_final": {
+      "publisher": "Danish Energy Agency, Energistatistik 2025, in Danish (final electricity consumption, TJ: 1990, 2000, 2010, 2020, 2024 and 2025)",
+      "quote": "Endeligt elforbrug 102 139 116 849 115 623 108 929 114 457 118 193",
+      "url": "https://ens.dk/media/8794/download",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "dk_green": {
+      "publisher": "Danish Energy Agency, Energistatistik 2025, in Danish",
+      "quote": "75,6% af den indenlandske elforsyning",
+      "url": "https://ens.dk/media/8794/download",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "dk_17": {
+      "publisher": "European Commission: Assessment of the energy performance and sustainability of data centres in EU, first technical report, 2025 (data centres estimated to have to report, those that did, and the share; figures for 2024)",
+      "quote": "Denmark 58 17 29%",
+      "url": "https://op.europa.eu/o/opportal-service/download-handler?identifier=83be4c3e-5c79-11f0-a9d0-01aa75ed71a1&format=pdf&language=en&productionSystem=cellar&part=",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "dk_secret": {
+      "publisher": "Denmark’s climate and energy ministry, Klimafremskrivning 2026, chapter 29, in Danish",
+      "quote": "aktørerne på markedet af konkurrencehensyn ikke er transparente om deres elforbrug",
+      "url": "https://www.kefm.dk/Media/639189372262666213/KF26%20Kapitel%2029%20Serviceerhverv.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "dk_f22": {
+      "publisher": "Danish Energy Agency, planning assumptions for the grid (2023 edition, giving the editions of 2021 and 2022), in Danish",
+      "quote": "4,5 TWh i 2025, 8,5 TWh i 2030 og 8,8 TWh i 2040, hvor forventningen i AF22 er på henholdsvis 3,9 TWh, 10,2 TWh og 13,7 TWh i de respektive år",
+      "url": "https://ens.dk/media/4420/download",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "dk_f24": {
+      "publisher": "Danish Energy Agency, planning assumptions for the grid, 2024 edition, in Danish",
+      "quote": "Elforbruget antages at være 17,1 TWh i 2030 og 29,0 TWh i 2040",
+      "url": "https://ens.dk/media/4354/download",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "dk_f26": {
+      "publisher": "Danish Energy Agency, planning assumptions for the grid, 2026 edition, the data behind the figures (electricity used by data centres in 2030: the 2025 edition, then the 2026 edition, in GWh and then TWh)",
+      "quote": "2030 5,991.15 4,651.42 2030 5.99 4.65",
+      "url": "https://ens.dk/media/8868/download",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "dk_60": {
+      "publisher": "Energinet (Denmark’s grid operator), news release, 2 March 2026, in Danish",
+      "quote": "I dag ligger der samlet omkring 60 gigawatt nyt forbrug i kø",
+      "url": "https://via.ritzau.dk/pressemeddelelse/14813920/energinet-indforer-midlertidig-pause-i-nye-nettilslutninger-og-saetter-turbo-pa-akutpakke?lang=da",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "dk_7": {
+      "publisher": "Energinet (Denmark’s grid operator), news release, 2 March 2026, in Danish",
+      "quote": "Til sammenligning er Danmarks maksimale elforbrug cirka 7 gigawatt.",
+      "url": "https://via.ritzau.dk/pressemeddelelse/14813920/energinet-indforer-midlertidig-pause-i-nye-nettilslutninger-og-saetter-turbo-pa-akutpakke?lang=da",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "dk_order": {
+      "publisher": "Energinet (Denmark’s grid operator), news release, 30 November 2026, in Danish",
+      "quote": "i den prioriteringsrækkefølge, et flertal i Folketinget vedtog i oktober",
+      "url": "https://via.ritzau.dk/pressemeddelelse/15320214/ingen-kapacitet-til-fordeling-i-kategori-3-og-4-alle-veje-skal-afsoges-for-at-batterier-kan-tilsluttes-og-datacentre-fa-strom",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "dk_cat4": {
+      "publisher": "Danish government and parties, agreement on an emergency plan for the grid, 29 June 2026, in Danish (the last of the plan’s four groups)",
+      "quote": "Kategorien vil som udgangspunkt omfatte datacentre",
+      "url": "https://www.kefm.dk/Media/639183149168897728/Politisk%20forstelse%20om%20en%20akutplan%20for%20elnettet.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "dk_cat1": {
+      "publisher": "Danish government and parties, agreement on an emergency plan for the grid, 29 June 2026, in Danish",
+      "quote": "Datacentre, der knytter sig til samfundskritiske funktioner, kan dog prioriteres under kategori 1.",
+      "url": "https://www.kefm.dk/Media/639183149168897728/Politisk%20forstelse%20om%20en%20akutplan%20for%20elnettet.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "dk_not": {
+      "publisher": "Energinet (Denmark’s grid operator), news release, 30 November 2026, in Danish",
+      "quote": "Det er ikke muligt her-og-nu at indgå nettilslutningsaftaler med nye datacentre eller nye batterianlæg. Der er lige nu ikke mere ledig kapacitet i transmissionsnettet.",
+      "url": "https://via.ritzau.dk/pressemeddelelse/15320214/ingen-kapacitet-til-fordeling-i-kategori-3-og-4-alle-veje-skal-afsoges-for-at-batterier-kan-tilsluttes-og-datacentre-fa-strom",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "dk_2gw": {
+      "publisher": "Energinet (Denmark’s grid operator), news release, 30 November 2026, in Danish",
+      "quote": "Der er tidligere tilsluttet eller indgået nettilslutningsaftaler med datacentre, som samlet set løber op i 2 GW.",
+      "url": "https://via.ritzau.dk/pressemeddelelse/15320214/ingen-kapacitet-til-fordeling-i-kategori-3-og-4-alle-veje-skal-afsoges-for-at-batterier-kan-tilsluttes-og-datacentre-fa-strom",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "dk_ddi": {
+      "publisher": "Datacenter Industrien (the data centres’ trade body), reply to the Danish Energy Agency, 2026, in Danish",
+      "quote": "AF26 forventer under 1 GW datacenterkapacitet frem mod 2030. I Energinets kø ligger der samtidig ca.16-18 GW datacenterprojekter.",
+      "url": "https://ens.dk/media/8857/download",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "dk_strategy": {
+      "publisher": "Anadolu Agency, 22 December 2026, citing the Danish broadcaster DR",
+      "quote": "is now expected at the beginning of the new year",
+      "url": "https://aa.com.tr/en/europe/denmark-delays-data-center-strategy-amid-power-grid-concerns/4167434",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "dk_nomor": {
+      "publisher": "Anadolu Agency, 22 December 2026, citing the Danish broadcaster DR",
+      "quote": "the government has rejected calls for a nationwide moratorium on new data centers",
+      "url": "https://aa.com.tr/en/europe/denmark-delays-data-center-strategy-amid-power-grid-concerns/4167434",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "dk_100": {
+      "publisher": "Danish Energy Agency, planning assumptions for the grid, 2025 edition, note on data centres, in Danish",
+      "quote": "lavere elforbrug, end hvis udnyttelsen blev antaget til 100 pct. som det er blevet gjort i tidligere år",
+      "url": "https://ens.dk/media/7603/download",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -15423,6 +15727,51 @@
       "text": "Ireland’s share against the next highest in the same table of 2024 figures, the Netherlands: 21.3 / 4.6 = about 4.6 times.",
       "expr": "21.3 / 4.6",
       "result": 4.63
+    },
+    "no_share": {
+      "text": "3.3 TWh (NVE writes 3,3) ÷ 138 TWh = about 2.4% of the electricity used in Norway in 2025",
+      "expr": "(3+3*100/1000)/138*100",
+      "result": 2.39
+    },
+    "no_growth": {
+      "text": "3.3 TWh ÷ 0.6 TWh (NVE writes 3,3 and 0,6) = about 5.5 times as much in 2025 as in 2020",
+      "expr": "(3+3*100/1000)/(6*100/1000)",
+      "result": 5.5
+    },
+    "no_commas": {
+      "text": "Norwegian texts write decimals with a comma: 89,9 is 89.9 and 1,5 TWh is 1.5 TWh. 8 TWh ÷ 3.3 TWh = about 2.4 times as much in 2030 as in 2025",
+      "expr": "8/(3+3*100/1000)",
+      "result": 2.42
+    },
+    "no_asked": {
+      "text": "800 + 4,200 + 9,100 + 18,000 MW = 32,100 MW, against a highest demand of just over 25,000 MW: about 1.3 times",
+      "expr": "(800+(4*1000+200)+(9*1000+100)+18*1000)/(25*1000)",
+      "result": 1.28
+    },
+    "dk_twh": {
+      "text": "4.3 PJ (the agency writes 4,3) ÷ 3.6 PJ per TWh = about 1.2 TWh in 2025",
+      "expr": "(4+3*100/1000)/3.6",
+      "result": 1.19
+    },
+    "dk_twh24": {
+      "text": "2.8 PJ (the agency writes 2,8) ÷ 3.6 PJ per TWh = about 0.8 TWh in 2024",
+      "expr": "(2+8*100/1000)/3.6",
+      "result": 0.78
+    },
+    "dk_share": {
+      "text": "4.3 PJ (4,300 TJ) ÷ 118,193 TJ = about 3.6% of the electricity Denmark’s homes, businesses and public services used in 2025",
+      "expr": "(4+3*100/1000)*1000/(118*1000+193)*100",
+      "result": 3.64
+    },
+    "dk_commas": {
+      "text": "Danish texts write decimals with a comma: 4,5 TWh is 4.5 TWh, 3,9 TWh is 3.9 TWh, 17,1 TWh is 17.1 TWh and 75,6% is 75.6%. 17.1 ÷ 4.65 = about 3.7 times",
+      "expr": "(17+1*100/1000)/4.65",
+      "result": 3.68
+    },
+    "dk_commas2": {
+      "text": "Danish texts write decimals with a comma: 8,5 TWh is 8.5 TWh and 10,2 TWh is 10.2 TWh, the forecasts for 2030 made in 2021 and 2022. 10.2 − 8.5 = 1.7 TWh more",
+      "expr": "(10+2*100/1000)-(8+5*100/1000)",
+      "result": 1.7
     }
   },
   "ladder": [
@@ -22646,8 +22995,239 @@
         "se_queue_share"
       ],
       "chips": [],
-      "keys": "sweden swedish sverige stockholm skellefteå skelleftea luleå lulea timrå timra torsboda sundsvall gävle gavle sandviken staffanstorp svenska kraftnät svk vattenfall energimyndigheten google edgeconnex microsoft meta facebook nordic norway finland datorhall europe",
+      "keys": "sweden swedish sverige stockholm skellefteå skelleftea luleå lulea timrå timra torsboda sundsvall gävle gavle sandviken staffanstorp svenska kraftnät svk vattenfall energimyndigheten google edgeconnex microsoft meta facebook nordic finland datorhall europe",
       "searched": "2026-12-31"
+    },
+    {
+      "slug": "denmark",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of Denmark’s electricity do data centres use?",
+      "guess": {
+        "prompt": "In 2024 Denmark expected its data centres to use 17.1 TWh in 2030. What does it expect now?",
+        "options": [
+          "4.65 TWh",
+          "17.1 TWh",
+          "25 TWh",
+          "60 TWh"
+        ],
+        "right": 0
+      },
+      "result": "About 3.6% in 2025, going by what data centres report. The true share may be higher",
+      "plain": "About 3.6% in 2025, going by what data centres report themselves. Not all of them do, so it may be more. Since November 2026 new ones can’t get a place on the main grid, for now.",
+      "reveal": "The 2026 forecast for 2030 is 4.65 TWh, down from 17.1 TWh two years earlier. Many early forecasts assumed that data centres would use all the power they sign up for.",
+      "answer": "About 3.6% in 2025, going by what data centres report themselves. They reported about 1.2 TWh, up from about 0.8 TWh in 2024, in figures the Danish Energy Agency takes from an EU database. The share is Hum’s arithmetic. The true figure may be higher, because not every data centre reports. For 2024, 17 of an estimated 58 in Denmark did, by a European Commission report. So part of the rise may only be more of them reporting. Denmark’s official forecasts have been far too high so far. Those made in 2021 and 2022 expected 4.5 and 3.9 TWh in 2025. The forecast for 2030 was 17.1 TWh in the 2024 edition and is 4.65 TWh in the newest, from October 2026. The older ones assumed that data centres use all the power they sign up for. The power grid is the real argument. In March 2026 about 60 GW of new users of all kinds were waiting for a connection, and the whole country uses about 7 GW at its busiest. The data centres’ trade body says 16 to 18 GW of the queue is data centres, and that the newest forecast is too low. In October 2026 parliament set an order for who gets connected first. Most data centres are in the last of four groups. Those that serve critical public functions can be moved to the first. On 30 November the grid operator, Energinet, said it can’t sign agreements with new data centres for now, because the main grid has no room left. About 2 GW of data centres were already connected or had an agreement. The government has rejected calls for a national pause. Its plan for data centres was late in December 2026, and was then expected at the start of the new year.",
+      "heads": [
+        [
+          "Denmark’s official forecasts",
+          "Forecasts that came down"
+        ],
+        [
+          "The power grid is",
+          "The queue"
+        ],
+        [
+          "In October 2026 parliament",
+          "Last in line"
+        ]
+      ],
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Norway, where use is counted from meters, was at about 2.4% in 2025. Denmark’s electricity is among the cleaner ones: renewable sources covered 75.6% of its supply in 2025.",
+      "you": false,
+      "points": {
+        "title": "What Denmark expected its data centres to use in 2030, by the year of the forecast",
+        "unit": "TWh a year",
+        "items": [
+          {
+            "value": 8.5,
+            "label": "Made in 2021",
+            "how": "Danish Energy Agency",
+            "source": "dk_f22"
+          },
+          {
+            "value": 10.2,
+            "label": "Made in 2022",
+            "how": "Danish Energy Agency",
+            "source": "dk_f22"
+          },
+          {
+            "value": 17.1,
+            "label": "Made in 2024",
+            "how": "Danish Energy Agency",
+            "source": "dk_f24"
+          },
+          {
+            "value": 4.65,
+            "label": "Made in 2026",
+            "how": "Danish Energy Agency",
+            "source": "dk_f26"
+          }
+        ]
+      },
+      "dontknow": [
+        "What they really use. Nobody publishes a count from electricity meters, and the energy ministry says operators are not open about it, for competitive reasons.",
+        "How many data centres are behind the figure for 2025. Hum found that only for 2024.",
+        "How much of it is AI. Hum found no official figure for Denmark.",
+        "When new data centres can connect again. Energinet has not given a date."
+      ],
+      "next": {
+        "deeper": "heat-reuse",
+        "bigger": "biggest-share",
+        "closer": "norway"
+      },
+      "share": "Denmark’s data centres reported using about 3.6% of the country’s electricity in 2025. In two years the official forecast for 2030 fell from 17.1 to 4.65 TWh.",
+      "cites": [
+        "dk_rep",
+        "dk_final",
+        "dk_17",
+        "dk_secret",
+        "dk_f22",
+        "dk_f24",
+        "dk_f26",
+        "dk_100",
+        "dk_60",
+        "dk_7",
+        "dk_ddi",
+        "dk_order",
+        "dk_cat4",
+        "dk_cat1",
+        "dk_not",
+        "dk_2gw",
+        "dk_strategy",
+        "dk_nomor",
+        "dk_green",
+        "no_33",
+        "no_138",
+        "iea_15"
+      ],
+      "lead": [
+        "dk_rep",
+        "dk_final"
+      ],
+      "calcs": [
+        "dk_twh",
+        "dk_twh24",
+        "dk_share",
+        "dk_commas",
+        "dk_commas2",
+        "no_share"
+      ],
+      "chips": [],
+      "keys": "denmark danish danmark copenhagen odense aarhus viborg fredericia esbjerg aabenraa kasso energinet energistyrelsen meta facebook google apple microsoft nordic scandinavia pause moratorium queue datacenter datacentre jutland",
+      "searched": "2027-01-02"
+    },
+    {
+      "slug": "norway",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of Norway’s electricity do data centres use?",
+      "guess": {
+        "prompt": "What share of Norway’s electricity did data centres use in 2025?",
+        "options": [
+          "0.24%",
+          "2.4%",
+          "12%",
+          "24%"
+        ],
+        "right": 1
+      },
+      "result": "About 2.4% in 2025, counted from electricity meters",
+      "plain": "About 2.4% in 2025, more than five times as much electricity as in 2020. Close to half of it went to mining cryptocurrency. In November 2026 the grid operator stopped reserving power for new ones, for now.",
+      "reveal": "About 3.3 TWh, from meter data. By the regulator’s figure, 45% of it goes to mining cryptocurrency.",
+      "answer": "About 2.4% in 2025: 3.3 TWh of the 138 TWh used in the whole country (Hum’s arithmetic). The 3.3 TWh comes from electricity meters, in a report by the energy regulator, NVE. In 2015 it was next to nothing. In 2020 it was 0.6 TWh, so use grew about 5.5 times in five years. Not all of it is cloud services or AI. About 45% goes to mining cryptocurrency, by a figure from the communications regulator. NVE expects about 8 TWh in 2030. In 2023 it still expected 4 TWh for that year, so this forecast has doubled. Companies ask for far more. In November 2026, Statnett, the grid operator, said 800 MW of data centres were connected and 4,200 MW more had a place reserved. Another 9,100 MW were in the queue, with requests for a further 18,000 MW. All together that is more than the whole country uses at its busiest, just over 25,000 MW. Most of it may never be built. The data centres’ trade body says the consultancy DNV expects 12% of the projects that asked for power to be built within ten years. On 9 November 2026 Statnett stopped giving data centres new reservations. It expects to lift that by 1 August 2027 at the latest, and says it is not a general stop. Sites already connected are not touched, and those whose technical plans are approved can still connect. In December 2026 parliament passed a long list of demands on the industry. One asks the government to look into a national licence for data centres.",
+      "heads": [
+        [
+          "NVE expects about 8",
+          "What is forecast"
+        ],
+        [
+          "Companies ask for far",
+          "The queue"
+        ],
+        [
+          "On 9 November 2026",
+          "The pause"
+        ]
+      ],
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA), so Norway’s share is higher. Norway makes more electricity than it uses, and 89.9% of it came from water power in 2025. NVE says that if new data centres are not matched by new power stations, they will help push up prices.",
+      "you": false,
+      "points": {
+        "title": "Electricity used by Norway’s data centres (NVE; forecast for 2030)",
+        "unit": "TWh a year",
+        "items": [
+          {
+            "value": 0.6,
+            "label": "2020",
+            "how": "metered",
+            "source": "no_row"
+          },
+          {
+            "value": 3.3,
+            "label": "2025",
+            "how": "metered",
+            "source": "no_33"
+          },
+          {
+            "value": 4,
+            "label": "2030, forecast made in 2023",
+            "how": "NVE",
+            "source": "no_la23"
+          },
+          {
+            "value": 8,
+            "label": "2030, forecast made in 2026",
+            "how": "NVE",
+            "source": "no_row"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much of it is AI. Hum found no official figure for Norway.",
+        "The exact total. The hub that collects the meter data says its label for data centres can include other businesses, and that it can’t promise every data centre is in there.",
+        "How much of what is asked for will be built. The planned Stargate site near Narvik alone could use over 1.5 TWh a year, NVE says."
+      ],
+      "next": {
+        "deeper": "bitcoin",
+        "bigger": "biggest-share",
+        "closer": "sweden"
+      },
+      "share": "Data centres used about 2.4% of Norway’s electricity in 2025. Close to half of that went to mining cryptocurrency, by a figure from the country’s communications regulator.",
+      "cites": [
+        "no_33",
+        "no_138",
+        "no_2015",
+        "no_row",
+        "no_crypto",
+        "no_la23",
+        "no_mw",
+        "no_dnv",
+        "no_stop",
+        "no_until",
+        "no_notall",
+        "no_demands",
+        "no_licence",
+        "no_hydro",
+        "no_prices",
+        "no_codes",
+        "no_stargate",
+        "iea_15"
+      ],
+      "lead": [
+        "no_33",
+        "no_138"
+      ],
+      "calcs": [
+        "no_share",
+        "no_growth",
+        "no_commas",
+        "no_asked"
+      ],
+      "chips": [],
+      "keys": "norway norwegian norge noreg oslo narvik bergen trondheim stavanger tydal rjukan hamar statnett nve nkom elhub stargate nscale aker green mountain bulk crypto bitcoin nordic scandinavia pause datasenter datasentre",
+      "searched": "2027-01-02"
     },
     {
       "slug": "water-pollution",
@@ -23208,7 +23788,7 @@
       "result": "Hundreds of US towns and counties, and a few cities and countries. Most pauses that reached their end were made longer",
       "plain": "Hundreds of US towns and counties, New York State, Singapore and Amsterdam, among others. In the US, one tracker found 95 places that made their pause longer and 24 that let it lapse with no new rules.",
       "reveal": "One tracker found 95 US places that made a pause longer, and 24 that let it run out with no new rules.",
-      "answer": "Hundreds of places have, and many pauses are still running. In the US it is mostly towns and counties. FracTracker, a non-profit critical of data centres, had counted 674 pauses passed there by mid-November 2026. Another, run by the adviser Metro Colo, says more than 900 local governments have a pause or ban in force now. The pace is picking up: in the first seven months of 2026 US states and towns adopted nearly five times as many as in all of 2025, the International Energy Agency (IEA) says. FracTracker found 95 places that made their pause longer, and 24 that let it run out with no new rules. More than 50 pauses have been replaced by lasting rules or bans. Whole states rarely do it. New York did in July 2026. Oregon’s governor did in October, until 1 July 2027. Oregon’s covers air and water permits. The governor of Texas ordered a pause on environmental permits on 21 September 2026 and lifted it on 13 November. Maine’s lawmakers passed a pause of 18 months, and the governor vetoed it. Voters in Monterey Park, California, banned data centres outright in June 2026, with 88.33% in favour. Elsewhere, Singapore paused new ones in 2019, and lifted that in 2022 with limits on how much can be built. Amsterdam paused them for a year in 2019, let them back under strict conditions in 2020, stopped new ones again at the end of 2023, and in 2025 moved to keep that going until 2035. Around Dublin there was no official ban, but the grid operator said in 2022 that it would connect no new ones until at least 2028. New national rules came in December 2025, and in May 2026 the grid operator still called the area fully constrained. In September 2026 Thailand held back 117 projects waiting for approval while it wrote new rules. It asked the builders of 49 more to stop, which it had no power to order.",
+      "answer": "Hundreds of places have, and many pauses are still running. In the US it is mostly towns and counties. FracTracker, a non-profit critical of data centres, had counted 674 pauses passed there by mid-November 2026. Another, run by the adviser Metro Colo, says more than 900 local governments have a pause or ban in force now. The pace is picking up: in the first seven months of 2026 US states and towns adopted nearly five times as many as in all of 2025, the International Energy Agency (IEA) says. FracTracker found 95 places that made their pause longer, and 24 that let it run out with no new rules. More than 50 pauses have been replaced by lasting rules or bans. Whole states rarely do it. New York did in July 2026. Oregon’s governor did in October, until 1 July 2027. Oregon’s covers air and water permits. The governor of Texas ordered a pause on environmental permits on 21 September 2026 and lifted it on 13 November. Maine’s lawmakers passed a pause of 18 months, and the governor vetoed it. Voters in Monterey Park, California, banned data centres outright in June 2026, with 88.33% in favour. Elsewhere, Singapore paused new ones in 2019, and lifted that in 2022 with limits on how much can be built. Amsterdam paused them for a year in 2019, let them back under strict conditions in 2020, stopped new ones again at the end of 2023, and in 2025 moved to keep that going until 2035. Around Dublin there was no official ban, but the grid operator said in 2022 that it would connect no new ones until at least 2028. New national rules came in December 2025, and in May 2026 the grid operator still called the area fully constrained. Late in 2026 the grid operators of Sweden and Norway stopped giving big new data centres a place on the grid, both for some months. In September 2026 Thailand held back 117 projects waiting for approval while it wrote new rules. It asked the builders of 49 more to stop, which it had no power to order.",
       "heads": [
         [
           "The pace is picking",
@@ -23277,7 +23857,10 @@
         "pz_thai_go",
         "pz_semi38",
         "pz_97",
-        "or_letter"
+        "or_letter",
+        "se_pause",
+        "no_stop",
+        "no_until"
       ],
       "lead": [
         "pz_95",
@@ -23285,7 +23868,7 @@
       ],
       "calcs": [],
       "chips": [],
-      "keys": "pause paused pausing moratorium moratoria moratoriums ban banned bans bans on blocked stop stopped halt freeze towns counties cities states thailand bangkok amsterdam haarlemmermeer dublin monterey park maine texas vote ballot measure referendum opposition local against say no refuse reject can a town",
+      "keys": "pause paused pausing moratorium moratoria moratoriums ban banned bans bans on blocked stop stopped halt freeze towns counties cities states thailand bangkok amsterdam haarlemmermeer dublin monterey park maine texas vote ballot measure referendum opposition local against say no refuse reject can a town sweden norway",
       "searched": "2027-01-01"
     }
   ],
