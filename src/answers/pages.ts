@@ -5,6 +5,8 @@
 import { CATEGORIES, type Answer, type AnswersFile, type AnswersSource, type Findable } from './types';
 import { answerPage, answerRow, cardHtml, dateWords, energy, esc, fitSentences, homesData, resultLine, sentencesOf, SITE, topicPage, topicSlug, UNITS_NOTE } from './render';
 import { FIND_SHOWN, FIND_START, findRow, REPO, stampClass } from './bits';
+import { nbsp, type Spanish } from '../i18n/check';
+import { ES_PATH, esAnswerBody, esHomeBody, esUrl, FOOTER_ES, NAV_ES, STAMP_ES } from '../i18n/page';
 import { teachBody } from './teach';
 import { correctionsBody } from './data';
 import { glossaryBody, glossaryFindables, pressBody, quizBody } from './more';
@@ -53,6 +55,7 @@ export const EVERYTHING: [heading: string, links: [href: string, name: string, w
   ['Look it up', [['/missing', 'The missing numbers', 'Figures nobody publishes, who has them, and how to ask'], ['/promises', 'Promises, with dates', 'Who said what would happen, by when, and what did'], ['/forecasts', 'Forecasts, marked', 'What they said data centres would use, and what came'], ['/topics', 'All topics', 'Every answer, by topic'], ['/claims', 'Claims, checked', 'Every verdict in one list'], ['/in-brief', 'In brief', 'Every answer in a line or two'], ['/near-a-data-centre', 'Living near a data centre', 'Noise, water, bills, jobs'], ['/place', 'Your place', 'Your country, state or county on one page'], ['/planned', 'A data centre is planned near you', 'One sheet for its size, with questions for the meeting'], ['/glossary', 'Glossary', 'The words and units'], ['/new', 'What’s new', 'The latest answers, and a feed']]],
   ['See it', [['/night', 'What never sleeps', 'Weigh a place at four in the morning, and hear it rise'], ['/earth', 'The Earth', 'Data centres next to countries'], ['/live', 'Live', 'What AI uses while you watch'], ['/question', 'One question', 'Follow it from your phone and back'], ['/2030', '2030', 'Choose the power, see the CO₂'], ['/daily', 'More or less?', 'A daily pair to compare']]],
   ['Check Hum', [['/how-we-know', 'How we know', 'The method and every source'], ['/sources', 'Source check', 'What a weekly script found, and couldn’t read'], ['/witness', 'What the sources said, and when', 'A record nobody can quietly change, Hum included'], ['/sums', 'Hum’s sums', 'Every sum, to retype'], ['/corrections', 'Corrections', 'What Hum got wrong and fixed'], ['/code', 'Does this number still hold?', 'Type in the code next to any number of Hum’s']]],
+  ['Other languages', [['/es', 'Hum en español', 'The first answers in Spanish, for Mexico, Chile, Spain and everyone else']]],
   ['Use it', [['/letter', 'Write a letter', 'To your council, your power company or an AI company'], ['/for-teachers', 'For teachers', 'A lesson to print'], ['/press', 'For journalists', 'Key figures and how to quote them'], ['/open-data', 'Open data', 'Everything as files'], ['/for-ai', 'Plug Hum into your AI', 'Sourced answers inside Claude, ChatGPT and others']]],
 ];
 
@@ -68,13 +71,13 @@ export const APP_LINKS = '<link rel="manifest" href="/manifest.webmanifest" />\n
 
 export const FEED_LINK = '<link rel="alternate" type="application/atom+xml" title="Hum: new answers" href="/feed.xml" />';
 
-interface Shell { title: string; description: string; path: string; ogImage: string; ogAlt: string; body: string; nav?: string; /** schema.org data for search engines */ ld?: object; /** the same page as data, for assistants and crawlers */ json?: string; noindex?: boolean; /** the page's script entry (default: the answer pages' Share button) */ script?: string }
+interface Shell { title: string; description: string; path: string; ogImage: string; ogAlt: string; body: string; nav?: string; /** schema.org data for search engines */ ld?: object; /** the same page as data, for assistants and crawlers */ json?: string; noindex?: boolean; /** the page's script entry (default: the answer pages' Share button) */ script?: string; /** a page in another language: its code, with its own header and footer */ other?: { lang: string; skip: string; nav: string; footer: string }; /** the same page in each language, for search engines: [language, path] */ langs?: [string, string][] }
 
 /** A full document for a generated page. The script entry brings in the shared CSS and the share button. */
 export function pageShell(p: Shell): string {
   const url = SITE + p.path;
   return `<!doctype html>
-<html lang="en">
+<html lang="${p.other?.lang ?? 'en'}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -84,7 +87,7 @@ export function pageShell(p: Shell): string {
     <meta name="description" content="${esc(p.description)}" />
     <meta name="theme-color" content="#0B0D12" />
     ${FONTS}
-    <link rel="canonical" href="${url}" />
+    <link rel="canonical" href="${url}" />${(p.langs ?? []).map(([l, to]) => `\n    <link rel="alternate" hreflang="${l}" href="${SITE}${to}" />`).join('')}
     ${FEED_LINK}
     ${SEARCH_LINK}
     ${APP_LINKS}
@@ -100,12 +103,12 @@ export function pageShell(p: Shell): string {
     <meta name="twitter:card" content="summary_large_image" />${p.json ? `\n    <link rel="alternate" type="application/json" href="${p.json}" />` : ''}${p.noindex ? '\n    <meta name="robots" content="noindex" />' : ''}${p.ld ? `\n    <script type="application/ld+json">${JSON.stringify(p.ld).replace(/</g, '\\u003c')}</script>` : ''}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    ${navHtml(p.nav)}${p.script ? `\n    ${LATE_HTML}` : ''}
+    <a class="skip-link" href="#main">${p.other?.skip ?? 'Skip to content'}</a>
+    ${p.other?.nav ?? navHtml(p.nav)}${p.script ? `\n    ${LATE_HTML}` : ''}
     <main id="main" tabindex="-1" class="v4">
 ${p.body}
     </main>
-    ${FOOTER_HTML}
+    ${p.other?.footer ?? FOOTER_HTML}
     <script type="module" src="${p.script ?? '/src/answer-page.ts'}"></script>
   </body>
 </html>
@@ -113,8 +116,14 @@ ${p.body}
 }
 
 /** Everything build-data writes for the answers: file path -> contents. */
-export function answerPages(src: AnswersSource): Record<string, string> {
-  const out: Record<string, string> = {};
+export function answerPages(src: AnswersSource, es: Spanish = { answers: {} }, stale: Set<string> = new Set()): Record<string, string> {
+  const out: Record<string, string> = {}, both = (slug: string): [string, string][] | undefined => (es.answers[slug] ? [['en', `/q/${slug}`], ['es', esUrl(slug)]] : undefined);
+  const other = { lang: 'es', skip: 'Ir al contenido', nav: NAV_ES, footer: FOOTER_ES };
+  for (const [slug, t] of Object.entries(es.answers)) {
+    const a = src.answers.find((x) => x.slug === slug)!, word = a.stamp ? `${STAMP_ES[a.stamp][1]}. ` : '';
+    out[`es/q/${slug}.html`] = pageShell({ title: `${nbsp(t.q)} · Hum`, description: fitSentences(nbsp(`${word}${t.result}.`), sentencesOf(nbsp(t.plain))), path: esUrl(slug), ogImage: `/og/es/${slug}.png`, ogAlt: nbsp(`${t.q} ${word}${t.result}.`), body: esAnswerBody(a, t, src, stale.has(slug)), other, langs: both(slug) });
+  }
+  if (Object.keys(es.answers).length) out['es.html'] = pageShell({ title: 'Hum en español: la electricidad y el agua de la IA, con fuentes', description: 'Lo que se dice sobre la electricidad y el agua de la IA y los centros de datos, comprobado, con la fuente de cada número.', path: ES_PATH, ogImage: '/og/es/bottle-of-water.png', ogAlt: nbsp(es.answers['bottle-of-water']?.q ?? 'Hum en español'), body: esHomeBody(src, es), other, langs: [['en', '/'], ['es', ES_PATH]] });
   for (const a of src.answers) {
     out[`q/${a.slug}.html`] = pageShell({
       title: `${a.q} · Hum`,
@@ -122,8 +131,8 @@ export function answerPages(src: AnswersSource): Record<string, string> {
       path: `/q/${a.slug}`, json: `/data/q/${a.slug}.json`,
       ogImage: `/og/q/${a.slug}.png`,
       ogAlt: `${a.q} ${resultLine(a)}`,
-      body: answerPage(a, src),
-      ld: answerLd(a, src),
+      body: answerPage(a, src, !!es.answers[a.slug]),
+      ld: answerLd(a, src), langs: both(a.slug),
     });
   }
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
@@ -242,9 +251,9 @@ export function answerLd(a: Answer, src: AnswersSource): object {
 }
 
 /** sitemap.xml: every page a search engine should know, answers with the date they were last verified. */
-export function sitemapXml(src: AnswersSource): string {
+export function sitemapXml(src: AnswersSource, es: Spanish = { answers: {} }): string {
   const used = CATEGORIES.filter((c) => src.answers.some((a) => a.cat === c));
-  const urls: [string, string?][] = [['/'], ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
+  const urls: [string, string?][] = [['/'], ...(Object.keys(es.answers).length ? [[ES_PATH] as [string], ...Object.keys(es.answers).map((s): [string] => [esUrl(s)])] : []), ...src.answers.map((a): [string, string] => [`/q/${a.slug}`, checkedOn(a, src)]), ['/topics'], ...used.map((c): [string] => [`/topics/${topicSlug(c)}`]),
     ['/today'], [MISSING_PATH], ['/night'], ['/where'], ['/code'], ...(src.forecasts?.length ? [[FORECASTS_PATH] as [string]] : []), [AI_PATH], ['/witness'], ...(src.promises?.length ? [[PROMISES_PATH] as [string]] : []), ['/your-ai-year'], ['/lighter'], ['/sources'], ['/near-a-data-centre'], [PLACE_PATH], ...PLACES.map((p): [string] => [placeUrl(p.slug)]), ['/planned'], ['/letter'], ['/new', byAdded(src)[0]?.added], ['/for-teachers'], ['/open-data'], ['/corrections'], ['/guess'], ['/read'], ['/anywhere'], ['/convert'], ['/quiz'], ['/glossary'], ['/press'], ['/claims'], ['/in-brief'], ['/sums'], ['/earth'], ['/how-we-know'], ['/about'], ['/question'], ['/live'], ['/2030'], ['/daily']];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }

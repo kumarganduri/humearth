@@ -63,7 +63,8 @@ export function answerLayout(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'heard'>
 }
 
 /** `code`: the number's code, so that a screenshot of the picture can still be checked years later. */
-export function answerCardSvg(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'slug' | 'heard'>, code?: string): string {
+export function answerCardSvg(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'slug' | 'heard'>, code?: string, other?: { stamp: string; path: string; foot: string }): string {
+  const word = other?.stamp ?? a.stamp;
   const { q, r, head, result, claim } = answerLayout(a);
   const line = (y: number, attrs: string, t: string) => `<text x="72" y="${Math.round(y)}" ${attrs}>${cardText(t.replace(/\u00a0/g, ' '))}</text>`;
   let y = TOP + q * 0.86;
@@ -71,7 +72,7 @@ export function answerCardSvg(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'slug' 
   y += (head.length - 1) * q * 1.08 + q * 0.22; // the last line's descenders
   if (claim) { parts.push(line(y + 44, `font-family="Atkinson Hyperlegible Next" font-size="32" fill="${C.muted}"`, claim)); y += 58; }
   if (a.stamp) {
-    parts.push(`<rect x="72" y="${Math.round(y + 18)}" width="${Math.round(48 + a.stamp.length * 24.4)}" height="66" rx="4" fill="none" stroke="${C.ai}" stroke-width="3"/>${line(y + 64, `dx="24" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="36" fill="${C.ai}"`, a.stamp)}`);
+    parts.push(`<rect x="72" y="${Math.round(y + 18)}" width="${Math.round(48 + word!.length * 24.4)}" height="66" rx="4" fill="none" stroke="${C.ai}" stroke-width="3"/>${line(y + 64, `dx="24" font-family="Atkinson Hyperlegible Mono" font-weight="600" font-size="36" fill="${C.ai}"`, word!)}`);
     y += 100;
   } else y += 26;
   parts.push(...result.map((l, i) => line(y + r * 0.92 + i * r * 1.25, `font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="${r}" fill="${a.stamp ? C.text : C.dc}"`, l)));
@@ -80,6 +81,6 @@ export function answerCardSvg(a: Pick<Answer, 'q' | 'stamp' | 'result' | 'slug' 
 <text x="72" y="96" font-family="Instrument Serif" font-size="52" fill="${C.text}">Hum</text>
 ${parts.join('\n')}
 <line x1="72" y1="548" x2="1128" y2="548" stroke="${C.rule}" stroke-width="2"/>
-<text x="72" y="594" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="26" fill="${C.muted}">humearth.org/q/${esc(a.slug)}${code ? '' : ' · every number sourced'}</text>${code ? `<text x="1128" y="594" text-anchor="end" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="26" fill="${C.text}">Still true? Check Hum ${shown(code)}</text>` : ''}
+<text x="72" y="594" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="26" fill="${C.muted}">humearth.org${other?.path ?? '/q/'}${esc(a.slug)}${other ? ` · ${other.foot}` : code ? '' : ' · every number sourced'}</text>${code ? `<text x="1128" y="594" text-anchor="end" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="26" fill="${C.text}">Still true? Check Hum ${shown(code)}</text>` : ''}
 </svg>`;
 }

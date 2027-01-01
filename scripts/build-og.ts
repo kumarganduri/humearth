@@ -12,6 +12,8 @@ import { decompress } from 'wawoff2';
 import { cardSvg, OG_PAGES, OG_W, personalCardSvg, type OgData } from '../src/present/og';
 import { resultRange } from '../src/present/share-preview';
 import { answerCardSvg } from '../src/answers/og';
+import { nbsp, type Spanish } from '../src/i18n/check';
+import { STAMP_ES } from '../src/i18n/page';
 import { CARD_PAGES, pageCardSvg, placeCardSvg, topicCardSvg } from '../src/answers/cards';
 import { PLACES } from '../src/answers/places';
 import { topicSlug } from '../src/answers/render';
@@ -83,7 +85,14 @@ for (const a of answers) {
   const img = draw(answerCardSvg(a, codes.get(a.slug)?.code)).render();
   writeFileSync(`dist/og/q/${a.slug}.png`, Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256)));
 }
-console.log(`wrote dist/og/q/*.png (${answers.length} answer cards)`);
+// The same for the answers in Spanish: what a link looks like in a chat in Mexico or Chile.
+const es = read<Spanish>('data/i18n/es.json');
+mkdirSync('dist/og/es', { recursive: true });
+for (const [slug, t] of Object.entries(es.answers)) {
+  const a = answers.find((x) => x.slug === slug)!, img = draw(answerCardSvg({ ...a, q: nbsp(t.q), result: nbsp(t.result), heard: t.heard }, undefined, { stamp: a.stamp ? STAMP_ES[a.stamp][1] : '', path: '/es/q/', foot: 'cada número con su fuente' })).render();
+  writeFileSync(`dist/og/es/${slug}.png`, Buffer.from(UPNG.encode([new Uint8Array(img.pixels).buffer], img.width, img.height, 256)));
+}
+console.log(`wrote dist/og/q/*.png (${answers.length} answer cards, ${Object.keys(es.answers).length} in Spanish)`);
 
 // The generated pages that aren't answers (/quiz, /convert, /claims…): one card each.
 mkdirSync('dist/og/topics', { recursive: true });

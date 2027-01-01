@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://humearth.org/</loc></url>
+  <url><loc>https://humearth.org/es</loc></url>
+  <url><loc>https://humearth.org/es/q/bottle-of-water</loc></url>
+  <url><loc>https://humearth.org/es/q/one-question</loc></url>
+  <url><loc>https://humearth.org/es/q/should-i-stop</loc></url>
+  <url><loc>https://humearth.org/es/q/queretaro</loc></url>
+  <url><loc>https://humearth.org/es/q/chile</loc></url>
+  <url><loc>https://humearth.org/es/q/spain</loc></url>
   <url><loc>https://humearth.org/q/one-question</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://humearth.org/q/google-search</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://humearth.org/q/bottle-of-water</loc><lastmod>2027-01-01</lastmod></url>

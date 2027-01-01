@@ -1,0 +1,42 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { answerPage } from '../answers/render';
+import { answerPages, sitemapXml } from '../answers/pages';
+import type { AnswersSource } from '../answers/types';
+import { nbsp, numbersEn, numbersEs, translationErrors, type Spanish } from './check';
+import { dayEs, TRANSLATED } from './page';
+
+const read = <T>(f: string) => JSON.parse(readFileSync(f, 'utf8')) as T;
+const src = read<AnswersSource>('data/sources/answers.source.json'), es = read<Spanish>('data/i18n/es.json'), by = new Map(src.answers.map((a) => [a.slug, a]));
+
+describe('a translation keeps every number', () => {
+  it('reads numbers the way each language writes them', () => {
+    expect(numbersEn('17 billion US gallons, 1,207 MW, 0.33 Wh and 40 to 75')).toEqual([0.33, 40, 75, 1207, 17e9]);
+    expect(numbersEs('17 000 millones de galones, 1 207 MW, 0,33 Wh y de 40 a 75', ',')).toEqual([0.33, 40, 75, 1207, 17e9]);
+    expect(numbersEs('65.6 millones y 833 614 litros en 2027', '.')).toEqual([2027, 833614, 65.6e6]); expect(numbersEs(nbsp('833 614 litros, 2 % y mil megawatts'), '.')).toEqual([2, 833614]);
+    expect(numbersEs('En 2024, 519 ml; 300 millones; 15 mil millones', ',')).toEqual([519, 2024, 300e6, 15e9]);
+  });
+  it('holds for every Spanish answer', () => { for (const [slug, t] of Object.entries(es.answers)) expect(translationErrors(slug, t, by.get(slug)), slug).toEqual([]); });
+  it('and catches what a tired translator does', () => {
+    const a = by.get('chile')!, t = es.answers.chile!, bad = (x: Partial<typeof t>) => translationErrors('chile', { ...t, ...x }, a).join(' ');
+    expect(bad({ plain: t.plain.replace('541', '514') })).toContain('only English: 541000000; only Spanish: 514000000');
+    expect(bad({ answer: t.answer.replace('143,0 millones', '143,0 mil millones') })).toContain('es[chile].answer'); // a billion for a million
+    expect(bad({ answer: t.answer.replace('1 207', '1,207') })).toContain('only Spanish: 1.207'); // an English comma in Spanish
+    expect(bad({ dontknow: t.dontknow.slice(1) })).toContain('4 in English, 3 here'); expect(bad({ result: t.result.replace(' en 2025', '') })).toContain('only English: 2025'); expect(bad({ world: undefined as never })).toContain('world: missing');
+    expect(translationErrors('nothing', t, undefined)[0]).toContain('no such answer');
+  });
+});
+describe('the Spanish pages', () => {
+  const pages = answerPages(src, es), html = pages['es/q/queretaro.html']!;
+  it('are in Spanish from the first tag to the footer, and say who translated them', () => {
+    for (const [f, h] of Object.entries(pages)) if (f.startsWith('es')) { expect(h, f).toContain('<html lang="es">'); expect(h).toContain(TRANSLATED); expect(h).not.toMatch(/Skip to content|Everything on Hum|undefined|NaN| style=/); expect(h).toContain('Ir al contenido'); }
+    expect(html).toContain('833\u00a0614 litros'); expect(pages['es/q/bottle-of-water.html']).toContain('EN PARTE'); expect(dayEs('2026-12-31')).toBe('31 de diciembre de 2026');
+  });
+  it('keep the sources in their own words, and point both ways', () => {
+    for (const k of by.get('queretaro')!.cites) expect(html).toContain(src.sources[k]!.url.replace(/&/g, '&amp;'));
+    expect(html).toContain('hreflang="en" href="https://humearth.org/q/queretaro"'); expect(pages['q/queretaro.html']).toContain('hreflang="es" href="https://humearth.org/es/q/queretaro"'); expect(pages['q/queretaro.html']).toContain('Léelo en español');
+    expect(pages['q/netflix.html']).not.toContain('hreflang'); expect(answerPage(by.get('chile')!, src)).not.toContain('español');
+    expect(sitemapXml(src, es)).toContain('https://humearth.org/es/q/chile'); expect(sitemapXml(src)).not.toContain('/es');
+  });
+  it('say so when the English has moved on', () => { expect(answerPages(src, es, new Set(['chile']))['es/q/chile.html']).toContain('cambió después de esta traducción'); expect(pages['es/q/chile.html']).not.toContain('cambió después'); });
+});

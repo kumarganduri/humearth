@@ -152,6 +152,14 @@ async function startGlobe() {
 
 /* ---------- your own country's home ---------- */
 
+/** A browser set to Spanish gets one line, in Spanish, above everything else. Nobody is sent anywhere by themselves. */
+function offerSpanish() {
+  if (!/^es\b/i.test(navigator.languages?.[0] ?? navigator.language)) return;
+  const p = document.createElement('p'), a = document.createElement('a');
+  p.className = 'fd-lang'; p.lang = 'es'; a.href = '/es'; a.textContent = 'Hum también está en español'; p.append(a);
+  document.querySelector('.fd-text')?.prepend(p);
+}
+
 /** Swap the zoom's US home for a typical home in the visitor's country, where Hum has a sourced figure. */
 function localizeHomes() {
   const data = $('homes-data')?.textContent;
@@ -342,6 +350,7 @@ function askBox() {
 if (typeof document !== 'undefined') {
   startCounter();
   startHold();
+  offerSpanish();
   localizeHomes();
   startClaims();
   startTakeaway();

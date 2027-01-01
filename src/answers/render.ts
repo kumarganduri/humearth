@@ -264,7 +264,7 @@ export function codeLine(slug: string, src: Pick<AnswersSource, 'codes'>): strin
   return c ? `<p class="numcode" data-lot="${c}">Number code: <a href="${lotPath(c)}">Hum <b class="num">${shown(c)}</b></a>. <span class="muted">Copy it along with the number, and anyone can check later if it still holds.</span></p>` : '';
 }
 
-export function answerPage(a: Answer, src: AnswersSource): string {
+export function answerPage(a: Answer, src: AnswersSource, inSpanish = false): string {
   const bySlug = new Map(src.answers.map((x) => [x.slug, x]));
   const inTopic = src.answers.filter((x) => x.cat === a.cat).length;
   const companies = companySources(src.sources);
@@ -274,7 +274,7 @@ export function answerPage(a: Answer, src: AnswersSource): string {
   const chips = a.chips.length ? `<span class="chips">${a.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</span>` : '';
   const verdict = a.stamp || chips ? `<div class="verdict-row">${a.stamp ? stampHtml(a.stamp) : ''}${chips}</div>` : '';
   return `<article class="answer">
-<p class="crumb"><a href="/topics/${topicSlug(a.cat)}">${esc(a.cat)}</a></p>
+<p class="crumb"><a href="/topics/${topicSlug(a.cat)}">${esc(a.cat)}</a>${inSpanish ? ` <a class="other-lang" href="/es/q/${a.slug}" hreflang="es" lang="es">Léelo en español</a>` : ''}</p>
 <h1 id="answer-h">${esc(a.q)}</h1>
 ${a.type === 'claim' ? `<p class="claimline">The claim: ${esc(a.heard!)}</p>` : ''}
 ${verdict}

@@ -34,6 +34,8 @@ import { witnessBody, witnessFile, WITNESS_PATH } from '../src/witness/page';
 import { loadWitness, stampedAt } from './lib/witness-files';
 import { calendarIcs, promisesBody, PROMISES_PATH } from '../src/answers/promises';
 import { exampleFrom, whereBody, WHERE_PATH } from '../src/where/page';
+import { translationErrors, type Spanish } from '../src/i18n/check';
+import { sealOf } from './lib/seal';
 import { shown } from '../src/lots/code';
 import { openLots, stateOf } from '../src/lots/ledger';
 import { badgeSvg, CODE_PATH, codeBody, lotBody, recallsXml } from '../src/lots/page';
@@ -170,9 +172,15 @@ try {
   const places = [...readJson<CountriesFile>(COUNTRIES_OUT)!.countries.map((c) => c.name), ...readJson<HubsFile>(HUBS_OUT)!.hubs.flatMap((h) => [h.name, h.country])];
   src.codes = Object.fromEntries([...openLots(lots)].map(([slug, l]) => [slug, l.code]));
   const answersJson = `${JSON.stringify(answersFile(src, answersHash, prevAnswers?.contentHash === answersHash ? prevAnswers.builtAt : today, places), null, 2)}\n`;
-  const pages = { ...answerPages(src), ...placePages(src, { countries: readJson<CountriesFile>(COUNTRIES_OUT)!, grids: readJson<GridsFile>(GRIDS_OUT)! }) };
+  // Hum in Spanish: the numbers must be the English ones, or the build stops. When only the English words have moved on, the page says so.
+  const es = readJson<Spanish>('data/i18n/es.json')!, bySlug = new Map(src.answers.map((a) => [a.slug, a]));
+  const esErrs = Object.entries(es.answers).flatMap(([slug, t]) => translationErrors(slug, t, bySlug.get(slug)));
+  if (esErrs.length) throw new Error(`data/i18n/es.json:\n${esErrs.map((e) => `  - ${e}`).join('\n')}`);
+  const stale = new Set(Object.entries(es.answers).filter(([slug, t]) => t.of !== sealOf(bySlug.get(slug)!)).map(([slug]) => slug));
+  if (stale.size) console.log(`Spanish to read again, the English has changed: ${[...stale].join(', ')}`);
+  const pages = { ...answerPages(src, es, stale), ...placePages(src, { countries: readJson<CountriesFile>(COUNTRIES_OUT)!, grids: readJson<GridsFile>(GRIDS_OUT)! }) };
   // Generated pages are rebuilt from scratch, so a removed answer can't leave an old page behind.
-  for (const dir of ['q', 'topics', 'place', 'n', 'public/n']) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); }
+  for (const dir of ['q', 'topics', 'place', 'n', 'es', 'es/q', 'public/n']) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); }
   for (const [file, body] of Object.entries(pages)) writeFileSync(file, body);
   // The weekly source check: its results (data/freshness.json) joined with the source files.
   const sourceFiles = Object.fromEntries(readdirSync('data/sources').filter((f) => f.endsWith('.source.json')).map((f) => [f.replace('.source.json', ''), JSON.parse(readFileSync(`data/sources/${f}`, 'utf8'))]));
@@ -255,7 +263,7 @@ try {
     title: 'Your year of AI · Hum', description: 'How much electricity, CO₂ and water does your own AI use add up to in a year? Set the sliders; every figure is a range with its sources.',
     path: YEAR_PATH, ogImage: '/og/year.png', ogAlt: 'The night globe beside: Your year of AI: electricity, CO₂ and water, with the yearly electricity of a typical ChatGPT user.', body: yearPageHtml(readJson<Constants>(OUT)!, yearCompare(src), homesData(src), (u) => changeHtml(u, [], readJson<Constants>(OUT)!, yearCompare(src).burgerKg)), script: '/src/year.ts',
   }));
-  writeFileSync('public/sitemap.xml', sitemapXml(src));
+  writeFileSync('public/sitemap.xml', sitemapXml(src, es));
   writeFileSync('public/feed.xml', feedXml(src));
   console.log(`wrote ${Object.keys(pages).length} answer, topic and place pages (${src.answers.length} answers)`);
   for (const [file, body] of [

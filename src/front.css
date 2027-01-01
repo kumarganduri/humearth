@@ -18,6 +18,7 @@
 .fd-hero .find label { margin-top: 0; }
 .fd-hero .find input { scroll-margin-top: 44px; }
 .near-link { margin-top: 10px !important; }
+.fd-lang { margin-bottom: 12px !important; } .fd-lang a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--color-data-centres); }
 .more-links { margin-top: 0 !important; display: flex; flex-wrap: wrap; gap: 0 20px; }
 .more-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-data-centres); }
 .near-link a { display: inline-flex; gap: .35em; align-items: center; min-height: 44px; color: var(--color-data-centres); font-weight: 700; }
