@@ -23,3 +23,5 @@ describe('one box, three things', () => {
     expect(textFromHash(carry('/read', 'x'.repeat(50_000), 40_000).slice(5))!.text).toHaveLength(40_000);
   });
 });
+
+it('a link without its https:// is a link too', () => { expect(kindOf('It was 4.4% in 2023, the report says (www.energy.gov/articles/x).')).toBe('links'); expect(kindOf('www.bbc.co.uk/news/abc')).toBe('link'); expect(kindOf('what does www mean for energy')).toBe('words'); });

@@ -11,7 +11,7 @@ export type Pasted = 'words' | 'link' | 'story' | 'links';
 
 /** Longer than this is a text, not a search. The longest claim Hum has checked is half as long. */
 export const WORDS_MAX = 220;
-const LINK = /https?:\/\/[^\s<>"')\]]+/g;
+const LINK = /(?:https?:\/\/|\bwww\.(?=[a-z\d-]+\.[a-z]))[^\s<>"')\]]+/gi;
 
 export function kindOf(text: string): Pasted {
   const t = text.trim(), links = t.match(LINK) ?? [], rest = t.replace(LINK, ' ').replace(/[[\]()\s]+/g, ' ').trim();
