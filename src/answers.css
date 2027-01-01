@@ -108,18 +108,18 @@ ul.plain { margin: 0; padding-left: 20px; }
 /* figures: linear axes from 0, labels in HTML */
 .fig { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .fig-t { font-weight: 700; font-size: .95rem; }
-.fig svg { display: block; width: 100%; height: 40px; }
+.fig svg { display: block; width: 100%; height: auto; } /* a fixed height drew the line narrower than its own labels on a wide screen */
 .fig .m-axis, .ladder .l-track line { stroke: var(--color-rule); stroke-width: 2; }
 .fig .m-in { fill: var(--color-data-centres); stroke: var(--color-data-centres); stroke-width: 2.5; }
 .fig .m-co { fill: var(--color-night); stroke: var(--color-data-centres); stroke-width: 2.5; }
 .fig .m-claim { fill: none; stroke: var(--color-ai); stroke-width: 2; stroke-dasharray: 3 3; }
 .fig .m-band { fill: var(--color-band); stroke: var(--color-forecast); stroke-width: 1.5; stroke-dasharray: 4 3; }
-.fig-axis { display: flex; justify-content: space-between; font-size: .8125rem; color: var(--color-text-muted); }
+.fig-axis { display: flex; justify-content: space-between; padding: 0 1.67%; /* where the line starts and ends: 6 of 360 */ font-size: .8125rem; color: var(--color-text-muted); }
 .fig ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .9375rem; }
 .fig li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: baseline; }
 .fig .fig-rows { gap: 0; }
 .fig .fig-rows li { display: block; padding: 8px 0 4px; border-top: 1px solid var(--color-rule); }
-.fig .fig-rows svg { height: 20px; margin-top: 2px; }
+.fig .fig-rows svg { margin-top: 2px; }
 .fig .sw { width: 12px; height: 12px; border-radius: var(--rounded-full); background: var(--color-data-centres); }
 .fig .sw.co { background: transparent; border: 2px solid var(--color-data-centres); }
 .fig .sw.cl { background: transparent; border: 2px dashed var(--color-ai); border-radius: 2px; }
@@ -261,3 +261,6 @@ ul.plain { margin: 0; padding-left: 20px; }
 /* Another language: the way there from an answer, and the note on who translated it. */
 .other-lang { float: right; font-weight: 700; color: var(--color-data-centres); }
 .es-note { margin-top: 24px; border-top: 1px solid var(--color-rule); padding-top: 16px; }
+/* A quiz being played: only the cards, so that answer and next button fit a projector. The heading stays for screen readers. */
+.quiz.playing > .lede, .quiz.playing > #quiz-note { display: none; }
+.quiz.playing > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

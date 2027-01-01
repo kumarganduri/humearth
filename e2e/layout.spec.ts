@@ -100,3 +100,17 @@ for (const path of ['/read', '/anywhere', '/lighter', '/missing', '/for-ai', '/w
     await expect(page.locator('main .btn.solid').first()).toHaveCSS('color', 'rgb(11, 13, 18)');
   });
 }
+
+for (const path of ['/q/one-question', '/q/bottle-of-water', '/es/q/one-question']) test(`${path}: a chart’s line starts and ends where its labels are, at any width`, async ({ page }) => {
+  await page.goto(path); if (!(await page.locator('.fig svg').count())) return;
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const d = await page.evaluate(() => { const l = document.querySelector('.fig svg line')!.getBoundingClientRect(), [a, b] = [...document.querySelectorAll('.fig-axis span')].map((s) => s.getBoundingClientRect()); return [Math.abs(l.left - a!.left), Math.abs(l.right - b!.right)]; });
+    for (const x of d) expect(x, `${width}px`).toBeLessThan(4);
+  }
+});
+
+test('the quiz on a projector: after a guess, the answer and the next button are on the screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 }); await page.goto('/quiz#claims=25'); await page.getByRole('button', { name: 'Start' }).click();
+  for (let i = 0; i < 4; i++) { await page.locator('.choices button').first().click(); await expect(page.locator('#next-card')).toBeInViewport({ ratio: 1 }); await page.locator('#next-card').click(); }
+});

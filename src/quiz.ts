@@ -63,6 +63,7 @@ function start() {
     try {
       const d = await load();
       btn.parentElement!.hidden = true;
+      host.closest('.quiz')?.classList.add('playing'); // the introduction makes room for the answer and the next button
       const from = quizFromHash(location.hash);
       round(d, from?.seed ?? quizSeed(Math.random()), from?.kind ?? (b.dataset.kind === 'claims' ? 'claims' : 'mix'), !from || mine);
       if (note) { note.removeAttribute('role'); note.textContent = said; } // the question has the floor
