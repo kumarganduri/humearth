@@ -5,9 +5,10 @@ import './base.css';
 import './answers.css';
 import './front.css';
 import './read.css';
-import { homeFor, type LocalHome } from './answers/pure';
+import { homeFor, READ_MAX, READ_MIN, type LocalHome } from './answers/pure';
 import { cameFromHum } from './answers/carried';
-import { EXAMPLE, notesText, read, READ_MAX, READ_MIN, readingHtml, textFromHash, type ReadData, type Reading } from './answers/read';
+import { textFromHash } from './answers/read-hash';
+import type { ReadData, Reading } from './answers/read';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
@@ -21,6 +22,11 @@ const FROM = {
 
 interface Came { from: keyof typeof FROM; y: number }
 
+/** The reader itself (every claim Hum knows) is the heavy part. It is fetched as soon as the page is there, so it is ready by
+ *  the time anyone has pasted something, and asked for again on the next tap if the connection dropped. */
+let reader: Promise<typeof import('./answers/read')> | null = null;
+const load = () => (reader ??= import('./answers/read').catch((e: unknown) => { reader = null; throw e; }));
+
 /** A story that quotes Hum with a number's code: whether each still holds goes on top. Loaded only then. */
 const HAS_CODE = /humearth\.org\/n\/|#n-[0-9a-z]{6}|\bhum\W{1,3}[0-9a-z]{3}-?[0-9a-z]{3}\b/i;
 function start() {
@@ -33,9 +39,15 @@ function start() {
   // Kept with this page's place in the browser's history, for coming back to it: never the text itself.
   const remember = (from: keyof typeof FROM, y = 0) => history.replaceState({ from, y } satisfies Came, '');
 
-  const show = (text: string, from: keyof typeof FROM = 'box', cut = text.length > READ_MAX) => {
-    if (text.trim().length < READ_MIN) { msg.textContent = 'Paste a sentence or more.'; box.focus(); return; }
+  let turn = 0;
+  const show = async (typed: string, from: keyof typeof FROM = 'box', cut = typed.length > READ_MAX) => {
+    if (from !== 'example' && typed.trim().length < READ_MIN) { msg.textContent = 'Paste a sentence or more.'; box.focus(); return; }
     msg.textContent = '';
+    const mine = ++turn;
+    let m: typeof import('./answers/read');
+    try { m = await load(); } catch { msg.textContent = 'Hum couldn’t load the part that reads. Check your connection, then try again. Your text is still in the box.'; return; }
+    if (mine !== turn) return;
+    const { notesText, read, readingHtml } = m, text = from === 'example' ? m.EXAMPLE : typed;
     const r: Reading = read(text, d, home);
     out.innerHTML = FROM[from] + readingHtml(r, d) + (cut ? '<p class="muted">This story is very long. Hum read the first 40,000 characters.</p>' : '');
     if (HAS_CODE.test(text)) void import('./lots/read').then((m) => m.addCodes(out, text)).catch(() => {});
@@ -62,15 +74,15 @@ function start() {
     });
     out.querySelector('#rd-again')!.addEventListener('click', () => { out.hidden = true; out.replaceChildren(); inn.hidden = false; root.classList.remove('open'); history.replaceState(null, ''); box.value = ''; box.focus(); });
   };
-  $('rd-go')!.addEventListener('click', () => show(box.value));
-  $('rd-ex')!.addEventListener('click', () => show(EXAMPLE, 'example'));
+  $('rd-go')!.addEventListener('click', () => void show(box.value));
+  $('rd-ex')!.addEventListener('click', () => void show('', 'example'));
 
   // Only on a tap, and only where the browser can: some ask first, and "no" leaves the box to paste into by hand.
   const paste = $('rd-paste')!;
   if (!navigator.clipboard?.readText) paste.hidden = true;
   paste.addEventListener('click', async () => {
     try { box.value = await navigator.clipboard.readText(); } catch { msg.textContent = 'Your browser didn’t allow it. Paste into the box instead.'; box.focus(); return; }
-    show(box.value);
+    void show(box.value);
   });
 
   // Share to Hum (public/sw.js): most apps share only a link, and Hum never opens one.
@@ -84,19 +96,19 @@ function start() {
     history.replaceState(null, '', location.pathname + location.search);
     if (!sent) { msg.textContent = note!; return; }
     box.value = sent.text;
-    show(sent.text, cameFromHum() ? 'front' : 'button', sent.cut);
+    void show(sent.text, cameFromHum() ? 'front' : 'button', sent.cut);
   };
   arrive();
+  load().catch(() => {});
   addEventListener('hashchange', arrive);
 
   // Back from an answer: the browser puts the text back in the box, and the notes come back with it.
-  addEventListener('pageshow', () => {
+  addEventListener('pageshow', async () => {
     const came = history.state as Partial<Came> | null;
     if (!out.hidden || !came?.from || !(came.from in FROM)) return;
-    const text = came.from === 'example' ? EXAMPLE : box.value;
-    if (text.trim().length < READ_MIN) return;
+    if (came.from !== 'example' && box.value.trim().length < READ_MIN) return;
     const y = came.y ?? 0;
-    show(text, came.from);
+    await show(box.value, came.from);
     if (y) requestAnimationFrame(() => scrollTo({ top: y }));
   });
 }

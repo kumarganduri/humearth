@@ -7,7 +7,10 @@ import { gzipSync } from 'node:zlib';
 
 // The heaviest page, /read, needs 18 KB. The limit was 90 until 31 December 2026, so nobody saw the front page grow to
 // 41 KB: a helper imported from the page builder had brought most of the site with it (src/answers/bits.ts says more).
-const BUDGET_KB = 25;
+const LIMIT_KB = 25;
+// The same files come out a little bigger on GitHub's Linux machines (24.9 here was 25.0 there, and stopped a release on
+// 1 January 2027), so a run anywhere else has to leave some room.
+const BUDGET_KB = process.env.CI ? LIMIT_KB : LIMIT_KB - 0.5;
 // Every page in the root, and one of each kind below it (those share one script).
 const PAGES = [...readdirSync('dist').filter((f) => f.endsWith('.html')), 'q/flight.html', 'topics/water.html', 'place/ireland.html'];
 
