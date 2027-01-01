@@ -58,10 +58,16 @@ async function known(text: string, rows: HTMLElement[]): Promise<void> {
     });
   } catch { /* the page does its own job without it */ }
 }
+/** The request for sources, ready to paste back to the AI. */
+async function copyAsk(done: HTMLElement): Promise<void> {
+  try { await navigator.clipboard.writeText($('wh-ask').textContent!); done.textContent = 'Copied. Paste it into your chat, then bring the new answer back here.'; }
+  catch { getSelection()?.selectAllChildren($('wh-ask')); done.textContent = 'Your browser didn’t allow it. Select the words and copy them.'; }
+}
+$('wh-copy').addEventListener('click', () => void copyAsk($('wh-copied')));
 function show(text: string, focus = true): void {
   shown = claimsIn(text); out.hidden = false; const rows = shown.map(row);
   const h = el('h2', shown.length ? `${shown.length} claim${shown.length === 1 ? '' : 's'} with a source` : 'No links in there'); h.tabIndex = -1;
-  out.replaceChildren(h, ...(shown.length ? rows : [el('p', 'Copy the answer from the page itself, so its links come along. If it had none, that tells you something too: ask it for its sources.'), (() => { const p = el('p', 'You can still paste it into '), a = el('a', 'Read it with Hum'); a.href = '/read'; p.append(a, ', which knows the claims Hum has checked.'); return p; })()]));
+  out.replaceChildren(h, ...(shown.length ? rows : [el('p', 'Copy the answer from the page itself, so its links come along. If it had none, ask again with this:'), (() => { const q = el('blockquote', $('wh-ask').textContent!, 'wh-ask'), b = el('button', 'Copy the request', 'btn solid'), p = el('p', '', 'wh-do'), d = el('span', '', 'muted'); b.type = 'button'; d.setAttribute('role', 'status'); b.addEventListener('click', () => void copyAsk(d)); p.append(b, ' ', d); const w = el('div'); w.append(q, p); return w; })(), (() => { const p = el('p', 'You can still paste it into '), a = el('a', 'Read it with Hum'); a.href = '/read'; p.append(a, ', which knows the claims Hum has checked.'); return p; })()]));
   void known(text, rows);
   if (focus) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start' }); }
   say(h.textContent!);

@@ -1,8 +1,12 @@
 // /where ("Show me where it says that"): paste an answer with links, get one button a claim that opens the source at the words.
+import { esc } from '../answers/bits';
 import { readData } from '../answers/read';
 import type { AnswersSource } from '../answers/types';
 
 export const WHERE_PATH = '/where', BUTTON = 'Show me where';
+/** What to paste back to an AI whose answer can't be checked. It asks for the two things this page needs, a link and the
+ *  source's own words, and for honesty where there is neither. */
+export const ASK_AGAIN = 'Please give that answer again in a form I can check. After every number or claim, put the link to the page it comes from, and quote the sentence on that page that says it, word for word. Use only pages you have opened for this answer. If you can’t find a source for something, say so next to it instead of guessing.';
 /** An answer to try: two claims that hold and a wrong one, on pages whose words Hum has read (tested against those quotes). */
 export const exampleFrom = (src: Pick<AnswersSource, 'sources'>): string => { const u = (k: string) => src.sources[k]!.url; return `Data centres used 23% of Ireland’s metered electricity in 2025 [CSO](${u('fc_ie_cso25')}). In the Netherlands they used 5,664 gigawatt-hours that year [CBS](${u('nl_cbs_2025')}). That was 12% of all the electricity the country used [CBS](${u('nl_cbs_2025')}).`; };
 
@@ -30,6 +34,10 @@ export function whereBody(example: string, src?: AnswersSource): string {
 <details><summary>What the button does, word for word</summary><div><p>It reads what you selected, with the links, and opens this page in a new tab. It loads nothing. The text goes after the # in the address, which browsers never send to a server.</p><pre class="embed" tabindex="0"><code id="wh-code"></code></pre></div></details>
 
 </section>
+<h2 id="ask-again">No links in the answer?</h2>
+<p>Paste this back to the AI. It makes most answers checkable, and the gaps show.</p>
+<blockquote class="wh-ask" id="wh-ask">${esc(ASK_AGAIN)}</blockquote>
+<p class="wh-do js-only"><button type="button" class="btn" id="wh-copy">Copy the request</button> <span class="muted" id="wh-copied" role="status"></span></p>
 <h2>What to make of it</h2>
 <ul class="plain">
 <li><b>It lights up:</b> the number is there. Now read the whole sentence. Is it the same year, the same place, the same thing? “Up to 23%” isn’t “23%”. Hum lists what to compare, and asks for your verdict only after you’ve looked.</li>

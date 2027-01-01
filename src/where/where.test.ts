@@ -4,7 +4,7 @@ import type { AnswersSource } from '../answers/types';
 import { buttonAddress, buttonSource } from './button';
 import { bySite, csv, KEY, load, mark, markOf, references, save, search, type Entry, type Store } from './notebook';
 import { toCompare } from './compare';
-import { exampleFrom, whereBody } from './page';
+import { ASK_AGAIN, exampleFrom, whereBody } from './page';
 import { claimsIn, cleanUrl, lookFor, MAX_CLAIMS, sourceLink, spellings } from './parse';
 
 const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource;
@@ -108,4 +108,8 @@ describe('what to compare', () => {
     for (const t of ['Each response uses about a bottle of water.', '**Water:** Each response uses about a bottle of water.', '1. Every query takes 3 Wh.', 'Water: Both sites use it.']) expect(toCompare(t).must, t).toEqual([]);
     expect(toCompare('In 2025, Ireland used 23%.').must).toEqual(expect.arrayContaining(['Ireland', '2025']));
   });
+});
+
+describe('the request for sources', () => {
+  it('asks for a link and the words, in a length any chat takes, and the page shows all of it', () => { expect(ASK_AGAIN.length).toBeLessThan(500); expect(ASK_AGAIN).toMatch(/link to the page/); expect(ASK_AGAIN).toMatch(/word for word/); expect(ASK_AGAIN).toMatch(/say so/); expect(whereBody('x')).toContain(ASK_AGAIN); });
 });

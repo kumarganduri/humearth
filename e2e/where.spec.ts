@@ -51,3 +51,10 @@ test('a claim Hum has checked says so under it, with the claim named; a â€œnotâ€
   await expect(rows.nth(1).locator('.wh-known')).toContainText('Hum has a page on this'); await expect(rows.nth(1).locator('.rd-stamp')).toHaveCount(0);
   await expect(rows.nth(2).locator('.wh-known')).toHaveCount(0);
 });
+
+test('an answer without links: a request to paste back to the AI', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium'); await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/where'); await page.locator('#wh-in').fill('Data centres used 23% of the power last year.'); await page.getByRole('button', { name: 'Show me where', exact: true }).click();
+  await expect(page.locator('#wh-out h2')).toHaveText('No links in there'); await page.locator('#wh-out').getByRole('button', { name: 'Copy the request' }).click();
+  await expect(page.locator('#wh-out [role=status]')).toContainText('Copied'); expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('word for word');
+});
