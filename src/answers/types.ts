@@ -281,6 +281,8 @@ export interface PromiseEntry {
   cites: string[];
   /** What to look for on the day, and where. */
   watch?: string;
+  /** The entries that follow the new date, when this one moved. */
+  then?: string[];
 }
 export interface MissingNumber {
   id: string;

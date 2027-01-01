@@ -373,6 +373,9 @@
         "pr_pjm_sept",
         "pr_pjm_delay",
         "pr_pjm_march"
+      ],
+      "then": [
+        "pjm-backstop-auction-march-2027"
       ]
     },
     {
@@ -390,7 +393,27 @@
       "cites": [
         "pr_hills_120",
         "pr_hills_six"
+      ],
+      "then": [
+        "hillsboro-pause-six-months"
       ]
+    },
+    {
+      "id": "hillsboro-pause-six-months",
+      "who": "Hillsboro City Council, Oregon",
+      "what": "The city takes no applications for new or bigger data centres for six more months.",
+      "kind": "rule",
+      "said": "2026-11-17",
+      "due": "2027-05-24",
+      "dueWords": "six months after the first 120 days",
+      "about": true,
+      "status": "open",
+      "slug": "oregon",
+      "cites": [
+        "pr_hills_six",
+        "pr_hills_120"
+      ],
+      "watch": "New building rules from the council. The exact last day depends on when the longer pause took effect"
     },
     {
       "id": "germany-renewable-2027",
@@ -408,7 +431,43 @@
         "de_enefg_renew",
         "de_nov_green",
         "de_nov_br"
+      ],
+      "then": [
+        "germany-renewable-large-2028",
+        "germany-renewable-small-2030"
       ]
+    },
+    {
+      "id": "germany-renewable-large-2028",
+      "who": "German law",
+      "what": "Data centres of 10 MW or more must cover 100% of their electricity use with renewable power, counted over the year.",
+      "kind": "rule",
+      "said": "2026-12-18",
+      "due": "2028-01-01",
+      "dueWords": "from 1 January 2028",
+      "status": "open",
+      "slug": "germany",
+      "cites": [
+        "de_nov_green",
+        "de_enefg_renew"
+      ],
+      "watch": "The final text on gesetze-im-internet.de, then the public register of data centres"
+    },
+    {
+      "id": "germany-renewable-small-2030",
+      "who": "German law",
+      "what": "Smaller data centres, under 10 MW, must cover 100% of their electricity use with renewable power, counted over the year.",
+      "kind": "rule",
+      "said": "2026-12-18",
+      "due": "2030-01-01",
+      "dueWords": "from 1 January 2030",
+      "status": "open",
+      "slug": "germany",
+      "cites": [
+        "de_nov_green",
+        "de_enefg_renew"
+      ],
+      "watch": "The final text on gesetze-im-internet.de, then the public register of data centres"
     },
     {
       "id": "meta-net-zero-2030",
@@ -548,7 +607,10 @@
         "pr_pal_fuel"
       ],
       "outcome": "By September 2026 its owner spoke of 2026 or early 2027. Fuel loading had begun in August 2026.",
-      "outcomeDate": "2026-09-21"
+      "outcomeDate": "2026-09-21",
+      "then": [
+        "palisades-power-march-2027"
+      ]
     },
     {
       "id": "iea-forecast-2026",

@@ -233,6 +233,11 @@ export function validatePromises(src: AnswersSource, slugs: Set<string>): string
     const day = (d: unknown) => (str(d) ? numbersIn(d.replaceAll('-', ' ')) : []);
     const pool = [1, ...day(x.due), ...day(x.said), ...day(x.outcomeDate), ...cites.flatMap((k) => { const s = src.sources?.[k]; return s ? [...numbersIn(s.quote), ...numbersIn(s.publisher)] : []; })];
     for (const f of ['what', 'dueWords', 'outcome'] as const) for (const n of str(x[f]) ? numbersIn(x[f] as string) : []) if (!pool.some((p) => close(p, n, 1e-9))) errs.push(`${key}.${f}: ${n} is not in any of its quotes`);
+    if (x.then !== undefined) {
+      if (!Array.isArray(x.then) || !x.then.length) errs.push(`${key}.then: a list of promise ids`);
+      else for (const id of x.then) { const to = list.find((y) => isObj(y) && y.id === id); if (!to) errs.push(`${key}.then: unknown promise "${id}"`); else if (!str(to.due) || !str(x.due) || to.due <= x.due) errs.push(`${key}.then: ${id} must be due later`); }
+      if (x.status === 'open' || x.status === 'kept') errs.push(`${key}.then: only when the date moved`);
+    }
   });
   return errs;
 }

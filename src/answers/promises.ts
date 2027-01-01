@@ -39,6 +39,13 @@ export const settled = (src: AnswersSource) => all(src).filter((p) => p.status !
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const when = (d: string) => (d.length === 4 ? d : d.length === 7 ? `${MONTHS[Number(d.slice(5)) - 1]} ${d.slice(0, 4)}` : dateWords(d));
 
+/** A date that moved points at its new one, and the new one back at the old. */
+function follows(p: PromiseEntry, src: AnswersSource): string {
+  const link = (x: PromiseEntry) => `<a href="#${x.id}">${esc(x.dueWords)}</a>`;
+  const next = all(src).filter((x) => p.then?.includes(x.id)), before = all(src).filter((x) => x.then?.includes(p.id));
+  return [next.length ? `<p class="pr-out"><b>${next.length > 1 ? 'The new dates' : 'The new date'}:</b> ${next.map(link).join('; ')}</p>` : '', before.length ? `<p class="pr-out"><b>The date before this one:</b> ${before.map(link).join('; ')}</p>` : ''].join('');
+}
+
 function card(p: PromiseEntry, src: AnswersSource, today: string): string {
   const late = isDue(p, today), [icon, word] = late ? ['!', 'The day has come'] : OUTCOMES[p.status], a = src.answers.find((x) => x.slug === p.slug)!;
   return `<li class="pr" id="${p.id}"><p class="pr-top"><span class="pr-st"><span aria-hidden="true">${icon}</span> ${esc(word)}</span><span>${esc(KINDS[p.kind])}</span></p>
@@ -46,7 +53,7 @@ function card(p: PromiseEntry, src: AnswersSource, today: string): string {
 <p class="pr-what">${esc(p.what)}</p>
 <dl class="pr-dates"><div><dt>Said</dt><dd>${when(p.said)}</dd></div><div><dt>When</dt><dd>${esc(p.dueWords)}${p.status === 'open' && !late ? ` <span class="muted js-only" data-due="${p.due}"></span>` : ''}</dd></div>${p.outcomeDate ? `<div><dt>Known since</dt><dd>${when(p.outcomeDate)}</dd></div>` : ''}</dl>
 ${p.outcome ? `<p class="pr-out"><b>What happened:</b> ${esc(p.outcome)}</p>` : ''}${late ? '<p class="pr-out"><b>What happened:</b> Hum hasn’t settled this one yet. Know something? <a href="https://github.com/kumarganduri/humearth/issues/new" rel="noopener noreferrer">Tell Hum</a>.</p>' : ''}
-<details class="pr-more"><summary>Their words${p.watch && p.status === 'open' ? ', and what to look for' : ''}</summary><div>${p.cites.map((k) => { const s = src.sources[k]!; return `<blockquote><p>${esc(s.quote)}</p><footer><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.publisher)}</a>, read on ${dateWords(s.retrieved)}</footer></blockquote>`; }).join('')}${p.watch && p.status === 'open' ? `<p><b>What to look for:</b> ${esc(p.watch)}</p>` : ''}</div></details>
+${follows(p, src)}<details class="pr-more"><summary>Their words${p.watch && p.status === 'open' ? ', and what to look for' : ''}</summary><div>${p.cites.map((k) => { const s = src.sources[k]!; return `<blockquote><p>${esc(s.quote)}</p><footer><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.publisher)}</a>, read on ${dateWords(s.retrieved)}</footer></blockquote>`; }).join('')}${p.watch && p.status === 'open' ? `<p><b>What to look for:</b> ${esc(p.watch)}</p>` : ''}</div></details>
 <p class="muted">Related: <a href="${answerUrl(a.slug)}">${esc(a.q)}</a></p></li>`;
 }
 

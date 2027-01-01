@@ -39,6 +39,16 @@ describe('the page', () => {
     expect(late).not.toMatch(/broken|failed|lied/i);
     expect(settled(src({ ...base, ...done }))).toHaveLength(1);
   });
+  it('links a date that moved to its new one, both ways', () => {
+    const old: PromiseEntry = { ...base, ...done, id: 'old', status: 'changed', then: ['new'] }, next: PromiseEntry = { ...base, id: 'new', due: '2029-12-31', dueWords: 'by the last day' };
+    const html = promisesBody(src(old, next), '2028-04-01');
+    expect(html).toContain('<b>The new date:</b> <a href="#new">by the last day</a>');
+    expect(html).toContain('<b>The date before this one:</b> <a href="#old">in 2027</a>');
+    const bad = (p: Partial<PromiseEntry>) => validatePromises(src({ ...old, ...p }, next), new Set([base.slug])).join();
+    expect(bad({})).toBe('');
+    expect(bad({ then: ['gone'] })).toContain('unknown promise');
+    expect(bad({ then: ['old'] })).toContain('must be due later');
+  });
   it('says how far off a day is', () => { expect([-3, 0, 1, 5, 30, 200, 1500].map(inWords)).toEqual(['the day has come', 'today', 'tomorrow', 'in 5 days', 'in 4 weeks', 'in 7 months', 'in about 4 years']); });
 });
 
