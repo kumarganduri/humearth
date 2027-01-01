@@ -48,3 +48,16 @@ test('with nothing found, Enter goes to the line that says so; a paste is said a
 test('a bottle is never half a billion litres', async ({ page }) => {
   await page.goto('/'); await page.locator('#q').fill('500ml of water per email'); await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/q/bottle-of-water'); await expect(page.locator('#picks')).not.toContainText('million litres');
 });
+
+test('the box can be emptied, and the arrow keys walk into the results and back', async ({ page }) => {
+  await page.goto('/'); const q = page.locator('#q'), clear = page.getByRole('button', { name: 'Clear', exact: true }), on = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.textContent);
+  await expect(clear).toBeHidden(); await q.fill('bitcoin'); await expect(page.locator('#picks a').first()).toContainText('Bitcoin');
+  await q.press('ArrowDown'); expect(await on()).toContain('Bitcoin'); await page.keyboard.press('ArrowUp'); expect(await on()).toBe('q');
+  await q.press('Escape'); await expect(q).toHaveValue(''); await expect(page.locator('#q-note')).toContainText('Some people start with these');
+  const story = 'Data centres are said to use a lot of electricity. '.repeat(20); await q.fill(story); await expect(page.locator('#one')).toBeVisible();
+  await q.press('Escape'); await expect(q).toHaveValue(story); await clear.click(); await expect(q).toHaveValue(''); await expect(page.locator('#one')).toBeHidden(); expect(await on()).toBe('q');
+});
+test('the closest answers come before the offer to send the question', async ({ page }) => {
+  await page.goto('/'); await page.locator('#q').fill('air conditioning vs ai'); await expect(page.locator('#ask')).toBeVisible();
+  expect(await page.evaluate(() => !!(document.getElementById('picks')!.compareDocumentPosition(document.getElementById('ask')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+});

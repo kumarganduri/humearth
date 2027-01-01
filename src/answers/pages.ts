@@ -467,7 +467,7 @@ export function homeBody(src: AnswersSource): string {
     <h1 id="front-h">Heard something about AI’s <span class="dc">electricity</span> or water? Check it.</h1>
     <p class="fd-job">Every answer shows its sources. <a href="/about">No company funds it.</a></p>
     <div class="find">
-      <div class="js-only" role="search"><label for="q">A claim, a news story, or an AI’s answer</label><textarea id="q" rows="2" autocomplete="off" enterkeyhint="search" placeholder="Type it, or paste the whole thing" aria-controls="picks" aria-describedby="q-note"></textarea></div>
+      <div class="js-only" role="search"><label for="q">A claim, a news story, or an AI’s answer</label><textarea id="q" rows="2" autocomplete="off" enterkeyhint="search" placeholder="Type it, or paste the whole thing" aria-controls="picks" aria-describedby="q-note"></textarea><button type="button" class="q-clear" id="q-clear" hidden>Clear</button></div>
       <div class="one-do js-only" id="one" hidden><p id="one-say"></p><p class="fd-go"><button type="button" class="go" id="one-go"></button><button type="button" class="go quiet" id="one-or"></button></p><p class="muted">It stays in your browser. Hum never sees it.</p></div>
       <div class="ask-box js-only" id="ask" hidden><p>Nothing on this yet. Want Hum to check it? Hum keeps only this text and the day, for 90 days. Nothing else about you or your device is kept. Please leave out names and other personal details.</p><blockquote id="ask-text"></blockquote><p><button type="button" class="btn" id="ask-send">Send this question</button> <span class="muted" id="ask-done" aria-live="polite"></span></p></div>
       <p class="note muted" id="q-note" tabindex="-1">${src.answers.length} checked answers. Some people start with these:</p>

@@ -21141,7 +21141,7 @@
       "plain": "About the same in 2025, as far as anyone can tell. Each used roughly as much as Sweden does in a year. AI is growing faster. All data centres together used about three times as much as Bitcoin.",
       "reveal": "AI-focused data centres used about 155 TWh in 2025. Bitcoin’s pace went from about 138 TWh a year in June 2024 to about 190 in December 2025.",
       "answer": "They are too close to call. Data centres focused on AI used about 155 TWh in 2025, by the IEA’s estimate, as Our World in Data reports it. Gartner counts only servers built for AI, and says 95 TWh, rising to 175 TWh in 2026. Cambridge University put Bitcoin’s pace at about 138 TWh a year in June 2024, and at about 190 TWh a year in December 2025. The newer figure is preliminary, as crypto.news reports it. AI is growing faster: its data centres used 50% more in 2025 alone, while Bitcoin rose 38% in a year and a half. All the world’s data centres, for everything they do, used about 485 TWh in 2025. That is 2.6 to 3.5 times as much as Bitcoin. For size, Sweden’s electricity demand in 2025 was 136.6 TWh.",
-      "world": "Watch what a figure counts. The IEA’s 485 TWh for data centres leaves crypto mining out. The Energy Institute’s figure for the same year, about 790 TWh, puts it in. Some news stories mix the two.",
+      "world": "Watch what a figure counts. The IEA’s 485 TWh for data centres leaves crypto mining out. The Energy Institute’s figure for the same year, about 790 TWh, puts it in. So two totals for the same year can differ a lot, and both be honest.",
       "you": false,
       "points": {
         "title": "AI and Bitcoin, by who counted (TWh a year)",

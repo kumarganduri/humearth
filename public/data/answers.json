@@ -1,5 +1,5 @@
 {
-  "contentHash": "bfcce680e397fb65",
+  "contentHash": "e583aa5a538e8d16",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -3959,7 +3959,7 @@
       },
       "result": "About as much, in 2025",
       "reveal": "AI-focused data centres used about 155 TWh in 2025. Bitcoin’s pace went from about 138 TWh a year in June 2024 to about 190 in December 2025.",
-      "world": "Watch what a figure counts. The IEA’s 485 TWh for data centres leaves crypto mining out. The Energy Institute’s figure for the same year, about 790 TWh, puts it in. Some news stories mix the two.",
+      "world": "Watch what a figure counts. The IEA’s 485 TWh for data centres leaves crypto mining out. The Energy Institute’s figure for the same year, about 790 TWh, puts it in. So two totals for the same year can differ a lot, and both be honest.",
       "you": false,
       "share": "Does AI use more electricity than Bitcoin? In 2025 they were about the same: about 155 TWh for AI-focused data centres (IEA), and a pace of 138 to 190 TWh a year for Bitcoin (Cambridge). AI is growing faster.",
       "points": {

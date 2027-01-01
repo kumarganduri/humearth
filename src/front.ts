@@ -271,8 +271,20 @@ function startLookup() {
     e.preventDefault();
     void load().then((d) => { location.href = `/q/${d.answers[Math.floor(Math.random() * d.answers.length)]!.slug}`; }).catch(() => { location.href = '/topics'; });
   });
+  const clear = $<HTMLButtonElement>('q-clear'), empty = () => { input.value = ''; input.dispatchEvent(new Event('input')); input.focus(); };
+  clear?.addEventListener('click', empty);
+  // Escape empties a search, never a pasted story. The arrow keys walk from the box into the results and back.
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && input.value && !list.hidden) { e.preventDefault(); empty(); }
+    else if (e.key === 'ArrowDown' && !list.hidden && !e.shiftKey && !input.value.slice(input.selectionEnd).includes('\n')) { const a = list.querySelector('a'); if (a) { e.preventDefault(); a.focus(); } }
+  });
+  list.addEventListener('keydown', (e) => {
+    const all = [...list.querySelectorAll<HTMLElement>('a, button')], i = all.indexOf(document.activeElement as HTMLElement), step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+    if (i < 0 || !step || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); (i + step < 0 ? input : all[i + step])?.focus();
+  });
   input.addEventListener('input', async () => {
-    const v = input.value.trim();
+    const v = input.value.trim(); if (clear) clear.hidden = !input.value;
     // A whole text is never put in the address, never searched for, and never offered to be sent.
     if (more(v)) { keepLink(''); ask.hide(); list.hidden = true; note.hidden = true; none = false; say([$('one-say')?.textContent, ...['one-go', 'one-or'].map((i) => $<HTMLButtonElement>(i)).filter((b) => b && !b.hidden).map((b) => `Button: ${b!.textContent}.`)].join(' ')); return; }
     list.hidden = false; note.hidden = false;
@@ -304,7 +316,7 @@ function startLookup() {
       };
       show(FOUND_SHOWN);
       inSight();
-      if (found.near) ask.offer(v); else ask.hide();
+      if (found.near) ask.offer(v, list); else ask.hide(); // the closest answers first, then the offer
     } else {
       list.innerHTML = start.slice(0, FIND_SHOWN).map(findRow).join('');
       tell(OURS.test(v) ? `Hum hasn’t checked “${v}” yet. People often start with these:` : `Hum checks claims about the electricity, water and CO₂ of AI and data centres, so there’s nothing on “${v}” yet. People often start with these:`);
@@ -376,13 +388,14 @@ function askBox() {
     });
   }
   return {
-    offer(v: string) {
+    offer(v: string, below?: HTMLElement) {
       if (!box || !quote || !send || !done) return;
       text = cleanAsk(v);
       if (!text) return void (box.hidden = true);
       quote.textContent = `“${text}”`;
       off(sent.has(text) || sending.has(text));
       done.textContent = sent.has(text) ? 'Sent. Thank you.' : sending.has(text) ? 'Sending…' : '';
+      if (below) below.after(box); else $('q-note')?.before(box);
       box.hidden = false;
     },
     hide() { if (box) box.hidden = true; },
