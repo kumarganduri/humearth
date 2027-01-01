@@ -10,9 +10,10 @@ import './year.css';
 import { cardSays, sayer } from './answers/say';
 import { bindShares } from './answers/share';
 import { homeFor, type LocalHome } from './answers/pure';
-import { amountFromHash, CONVERT_PATH, convertCardHtml, convertHash, isPower, readAmount, shareText, type Amount } from './answers/convert';
-import { isWater, readWater, WATER_NOTE, waterCardHtml, waterFromHash, waterHash, waterShare, type Water } from './answers/water';
-import { CO2_NOTE, co2CardHtml, co2FromHash, co2Hash, co2Share, isCo2, readCo2, type Co2 } from './answers/co2';
+import { amountFromHash, CONVERT_PATH, convertCardHtml, convertHash, isPower, shareText, type Amount } from './answers/convert';
+import { readTyped } from './answers/typed';
+import { isWater, WATER_NOTE, waterCardHtml, waterFromHash, waterHash, waterShare, type Water } from './answers/water';
+import { CO2_NOTE, co2CardHtml, co2FromHash, co2Hash, co2Share, isCo2, type Co2 } from './answers/co2';
 import type { Co2Data, Rung, WaterData } from './answers/types';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -25,9 +26,10 @@ function start() {
   const home = homes ? homeFor(JSON.parse(homes) as LocalHome[], navigator.languages ?? [navigator.language]) : null;
   const presets = [...document.querySelectorAll<HTMLButtonElement>('.convert .preset')];
   const say = sayer('cv-say');
-  let linkTimer = 0;
+  let linkTimer = 0, own = '';
   const update = (keep = true) => {
-    const wet = isWater(unit.value), gas = isCo2(unit.value), w = wet ? readWater(num.value, unit.value) : null, c = gas ? readCo2(num.value, unit.value) : null, e = wet || gas ? null : readAmount(num.value, unit.value), a: Amount | Water | Co2 | null = w ?? c ?? e;
+    const a = readTyped(num.value, unit.value); if (a && a.u !== unit.value) unit.value = own = a.u; // "300 MW" names its own unit
+    const wet = isWater(unit.value), gas = isCo2(unit.value), w = a && wet ? (a as Water) : null, c = a && gas ? (a as Co2) : null, e = a && !wet && !gas ? (a as Amount) : null;
     card.innerHTML = wet ? waterCardHtml(w, water) : gas ? co2CardHtml(c, water.co2) : convertCardHtml(e, rungs, home);
     if (keep) say(cardSays(card));
     note.hidden = !w && !c && (!e || !isPower(e.u)); note.textContent = wet ? WATER_NOTE : gas ? CO2_NOTE : powerNote;
@@ -45,7 +47,8 @@ function start() {
   };
   const set = (a: Amount | Water | Co2, keep = true) => { num.value = String(a.n); unit.value = a.u; update(keep); };
   num.addEventListener('input', () => update());
-  unit.addEventListener('change', () => update());
+  // Choosing another unit overrules one typed in the box, so only the number stays there.
+  unit.addEventListener('change', () => { if (own) { const m = /[\d.,\s]*\d(?:\s*(?:thousand|million|billion))?/i.exec(num.value); if (m) num.value = m[0].trim(); own = ''; } update(); });
   for (const b of presets) b.addEventListener('click', () => set({ n: Number(b.dataset.n), u: b.dataset.u } as Amount | Water | Co2));
   const fromLink = () => { const a = waterFromHash(location.hash) ?? co2FromHash(location.hash) ?? amountFromHash(location.hash); if (a) set(a, false); return !!a; };
   addEventListener('hashchange', fromLink);
