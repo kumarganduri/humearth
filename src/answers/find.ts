@@ -58,7 +58,7 @@ export function amountRow(f: { amount: Amount; said: string }): Findable {
 const ABOUT: Record<string, string[]> = {
   GB: ['uk', 'uk-bills'], IE: ['ireland', 'ireland-bills'], IN: ['india', 'india-water'], SG: ['singapore'], DE: ['germany'], ES: ['spain'], CA: ['canada'], AU: ['australia'], BR: ['brazil'], MX: ['queretaro'], AE: ['uae'], NG: ['africa'],
   FR: ['france'], NL: ['netherlands', 'netherlands-water'], SE: ['sweden'], CN: ['china'], JP: ['japan'], MY: ['malaysia', 'johor-water'], CL: ['chile'], ZA: ['south-africa'],
-  US: ['bills', 'bill-dollars', 'us-share', 'virginia', 'loudoun', 'ohio', 'texas', 'louisiana', 'california', 'oregon', 'georgia-bills', 'memphis', 'phoenix-water'],
+  US: ['bills', 'bill-dollars', 'us-share', 'virginia', 'loudoun', 'ohio', 'new-york', 'texas', 'louisiana', 'california', 'oregon', 'georgia-bills', 'memphis', 'phoenix-water'],
 };
 /** Someone who names a place wants that place, not their own. */
 const NAMED = /\b(?:u\.?k\.?|britain|england|scotland|wales|ireland|dublin|india|singapore|germany|spain|canada|ontario|quebec|alberta|australia|brazil|mexico|quer[eé]taro|uae|dubai|emirates|nigeria|kenya|africa|loudoun|ashburn|virginia|texas|ercot|oregon|georgia|atlanta|arizona|phoenix|ohio|maryland|pennsylvania|illinois|new jersey|california|louisiana|usa|america|united states|france|paris|japan|tokyo|china|netherlands|amsterdam|sweden|malaysia|johor|chile|santiago|south africa|memphis|tennessee|europe)\b/i;

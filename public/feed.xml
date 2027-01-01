@@ -40,6 +40,22 @@
     <summary>Google alone used about as much as New Zealand in 2025. Microsoft used a little less, and Meta about half as much as Google. Amazon doesn’t publish its total. None of them says how much is for AI.</summary>
   </entry>
   <entry>
+    <title>How much of New York State’s electricity do data centres use, and are new ones paused?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/new-york" />
+    <id>https://humearth.org/q/new-york</id>
+    <published>2027-01-01T00:00:00Z</published>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>2.84% in 2023, by one estimate. Nobody measures it. New York was the first US state to pause new data centres: a law signed in December 2026 stops state permits for big ones for a year.</summary>
+  </entry>
+  <entry>
+    <title>Which places have paused or banned new data centres, and did it last?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/pauses" />
+    <id>https://humearth.org/q/pauses</id>
+    <published>2027-01-01T00:00:00Z</published>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Hundreds of US towns and counties, New York State, Singapore, Amsterdam and Thailand, among others. In the US, pauses that reached their end date were made longer about four times as often as they were left to run out.</summary>
+  </entry>
+  <entry>
     <title>Are data centres taking Santiago’s water?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/chile" />
     <id>https://humearth.org/q/chile</id>
@@ -390,21 +406,5 @@
     <published>2026-11-14T00:00:00Z</published>
     <updated>2026-11-14T00:00:00Z</updated>
     <summary>Slightly more than 10% in 2024, by the government’s count. In 2020 it was about 7%, so it has grown fast.</summary>
-  </entry>
-  <entry>
-    <title>How many dollars a month do data centres add to a home electricity bill?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/bill-dollars" />
-    <id>https://humearth.org/q/bill-dollars</id>
-    <published>2026-11-14T00:00:00Z</published>
-    <updated>2026-11-14T00:00:00Z</updated>
-    <summary>In the eastern US grid, estimates say about $9 to $11 a month. For most places, nobody has published a figure.</summary>
-  </entry>
-  <entry>
-    <title>My company is rolling out AI assistants. How much electricity and CO₂ does that add?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/ai-at-work" />
-    <id>https://humearth.org/q/ai-at-work</id>
-    <published>2026-11-14T00:00:00Z</published>
-    <updated>2026-11-14T00:00:00Z</updated>
-    <summary>Not much for text. A 1,000-person company asking 20 questions each per working day uses about 16% of one US home’s yearly electricity. Long documents and thinking modes add much more.</summary>
   </entry>
 </feed>

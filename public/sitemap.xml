@@ -71,7 +71,7 @@
   <url><loc>https://humearth.org/q/virginia</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://humearth.org/q/germany</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://humearth.org/q/texas</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://humearth.org/q/oregon</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://humearth.org/q/oregon</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://humearth.org/q/canada</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://humearth.org/q/australia</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://humearth.org/q/spain</loc><lastmod>2026-12-31</lastmod></url>
@@ -112,6 +112,8 @@
   <url><loc>https://humearth.org/q/bitcoin</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://humearth.org/q/golf-courses</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://humearth.org/q/big-tech-electricity</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://humearth.org/q/new-york</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://humearth.org/q/pauses</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://humearth.org/topics</loc></url>
   <url><loc>https://humearth.org/topics/about-you</loc></url>
   <url><loc>https://humearth.org/topics/comparisons-and-myths</loc></url>
@@ -161,6 +163,7 @@
   <url><loc>https://humearth.org/place/virginia</loc></url>
   <url><loc>https://humearth.org/place/loudoun-county</loc></url>
   <url><loc>https://humearth.org/place/ohio</loc></url>
+  <url><loc>https://humearth.org/place/new-york</loc></url>
   <url><loc>https://humearth.org/place/pjm</loc></url>
   <url><loc>https://humearth.org/place/texas</loc></url>
   <url><loc>https://humearth.org/place/louisiana</loc></url>

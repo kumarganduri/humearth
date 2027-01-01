@@ -1,5 +1,5 @@
 {
-  "contentHash": "a208a3097bcc23f6",
+  "contentHash": "b90bb693eb7df235",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -28,6 +28,7 @@
     "data-centre-noise",
     "is-ai-the-reason",
     "by-2030",
+    "pauses",
     "delete-emails",
     "big-data-centre",
     "new-gas-plants",
@@ -46,6 +47,7 @@
     "germany",
     "singapore",
     "texas",
+    "new-york",
     "oregon",
     "canada",
     "australia",
@@ -270,6 +272,12 @@
       "q": "Data centres in Ohio: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Ohio Columbus New Albany Licking County Cleveland Cincinnati Dayton Toledo Akron"
+    },
+    {
+      "href": "/place/new-york",
+      "q": "Data centres in New York State: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place New York New York State New York City NYC Long Island Buffalo Albany Rochester Syracuse"
     },
     {
       "href": "/place/pjm",
@@ -2016,7 +2024,7 @@
       "slug": "ireland",
       "q": "How much of Ireland’s electricity do data centres use?",
       "cat": "Near you",
-      "keys": "ireland irish republic dublin eirgrid cso cru esb percent share country europe grid connection moratorium",
+      "keys": "ireland irish republic dublin eirgrid cso cru esb percent share country europe grid connection",
       "type": "how-much",
       "guess": {
         "prompt": "What share of Ireland’s metered electricity did data centres use in 2025?",
@@ -2184,7 +2192,7 @@
       "slug": "singapore",
       "q": "How much of Singapore’s electricity do data centres use?",
       "cat": "Near you",
-      "keys": "singapore singaporean sg moratorium pause ban jurong asean southeast asia imda natural gas island city",
+      "keys": "singapore singaporean sg pause ban jurong asean southeast asia imda natural gas island city",
       "type": "how-much",
       "guess": {
         "prompt": "What share of Singapore’s electricity did data centres use in 2020?",
@@ -2442,7 +2450,7 @@
       "slug": "oregon",
       "q": "How much of Oregon’s electricity do data centres use?",
       "cat": "Near you",
-      "keys": "oregon the dalles hillsboro prineville boardman umatilla morrow portland pge portland general electric pacific power pacificorp bpa bonneville google amazon power act hb 3546 water columbia state usa america",
+      "keys": "oregon the dalles hillsboro prineville boardman umatilla morrow portland pge portland general electric pacific power pacificorp bpa bonneville google amazon power act hb 3546 water columbia state usa america pause kotek",
       "type": "how-much",
       "guess": {
         "prompt": "What share of Oregon’s electricity did data centres use in 2023, by EPRI’s estimate?",
@@ -4118,6 +4126,74 @@
           }
         ]
       }
+    },
+    {
+      "slug": "new-york",
+      "q": "How much of New York State’s electricity do data centres use, and are new ones paused?",
+      "cat": "Near you",
+      "keys": "new york state ny nys nyc new york city manhattan long island buffalo albany rochester syracuse ithaca genesee stamp lansing cayuga lake mariner terawulf hochul pause ban paused banned law signed nyiso con edison national grid s10642 state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What share of New York State’s electricity did data centres use in 2023, by EPRI’s estimate?",
+        "options": [
+          "0.28%",
+          "2.84%",
+          "12%",
+          "28%"
+        ],
+        "right": 1
+      },
+      "result": "2.84% in 2023, by one estimate. State permits for big new ones are paused for a year",
+      "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. Hum found no newer figure for the state.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). New York’s figure is for a year earlier and comes from another institute, so compare them only roughly.",
+      "you": false,
+      "share": "Data centres used 2.84% of New York State’s electricity in 2023, by EPRI’s estimate. In December 2026 the state stopped permits for big new ones for a year.",
+      "points": {
+        "title": "Share of electricity used by data centres: New York, the world and the US",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          },
+          {
+            "value": 2.84,
+            "label": "New York State, 2023",
+            "how": "EPRI estimate",
+            "source": "ny_epri"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "pauses",
+      "q": "Which places have paused or banned new data centres, and did it last?",
+      "cat": "Growth and the future",
+      "keys": "pause paused pausing moratorium moratoria moratoriums ban banned bans bans on blocked stop stopped halt freeze towns counties cities states thailand bangkok amsterdam haarlemmermeer dublin monterey park maine texas vote ballot measure referendum opposition local against say no refuse reject can a town",
+      "type": "how-much",
+      "guess": {
+        "prompt": "Of the US towns and counties whose pause on data centres reached its end date, what did most do?",
+        "options": [
+          "Let it run out",
+          "Made it longer",
+          "Were told by a court to stop",
+          "Asked voters"
+        ],
+        "right": 1
+      },
+      "result": "Hundreds of US towns and counties, and a few cities and countries. Most pauses that reached their end were made longer",
+      "reveal": "One tracker found 95 US places that made a pause longer, and 24 that let it run out with no new rules.",
+      "world": "Do pauses slow the boom? Not by much so far, by two accounts. SemiAnalysis, a firm of industry analysts, estimated in September 2026 that local pauses and New York’s order really delayed about 2.3 GW of planned US data centres. The IEA puts all the world’s data centres at 120 GW today. Brookings, a US research institute, says pauses won’t slow projects already being built.",
+      "you": false,
+      "share": "Hundreds of US towns and counties have paused new data centres. Where a pause reached its end date, 95 made it longer and 24 let it run out, one tracker found."
     }
   ]
 }

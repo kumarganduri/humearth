@@ -24,7 +24,7 @@ describe('the box finds what people mean', () => {
     ] as const) expect([q, top(q)]).toEqual([q, slug]);
   });
   it('and nothing where it has nothing', () => {
-    for (const q of ['new zealand', 'new york']) expect(got(q).hits.filter((h) => h.slug), q).toEqual([]);
+    for (const q of ['new zealand', 'new hampshire']) expect(got(q).hits.filter((h) => h.slug), q).toEqual([]);
     for (const q of ["combien d'eau consomme l'IA", 'quanta acqua consuma ChatGPT']) expect(got(q).hits.filter((h) => h.lang), q).toEqual([]);
     expect(got('ai is ruining the planet').instead).toBeNull(); expect(got('are data centres noisy').instead).toBeNull();
   });

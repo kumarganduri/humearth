@@ -310,3 +310,5 @@ bt_f_dcshare,"24,523,035 ÷ 24,849,122 MWh ≈ 99% of Meta’s electricity is fo
 bt_ms_rise,"37,026,353 ÷ 29,829,540 MWh ≈ 24% more than the year before (Microsoft)",(37026353/29829540-1)*100,24.13,,https://humearth.org/q/big-tech-electricity
 bt_g_since,"Google: 43,586,600 ÷ 18,058,300 MWh ≈ 2.4 times 2021",43586600/18058300,2.4137,,https://humearth.org/q/big-tech-electricity
 golf_flip,"211 billion gallons ÷ 176 TWh in 2023 × 464 TWh in 2028 ≈ 556 billion gallons, against golf’s 531 billion",211/176*464,556.3,,https://humearth.org/q/golf-courses
+ny_twh,"4,067,385 MWh ÷ 1,000,000 ≈ 4.1 TWh (New York’s data centres, 2023, EPRI)",4067385/1e6,4.07,,https://humearth.org/q/new-york
+pz_four,95 made longer ÷ 24 left to run out ≈ 4,95/24,3.96,,https://humearth.org/q/pauses
