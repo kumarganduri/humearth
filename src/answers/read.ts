@@ -118,7 +118,7 @@ export const RULES: [slug: string, ...all: RegExp[]][] = [
 /** Which answers a few typed words are about, by the same rules. What people type here is about AI or data centres, so those
  *  need not be said. In the rules' order, one for each thing. */
 export function claimsLike(text: string): string[] {
-  const out: string[] = [], t = text.trim(); if (t.length < 12) return out;
+  const out: string[] = [], t = text.replace(/\bHum\b/g, ' ').trim(); if (t.length < 12) return out; // this site, not a noise
   for (const [slug, ...all] of RULES) if (!out.includes(slug) && !SAME_THING.some((g) => g.includes(slug) && out.some((o) => g.includes(o))) && all.every((re) => ABOUT.has(re) || re.test(t))) out.push(slug);
   return out.slice(0, 2);
 }

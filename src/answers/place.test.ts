@@ -6,6 +6,7 @@ import { find } from './find';
 import { aboutFor, factsFor, hasLocalFacts, letter, letterData, letterHash, placeFromHash, placeId, START_ABOUT, TOPICS } from './letter';
 import { answerPages, answersFile, nearBody, sitemapXml } from './pages';
 import { gapsOf, notChecked, placeBody, placeData, placePages, placesBody, sourceOf, type PlaceFiles } from './place';
+import { claimsLike } from './read';
 import { answersOf, askMissing, askToAdd, findPlaces, nextToWorld, PJM_STATES, PLACES, placesOf, REGIONS, shareOf, worldShare } from './places';
 import { START_SIZE } from './planned';
 import { homeFor, matches } from './pure';
@@ -188,7 +189,7 @@ describe('the filter', () => {
   });
   it('opens the front page’s question box: a search that finds no answer, whole enough to send', () => {
     for (const n of [...data.countries.map((c) => c.name), 'Norway', 'Kenya', 'California', 'Northern Ireland', 'Poland']) {
-      const r = find(askToAdd(n), items);
+      const r = find(askToAdd(n), items, [], claimsLike(askToAdd(n)));
       expect(r.near || !r.hits.length, n).toBe(true);
       expect(cleanAsk(askToAdd(n))).toBe(askToAdd(n));
     }
