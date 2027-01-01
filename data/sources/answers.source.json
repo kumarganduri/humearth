@@ -1082,6 +1082,36 @@
         "no_until"
       ],
       "watch": "Statnett’s technical demands for data centres, and news that it reserves capacity again"
+    },
+    {
+      "id": "indianapolis-pause-2027",
+      "who": "Indianapolis, Indiana",
+      "what": "The city allows no new data centres. Three sites approved earlier can go ahead.",
+      "kind": "rule",
+      "said": "2026-08",
+      "due": "2027-12-31",
+      "dueWords": "until 31 December 2027 at the latest",
+      "status": "open",
+      "slug": "indiana",
+      "cites": [
+        "in_indy"
+      ],
+      "watch": "The city’s new rules for data centres, or a vote to end the pause early"
+    },
+    {
+      "id": "michigan-google-power-2027",
+      "who": "DTE, a power company in Michigan",
+      "what": "Google’s data centre in Van Buren Township would start taking power.",
+      "kind": "forecast",
+      "said": "2026-10-01",
+      "due": "2027-12-31",
+      "dueWords": "in December 2027",
+      "status": "open",
+      "slug": "michigan",
+      "cites": [
+        "mi_google"
+      ],
+      "watch": "DTE’s results calls, and the state regulator’s file on the contract"
     }
   ],
   "forecasts": [
@@ -14077,6 +14107,246 @@
       "retrieved": "2027-01-02",
       "kind": "report",
       "checked": "page"
+    },
+    "mi_epri": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence: Analyzing Artificial Intelligence and Data Center Energy Consumption, white paper, May 2024 (data-centre electricity consumption in MWh and share of the state’s electricity consumption; these two columns are 2023)",
+      "quote": "Michigan 525,600 0.52%",
+      "url": "https://restservice.epri.com/publicdownload/000000003002028905/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "mi_sales": {
+      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
+      "quote": "Michigan 28,794 28,871 31,585 31,474",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mi_two": {
+      "publisher": "Michigan Public Service Commission (the state’s power regulator), 29 December 2026",
+      "quote": "a 1.38-gigawatt (GW) data center in Washtenaw County’s Saline Township, approved in late 2025, and Google’s 1-GW data center in Wayne County’s Van Buren Township",
+      "url": "https://www.michigan.gov/mpsc/commission/news-releases/2026/12/29/2026-year-in-review",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "mi_barn": {
+      "publisher": "Spectrum News, 2 August 2026",
+      "quote": "is being built for Oracle and OpenAI",
+      "url": "https://spectrumlocalnews.com/mi/michigan/news/2026/08/02/related-digital-saline-township-data-center-construction-progress",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mi_google": {
+      "publisher": "Michigan Public Service Commission (the state’s power regulator), 1 October 2026",
+      "quote": "expected to begin taking service in December 2027 with a maximum load achieved by December 2028.",
+      "url": "https://www.michigan.gov/mpsc/commission/news-releases/2026/10/01/mpsc-approves-dte-electric-google-data-center-and-contracts-protects-customers-from-project-cost",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "mi_80": {
+      "publisher": "Michigan Public Service Commission (the state’s power regulator), 1 October 2026",
+      "quote": "Google will have to pay a minimum of 80% of the contracted electric use, even if its actual use is lower.",
+      "url": "https://www.michigan.gov/mpsc/commission/news-releases/2026/10/01/mpsc-approves-dte-electric-google-data-center-and-contracts-protects-customers-from-project-cost",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "mi_17": {
+      "publisher": "Michigan Public Service Commission (the state’s power regulator), 1 October 2026, giving the power company DTE’s figure",
+      "quote": "a $1.7 billion benefit, reducing costs to other customers over the 20-year life of the contract",
+      "url": "https://www.michigan.gov/mpsc/commission/news-releases/2026/10/01/mpsc-approves-dte-electric-google-data-center-and-contracts-protects-customers-from-project-cost",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "mi_ag": {
+      "publisher": "Michigan’s attorney general at the time, Dana Nessel, 30 October 2026",
+      "quote": "the MPSC itself concedes this will certainly happen, at least for a four-year period from 2035 to 2038.",
+      "url": "https://www.michigan.gov/ag/news/press-releases/2026/10/30/ag-nessel-challenges-mpsc-approval-of-dtes-google-data-center-contracts",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mi_total": {
+      "publisher": "US Energy Information Administration, Michigan electricity profile 2024",
+      "quote": "Total retail sales (megawatthours) 98,991,014",
+      "url": "https://www.eia.gov/electricity/state/michigan/index.php",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "mi_tax": {
+      "publisher": "Ryan (a tax firm), 28 January 2025, on Michigan’s law",
+      "quote": "The legislation extends the current sales tax exemption for data center equipment through December 31, 2050, for qualified data centers.",
+      "url": "https://ryan.com/about-ryan/news-and-insights/2025/michigan-data-center-equipment-sales-tax-exemption/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mi_repeal": {
+      "publisher": "Michigan Votes: House Bill 5396 (to end the tax break), introduced December 2025",
+      "quote": "Referred to the Committee on Economic Competitiveness",
+      "url": "https://www.michiganvotes.org/legislation/2025/house/bill-5396",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "mi_augusta": {
+      "publisher": "WEMU (public radio), 5 August 2026",
+      "quote": "about 90% of voters chose to overturn the rezoning",
+      "url": "https://www.wemu.org/wemu-news/2026-08-05/augusta-township-voters-overturn-data-center-rezoning",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mi_52": {
+      "publisher": "Michigan Public (public radio), 10 November 2026",
+      "quote": "found that as many as 52 local township and city governments across the state had passed data center moratoriums, though more have done so since.",
+      "url": "https://www.michiganpublic.org/politics-government/2026-11-10/data-center-restrictions-pass-in-saginaw-township-and-romulus",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mi_gov": {
+      "publisher": "The Michigan Independent, quoting Jocelyn Benson’s video of 8 September 2026",
+      "quote": "As governor, I will put a moratorium on data centers.",
+      "url": "https://michiganindependent.com/politics/jocelyn-benson-calls-for-statewide-moratorium-on-new-data-center-construction/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "mi_sworn": {
+      "publisher": "Michigan Public (public radio), 1 January 2027",
+      "quote": "after being sworn in as the state’s 50th governor on Jan. 1, 2027",
+      "url": "https://www.michiganpublic.org/politics-government/2027-01-01/jocelyn-benson-inauguration-michigan-governor",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "in_epri": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence: Analyzing Artificial Intelligence and Data Center Energy Consumption, white paper, May 2024 (data-centre electricity consumption in MWh and share of the state’s electricity consumption; these two columns are 2023)",
+      "quote": "Indiana 192,720 0.19%",
+      "url": "https://restservice.epri.com/publicdownload/000000003002028905/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "in_sales": {
+      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
+      "quote": "Indiana 28,893 29,029 24,383 21,336",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "in_total": {
+      "publisher": "US Energy Information Administration, Indiana electricity profile 2024",
+      "quote": "Total retail sales (megawatthours) 99,219,607",
+      "url": "https://www.eia.gov/electricity/state/indiana/index.php",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "in_3400": {
+      "publisher": "Indiana Utility Regulatory Commission, order 46301, 28 January 2026 (ESAs are signed power contracts; I&M is Indiana Michigan Power)",
+      "quote": "executed ESAs for approximately 3,400 MW of large load commitments in I&M’s Indiana service area",
+      "url": "https://www.in.gov/iurc/files/ord_46301_012826.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "in_2400": {
+      "publisher": "Indiana Utility Regulatory Commission, order 46322, 17 June 2026",
+      "quote": "with Amazon committing to a demand capacity ramping up to 2,400 MW by the end of 2032",
+      "url": "https://www.in.gov/iurc/files/ord_46322_061726.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "in_390": {
+      "publisher": "Indiana Utility Regulatory Commission, order 46394, 7 October 2026 (Google’s site at Monrovia)",
+      "quote": "390 MW of new load",
+      "url": "https://www.in.gov/iurc/files/ord_46394_100726.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "in_808": {
+      "publisher": "Indiana Utility Regulatory Commission, interim order 46454, 9 December 2026",
+      "quote": "an approximate decrease of 5% in total non-fuel rates, or $8.08 on a monthly bill for a residential customer using 1,000 kWh",
+      "url": "https://www.in.gov/iurc/files/ord_46454_120926.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "in_744": {
+      "publisher": "Citizens Action Coalition (consumer campaigners), on Indiana Michigan Power’s full plan for July 2027",
+      "quote": "a $7.44 bill increase",
+      "url": "https://www.citact.org/im-aep-bill-hike-26-27",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "in_825": {
+      "publisher": "Indiana Capital Chronicle, December 2026, on a state report (copy on hot1009.com)",
+      "quote": "Indiana has granted $825 million in state sales and use tax exemptions to data center operators since 2019",
+      "url": "https://hot1009.com/4495022/report-details-825m-in-tax-breaks-raises-water-use-questions/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "in_611": {
+      "publisher": "Indiana Capital Chronicle, December 2026, on a state report (copy on hot1009.com)",
+      "quote": "roughly $611 million went to Amazon in just two years",
+      "url": "https://hot1009.com/4495022/report-details-825m-in-tax-breaks-raises-water-use-questions/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "in_50": {
+      "publisher": "Indiana Economic Development Corporation, on the state’s sales tax break for data centres",
+      "quote": "If the investment exceeds $750 million, the IEDC may award an exemption for up to 50 years.",
+      "url": "https://iedc.in.gov/incentives/data-center-sales-tax-exemption",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "in_repeal": {
+      "publisher": "Indiana House Bill 1098, as filed for the 2027 session",
+      "quote": "Repeals the chapter providing a state gross retail and use tax exemption",
+      "url": "https://iga.in.gov/pdf-documents/125/2027/house/bills/HB1098/HB1098.01.INTR.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "in_24": {
+      "publisher": "Indiana Public Media, 27 August 2026, on a count by Indiana University",
+      "quote": "Another 24 have enacted temporary moratoria on construction, while three, including Monroe County, have banned data center construction.",
+      "url": "https://www.ipm.org/news/2026-08-27/indiana-counties-increasingly-turn-to-local-restrictions-as-data-center-development-grows",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "in_indy": {
+      "publisher": "Fox59, August 2026",
+      "quote": "The temporary moratorium passed unanimously 6-0 and will be effective through no later than Dec. 31, 2027",
+      "url": "https://fox59.com/news/metropolitan-development-commission-unanimously-approves-data-center-moratorium/amp/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "in_20": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence, 2026 update, summary",
+      "quote": "In the Medium scenario, eight states exceed 20% shares by 2030. ... seven additional states could see data centers exceeding a 20% share (Oregon, Iowa, Nebraska, Nevada, Wyoming, Arizona, and Indiana) under the Medium scenario.",
+      "url": "https://restservice.epri.com/publicattachment/97025",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -15772,6 +16042,41 @@
       "text": "Danish texts write decimals with a comma: 8,5 TWh is 8.5 TWh and 10,2 TWh is 10.2 TWh, the forecasts for 2030 made in 2021 and 2022. 10.2 − 8.5 = 1.7 TWh more",
       "expr": "(10+2*100/1000)-(8+5*100/1000)",
       "result": 1.7
+    },
+    "mi_rise": {
+      "text": "31,585 GWh ÷ 31,474 GWh = up about 0.4% in the first ten months of 2026",
+      "expr": "(31585/31474-1)*100",
+      "result": 0.35
+    },
+    "mi_ceiling": {
+      "text": "1.38 GW + 1 GW = 2.38 GW. Running at full power for all 8,760 hours of a year: 2.38 × 8,760 ÷ 1,000 = about 20.8 TWh",
+      "expr": "(1.38+1)*8760/1000",
+      "result": 20.85
+    },
+    "mi_ceiling_share": {
+      "text": "20.8 TWh ÷ 99.0 TWh sold in Michigan in 2024 = about 21%",
+      "expr": "(1.38+1)*8760/1000/(98991014/1e6)*100",
+      "result": 21.06
+    },
+    "in_rise": {
+      "text": "24,383 GWh ÷ 21,336 GWh = up about 14% in the first ten months of 2026",
+      "expr": "(24383/21336-1)*100",
+      "result": 14.28
+    },
+    "in_more": {
+      "text": "24,383 − 21,336 = 3,047 GWh, about 3 TWh more",
+      "expr": "(24383-21336)/1000",
+      "result": 3.05
+    },
+    "in_signed": {
+      "text": "3,400 + 2,400 + 390 MW = 6,190 MW. At full power for all 8,760 hours of a year: about 54 TWh",
+      "expr": "(3400+2400+390)*8760/1e6",
+      "result": 54.22
+    },
+    "in_signed_share": {
+      "text": "54 TWh ÷ 99.2 TWh sold in Indiana in 2024 = about 55%",
+      "expr": "(3400+2400+390)*8760/1e6/(99219607/1e6)*100",
+      "result": 54.65
     }
   },
   "ladder": [
@@ -23018,7 +23323,7 @@
       "result": "About 3.6% in 2025, going by what data centres report. The true share may be higher",
       "plain": "About 3.6% in 2025, going by what data centres report themselves. Not all of them do, so it may be more. Since November 2026 new ones can’t get a place on the main grid, for now.",
       "reveal": "The 2026 forecast for 2030 is 4.65 TWh, down from 17.1 TWh two years earlier. Many early forecasts assumed that data centres would use all the power they sign up for.",
-      "answer": "About 3.6% in 2025, going by what data centres report themselves. They reported about 1.2 TWh, up from about 0.8 TWh in 2024, in figures the Danish Energy Agency takes from an EU database. The share is Hum’s arithmetic. The true figure may be higher, because not every data centre reports. For 2024, 17 of an estimated 58 in Denmark did, by a European Commission report. So part of the rise may only be more of them reporting. Denmark’s official forecasts have been far too high so far. Those made in 2021 and 2022 expected 4.5 and 3.9 TWh in 2025. The forecast for 2030 was 17.1 TWh in the 2024 edition and is 4.65 TWh in the newest, from October 2026. The older ones assumed that data centres use all the power they sign up for. The power grid is the real argument. In March 2026 about 60 GW of new users of all kinds were waiting for a connection, and the whole country uses about 7 GW at its busiest. The data centres’ trade body says 16 to 18 GW of the queue is data centres, and that the newest forecast is too low. In October 2026 parliament set an order for who gets connected first. Most data centres are in the last of four groups. Those that serve critical public functions can be moved to the first. On 30 November the grid operator, Energinet, said it can’t sign agreements with new data centres for now, because the main grid has no room left. About 2 GW of data centres were already connected or had an agreement. The government has rejected calls for a national pause. Its plan for data centres was late in December 2026, and was then expected at the start of the new year.",
+      "answer": "About 3.6% in 2025, going by what data centres report themselves. They reported about 1.2 TWh, up from about 0.8 TWh in 2024, in figures the Danish Energy Agency takes from an EU database. The share is Hum’s arithmetic. The true figure may be higher, because not every data centre reports. For 2024, 17 of an estimated 58 in Denmark did, by a European Commission report. So part of the rise may only be more of them reporting. Denmark’s official forecasts have come down a lot. Those made in 2021 and 2022 expected 4.5 and 3.9 TWh in 2025, well above what was reported. The forecast for 2030 was 17.1 TWh in the 2024 edition and is 4.65 TWh in the newest, from October 2026. The older ones assumed that data centres use all the power they sign up for. The power grid is the real argument. In March 2026 about 60 GW of new users of all kinds were waiting for a connection, and the whole country uses about 7 GW at its busiest. The data centres’ trade body says 16 to 18 GW of the queue is data centres, and that the newest forecast is too low. In October 2026 parliament set an order for who gets connected first. Most data centres are in the last of four groups. Those that serve critical public functions can be moved to the first. On 30 November the grid operator, Energinet, said it can’t sign agreements with new data centres for now, because the main grid has no room left. About 2 GW of data centres were already connected or had an agreement. The government has rejected calls for a national pause. Its plan for data centres was late in December 2026, and was then expected at the start of the new year.",
       "heads": [
         [
           "Denmark’s official forecasts",
@@ -23033,7 +23338,7 @@
           "Last in line"
         ]
       ],
-      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Norway, where use is counted from meters, was at about 2.4% in 2025. Denmark’s electricity is among the cleaner ones: renewable sources covered 75.6% of its supply in 2025.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Norway, where use is counted from meters, was at about 2.4% in 2025. Renewable sources covered 75.6% of Denmark’s electricity supply in 2025.",
       "you": false,
       "points": {
         "title": "What Denmark expected its data centres to use in 2030, by the year of the forecast",
@@ -23653,6 +23958,216 @@
       ],
       "keys": "google microsoft meta amazon facebook alphabet aws azure apple oracle company companies corporation tech giants big tech hyperscaler hyperscalers; google electricity; microsoft electricity; meta electricity; amazon electricity; google energy; microsoft energy; meta energy; amazon energy; google power",
       "searched": "2027-01-01"
+    },
+    {
+      "slug": "michigan",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of Michigan’s electricity do data centres use, and will new ones be paused?",
+      "guess": {
+        "prompt": "What share of Michigan’s electricity did data centres use in 2023, by EPRI’s estimate?",
+        "options": [
+          "0.52%",
+          "5.2%",
+          "12%",
+          "52%"
+        ],
+        "right": 0
+      },
+      "result": "0.52% in 2023, by one estimate. The new governor has promised a pause",
+      "plain": "Very little so far: 0.52% in 2023, by one estimate. Two giant sites with approved power contracts could change that. The new governor has promised to pause new ones, and had not done it when Hum last looked.",
+      "reveal": "EPRI’s estimate for 2023. Two approved sites could use about a fifth of the state’s electricity, if they ever ran at full power all year.",
+      "answer": "Very little so far. EPRI, a US electricity research institute, estimated 0.52% for 2023. Hum found no newer estimate and no measured one. Sales to shops, offices and other businesses, a group that includes many data centres, rose only about 0.4% in the first ten months of 2026. Two very large sites could change that. Both have power contracts approved by the state regulator. The one in Saline Township, for Oracle and OpenAI, is for 1.38 GW and is being built. Google’s, in Van Buren Township, is for 1 GW and should start taking power in December 2027. If both ran at full power all year, they would use about 21% of the electricity sold in Michigan in 2024 (Hum’s arithmetic). That is a ceiling, and real use would be lower. Who pays is disputed. Google must pay for at least 80% of the power it signed up for, even if it uses less. The power company, DTE, says the contract saves its other customers $1.7 billion over 20 years. The attorney general at the time said the regulator itself accepts that other customers will subsidise the site from 2035 to 2038, and asked it to look again. Michigan also gives large data centres a break from sales tax, until 2050. Bills to end it were sent to a committee, and Hum found no vote on them. Many places have said no. By July 2026 as many as 52 towns and cities had paused new data centres, and more have since. In Augusta Township, voters overturned a plan for one by about 90% in August 2026. Jocelyn Benson, who became governor on 1 January 2027, said in the campaign: “As governor, I will put a moratorium on data centers.” When Hum looked the next day, there was no pause for the whole state yet.",
+      "heads": [
+        [
+          "Two very large sites",
+          "What is planned"
+        ],
+        [
+          "Who pays is disputed",
+          "Who pays"
+        ],
+        [
+          "Many places have said",
+          "The pauses"
+        ]
+      ],
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). Michigan’s share was far below both in 2023. In neighbouring Ohio, one study puts the largest sites alone at about 6%.",
+      "you": false,
+      "points": {
+        "title": "Share of electricity used by data centres: Michigan, the world and the US",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 0.52,
+            "label": "Michigan, 2023",
+            "how": "EPRI estimate",
+            "source": "mi_epri"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much they use now. EPRI’s estimate is for 2023, and nobody publishes a measured total.",
+        "What the new governor will do, and when. Hum found no order and no new bill on the day after the governor took office.",
+        "Who is right about bills. The $1.7 billion is the power company’s own figure, and it covers 20 years that haven’t happened yet.",
+        "How many places have a pause now. Counts differ, and some lists mix in pauses on wind and solar farms."
+      ],
+      "next": {
+        "deeper": "pauses",
+        "bigger": "us-share",
+        "closer": "ohio"
+      },
+      "share": "Data centres used 0.52% of Michigan’s electricity in 2023, by EPRI’s estimate. Two approved sites could change that, and the new governor has promised a pause.",
+      "cites": [
+        "mi_epri",
+        "mi_sales",
+        "mi_two",
+        "mi_barn",
+        "mi_google",
+        "mi_80",
+        "mi_17",
+        "mi_ag",
+        "mi_total",
+        "mi_tax",
+        "mi_repeal",
+        "mi_52",
+        "mi_augusta",
+        "mi_gov",
+        "mi_sworn",
+        "usshare_2024",
+        "iea_15"
+      ],
+      "lead": [
+        "mi_epri"
+      ],
+      "calcs": [
+        "mi_rise",
+        "mi_ceiling",
+        "mi_ceiling_share",
+        "oh_share"
+      ],
+      "chips": [],
+      "keys": "michigan mi detroit ann arbor lansing grand rapids saline township washtenaw van buren augusta howell dte consumers energy oracle openai stargate google benson moratorium pause ban state usa america",
+      "searched": "2027-01-02"
+    },
+    {
+      "slug": "indiana",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of Indiana’s electricity do data centres use?",
+      "guess": {
+        "prompt": "How much have data centres saved in Indiana sales tax since 2019?",
+        "options": [
+          "$8 million",
+          "$82 million",
+          "$825 million",
+          "$82 billion"
+        ],
+        "right": 2
+      },
+      "result": "Nobody publishes it. It was 0.19% in 2023, by one estimate, and is growing fast",
+      "plain": "Nobody publishes it. One estimate for 2023 was 0.19%, before the giant sites opened. Since then businesses’ electricity use has jumped, and far more data centres have signed up for power.",
+      "reveal": "A state report puts it at $825 million, most of it for Amazon. A bill to end the tax break is filed for 2027.",
+      "answer": "Nobody publishes it, and the old estimate no longer fits. EPRI, a US electricity research institute, put it at 0.19% in 2023. Large sites have opened since, such as Amazon’s near New Carlisle. In the first ten months of 2026, electricity sales to shops, offices, data centres and other businesses rose by about 14%, or about 3 TWh. Data centres are a likely reason, but the figure doesn’t say how much of it is theirs. In EPRI’s middle scenario, they could use more than 20% of Indiana’s electricity by 2030. Much more is signed up. Indiana Michigan Power has contracts with large users for about 3,400 MW. Amazon has signed for up to 2,400 MW by the end of 2032 with NIPSCO, in the north of the state. Google has an approved site of 390 MW at Monrovia. At full power all year, that would be about 55% of all the electricity sold in Indiana in 2024 (Hum’s arithmetic). It is a ceiling, and some of those large users may not be data centres. For bills, two true numbers point opposite ways. In December 2026 the state regulator approved a temporary cut for Indiana Michigan Power’s customers, about $8.08 a month for a typical home. Citizens Action Coalition, a consumer group, says that under the company’s full plan a bill in July 2027 would still be $7.44 a month higher than a year earlier. The state gives data centres a break from sales tax, for up to 50 years if they invest more than $750 million. A state report puts the cost at $825 million since 2019, with about $611 million of it for Amazon. A bill to end the tax break is filed for 2027. By August 2026, 24 of Indiana’s counties had paused new data centres and three had banned them, by Indiana University’s count. Indianapolis has paused new ones until the end of 2027 at the latest.",
+      "heads": [
+        [
+          "Much more is signed",
+          "What is planned"
+        ],
+        [
+          "For bills, two true",
+          "Bills"
+        ],
+        [
+          "The state gives data",
+          "The tax break"
+        ],
+        [
+          "By August 2026, 24",
+          "The pauses"
+        ]
+      ],
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In Virginia, where the industry is largest, it was about 31% in 2025.",
+      "you": false,
+      "points": {
+        "title": "Electricity sold to businesses in Indiana, data centres included, January to October",
+        "unit": "GWh",
+        "items": [
+          {
+            "value": 21336,
+            "label": "2025",
+            "how": "US energy agency",
+            "source": "in_sales"
+          },
+          {
+            "value": 24383,
+            "label": "2026",
+            "how": "US energy agency",
+            "source": "in_sales"
+          }
+        ]
+      },
+      "dontknow": [
+        "The share itself. Hum found no count and no estimate for any year after 2023.",
+        "How much of the 14% rise is data centres. The figure mixes them with every shop and office, and some power companies count them as factories instead.",
+        "How much of the signed power will be used. Contracts are not buildings, and sites rarely run at full power.",
+        "Whether the tax break will end. The bill had only been filed when Hum last looked, and tax breaks already given would stay."
+      ],
+      "next": {
+        "deeper": "pauses",
+        "bigger": "us-share",
+        "closer": "ohio"
+      },
+      "share": "Nobody publishes how much of Indiana’s electricity data centres use. What is known: sales to businesses jumped about 14% in 2026, and the state has given data centres $825 million in tax breaks since 2019.",
+      "cites": [
+        "in_epri",
+        "in_sales",
+        "in_total",
+        "in_20",
+        "in_3400",
+        "in_2400",
+        "in_390",
+        "in_808",
+        "in_744",
+        "in_50",
+        "in_825",
+        "in_611",
+        "in_repeal",
+        "in_24",
+        "in_indy",
+        "usshare_2024",
+        "iea_15",
+        "va_plan_31"
+      ],
+      "lead": [
+        "in_epri",
+        "in_sales"
+      ],
+      "calcs": [
+        "in_rise",
+        "in_more",
+        "in_signed",
+        "in_signed_share"
+      ],
+      "chips": [],
+      "keys": "indiana indianapolis new carlisle south bend fort wayne monrovia lebanon michigan city nipsco i&m aep aes amazon google meta microsoft tax exemption sales tax pause moratorium ban state usa america hoosier",
+      "searched": "2027-01-02"
     },
     {
       "slug": "new-york",

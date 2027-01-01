@@ -1,5 +1,5 @@
 {
-  "contentHash": "7ed40eaa13cf847b",
+  "contentHash": "8441fb70007a2d6e",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -286,6 +286,18 @@
       "q": "Data centres in Ohio: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Ohio Columbus New Albany Licking County Cleveland Cincinnati Dayton Toledo Akron"
+    },
+    {
+      "href": "/place/michigan",
+      "q": "Data centres in Michigan: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Michigan Detroit Ann Arbor Saline Ypsilanti Augusta Township Van Buren Township Lansing Grand Rapids Kalamazoo Saginaw Flint Howell Romulus Washtenaw"
+    },
+    {
+      "href": "/place/indiana",
+      "q": "Data centres in Indiana: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Indiana Indianapolis New Carlisle South Bend Fort Wayne Monrovia Lebanon Michigan City Merrillville Hobart Evansville Bloomington Gary Marion County"
     },
     {
       "href": "/place/new-york",
@@ -1091,7 +1103,9 @@
     "bt_g_noai",
     "ms_is_lv",
     "no_dnv",
-    "dk_ddi"
+    "dk_ddi",
+    "mi_17",
+    "in_3400"
   ],
   "answers": [
     {
@@ -4041,7 +4055,7 @@
       },
       "result": "About 3.6% in 2025, going by what data centres report. The true share may be higher",
       "reveal": "The 2026 forecast for 2030 is 4.65 TWh, down from 17.1 TWh two years earlier. Many early forecasts assumed that data centres would use all the power they sign up for.",
-      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Norway, where use is counted from meters, was at about 2.4% in 2025. Denmark’s electricity is among the cleaner ones: renewable sources covered 75.6% of its supply in 2025.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Norway, where use is counted from meters, was at about 2.4% in 2025. Renewable sources covered 75.6% of Denmark’s electricity supply in 2025.",
       "you": false,
       "share": "Denmark’s data centres reported using about 3.6% of the country’s electricity in 2025. In two years the official forecast for 2030 fell from 17.1 to 4.65 TWh.",
       "points": {
@@ -4327,6 +4341,92 @@
             "label": "Meta",
             "how": "2025, whole company",
             "source": "bt_meta"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "michigan",
+      "q": "How much of Michigan’s electricity do data centres use, and will new ones be paused?",
+      "cat": "Near you",
+      "keys": "michigan mi detroit ann arbor lansing grand rapids saline township washtenaw van buren augusta howell dte consumers energy oracle openai stargate google benson moratorium pause ban state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "What share of Michigan’s electricity did data centres use in 2023, by EPRI’s estimate?",
+        "options": [
+          "0.52%",
+          "5.2%",
+          "12%",
+          "52%"
+        ],
+        "right": 0
+      },
+      "result": "0.52% in 2023, by one estimate. The new governor has promised a pause",
+      "reveal": "EPRI’s estimate for 2023. Two approved sites could use about a fifth of the state’s electricity, if they ever ran at full power all year.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). Michigan’s share was far below both in 2023. In neighbouring Ohio, one study puts the largest sites alone at about 6%.",
+      "you": false,
+      "share": "Data centres used 0.52% of Michigan’s electricity in 2023, by EPRI’s estimate. Two approved sites could change that, and the new governor has promised a pause.",
+      "points": {
+        "title": "Share of electricity used by data centres: Michigan, the world and the US",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 0.52,
+            "label": "Michigan, 2023",
+            "how": "EPRI estimate",
+            "source": "mi_epri"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "indiana",
+      "q": "How much of Indiana’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "indiana indianapolis new carlisle south bend fort wayne monrovia lebanon michigan city nipsco i&m aep aes amazon google meta microsoft tax exemption sales tax pause moratorium ban state usa america hoosier",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How much have data centres saved in Indiana sales tax since 2019?",
+        "options": [
+          "$8 million",
+          "$82 million",
+          "$825 million",
+          "$82 billion"
+        ],
+        "right": 2
+      },
+      "result": "Nobody publishes it. It was 0.19% in 2023, by one estimate, and is growing fast",
+      "reveal": "A state report puts it at $825 million, most of it for Amazon. A bill to end the tax break is filed for 2027.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In Virginia, where the industry is largest, it was about 31% in 2025.",
+      "you": false,
+      "share": "Nobody publishes how much of Indiana’s electricity data centres use. What is known: sales to businesses jumped about 14% in 2026, and the state has given data centres $825 million in tax breaks since 2019.",
+      "points": {
+        "title": "Electricity sold to businesses in Indiana, data centres included, January to October",
+        "unit": "GWh",
+        "items": [
+          {
+            "value": 21336,
+            "label": "2025",
+            "how": "US energy agency",
+            "source": "in_sales"
+          },
+          {
+            "value": 24383,
+            "label": "2026",
+            "how": "US energy agency",
+            "source": "in_sales"
           }
         ]
       }

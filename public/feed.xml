@@ -32,6 +32,22 @@
     <summary>About 2.4% in 2025, more than five times as much electricity as in 2020. Close to half of it went to mining cryptocurrency. In November 2026 the grid operator stopped reserving power for new ones, for now.</summary>
   </entry>
   <entry>
+    <title>How much of Michigan’s electricity do data centres use, and will new ones be paused?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/michigan" />
+    <id>https://humearth.org/q/michigan</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Very little so far: 0.52% in 2023, by one estimate. Two giant sites with approved power contracts could change that. The new governor has promised to pause new ones, and had not done it when Hum last looked.</summary>
+  </entry>
+  <entry>
+    <title>How much of Indiana’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/indiana" />
+    <id>https://humearth.org/q/indiana</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Nobody publishes it. One estimate for 2023 was 0.19%, before the giant sites opened. Since then businesses’ electricity use has jumped, and far more data centres have signed up for power.</summary>
+  </entry>
+  <entry>
     <title>How much electricity will data centres and AI use by 2030?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/by-2030" />
     <id>https://humearth.org/q/by-2030</id>
@@ -390,21 +406,5 @@
     <published>2026-11-15T00:00:00Z</published>
     <updated>2026-11-15T00:00:00Z</updated>
     <summary>A tiny amount: about 0.33% of the world’s data-centre electricity, though Africa has 19% of the world’s people. Nobody publishes a figure for Nigeria.</summary>
-  </entry>
-  <entry>
-    <title>How much electricity do data centres use in the UAE and the Gulf?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/uae" />
-    <id>https://humearth.org/q/uae</id>
-    <published>2026-11-15T00:00:00Z</published>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <summary>About 2% of the UAE’s electricity in 2025, by one research firm’s estimate. There is no official figure, and planned AI campuses could use several times that.</summary>
-  </entry>
-  <entry>
-    <title>How much of Ireland’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/ireland" />
-    <id>https://humearth.org/q/ireland</id>
-    <published>2026-11-14T00:00:00Z</published>
-    <updated>2026-11-14T00:00:00Z</updated>
-    <summary>About 23% in 2025, up from 5% in 2015. Data centres now use more electricity than all the homes in Ireland’s towns and cities.</summary>
   </entry>
 </feed>

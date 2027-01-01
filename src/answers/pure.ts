@@ -62,7 +62,7 @@ function editDistance(a: string, b: string): number {
 }
 
 /** Real words one letter away from a word Hum has: a different thing, not a slip. */
-const NOT_SLIPS = new Set(['colombia', 'iceland', 'indiana', 'maine', 'ruining', 'ruin', 'ruins', 'noisy', 'noise', 'zealand', 'york']);
+const NOT_SLIPS = new Set(['marino', 'colombia', 'iceland', 'indiana', 'maine', 'ruining', 'ruin', 'ruins', 'noisy', 'noise', 'zealand', 'york']);
 
 /**
  * For a search that found nothing: what Hum has on the words it does know ("does ai use a lot of tap water in ohio"),
@@ -134,7 +134,8 @@ export function matches<T extends Findable>(q: string, items: T[], max = 6): T[]
   const words = said.every((w) => NAMES.has(w)) ? [...said, ...asked.filter((w) => JUDGING.has(w) && asked.some((x) => x === 'ai' || NAMES.has(x)))] : said;
   if (!words.length) return exact.slice(0, max);
   const hay = items.map((a) => indexed(a).hay);
-  const has = (set: Set<string>, w: string) => set.has(w) || (w.length >= 4 && !JUDGING.has(w) && [...set].some((t) => t.startsWith(w)));
+  // A longer form counts (“emission” finds “emissions”), but India is not Indiana.
+  const has = (set: Set<string>, w: string) => set.has(w) || (w.length >= 4 && w !== 'india' && !JUDGING.has(w) && [...set].some((t) => t.startsWith(w)));
   // How rare a word is, is counted among the answers only, so adding pages (the glossary) can't make an answer's own word look common.
   const pool = items.some((a) => a.slug) ? hay.filter((_, i) => items[i]!.slug) : hay;
   const weight = new Map(words.map((w) => [w, Math.log((pool.length + 1) / (Math.max(1, pool.filter((h) => has(h, w)).length) + 1))])); // a word found nowhere weighs as much as the rarest found word

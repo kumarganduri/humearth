@@ -130,7 +130,7 @@ describe('the details', () => {
   });
   it('knows the places with an answer of their own, and isn’t fooled by namesakes', () => {
     const is: [string, string][] = [['Ennis, Ireland', 'ireland'], ['Pune, India', 'india'], ['Slough, UK', 'uk'], ['Austin, TX', 'texas'], ['Ashburn, Virginia, USA', 'virginia'], ['Phoenix, Arizona', 'phoenix'],
-      ['Oregon, Ohio', 'ohio'], ['Cape Town, South Africa', 'south-africa'], ['Kulai, Johor, Malaysia', 'johor'], ['Tijuana, Baja California', ''], ['Belfast, Northern Ireland', ''], ['Charleston, West Virginia', ''], ['Sydney, New South Wales', ''], ['Indiana', ''], ['Columbus, Ohio', 'ohio'], ['', '']];
+      ['Oregon, Ohio', 'ohio'], ['Cape Town, South Africa', 'south-africa'], ['Kulai, Johor, Malaysia', 'johor'], ['Tijuana, Baja California', ''], ['Belfast, Northern Ireland', ''], ['Charleston, West Virginia', ''], ['Sydney, New South Wales', ''], ['Indiana', 'indiana'], ['Idaho', ''], ['Columbus, Ohio', 'ohio'], ['', '']];
     for (const [typed, id] of is) expect(placeId(typed), typed).toBe(id);
     expect(factsFor({ to: 'council', about: ['bills'], place: 'Ennis, Ireland' }, data)[0]!.url).toMatch(/ireland-bills$/);
     expect(factsFor({ to: 'council', about: ['electricity'], place: 'Pune, India' }, data)[0]!.url).toMatch(/india$/);
