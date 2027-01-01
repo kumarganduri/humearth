@@ -1,5 +1,5 @@
 {
-  "contentHash": "8441fb70007a2d6e",
+  "contentHash": "9356c9251c8cf594",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -1105,7 +1105,9 @@
     "no_dnv",
     "dk_ddi",
     "mi_17",
-    "in_3400"
+    "in_3400",
+    "dk_7pct",
+    "in_why"
   ],
   "answers": [
     {
@@ -1396,7 +1398,7 @@
       "slug": "biggest-share",
       "q": "Which country’s data centres use the biggest share of its electricity?",
       "cat": "The world’s total",
-      "keys": "which country countries most highest top ranking rank list compare comparison share percent percentage by country iceland reykjavik north dakota",
+      "keys": "which country countries most highest top ranking rank list compare comparison share percent percentage by country iceland reykjavik north dakota idca lithuania",
       "type": "how-much",
       "guess": {
         "prompt": "In which of these countries do data centres use the biggest share of the electricity?",
@@ -4054,7 +4056,7 @@
         "right": 0
       },
       "result": "About 3.6% in 2025, going by what data centres report. The true share may be higher",
-      "reveal": "The 2026 forecast for 2030 is 4.65 TWh, down from 17.1 TWh two years earlier. Many early forecasts assumed that data centres would use all the power they sign up for.",
+      "reveal": "The 2026 forecast for 2030 is 4.65 TWh, down from 17.1 TWh two years earlier. The agency now expects fewer data centres by then, and no longer assumes that they use all the power they sign up for.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). Norway, where use is counted from meters, was at about 2.4% in 2025. Renewable sources covered 75.6% of Denmark’s electricity supply in 2025.",
       "you": false,
       "share": "Denmark’s data centres reported using about 3.6% of the country’s electricity in 2025. In two years the official forecast for 2030 fell from 17.1 to 4.65 TWh.",
@@ -4106,7 +4108,7 @@
         "right": 1
       },
       "result": "About 2.4% in 2025, counted from electricity meters",
-      "reveal": "About 3.3 TWh, from meter data. By the regulator’s figure, 45% of it goes to mining cryptocurrency.",
+      "reveal": "About 3.3 TWh, from meter data. By the communications regulator’s figure, 45% of it goes to mining cryptocurrency.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA), so Norway’s share is higher. Norway makes more electricity than it uses, and 89.9% of it came from water power in 2025. NVE says that if new data centres are not matched by new power stations, they will help push up prices.",
       "you": false,
       "share": "Data centres used about 2.4% of Norway’s electricity in 2025. Close to half of that went to mining cryptocurrency, by a figure from the country’s communications regulator.",
@@ -4361,11 +4363,11 @@
         ],
         "right": 0
       },
-      "result": "0.52% in 2023, by one estimate. The new governor has promised a pause",
+      "result": "Under 1%, by two estimates. The new governor has promised a pause",
       "reveal": "EPRI’s estimate for 2023. Two approved sites could use about a fifth of the state’s electricity, if they ever ran at full power all year.",
-      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). Michigan’s share was far below both in 2023. In neighbouring Ohio, one study puts the largest sites alone at about 6%.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). Michigan’s share was far below both in 2023. In neighbouring Ohio, EPRI’s estimate for the same year was 1.58%.",
       "you": false,
-      "share": "Data centres used 0.52% of Michigan’s electricity in 2023, by EPRI’s estimate. Two approved sites could change that, and the new governor has promised a pause.",
+      "share": "Data centres use under 1% of Michigan’s electricity, by two estimates. Two approved sites could change that, and the new governor has promised a pause.",
       "points": {
         "title": "Share of electricity used by data centres: Michigan, the world and the US",
         "unit": "% of electricity",
@@ -4375,6 +4377,12 @@
             "label": "Michigan, 2023",
             "how": "EPRI estimate",
             "source": "mi_epri"
+          },
+          {
+            "value": 0.9,
+            "label": "Michigan, study from January 2026",
+            "how": "University of Virginia",
+            "source": "mi_uva"
           },
           {
             "value": 1.5,
@@ -4407,11 +4415,11 @@
         ],
         "right": 2
       },
-      "result": "Nobody publishes it. It was 0.19% in 2023, by one estimate, and is growing fast",
+      "result": "About 1.4%, by a study from January 2026, and growing fast. Nobody measures it",
       "reveal": "A state report puts it at $825 million, most of it for Amazon. A bill to end the tax break is filed for 2027.",
       "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In Virginia, where the industry is largest, it was about 31% in 2025.",
       "you": false,
-      "share": "Nobody publishes how much of Indiana’s electricity data centres use. What is known: sales to businesses jumped about 14% in 2026, and the state has given data centres $825 million in tax breaks since 2019.",
+      "share": "Data centres use about 1.4% of Indiana’s electricity, by a study from January 2026. Sales to businesses then jumped about 14% in ten months, and the state has given data centres $825 million in tax breaks since 2019.",
       "points": {
         "title": "Electricity sold to businesses in Indiana, data centres included, January to October",
         "unit": "GWh",
@@ -4448,7 +4456,7 @@
         "right": 1
       },
       "result": "2.84% in 2023, by one estimate. State permits for big new ones are paused for a year",
-      "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. Hum found no newer electricity figure for the state.",
+      "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. A newer study, from January 2026, puts current use at 2.6%.",
       "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). New York’s figure is for a year earlier and comes from another institute, so compare them only roughly.",
       "you": false,
       "share": "Data centres used 2.84% of New York State’s electricity in 2023, by EPRI’s estimate. In December 2026 the state stopped permits for big new ones for a year.",

@@ -3,6 +3,12 @@
   "launch": "2026-10-18",
   "corrections": [
     {
+      "date": "2027-01-02",
+      "slug": "new-york",
+      "numberStood": true,
+      "text": "The answer said Hum had found no newer estimate of data centres’ electricity use than the one for 2023. There was one: a University of Virginia study from January 2026 puts current use at 2.6%."
+    },
+    {
       "date": "2027-01-01",
       "page": "/forecasts",
       "pageName": "Forecasts, marked",
@@ -14340,12 +14346,196 @@
       "kind": "report",
       "checked": "page"
     },
+    "ms_idca": {
+      "publisher": "oEnergetice (Czech energy news), 2026, on IDCA’s figures as reported by the Guardian",
+      "quote": "The use of technology in Singapore and Lithuania places an even greater strain on electricity supplies, as data centres now consume 19% and 11%, respectively, of the energy from those countries’ national grids.",
+      "url": "https://oenergetice.cz/en/electricity/rising-electricity-consumption-by-data-centres-raises-concerns-among-politicians-and-the-public",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ms_nodata": {
+      "publisher": "Statistics Netherlands (CBS), 18 November 2026, note to its table of Eurostat figures",
+      "quote": "No data at all available for Bulgaria, Denmark, Croatia, Italy, Luxembourg, Malta and Serbia.",
+      "url": "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "no_ban": {
+      "publisher": "NTB (news agency) in Teknisk Ukeblad, 12 December 2026, in Norwegian",
+      "quote": "Regjeringen må melde tilbake til Stortinget hvordan det vedtatte forbudet om å produsere kryptovaluta i norske datasentre kan følges opp. Digitaliseringsministeren erkjente at dette var et vanskelig punkt.",
+      "url": "https://www.tu.no/industri/datasentre-stortinget-med-lang-kravliste-til-regjeringen/7194003",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "no_tydal": {
+      "publisher": "NVE (Norway’s energy regulator), Energibruksrapporten 2026, October 2026, in Norwegian",
+      "quote": "Den lavere veksten kommer i stor grad av at et av de største datasentrene i landet har lavere aktivitet fordi det bygger om fra produksjon av kryptovaluta, til å bli et datasenter for kunstig intelligens.",
+      "url": "https://publikasjoner.nve.no/rapport/2026/rapport2026_39.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "no_fos": {
+      "publisher": "Statnett (Norway’s grid operator), news release, 9 November 2026, in Norwegian",
+      "quote": "samt midlertidig stans i behandling av nye søknader om godkjenning av anleggsfunksjonalitet",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/19134643/midlertidige-tiltak-for-fortsatt-forsvarlig-systemdrift?lang=no",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "dk_kf": {
+      "publisher": "Denmark’s climate and energy ministry, Klimafremskrivning 2026, chapter 29, in Danish (data centres’ energy use)",
+      "quote": "Datacentrenes energiforbrug skønnes i KF26 at stige fra ca. 4 PJ i 2024 til ca. 30 PJ i 2035, svarende til ca. en syvdobling af energiforbruget. I KF25 blev der skønnet en stigning fra ca. 8 PJ i 2024 til ca. 56 PJ i 2035.",
+      "url": "https://www.kefm.dk/Media/639189372262666213/KF26%20Kapitel%2029%20Serviceerhverv.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "dk_7pct": {
+      "publisher": "Datacenter Industrien and DI Digital (trade bodies), June 2025, in Danish, citing the Danish Energy Agency",
+      "quote": "steget fra 3% i 2021 til 7% i 2024",
+      "url": "https://www.danskindustri.dk/globalassets/brancher/di-digital/ddi-rapport-final.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "dk_march": {
+      "publisher": "Energinet (Denmark’s grid operator), news release, 2 March 2026, in Danish",
+      "quote": "Der underskrives ikke nye nettilslutningsaftaler i den midlertidige pause.",
+      "url": "https://via.ritzau.dk/pressemeddelelse/14813920/energinet-indforer-midlertidig-pause-i-nye-nettilslutninger-og-saetter-turbo-pa-akutpakke?lang=da",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "dk_1950": {
+      "publisher": "Danish Energy Agency, planning assumptions for the grid, 2024 edition, in Danish",
+      "quote": "Den samlede kapacitet antages i AF24 at være på 1.950 MW i 2030",
+      "url": "https://ens.dk/media/4354/download",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "dk_759": {
+      "publisher": "Danish Energy Agency, planning assumptions for the grid, 2026 edition, the data behind the figures (data-centre capacity at the start of 2030, in MW, eastern and western Denmark)",
+      "quote": "2030 206.24 552.31 2030 0.21 0.55",
+      "url": "https://ens.dk/media/8868/download",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "mi_uva": {
+      "publisher": "University of Virginia, Weldon Cooper Center, Data Centers in the Great Lakes Region: Michigan fact sheet, January 2026 (share of statewide total electricity demand)",
+      "quote": "0.9% CURRENT USE",
+      "url": "https://virginia.box.com/shared/static/8nkfiya3kkhj7lcgf7tung6qw9ht1szc.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "mi_uva30": {
+      "publisher": "University of Virginia, Weldon Cooper Center, Data Centers in the Great Lakes Region: Michigan fact sheet, January 2026 (share of statewide total electricity demand)",
+      "quote": "2.6% USE BY 2030",
+      "url": "https://virginia.box.com/shared/static/8nkfiya3kkhj7lcgf7tung6qw9ht1szc.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "mi_psc": {
+      "publisher": "Michigan Public (public radio), 30 October 2026, quoting the Michigan Public Service Commission",
+      "quote": "ensures no costs are passed on to DTE Electric’s other customers",
+      "url": "https://www.michiganpublic.org/transportation-infrastructure/2026-10-30/michigan-ag-challenges-electricity-contracts-for-googles-massive-data-center-outside-detroit",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ny_uva": {
+      "publisher": "University of Virginia, Weldon Cooper Center, Data Centers in the Great Lakes Region: New York fact sheet, January 2026 (share of statewide total electricity demand)",
+      "quote": "2.6% CURRENT USE",
+      "url": "https://virginia.box.com/shared/static/1opsrmvz2m810wzieog8c1waup61wsx5.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ny_uva30": {
+      "publisher": "University of Virginia, Weldon Cooper Center, Data Centers in the Great Lakes Region: New York fact sheet, January 2026 (share of statewide total electricity demand)",
+      "quote": "4.3% USE BY 2030",
+      "url": "https://virginia.box.com/shared/static/1opsrmvz2m810wzieog8c1waup61wsx5.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "oh_uva": {
+      "publisher": "University of Virginia, Weldon Cooper Center, Data Centers in the Great Lakes Region: Ohio fact sheet, January 2026 (share of statewide total electricity demand)",
+      "quote": "5.3% CURRENT USE",
+      "url": "https://virginia.box.com/shared/static/6s01i0fgmv2ipl02dflc3zzrfx99g596.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "oh_uva30": {
+      "publisher": "University of Virginia, Weldon Cooper Center, Data Centers in the Great Lakes Region: Ohio fact sheet, January 2026 (share of statewide total electricity demand)",
+      "quote": "10.9% USE BY 2030",
+      "url": "https://virginia.box.com/shared/static/6s01i0fgmv2ipl02dflc3zzrfx99g596.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
     "in_20": {
       "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence, 2026 update, summary",
       "quote": "In the Medium scenario, eight states exceed 20% shares by 2030. ... seven additional states could see data centers exceeding a 20% share (Oregon, Iowa, Nebraska, Nevada, Wyoming, Arizona, and Indiana) under the Medium scenario.",
       "url": "https://restservice.epri.com/publicattachment/97025",
       "retrieved": "2027-01-02",
       "kind": "forecast",
+      "checked": "page"
+    },
+    "in_uva": {
+      "publisher": "University of Virginia, Weldon Cooper Center, Data Centers in the Great Lakes Region: Indiana fact sheet, January 2026 (share of statewide total electricity demand)",
+      "quote": "1.4% CURRENT USE",
+      "url": "https://virginia.box.com/shared/static/f56ns4olick9pzhcx4w1id47vjhv8ybm.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "in_uva30": {
+      "publisher": "University of Virginia, Weldon Cooper Center, Data Centers in the Great Lakes Region: Indiana fact sheet, January 2026 (share of statewide total electricity demand)",
+      "quote": "6.3% USE BY 2030",
+      "url": "https://virginia.box.com/shared/static/f56ns4olick9pzhcx4w1id47vjhv8ybm.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "in_notlost": {
+      "publisher": "Indiana Capital Chronicle, December 2026, on a state report (copy on hot1009.com)",
+      "quote": "that the exemptions should not necessarily be considered lost tax revenue",
+      "url": "https://hot1009.com/4495022/report-details-825m-in-tax-breaks-raises-water-use-questions/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "in_why": {
+      "publisher": "Indiana Michigan Power, news release, 26 August 2026 (copy on finviz.com)",
+      "quote": "made possible thanks to load growth and increased revenue from large customers including data centers",
+      "url": "https://finviz.com/news/385850/hoosiers-expected-to-see-savings-as-im-advances-one-of-the-nations-largest-rate-reduction-plans",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "in_disputes": {
+      "publisher": "Citizens Action Coalition (consumer campaigners), on Indiana Michigan Power’s full plan",
+      "quote": "While I&M claims that AI data centers are driving this, in reality I&M made the policy decision to propose a larger rate decrease for residential customers",
+      "url": "https://www.citact.org/im-aep-bill-hike-26-27",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "in_joint": {
+      "publisher": "Indiana Utility Regulatory Commission, interim order 46454, 9 December 2026 (OUCC is the state’s consumer counsellor, CAC Citizens Action Coalition)",
+      "quote": "I&M, the OUCC, and CAC (collectively, “Joint Movants”) filed",
+      "url": "https://www.in.gov/iurc/files/ord_46454_120926.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
       "checked": "page"
     }
   },
@@ -16077,6 +16267,16 @@
       "text": "54 TWh ÷ 99.2 TWh sold in Indiana in 2024 = about 55%",
       "expr": "(3400+2400+390)*8760/1e6/(99219607/1e6)*100",
       "result": 54.65
+    },
+    "dk_cap": {
+      "text": "206 + 552 = about 759 MW in the 2026 edition, against 1,950 MW in the 2024 edition (written 1.950): about 39%, less than half",
+      "expr": "(206.24+552.31)/(1.95*1000)*100",
+      "result": 38.9
+    },
+    "dk_kf_twh": {
+      "text": "4 PJ ÷ 3.6 PJ per TWh = about 1.1 TWh in 2024",
+      "expr": "4/3.6",
+      "result": 1.11
     }
   },
   "ladder": [
@@ -16986,9 +17186,10 @@
         ]
       },
       "dontknow": [
-        "Whether another country is higher. Most countries publish nothing, and Hum has only looked up some of them.",
+        "Whether another country is higher. Many publish nothing: the European table has no data for Denmark, Italy, Luxembourg and four others.",
         "How exact the order is. The figures are for different years, and each country counts in its own way: Ireland goes through its electricity meters, the US works from estimates.",
         "Iceland’s true place. In June 2026 its national power company said approximately 3.5%, about half the energy authority’s estimate for 2024.",
+        "Why one ranking looks so different. IDCA, a data-centre industry body, puts Singapore at 19% and Lithuania at 11%. Singapore’s own government says about 10%.",
         "How much of these shares is AI. None of these counts splits it out by country."
       ],
       "next": {
@@ -17013,7 +17214,9 @@
         "ms_nd",
         "uk_desnz_slough",
         "ca2_svp_55",
-        "iea_15"
+        "iea_15",
+        "ms_idca",
+        "ms_nodata"
       ],
       "lead": [
         "ie_cso_share"
@@ -17022,7 +17225,7 @@
         "ms_next"
       ],
       "chips": [],
-      "keys": "which country countries most highest top ranking rank list compare comparison share percent percentage by country iceland reykjavik north dakota",
+      "keys": "which country countries most highest top ranking rank list compare comparison share percent percentage by country iceland reykjavik north dakota idca lithuania",
       "searched": "2027-01-02"
     },
     {
@@ -22406,7 +22609,7 @@
       "result": "About 6% in 2024-25, by Hum’s sum from a Harvard-led study. An older estimate is far lower",
       "plain": "About 6% in 2024-25, by Hum’s sum from a Harvard-led study of the largest sites. An older estimate said 1.58% in 2023. Nobody measures the total. Far more is under contract.",
       "reveal": "The study puts Ohio’s 38 largest data centres at about 9 TWh in a year, out of roughly 150 TWh used in the state. EPRI had estimated 1.58% for all of them in 2023.",
-      "answer": "Nobody measures it, and the estimates are far apart. A Harvard-led study, published in November 2026, looked only at the largest data centres. It estimates that 38 of them in Ohio used about 9 TWh in the year to April 2025. That is about 6% of Ohio’s electricity (Hum’s arithmetic). Grist reports that the study is likely an undercount, because it covers only the large sites its authors could verify. EPRI, a US electricity research institute, had a much lower figure for 2023: 1.58%, or about 2.4 TWh, for all of the state’s data centres. The power company’s own figure falls between the two. AEP Ohio says demand from data centres in central Ohio grew from 100 MW in 2020 to around 600 MW in 2024. At full power all year, 600 MW would come to about 5.3 TWh. More is coming, but how much is disputed. An Ohio State University study says six big companies could use more than 15 TWh a year in Ohio by 2030, about one-tenth of all the electricity sold there in 2024. That is a scenario, not a precise forecast. AEP Ohio, the state’s largest power company, has signed contracts for 17.8 GW of data-centre demand, to come online by 2035. A contract is not a building, and critics question these forecasts. In July 2025 the state regulator, PUCO, approved a rule for new, large data centres in AEP Ohio’s area. They must pay for at least 85% of the capacity they sign up for, for up to 12 years, even if they use less. Amazon, Google, Microsoft and Meta opposed the deal behind it. Requests then fell from 30 GW to 5.6 GW, E&E News reports. For homes, a University of Pennsylvania researcher estimates that data centres added about $10 a month to bills in Ohio between mid-2025 and mid-2026. Some sites bring their own power. In 2025 the state’s siting board approved, or was asked for, over 2,000 MW of plants that serve one user directly. In June 2026 it approved a 250 MW gas plant for a Meta data centre in Licking County. On 31 December 2026 the governor signed a data-centre law. It should start to apply about 90 days later. Power companies won’t be allowed to charge other customers for what it costs to serve data centres. Many new ones over 100 MW will have to offset the power they take from the grid. New tax breaks will be capped at 50%, and water use will have to be reported. Secrecy agreements with local officials will be banned. Tax deals already signed stay as they are. Supporters called it historic. Critics said it gives large tax breaks without enough protection for the public.",
+      "answer": "Nobody measures it, and the estimates are far apart. A Harvard-led study, published in November 2026, looked only at the largest data centres. It estimates that 38 of them in Ohio used about 9 TWh in the year to April 2025. That is about 6% of Ohio’s electricity (Hum’s arithmetic). Grist reports that the study is likely an undercount, because it covers only the large sites its authors could verify. EPRI, a US electricity research institute, had a much lower figure for 2023: 1.58%, or about 2.4 TWh, for all of the state’s data centres. A University of Virginia study from January 2026 puts current use by all of them at 5.3%, and expects 10.9% by 2030. The power company’s own figure falls between the first two. AEP Ohio says demand from data centres in central Ohio grew from 100 MW in 2020 to around 600 MW in 2024. At full power all year, 600 MW would come to about 5.3 TWh. More is coming, but how much is disputed. An Ohio State University study says six big companies could use more than 15 TWh a year in Ohio by 2030, about one-tenth of all the electricity sold there in 2024. That is a scenario, not a precise forecast. AEP Ohio, the state’s largest power company, has signed contracts for 17.8 GW of data-centre demand, to come online by 2035. A contract is not a building, and critics question these forecasts. In July 2025 the state regulator, PUCO, approved a rule for new, large data centres in AEP Ohio’s area. They must pay for at least 85% of the capacity they sign up for, for up to 12 years, even if they use less. Amazon, Google, Microsoft and Meta opposed the deal behind it. Requests then fell from 30 GW to 5.6 GW, E&E News reports. For homes, a University of Pennsylvania researcher estimates that data centres added about $10 a month to bills in Ohio between mid-2025 and mid-2026. Some sites bring their own power. In 2025 the state’s siting board approved, or was asked for, over 2,000 MW of plants that serve one user directly. In June 2026 it approved a 250 MW gas plant for a Meta data centre in Licking County. On 31 December 2026 the governor signed a data-centre law. It should start to apply about 90 days later. Power companies won’t be allowed to charge other customers for what it costs to serve data centres. Many new ones over 100 MW will have to offset the power they take from the grid. New tax breaks will be capped at 50%, and water use will have to be reported. Secrecy agreements with local officials will be banned. Tax deals already signed stay as they are. Supporters called it historic. Critics said it gives large tax breaks without enough protection for the public.",
       "heads": [
         [
           "More is coming, but",
@@ -22459,7 +22662,7 @@
         ]
       },
       "dontknow": [
-        "Nobody meters every data centre in Ohio and publishes the total. The two estimates of yearly use differ about fourfold, count different things and use different methods. AEP Ohio’s 600 MW points to less than the Harvard-led study’s 9 TWh, but it is for central Ohio only.",
+        "Nobody meters every data centre in Ohio and publishes the total. The estimates differ up to fourfold, count different things and use different methods. AEP Ohio’s 600 MW points to less than the Harvard-led study’s 9 TWh, but it is for central Ohio only.",
         "Hum’s 6% divides a year from May 2024 to April 2025 by EPRI’s figure for all of Ohio’s electricity in 2023. Hum read the study’s preprint; the published version may differ a little.",
         "What the new law will change in practice. Hum has read news reports on it, not the law itself, and they don’t agree on what new data centres will pay for each megawatt: at least $25,000 a year, or $50,000.",
         "How much of the 17.8 GW will be built. Hum has the figure from Canary Media, not from AEP Ohio’s own filing, which it couldn’t open.",
@@ -22509,7 +22712,9 @@
         "oh_signed_nda",
         "oh_offset",
         "oh_shift",
-        "oh_90days"
+        "oh_90days",
+        "oh_uva",
+        "oh_uva30"
       ],
       "lead": [
         "oh_hv_twh"
@@ -23321,9 +23526,9 @@
         "right": 0
       },
       "result": "About 3.6% in 2025, going by what data centres report. The true share may be higher",
-      "plain": "About 3.6% in 2025, going by what data centres report themselves. Not all of them do, so it may be more. Since November 2026 new ones can’t get a place on the main grid, for now.",
-      "reveal": "The 2026 forecast for 2030 is 4.65 TWh, down from 17.1 TWh two years earlier. Many early forecasts assumed that data centres would use all the power they sign up for.",
-      "answer": "About 3.6% in 2025, going by what data centres report themselves. They reported about 1.2 TWh, up from about 0.8 TWh in 2024, in figures the Danish Energy Agency takes from an EU database. The share is Hum’s arithmetic. The true figure may be higher, because not every data centre reports. For 2024, 17 of an estimated 58 in Denmark did, by a European Commission report. So part of the rise may only be more of them reporting. Denmark’s official forecasts have come down a lot. Those made in 2021 and 2022 expected 4.5 and 3.9 TWh in 2025, well above what was reported. The forecast for 2030 was 17.1 TWh in the 2024 edition and is 4.65 TWh in the newest, from October 2026. The older ones assumed that data centres use all the power they sign up for. The power grid is the real argument. In March 2026 about 60 GW of new users of all kinds were waiting for a connection, and the whole country uses about 7 GW at its busiest. The data centres’ trade body says 16 to 18 GW of the queue is data centres, and that the newest forecast is too low. In October 2026 parliament set an order for who gets connected first. Most data centres are in the last of four groups. Those that serve critical public functions can be moved to the first. On 30 November the grid operator, Energinet, said it can’t sign agreements with new data centres for now, because the main grid has no room left. About 2 GW of data centres were already connected or had an agreement. The government has rejected calls for a national pause. Its plan for data centres was late in December 2026, and was then expected at the start of the new year.",
+      "plain": "About 3.6% in 2025, going by what data centres report themselves. Not all of them do, so it may be more. Since March 2026 no new ones have been able to sign up for the main grid.",
+      "reveal": "The 2026 forecast for 2030 is 4.65 TWh, down from 17.1 TWh two years earlier. The agency now expects fewer data centres by then, and no longer assumes that they use all the power they sign up for.",
+      "answer": "About 3.6% in 2025, going by what data centres report themselves. They reported about 1.2 TWh, up from about 0.8 TWh in 2024, in figures the Danish Energy Agency takes from an EU database. The share is Hum’s arithmetic. The true figure may be higher, because not every data centre reports. For 2024, 17 of an estimated 58 in Denmark did, by a European Commission report. The climate ministry’s own estimate for 2024 is about 1.1 TWh, more than was reported, so much of the rise may only be more of them reporting. An industry report from 2025 said 7% for 2024. The ministry has since halved its figure for that year. Denmark’s official forecasts went up, then down a lot. Those made in 2021 and 2022 expected 4.5 and 3.9 TWh in 2025, well above what was reported. The forecast for 2030 climbed to 17.1 TWh in the 2024 edition and is 4.65 TWh in the newest, from October 2026. It now expects less than half as much data-centre capacity by 2030, and no longer assumes that data centres use all of it. The power grid is the real argument. In March 2026 about 60 GW of new users of all kinds were waiting for a connection, and the whole country uses about 7 GW at its busiest. The data centres’ trade body says 16 to 18 GW of the queue is data centres, and that the newest forecast is too low. In October 2026 parliament set an order for who gets connected first. Most data centres are in the last of four groups. Those that serve critical public functions can be moved to the first. The grid operator, Energinet, had stopped signing all new agreements in March. In November it started again, but not for data centres: on 30 November it said the main grid has no room left for them. About 2 GW of data centres were already connected or had an agreement. The government has rejected calls for a national pause. Its plan for data centres was late in December 2026, and was then expected at the start of the new year.",
       "heads": [
         [
           "Denmark’s official forecasts",
@@ -23391,6 +23596,11 @@
         "dk_f24",
         "dk_f26",
         "dk_100",
+        "dk_kf",
+        "dk_7pct",
+        "dk_march",
+        "dk_1950",
+        "dk_759",
         "dk_60",
         "dk_7",
         "dk_ddi",
@@ -23411,6 +23621,8 @@
         "dk_final"
       ],
       "calcs": [
+        "dk_cap",
+        "dk_kf_twh",
         "dk_twh",
         "dk_twh24",
         "dk_share",
@@ -23441,8 +23653,8 @@
       },
       "result": "About 2.4% in 2025, counted from electricity meters",
       "plain": "About 2.4% in 2025, more than five times as much electricity as in 2020. Close to half of it went to mining cryptocurrency. In November 2026 the grid operator stopped reserving power for new ones, for now.",
-      "reveal": "About 3.3 TWh, from meter data. By the regulator’s figure, 45% of it goes to mining cryptocurrency.",
-      "answer": "About 2.4% in 2025: 3.3 TWh of the 138 TWh used in the whole country (Hum’s arithmetic). The 3.3 TWh comes from electricity meters, in a report by the energy regulator, NVE. In 2015 it was next to nothing. In 2020 it was 0.6 TWh, so use grew about 5.5 times in five years. Not all of it is cloud services or AI. About 45% goes to mining cryptocurrency, by a figure from the communications regulator. NVE expects about 8 TWh in 2030. In 2023 it still expected 4 TWh for that year, so this forecast has doubled. Companies ask for far more. In November 2026, Statnett, the grid operator, said 800 MW of data centres were connected and 4,200 MW more had a place reserved. Another 9,100 MW were in the queue, with requests for a further 18,000 MW. All together that is more than the whole country uses at its busiest, just over 25,000 MW. Most of it may never be built. The data centres’ trade body says the consultancy DNV expects 12% of the projects that asked for power to be built within ten years. On 9 November 2026 Statnett stopped giving data centres new reservations. It expects to lift that by 1 August 2027 at the latest, and says it is not a general stop. Sites already connected are not touched, and those whose technical plans are approved can still connect. In December 2026 parliament passed a long list of demands on the industry. One asks the government to look into a national licence for data centres.",
+      "reveal": "About 3.3 TWh, from meter data. By the communications regulator’s figure, 45% of it goes to mining cryptocurrency.",
+      "answer": "About 2.4% in 2025: 3.3 TWh of the 138 TWh used in the whole country (Hum’s arithmetic). The 3.3 TWh comes from electricity meters, in a report by the energy regulator, NVE. In 2015 it was next to nothing. In 2020 it was 0.6 TWh, so use grew about 5.5 times in five years. Not all of it is cloud services or AI. About 45% went to mining cryptocurrency, by a figure the communications regulator gave in December 2026. That is changing: one of the largest sites is being rebuilt from cryptocurrency to AI, NVE says. NVE expects about 8 TWh in 2030. In 2023 it still expected 4 TWh for that year, so this forecast has doubled. Companies ask for far more. In November 2026, Statnett, the grid operator, said 800 MW of data centres were connected and 4,200 MW more had a place reserved. Another 9,100 MW were in the queue, with requests for a further 18,000 MW. All together that is more than the whole country uses at its busiest, just over 25,000 MW. Most of it may never be built. The data centres’ trade body says the consultancy DNV expects 12% of the projects that asked for power to be built within ten years. On 9 November 2026 Statnett stopped giving data centres new reservations. It also stopped handling new technical applications, so some sites with a reservation have to wait too. It expects to lift this by 1 August 2027 at the latest, and says it is not a general stop. Sites already connected are not touched, and those whose technical plans are approved can still connect. In December 2026 parliament passed a long list of demands on the government. One is to look into a national licence for data centres. Another is to report back on how a ban on mining cryptocurrency in them, which parliament has already voted for, can be carried out. The minister in charge called that difficult.",
       "heads": [
         [
           "NVE expects about 8",
@@ -23514,6 +23726,9 @@
         "no_notall",
         "no_demands",
         "no_licence",
+        "no_ban",
+        "no_tydal",
+        "no_fos",
         "no_hydro",
         "no_prices",
         "no_codes",
@@ -23976,10 +24191,10 @@
         ],
         "right": 0
       },
-      "result": "0.52% in 2023, by one estimate. The new governor has promised a pause",
-      "plain": "Very little so far: 0.52% in 2023, by one estimate. Two giant sites with approved power contracts could change that. The new governor has promised to pause new ones, and had not done it when Hum last looked.",
+      "result": "Under 1%, by two estimates. The new governor has promised a pause",
+      "plain": "Very little so far: under 1%, by two estimates. Two giant sites with approved power contracts could change that. The new governor has promised to pause new ones, and had not done it when Hum last looked.",
       "reveal": "EPRI’s estimate for 2023. Two approved sites could use about a fifth of the state’s electricity, if they ever ran at full power all year.",
-      "answer": "Very little so far. EPRI, a US electricity research institute, estimated 0.52% for 2023. Hum found no newer estimate and no measured one. Sales to shops, offices and other businesses, a group that includes many data centres, rose only about 0.4% in the first ten months of 2026. Two very large sites could change that. Both have power contracts approved by the state regulator. The one in Saline Township, for Oracle and OpenAI, is for 1.38 GW and is being built. Google’s, in Van Buren Township, is for 1 GW and should start taking power in December 2027. If both ran at full power all year, they would use about 21% of the electricity sold in Michigan in 2024 (Hum’s arithmetic). That is a ceiling, and real use would be lower. Who pays is disputed. Google must pay for at least 80% of the power it signed up for, even if it uses less. The power company, DTE, says the contract saves its other customers $1.7 billion over 20 years. The attorney general at the time said the regulator itself accepts that other customers will subsidise the site from 2035 to 2038, and asked it to look again. Michigan also gives large data centres a break from sales tax, until 2050. Bills to end it were sent to a committee, and Hum found no vote on them. Many places have said no. By July 2026 as many as 52 towns and cities had paused new data centres, and more have since. In Augusta Township, voters overturned a plan for one by about 90% in August 2026. Jocelyn Benson, who became governor on 1 January 2027, said in the campaign: “As governor, I will put a moratorium on data centers.” When Hum looked the next day, there was no pause for the whole state yet.",
+      "answer": "Very little so far. EPRI, a US electricity research institute, estimated 0.52% for 2023. A University of Virginia study from January 2026 puts current use at 0.9%, and expects 2.6% by 2030. Nobody measures it. That study came before Google’s plan below. Sales to shops, offices and other businesses, a group that includes many data centres, rose only about 0.4% in the first ten months of 2026. Two very large sites could change that. Both have power contracts approved by the state regulator. The one in Saline Township, for Oracle and OpenAI, is for 1.38 GW and is being built. Google’s, in Van Buren Township, is for 1 GW and should start taking power in December 2027. If both ran at full power all year, they would use about 21% of the electricity sold in Michigan in 2024 (Hum’s arithmetic). That is a ceiling, and real use would be lower. Who pays is disputed. Google must pay for at least 80% of the power it signed up for, even if it uses less. The power company, DTE, says the contract saves its other customers $1.7 billion over 20 years. The regulator says its approval makes sure no costs are passed on to them. The attorney general at the time said the regulator itself accepts that other customers will subsidise the site from 2035 to 2038, and asked it to look again. Michigan also gives large data centres a break from sales tax, until 2050. Bills to end it were sent to a committee, and Hum found no vote on them before the lawmakers’ term ended in December 2026. Many places have said no. By July 2026 as many as 52 towns and cities had paused new data centres, and more have since. In Augusta Township, voters overturned a plan for one by about 90% in August 2026. Jocelyn Benson, who became governor on 1 January 2027, said in the campaign: “As governor, I will put a moratorium on data centers.” When Hum looked the next day, there was no pause for the whole state yet.",
       "heads": [
         [
           "Two very large sites",
@@ -23994,7 +24209,7 @@
           "The pauses"
         ]
       ],
-      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). Michigan’s share was far below both in 2023. In neighbouring Ohio, one study puts the largest sites alone at about 6%.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). Michigan’s share was far below both in 2023. In neighbouring Ohio, EPRI’s estimate for the same year was 1.58%.",
       "you": false,
       "points": {
         "title": "Share of electricity used by data centres: Michigan, the world and the US",
@@ -24005,6 +24220,12 @@
             "label": "Michigan, 2023",
             "how": "EPRI estimate",
             "source": "mi_epri"
+          },
+          {
+            "value": 0.9,
+            "label": "Michigan, study from January 2026",
+            "how": "University of Virginia",
+            "source": "mi_uva"
           },
           {
             "value": 1.5,
@@ -24021,7 +24242,7 @@
         ]
       },
       "dontknow": [
-        "How much they use now. EPRI’s estimate is for 2023, and nobody publishes a measured total.",
+        "How much they really use. Both figures are estimates, and nobody publishes a measured total.",
         "What the new governor will do, and when. Hum found no order and no new bill on the day after the governor took office.",
         "Who is right about bills. The $1.7 billion is the power company’s own figure, and it covers 20 years that haven’t happened yet.",
         "How many places have a pause now. Counts differ, and some lists mix in pauses on wind and solar farms."
@@ -24031,7 +24252,7 @@
         "bigger": "us-share",
         "closer": "ohio"
       },
-      "share": "Data centres used 0.52% of Michigan’s electricity in 2023, by EPRI’s estimate. Two approved sites could change that, and the new governor has promised a pause.",
+      "share": "Data centres use under 1% of Michigan’s electricity, by two estimates. Two approved sites could change that, and the new governor has promised a pause.",
       "cites": [
         "mi_epri",
         "mi_sales",
@@ -24049,7 +24270,11 @@
         "mi_gov",
         "mi_sworn",
         "usshare_2024",
-        "iea_15"
+        "iea_15",
+        "mi_uva",
+        "mi_uva30",
+        "mi_psc",
+        "oh_epri_row"
       ],
       "lead": [
         "mi_epri"
@@ -24057,8 +24282,7 @@
       "calcs": [
         "mi_rise",
         "mi_ceiling",
-        "mi_ceiling_share",
-        "oh_share"
+        "mi_ceiling_share"
       ],
       "chips": [],
       "keys": "michigan mi detroit ann arbor lansing grand rapids saline township washtenaw van buren augusta howell dte consumers energy oracle openai stargate google benson moratorium pause ban state usa america",
@@ -24081,10 +24305,10 @@
         ],
         "right": 2
       },
-      "result": "Nobody publishes it. It was 0.19% in 2023, by one estimate, and is growing fast",
-      "plain": "Nobody publishes it. One estimate for 2023 was 0.19%, before the giant sites opened. Since then businesses’ electricity use has jumped, and far more data centres have signed up for power.",
+      "result": "About 1.4%, by a study from January 2026, and growing fast. Nobody measures it",
+      "plain": "About 1.4%, by a study from January 2026. Nobody measures it. It is growing fast: businesses’ electricity use jumped in 2026, and far more data centres have signed up for power.",
       "reveal": "A state report puts it at $825 million, most of it for Amazon. A bill to end the tax break is filed for 2027.",
-      "answer": "Nobody publishes it, and the old estimate no longer fits. EPRI, a US electricity research institute, put it at 0.19% in 2023. Large sites have opened since, such as Amazon’s near New Carlisle. In the first ten months of 2026, electricity sales to shops, offices, data centres and other businesses rose by about 14%, or about 3 TWh. Data centres are a likely reason, but the figure doesn’t say how much of it is theirs. In EPRI’s middle scenario, they could use more than 20% of Indiana’s electricity by 2030. Much more is signed up. Indiana Michigan Power has contracts with large users for about 3,400 MW. Amazon has signed for up to 2,400 MW by the end of 2032 with NIPSCO, in the north of the state. Google has an approved site of 390 MW at Monrovia. At full power all year, that would be about 55% of all the electricity sold in Indiana in 2024 (Hum’s arithmetic). It is a ceiling, and some of those large users may not be data centres. For bills, two true numbers point opposite ways. In December 2026 the state regulator approved a temporary cut for Indiana Michigan Power’s customers, about $8.08 a month for a typical home. Citizens Action Coalition, a consumer group, says that under the company’s full plan a bill in July 2027 would still be $7.44 a month higher than a year earlier. The state gives data centres a break from sales tax, for up to 50 years if they invest more than $750 million. A state report puts the cost at $825 million since 2019, with about $611 million of it for Amazon. A bill to end the tax break is filed for 2027. By August 2026, 24 of Indiana’s counties had paused new data centres and three had banned them, by Indiana University’s count. Indianapolis has paused new ones until the end of 2027 at the latest.",
+      "answer": "About 1.4%, by a University of Virginia study from January 2026. Nobody measures it. EPRI, a US electricity research institute, had estimated 0.19% for 2023. In the first ten months of 2026, electricity sales to shops, offices, data centres and other businesses rose by about 14%, or about 3 TWh. Data centres are a likely reason, but the figure doesn’t say how much of it is theirs. Forecasts for 2030 are far apart: 6.3% by the University of Virginia’s, and more than 20% in EPRI’s middle scenario. Much more is signed up. Indiana Michigan Power has contracts with large users for about 3,400 MW. Amazon has signed for up to 2,400 MW by the end of 2032 with NIPSCO, in the north of the state. AES Indiana has an approved contract to power a 390 MW site for Google at Monrovia. At full power all year, that would be about 55% of all the electricity sold in Indiana in 2024 (Hum’s arithmetic). It is a ceiling, and some of those large users may not be data centres. For bills, two true numbers point opposite ways. In December 2026 the state regulator approved an early cut in Indiana Michigan Power’s rates, about $8.08 a month for a typical home. The company says large customers, data centres among them, make it possible. Citizens Action Coalition, a consumer group that joined in asking for the early cut, disputes that reason. It says a bill in July 2027 would still be $7.44 a month higher than a year earlier under the company’s full plan. The state gives data centres a break from sales tax, for up to 50 years if they invest more than $750 million. A state report counts $825 million of it since 2019, about $611 million of that for Amazon. Its authors argue that this is not simply lost money, because the projects might not have come without it. A bill to end the tax break is filed for 2027. By August 2026, 24 of Indiana’s counties had paused new data centres and three had banned them, by Indiana University’s count. Indianapolis has paused new ones until the end of 2027 at the latest.",
       "heads": [
         [
           "Much more is signed",
@@ -24124,7 +24348,7 @@
         ]
       },
       "dontknow": [
-        "The share itself. Hum found no count and no estimate for any year after 2023.",
+        "The real share. Nobody publishes a count from meters, and the study’s 1.4% was worked out before much of the jump in 2026.",
         "How much of the 14% rise is data centres. The figure mixes them with every shop and office, and some power companies count them as factories instead.",
         "How much of the signed power will be used. Contracts are not buildings, and sites rarely run at full power.",
         "Whether the tax break will end. The bill had only been filed when Hum last looked, and tax breaks already given would stay."
@@ -24134,9 +24358,15 @@
         "bigger": "us-share",
         "closer": "ohio"
       },
-      "share": "Nobody publishes how much of Indiana’s electricity data centres use. What is known: sales to businesses jumped about 14% in 2026, and the state has given data centres $825 million in tax breaks since 2019.",
+      "share": "Data centres use about 1.4% of Indiana’s electricity, by a study from January 2026. Sales to businesses then jumped about 14% in ten months, and the state has given data centres $825 million in tax breaks since 2019.",
       "cites": [
+        "in_uva",
         "in_epri",
+        "in_uva30",
+        "in_why",
+        "in_disputes",
+        "in_joint",
+        "in_notlost",
         "in_sales",
         "in_total",
         "in_20",
@@ -24156,8 +24386,7 @@
         "va_plan_31"
       ],
       "lead": [
-        "in_epri",
-        "in_sales"
+        "in_uva"
       ],
       "calcs": [
         "in_rise",
@@ -24188,8 +24417,8 @@
       },
       "result": "2.84% in 2023, by one estimate. State permits for big new ones are paused for a year",
       "plain": "2.84% in 2023, by one estimate. New York was the first US state to pause big new data centres, by the governor’s order in July 2026. A law signed that December widens the pause to smaller ones for a year.",
-      "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. Hum found no newer electricity figure for the state.",
-      "answer": "2.84% in 2023, or about 4.1 TWh, by an estimate from EPRI, a US electricity research institute. Hum found no measured figure and no newer one for electricity. There are more data centres now: EPRI’s 2026 update puts the computing capacity in the state, crypto mining included, at 633 MW in 2023 and 964 to 1,206 MW in 2024. Even so, data centres have not been what pushes demand up there, the grid operator, NYISO, said in August 2026. Much more is planned. In August 2026 data centres and crypto mines asking for 12 GW, in 40 projects, were waiting for the grid operator’s review. It expects only about 3 GW of large users, factories included, to be built in the next 10 years. In July 2026 New York became the first US state to pause new data centres. An order from the governor stopped state environmental permits for those of 50 MW or more until the state has finished studying their effects, with no fixed date. On 23 December 2026 the governor signed a law that reaches smaller ones too. For one year, the state’s environment department may not give permits to data centres of 20 MW or more. Ones already being built are not covered, and the July order still stands beside the law. The order does not stop towns and cities from giving their own approvals. Many reports give 36 MW instead. That is part of a change the governor and lawmakers have agreed on, and lawmakers still had to pass it when this was written. It would also make the pause last until six months after the state’s study is done. New York’s December law also tells power companies to set separate rates for large data centres, which must carry the whole cost of serving them. The law has critics on both sides. The state’s Business Council said the law sends a message that New York is not “open for business”. Food & Water Watch, which campaigns against data centres, said the governor “sold us out” by agreeing to weaken it.",
+      "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. A newer study, from January 2026, puts current use at 2.6%.",
+      "answer": "2.84% in 2023, or about 4.1 TWh, by an estimate from EPRI, a US electricity research institute. A University of Virginia study from January 2026 puts current use at 2.6%, and expects 4.3% by 2030. Hum found no measured figure. There are more data centres now: EPRI’s 2026 update puts the computing capacity in the state, crypto mining included, at 633 MW in 2023 and 964 to 1,206 MW in 2024. Even so, data centres have not been what pushes demand up there, the grid operator, NYISO, said in August 2026. Much more is planned. In August 2026 data centres and crypto mines asking for 12 GW, in 40 projects, were waiting for the grid operator’s review. It expects only about 3 GW of large users, factories included, to be built in the next 10 years. In July 2026 New York became the first US state to pause new data centres. An order from the governor stopped state environmental permits for those of 50 MW or more until the state has finished studying their effects, with no fixed date. On 23 December 2026 the governor signed a law that reaches smaller ones too. For one year, the state’s environment department may not give permits to data centres of 20 MW or more. Ones already being built are not covered, and the July order still stands beside the law. The order does not stop towns and cities from giving their own approvals. Many reports give 36 MW instead. That is part of a change the governor and lawmakers have agreed on, and lawmakers still had to pass it when this was written. It would also make the pause last until six months after the state’s study is done. New York’s December law also tells power companies to set separate rates for large data centres, which must carry the whole cost of serving them. The law has critics on both sides. The state’s Business Council said the law sends a message that New York is not “open for business”. Food & Water Watch, which campaigns against data centres, said the governor “sold us out” by agreeing to weaken it.",
       "heads": [
         [
           "There are more data centres",
@@ -24235,7 +24464,7 @@
         ]
       },
       "dontknow": [
-        "How much they use now. Hum found no measured total, and EPRI’s electricity estimate is for 2023.",
+        "How much they really use. Hum found no measured total, and the two estimates come from different methods.",
         "How the agreed change will read. Its wording had not been published when Hum last looked, and lawmakers can still alter it.",
         "How much of the 12 GW will be built. Projects routinely drop out or are delayed, NYISO says, and it expects far less.",
         "How much of this electricity goes to AI. In New York some of it is for crypto mining."
@@ -24271,7 +24500,9 @@
         "ny_still",
         "ny_local",
         "ny_fww",
-        "ny_drop"
+        "ny_drop",
+        "ny_uva",
+        "ny_uva30"
       ],
       "lead": [
         "ny_epri"

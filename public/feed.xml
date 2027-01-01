@@ -21,7 +21,7 @@
     <id>https://humearth.org/q/denmark</id>
     <published>2027-01-02T00:00:00Z</published>
     <updated>2027-01-02T00:00:00Z</updated>
-    <summary>About 3.6% in 2025, going by what data centres report themselves. Not all of them do, so it may be more. Since November 2026 new ones can’t get a place on the main grid, for now.</summary>
+    <summary>About 3.6% in 2025, going by what data centres report themselves. Not all of them do, so it may be more. Since March 2026 no new ones have been able to sign up for the main grid.</summary>
   </entry>
   <entry>
     <title>How much of Norway’s electricity do data centres use?</title>
@@ -37,7 +37,7 @@
     <id>https://humearth.org/q/michigan</id>
     <published>2027-01-02T00:00:00Z</published>
     <updated>2027-01-02T00:00:00Z</updated>
-    <summary>Very little so far: 0.52% in 2023, by one estimate. Two giant sites with approved power contracts could change that. The new governor has promised to pause new ones, and had not done it when Hum last looked.</summary>
+    <summary>Very little so far: under 1%, by two estimates. Two giant sites with approved power contracts could change that. The new governor has promised to pause new ones, and had not done it when Hum last looked.</summary>
   </entry>
   <entry>
     <title>How much of Indiana’s electricity do data centres use?</title>
@@ -45,7 +45,7 @@
     <id>https://humearth.org/q/indiana</id>
     <published>2027-01-02T00:00:00Z</published>
     <updated>2027-01-02T00:00:00Z</updated>
-    <summary>Nobody publishes it. One estimate for 2023 was 0.19%, before the giant sites opened. Since then businesses’ electricity use has jumped, and far more data centres have signed up for power.</summary>
+    <summary>About 1.4%, by a study from January 2026. Nobody measures it. It is growing fast: businesses’ electricity use jumped in 2026, and far more data centres have signed up for power.</summary>
   </entry>
   <entry>
     <title>How much electricity will data centres and AI use by 2030?</title>

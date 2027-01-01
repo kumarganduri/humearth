@@ -25,7 +25,7 @@ ca2_share,"10.8 TWh (data centres, 2023) ÷ 281 TWh (all of California’s elect
 ca2_twh,"9,331,619 MWh ÷ 1,000,000 ≈ 9.3 TWh (California’s data centres, 2023, EPRI)",9331619/1e6,9.33,,https://humearth.org/q/california
 oh_600,"A ceiling, not an estimate: 600 MW × 24 hours × 365 days ÷ 1,000,000 ≈ 5.3 TWh a year, if central Ohio’s data centres ran flat out all year",600*24*365/1e6,5.26,hours in a day,https://humearth.org/q/ohio
 oh_epri_twh,"2,363,886 MWh ÷ 1,000,000 ≈ 2.4 TWh (Ohio’s data centres, 2023, EPRI)",2363886/1e6,2.36,,https://humearth.org/q/ohio
-oh_share,"9 TWh (the largest data centres, May 2024 to April 2025, here called 2024-25) ÷ about 150 TWh (all of Ohio’s electricity, 2023) ≈ 6%",9/(2363886/1.58*100/1e6)*100,6,,https://humearth.org/q/ohio https://humearth.org/q/michigan
+oh_share,"9 TWh (the largest data centres, May 2024 to April 2025, here called 2024-25) ÷ about 150 TWh (all of Ohio’s electricity, 2023) ≈ 6%",9/(2363886/1.58*100/1e6)*100,6,,https://humearth.org/q/ohio
 oh_total,"EPRI’s 2,363,886 MWh is 1.58% of Ohio’s electricity, so all of it is 2,363,886 ÷ 1.58% ≈ 150 TWh (149.6)",2363886/1.58*100/1e6,149.6,,https://humearth.org/q/ohio
 my_joh_x,384 ÷ 21 million litres a day = about 18 times what is approved for the data centres running today,384/21,18.3,,https://humearth.org/q/johor-water
 my_joh_got,21 ÷ 73 million litres a day = about 29% of what the 19 data centres first asked for,21/73*100,28.8,,https://humearth.org/q/johor-water
@@ -328,3 +328,5 @@ in_rise,"24,383 GWh ÷ 21,336 GWh = up about 14% in the first ten months of 2026
 in_more,"24,383 − 21,336 = 3,047 GWh, about 3 TWh more",(24383-21336)/1000,3.05,,https://humearth.org/q/indiana
 in_signed,"3,400 + 2,400 + 390 MW = 6,190 MW. At full power for all 8,760 hours of a year: about 54 TWh",(3400+2400+390)*8760/1e6,54.22,,https://humearth.org/q/indiana
 in_signed_share,54 TWh ÷ 99.2 TWh sold in Indiana in 2024 = about 55%,(3400+2400+390)*8760/1e6/(99219607/1e6)*100,54.65,,https://humearth.org/q/indiana
+dk_cap,"206 + 552 = about 759 MW in the 2026 edition, against 1,950 MW in the 2024 edition (written 1.950): about 39%, less than half",(206.24+552.31)/(1.95*1000)*100,38.9,,https://humearth.org/q/denmark
+dk_kf_twh,4 PJ ÷ 3.6 PJ per TWh = about 1.1 TWh in 2024,4/3.6,1.11,,https://humearth.org/q/denmark
