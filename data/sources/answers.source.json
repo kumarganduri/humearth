@@ -12984,6 +12984,38 @@
       "retrieved": "2027-01-01",
       "kind": "dataset",
       "checked": "dataset"
+    },
+    "oh_signed": {
+      "publisher": "The Statehouse News Bureau (Ohio public radio), 31 December 2026",
+      "quote": "Gov. Mike DeWine has signed an overhaul on data centers that proponents hailed as a historic and much-needed initiative, but critics said would provide substantial tax incentives to data centers without adequate protections for taxpayers, communities or workers.",
+      "url": "https://www.statenews.org/government-politics/2026-12-31/dewine-signs-huge-data-center-bill-but-calls-it-a-work-in-progress-issues-three-other-vetoes",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "oh_signed_50": {
+      "publisher": "The Statehouse News Bureau (Ohio public radio), 31 December 2026",
+      "quote": "HB 176 will make a 50% break on Ohio’s sales and use tax automatic if facilities commit to offsetting their electric usage or locating on brownfields, at former coal mine sites, or in vacant buildings and lots.",
+      "url": "https://www.statenews.org/government-politics/2026-12-31/dewine-signs-huge-data-center-bill-but-calls-it-a-work-in-progress-issues-three-other-vetoes",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "oh_signed_old": {
+      "publisher": "The Statehouse News Bureau (Ohio public radio), 31 December 2026",
+      "quote": "most existing contracts between the Ohio Department of Development and data centers stretch years, and sometimes decades, into the future. HB 176 would not alter those.",
+      "url": "https://www.statenews.org/government-politics/2026-12-31/dewine-signs-huge-data-center-bill-but-calls-it-a-work-in-progress-issues-three-other-vetoes",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "oh_signed_nda": {
+      "publisher": "The Statehouse News Bureau (Ohio public radio), 31 December 2026",
+      "quote": "it will bar local government officials from entering into nondisclosure agreements, rendering existing NDAs unenforceable",
+      "url": "https://www.statenews.org/government-politics/2026-12-31/dewine-signs-huge-data-center-bill-but-calls-it-a-work-in-progress-issues-three-other-vetoes",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -20454,10 +20486,10 @@
       "result": "About 6% in 2024-25, by Hum’s sum from a Harvard-led study. An older estimate is far lower",
       "plain": "About 6% in 2024-25, by Hum’s sum from a Harvard-led study of the largest sites. An older estimate said 1.58% in 2023. Nobody measures the total. Far more is under contract.",
       "reveal": "The study puts Ohio’s 38 largest data centres at about 9 TWh in a year, out of roughly 150 TWh used in the state. EPRI had estimated 1.58% for all of them in 2023.",
-      "answer": "Nobody measures it, and the estimates are far apart. A Harvard-led study, published in November 2026, looked only at the largest data centres. It estimates that 38 of them in Ohio used about 9 TWh in the year to April 2025. That is about 6% of Ohio’s electricity (Hum’s arithmetic). Grist reports that the study is likely an undercount, because it covers only the large sites its authors could verify. EPRI, a US electricity research institute, had a much lower figure for 2023: 1.58%, or about 2.4 TWh, for all of the state’s data centres. The power company’s own figure falls between the two. AEP Ohio says demand from data centres in central Ohio grew from 100 MW in 2020 to around 600 MW in 2024. At full power all year, 600 MW would come to about 5.3 TWh. More is coming, but how much is disputed. An Ohio State University study says six big companies could use more than 15 TWh a year in Ohio by 2030, about one-tenth of all the electricity sold there in 2024. That is a scenario, not a precise forecast. AEP Ohio, the state’s largest power company, has signed contracts for 17.8 GW of data-centre demand, to come online by 2035. A contract is not a building, and critics question these forecasts. In July 2025 the state regulator, PUCO, approved a rule for new, large data centres in AEP Ohio’s area. They must pay for at least 85% of the capacity they sign up for, for up to 12 years, even if they use less. Amazon, Google, Microsoft and Meta opposed the deal behind it. Requests then fell from 30 GW to 5.6 GW, E&E News reports. For homes, a University of Pennsylvania researcher estimates that data centres added about $10 a month to bills in Ohio between mid-2025 and mid-2026. Some sites bring their own power. In 2025 the state’s siting board approved, or was asked for, over 2,000 MW of plants that serve one user directly. In June 2026 it approved a 250 MW gas plant for a Meta data centre in Licking County. On 17 December 2026 lawmakers passed a data-centre bill and sent it to the governor. It would cap tax breaks at 50%, make data centres with a new local tax break pay at least $25,000 a year per megawatt of peak demand, require separate electricity rates and water reports, and ban secrecy agreements with local officials.",
+      "answer": "Nobody measures it, and the estimates are far apart. A Harvard-led study, published in November 2026, looked only at the largest data centres. It estimates that 38 of them in Ohio used about 9 TWh in the year to April 2025. That is about 6% of Ohio’s electricity (Hum’s arithmetic). Grist reports that the study is likely an undercount, because it covers only the large sites its authors could verify. EPRI, a US electricity research institute, had a much lower figure for 2023: 1.58%, or about 2.4 TWh, for all of the state’s data centres. The power company’s own figure falls between the two. AEP Ohio says demand from data centres in central Ohio grew from 100 MW in 2020 to around 600 MW in 2024. At full power all year, 600 MW would come to about 5.3 TWh. More is coming, but how much is disputed. An Ohio State University study says six big companies could use more than 15 TWh a year in Ohio by 2030, about one-tenth of all the electricity sold there in 2024. That is a scenario, not a precise forecast. AEP Ohio, the state’s largest power company, has signed contracts for 17.8 GW of data-centre demand, to come online by 2035. A contract is not a building, and critics question these forecasts. In July 2025 the state regulator, PUCO, approved a rule for new, large data centres in AEP Ohio’s area. They must pay for at least 85% of the capacity they sign up for, for up to 12 years, even if they use less. Amazon, Google, Microsoft and Meta opposed the deal behind it. Requests then fell from 30 GW to 5.6 GW, E&E News reports. For homes, a University of Pennsylvania researcher estimates that data centres added about $10 a month to bills in Ohio between mid-2025 and mid-2026. Some sites bring their own power. In 2025 the state’s siting board approved, or was asked for, over 2,000 MW of plants that serve one user directly. In June 2026 it approved a 250 MW gas plant for a Meta data centre in Licking County. On 31 December 2026 the governor signed a data-centre law. Tax breaks are capped at 50%, and data centres with a new local tax break pay at least $25,000 a year per megawatt of peak demand. They get separate electricity rates and must report their water use, and secrecy agreements with local officials are banned. Tax deals already signed stay as they are. Supporters called it historic. Critics said it gives large tax breaks without enough protection for the public.",
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). By Hum’s sum Ohio is above both. By EPRI’s older estimate it was close to the world’s average.",
       "you": false,
-      "why": "Most of Ohio’s data centres are in the middle of the state, around Columbus. The state’s consumer advocate says land, power lines and nearby customers draw them there. The state also gives them tax breaks, worth nearly $1.6 billion in 2025. In May 2026 the governor stopped taking new requests for them while lawmakers studied the issue.",
+      "why": "Most of Ohio’s data centres are in the middle of the state, around Columbus. The state’s consumer advocate says land, power lines and nearby customers draw them there. The state also gives them tax breaks, worth nearly $1.6 billion in 2025. In May 2026 the governor stopped taking new requests for them while lawmakers studied the issue. The new law brings them back, at half the size, for sites that meet its conditions.",
       "points": {
         "title": "Share of electricity used by data centres: two estimates for Ohio, beside the US and the world in 2024",
         "unit": "% of electricity",
@@ -20491,7 +20523,7 @@
       "dontknow": [
         "Nobody meters every data centre in Ohio and publishes the total. The two estimates of yearly use differ about fourfold, count different things and use different methods. AEP Ohio’s 600 MW points to less than the Harvard-led study’s 9 TWh, but it is for central Ohio only.",
         "Hum’s 6% divides a year from May 2024 to April 2025 by EPRI’s figure for all of Ohio’s electricity in 2023. Hum read the study’s preprint; the published version may differ a little.",
-        "Whether the bill became law. The latest report Hum found is from 17 December 2026, when it went to the governor.",
+        "What the new law will change in practice. The governor signed it on 31 December 2026, and said he hopes lawmakers will come back to it.",
         "How much of the 17.8 GW will be built. Hum has the figure from Canary Media, not from AEP Ohio’s own filing, which it couldn’t open.",
         "How much water Ohio’s data centres use. Hum found no statewide total.",
         "The $10 a month is a researcher’s estimate, reported by FactCheck.org. Hum has not found it in a published study.",
@@ -20532,7 +20564,11 @@
         "oh_tax_pause",
         "usshare_2024",
         "iea_15",
-        "oh_25k"
+        "oh_25k",
+        "oh_signed",
+        "oh_signed_50",
+        "oh_signed_old",
+        "oh_signed_nda"
       ],
       "lead": [
         "oh_hv_twh"
@@ -20545,8 +20581,8 @@
         "bd_ohio"
       ],
       "chips": [],
-      "keys": "ohio columbus new albany licking county cleveland cincinnati dayton toledo akron central ohio aep firstenergy duke puco occ hb 646 house bill 646 tariff meta google amazon intel state usa america",
-      "searched": "2026-12-31"
+      "keys": "ohio columbus new albany licking county cleveland cincinnati dayton toledo akron central ohio aep firstenergy duke puco occ hb 646 house bill 646 hb 176 house bill 176 law signed dewine tariff meta google amazon intel state usa america",
+      "searched": "2027-01-01"
     },
     {
       "slug": "california",

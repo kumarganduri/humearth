@@ -1,5 +1,5 @@
 {
-  "contentHash": "81a03bbd1c4cb2b9",
+  "contentHash": "c9aca75a3b601934",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -3509,7 +3509,7 @@
       "slug": "ohio",
       "q": "How much of Ohio’s electricity do data centres use?",
       "cat": "Near you",
-      "keys": "ohio columbus new albany licking county cleveland cincinnati dayton toledo akron central ohio aep firstenergy duke puco occ hb 646 house bill 646 tariff meta google amazon intel state usa america",
+      "keys": "ohio columbus new albany licking county cleveland cincinnati dayton toledo akron central ohio aep firstenergy duke puco occ hb 646 house bill 646 hb 176 house bill 176 law signed dewine tariff meta google amazon intel state usa america",
       "type": "how-much",
       "guess": {
         "prompt": "What share of Ohio’s electricity did its biggest data centres use in 2024-25, going by a Harvard-led study?",
