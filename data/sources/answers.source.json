@@ -413,7 +413,7 @@
         "pr_hills_six",
         "pr_hills_120"
       ],
-      "watch": "New building rules from the council. The exact last day depends on when the longer pause took effect"
+      "watch": "The second part of the city’s new rules, on building standards and the environment. The exact last day depends on when the longer pause took effect"
     },
     {
       "id": "germany-renewable-2027",
@@ -428,8 +428,8 @@
       "outcomeDate": "2026-12-18",
       "slug": "germany",
       "cites": [
-        "de_enefg_renew",
-        "de_nov_green",
+        "de_old_2027",
+        "de_law_green",
         "de_nov_br"
       ],
       "then": [
@@ -440,34 +440,35 @@
     {
       "id": "germany-renewable-large-2028",
       "who": "German law",
-      "what": "Data centres of 10 MW or more must cover 100% of their electricity use with renewable power, counted over the year.",
+      "what": "Data centres with 10 MW or more of computing must cover 100% of their electricity use with renewable power, counted over the year.",
       "kind": "rule",
-      "said": "2026-12-18",
+      "said": "2026-12-30",
       "due": "2028-01-01",
       "dueWords": "from 1 January 2028",
       "status": "open",
       "slug": "germany",
       "cites": [
-        "de_nov_green",
-        "de_enefg_renew"
+        "de_law_green",
+        "de_law_out"
       ],
-      "watch": "The final text on gesetze-im-internet.de, then the public register of data centres"
+      "watch": "What operators report to the federal register for data centres"
     },
     {
       "id": "germany-renewable-small-2030",
       "who": "German law",
-      "what": "Smaller data centres, under 10 MW, must cover 100% of their electricity use with renewable power, counted over the year.",
+      "what": "Data centres with 500 kW to under 10 MW of computing must cover 100% of their electricity use with renewable power, counted over the year.",
       "kind": "rule",
-      "said": "2026-12-18",
+      "said": "2026-12-30",
       "due": "2030-01-01",
       "dueWords": "from 1 January 2030",
       "status": "open",
       "slug": "germany",
       "cites": [
-        "de_nov_green",
-        "de_enefg_renew"
+        "de_law_green",
+        "de_law_500",
+        "de_law_out"
       ],
-      "watch": "The final text on gesetze-im-internet.de, then the public register of data centres"
+      "watch": "What operators report to the federal register for data centres"
     },
     {
       "id": "meta-net-zero-2030",
@@ -1019,7 +1020,7 @@
     {
       "id": "new-york-permit-pause-2027",
       "who": "New York State law",
-      "what": "The state’s environment department gives no permits to data centres of 20 MW or more.",
+      "what": "The state’s environment department gives no permits to data centres of 20 MW or more, except ones already being built.",
       "kind": "rule",
       "said": "2026-12-23",
       "due": "2027-12-23",
@@ -1029,7 +1030,8 @@
       "cites": [
         "ny_year",
         "ny_20mw",
-        "ny_signed"
+        "ny_signed",
+        "ny_begun"
       ],
       "watch": "The change agreed in December: 36 MW instead, and a pause that ends six months after the state’s study. Lawmakers have to pass it"
     },
@@ -1046,12 +1048,12 @@
       "cites": [
         "ny_paper"
       ],
-      "watch": "The paper in case 26-E-0045 on the regulator’s website"
+      "watch": "The paper in case 26-E-0045 on the regulator’s website. The order lets the deadline be moved"
     },
     {
       "id": "oregon-permit-pause-2027",
       "who": "Oregon’s governor, to the state’s environment agency",
-      "what": "The agency grants no environmental permits for new data centres.",
+      "what": "The agency grants no air or water permits for new or bigger data centres.",
       "kind": "order",
       "said": "2026-10-09",
       "due": "2027-07-01",
@@ -1059,6 +1061,7 @@
       "status": "open",
       "slug": "oregon",
       "cites": [
+        "or_letter",
         "or_deq",
         "or_july"
       ],
@@ -3327,14 +3330,6 @@
       "url": "https://www.netz-trends.de/rechenzentren-oekostrompflicht-fristen-2026/",
       "retrieved": "2026-12-27",
       "kind": "report",
-      "checked": "page"
-    },
-    "de_nov_green": {
-      "publisher": "Netz-Trends, 23 December 2026, on the law passed by parliament, in German",
-      "quote": "den 1. Januar 2028 für Rechenzentren ab 10 Megawatt installierter Leistung der Informationstechnik und den 1. Januar 2030 für die kleineren Anlagen",
-      "url": "https://www.netz-trends.de/rechenzentren-oekostrompflicht-fristen-2026/",
-      "retrieved": "2026-12-27",
-      "kind": "rule",
       "checked": "page"
     },
     "es_rd_limits": {
@@ -10137,19 +10132,11 @@
       "kind": "rule",
       "checked": "page"
     },
-    "de_enefg_renew": {
-      "publisher": "Germany, Energieeffizienzgesetz (Energy Efficiency Act, EnEfG), official text on gesetze-im-internet.de, in German, § 11 (5)",
-      "quote": "Betreiber von Rechenzentren decken den Stromverbrauch in ihren Rechenzentren bilanziell 1. ab dem 1. Januar 2024 zu 50 Prozent durch Strom aus erneuerbaren Energien und 2. ab dem 1. Januar 2027 zu 100 Prozent durch Strom aus erneuerbaren Energien.",
-      "url": "https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html",
-      "retrieved": "2026-12-25",
-      "kind": "rule",
-      "checked": "page"
-    },
     "de_enefg_reuse": {
       "publisher": "Germany, Energieeffizienzgesetz (Energy Efficiency Act, EnEfG), official text on gesetze-im-internet.de, in German, § 11 (2)",
       "quote": "Rechenzentren, die ab dem 1. Juli 2026 den Betrieb aufnehmen, sind so zu errichten und zu betreiben, dass sie … von mindestens 10 Prozent aufweisen; Rechenzentren, die ab dem 1. Juli 2027 den Betrieb aufnehmen, müssen einen geplanten Anteil an wiederverwendeter Energie von mindestens 15 Prozent aufweisen; Rechenzentren, die ab dem 1. Juli 2028 den Betrieb aufnehmen, müssen einen geplanten Anteil an wiederverwendeter Energie von mindestens 20 Prozent aufweisen.",
       "url": "https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html",
-      "retrieved": "2026-12-25",
+      "retrieved": "2027-01-01",
       "kind": "rule",
       "checked": "page"
     },
@@ -10157,7 +10144,7 @@
       "publisher": "Germany, Energieeffizienzgesetz (Energy Efficiency Act, EnEfG), official text on gesetze-im-internet.de, in German, § 14",
       "quote": "Die Bundesregierung errichtet ein Energieeffizienzregister für Rechenzentren, in dem die von den Rechenzentren nach § 13 Absatz 1 in Verbindung mit Anlage 3 übermittelten Informationen gespeichert und in eine europäische Datenbank über Rechenzentren übertragen werden.",
       "url": "https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html",
-      "retrieved": "2026-12-25",
+      "retrieved": "2027-01-01",
       "kind": "rule",
       "checked": "page"
     },
@@ -10165,7 +10152,7 @@
       "publisher": "Germany, Energieeffizienzgesetz (Energy Efficiency Act, EnEfG), official text on gesetze-im-internet.de, in German, § 13 (1)",
       "quote": "Betreiber von Rechenzentren sind verpflichtet, bis zum Ablauf des 31. März eines jeden Jahres Informationen über ihr Rechenzentrum nach Maßgabe der Anlage 3 für das vorangegangene Kalenderjahr zu veröffentlichen und an den Bund zu übermitteln.",
       "url": "https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html",
-      "retrieved": "2026-12-25",
+      "retrieved": "2027-01-01",
       "kind": "rule",
       "checked": "page"
     },
@@ -13546,7 +13533,7 @@
       "checked": "page"
     },
     "pz_ams19": {
-      "publisher": "City of Amsterdam, municipal gazette, July 2019, in Dutch",
+      "publisher": "Municipality of Haarlemmermeer, beside Amsterdam, municipal gazette, July 2019, in Dutch; it says Amsterdam does the same",
       "quote": "geldt voor de periode van één jaar",
       "url": "https://www.officielebekendmakingen.nl/gmb-2019-181101.pdf",
       "retrieved": "2027-01-01",
@@ -13623,6 +13610,142 @@
       "url": "https://news.ballotpedia.org/2026/12/03/five-states-have-active-moratoriums-on-data-center-permitting-or-tax-incentives/",
       "retrieved": "2027-01-01",
       "kind": "report",
+      "checked": "page"
+    },
+    "ny_cap": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence, 2026 update (Table 2: computing capacity in MW by state, crypto mining included; 2021, 2022, 2023, then low, middle and high for 2024 and for 2030)",
+      "quote": "NY 217 308 633 964 1,085 1,206 1,112 1,487 1,782",
+      "url": "https://restservice.epri.com/publicdownload/000000003002034696/0/Product",
+      "retrieved": "2027-01-01",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ny_still": {
+      "publisher": "Barclay Damon (a law firm), December 2026, on the order after the law was signed",
+      "quote": "The moratorium remains in effect until a generic environmental impact statement",
+      "url": "https://www.barclaydamon.com/alerts/nys-governor-signs-legislation-extending-the-states-moratorium-and-imposing-obligations-on-data-centers",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ny_local": {
+      "publisher": "Davis Polk (a law firm), 23 July 2026, on Executive Order 62",
+      "quote": "the moratorium does not apply to permits, approvals, licenses or other forms of approval from local governments",
+      "url": "https://www.davispolk.com/insights/client-update/new-york-state-enacts-data-center-moratorium",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ny_fww": {
+      "publisher": "WAMC (public radio), 24 December 2026, quoting Food & Water Watch",
+      "quote": "she sold us out",
+      "url": "https://wamc.org/news/2026-12-24/ny-gov-hochul-cuts-deal-to-sign-data-center-moratorium-bill",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ny_drop": {
+      "publisher": "IEEE Spectrum, 6 August 2026",
+      "quote": "projects routinely withdraw from the process or are subject to delays",
+      "url": "https://spectrum.ieee.org/new-york-data-center-ban",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pz_media": {
+      "publisher": "FracTracker Alliance (a non-profit critical of data centres), 1 December 2026, with data to 17 November 2026",
+      "quote": "We primarily use media monitoring to compile the database and manually confirm the validity of each entry.",
+      "url": "https://fractracker.org/2026/12/data-center-moratoriums-bans-ordinances/",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pz_ams35": {
+      "publisher": "Computable, April 2025, in Dutch",
+      "quote": "wil tot en met 2035 geen nieuwe datacenters in Amsterdam",
+      "url": "https://computable.nl/?p=385051",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pz_dub26": {
+      "publisher": "EirGrid (Ireland’s grid operator), May 2026",
+      "quote": "The greater Dublin region is considered fully constrained.",
+      "url": "https://cms.eirgrid.ie/sites/default/files/publications/Data-Centre-Constrained-Area-Overview-May-2026.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "pz_thai_ask": {
+      "publisher": "AFP in The Daily Star, September 2026, quoting the head of Thailand’s state planning council",
+      "quote": "We don’t have the power to suspend the construction of the 49 data centres",
+      "url": "https://www.thedailystar.net/business/news/thailand-moves-tighten-data-centre-rules-4265306",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pz_thai_go": {
+      "publisher": "The Nation (Thailand), 10 December 2026",
+      "quote": "could continue applying for permits under current legislation",
+      "url": "https://www.nationthailand.com/news/40074482",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pz_semi38": {
+      "publisher": "SemiAnalysis (industry analysts), 15 September 2026",
+      "quote": "38GW of Datacenter IT capacity delivered in the US in 2027",
+      "url": "https://newsletter.semianalysis.com/p/everyone-says-datacenter-moratoriums",
+      "retrieved": "2027-01-01",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "pz_97": {
+      "publisher": "Metro Colo Advisory (a data-centre broker and adviser), tracker read on 1 January 2027",
+      "quote": "97 projects blocked or stalled",
+      "url": "https://metrocoloadvisory.com/data-center-moratoriums/",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "or_letter": {
+      "publisher": "Governor of Oregon, letter to the Department of Environmental Quality, 9 October 2026 (copy hosted by OPB)",
+      "quote": "pause processing and issuance of air or water discharge permit applications until July 1, 2027 that involve new or expanded data center facilities within Oregon",
+      "url": "https://www.opb.org/pdf/100926_GovernorLettertoDEQDataCenterPermitting_1791931532928.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "de_law_green": {
+      "publisher": "Germany, Energieeffizienzgesetz (Energy Efficiency Act, EnEfG) as changed by the law of 22 December 2026, official text on gesetze-im-internet.de, in German, § 11 (5)",
+      "quote": "1. ab dem 1. Januar 2024 zu 50 Prozent durch Strom aus erneuerbaren Energien und 2. ab dem 1. Januar 2028 zu 100 Prozent durch Strom aus erneuerbaren Energien, bei einer installierten Leistung der Informationstechnik ab 10 Megawatt, oder 3. ab dem 1. Januar 2030 zu 100 Prozent durch Strom aus erneuerbaren Energien, bei einer installierten Leistung der Informationstechnik von weniger als 10 Megawatt.",
+      "url": "https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "de_law_500": {
+      "publisher": "Germany, Energieeffizienzgesetz (Energy Efficiency Act, EnEfG) as changed by the law of 22 December 2026, official text on gesetze-im-internet.de, in German, § 3",
+      "quote": "mit einer elektrischen Leistung der installierten Informationstechnik ab 500 Kilowatt",
+      "url": "https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "de_law_out": {
+      "publisher": "Bundesgesetzblatt (Germany’s federal law gazette), BGBl. 2026 I Nr. 437",
+      "quote": "BGBl. 2026 I Nr. 437 vom 30.12.2026",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/437/VO.html",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "de_old_2027": {
+      "publisher": "Netz-Trends, 23 December 2026, on the law as it was, in German",
+      "quote": "In dieser Fassung ist der Sprung auf 100 Prozent für den 1. Januar 2027 vorgesehen.",
+      "url": "https://www.netz-trends.de/rechenzentren-oekostrompflicht-fristen-2026/",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
       "checked": "page"
     }
   },
@@ -15269,11 +15392,6 @@
       "text": "4,067,385 MWh ÷ 1,000,000 ≈ 4.1 TWh (New York’s data centres, 2023, EPRI)",
       "expr": "4067385/1e6",
       "result": 4.07
-    },
-    "pz_four": {
-      "text": "95 made longer ÷ 24 left to run out ≈ 4",
-      "expr": "95/24",
-      "result": 3.96
     }
   },
   "ladder": [
@@ -18318,7 +18436,7 @@
       "result": "About 4%",
       "plain": "About 4% of Germany’s electricity in 2025, by the estimate the government uses. More than a third of its data centres, by size, are around Frankfurt.",
       "reveal": "About 21 TWh in 2025, by the estimate the German government uses. More than a third of the capacity is around Frankfurt.",
-      "answer": "About 4% of Germany’s gross electricity consumption in 2025, or about 21 TWh. Gross consumption is everything the country uses, including what is lost in the grid. The figure is an estimate by the Borderstep Institute, and the German government uses it in its 2026 data-centre strategy. Use has grown: the industry group Bitkom put it at 12 billion kWh (12 TWh) in 2014 and 20 billion kWh in 2024. Germany is Europe’s biggest data-centre market. More than a third of its capacity sits around Frankfurt, which grew up beside the DE-CIX internet exchange and the city’s banks. Germany also has its own rules. Under its Energy Efficiency Act, data centres have had to cover 50% of their electricity with renewable power since 2024, counted over the year. It was to be 100% from 2027. In December 2026 parliament passed a law that moves that to 2028 for sites with 10 megawatts or more of computing, and to 2030 for smaller ones. It starts the day after it is published. Data centres that open from July 2026 must reuse at least 10% of their energy, for example as heat for buildings. That rises to 15% for those that open from July 2027 and to 20% from July 2028, and the new law keeps these steps. Operators must also publish their energy data every year and send it to a federal register. What comes next is uncertain. A study for the economy ministry says German data centres could use about 42 TWh in 2035. The grid regulator plans for about 80 to 115 TWh by 2037, based on projects that companies have reported.",
+      "answer": "About 4% of Germany’s gross electricity consumption in 2025, or about 21 TWh. Gross consumption is everything the country uses, including what is lost in the grid. The figure is an estimate by the Borderstep Institute, and the German government uses it in its 2026 data-centre strategy. Use has grown: the industry group Bitkom put it at 12 billion kWh (12 TWh) in 2014 and 20 billion kWh in 2024. Germany is Europe’s biggest data-centre market. More than a third of its capacity sits around Frankfurt, which grew up beside the DE-CIX internet exchange and the city’s banks. Germany also has its own rules. Under its Energy Efficiency Act, data centres have had to cover 50% of their electricity with renewable power since 2024, counted over the year. It was to be 100% from 2027. A law published at the end of December 2026 moves that to 2028 for sites with 10 megawatts or more of computing, and to 2030 for smaller ones, down to 500 kilowatts. It is now in force. Data centres that open from July 2026 must reuse at least 10% of their energy, for example as heat for buildings. That rises to 15% for those that open from July 2027 and to 20% from July 2028, and the new law keeps these steps. Operators must also publish their energy data every year and send it to a federal register. What comes next is uncertain. A study for the economy ministry says German data centres could use about 42 TWh in 2035. The grid regulator plans for about 80 to 115 TWh by 2037, based on projects that companies have reported.",
       "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Germany’s 4% is well above the world average. Germany’s 21 TWh is about 4.3% of the 485 TWh that all the world’s data centres used in 2025 (Hum’s arithmetic).",
       "you": false,
       "points": {
@@ -18376,7 +18494,6 @@
       },
       "share": "Data centres use about 4% of Germany’s electricity: about 21 TWh in 2025. More than a third of the capacity is around Frankfurt.",
       "cites": [
-        "de_nov_green",
         "de_nov_br",
         "de_nov_force",
         "de_nov_heat",
@@ -18385,7 +18502,6 @@
         "de_strat_largest",
         "de_strat_ai",
         "de_strat_novelle",
-        "de_enefg_renew",
         "de_enefg_reuse",
         "de_enefg_register",
         "de_enefg_report",
@@ -18397,7 +18513,11 @@
         "iea_485",
         "de_reg_485",
         "de_reg_72",
-        "de_btd_7218"
+        "de_btd_7218",
+        "de_law_green",
+        "de_law_500",
+        "de_law_out",
+        "de_old_2027"
       ],
       "lead": [
         "de_strat_21"
@@ -18409,7 +18529,7 @@
       ],
       "chips": [],
       "keys": "germany german deutschland frankfurt rhein main de-cix rechenzentren enefg berlin europe",
-      "searched": "2026-12-31"
+      "searched": "2027-01-01"
     },
     {
       "slug": "texas",
@@ -18536,7 +18656,7 @@
       "result": "More than a tenth in 2023. A newer estimate says almost a quarter",
       "plain": "More than a tenth in 2023, by one estimate. A newer study says almost a quarter in 2025. Nobody measures the total directly.",
       "reveal": "EPRI estimates 11.39% in 2023, or about 6.4 TWh. A 2026 study by ECOnorthwest puts it at about 23% of Oregon’s electricity sales in 2025.",
-      "answer": "More than a tenth, and maybe close to a quarter. The estimates differ a lot. EPRI, a US electricity research institute, estimates that data centres used 11.39% of the electricity consumed in Oregon in 2023. That is about 6.4 TWh (Hum’s arithmetic), the fifth most of any state. A newer study, by the consultancy ECOnorthwest and the University of Virginia, estimates 14.0 TWh in 2025. OPB, Oregon’s public broadcaster, reports that the study puts this at about 23% of Oregon’s electricity sales. That is about 2.2 times EPRI’s figure for two years earlier. Growth explains part of the gap. Different methods explain the rest: EPRI says its sources vary most for Oregon. In its 2026 update, EPRI says Virginia is the only state where data centres use over 20% of electricity today. So EPRI still puts Oregon below that. The state regulator has its own estimate, for part of the state. The Oregon Public Utility Commission (PUC) says data centres are roughly 15 percent of the load of Oregon’s investor-owned power companies. It expects 25 percent by 2030. That load grew about 36 percent a year since 2021. The Northwest Power and Conservation Council expects data-centre load across the Pacific Northwest to roughly double by 2030, mostly on public power, which the PUC does not regulate. Oregon passed a law in 2025, the POWER Act (HB 3546). It puts data centres over 20 megawatts in their own price class, with contracts of at least 10 years. After the PUC applied it to Portland General Electric, data centres’ rates rose 29 percent on average and home rates fell 1.3 percent. In July 2026 Hillsboro became the first Oregon city to pause new data-centre applications, for 120 days. In November it made the pause six months longer. In October 2026 the governor told the state’s environment agency to stop granting environmental permits for new data centres until 1 July 2027. Looking ahead, ECOnorthwest expects 24.8 TWh by 2030. EPRI’s 2026 update says Oregon could pass 20% by 2030 in its middle scenario. Water matters locally too. In The Dalles, Google used 434.4 million gallons (about 1.6 billion litres) of water in 2024, OPB reports from city records. That was a third of the city’s water.",
+      "answer": "More than a tenth, and maybe close to a quarter. The estimates differ a lot. EPRI, a US electricity research institute, estimates that data centres used 11.39% of the electricity consumed in Oregon in 2023. That is about 6.4 TWh (Hum’s arithmetic), the fifth most of any state. A newer study, by the consultancy ECOnorthwest and the University of Virginia, estimates 14.0 TWh in 2025. OPB, Oregon’s public broadcaster, reports that the study puts this at about 23% of Oregon’s electricity sales. That is about 2.2 times EPRI’s figure for two years earlier. Growth explains part of the gap. Different methods explain the rest: EPRI says its sources vary most for Oregon. In its 2026 update, EPRI says Virginia is the only state where data centres use over 20% of electricity today. So EPRI still puts Oregon below that. The state regulator has its own estimate, for part of the state. The Oregon Public Utility Commission (PUC) says data centres are roughly 15 percent of the load of Oregon’s investor-owned power companies. It expects 25 percent by 2030. That load grew about 36 percent a year since 2021. The Northwest Power and Conservation Council expects data-centre load across the Pacific Northwest to roughly double by 2030, mostly on public power, which the PUC does not regulate. Oregon passed a law in 2025, the POWER Act (HB 3546). It puts data centres over 20 megawatts in their own price class, with contracts of at least 10 years. After the PUC applied it to Portland General Electric, data centres’ rates rose 29 percent on average and home rates fell 1.3 percent. In July 2026 Hillsboro became the first Oregon city to pause new data-centre applications, for 120 days. In November it made the pause six months longer. In October 2026 the governor told the state’s environment agency to stop granting air and water permits for new or bigger data centres until 1 July 2027. Looking ahead, ECOnorthwest expects 24.8 TWh by 2030. EPRI’s 2026 update says Oregon could pass 20% by 2030 in its middle scenario. Water matters locally too. In The Dalles, Google used 434.4 million gallons (about 1.6 billion litres) of water in 2024, OPB reports from city records. That was a third of the city’s water.",
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). Oregon is well above both on every estimate.",
       "you": false,
       "why": "EPRI says Oregon draws data centres with low electricity rates, low-carbon power, a mild climate, tax incentives and skilled workers. Its challenges include the pace of growth.",
@@ -18617,7 +18737,8 @@
         "or_full_why",
         "pr_hills_six",
         "or_deq",
-        "or_july"
+        "or_july",
+        "or_letter"
       ],
       "lead": [
         "or_epri_row",
@@ -22323,9 +22444,9 @@
         "right": 1
       },
       "result": "2.84% in 2023, by one estimate. State permits for big new ones are paused for a year",
-      "plain": "2.84% in 2023, by one estimate. Nobody measures it. New York was the first US state to pause new data centres: a law signed in December 2026 stops state permits for big ones for a year.",
-      "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. Hum found no newer figure for the state.",
-      "answer": "2.84% in 2023, or about 4.1 TWh, by an estimate from EPRI, a US electricity research institute. Nobody measures it, and Hum found nothing newer for the whole state. So far data centres have not been what pushes demand up there, the grid operator, NYISO, said in August 2026. Much more is planned. That month data centres and crypto mines asking for 12 GW, in 40 projects, were waiting for the grid operator’s review. It expects only about 3 GW of large users, factories included, to be built in the next 10 years. In July 2026 New York became the first US state to pause new data centres. An order from the governor stopped state environmental permits for those of 50 MW or more, until the state has finished studying their effects. On 23 December 2026 the governor signed a law that reaches smaller ones too. For one year, the state’s environment department may not give permits to data centres of 20 MW or more. Ones already being built are not covered. Many reports give 36 MW instead. That is a change the governor and lawmakers have agreed on, and lawmakers still had to pass it when this was written. It would also make the pause last until six months after the state’s study is done. The law also tells power companies to set separate rates for large data centres, which must carry the whole cost of serving them. The state’s Business Council said the law sends a message that New York is not “open for business”.",
+      "plain": "2.84% in 2023, by one estimate. New York was the first US state to pause big new data centres, by the governor’s order in July 2026. A law signed that December widens the pause to smaller ones for a year.",
+      "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. Hum found no newer electricity figure for the state.",
+      "answer": "2.84% in 2023, or about 4.1 TWh, by an estimate from EPRI, a US electricity research institute. Hum found no measured figure and no newer one for electricity. There are more data centres now: EPRI’s 2026 update puts the computing capacity in the state, crypto mining included, at 633 MW in 2023 and 964 to 1,206 MW in 2024. Even so, data centres have not been what pushes demand up there, the grid operator, NYISO, said in August 2026. Much more is planned. That month data centres and crypto mines asking for 12 GW, in 40 projects, were waiting for the grid operator’s review. It expects only about 3 GW of large users, factories included, to be built in the next 10 years. In July 2026 New York became the first US state to pause new data centres. An order from the governor stopped state environmental permits for those of 50 MW or more until the state has finished studying their effects, with no fixed date. On 23 December 2026 the governor signed a law that reaches smaller ones too. For one year, the state’s environment department may not give permits to data centres of 20 MW or more. Ones already being built are not covered, and the July order still stands beside the law. The order does not stop towns and cities from giving their own approvals. Many reports give 36 MW instead. That is part of a change the governor and lawmakers have agreed on, and lawmakers still had to pass it when this was written. It would also make the pause last until six months after the state’s study is done. The law also tells power companies to set separate rates for large data centres, which must carry the whole cost of serving them. Neither side is happy. The state’s Business Council said the law sends a message that New York is not “open for business”. Food & Water Watch, which campaigns against data centres, said the governor “sold us out” by agreeing to weaken it.",
       "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). New York’s figure is for a year earlier and comes from another institute, so compare them only roughly.",
       "you": false,
       "points": {
@@ -22353,9 +22474,9 @@
         ]
       },
       "dontknow": [
-        "How much they use now. Nobody meters all of them, and EPRI’s estimate is for 2023.",
+        "How much they use now. Hum found no measured total, and EPRI’s electricity estimate is for 2023.",
         "How the agreed change will read. Its wording had not been published when Hum last looked, and lawmakers can still alter it.",
-        "How much of the 12 GW will be built. Companies often ask in several places for one project, and NYISO itself expects far less.",
+        "How much of the 12 GW will be built. Projects routinely drop out or are delayed, NYISO says, and it expects far less.",
         "How much of this electricity goes to AI. In New York some of it is for crypto mining."
       ],
       "next": {
@@ -22384,7 +22505,12 @@
         "ny_six",
         "ny_rates",
         "ny_costs",
-        "ny_council"
+        "ny_council",
+        "ny_cap",
+        "ny_still",
+        "ny_local",
+        "ny_fww",
+        "ny_drop"
       ],
       "lead": [
         "ny_epri"
@@ -22414,16 +22540,16 @@
         "right": 1
       },
       "result": "Hundreds of US towns and counties, and a few cities and countries. Most pauses that reached their end were made longer",
-      "plain": "Hundreds of US towns and counties, New York State, Singapore, Amsterdam and Thailand, among others. In the US, pauses that reached their end date were made longer about four times as often as they were left to run out.",
+      "plain": "Hundreds of US towns and counties, New York State, Singapore and Amsterdam, among others. In the US, one tracker found 95 places that made their pause longer and 24 that let it lapse with no new rules.",
       "reveal": "One tracker found 95 US places that made a pause longer, and 24 that let it run out with no new rules.",
-      "answer": "Hundreds of places have, and many pauses are still running. In the US it is mostly towns and counties. One tracker, FracTracker, had counted 674 pauses passed there by mid-November 2026. Another, run by the adviser Metro Colo, says more than 900 local governments have a pause or ban in force now. The pace is picking up: in the first seven months of 2026 US states and towns adopted nearly five times as many as in all of 2025, the International Energy Agency (IEA) says. FracTracker found 95 places that made their pause longer, and 24 that let it run out with no new rules. More than 50 pauses have been replaced by lasting rules or bans. Whole states rarely do it. New York did in July 2026. Oregon’s governor did in October, until 1 July 2027. Texas paused environmental permits on 21 September 2026 and ended that on 13 November. Maine’s lawmakers passed a pause of 18 months, and the governor vetoed it. Voters in Monterey Park, California, banned data centres outright in June 2026, with 88.33% in favour. Elsewhere, Singapore paused new ones in 2019, and lifted that in 2022 with limits on how much can be built. Amsterdam paused them for a year in 2019, let them back under strict conditions in 2020, and stopped new ones again at the end of 2023. Around Dublin there was no official ban, but the grid operator said in 2022 that it would connect no new ones until at least 2028. In September 2026 Thailand paused 49 projects being built and 117 waiting for approval while it wrote new rules.",
-      "world": "Do pauses slow the boom? Not by much so far, by two accounts. SemiAnalysis, a firm of industry analysts, estimated in September 2026 that local pauses and New York’s order really delayed about 2.3 GW of planned US data centres. The IEA puts all the world’s data centres at 120 GW today. Brookings, a US research institute, says pauses won’t slow projects already being built.",
+      "answer": "Hundreds of places have, and many pauses are still running. In the US it is mostly towns and counties. FracTracker, a non-profit critical of data centres, had counted 674 pauses passed there by mid-November 2026. Another, run by the adviser Metro Colo, says more than 900 local governments have a pause or ban in force now. The pace is picking up: in the first seven months of 2026 US states and towns adopted nearly five times as many as in all of 2025, the International Energy Agency (IEA) says. FracTracker found 95 places that made their pause longer, and 24 that let it run out with no new rules. More than 50 pauses have been replaced by lasting rules or bans. Whole states rarely do it. New York did in July 2026. Oregon’s governor did in October, until 1 July 2027. Oregon’s covers air and water permits. The governor of Texas ordered a pause on environmental permits on 21 September 2026 and lifted it on 13 November. Maine’s lawmakers passed a pause of 18 months, and the governor vetoed it. Voters in Monterey Park, California, banned data centres outright in June 2026, with 88.33% in favour. Elsewhere, Singapore paused new ones in 2019, and lifted that in 2022 with limits on how much can be built. Amsterdam paused them for a year in 2019, let them back under strict conditions in 2020, stopped new ones again at the end of 2023, and in 2025 moved to keep that going until 2035. Around Dublin there was no official ban, but the grid operator said in 2022 that it would connect no new ones until at least 2028. New national rules came in December 2025, and in May 2026 the grid operator still called the area fully constrained. In September 2026 Thailand held back 117 projects waiting for approval while it wrote new rules. It asked the builders of 49 more to stop, which it had no power to order.",
+      "world": "Do pauses slow the boom? So far only a little, by one estimate. SemiAnalysis, which sells forecasts to the industry, said in September 2026 that local pauses and New York’s order really delayed about 2.3 GW of planned US capacity. It expected 38 GW to open in the US in 2027. That was before Oregon’s pause and New York’s law. Pauses are only part of the picture: Metro Colo lists 97 projects blocked or stalled, and some of those were refused or withdrawn. Brookings, a US research institute, says pauses won’t slow the national momentum behind projects already under way.",
       "you": false,
       "dontknow": [
-        "How many there really are. Nobody keeps an official count, and the trackers count different things: pauses ever passed, or only those in force. Metro Colo says its list is not a full national count.",
+        "How many there really are. Nobody keeps an official count, and the trackers count different things: pauses ever passed, or only those in force. Metro Colo says its list is not a full national count. A pause that quietly ran out is easy to miss, because FracTracker works mostly from news reports.",
         "Whether pauses changed anything for the people nearby. Hum found no study of what they did to bills, water or noise, or to the rules that followed.",
         "What happens next with most of them. 251 US pauses were due to end between mid-November 2026 and mid-May 2027.",
-        "Whether Thailand’s 49 projects really stopped. In December its cabinet backed draft rules, and Hum found no statement that the pause had ended."
+        "Whether Thailand’s 49 projects stopped. Hum found no formal end to that pause. Draft rules from December 2026 would let projects with building permits from before mid-August go on."
       ],
       "next": {
         "deeper": "new-york",
@@ -22432,7 +22558,6 @@
       },
       "share": "Hundreds of US towns and counties have paused new data centres. Where a pause reached its end date, 95 made it longer and 24 let it run out, one tracker found.",
       "cites": [
-        "weo_120",
         "sg_pause",
         "sg_lift",
         "sg_80",
@@ -22459,15 +22584,22 @@
         "pz_semi",
         "pz_brook",
         "or_deq",
-        "or_july"
+        "or_july",
+        "ie_cru_generation",
+        "pz_media",
+        "pz_ams35",
+        "pz_dub26",
+        "pz_thai_ask",
+        "pz_thai_go",
+        "pz_semi38",
+        "pz_97",
+        "or_letter"
       ],
       "lead": [
         "pz_95",
         "pz_900"
       ],
-      "calcs": [
-        "pz_four"
-      ],
+      "calcs": [],
       "chips": [],
       "keys": "pause paused pausing moratorium moratoria moratoriums ban banned bans bans on blocked stop stopped halt freeze towns counties cities states thailand bangkok amsterdam haarlemmermeer dublin monterey park maine texas vote ballot measure referendum opposition local against say no refuse reject can a town",
       "searched": "2027-01-01"

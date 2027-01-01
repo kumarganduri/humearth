@@ -1,5 +1,5 @@
 {
-  "contentHash": "b90bb693eb7df235",
+  "contentHash": "67adf0ce9b5502d5",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -4144,7 +4144,7 @@
         "right": 1
       },
       "result": "2.84% in 2023, by one estimate. State permits for big new ones are paused for a year",
-      "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. Hum found no newer figure for the state.",
+      "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. Hum found no newer electricity figure for the state.",
       "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). New York’s figure is for a year earlier and comes from another institute, so compare them only roughly.",
       "you": false,
       "share": "Data centres used 2.84% of New York State’s electricity in 2023, by EPRI’s estimate. In December 2026 the state stopped permits for big new ones for a year.",
@@ -4191,7 +4191,7 @@
       },
       "result": "Hundreds of US towns and counties, and a few cities and countries. Most pauses that reached their end were made longer",
       "reveal": "One tracker found 95 US places that made a pause longer, and 24 that let it run out with no new rules.",
-      "world": "Do pauses slow the boom? Not by much so far, by two accounts. SemiAnalysis, a firm of industry analysts, estimated in September 2026 that local pauses and New York’s order really delayed about 2.3 GW of planned US data centres. The IEA puts all the world’s data centres at 120 GW today. Brookings, a US research institute, says pauses won’t slow projects already being built.",
+      "world": "Do pauses slow the boom? So far only a little, by one estimate. SemiAnalysis, which sells forecasts to the industry, said in September 2026 that local pauses and New York’s order really delayed about 2.3 GW of planned US capacity. It expected 38 GW to open in the US in 2027. That was before Oregon’s pause and New York’s law. Pauses are only part of the picture: Metro Colo lists 97 projects blocked or stalled, and some of those were refused or withdrawn. Brookings, a US research institute, says pauses won’t slow the national momentum behind projects already under way.",
       "you": false,
       "share": "Hundreds of US towns and counties have paused new data centres. Where a pause reached its end date, 95 made it longer and 24 let it run out, one tracker found."
     }
