@@ -35,6 +35,10 @@ export const CHECKS = [
   { name: 'the question box is awake, and takes nothing by accident', file: 'functions/api/ask.ts', async run(get) {
     const r = await get('/api/ask'); return r.status === 405 ? null : `/api/ask answered ${r.status} to a plain look, not 405`;
   } },
+  { name: 'Share to Hum: the phone’s own file is there, and the safety net sends nobody astray', file: 'functions/share.ts', async run(get) {
+    const [sw, net] = await Promise.all([get('/sw.js'), get('/share', { method: 'POST', body: '' })]);
+    return sw.status === 200 && /javascript/.test(sw.headers.get('content-type') ?? '') && net.status === 303 && /\/read#again$/.test(net.headers.get('location') ?? '') ? null : `/sw.js answered ${sw.status}, /share ${net.status} ${net.headers.get('location')}`;
+  } },
   { name: 'an address that doesn’t exist says so, and the front page is guarded', async run(get) {
     const [no, home] = await Promise.all([get('/no-such-page-here'), get('/')]);
     return no.status === 404 && home.status === 200 && /default-src|script-src/.test(home.headers.get('content-security-policy') ?? '') ? null : `missing page ${no.status}, front page ${home.status}, content policy ${home.headers.get('content-security-policy') ? 'there' : 'missing'}`;

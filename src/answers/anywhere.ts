@@ -129,10 +129,16 @@ export function anywhereBody(): string {
 <p class="muted">Hum made this story up. The button opens a new tab.<span class="js-only"> Select one sentence first, and Hum reads only that.</span></p></section>
 <h2 id="add">Add the button</h2>
 <p class="any-add"><a class="btn solid any-drag" id="any-drag" href="${esc(buttonAddress())}" aria-describedby="any-hint">${BUTTON_NAME}</a><button type="button" class="btn js-only" id="any-copy">Copy the code</button></p>
-<p class="muted any-hint" id="any-hint">On a computer, drag the first button to your bookmarks bar. On a phone, copy the code.</p>
+<p class="muted any-hint" id="any-hint">On a computer, drag the first button to your bookmarks bar. On an Android phone, <a href="#phone">sharing to Hum</a> is easier.</p>
 <p id="any-said" role="status"></p>
 <div class="folds any-how" id="any-how">${HOW.map(([key, name, html]) => `<details id="how-${key}"><summary>${name}</summary><div>${html}</div></details>`).join('\n')}</div>
-<h2>On a phone, copying is quicker to set up</h2>
+<h2 id="phone">On an Android phone: share to Hum</h2>
+<ol class="plain">
+<li>Open this site in Chrome. In the menu, tap <b>Add to Home screen</b>, then <b>Install</b>.</li>
+<li>In any app, select the text of a story, a post or an AI’s answer, and tap <b>Share</b>.</li>
+<li>Pick <b>Hum</b>. Its notes open. If the text has links in it, Hum shows where each source says so.</li></ol>
+<p class="muted">It is all done on the phone: the text isn’t sent anywhere. Share the words, not the page: many apps share only a link, and Hum never opens links. An iPhone doesn’t let a website into its Share list.</p>
+<h2>On any phone: copy and paste</h2>
 <ol class="plain">
 <li>Select the story’s text and copy it.</li>
 <li>Open <a href="${READ_PATH}">Read it with Hum</a>.</li>

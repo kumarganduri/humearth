@@ -10,6 +10,8 @@ const good = async (path: string): Promise<Response> => {
   if (path.startsWith('/2030')) return new Response('<meta property="og:title" content="My 2030: 435 million tonnes">');
   if (path === '/api/grid') return Response.json({ regions: [{}] });
   if (path === '/api/ask') return new Response(null, { status: 405 });
+  if (path === '/sw.js') return new Response('', { headers: { 'content-type': 'text/javascript' } });
+  if (path === '/share') return new Response(null, { status: 303, headers: { location: 'https://humearth.org/read#again' } });
   if (path === '/no-such-page-here') return new Response('', { status: 404 });
   return new Response('page', { headers: { 'content-security-policy': "default-src 'self'" } });
 };

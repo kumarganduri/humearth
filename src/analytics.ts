@@ -34,7 +34,15 @@ export function startAnalytics(doc: Document = document, hostname = location.hos
   doc.head.append(s);
 }
 
+/** Share to Hum: on Android, a site on the home screen can be picked in any app's Share list. public/sw.js answers it on the
+ *  phone, so the text is never sent. Nowhere else can a site be shared to, so nowhere else is the file loaded. */
+export const canBeSharedTo = (ua: string) => /\bAndroid\b/.test(ua);
+export function wakeShare(nav: Navigator = navigator): void {
+  if (canBeSharedTo(nav.userAgent) && nav.serviceWorker) nav.serviceWorker.register('/sw.js').catch(() => { /* a private window, or switched off */ });
+}
+
 if (typeof document !== 'undefined') {
   document.documentElement.classList.add('awake'); // every page's script imports this file first: the page works, so no .late notice
   startAnalytics();
+  addEventListener('load', () => wakeShare());
 }

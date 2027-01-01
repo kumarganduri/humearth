@@ -71,10 +71,16 @@ function start() {
     show(box.value);
   });
 
+  // Share to Hum (public/sw.js): most apps share only a link, and Hum never opens one.
+  const SHARED: Record<string, string> = {
+    '#link': 'Your phone shared a link, not the words, and Hum never opens links. Open the story, select its text, and share that.',
+    '#again': 'Hum wasn’t awake yet, and didn’t read what you shared. Please share it once more.',
+  };
   const arrive = () => {
-    const sent = textFromHash(location.hash);
-    if (!sent) return;
+    const sent = textFromHash(location.hash), note = SHARED[location.hash];
+    if (!sent && !note) return;
     history.replaceState(null, '', location.pathname + location.search);
+    if (!sent) { msg.textContent = note!; return; }
     box.value = sent.text;
     show(sent.text, 'button', sent.cut);
   };
