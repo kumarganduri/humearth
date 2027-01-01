@@ -156,7 +156,7 @@ describe('Today and search', () => {
     expect(top('data centres Ireland electricity')).toBe('ireland');
     expect(top('copilot company employees')).toBe('ai-at-work');
     expect(top('dollars a month')).toBe('bill-dollars');
-    expect(top('2030 forecast')).toBe('/2030');
+    expect(top('2030 forecast')).toBe('by-2030'); expect(matches<Findable>('2030 forecast', all).some((m) => m.href === '/2030')).toBe(true);
     expect(top('who is behind Hum')).toBe('/about');
     expect(top('who pays for this site')).toBe('/about');
     // One common word is not a match.

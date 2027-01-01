@@ -121,9 +121,10 @@
       "world": "En abril de 2026, la AIE esperaba que los centros de datos usaran unos 950 TWh en 2030, más o menos el doble que en 2025. Su informe de previsiones más reciente, de noviembre, habla de unos 1 000 TWh en 2030 y 1 500 TWh en 2035, según cuenta Eco-Business.",
       "dontknow": [
         "Nadie lleva una cuenta oficial de los centros de datos del mundo.",
-        "Ningún medidor registra por separado la parte de la IA. La AIE estima que los centros de datos dedicados a la IA usaron unos 155 TWh en 2025. Gartner cuenta solo los servidores hechos para la IA, y dice 95 TWh."
+        "Ningún medidor registra por separado la parte de la IA. La AIE estima que los centros de datos dedicados a la IA usaron unos 155 TWh en 2025. Gartner cuenta solo los servidores hechos para la IA, y dice 95 TWh.",
+        "No todos coinciden en el total. La cifra del Energy Institute para 2025 es de unos 790 TWh, no 485. Incluye la minería de criptomonedas y calcula el resto de otra manera."
       ],
-      "of": "0ae6cb7760d6"
+      "of": "47526c5dc672"
     },
     "drinking-water": {
       "dec": ",",

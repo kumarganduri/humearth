@@ -289,3 +289,8 @@ w_pool_l,"2,500 m³ × 1,000 litres = 2.5 million litres",2500*1000,2500000,,
 w_golf_l,150 million US gallons × 3.785 litres ≈ 568 million litres a year,150*1e6*3785/1000,567750000,,
 w_google_l,"13,562 million US gallons × 3.785 litres ≈ 51 billion litres in 2025",13562*1e6*3785/1000,51332170000,,
 co2_flight_t,"229 kg for one passenger on a 1,000 km flight = 0.229 tonnes",229/1000,0.229,,
+by30_double,"1,000 TWh in 2030 ÷ 485 TWh in 2025 ≈ 2.1 times",1000/485,2.0619,,https://humearth.org/q/by-2030
+by30_japan,"1,000 TWh in 2030 ÷ Japan’s 1,027.4 TWh in 2025 ≈ 97%",1000/1027.4*100,97.33,,https://humearth.org/q/by-2030
+by30_gartner_x,"1,200 TWh in 2030 ÷ 447 TWh in 2025 ≈ 2.7 times (Gartner’s own figures)",1200/447,2.6846,,https://humearth.org/q/by-2030
+btc_dc_low,"485 TWh (all data centres, 2025) ÷ 190 TWh (Bitcoin’s pace in December 2025) ≈ 2.6 times",485/190,2.5526,,https://humearth.org/q/bitcoin
+btc_dc_high,"485 TWh (all data centres, 2025) ÷ 138 TWh (Bitcoin’s pace in June 2024) ≈ 3.5 times",485/138,3.5145,,https://humearth.org/q/bitcoin

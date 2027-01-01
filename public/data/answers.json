@@ -1,5 +1,5 @@
 {
-  "contentHash": "e8420e4106128807",
+  "contentHash": "bfcce680e397fb65",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -25,6 +25,7 @@
     "efficiency-rebound",
     "data-centre-noise",
     "is-ai-the-reason",
+    "by-2030",
     "delete-emails",
     "big-data-centre",
     "new-gas-plants",
@@ -59,6 +60,7 @@
     "home-values",
     "water-pollution",
     "air-pollution",
+    "bitcoin",
     "everyday-things",
     "heat-island"
   ],
@@ -92,7 +94,9 @@
     "what-can-i-do",
     "coding-agents",
     "backup-generators",
-    "everyday-things"
+    "everyday-things",
+    "by-2030",
+    "bitcoin"
   ],
   "pages": [
     {
@@ -1559,7 +1563,7 @@
       "slug": "should-i-stop",
       "q": "Should I stop using ChatGPT to help the planet?",
       "cat": "About you",
-      "keys": "bad harm guilty guilt destroying stop quit worth environment environmental impact boycott car driving; global warming; climate change; should i feel guilty for using ai; is ai killing the planet; is ai ruining the planet",
+      "keys": "bad harm guilty guilt destroying stop quit worth environment environmental impact boycott car driving; global warming; climate change; should i feel guilty for using ai; is ai killing the planet; is ai ruining the planet; sustainable sustainability; ai sustainable; ai sustainability",
       "type": "claim",
       "heard": "“Using ChatGPT is bad for the planet.”",
       "heardFrom": "said at school, at parties and online",
@@ -3884,6 +3888,110 @@
       "world": "Hum found no country that publishes how often data centres pollute water. In Virginia, a state full of them, a news site found little tracking of the chemicals in the water they send away.",
       "you": false,
       "share": "Do data centres pollute drinking water? Partly: Amazon settled one case in Oregon for $20.5 million, and denies it was to blame. Hum found no case where a court or official study showed it."
+    },
+    {
+      "slug": "by-2030",
+      "q": "How much electricity will data centres and AI use by 2030?",
+      "cat": "Growth and the future",
+      "keys": "2030 2035 future forecast forecasts predict predicted prediction projection projected expected outlook grow growth growing double doubling next decade years time tomorrow iea gartner goldman japan; ai 2030; ai future; ai electricity future; data centres 2030; data centres 2035; ai forecast; ai energy forecast; ai electricity 2030; ai energy 2030; ai power demand; ai growing; ai electricity growing; ai electricity future use; how fast ai",
+      "type": "how-much",
+      "guess": {
+        "prompt": "By 2030, the IEA expects the world’s data centres to use about as much electricity in a year as one country used in 2025. Which one?",
+        "options": [
+          "Sweden",
+          "France",
+          "Japan",
+          "The United States"
+        ],
+        "right": 2
+      },
+      "result": "About as much as Japan, if the forecasts hold",
+      "reveal": "About 1,000 TWh in 2030, by the IEA’s newest outlook, against 485 TWh in 2025. Japan’s electricity demand in 2025 was 1,027.4 TWh.",
+      "world": "In April 2026 the IEA’s forecast for 2030 was about 3% of the world’s electricity. Further ahead is less certain: about 1,500 TWh in 2035 in the newest outlook. Its 2025 report gave a range for 2035 of 700 to 1,700 TWh.",
+      "you": false,
+      "share": "How much electricity will data centres use by 2030? About 1,000 TWh a year, by the IEA’s newest forecast: twice as much as in 2025, and about as much as Japan used that year. Gartner expects over 1,200 TWh.",
+      "points": {
+        "title": "The world’s data centres, now and in 2030 (TWh a year)",
+        "unit": "TWh",
+        "items": [
+          {
+            "value": 485,
+            "label": "2025, IEA",
+            "how": "estimate",
+            "source": "iea_485"
+          },
+          {
+            "value": 950,
+            "label": "2030, IEA in April 2026",
+            "how": "forecast",
+            "source": "iea_485"
+          },
+          {
+            "value": 1000,
+            "label": "2030, IEA in November 2026",
+            "how": "forecast, as Eco-Business reports it",
+            "source": "iea_weo_eb"
+          },
+          {
+            "value": 1200,
+            "label": "2030, Gartner",
+            "how": "forecast: “to exceed” this",
+            "source": "by30_gartner"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "bitcoin",
+      "q": "Does AI use more electricity than Bitcoin?",
+      "cat": "Comparisons and myths",
+      "keys": "bitcoin btc crypto cryptocurrency cryptocurrencies ethereum coin coins blockchain mining miner miners mine nft sweden; bitcoin ai; crypto ai; bitcoin mining; crypto mining",
+      "type": "how-much",
+      "guess": {
+        "prompt": "In 2025, how did AI’s electricity use compare with Bitcoin’s?",
+        "options": [
+          "A tenth as much",
+          "About as much",
+          "Ten times as much",
+          "A hundred times as much"
+        ],
+        "right": 1
+      },
+      "result": "About as much, in 2025",
+      "reveal": "AI-focused data centres used about 155 TWh in 2025. Bitcoin’s pace went from about 138 TWh a year in June 2024 to about 190 in December 2025.",
+      "world": "Watch what a figure counts. The IEA’s 485 TWh for data centres leaves crypto mining out. The Energy Institute’s figure for the same year, about 790 TWh, puts it in. Some news stories mix the two.",
+      "you": false,
+      "share": "Does AI use more electricity than Bitcoin? In 2025 they were about the same: about 155 TWh for AI-focused data centres (IEA), and a pace of 138 to 190 TWh a year for Bitcoin (Cambridge). AI is growing faster.",
+      "points": {
+        "title": "AI and Bitcoin, by who counted (TWh a year)",
+        "unit": "TWh",
+        "items": [
+          {
+            "value": 95,
+            "label": "AI servers, 2025",
+            "how": "Gartner",
+            "source": "fc_gartner26_ai"
+          },
+          {
+            "value": 155,
+            "label": "AI data centres, 2025",
+            "how": "IEA",
+            "source": "ai_iea_155"
+          },
+          {
+            "value": 138,
+            "label": "Bitcoin, June 2024",
+            "how": "Cambridge; the pace that month, as if for a year",
+            "source": "fc_btc"
+          },
+          {
+            "value": 190,
+            "label": "Bitcoin, December 2025",
+            "how": "Cambridge, preliminary; the pace that month",
+            "source": "btc_190"
+          }
+        ]
+      }
     }
   ]
 }
