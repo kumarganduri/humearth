@@ -1,5 +1,5 @@
 {
-  "contentHash": "c78ed2cb67ee549e",
+  "contentHash": "eeec26ebf0822e71",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -316,6 +316,18 @@
       "q": "A data centre is planned near you: a sheet for its size",
       "sub": "Type the MW: how many homes that is, what is known, and questions to ask at the meeting",
       "keys": "planned proposed proposal coming meeting council hearing question questions ask resident residents objection sheet handout print town village size megawatts mw gw; questions to ask; what should i ask; what to ask at the meeting"
+    },
+    {
+      "href": "/es",
+      "q": "Hum en español",
+      "sub": "The first answers in Spanish, for Mexico, Chile, Spain and everyone else",
+      "keys": "spanish español espanol castellano idioma language translation translated; en español; in spanish"
+    },
+    {
+      "href": "/es/cerca",
+      "q": "¿Planean un centro de datos cerca de ti?",
+      "sub": "Eight questions for the meeting, in Spanish, to share",
+      "keys": "centro de datos centros cerca reunión reunion preguntas agua electricidad ruido vecinos planean"
     },
     {
       "href": "/letter",

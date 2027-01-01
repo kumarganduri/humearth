@@ -102,7 +102,7 @@ export function yardstickLine(from: PlannedData['from'], home?: LocalHome | null
 }
 
 /** The page body (inside pageShell). */
-export function plannedBody(src: AnswersSource): string {
+export function plannedBody(src: AnswersSource, inSpanish = false): string {
   const bySlug = new Map(src.answers.map((a) => [a.slug, a]));
   const get = (slug: string): Answer => { const a = bySlug.get(slug); if (!a) throw new Error(`/planned: no answer "${slug}"`); return a; };
   const data = plannedData(src), a = START_SIZE;
@@ -110,7 +110,7 @@ export function plannedBody(src: AnswersSource): string {
   return `<article class="answer year convert planned" aria-labelledby="pl-h">
 <h1 id="pl-h">A data centre is planned near you</h1>
 <p class="lede no-print">Type its size. You get one sheet: how big that is, what is known about living near one, and questions to ask. Print it, or quote it.</p>
-<div class="cv-in js-only" role="group" aria-label="How big is it?"><div><label for="pl-n">How big is it?</label><input id="pl-n" type="text" inputmode="decimal" autocomplete="off" value="${a.n}" disabled></div><div><label for="pl-u">Unit</label><select id="pl-u" disabled>${SIZE_UNITS.map((u) => `<option value="${u}"${u === a.u ? ' selected' : ''}>${u}</option>`).join('')}</select></div></div>
+${inSpanish ? '<p class="no-print"><a href="/es/cerca" hreflang="es" lang="es">Las ocho preguntas para la reunión, en español</a></p>\n' : ''}<div class="cv-in js-only" role="group" aria-label="How big is it?"><div><label for="pl-n">How big is it?</label><input id="pl-n" type="text" inputmode="decimal" autocomplete="off" value="${a.n}" disabled></div><div><label for="pl-u">Unit</label><select id="pl-u" disabled>${SIZE_UNITS.map((u) => `<option value="${u}"${u === a.u ? ' selected' : ''}>${u}</option>`).join('')}</select></div></div>
 <div class="presets js-only" role="group" aria-label="Try a size">${SIZE_EXAMPLES.map(preset).join('')}</div>
 <p class="muted no-print js-only">News stories give the size in MW or GW. Hum doesn’t send the number you type anywhere: it stays on this page.</p>
 <noscript><p class="muted no-print">With scripts off this sheet is for one size: ${esc(amountText(a))}. The rest is the same for any size.</p></noscript>

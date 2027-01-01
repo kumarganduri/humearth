@@ -555,11 +555,12 @@
       "kind": "rule",
       "said": "2025",
       "due": "2027-01-01",
-      "dueWords": "by 2027",
+      "dueWords": "on or before 1 January 2027",
       "status": "open",
       "slug": "california",
       "cites": [
-        "pr_ca_report"
+        "pr_ca_report",
+        "pr_ca_report_due"
       ],
       "watch": "The report on the website of the California Public Utilities Commission"
     },
@@ -12690,6 +12691,14 @@
       "url": "https://frw.studenttheses.ub.rug.nl/3724/1/vanTilburgT%20-%20MScThesis%20.pdf",
       "retrieved": "2027-01-01",
       "kind": "estimate",
+      "checked": "page"
+    },
+    "pr_ca_report_due": {
+      "publisher": "California Public Utilities Commission, proposed order opening a rulemaking on electricity rates, April 2026",
+      "quote": "and to submit a report to the Legislature on or before January 1, 2027",
+      "url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M604/K449/604449740.PDF",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
       "checked": "page"
     }
   },

@@ -4,7 +4,9 @@ import { answerPage } from '../answers/render';
 import { answerPages, sitemapXml } from '../answers/pages';
 import type { AnswersSource } from '../answers/types';
 import { nbsp, numbersEn, numbersEs, translationErrors, type Spanish } from './check';
-import { QUESTIONS } from '../answers/planned';
+import { placeBody } from '../answers/place';
+import { PLACES } from '../answers/places';
+import { plannedBody, QUESTIONS } from '../answers/planned';
 import { dayEs, esNearBody, QUESTIONS_ES, TRANSLATED } from './page';
 
 const read = <T>(f: string) => JSON.parse(readFileSync(f, 'utf8')) as T;
@@ -46,5 +48,14 @@ describe('the eight questions in Spanish', () => {
   it('are /planned’s, one for one, and are shared as a list a chat can take', () => {
     expect(QUESTIONS_ES).toHaveLength(QUESTIONS.length); QUESTIONS_ES.forEach((q, i) => { expect(q).toMatch(/^¿.*\?$/); expect((q.match(/\?/g) ?? []).length, q).toBe((QUESTIONS[i]!.match(/\?/g) ?? []).length); });
     const h = esNearBody(es); expect(h).toContain('8. ¿Publicarán'); expect(h).toContain('data-share-url="https://humearth.org/es/cerca"'); expect(h).toContain('/es/q/queretaro'); expect(h).not.toMatch(/undefined/);
+  });
+});
+
+describe('the way to the Spanish pages', () => {
+  it('is on the English pages a neighbour lands on, and only where there is one', () => {
+    const files = { countries: JSON.parse(readFileSync('public/data/countries.json', 'utf8')), grids: JSON.parse(readFileSync('public/data/grids.json', 'utf8')) }, have = new Set(Object.keys(es.answers));
+    for (const p of PLACES) expect(placeBody(p, src, files, have).includes(`href="/es/q/${p.main}"`), p.slug).toBe(have.has(p.main));
+    expect(['queretaro', 'chile', 'spain'].every((s) => have.has(s))).toBe(true);
+    expect(plannedBody(src, true)).toContain('href="/es/cerca"'); expect(plannedBody(src)).not.toContain('/es/');
   });
 });

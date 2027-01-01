@@ -191,7 +191,7 @@ export function answerPages(src: AnswersSource, es: Spanish = { answers: {} }, s
   });
   out['planned.html'] = pageShell({
     title: 'A data centre is planned near you · Hum', description: 'Type its size in MW or GW and get one sheet: how many homes that is, what is known about water, noise, bills and jobs, and questions to ask at the meeting.',
-    path: PLANNED_PATH, ...pageCard('planned', src), body: plannedBody(src), script: '/src/planned.ts',
+    path: PLANNED_PATH, ...pageCard('planned', src), body: plannedBody(src, !!Object.keys(es.answers).length), script: '/src/planned.ts',
   });
   out['letter.html'] = pageShell({
     title: 'Write to the people who decide · Hum', description: 'A short, polite letter to your council, electricity company or an AI company, with questions and sourced facts. Nothing you type leaves the page.',
@@ -368,6 +368,8 @@ export function searchPages(places: string[], glossary: AnswersSource['glossary'
     { href: PLACE_PATH, q: 'Your place: data centres in your country, state or county', sub: 'Everything Hum knows about one place, on one page, and what you can do there', keys: 'place places country countries region state county area where live my country; my country; my state; my area; where i live; in my country; in my state' },
     ...PLACES.map((p) => ({ href: placeUrl(p.slug), q: `Data centres ${p.where}: everything Hum knows`, sub: 'On one page, with what nobody has published and what you can do', keys: `place ${p.names.join(' ')}` })),
     { href: '/planned', q: 'A data centre is planned near you: a sheet for its size', sub: 'Type the MW: how many homes that is, what is known, and questions to ask at the meeting', keys: 'planned proposed proposal coming meeting council hearing question questions ask resident residents objection sheet handout print town village size megawatts mw gw; questions to ask; what should i ask; what to ask at the meeting' },
+    { href: ES_PATH, q: 'Hum en español', sub: 'The first answers in Spanish, for Mexico, Chile, Spain and everyone else', keys: 'spanish español espanol castellano idioma language translation translated; en español; in spanish' },
+    { href: ES_NEAR, q: '¿Planean un centro de datos cerca de ti?', sub: 'Eight questions for the meeting, in Spanish, to share', keys: 'centro de datos centros cerca reunión reunion preguntas agua electricidad ruido vecinos planean' },
     { href: '/letter', q: 'Write to the people who decide: a letter to your council, power company or an AI company', sub: 'Three taps, then a short, polite letter with questions and sourced facts, to copy, email or print', keys: 'write letter email official officials council councillor planner regulator utility complain complaint object objection contact template sample ask company publish figures; write a letter; letter to my council; write to my council; email my council; who do i write to' },
     { href: '/your-ai-year', q: 'Your year of AI: a calculator', sub: 'Your own electricity, CO₂ and water for a year, from how much you use AI', keys: 'calculator calculate footprint personal mine me my year yearly annual own usage habit habits estimate work out; usage; my usage; ai usage; my ai usage' },
     { href: '/2030', q: '2030: what could data centres’ CO₂ be?', sub: 'Mix the power sources and see the total change', keys: 'future forecast forecasts prediction projection scenario 2035' },

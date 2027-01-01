@@ -178,7 +178,7 @@ try {
   if (esErrs.length) throw new Error(`data/i18n/es.json:\n${esErrs.map((e) => `  - ${e}`).join('\n')}`);
   const stale = new Set(Object.entries(es.answers).filter(([slug, t]) => t.of !== sealOf(bySlug.get(slug)!)).map(([slug]) => slug));
   if (stale.size) console.log(`Spanish to read again, the English has changed: ${[...stale].join(', ')}`);
-  const pages = { ...answerPages(src, es, stale), ...placePages(src, { countries: readJson<CountriesFile>(COUNTRIES_OUT)!, grids: readJson<GridsFile>(GRIDS_OUT)! }) };
+  const pages = { ...answerPages(src, es, stale), ...placePages(src, { countries: readJson<CountriesFile>(COUNTRIES_OUT)!, grids: readJson<GridsFile>(GRIDS_OUT)! }, new Set(Object.keys(es.answers))) };
   // Generated pages are rebuilt from scratch, so a removed answer can't leave an old page behind.
   for (const dir of ['q', 'topics', 'place', 'n', 'es', 'es/q', 'public/n']) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); }
   for (const [file, body] of Object.entries(pages)) writeFileSync(file, body);

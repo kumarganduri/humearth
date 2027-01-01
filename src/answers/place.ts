@@ -138,11 +138,11 @@ function doHtml(p: Place, src: AnswersSource): string {
 
 /* ---------- the pages ---------- */
 
-export function placeBody(p: Place, src: AnswersSource, f: PlaceFiles): string {
+export function placeBody(p: Place, src: AnswersSource, f: PlaceFiles, spanish: ReadonlySet<string> = new Set()): string {
   const a = get(p.main, src), first = sourceOf(p, src);
   const pjm = p.slug === 'pjm' ? `<p>These states share one power grid, run by a company called PJM. ${esc(pjmLine(src))} Hum has no answer yet about any of them alone, except Ohio and Virginia.</p>` : '';
   return `<article class="answer place" aria-labelledby="pc-h">
-<p class="crumb"><a href="${PLACE_PATH}">All places</a></p>
+<p class="crumb"><a href="${PLACE_PATH}">All places</a>${spanish.has(p.main) ? ` <a class="other-lang" href="/es/q/${p.main}" hreflang="es" lang="es">Léelo en español</a>` : ''}</p>
 <h1 id="pc-h">Data centres ${esc(p.where)}</h1>
 <p class="short"><span class="k">${esc(a.q)}</span>${esc(a.plain)}</p>
 <p class="src">Main source: ${checked(first)}. <a href="${answerUrl(a.slug)}">The full answer, with ${a.cites.length === 1 ? 'its source' : `all ${a.cites.length} sources`}</a></p>
@@ -194,7 +194,7 @@ export function placesBody(src: AnswersSource, f: PlaceFiles): string {
 }
 
 /** Every page, by file name. */
-export function placePages(src: AnswersSource, f: PlaceFiles): Record<string, string> {
+export function placePages(src: AnswersSource, f: PlaceFiles, spanish: ReadonlySet<string> = new Set()): Record<string, string> {
   const pages: Record<string, string> = {
     'place.html': pageShell({
       title: 'Data centres in your country or state · Hum', description: 'Pick a country, a US state or a county, and see what is known about data centres there on one page: electricity, bills, water, and what nobody has published.',
@@ -204,7 +204,7 @@ export function placePages(src: AnswersSource, f: PlaceFiles): Record<string, st
   for (const p of PLACES) {
     pages[`place/${p.slug}.html`] = pageShell({
       title: `Data centres ${p.where}: what is known · Hum`, description: fitSentences(`Data centres ${p.where}, on one page.`, sentencesOf(get(p.main, src).plain)),
-      path: placeUrl(p.slug), ...placeCard(p, src), body: placeBody(p, src, f), nav: '/topics', script: '/src/place.ts',
+      path: placeUrl(p.slug), ...placeCard(p, src), body: placeBody(p, src, f, spanish), nav: '/topics', script: '/src/place.ts',
     });
   }
   return pages;

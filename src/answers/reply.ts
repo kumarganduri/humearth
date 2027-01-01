@@ -137,7 +137,7 @@ export const WORDS: Record<string, Words> = {
     numbers: ['In Louisiana, Entergy asked', 'The customer’s name', 'On 16 December 2026 regulators approved', 'That makes ten', 'How much gas would'],
   },
   'coal-kept-open': {
-    open: 'I looked this up. That’s partly right.',
+    open: 'I looked this up. There’s something in it.',
     ask: 'Is that the main reason, or one of several?',
     short: ['Some US coal plants that were due to close are staying'],
     numbers: ['Some US coal plants that were due to close are staying', 'In Georgia, regulators', 'Together they make', 'US emergency orders for coal plants'],
