@@ -184,6 +184,13 @@ export const WORDS: Record<string, Words> = {
     short: ['One US study found', 'Others found no loss'],
     numbers: ['A UC Berkeley working paper', 'Prices within a mile', 'Other studies found', 'George Mason University', 'Homes closer to a data centre'],
   },
+  'golf-courses': {
+    open: 'I looked this up, and you’re right, added up across the US.',
+    ask: 'Does that count the water used to make their electricity?',
+    short: ['Golf uses about 31', 'Count the water behind'],
+    numbers: ['Golf courses there used', 'US data centres used about 17 billion gallons', 'But data centres also need', 'Count both, and golf'],
+    asking: ['Golf uses about 31', 'In one town'],
+  },
   'everyday-things': {
     open: 'I looked this up. You’re right for ordinary chatting, but not for heavy AI coding.',
     ask: 'Do you mean everyday questions?',

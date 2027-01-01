@@ -1,5 +1,5 @@
 {
-  "contentHash": "e583aa5a538e8d16",
+  "contentHash": "f3835c77265364a6",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -9,6 +9,7 @@
     "world-share",
     "bottle-of-water",
     "big-tech-emissions",
+    "big-tech-electricity",
     "netflix",
     "bills",
     "flight",
@@ -22,6 +23,7 @@
     "nuclear-restarts",
     "training-vs-using",
     "drinking-water",
+    "golf-courses",
     "efficiency-rebound",
     "data-centre-noise",
     "is-ai-the-reason",
@@ -96,7 +98,9 @@
     "backup-generators",
     "everyday-things",
     "by-2030",
-    "bitcoin"
+    "bitcoin",
+    "golf-courses",
+    "big-tech-electricity"
   ],
   "pages": [
     {
@@ -1018,7 +1022,16 @@
     "coal_gp_80",
     "g_tokens_7x",
     "ab_6of8",
-    "tmi_h2"
+    "tmi_h2",
+    "bt_g_total",
+    "bt_g_dc",
+    "bt_g_37",
+    "bt_ms",
+    "bt_ms_year",
+    "bt_meta",
+    "bt_meta_dc",
+    "bt_meta_35",
+    "bt_g_noai"
   ],
   "answers": [
     {
@@ -3989,6 +4002,91 @@
             "label": "Bitcoin, December 2025",
             "how": "Cambridge, preliminary; the pace that month",
             "source": "btc_190"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "golf-courses",
+      "q": "Do data centres use less water than golf courses?",
+      "cat": "Water",
+      "keys": "golf golfing course courses lawn lawns garden gardens grass sprinkler sprinklers irrigation watering almonds almond alfalfa farms farming compare compared comparison less more; golf course; golf courses; water golf; lawn watering",
+      "type": "claim",
+      "heard": "“Data centres use less water than America’s golf courses.”",
+      "heardFrom": "articles and posts defending data centres",
+      "stamp": "YES",
+      "result": "Yes, across the US. By a lot on site, and by much less once their electricity is counted",
+      "reveal": "US golf courses used about 531 billion gallons in 2024. US data centres used about 17 billion on site in 2023, and about 228 billion with the water used to make their electricity.",
+      "world": "The gap is likely to shrink, because data centres are growing fast. By 2030, those in the US could use 60 to 110 billion gallons a year on site, by one early study.",
+      "you": false,
+      "share": "Do data centres use less water than golf courses? Yes, across the US: golf uses about 31 times as much as data centres use on site, and about 2.3 times as much with the water for their electricity. One town can be different.",
+      "points": {
+        "title": "Water used in the US (billion US gallons a year)",
+        "unit": "billion gallons",
+        "items": [
+          {
+            "value": 17,
+            "label": "Data centres, on site",
+            "how": "2023, used up; Berkeley Lab",
+            "source": "lbnl_water"
+          },
+          {
+            "value": 228,
+            "label": "Data centres, with their electricity",
+            "how": "2023, used up; Hum’s sum from Berkeley Lab’s figures",
+            "source": "lbnl_water2"
+          },
+          {
+            "value": 531,
+            "label": "Golf courses",
+            "how": "2024, put on the ground; the superintendents’ survey",
+            "source": "golf_total"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "big-tech-electricity",
+      "q": "How much electricity do Google, Microsoft, Meta and Amazon use?",
+      "cat": "The world’s total",
+      "keys": "google microsoft meta amazon facebook alphabet aws azure apple oracle company companies corporation tech giants big tech hyperscaler hyperscalers; google electricity; microsoft electricity; meta electricity; amazon electricity; google energy; microsoft energy; meta energy; amazon energy; google power",
+      "type": "how-much",
+      "guess": {
+        "prompt": "In 2025, Google used about as much electricity as which of these?",
+        "options": [
+          "A small town",
+          "The city of Dublin",
+          "New Zealand",
+          "India"
+        ],
+        "right": 2
+      },
+      "result": "Google alone, about as much as New Zealand. Amazon doesn’t say",
+      "reveal": "Google used 43.6 TWh in 2025, Microsoft 37 TWh in the year to June 2025, and Meta 24.8 TWh. Amazon publishes no total.",
+      "world": "Together, the three used about 105 TWh. That is about 22% of the 485 TWh the IEA estimates for all the world’s data centres in 2025, though it includes the companies’ offices.",
+      "you": false,
+      "share": "How much electricity does big tech use? Google 43.6 TWh in 2025, about as much as New Zealand. Microsoft 37 TWh, Meta 24.8 TWh. Amazon doesn’t publish its total, and none says how much is for AI.",
+      "points": {
+        "title": "Electricity used in a year, by each company’s own report (TWh)",
+        "unit": "TWh",
+        "items": [
+          {
+            "value": 43.587,
+            "label": "Google",
+            "how": "2025, whole company",
+            "source": "bt_g_total"
+          },
+          {
+            "value": 37.026,
+            "label": "Microsoft",
+            "how": "July 2024 to June 2025, whole company",
+            "source": "bt_ms"
+          },
+          {
+            "value": 24.849,
+            "label": "Meta",
+            "how": "2025, whole company",
+            "source": "bt_meta"
           }
         ]
       }

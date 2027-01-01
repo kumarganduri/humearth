@@ -1917,6 +1917,7 @@
     "world-share",
     "bottle-of-water",
     "big-tech-emissions",
+    "big-tech-electricity",
     "netflix",
     "bills",
     "flight",
@@ -1930,6 +1931,7 @@
     "nuclear-restarts",
     "training-vs-using",
     "drinking-water",
+    "golf-courses",
     "efficiency-rebound",
     "data-centre-noise",
     "is-ai-the-reason",
@@ -2004,7 +2006,9 @@
     "backup-generators",
     "everyday-things",
     "by-2030",
-    "bitcoin"
+    "bitcoin",
+    "golf-courses",
+    "big-tech-electricity"
   ],
   "homes": [
     {
@@ -12827,6 +12831,158 @@
       "retrieved": "2027-01-01",
       "kind": "estimate",
       "checked": "page"
+    },
+    "golf_total": {
+      "publisher": "GCSAA (the golf course superintendents’ association), Golf Course Environmental Profile: water, 2025 (a survey of US courses, scaled up to all of them)",
+      "quote": "In 2024, U.S. golf facilities used about 1.63 million acre-feet of water",
+      "url": "https://gcsaa.org/docs/default-source/what-we-do/gcep-phase-4-water-report.pdf?sfvrsn=c829dd3e_0",
+      "retrieved": "2027-01-01",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "golf_applied": {
+      "publisher": "GCSAA (the golf course superintendents’ association), Golf Course Environmental Profile: water, 2025 (a survey of US courses, scaled up to all of them)",
+      "quote": "It is an estimate of the total volume of applied water.",
+      "url": "https://gcsaa.org/docs/default-source/what-we-do/gcep-phase-4-water-report.pdf?sfvrsn=c829dd3e_0",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "golf_recycled": {
+      "publisher": "GCSAA (the golf course superintendents’ association), Golf Course Environmental Profile: water, 2025 (a survey of US courses, scaled up to all of them)",
+      "quote": "The projected quantity of recycled water applied to U.S. golf facilities in 2024 was 296,454 acre-feet",
+      "url": "https://gcsaa.org/docs/default-source/what-we-do/gcep-phase-4-water-report.pdf?sfvrsn=c829dd3e_0",
+      "retrieved": "2027-01-01",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "golf_lawns": {
+      "publisher": "US Environmental Protection Agency, WaterSense: Outdoors (US homes)",
+      "quote": "residential outdoor water use across the United States accounts for nearly 8 billion gallons of water each day, mainly for landscape irrigation",
+      "url": "https://www.epa.gov/watersense/outdoors",
+      "retrieved": "2027-01-01",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "golf_said": {
+      "publisher": "Garret Graves and Kyrsten Sinema, co-chairs of the AI Infrastructure Coalition, in Fox News (21 November 2025)",
+      "quote": "Water usage? Minimal and often recycled — less than America's golf courses.",
+      "url": "https://www.foxnews.com/opinion/were-opposite-sides-aisle-we-know-america-must-win-ai-race-else",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "golf_2030": {
+      "publisher": "Han, Li, Wierman and Ren, preprint, 2026 (US data centres, on site)",
+      "quote": "In 2030, under the baseline scenario, data centers could withdraw 80–150 billion gallons and consume 60–110 billion gallons annually",
+      "url": "https://arxiv.org/pdf/2603.02705v2",
+      "retrieved": "2027-01-01",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "golf_none": {
+      "publisher": "US Congressional Research Service, Data Centers and Water (31 July 2026)",
+      "quote": "To date, the federal government has not conducted a systematic assessment of water use by data centers.",
+      "url": "https://www.congress.gov/crs_external_products/R/PDF/R49057/R49057.1.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bt_g_total": {
+      "publisher": "Google, 2026 Environmental Report (whole company and its data centres, MWh, for 2021 to 2025)",
+      "quote": "18,058,300 21,586,400 24,994,000 31,713,900 43,586,600",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bt_g_dc": {
+      "publisher": "Google, 2026 Environmental Report (whole company and its data centres, MWh, for 2021 to 2025)",
+      "quote": "Data centers MWh 17,429,800 20,616,500 23,980,800 30,637,100 42,415,800",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bt_g_37": {
+      "publisher": "Google, 2026 Environmental Report (whole company and its data centres, MWh, for 2021 to 2025)",
+      "quote": "To support all our products and digital services—including AI—our total electricity consumption grew by 37% in 2025, up from 27% in 2024.",
+      "url": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bt_ms": {
+      "publisher": "Microsoft, 2026 Environmental Data Fact Sheet (whole company, MWh, for its years 2020 to 2025)",
+      "quote": "Electricity 10,770,714 13,621,517 18,153,454 23,567,502 29,829,540 37,026,353",
+      "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bt_ms_year": {
+      "publisher": "Microsoft, 2026 Environmental Data Fact Sheet (whole company, MWh, for its years 2020 to 2025)",
+      "quote": "has been prepared using Microsoft’s fiscal year as the basis for the reporting period, from July 1 to June 30.",
+      "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bt_meta": {
+      "publisher": "Meta, 2026 Sustainability Report (MWh, for 2021 to 2025)",
+      "quote": "Total electricity consumption 9,420,839 11,508,131 15,325,314 18,423,634 24,849,122",
+      "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bt_meta_dc": {
+      "publisher": "Meta, 2026 Sustainability Report (MWh, for 2021 to 2025)",
+      "quote": "Data centers total 9,117,122 11,167,416 14,975,435 18,061,781 24,523,035",
+      "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bt_meta_35": {
+      "publisher": "Meta, 2026 Sustainability Report (MWh, for 2021 to 2025)",
+      "quote": "Our own electricity consumption increased 35% year over year as additional data centers came online.",
+      "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "bt_amazon": {
+      "publisher": "Trellis (15 July 2026)",
+      "quote": "Amazon didn’t disclose its overall electricity consumption in its 2025 environmental report, published July 1.",
+      "url": "https://trellis.net/article/ai-threatens-big-tech-clean-energy-agenda/",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bt_noai": {
+      "publisher": "Vrije Universiteit Amsterdam (17 December 2025)",
+      "quote": "Major tech companies currently do not publish AI-specific figures on the energy and water use of their systems.",
+      "url": "https://vu.nl/en/news/2025/ai-s-hidden-carbon-and-water-footprint",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bt_g_noai": {
+      "publisher": "Google, 2024 Environmental Report",
+      "quote": "the distinction between AI and other workloads will not be meaningful",
+      "url": "https://www.gstatic.com/gumdrop/sustainability/google-2024-environmental-report.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "ember_nz": {
+      "publisher": "Ember, yearly electricity data (CSV, CC BY 4.0)",
+      "quote": "Data row: New Zealand, 2025, electricity demand 44.3 TWh. Demand includes grid losses, so it is close to, not the same as, consumption.",
+      "url": "https://ember-energy.org/data/yearly-electricity-data/",
+      "retrieved": "2027-01-01",
+      "kind": "dataset",
+      "checked": "dataset"
     }
   },
   "calcs": {
@@ -14387,6 +14543,86 @@
       "text": "485 TWh (all data centres, 2025) ÷ 138 TWh (Bitcoin’s pace in June 2024) ≈ 3.5 times",
       "expr": "485/138",
       "result": 3.5145
+    },
+    "golf_gal": {
+      "text": "1.63 million acre-feet × 325,851 gallons an acre-foot ≈ 531 billion US gallons",
+      "expr": "1.63*325851/1000",
+      "result": 531.1
+    },
+    "golf_l": {
+      "text": "531 billion US gallons × 3.785 litres ≈ 2,010 billion litres",
+      "expr": "1.63*325851*3785/1000/1000",
+      "result": 2010.3
+    },
+    "golf_x": {
+      "text": "531 billion gallons (golf, 2024) ÷ 17 billion (data centres, on site, 2023) ≈ 31 times",
+      "expr": "1.63*325851/1000/17",
+      "result": 31.24
+    },
+    "golf_all": {
+      "text": "17 billion gallons on site + 211 billion at power plants = 228 billion gallons (about 863 billion litres)",
+      "expr": "17+211",
+      "result": 228
+    },
+    "golf_x_all": {
+      "text": "531 ÷ 228 billion gallons ≈ 2.3 times",
+      "expr": "1.63*325851/1000/(17+211)",
+      "result": 2.3295
+    },
+    "golf_rec": {
+      "text": "296,454 acre-feet of recycled water ÷ 1.63 million ≈ 18%",
+      "expr": "296454/(1.63*1e6)*100",
+      "result": 18.19
+    },
+    "golf_lawn_y": {
+      "text": "8 billion gallons a day × 365 days ≈ 2,920 billion gallons a year",
+      "expr": "8*365",
+      "result": 2920
+    },
+    "bt_g": {
+      "text": "Google: 43,586,600 MWh in 2025 ≈ 43.6 TWh",
+      "expr": "43586600/1000000",
+      "result": 43.587
+    },
+    "bt_m": {
+      "text": "Microsoft: 37,026,353 MWh in the year to June 2025 ≈ 37 TWh",
+      "expr": "37026353/1000000",
+      "result": 37.026
+    },
+    "bt_f": {
+      "text": "Meta: 24,849,122 MWh in 2025 ≈ 24.8 TWh",
+      "expr": "24849122/1000000",
+      "result": 24.849
+    },
+    "bt_sum": {
+      "text": "43,586,600 + 37,026,353 + 24,849,122 MWh ≈ 105 TWh for the three",
+      "expr": "(43586600+37026353+24849122)/1000000",
+      "result": 105.46
+    },
+    "bt_share": {
+      "text": "105 of the world’s data centres’ 485 TWh in 2025 ≈ 22%. The companies’ offices are in it too, about 1 to 3% at Google and Meta",
+      "expr": "(43586600+37026353+24849122)/1000000/485*100",
+      "result": 21.74
+    },
+    "bt_g_dcshare": {
+      "text": "42,415,800 ÷ 43,586,600 MWh ≈ 97% of Google’s electricity is for data centres",
+      "expr": "42415800/43586600*100",
+      "result": 97.31
+    },
+    "bt_f_dcshare": {
+      "text": "24,523,035 ÷ 24,849,122 MWh ≈ 99% of Meta’s electricity is for data centres",
+      "expr": "24523035/24849122*100",
+      "result": 98.69
+    },
+    "bt_ms_rise": {
+      "text": "37,026,353 ÷ 29,829,540 MWh ≈ 24% more than the year before (Microsoft)",
+      "expr": "(37026353/29829540-1)*100",
+      "result": 24.13
+    },
+    "bt_g_since": {
+      "text": "Google: 43,586,600 ÷ 18,058,300 MWh ≈ 2.4 times 2021",
+      "expr": "43586600/18058300",
+      "result": 2.4137
     }
   },
   "ladder": [
@@ -21212,6 +21448,182 @@
       ],
       "chips": [],
       "keys": "bitcoin btc crypto cryptocurrency cryptocurrencies ethereum coin coins blockchain mining miner miners mine nft sweden; bitcoin ai; crypto ai; bitcoin mining; crypto mining",
+      "searched": "2027-01-01"
+    },
+    {
+      "slug": "golf-courses",
+      "added": "2027-01-01",
+      "type": "claim",
+      "cat": "Water",
+      "q": "Do data centres use less water than golf courses?",
+      "heard": "“Data centres use less water than America’s golf courses.”",
+      "heardFrom": "articles and posts defending data centres",
+      "stamp": "YES",
+      "result": "Yes, across the US. By a lot on site, and by much less once their electricity is counted",
+      "plain": "Yes, across the US. Golf uses about 31 times as much water as data centres use on site. Count the water behind their electricity too, and it’s about twice as much. In one town, it can be the other way round.",
+      "reveal": "US golf courses used about 531 billion gallons in 2024. US data centres used about 17 billion on site in 2023, and about 228 billion with the water used to make their electricity.",
+      "answer": "Yes, added up across the US. Golf courses there used about 531 billion US gallons of water in 2024, by a survey from the golf course superintendents’ association. US data centres used about 17 billion gallons on site in 2023, by Berkeley Lab’s estimate. That makes golf about 31 times as much. But data centres also need electricity, and making it used another 211 billion gallons. Count both, and golf is about 2.3 times as much. About 18% of golf’s water was recycled. Watering around US homes, mostly lawns and gardens, is far bigger than either: nearly 8 billion gallons a day. A total for a whole country says little about one town, though. In The Dalles, Oregon, a third of the town’s water went to Google’s data centres by 2024.",
+      "world": "The gap is likely to shrink, because data centres are growing fast. By 2030, those in the US could use 60 to 110 billion gallons a year on site, by one early study.",
+      "you": false,
+      "points": {
+        "title": "Water used in the US (billion US gallons a year)",
+        "unit": "billion gallons",
+        "items": [
+          {
+            "value": 17,
+            "label": "Data centres, on site",
+            "how": "2023, used up; Berkeley Lab",
+            "source": "lbnl_water"
+          },
+          {
+            "value": 228,
+            "label": "Data centres, with their electricity",
+            "how": "2023, used up; Hum’s sum from Berkeley Lab’s figures",
+            "source": "lbnl_water2"
+          },
+          {
+            "value": 531,
+            "label": "Golf courses",
+            "how": "2024, put on the ground; the superintendents’ survey",
+            "source": "golf_total"
+          }
+        ]
+      },
+      "why": "It’s true of the national totals. It leaves out the water used to make the electricity, and it can’t tell you about one place with little water.",
+      "dontknow": [
+        "The two sides don’t count quite the same thing. Golf’s figure is water put on the grass, and some of it soaks back into the ground. The data centres’ figure is water used up. So golf’s lead is a little smaller than it looks.",
+        "Nobody has measured the data centres’ total. The US government has not done a full count, and these figures come from a model. They are for 2023, and data centres have grown since.",
+        "How much of it is for AI. These figures are for all data centres."
+      ],
+      "next": {
+        "deeper": "drinking-water",
+        "bigger": "bottle-of-water",
+        "closer": "phoenix-water"
+      },
+      "share": "Do data centres use less water than golf courses? Yes, across the US: golf uses about 31 times as much as data centres use on site, and about 2.3 times as much with the water for their electricity. One town can be different.",
+      "cites": [
+        "golf_total",
+        "golf_applied",
+        "golf_recycled",
+        "lbnl_water",
+        "lbnl_water2",
+        "golf_lawns",
+        "or_opb_third",
+        "golf_2030",
+        "golf_none",
+        "golf_said"
+      ],
+      "lead": [
+        "golf_total",
+        "lbnl_water"
+      ],
+      "calcs": [
+        "golf_gal",
+        "golf_l",
+        "golf_x",
+        "golf_all",
+        "golf_x_all",
+        "golf_rec",
+        "golf_lawn_y"
+      ],
+      "chips": [
+        "Hum’s sums"
+      ],
+      "keys": "golf golfing course courses lawn lawns garden gardens grass sprinkler sprinklers irrigation watering almonds almond alfalfa farms farming compare compared comparison less more; golf course; golf courses; water golf; lawn watering",
+      "searched": "2027-01-01"
+    },
+    {
+      "slug": "big-tech-electricity",
+      "added": "2027-01-01",
+      "type": "how-much",
+      "cat": "The world’s total",
+      "q": "How much electricity do Google, Microsoft, Meta and Amazon use?",
+      "guess": {
+        "prompt": "In 2025, Google used about as much electricity as which of these?",
+        "options": [
+          "A small town",
+          "The city of Dublin",
+          "New Zealand",
+          "India"
+        ],
+        "right": 2
+      },
+      "result": "Google alone, about as much as New Zealand. Amazon doesn’t say",
+      "plain": "Google alone used about as much as New Zealand in 2025. Microsoft used a little less, and Meta about half as much as Google. Amazon doesn’t publish its total. None of them says how much is for AI.",
+      "reveal": "Google used 43.6 TWh in 2025, Microsoft 37 TWh in the year to June 2025, and Meta 24.8 TWh. Amazon publishes no total.",
+      "answer": "Google used 43.6 TWh of electricity in 2025, by its own report. New Zealand’s demand that year was 44.3 TWh. Microsoft used 37 TWh in its year to June 2025, and Meta used 24.8 TWh in 2025. Nearly all of it is for data centres: 97% at Google and 99% at Meta. Microsoft doesn’t give that split. Amazon didn’t say how much it used in its 2025 report, as the news site Trellis noted. All three are rising fast. Google used 37% more than the year before, Meta 35% more and Microsoft 24% more. Google now uses 2.4 times as much as in 2021. None of them says how much is for AI. Google said in 2024 that telling AI from its other work “will not be meaningful”.",
+      "world": "Together, the three used about 105 TWh. That is about 22% of the 485 TWh the IEA estimates for all the world’s data centres in 2025, though it includes the companies’ offices.",
+      "you": false,
+      "points": {
+        "title": "Electricity used in a year, by each company’s own report (TWh)",
+        "unit": "TWh",
+        "items": [
+          {
+            "value": 43.587,
+            "label": "Google",
+            "how": "2025, whole company",
+            "source": "bt_g_total"
+          },
+          {
+            "value": 37.026,
+            "label": "Microsoft",
+            "how": "July 2024 to June 2025, whole company",
+            "source": "bt_ms"
+          },
+          {
+            "value": 24.849,
+            "label": "Meta",
+            "how": "2025, whole company",
+            "source": "bt_meta"
+          }
+        ]
+      },
+      "dontknow": [
+        "Amazon’s total. Its own report for 2025 gives percentages and emissions, but no amount of electricity. It may well use the most.",
+        "How much of it is for AI. No company gives a figure.",
+        "How much is counted twice if you add OpenAI or Anthropic. Much of what they run is in these companies’ data centres, so it is already in these totals.",
+        "Exactly what each leaves out. At the sites it rents, Google counts its computers here, but not the cooling."
+      ],
+      "next": {
+        "deeper": "renewable-claims",
+        "bigger": "world-share",
+        "closer": "big-tech-emissions"
+      },
+      "share": "How much electricity does big tech use? Google 43.6 TWh in 2025, about as much as New Zealand. Microsoft 37 TWh, Meta 24.8 TWh. Amazon doesn’t publish its total, and none says how much is for AI.",
+      "cites": [
+        "bt_g_total",
+        "bt_g_dc",
+        "bt_g_37",
+        "bt_ms",
+        "bt_ms_year",
+        "bt_meta",
+        "bt_meta_dc",
+        "bt_meta_35",
+        "bt_amazon",
+        "bt_noai",
+        "bt_g_noai",
+        "ember_nz",
+        "iea_485"
+      ],
+      "lead": [
+        "bt_g_total",
+        "ember_nz"
+      ],
+      "calcs": [
+        "bt_g",
+        "bt_m",
+        "bt_f",
+        "bt_sum",
+        "bt_share",
+        "bt_g_dcshare",
+        "bt_f_dcshare",
+        "bt_ms_rise",
+        "bt_g_since"
+      ],
+      "chips": [
+        "company figures"
+      ],
+      "keys": "google microsoft meta amazon facebook alphabet aws azure apple oracle company companies corporation tech giants big tech hyperscaler hyperscalers; google electricity; microsoft electricity; meta electricity; amazon electricity; google energy; microsoft energy; meta energy; amazon energy; google power",
       "searched": "2027-01-01"
     }
   ],

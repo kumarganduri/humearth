@@ -97,6 +97,7 @@ export const RULES: [slug: string, ...all: RegExp[]][] = [
   ['can-ai-cut-emissions', AI, /\b(?:cut|reduc|lower|offset|sav)\w*/i, /emissions|carbon/i, /more\b.{0,40}\bthan|outweigh|offset|\bnet\b/i],
   ['backup-generators', DC, /\b(?:diesel|back[ -]?up|emergency|standby)[ -](?:[\w-]+ ){0,2}generators?\b/i],
   ['data-centre-noise', DC, /\b(?:noise|noisy|hum|humming|loud|decibels?)\b/i],
+  ['golf-courses', DC, /\bgolf(?:ing)?\b/i, /\bwater\w*|\bgallons?\b|\blit(?:re|er)s?\b|irrigat/i, /\b(?:less|more|fewer|than|same|as (?:much|little)|compared|dwarfs?|times)\b/i],
   ['water-pollution', DC, /\b(?:pollut|contaminat|poison|toxic|dirty|muddy|brown|sediment|nitrates?|bacteri)\w*/i, /\b(?:waters?|wells?|aquifers?|rivers?|groundwater)\b/i],
   // Not every amount of water: “cooled with reclaimed wastewater, 2 million gallons a day” got this note until 1 January 2027.
   ['drinking-water', DC, /\b(?:drinking|potable|tap|mains|municipal|fresh)[ -]?(?:[a-z]+ )?water\b/i, /^(?!.*(?:waste ?water|sewage|reclaimed|recycled|non-potable))/i],

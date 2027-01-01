@@ -294,3 +294,19 @@ by30_japan,"1,000 TWh in 2030 ÷ Japan’s 1,027.4 TWh in 2025 ≈ 97%",1000/102
 by30_gartner_x,"1,200 TWh in 2030 ÷ 447 TWh in 2025 ≈ 2.7 times (Gartner’s own figures)",1200/447,2.6846,,https://humearth.org/q/by-2030
 btc_dc_low,"485 TWh (all data centres, 2025) ÷ 190 TWh (Bitcoin’s pace in December 2025) ≈ 2.6 times",485/190,2.5526,,https://humearth.org/q/bitcoin
 btc_dc_high,"485 TWh (all data centres, 2025) ÷ 138 TWh (Bitcoin’s pace in June 2024) ≈ 3.5 times",485/138,3.5145,,https://humearth.org/q/bitcoin
+golf_gal,"1.63 million acre-feet × 325,851 gallons an acre-foot ≈ 531 billion US gallons",1.63*325851/1000,531.1,,https://humearth.org/q/golf-courses
+golf_l,"531 billion US gallons × 3.785 litres ≈ 2,010 billion litres",1.63*325851*3785/1000/1000,2010.3,,https://humearth.org/q/golf-courses
+golf_x,"531 billion gallons (golf, 2024) ÷ 17 billion (data centres, on site, 2023) ≈ 31 times",1.63*325851/1000/17,31.24,,https://humearth.org/q/golf-courses
+golf_all,17 billion gallons on site + 211 billion at power plants = 228 billion gallons (about 863 billion litres),17+211,228,,https://humearth.org/q/golf-courses
+golf_x_all,531 ÷ 228 billion gallons ≈ 2.3 times,1.63*325851/1000/(17+211),2.3295,,https://humearth.org/q/golf-courses
+golf_rec,"296,454 acre-feet of recycled water ÷ 1.63 million ≈ 18%",296454/(1.63*1e6)*100,18.19,,https://humearth.org/q/golf-courses
+golf_lawn_y,"8 billion gallons a day × 365 days ≈ 2,920 billion gallons a year",8*365,2920,,https://humearth.org/q/golf-courses
+bt_g,"Google: 43,586,600 MWh in 2025 ≈ 43.6 TWh",43586600/1000000,43.587,,https://humearth.org/q/big-tech-electricity
+bt_m,"Microsoft: 37,026,353 MWh in the year to June 2025 ≈ 37 TWh",37026353/1000000,37.026,,https://humearth.org/q/big-tech-electricity
+bt_f,"Meta: 24,849,122 MWh in 2025 ≈ 24.8 TWh",24849122/1000000,24.849,,https://humearth.org/q/big-tech-electricity
+bt_sum,"43,586,600 + 37,026,353 + 24,849,122 MWh ≈ 105 TWh for the three",(43586600+37026353+24849122)/1000000,105.46,,https://humearth.org/q/big-tech-electricity
+bt_share,"105 of the world’s data centres’ 485 TWh in 2025 ≈ 22%. The companies’ offices are in it too, about 1 to 3% at Google and Meta",(43586600+37026353+24849122)/1000000/485*100,21.74,,https://humearth.org/q/big-tech-electricity
+bt_g_dcshare,"42,415,800 ÷ 43,586,600 MWh ≈ 97% of Google’s electricity is for data centres",42415800/43586600*100,97.31,,https://humearth.org/q/big-tech-electricity
+bt_f_dcshare,"24,523,035 ÷ 24,849,122 MWh ≈ 99% of Meta’s electricity is for data centres",24523035/24849122*100,98.69,,https://humearth.org/q/big-tech-electricity
+bt_ms_rise,"37,026,353 ÷ 29,829,540 MWh ≈ 24% more than the year before (Microsoft)",(37026353/29829540-1)*100,24.13,,https://humearth.org/q/big-tech-electricity
+bt_g_since,"Google: 43,586,600 ÷ 18,058,300 MWh ≈ 2.4 times 2021",43586600/18058300,2.4137,,https://humearth.org/q/big-tech-electricity

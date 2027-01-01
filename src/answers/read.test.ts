@@ -251,6 +251,10 @@ describe('burgers and warm neighbourhoods', () => {
     for (const s of ['One burger has a bigger carbon footprint than a year of ChatGPT.', 'Your morning cup of coffee emits more carbon than a month of ChatGPT.']) expect(slugs(s), s).toContain('everyday-things');
     for (const s of ['Data centres create heat islands, residents say.', 'The data centre has made the streets around it hotter, neighbours claim.']) expect(slugs(s), s).toContain('heat-island');
   });
+  it('golf: the comparison, not every golf course', () => {
+    for (const s of ['Data centers use less water than golf courses, the lobby group says.', 'America’s golf courses use far more water than all its data centres.']) expect(slugs(s), s).toContain('golf-courses');
+    for (const s of ['The data centre would be built on a former golf course.', 'Recycled water from the data centre will go to the golf course.']) expect(slugs(s), s).not.toContain('golf-courses');
+  });
   it('stays quiet about lunch, global warming and heated homes', () => {
     for (const s of ['He asked ChatGPT for a burger recipe.', 'Staff at the AI firm get free coffee.']) expect(slugs(s), s).not.toContain('everyday-things');
     for (const s of ['The data centre will heat 2,000 homes nearby.', 'Global warming will make data centres harder to cool.']) expect(slugs(s), s).not.toContain('heat-island');

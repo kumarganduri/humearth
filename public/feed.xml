@@ -24,6 +24,22 @@
     <summary>About the same in 2025, as far as anyone can tell. Each used roughly as much as Sweden does in a year. AI is growing faster. All data centres together used about three times as much as Bitcoin.</summary>
   </entry>
   <entry>
+    <title>Do data centres use less water than golf courses?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/golf-courses" />
+    <id>https://humearth.org/q/golf-courses</id>
+    <published>2027-01-01T00:00:00Z</published>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Yes, across the US. Golf uses about 31 times as much water as data centres use on site. Count the water behind their electricity too, and it’s about twice as much. In one town, it can be the other way round.</summary>
+  </entry>
+  <entry>
+    <title>How much electricity do Google, Microsoft, Meta and Amazon use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/big-tech-electricity" />
+    <id>https://humearth.org/q/big-tech-electricity</id>
+    <published>2027-01-01T00:00:00Z</published>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Google alone used about as much as New Zealand in 2025. Microsoft used a little less, and Meta about half as much as Google. Amazon doesn’t publish its total. None of them says how much is for AI.</summary>
+  </entry>
+  <entry>
     <title>Are data centres taking Santiago’s water?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/chile" />
     <id>https://humearth.org/q/chile</id>
@@ -390,21 +406,5 @@
     <published>2026-11-14T00:00:00Z</published>
     <updated>2026-11-14T00:00:00Z</updated>
     <summary>Not much for text. A 1,000-person company asking 20 questions each per working day uses about 16% of one US home’s yearly electricity. Long documents and thinking modes add much more.</summary>
-  </entry>
-  <entry>
-    <title>How much of Virginia’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/virginia" />
-    <id>https://humearth.org/q/virginia</id>
-    <published>2026-11-14T00:00:00Z</published>
-    <updated>2026-11-14T00:00:00Z</updated>
-    <summary>About 31% in 2025, by the state’s own energy plan. A research institute put it at about a quarter in 2023. Across the whole US, data centres use about 4.7%.</summary>
-  </entry>
-  <entry>
-    <title>How much of Germany’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/germany" />
-    <id>https://humearth.org/q/germany</id>
-    <published>2026-11-14T00:00:00Z</published>
-    <updated>2026-11-14T00:00:00Z</updated>
-    <summary>About 4% of Germany’s electricity in 2025, by the estimate the government uses. More than a third of its data centres, by size, are around Frankfurt.</summary>
   </entry>
 </feed>
