@@ -13,8 +13,8 @@
 .fd-hero { max-width: 1120px; margin: 0 auto; display: grid; grid-template-rows: auto auto auto 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: 8px 32px; padding-block: 8px 24px; }
 .fd-hero h1 { font: 400 clamp(2.4rem, 5.6vw, 4.2rem)/1.04 var(--display); letter-spacing: -.005em; margin: 0; text-wrap: balance; }
 .fd-hero h1 .dc { color: var(--color-data-centres); }
-.fd-job { font: 400 clamp(1.35rem, 3.4vw, 1.7rem)/1.25 var(--display); color: var(--color-ai); margin-top: 16px !important; max-width: 40ch; text-wrap: pretty; }
-.fd-hero .find { margin-top: 20px; max-width: 540px; }
+.fd-job { font: 400 clamp(1.35rem, 3.4vw, 1.7rem)/1.25 var(--display); color: var(--color-ai); margin-top: 12px !important; max-width: 40ch; text-wrap: pretty; }
+.fd-hero .find { margin-top: 12px; max-width: 540px; } /* a 1280x720 laptop on Linux has an extra line here, and two suggestions must still fit */
 .fd-hero .find label { margin-top: 0; }
 .fd-hero .find textarea { scroll-margin-top: 44px; }
 .near-link { margin-top: 10px !important; }
