@@ -5,7 +5,7 @@ import { buttonAddress, buttonSource } from './button';
 import { bySite, csv, KEY, load, mark, markOf, references, save, search, type Entry, type Store } from './notebook';
 import { toCompare } from './compare';
 import { ASK_AGAIN, exampleFrom, whereBody } from './page';
-import { claimsIn, cleanUrl, lookFor, MAX_CLAIMS, sourceLink, spellings } from './parse';
+import { claimsIn, cleanUrl, inEnglish, isForeign, lookFor, MAX_CLAIMS, readPasted, sourceLink, spellings } from './parse';
 
 const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource;
 const brief = (t: string) => claimsIn(t).map((c) => [c.text, c.url, c.look.join('|')]);
@@ -112,4 +112,33 @@ describe('what to compare', () => {
 
 describe('the request for sources', () => {
   it('asks for a link and the words, in a length any chat takes, and the page shows all of it', () => { expect(ASK_AGAIN.length).toBeLessThan(500); expect(ASK_AGAIN).toMatch(/link to the page/); expect(ASK_AGAIN).toMatch(/word for word/); expect(ASK_AGAIN).toMatch(/say so/); expect(whereBody('x')).toContain(ASK_AGAIN); });
+});
+
+describe('answers in other languages', () => {
+  const href = (t: string) => decodeURIComponent(claimsIn(t)[0]!.href);
+  it('a decimal comma is a decimal, and an English page is searched for the English spelling', () => {
+    const h = href(`Una pregunta gasta 0,34 Wh [x](${A}).`); expect(h).toContain('text=0.34 Wh'); expect(h).toContain('text=0,34 Wh'); expect(brief(`Una pregunta gasta 0,34 Wh [x](${A}).`)[0]![2]).toBe('0,34 Wh');
+    expect(href(`Usaron el 1,5 % de la electricidad del mundo [x](${A}).`)).toContain('text=1.5%'); expect(href(`Entrenar GPT-3 gastó 1.287 MWh de electricidad en los cálculos [x](${A}).`)).toContain('text=1,287 MWh');
+    expect(href(`El centro usa 4 millones de litros al día, según la empresa [x](${A}).`)).toMatch(/text=4 million&text=4 millones/); expect(href(`La red necesita 7 300 millones de dólares en los próximos años [x](${A}).`)).toContain('text=7,300 million');
+    expect(href(`Die Rechenzentren brauchen 2,5 Milliarden Euro und 21,3 TWh [x](${A}).`)).toContain('text=2.5 billion');
+  });
+  it('an English text is read as before, and a name’s number is not a figure', () => {
+    expect(isForeign('The plant uses 1.287 MWh in an hour.')).toBe(false); expect(inEnglish('1.287')).toBe('1.287'); expect(inEnglish('1,287')).toBe('1,287'); expect(inEnglish('1.287', true)).toBe('1,287'); expect(inEnglish('0,125')).toBe('0.125');
+    expect(claimsIn(`Training GPT-3 took 1,287 MWh [x](${A}).`)[0]!.also).toEqual([]);
+  });
+});
+
+describe('what an answer doesn’t back up', () => {
+  it('lists statements with a figure and no link, but not ones whose link comes right after', () => {
+    const r = readPasted(`In Ireland data centres used 22% of the power. In the Netherlands it was 5% [CBS](${A}). Texas used 21.8 TWh. [EPRI](${B}) It began in 2019. There are 3 reasons.`);
+    expect(r.claims).toHaveLength(2); expect(r.bare).toEqual(['In Ireland data centres used 22% of the power.']);
+  });
+  it('takes addresses without https, in the text and in a link', () => {
+    expect(claimsIn('It was 4.4% in 2023 (www.energy.gov/articles/x).')[0]).toMatchObject({ url: 'https://www.energy.gov/articles/x', text: 'It was 4.4% in 2023.' }); expect(claimsIn('It was 4.4% in 2023, says energy.gov/articles/x.')[0]!.url).toBe('https://energy.gov/articles/x');
+    expect(claimsIn('It was 4.4% [DOE](www.energy.gov/x).')[0]!.url).toBe('https://www.energy.gov/x');
+    expect(readPasted('Write to me@energy.gov and/or the office. It was 4.4% in kWh/day, or 5.5 km/h. OpenAI.com says 3%.').claims).toEqual([]);
+    expect(claimsIn(`It was 4.4% [energy.gov/x](${A}).`).map((c) => c.url)).toEqual([A]);
+  });
+  it('names links that can’t be opened', () => { const r = readPasted(`It was 23% (htp://www.cso.ie/x) and 24% (https:/b.example/y). It was 25% [x](${A}).`); expect(r.broken).toEqual(['htp://www.cso.ie/x', 'https:/b.example/y']); expect(r.claims).toHaveLength(1); });
+  it('says how many claims there were when it stops', () => { const r = readPasted(Array.from({ length: 70 }, (_, i) => `Site ${i} used ${i + 10}.5% of it [x](${A}).`).join(' ')); expect([r.claims.length, r.of]).toEqual([MAX_CLAIMS, 70]); });
 });

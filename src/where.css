@@ -28,3 +28,6 @@
 @media (hover: none) and (pointer: coarse) and (max-width: 767px) { .wh-bar { display: none; } }
 /* The request to paste back to an AI. */
 .wh-ask { margin: 0 0 12px; padding: 12px 16px; border-left: 2px solid var(--color-data-centres); background: var(--color-surface); }
+/* What had no link, or a broken one: under the claims, quieter than they are. */
+.wh-rest { display: grid; gap: 12px; margin-top: 12px; }
+.wh-rest > * { margin: 0; min-width: 0; overflow-wrap: anywhere; }

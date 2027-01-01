@@ -9,7 +9,7 @@ import { sayer } from './answers/say';
 import { buttonAddress, buttonSource } from './where/button';
 import { toCompare } from './where/compare';
 import { bySite, csv, load, mark, markOf, references, save, search, WORDS, type Entry, type Mark } from './where/notebook';
-import { claimsIn, markdownOf, MAX_TEXT, type Claim } from './where/parse';
+import { claimsIn, markdownOf, MAX_TEXT, readPasted, type Claim } from './where/parse';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const box = $<HTMLTextAreaElement>('wh-in'), out = $('wh-out'), book = $('wh-book'), list = $('wb-list'), q = $<HTMLInputElement>('wb-q'), done = $('wb-done'), say = sayer('wh-say');
@@ -37,7 +37,7 @@ function row(c: Claim, i: number): HTMLElement {
   // The verdict comes after the look: a lit-up number convinces people even when it is about something else.
   const then = el('div', '', 'wh-then'), k = toCompare(c.text, c.look); then.hidden = markOf(notes, { claim: c.text, url: c.url }) === null;
   const ask = el('p', c.kind === 'none' ? 'Read it there. ' : 'Now read the whole sentence that lit up. '); if (k.must.length) { ask.append('Is it also about '); k.must.forEach((x, j) => ask.append(j ? (j === k.must.length - 1 ? ' and ' : ', ') : '', el('b', x))); ask.append('? '); }
-  if (k.soft.length) ask.append('Does it say ', el('b', `“${k.soft.join('” and “')}”`), ' too? '); if (c.kind !== 'none') ask.append('If nothing lit up, search the page for it yourself: it may be there in other words.');
+  if (k.soft.length) ask.append('Does it say ', el('b', `“${k.soft.join('” and “')}”`), ' too? '); if (c.kind !== 'none') ask.append('If nothing lit up, search the page for it yourself: it may be there in other words. No such page? The AI may have made the link up.');
   then.append(ask, marks({ claim: c.text, url: c.url })); s.append(then);
   const opened = () => { then.hidden = false; }; for (const a of s.querySelectorAll('a')) { a.addEventListener('click', opened); a.addEventListener('auxclick', opened); }
   return s;
@@ -64,13 +64,26 @@ async function copyAsk(done: HTMLElement): Promise<void> {
   catch { getSelection()?.selectAllChildren($('wh-ask')); done.textContent = 'Your browser didn’t allow it. Select the words and copy them.'; }
 }
 $('wh-copy').addEventListener('click', () => void copyAsk($('wh-copied')));
+/** The request, with its button. */
+function askAgain(): HTMLElement {
+  const w = el('div'), b = el('button', 'Copy the request', 'btn solid'), p = el('p', '', 'wh-do'), d = el('span', '', 'muted'); b.type = 'button'; d.setAttribute('role', 'status');
+  b.addEventListener('click', () => void copyAsk(d)); p.append(b, ' ', d); w.append(el('blockquote', $('wh-ask').textContent!, 'wh-ask'), p); return w;
+}
+/** The same text in the news reader, which needs no links. It travels after the #, which browsers never send to a server. */
+function toRead(text: string): HTMLElement {
+  const p = el('p', 'Hum can still look for claims it has checked: '), a = el('a', 'read this answer with Hum'); a.href = `/read#t=${encodeURIComponent(text.slice(0, 20_000))}`; p.append(a, '.'); return p;
+}
+const plural = (n: number, one: string, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
 function show(text: string, focus = true): void {
-  shown = claimsIn(text); out.hidden = false; const rows = shown.map(row);
-  const h = el('h2', shown.length ? `${shown.length} claim${shown.length === 1 ? '' : 's'} with a source` : 'No links in there'); h.tabIndex = -1;
-  out.replaceChildren(h, ...(shown.length ? rows : [el('p', 'Copy the answer from the page itself, so its links come along. If it had none, ask again with this:'), (() => { const q = el('blockquote', $('wh-ask').textContent!, 'wh-ask'), b = el('button', 'Copy the request', 'btn solid'), p = el('p', '', 'wh-do'), d = el('span', '', 'muted'); b.type = 'button'; d.setAttribute('role', 'status'); b.addEventListener('click', () => void copyAsk(d)); p.append(b, ' ', d); const w = el('div'); w.append(q, p); return w; })(), (() => { const p = el('p', 'You can still paste it into '), a = el('a', 'Read it with Hum'); a.href = '/read'; p.append(a, ', which knows the claims Hum has checked.'); return p; })()]));
+  const { claims, of, bare, broken } = readPasted(text); shown = claims; out.hidden = false; const rows = shown.map(row), rest: HTMLElement[] = [];
+  const h = el('h2', shown.length ? `${plural(of, 'claim')} with a link` : 'No links in there'); h.tabIndex = -1;
+  if (of > shown.length) rest.push(el('p', `These are the first ${shown.length}. Paste the rest of the answer on its own to see the others.`));
+  if (broken.length) { const w = el('section', '', 'wh-rest'), u = el('ul', '', 'plain'); u.append(...broken.slice(0, 10).map((x) => el('li', x.slice(0, 200)))); w.append(el('h3', `${plural(broken.length, 'link')} that can’t be opened`), el('p', 'They aren’t real web addresses, so they back up nothing.'), u); rest.push(w); }
+  if (shown.length && bare.length) { const w = el('section', '', 'wh-rest'), u = el('ul', '', 'plain'); u.append(...bare.slice(0, 20).map((x) => el('li', x))); w.append(el('h3', `${plural(bare.length, 'statement')} with a number and no link`), u, ...(bare.length > 20 ? [el('p', `And ${bare.length - 20} more.`)] : []), el('p', 'The source may be a link nearby. If not, ask the AI:'), askAgain()); rest.push(w); }
+  out.replaceChildren(h, ...(shown.length ? rows : [el('p', 'Copy the answer from the page itself, so its links come along. If it had none, ask again with this:'), askAgain(), toRead(text)]), ...rest);
   void known(text, rows);
   if (focus) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start' }); }
-  say(h.textContent!);
+  say([h.textContent!, ...[...out.querySelectorAll('.wh-rest h3')].map((x) => x.textContent!)].join('. '));
 }
 function draw(): void {
   book.hidden = !notes.length; if (!notes.length) return;

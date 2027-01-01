@@ -42,7 +42,8 @@ export function whereBody(example: string, src?: AnswersSource): string {
 <ul class="plain">
 <li><b>It lights up:</b> the number is there. Now read the whole sentence. Is it the same year, the same place, the same thing? “Up to 23%” isn’t “23%”. Hum lists what to compare, and asks for your verdict only after you’ve looked.</li>
 <li><b>Nothing lights up:</b> the page puts it in other words, or doesn’t say it. That’s the moment to look yourself.</li>
-<li><b>It lights up somewhere else:</b> the same number about something different. That is how many wrong citations look.</li></ul>
+<li><b>It lights up somewhere else:</b> the same number about something different. That is how many wrong citations look.</li>
+<li><b>The page doesn’t exist:</b> the AI may have made the link up. Pages do move, so search the site for the title before you decide.</li></ul>
 <h2>How well it works</h2>
 <p>Hum tried it on its own claims, each worded differently from its source. On 16 real pages, one press put the right sentence on the screen 10 times. Twice it stopped somewhere else, and 4 times nothing moved, though the sentence was there. So a page where nothing lights up is a warning, not proof. <a href="https://github.com/kumarganduri/humearth/blob/main/docs/sources/show-me-where.md" rel="noopener noreferrer">How it was measured</a>.</p>
 <ul class="plain"><li>It needs a recent browser: Chrome, Edge, Safari from version 16.1, or Firefox from 131.</li><li>In a PDF, some browsers open the search box with the number, and some only open the file.</li><li>A few sites build their page so late that nothing can light up. Search the page for the number there.</li></ul>

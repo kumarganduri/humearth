@@ -25,7 +25,7 @@ export function cleanUrl(raw: string): string | null {
 /** Sentence ends, but not after "U.S.", "No.", "3." at a line's start, or inside a number. */
 function sentences(line: string): string[] {
   const out: string[] = []; let from = 0;
-  for (const m of line.matchAll(/[.!?]["”’)\]*]*(?:\s*\u0001\d+\u0002)*\s+(?=[\p{Lu}\d“"‘([*])/gu)) {
+  for (const m of line.matchAll(/[.!?]["”’)\]*]*(?:\s*\u0001\d+\u0002)*\s+(?=[\p{Lu}\d“"‘([*¿¡])/gu)) {
     // Only the few characters before the stop are looked at: the whole line each time made a long one slow.
     if (/\b(?:[A-Z]|No|Nos|vs|approx|ca|Dr|Mr|Ms|Mrs|St|Inc|Ltd|Co|Fig|p|pp|e\.g|i\.e|etc)$/.test(line.slice(Math.max(from, m.index - 12), m.index)) || (m.index - from < 40 && /^\s*\d+$/.test(line.slice(from, m.index)))) continue;
     out.push(line.slice(from, m.index + m[0].length)); from = m.index + m[0].length;
@@ -37,30 +37,52 @@ const SMALL = new Set('the a an and or of in on at to for from by with as is are
 const esc = (s: string) => encodeURIComponent(s).replace(/-/g, '%2D'); // a bare "-" means something in a fragment
 
 const LONG: Record<string, string> = { Wh: 'watt-hour', kWh: 'kilowatt-hour', MWh: 'megawatt-hour', GWh: 'gigawatt-hour', TWh: 'terawatt-hour', kW: 'kilowatt', MW: 'megawatt', GW: 'gigawatt', km: 'kilometre', kg: 'kilogram' };
+const PCT = /^\s?(?:%|per ?cent\b|por ciento\b|por cento\b|per cento\b|pour cent\b|Prozent\b|procent\b)/i;
+/** "Million" and "billion" in the languages answers come in. Spanish "billones" is a trillion, so it stays out. */
+const MANY = /^\s?(?:(millions?\b|mill(?:ones|ón)(?![\p{L}])|Millionen\b|miljoen\b|milh(?:ões|ão)(?![\p{L}]))|(billions?\b|mil millones\b|mil milhões(?![\p{L}])|milliards?\b|Milliarden?\b|miljard\b|bilh(?:ões|ão)(?![\p{L}]))|(trillion|thousand)\b)/iu;
+const many = (after: string) => { const m = MANY.exec(after); return m ? { en: m[1] ? 'million' : m[2] ? 'billion' : m[3]!.toLowerCase(), said: m[0].trim() } : null; };
+/** A number as an English page writes it: "0,34" is 0.34 and, in a text in such a language, "1.287" is 1,287. */
+export function inEnglish(n: string, foreign = false): string {
+  const t = n.replace(/[ \u00a0\u202f]/g, '');
+  if (t !== n) return Number(t.replace(',', '.')).toLocaleString('en-US', { maximumFractionDigits: 6 });
+  if (foreign && /^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(t) && !/^0/.test(t)) return t.replace(/\./g, '\u0000').replace(',', '.').replace(/\u0000/g, ',');
+  return /^(?:\d+,\d{1,2}|0,\d+)$/.test(t) ? t.replace(',', '.') : t;
+}
+/** A sentence in a language that writes decimals with a comma: two of its little words, and none of English's. */
+const LITTLE = new Set('el la los las del un una por que en der die das und ist ein eine von le les des du est het een van op os um uma em il di per'.split(' ')), ENGLISH = new Set(['the', 'of', 'and', 'by', 'were', 'was']);
+export function isForeign(s: string): boolean { const w = s.toLowerCase().split(/[^\p{L}]+/u); return !w.some((x) => ENGLISH.has(x)) && w.filter((x) => LITTLE.has(x)).length >= 2; }
 /** The ways a page may write the same number. */
-export function spellings(n: string, after: string): string[] {
-  const pct = /^\s?(?:%|per ?cent\b)/i.test(after), big = /^\s?(million|billion|trillion|thousand)\b/i.exec(after)?.[1]?.toLowerCase(), unit = /^\s?([kMGT]?Wh|[kMG]W|km|kg|°C|litres?|liters?|gallons?|tonnes?|tons?|people|homes|jobs)\b/.exec(after)?.[1];
-  const forms = new Set<string>([n]), plain = n.replace(/,/g, ''); if (/^\d{4,}$/.test(plain)) forms.add(Number(plain).toLocaleString('en-US'));
+export function spellings(n: string, after: string, said = n): string[] {
+  const pct = PCT.test(after), lot = many(after), big = lot?.en, unit = /^\s?([kMGT]?Wh|[kMG]W|km|kg|°C|litres?|liters?|gallons?|tonnes?|tons?|people|homes|jobs)\b/.exec(after)?.[1];
+  const forms = new Set<string>([n, said]), plain = n.replace(/,/g, ''); if (/^\d{4,}$/.test(plain)) forms.add(Number(plain).toLocaleString('en-US'));
   const all = [...forms];
   if (pct) return all.flatMap((x) => [`${x}%`, `${x} percent`, `${x} per cent`, `${x} %`]);
-  if (big) return all.flatMap((x) => [`${x} ${big}`, `${x}${big[0]}n`, `${x}${big[0]!.toUpperCase()}`]);
+  if (big) return [...new Set(all.flatMap((x) => [`${x} ${big}`, ...(/^(?:million|billion|trillion|thousand)$/i.test(lot!.said) ? [] : [`${x} ${lot!.said}`]), `${x}${big[0]}n`, `${x}${big[0]!.toUpperCase()}`]))];
   if (unit) return [...all.flatMap((x) => [`${x} ${unit}`, `${x}${unit}`, ...(LONG[unit] ? [`${x} ${LONG[unit]}`, `${x} ${LONG[unit]}s`] : [])]), ...(n.length > 2 ? all : [])];
   return all;
 }
 /** What to look for, best first. */
-const numbersIn = (sentence: string) => [...sentence.matchAll(/(^|[^\p{L}\d.,])(\d+(?:,\d{3})*(?:\.\d+)?)(?![\d\p{L}]*\p{L}{3})/gu)].map((m) => { const end = m.index + m[0].length; return { n: m[2]!, after: sentence.slice(end, end + 14) }; });
-const shownAs = (x: { n: string; after: string }) => (/^\s?(?:%|per ?cent)/i.test(x.after) ? `${x.n}%` : /^\s?(?:million|billion|trillion|thousand|[kMGT]?Wh|[kMG]W)\b/i.test(x.after) ? `${x.n} ${x.after.trim().split(/[\s,.;:)]/)[0]}` : x.n);
+interface Num { n: string; said: string; after: string }
+function numbersIn(sentence: string): Num[] {
+  const foreign = isForeign(sentence);
+  // "GPT-3", "COP-30": the number of a name is not a figure.
+  return [...sentence.matchAll(foreign ? /(^|[^\p{L}\d.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)(?:,\d+)?|\d+(?:[.,]\d+)*)(?![\d\p{L}]*\p{L}{3})/gu : /(^|[^\p{L}\d.,])(\d+(?:,\d{3})*(?:\.\d+|,\d{1,2}(?!\d))?)(?![\d\p{L}]*\p{L}{3})/gu)]
+    .filter((m) => !(/[-‑–]/.test(m[1]!) && /\p{L}$/u.test(sentence.slice(Math.max(0, m.index - 1), m.index))))
+    .map((m) => { const end = m.index + m[0].length; return { n: inEnglish(m[2]!, foreign), said: m[2]!, after: sentence.slice(end, end + 16) }; });
+}
+const shownAs = (x: Num) => (PCT.test(x.after) ? `${x.said}%` : many(x.after) ? `${x.said} ${many(x.after)!.said}` : /^\s?(?:[kMGT]?Wh|[kMG]W)\b/i.test(x.after) ? `${x.said} ${x.after.trim().split(/[\s,.;:)]/)[0]}` : x.said);
+// A year alone is on every page. A number with a unit says more than a bare one, and a long one more than a short one.
+const worth = (x: Num) => (PCT.test(x.after) || many(x.after) || /^\s?(?:[kMGT]?Wh|[kMG]W)/i.test(x.after) ? 3 : 0) + (/[.,]/.test(x.n) ? 2 : 0) + Math.min(2, x.n.length - 1);
+const isYear = (x: Num) => /^(?:1[89]|20)\d\d$/.test(x.n) && worth(x) < 3;
 export function lookFor(sentence: string): Pick<Claim, 'look' | 'kind'> & { terms: string[] } {
   const quotes = [...sentence.matchAll(/[“"]([^“”"]{12,300})[”"]/g)].map((m) => m[1]!.replace(/[.,;…]+$/, '').trim()).filter((q) => q.split(/\s+/).length >= 3);
   if (quotes.length) return { kind: 'quote', look: quotes.slice(0, 2), terms: quotes.slice(0, 2) };
   const nums = numbersIn(sentence);
-  // A year alone is on every page. A number with a unit says more than a bare one, and a long one more than a short one.
-  const worth = (x: { n: string; after: string }) => (/^\s?(?:%|per ?cent|million|billion|trillion|[kMGT]?Wh|[kMG]W)/i.test(x.after) ? 3 : 0) + (/[.,]/.test(x.n) ? 2 : 0) + Math.min(2, x.n.length - 1);
-  const good = nums.filter((x) => !(/^(?:1[89]|20)\d\d$/.test(x.n) && worth(x) < 3) && worth(x) > 0).sort((a, b) => worth(b) - worth(a));
+  const good = nums.filter((x) => !isYear(x) && worth(x) > 0).sort((a, b) => worth(b) - worth(a));
   // Only the strongest: a weak second term ("12") lights up somewhere on any page, opens it in the wrong place, and
   // spoils the warning of a page where nothing lights up.
   good.splice(good.length > 1 && worth(good[1]!) >= 2 ? 2 : 1);
-  if (good.length) return { kind: 'number', look: good.map(shownAs), terms: good.flatMap((x) => spellings(x.n, x.after)) };
+  if (good.length) return { kind: 'number', look: good.map(shownAs), terms: good.flatMap((x) => spellings(x.n, x.after, x.said)) };
   // No number: a name of two words or more, else the rarest-looking words.
   const names = [...sentence.replace(/^\W*\p{L}+/u, '').matchAll(/(?:\p{Lu}[\p{L}’'-]+)(?:\s+(?:of|the|and|de|von)?\s*\p{Lu}[\p{L}’'-]+)+/gu)].map((m) => m[0]).slice(0, 2);
   if (names.length) return { kind: 'name', look: names, terms: names };
@@ -100,16 +122,25 @@ export function markdownOf(body: { childNodes: ArrayLike<unknown> }): string {
 }
 
 export const MAX_TEXT = 60_000, MAX_CLAIMS = 60;
-export function claimsIn(input: string): Claim[] {
+/** `bare`: sentences that state a figure with no link beside them. `broken`: what looks like an address and isn't one. `of`: claims there were before the cap. */
+export interface Pasted { claims: Claim[]; of: number; bare: string[]; broken: string[] }
+export const claimsIn = (input: string): Claim[] => readPasted(input).claims;
+/** An address written without its https://: "www.energy.gov/x", "energy.gov/articles/x". Never an email address or "and/or". */
+const SHORT = /\u0003[^\u0004]{0,700}\u0004|(^|[\s(<[])((?:www\.(?:[a-z\d-]+\.)+[a-z]{2,}|(?:[a-z\d-]+\.)+(?:com|org|gov|net|edu|int|io|eu|uk|ie|de|es|fr|nl|ca|au|mx|cl|br|in))(?:\/[^\s<>"'`\]]*)?)(?![\w@])/gi;
+const WRONG = /(^|[\s(<[])((?:ht{1,3}ps?|ttps?|hhttps?)(?::\/{0,3}|\/\/)[^\s<>"'`\])]{3,300})/gi;
+export function readPasted(input: string): Pasted {
+  const broken: string[] = []; let of = 0;
   let text = input.slice(0, MAX_TEXT).replace(/\r/g, '').replace(/[\u0001\u0002]/g, '').replace(/[^\S\n]{2,}/g, ' ');
   // Every "anything up to a bracket" below has a limit, so text made of nothing but brackets can’t freeze the page.
-  const urls: string[] = [], keep = (raw: string) => { const u = cleanUrl(raw); if (!u) return ' '; let i = urls.indexOf(u); if (i < 0) i = urls.push(u) - 1; return `\u0001${i}\u0002`; };
+  const urls: string[] = [], keep = (raw: string) => { const u = cleanUrl(raw); if (!u) { if (/^https?:/.test(raw) && !broken.includes(raw)) broken.push(raw); return ' '; } let i = urls.indexOf(u); if (i < 0) i = urls.push(u) - 1; return `\u0001${i}\u0002`; };
+  text = text.replace(/\]\(\s*www\./gi, '](https://www.').replace(WRONG, (all, a: string, u: string) => { if (/^https?:\/\/[^/]/i.test(u)) return all; if (!broken.includes(u)) broken.push(u); return `${a} `; });
   // Footnotes at the end: "[1]: https://…", "[1] Title https://…", "1. Title: https://…"
   const notes = new Map<string, string[]>();
   text = text.split('\n').map((l) => { const m = /^\s*(?:\[\^?(\d{1,3})\]:?|(\d{1,3})[.)])\s+(.*)$/.exec(l), found = m && [...m[3]!.matchAll(URL_)].map((x) => cleanUrl(x[0])).filter((x): x is string => !!x); if (!m || !found?.length || m[3]!.replace(URL_, '').replace(/\[[^\]]{0,300}\]\(\s*\)/g, '').trim().split(/\s+/).length > 25) return l; notes.set((m[1] ?? m[2])!, found); return ''; }).join('\n');
   text = text.replace(/[\u0003\u0004]/g, '').replace(/!\[[^\]]{0,600}\]\([^)]{0,4000}\)/g, ' ')
     .replace(/\[((?:[^[\]]|\[[^\]]{0,300}\]){0,600})\]\(\s*<?(https?:\/\/(?:[^\s()<>]|\([^\s()<>]*\))+)>?(?:\s+"[^"]*")?\s*\)/g, (_, label: string, u: string) => `\u0003${label.replace(/[\u0003\u0004]/g, '')}\u0004${keep(u)}`)
     .replace(URL_, (u) => { const tail = /[).,;:!?]+$/.exec(u.slice(-40))?.[0] ?? ''; return `${keep(u)}${cleanUrl(u) && u.endsWith(tail) && !/\)$/.test(cleanUrl(u)!) ? tail : ''}`; })
+    .replace(SHORT, (all, a: string | undefined, u: string | undefined) => { if (!u || (!/^www\./i.test(u) && !u.includes('/'))) return all; const tail = /[).,;:!?]+$/.exec(u)?.[0] ?? '', at = keep(`https://${u.slice(0, u.length - tail.length)}`); return at === ' ' ? all : `${a}${at}${tail}`; })
     .replace(/\[\^?(\d{1,3}(?:\s*[,–-]\s*\d{1,3})*)\]|【(\d{1,3})[^】]{0,80}】/g, (all, a: string, b: string) => { const ks = (a ?? b).split(/\s*[,–-]\s*/).filter((k) => notes.has(k)); return ks.length ? ks.flatMap((k) => notes.get(k)!).map(keep).join('') : all; });
   // A link's words: part of the sentence ("the [new report](…) says"), or only the name of the source ("… of its power [CSO](…).")?
   // Only a name when it is short, stands before a stop, another link or a new sentence, and nothing before it leads into it ("by the …").
@@ -120,20 +151,22 @@ export function claimsIn(input: string): Claim[] {
     const stops = /^\s*(?:$|\n|[.,;:!?)\]]|\u0003|\u0001|\p{Lu})/u.test(after), begins = /(?:^|\n)\W*$/.test(before);
     return marker || (short && stops && !begins && !LEADS.test(before) && !/\d/.test(label)) ? link : `${label}${link}`;
   }).replace(/[\u0003\u0004]/g, '');
-  const out: Claim[] = [], seen = new Set<string>();
+  const out: Claim[] = [], seen = new Set<string>(), bare: string[] = [];
   for (const line of text.split('\n')) {
     let last = '';
     for (const s of sentences(line)) {
       const links = [...s.matchAll(/\u0001(\d+)\u0002/g)].map((m) => urls[Number(m[1])]!), own = s.replace(/\s*\u0001\d+\u0002/g, '').replace(/[*_`#>]+/g, '').replace(/\(\s*[,;]?\s*\)|\[\s*\]/g, '').replace(/^\s*(?:[-•–]|\d{1,2}[.)])\s+/, '').replace(/\s+([.,;:!?])/g, '$1').replace(/\s+/g, ' ').trim();
       const said = (own.match(/[\p{L}\d]+/gu) ?? []).length >= 3 && /\p{L}{2}/u.test(own) ? own : ''; if (said) last = said;
+      if (links.length && !said) { const i = bare.lastIndexOf(last); if (i >= 0) bare.splice(i, 1); }
+      else if (said && !links.length && numbersIn(said).some((x) => !isYear(x) && worth(x) >= 2) && !bare.includes(said)) bare.push(said);
       const claim = said || last; if (!claim) continue; // a link after the full stop belongs to the sentence before it
       for (const url of new Set(links)) {
-        const k = `${claim}\n${url}`; if (seen.has(k) || out.length >= MAX_CLAIMS) continue; seen.add(k);
+        const k = `${claim}\n${url}`; if (seen.has(k)) continue; seen.add(k); of++; if (out.length >= MAX_CLAIMS) continue;
         const { look, kind, terms } = lookFor(claim);
-        const also = numbersIn(claim).filter((x, i, l) => l.findIndex((y) => y.n === x.n) === i && !/^(?:1[89]|20)\d\d$/.test(x.n) && !look.includes(shownAs(x))).slice(0, 5).map((x) => ({ look: shownAs(x), href: sourceLink(url, spellings(x.n, x.after)) }));
+        const also = numbersIn(claim).filter((x, i, l) => l.findIndex((y) => y.n === x.n) === i && !/^(?:1[89]|20)\d\d$/.test(x.n) && !look.includes(shownAs(x))).slice(0, 5).map((x) => ({ look: shownAs(x), href: sourceLink(url, spellings(x.n, x.after, x.said)) }));
         out.push({ text: claim, url, host: new URL(url).hostname.replace(/^www\./, ''), look, kind, href: sourceLink(url, terms), also: kind === 'none' ? [] : also });
       }
     }
   }
-  return out;
+  return { claims: out, of, bare, broken };
 }
