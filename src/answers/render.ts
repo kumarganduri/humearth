@@ -10,6 +10,7 @@
 
 import { shown } from '../lots/code';
 import { lotPath } from '../lots/words';
+import { isSum } from './lead';
 import { answerUrl, dateWords, endStop, energy, esc, homesData, ICON, REPO, sentencesOf, SITE, topicSlug } from './bits';
 import { needsClaim } from './og';
 import { replySection } from './reply';
@@ -126,9 +127,10 @@ export function calcsHtml(keys: string[], calcs: Record<string, Calc>): string {
   return `<h2 class="sums-h">Hum’s sums</h2><ul class="sums">${keys.map((k) => `<li class="num">${esc(calcs[k]!.text)}</li>`).join('')}</ul>`;
 }
 
-export function citeText(a: Answer, sources: Record<string, AnswerSource>, code?: string): string {
-  const first = sources[a.cites[0]!]!;
-  return `${first.publisher}, as quoted in Hum, “${a.q}”, ${SITE}${answerUrl(a.slug)} (quote checked ${dateWords(first.retrieved)}${code ? `; number code Hum ${shown(code)}` : ''}).`;
+export function citeText(a: Answer, src: Pick<AnswersSource, 'sources' | 'calcs'>, code?: string): string {
+  const led = a.lead.map((k) => src.sources[k]!), who = [...new Set(led.map((s) => s.publisher))], read = led.map((s) => s.retrieved).sort()[0]!;
+  const from = `${isSum(a, src.sources, src.calcs) ? 'Hum’s sum, from ' : ''}${who.join('; and ')}`;
+  return `${from}, as quoted in Hum, “${a.q}”, ${SITE}${answerUrl(a.slug)} (${led.length > 1 ? 'quotes' : 'quote'} checked ${dateWords(read)}${code ? `; number code Hum ${shown(code)}` : ''}).`;
 }
 
 /** The result in words, for link previews and pictures' alt text: the claim where the question isn't it, Hum's verdict,
@@ -295,7 +297,7 @@ ${a.rung ? `<details><summary>How big is that?</summary><div>${ladderHtml(src.la
 ${a.why ? `<details><summary>${a.stamp === 'NO' || a.stamp === 'PARTLY' ? 'Why the claim misleads' : 'Behind the answer'}</summary><div><p>${esc(a.why)}</p></div></details>` : ''}
 <details><summary>What nobody knows yet</summary><div><ul class="plain">${a.dontknow.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>${a.searched ? `<p class="muted">Hum last searched for these on ${dateWords(a.searched)}. Seen a newer report? <a href="${REPO}/issues/new" rel="noopener noreferrer">Tell Hum</a>.</p>` : ''}</div></details>
 <details><summary>Sources (${a.cites.length})</summary><div>${sourcesHtml(a.cites, src.sources)}${calcsHtml(a.calcs, src.calcs)}</div></details>
-<details><summary>Cite this</summary><div><p>${esc(citeText(a, src.sources, src.codes?.[a.slug]))}</p><p class="muted">Cite the original source first; Hum is where you found it.</p></div></details>
+<details><summary>Cite this</summary><div><p>${esc(citeText(a, src, src.codes?.[a.slug]))}</p><p class="muted">Cite the original source first; Hum is where you found it.</p></div></details>
 <details class="no-print"><summary>Put this on your site</summary><div><p>This code shows the answer’s card with a link back to its sources.</p><pre class="embed" id="embed-code" tabindex="0"><code>${esc(embedCode(a))}</code></pre><p class="js-only"><button type="button" class="btn" data-copy="embed-code">Copy the code</button> <span class="muted" id="embed-done" aria-live="polite"></span></p><p class="muted">The card is a plain picture and a link. No script from Hum runs on your page, and Hum sets no cookies.</p></div></details>
 ${UNITS_HTML}
 </div>

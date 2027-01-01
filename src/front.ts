@@ -136,7 +136,7 @@ async function startGlobe() {
       tracked: new Set(countries.countries.map((c) => c.name)),
       reduceMotion: reduceMotion(),
       centred: true,
-      label: 'The Earth at night. Countries that use less electricity than the world’s data centres are lit, and the biggest data-centre hubs glow.',
+      label: 'The Earth at night. Of the big electricity users Hum compares, those that use less than the world’s data centres are lit, and the biggest data-centre hubs glow.',
       onPick: () => {},
       onSpinChange: show,
     });

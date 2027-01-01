@@ -4,6 +4,12 @@
   "corrections": [
     {
       "date": "2027-01-01",
+      "page": "/press",
+      "pageName": "For journalists",
+      "text": "“Cite this” on about fifty answers credited one of the answer’s sources, but not the one behind its headline figure. For the 650 early deaths linked to data centres’ air pollution, for example, it named a satellite study that has no such figure. Each answer now names the source of its figure, or says the sum is Hum’s. If you copied one before 1 January 2027, please copy it again."
+    },
+    {
+      "date": "2027-01-01",
       "slug": "coal-kept-open",
       "numberStood": true,
       "text": "The answer said the US government’s papers for most of the other coal plants don’t mention data centres. That is true of its announcements, but Hum had not read the orders themselves. The current ones, for plants in Washington, Colorado, Florida, Indiana and Minnesota, all name data centres, among other reasons. The verdict, “Partly”, stays."
@@ -11078,7 +11084,7 @@
       "checked": "page"
     },
     "phx_ceres_now": {
-      "publisher": "Grist, same article, reporting the Ceres analysis, March 2026",
+      "publisher": "Grist, reporting the Ceres analysis, March 2026",
       "quote": "An analysis from the sustainability advocacy organization Ceres estimated that the data centers active in Phoenix last summer used around 385 million gallons of water per year.",
       "url": "https://grist.org/technology/arizona-water-data-centers-semiconducters",
       "retrieved": "2026-12-13",
@@ -11102,7 +11108,7 @@
       "checked": "page"
     },
     "phx_az_share": {
-      "publisher": "Circle of Blue, same article, citing Bluefield Research, April 2025",
+      "publisher": "Circle of Blue, citing Bluefield Research, April 2025",
       "quote": "It’s less than a tenth of one percent of the state’s annual water use.",
       "url": "https://www.circleofblue.org/2025/supply/data-centers-a-small-but-growing-factor-in-arizonas-water-budget/",
       "retrieved": "2026-12-13",
@@ -11110,7 +11116,7 @@
       "checked": "page"
     },
     "phx_ceres_future": {
-      "publisher": "Grist, same article, reporting the Ceres projection, March 2026",
+      "publisher": "Grist, reporting the Ceres projection, March 2026",
       "quote": "Ceres projected that the metropolitan’s data center water consumption could grow tenfold to around 3.8 billion gallons per year.",
       "url": "https://grist.org/technology/arizona-water-data-centers-semiconducters",
       "retrieved": "2026-12-13",
@@ -11118,7 +11124,7 @@
       "checked": "page"
     },
     "phx_metro_share": {
-      "publisher": "Grist, same article (Grist's own comparison against regional water totals), March 2026",
+      "publisher": "Grist (Grist's own comparison against regional water totals), March 2026",
       "quote": "But even that worst-case-scenario would make data center usage equivalent to just around 1 percent of total residential water consumption in the Phoenix area — and less than half a percent of the region’s total 2024 water usage.",
       "url": "https://grist.org/technology/arizona-water-data-centers-semiconducters",
       "retrieved": "2026-12-13",
@@ -11134,7 +11140,7 @@
       "checked": "page"
     },
     "phx_phoenix_rule": {
-      "publisher": "KJZZ, same article, describing the City of Phoenix large water user ordinance, October 2026",
+      "publisher": "KJZZ, describing the City of Phoenix large water user ordinance, October 2026",
       "quote": "Since 2024, anybody who wants to use 250,000 gallons or more per day has had to send a special application to the city’s water department, including strategies to use water efficiently and reduce waste.",
       "url": "https://kjzz.org/science/2026-10-28/arizona-data-centers-drive-up-water-demand-but-not-the-way-you-might-think",
       "retrieved": "2026-12-13",
@@ -14383,6 +14389,10 @@
         "nber",
         "iea_485"
       ],
+      "lead": [
+        "oai_use",
+        "epa_phone"
+      ],
       "calcs": [
         "q_mean_x",
         "q_per_charge_mid",
@@ -14411,7 +14421,7 @@
       "plain": "Partly. A typical question uses about as much as a Google search did in 2009. OpenAI’s average, pulled up by long, hard jobs, is about 10 times that. Google has published no newer search figure.",
       "reveal": "A typical ChatGPT question is about level with Google’s 2009 figure for a search. OpenAI’s average, pulled up by long, hard jobs, is about 10 times it.",
       "answer": "It depends which question you mean. The 10 times came from the IEA’s 2024 report: 2.9 Wh for a ChatGPT request against 0.3 Wh for a Google search. The ChatGPT number goes back to an estimate of around 3 Wh by de Vries (2023). The search number is Google’s own, from 2009. In December 2026 OpenAI published its own measurements. A typical question, the median, uses 0.33 Wh: about level with that old search figure. The average is 2.9 Wh, but it also counts OpenAI’s coding tool, and a few long, hard jobs pull it up: nine in ten questions use 2.7 Wh or less. So the claim is wrong for a typical question. Only the average comes close to it. Nobody has published what a search uses now.",
-      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "points": {
         "title": "Published figures, measured different ways (not comparable)",
@@ -14477,6 +14487,10 @@
         "ember_fr",
         "iea_15"
       ],
+      "lead": [
+        "oai_use",
+        "iea_2024"
+      ],
       "calcs": [
         "llama_wh",
         "search_wh",
@@ -14535,6 +14549,9 @@
         "lbnl_water",
         "lbnl_water2"
       ],
+      "lead": [
+        "w_ren_new"
+      ],
       "calcs": [
         "water_17_l"
       ],
@@ -14555,7 +14572,7 @@
       "plain": "No. One hour of Netflix used about as much electricity as 230 typical ChatGPT questions, or 27 at OpenAI’s average. So one question uses far less.",
       "reveal": "An hour of Netflix, about 77 Wh in 2019 by the IEA’s estimate, is about 230 typical questions, or 27 at OpenAI’s average.",
       "answer": "No. The IEA estimated an hour of Netflix in 2019 used about 77 Wh across data centres, networks and your screen. That’s about 230 typical questions at OpenAI’s median of 0.33 Wh, and about 27 at its average of 2.9 Wh, which long, hard jobs pull up. It’s a rough comparison: the streaming figure is from 2019 and includes your device, while the question figures cover only the data centre.",
-      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "rung": "question",
       "why": "It compares one question with an hour of video, and the two figures count different things.",
@@ -14578,6 +14595,11 @@
         "iea_485",
         "ember_fr",
         "iea_15"
+      ],
+      "lead": [
+        "iea_netflix",
+        "oai_use",
+        "oai_mean"
       ],
       "calcs": [
         "netflix_wh",
@@ -14603,7 +14625,7 @@
       "plain": "Partly. Not for ordinary chatting: one passenger’s share of a 1,000 km flight warms the climate as much as about 1.5 million typical questions. But a year of heavy AI coding can pass it.",
       "reveal": "One passenger’s 1,000 km domestic flight is about 1.5 million typical questions.",
       "answer": "Not for ordinary chatting. A 1,000 km domestic flight emits about 229 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.15 g of CO₂. So the flight equals about 1.5 million questions, or about 0.9 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.5 g a question, the flight’s CO₂ alone equals about 89,000. Heavy coding is different. One heavy user of a coding agent, a climate scientist, estimates it takes about 1.1 MWh a year. On the world-average grid that is about 500 kg of CO₂, about as much warming as two of those flights.",
-      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "why": "It treats all AI use as the same. Chatting is tiny next to a flight; coding agents running most days are not.",
       "dontknow": [
@@ -14627,6 +14649,11 @@
         "iea_485",
         "ember_fr",
         "iea_15"
+      ],
+      "lead": [
+        "owid_flight",
+        "oai_use",
+        "ca_h_year"
       ],
       "calcs": [
         "agent_kg",
@@ -14674,6 +14701,9 @@
         "hf_150",
         "hf_tokens",
         "iea_ai50"
+      ],
+      "lead": [
+        "hf_30"
       ],
       "calcs": [],
       "chips": [],
@@ -14726,6 +14756,11 @@
         "owid_flight",
         "oai_co2"
       ],
+      "lead": [
+        "oai_use",
+        "oai_mean",
+        "nber"
+      ],
       "calcs": [
         "user_kwh_mean",
         "user_kg_mean",
@@ -14758,7 +14793,7 @@
       "plain": "Partly. By their own reports, Google’s emissions rose 18% in 2025 and Microsoft’s 25% as it built more data centres. Neither says how much of the rise is AI.",
       "reveal": "Google’s emissions rose 18% in 2025, and Microsoft’s 25% in its 2025 fiscal year, by their own reports.",
       "answer": "At four of the big five, emissions are rising, by their own latest reports: Google, Microsoft, Amazon and Meta. Apple’s are level. Google’s emissions counted toward its climate goal rose 18% in 2025, to about 14.5 million tonnes of CO₂e, 81% above 2019, while its electricity consumption grew 37%. Its electricity-related (scope 2) emissions fell 3%. Microsoft’s total emissions rose 25% in its 2025 fiscal year, to 20.29 million tonnes, mainly from expanding its data centres and no longer counting renewable certificates that add no new power. Amazon’s rose 16% in 2025, to 80.85 million tonnes. Meta’s net emissions rose 45% in 2025, to 11.8 million tonnes, mostly from things it bought and built, and it is re-evaluating its goal of net zero by 2030. Apple’s total stayed at 15.3 million tonnes, before offsets. Google and Microsoft don’t say how much of the rise is AI, and Hum found no such figure in the other reports.",
-      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "why": "That emissions are rising is true. That AI is the cause is the part the companies don’t break out.",
       "dontknow": [
         "None of these reports gives the part that is AI, as far as Hum could find.",
@@ -14787,6 +14822,11 @@
         "ember_fr",
         "iea_15"
       ],
+      "lead": [
+        "bte_google_ambition",
+        "bte_ms_25",
+        "bte_amazon_16"
+      ],
       "calcs": [
         "bte_ms_mt",
         "bte_apple_mt"
@@ -14814,7 +14854,7 @@
       "result": "It depends where you live. In the eastern US, the grid’s monitor says they raised some prices",
       "plain": "Partly. On the grid that covers parts of Ohio, Virginia, Pennsylvania and other states, estimates say data centres add about $9 to $11 a month to a home’s bill. Most places have no figure.",
       "reveal": "In the PJM grid of the eastern US, the independent market monitor calls data-centre load growth the primary reason capacity prices jumped.",
-      "answer": "It depends on where you live. The clearest evidence is from PJM, the grid for part of the eastern US. PJM holds auctions that pay power plants to be ready when demand is highest. Prices in those auctions jumped, and the grid’s independent monitor says the growth of data centres is the main reason. It estimates that data centres, existing and planned, added $7.3 billion to the 2026/2027 auction. In the first nine months of 2026, it says, they made up about 9% of the wholesale cost of power, the price paid before electricity is sold on to homes. For a home using the US average of 899 kWh a month, that is about $9 a month, if the cost passes straight through. Figures from a University of Pennsylvania researcher give about $11 a month in western Maryland. In all, it said before December’s auction, data centres had added $29.4 billion to the cost of these auctions, some of it for years still to come. These are “what if” estimates, not measured bills. How much reaches your bill depends on your state and your electricity company.",
+      "answer": "It depends on where you live. The clearest evidence is from PJM, the grid for part of the eastern US. PJM holds auctions that pay power plants to be ready when demand is highest. Prices in those auctions jumped, and the grid’s independent monitor says the growth of data centres is the main reason. It estimates that data centres, existing and planned, added $7.3 billion to the 2026/2027 auction. In the first nine months of 2026, it says, they made up about 9% of the wholesale cost of power, the price paid before electricity is sold on to homes. For a home using the US average of 899 kWh a month, that is about $9 a month, if the cost passes straight through. Figures from a University of Pennsylvania researcher give about $11 a month in western Maryland. In all, the monitor said before December’s auction, data centres had added $29.4 billion to the cost of these auctions, some of it for years still to come. These are “what if” estimates, not measured bills. How much reaches your bill depends on your state and your electricity company.",
       "world": "Across US states from 2019 to 2025, Berkeley Lab found those with the highest demand growth generally saw average prices fall after inflation, and says data-centre load doesn’t appear to change that. In PJM, the market monitor’s estimates point to data centres pushing capacity costs up.",
       "you": false,
       "why": "True in some regions, stated as if it were true everywhere.",
@@ -14848,6 +14888,10 @@
         "bills_lbnl_dc",
         "bills_lbnl_future"
       ],
+      "lead": [
+        "bills_imm_wholesale",
+        "bd_fc_63"
+      ],
       "calcs": [
         "bd_pjm_month",
         "bd_ohio",
@@ -14870,9 +14914,9 @@
       "stamp": "PARTLY",
       "chips": [],
       "result": "A real risk in some places, but not so far",
-      "plain": "Partly. Hum found no power cut to homes blamed on them so far. But the grid operator around Washington, D.C. warns that short, planned power cuts could come as early as summer 2027.",
-      "reveal": "PJM, the grid operator around Washington, D.C., warns of controlled power cuts from as early as summer 2027. It points to demand from data centres, and to power plants and lines being built too slowly.",
-      "answer": "Partly. There are two different risks. The first is running short. PJM runs the grid for 67 million people across 13 US states and Washington, D.C. It says demand is growing rapidly, driven by new data centres and other large users, and that power plants and lines aren’t being built fast enough. In December 2026 it warned that temporary, controlled power cuts could come as early as summer 2027, above all in parts of Maryland, Washington, D.C. and Northern Virginia. It calls them a last resort. Later that month its latest auction for future power fell 16.3 gigawatts short of what it needs to keep the grid reliable. The second risk is sudden. When a power line fails, many data centres can switch to their own backup at the same moment, which jolts the grid. In Northern Virginia about 1,500 MW dropped off like this in July 2024, and about 3,800 MW in July 2026, the most in PJM’s history. That time lights flickered in the area but there was no loss of power, according to the utility, Dominion Energy.",
+      "plain": "Partly. Hum found no power cut to homes blamed on them so far. But the grid operator around Washington, D.C. warns that short, controlled power cuts could come as early as the US summer of 2027.",
+      "reveal": "PJM, the grid operator around Washington, D.C., warns of controlled power cuts from as early as the US summer of 2027. It points to demand from data centres, and to power plants and lines being built too slowly.",
+      "answer": "Partly. There are two different risks. The first is running short. PJM runs the grid for 67 million people across 13 US states and Washington, D.C. It says demand is growing rapidly, driven by new data centres and other large users, and that power plants and lines aren’t being built fast enough. In December 2026 it warned that temporary, controlled power cuts could come as early as the US summer of 2027, above all in parts of Maryland, Washington, D.C. and Northern Virginia. It calls them a last resort. Later that month its latest auction for future power fell 16.3 gigawatts short of what it needs to keep the grid reliable. The second risk is sudden. When a power line fails, many data centres can switch to their own backup at the same moment, which jolts the grid. In Northern Virginia about 1,500 MW dropped off like this in July 2024, and about 3,800 MW in July 2026, the most in PJM’s history. That time lights flickered in the area but there was no loss of power, according to the utility, Dominion Energy.",
       "world": "NERC, which oversees the reliability of North America’s grids, says 13 of the 23 areas it studies could struggle to have enough power over the next 10 years. Grid Strategies, a consulting firm writing for four environmental groups, says NERC overstates the risk, partly by expecting too many data centres.",
       "you": false,
       "why": "It leaves out half the story. Data centres add the demand, but whether the lights stay on also depends on how fast power plants and lines are built, and on who is cut off first. PJM wants rules that cut data centres before homes. Texas already has a law making the largest users share the cuts in a shortage.",
@@ -14886,7 +14930,7 @@
         "bigger": "is-ai-the-reason",
         "closer": "bills"
       },
-      "share": "Will data centres cause blackouts? Partly: Hum found none blamed on them so far, but the grid operator around Washington, D.C. warns of controlled power cuts as early as summer 2027.",
+      "share": "Will data centres cause blackouts? Partly: Hum found none blamed on them so far, but the grid operator around Washington, D.C. warns of controlled power cuts as early as the US summer of 2027.",
       "cites": [
         "bo_auction",
         "bo_pjm_area",
@@ -14904,6 +14948,9 @@
         "bo_grid_strategies",
         "bo_pjm_first",
         "tx_sb6_shed"
+      ],
+      "lead": [
+        "bo_pjm_2027"
       ],
       "calcs": [],
       "keys": "blackout blackouts brownout outage outages rolling shortage grid fail failure collapse crash lights reliability pjm nerc maryland; will the grid fail; will the lights go out; can the grid handle ai; power cut; power cuts; power outage; power outages; power shortage",
@@ -14951,6 +14998,10 @@
         "iea_half",
         "eb_60",
         "su_half"
+      ],
+      "lead": [
+        "iea_mix_coal",
+        "iea_mix_gas"
       ],
       "calcs": [],
       "chips": [],
@@ -15002,6 +15053,9 @@
         "lbnl_us",
         "ai_iea_155",
         "fc_gartner26_ai"
+      ],
+      "lead": [
+        "iea_15"
       ],
       "calcs": [
         "ai_share_low",
@@ -15058,6 +15112,10 @@
         "fc_gartner26_ai",
         "ai_pue"
       ],
+      "lead": [
+        "ai_iea_155",
+        "ember_se"
+      ],
       "calcs": [
         "ai_total_low",
         "ai_total_high",
@@ -15112,6 +15170,9 @@
         "aicut_momentum",
         "aicut_marginal",
         "eb_60"
+      ],
+      "lead": [
+        "aicut_5pct"
       ],
       "calcs": [],
       "keys": "good benefit benefits help climate solve save co2 carbon",
@@ -15170,6 +15231,9 @@
         "ns_go_shroud",
         "ns_go_fans",
         "ns_go_better"
+      ],
+      "lead": [
+        "noise_pwt_conversation"
       ],
       "calcs": [],
       "chips": [
@@ -15244,6 +15308,9 @@
         "dw_amazon_total",
         "dw_amazon",
         "lbnl_water"
+      ],
+      "lead": [
+        "dw_google_total"
       ],
       "calcs": [
         "dw_total_l",
@@ -15329,6 +15396,10 @@
         "ember_fr",
         "g_tokens_7x"
       ],
+      "lead": [
+        "eff_iea_17",
+        "eff_google_33"
+      ],
       "calcs": [
         "eff_double"
       ],
@@ -15376,6 +15447,10 @@
         "tmi_nrc",
         "tmi_ea",
         "iea_485",
+        "tmi_h2"
+      ],
+      "lead": [
+        "tmi_ppa",
         "tmi_h2"
       ],
       "calcs": [],
@@ -15458,6 +15533,9 @@
         "pv_images",
         "pv_sora"
       ],
+      "lead": [
+        "hf_video"
+      ],
       "calcs": [
         "pics_img_std_wh",
         "pics_img_hq_wh",
@@ -15512,6 +15590,10 @@
         "please_epoch_scale",
         "nber",
         "iea_485"
+      ],
+      "lead": [
+        "please_techcrunch",
+        "oai_tv"
       ],
       "calcs": [
         "chatgpt_year_twh"
@@ -15587,6 +15669,9 @@
         "iea_mix_gas",
         "iea_mix_ren"
       ],
+      "lead": [
+        "rc_google_hourly"
+      ],
       "calcs": [
         "rc_scope2_ratio"
       ],
@@ -15637,6 +15722,10 @@
         "iea_half",
         "oai_co2",
         "ss_frontier"
+      ],
+      "lead": [
+        "oai_use",
+        "nber"
       ],
       "calcs": [
         "user_kwh_mean",
@@ -15699,6 +15788,10 @@
         "tvu_olmo",
         "nber",
         "iea_485"
+      ],
+      "lead": [
+        "tvu_aws",
+        "tvu_meta"
       ],
       "calcs": [
         "tvu_chatgpt_day"
@@ -15796,6 +15889,9 @@
         "iea_485",
         "epoch_home",
         "ab_6of8"
+      ],
+      "lead": [
+        "bigdc_crusoe"
       ],
       "calcs": [
         "bigdc_home_kw",
@@ -15896,6 +15992,9 @@
         "count_srg_19",
         "count_srg_pipeline"
       ],
+      "lead": [
+        "count_iea_8000"
+      ],
       "calcs": [
         "count_us",
         "count_hyper_share",
@@ -15982,6 +16081,9 @@
         "aigrowth_lbnl_driver",
         "us_eia872"
       ],
+      "lead": [
+        "usshare_2024"
+      ],
       "calcs": [
         "usshare_x"
       ],
@@ -16062,6 +16164,9 @@
         "iea_485",
         "eb_34"
       ],
+      "lead": [
+        "aigrowth_driver"
+      ],
       "calcs": [
         "aigrowth_rest"
       ],
@@ -16118,6 +16223,10 @@
         "gas_iea_driver",
         "gas_iea_us",
         "gp_gem189"
+      ],
+      "lead": [
+        "gas_entergy_meta",
+        "la_5300"
       ],
       "calcs": [
         "la_ten"
@@ -16187,6 +16296,10 @@
         "coal_o_mn",
         "coal_gp_80"
       ],
+      "lead": [
+        "coal_gp_bowen",
+        "coal_doe_order_dc"
+      ],
       "calcs": [],
       "keys": "coal plant plants michigan georgia",
       "searched": "2027-01-01"
@@ -16237,6 +16350,10 @@
         "lbnl_water",
         "ea_dc_total",
         "ea_dc_range"
+      ],
+      "lead": [
+        "del_gov_loo",
+        "del_li_power"
       ],
       "calcs": [
         "del_photos_wh",
@@ -16323,6 +16440,10 @@
         "small_google_flash",
         "small_epoch_mini",
         "iea_ai50"
+      ],
+      "lead": [
+        "small_php_size",
+        "small_hf_3b_on"
       ],
       "calcs": [
         "small_ratio_off",
@@ -16419,6 +16540,9 @@
         "jobs_led_meta_jobs",
         "jobs_led_meta_invest"
       ],
+      "lead": [
+        "jobs_jlarc_typical"
+      ],
       "calcs": [
         "jobs_build_ratio",
         "jobs_meta_per_job",
@@ -16476,6 +16600,9 @@
         "heat_fortum_40",
         "heat_fortum_start",
         "iea_485"
+      ],
+      "lead": [
+        "heat_com_share"
       ],
       "calcs": [
         "heat_fortum_twh"
@@ -16580,6 +16707,9 @@
         "iea_15",
         "count_iea_eu"
       ],
+      "lead": [
+        "ie_cso_share"
+      ],
       "calcs": [
         "ie_twh",
         "ie_x_2015",
@@ -16683,6 +16813,9 @@
         "iea_15",
         "ie_cso_share"
       ],
+      "lead": [
+        "uk_desnz_share"
+      ],
       "calcs": [
         "uk_x_2030",
         "uk_meter_vs_neso"
@@ -16765,6 +16898,9 @@
         "in_coal",
         "iea_15",
         "iea_us"
+      ],
+      "lead": [
+        "in_twh"
       ],
       "calcs": [
         "in_x",
@@ -16851,6 +16987,9 @@
         "sg_pq2025",
         "iea_15"
       ],
+      "lead": [
+        "sg_min_65"
+      ],
       "calcs": [
         "sg_x"
       ],
@@ -16914,6 +17053,10 @@
         "bills_lbnl_dc",
         "bd_ncea"
       ],
+      "lead": [
+        "bills_imm_wholesale",
+        "bd_fc_63"
+      ],
       "calcs": [
         "bd_pjm_month",
         "bd_ohio",
@@ -16976,6 +17119,10 @@
         "owid_flight",
         "hf_30",
         "iea_ai50"
+      ],
+      "lead": [
+        "oai_use",
+        "ember_473"
       ],
       "calcs": [
         "work_mean",
@@ -17095,6 +17242,9 @@
         "va_tax_paid",
         "tx_epri26_par"
       ],
+      "lead": [
+        "va_plan_31"
+      ],
       "calcs": [
         "va_twh"
       ],
@@ -17203,6 +17353,9 @@
         "de_reg_72",
         "de_btd_7218"
       ],
+      "lead": [
+        "de_strat_21"
+      ],
       "calcs": [
         "de_world_share",
         "de_reg_twh",
@@ -17305,6 +17458,9 @@
         "va_epri_row",
         "usshare_2024",
         "iea_15"
+      ],
+      "lead": [
+        "tx_epri_row"
       ],
       "calcs": [
         "tx_twh",
@@ -17415,6 +17571,10 @@
         "or_full_why",
         "pr_hills_six"
       ],
+      "lead": [
+        "or_epri_row",
+        "or_econw_twh"
+      ],
       "calcs": [
         "or_twh",
         "or_gap",
@@ -17514,6 +17674,10 @@
         "iea_15",
         "usshare_2024"
       ],
+      "lead": [
+        "ca_nrcan_share",
+        "ca_4e_share"
+      ],
       "calcs": [
         "ca_gap_high",
         "ca_gap_low",
@@ -17601,6 +17765,10 @@
         "au_aemo_wa",
         "au_4e_banks",
         "iea_15"
+      ],
+      "lead": [
+        "au_aemo_today",
+        "au_aemo_forecast"
       ],
       "calcs": [
         "au_mw_x",
@@ -17697,6 +17865,10 @@
         "es_eu_gwh",
         "es_dc_why"
       ],
+      "lead": [
+        "es_eurostat",
+        "es_aelec"
+      ],
       "calcs": [
         "es_aelec_low",
         "es_aelec_share",
@@ -17763,6 +17935,9 @@
         "iea_15",
         "br_ccee",
         "br_126"
+      ],
+      "lead": [
+        "br_brasscom_share"
       ],
       "calcs": [
         "br_brasscom_en",
@@ -17854,6 +18029,9 @@
         "af_ember",
         "iea_485",
         "iea_us"
+      ],
+      "lead": [
+        "af_iea_twh"
       ],
       "calcs": [
         "af_share",
@@ -17952,6 +18130,9 @@
         "ae_ember_fossil",
         "iea_485"
       ],
+      "lead": [
+        "ae_wm_2025"
+      ],
       "calcs": [
         "ae_x",
         "ae_1gw",
@@ -18017,6 +18198,10 @@
         "iea_485",
         "oai_co2",
         "hw_anthropic"
+      ],
+      "lead": [
+        "oai_use",
+        "epa_phone"
       ],
       "calcs": [
         "hw_q",
@@ -18091,6 +18276,10 @@
         "iea_485",
         "heat_com_reported",
         "small_hf_3b_off"
+      ],
+      "lead": [
+        "hf_video",
+        "oai_use"
       ],
       "calcs": [
         "msgs_per_user",
@@ -18183,6 +18372,9 @@
         "mesa_meta",
         "mesa_google"
       ],
+      "lead": [
+        "phx_ceres_now"
+      ],
       "calcs": [
         "phx_farm_ratio",
         "phx_farm_future"
@@ -18274,6 +18466,9 @@
         "ieb_esri_pso",
         "ieb_pso"
       ],
+      "lead": [
+        "ieb_fearon_past"
+      ],
       "calcs": [],
       "chips": [
         "no official figure",
@@ -18342,6 +18537,10 @@
         "gbb_cap_network",
         "gbb_cap_apr26"
       ],
+      "lead": [
+        "gbb_techuk_bcg",
+        "gbb_greens_317"
+      ],
       "calcs": [],
       "chips": [
         "no official figure",
@@ -18405,6 +18604,9 @@
         "gab_gp_180",
         "gab_staff_20",
         "gab_staff_no_guarantee"
+      ],
+      "lead": [
+        "gab_freeze"
       ],
       "calcs": [],
       "chips": [
@@ -18500,6 +18702,9 @@
         "qro_cfe_1000mw",
         "qro_wait_two_years",
         "qro_capacity_212mw"
+      ],
+      "lead": [
+        "qro_no_reporting_duty"
       ],
       "calcs": [
         "qro_aq_qro",
@@ -18598,6 +18803,9 @@
         "ldn_no_dc",
         "va_plan_31"
       ],
+      "lead": [
+        "ldn_budget_fy26"
+      ],
       "calcs": [],
       "chips": [
         "county figures",
@@ -18624,8 +18832,8 @@
       "result": "Yes, by the best estimates: about 650 early deaths in the US in 2023",
       "plain": "Yes, by the best estimates: about 650 early deaths in the US in 2023, nearly two a day. Most of the pollution comes from the power plants that supply them, often far away.",
       "reveal": "The newest study estimates about 650 early US deaths in 2023, from the power plants that supply data centres. It is a computer model, not a count.",
-      "answer": "Yes, by the best estimates. Nobody can point to each death: scientists work out the number with computer models. The newest study came out in November 2026. For 2023, it puts the number at about 650 early deaths in the US, in a range of 559 to 740. An earlier study, by UC Riverside, Caltech and others, got about 433 for the same year. Both count all data centres, not only AI. Most of this comes from the power plants that supply data centres, above all those burning gas and coal, not from the buildings themselves. The pollution travels, so people who live far from any data centre are affected too. Close to a data centre, less is known. In Memphis, xAI ran gas turbines beside its data centre, and they give off gases that help make smog. University of Memphis researchers worked out that fine-particle pollution nearby would rise by only about 1%. Satellite data showed no significant change around that first site. But near the company’s second and larger site, a mile over the state line, researchers at MIT found a strong rise in these gases after it began operating. They measured the gases, not deaths. A law group that opposes xAI’s turbines disagrees about the wider area: it says the 41 permanent turbines being built there could do over $30 million of harm to health a year.",
-      "world": "In the newest study, data centres used 3.8% of US electricity but caused 5.3% of the deaths from power-plant air pollution. That is because much of their extra electricity came from fossil fuels. The UC Riverside team’s forecast is about 1,300 deaths in 2028 if data centres grow fast.",
+      "answer": "Yes, by the best estimates. Nobody can point to each death: scientists work out the number with computer models. The newest study came out in November 2026. For 2023, it puts the number at about 650 early deaths in the US, in a range of 559 to 740. An earlier study, by UC Riverside, Caltech and others, got about 433 for the same year. Both count all data centres, not only AI. Most of this comes from the power plants that supply data centres, above all those burning gas and coal, not from the buildings themselves. The pollution travels, so people who live far from any data centre are affected too. Close to a data centre, less is known. In Memphis, xAI ran gas turbines beside its data centre, and they give off gases that help make smog. University of Memphis researchers worked out that fine-particle pollution nearby would rise by only about 1%. Satellite data showed no significant change around that first site. But near the company’s second and larger site, a mile over the state line, researchers at MIT found a strong rise in these gases after it began operating. They measured the gases, not deaths. A law group that opposes xAI’s turbines disagrees about the wider area: it says the 41 permanent turbines planned there could do over $30 million of harm to health a year.",
+      "world": "In the newest study, data centres accounted for 3.8% of the electricity made in the US but caused 5.3% of the deaths from power-plant air pollution. That is because much of their extra electricity came from fossil fuels. The UC Riverside team’s forecast is about 1,300 deaths in 2028 if data centres grow fast.",
       "you": false,
       "why": "Separate research teams, using different models, both find hundreds of early deaths a year in the US. But people often picture the neighbours of a data centre. The estimates are mostly about power plants, and about people spread over many states.",
       "dontknow": [
@@ -18659,6 +18867,9 @@
         "ap_selc_30m",
         "ap_selc_41",
         "air_southaven"
+      ],
+      "lead": [
+        "ap_650"
       ],
       "calcs": [
         "ap_day"
@@ -18752,6 +18963,10 @@
         "ca_blackwell_oss",
         "ca_laptop"
       ],
+      "lead": [
+        "ca_c_41",
+        "ca_h_session"
+      ],
       "calcs": [
         "ca_low",
         "ca_high",
@@ -18824,6 +19039,9 @@
         "hv_loudoun",
         "hv_dutch"
       ],
+      "lead": [
+        "hv_b_1"
+      ],
       "calcs": [
         "hv_100",
         "hv_km"
@@ -18888,6 +19106,9 @@
         "ap_ucr_va",
         "mn_epa_72"
       ],
+      "lead": [
+        "bg_j_tests"
+      ],
       "calcs": [
         "bg_low",
         "bg_high",
@@ -18911,10 +19132,10 @@
       "heardFrom": "arguments about AI on social media",
       "stamp": "YES",
       "result": "Yes, for ordinary chatting. A year of heavy AI coding is far worse than a burger",
-      "plain": "Yes, for ordinary chatting. The beef in one burger warms the climate as much as about 34 years of typical ChatGPT questions, or 3.8 at OpenAI’s average. But a year of heavy AI coding equals about 74 burgers.",
+      "plain": "Yes, for ordinary chatting. The beef in one burger warms the climate as much as about 34 years of typical ChatGPT questions, or 3.8 at OpenAI’s average. But one heavy user’s year of AI coding equals about 74 burgers.",
       "reveal": "The beef in one burger makes about 6.8 kg of CO₂e. A year of typical questions makes about 0.2 kg of CO₂, or 1.8 kg at OpenAI’s average.",
       "answer": "Yes, for ordinary chatting. A year of typical ChatGPT questions makes about 0.2 kg of CO₂, by Hum’s sums from OpenAI’s figures. At OpenAI’s average, which long, hard jobs pull up, it is about 1.8 kg. The beef in one quarter-pound burger makes about 6.8 kg of CO₂e, using the world average for beef from a study of farms in 119 countries. CO₂e counts other warming gases too, and cattle give off a lot of methane. Even without the methane, the burger is about 4.1 kg. Other everyday things are closer. A cup of black coffee makes about 0.4 kg. An average hot shower makes about 0.8 kg. Each is more than a typical year of questions, but less than a year at the average. Making a cotton T-shirt takes about 3.5 to 8 kg. Heavy use of AI is different. One short AI video a day comes to about 15 kg a year. One heavy user of an AI coding agent, a climate scientist, estimated the electricity for a year of it. That comes to about 500 kg of CO₂, or about 74 burgers.",
-      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "points": {
         "title": "One year of ChatGPT beside everyday things (kg of CO₂ or CO₂e)",
@@ -18996,6 +19217,10 @@
         "ember_fr",
         "iea_15"
       ],
+      "lead": [
+        "oai_use",
+        "et_beef60"
+      ],
       "calcs": [
         "msgs_per_user",
         "user_kwh",
@@ -19067,6 +19292,9 @@
         "hi_pre_city",
         "hi_reg_ground",
         "hi_reg_build"
+      ],
+      "lead": [
+        "hi_ac"
       ],
       "calcs": [
         "hi_km"
@@ -19156,6 +19384,9 @@
         "cl_g_sb",
         "cl_cen_twh"
       ],
+      "lead": [
+        "cl_g_2025"
+      ],
       "calcs": [
         "cl_l_2025",
         "cl_l_2024",
@@ -19241,6 +19472,9 @@
         "iea_15",
         "in_blr_five"
       ],
+      "lead": [
+        "inw_150"
+      ],
       "calcs": [
         "inw_day",
         "inw_blr_m",
@@ -19310,6 +19544,10 @@
         "gas_iea_driver",
         "iea_15"
       ],
+      "lead": [
+        "la_seven",
+        "la_three"
+      ],
       "calcs": [
         "la_ten",
         "la_mw",
@@ -19378,6 +19616,10 @@
         "za_44",
         "af_iea_twh",
         "iea_15"
+      ],
+      "lead": [
+        "za_surplus",
+        "za_post2030"
       ],
       "calcs": [
         "af_share"
@@ -19483,6 +19725,10 @@
         "cn_opinion_2026",
         "cn_water_cwr",
         "iea_15"
+      ],
+      "lead": [
+        "cn_nea_2025",
+        "cn_nda_2025"
       ],
       "calcs": [
         "cn_nea_twh",
@@ -19590,6 +19836,10 @@
         "iea_15",
         "ember_jp"
       ],
+      "lead": [
+        "jp_wm",
+        "jp_total"
+      ],
       "calcs": [
         "jp_share_2024",
         "jp_fuji_twh",
@@ -19690,6 +19940,9 @@
         "my_johor_why",
         "iea_15"
       ],
+      "lead": [
+        "my_928"
+      ],
       "calcs": [
         "my_eleven",
         "my_2026_twh",
@@ -19784,6 +20037,9 @@
         "my_3st_use",
         "my_3st_where",
         "my_3st_445"
+      ],
+      "lead": [
+        "my_joh_105"
       ],
       "calcs": [
         "my_joh_got",
@@ -19893,6 +20149,9 @@
         "iea_15",
         "oh_25k"
       ],
+      "lead": [
+        "oh_hv_twh"
+      ],
       "calcs": [
         "oh_share",
         "oh_total",
@@ -19995,6 +20254,9 @@
         "ca2_cpuc30",
         "usshare_2024",
         "iea_15"
+      ],
+      "lead": [
+        "ca2_epri_row"
       ],
       "calcs": [
         "ca2_twh",
@@ -20103,6 +20365,10 @@
         "mem_dec",
         "mem_45",
         "gp_gem189"
+      ],
+      "lead": [
+        "mem_tc_15",
+        "mem_69"
       ],
       "calcs": [],
       "chips": [
@@ -20218,6 +20484,9 @@
         "iea_485",
         "nl_nota"
       ],
+      "lead": [
+        "nl_cbs_2025"
+      ],
       "calcs": [
         "nl_ms_share",
         "nl_x_world",
@@ -20310,6 +20579,9 @@
         "dw_google_total",
         "nl_g_midden",
         "dw_google_note"
+      ],
+      "lead": [
+        "nl_w_note"
       ],
       "calcs": [
         "nl_w_commas",
@@ -20428,6 +20700,9 @@
         "iea_15",
         "fr_ai_13"
       ],
+      "lead": [
+        "fr_sdes_share"
+      ],
       "calcs": [
         "fr_commas",
         "fr_world"
@@ -20537,6 +20812,9 @@
         "se_siwi",
         "iea_15"
       ],
+      "lead": [
+        "se_cbs_21"
+      ],
       "calcs": [
         "se_share",
         "se_commas",
@@ -20562,9 +20840,9 @@
         "nobody keeps count"
       ],
       "result": "In a few places people say so. One company settled for $20.5 million, and denies it",
-      "plain": "In a few places, people say one did, and the companies deny it. Amazon settled one case for $20.5 million. Hum found no case where a court or an official study showed that a data centre made drinking water unsafe.",
+      "plain": "In Oregon, reporters say, wastewater from food factories and data centres helped pollute wells. Amazon denies adding to it. Hum found no court or official study showing that a data centre made drinking water unsafe.",
       "reveal": "There are real cases, but in none of them has it been shown who is to blame. In Oregon, Amazon agreed to pay $20.5 million over polluted wells, without admitting it was at fault.",
-      "answer": "Partly. Hum found three cases that people point to, all in the US. In Oregon, wells in a farming area are polluted with nitrate. Part of it comes from wastewater full of fertiliser, from food factories and data centres at a port, which is spread on farm fields. The data centres use water that already holds nitrate. Cooling the computers makes it stronger. In March 2026 Amazon agreed to pay $20.5 million to people there. It denies that it added to the pollution, and says the trouble is decades older than its data centres. The state first said the water needed cleaning up more than 30 years ago, and Amazon is one of 17 being sued. In Georgia, four families say that building Meta’s data centre ruined their wells. Meta says a study it paid for found no effect. The families have gone to court. In Cheyenne, Wyoming, the city says a contractor on Meta’s building site let rare bacteria into the sewers. The city’s recycled water, which it sprays on parks and golf courses, was off for months. Local officials said drinking water was never at risk. Meta has appealed, and says the city hasn’t shown the evidence.",
+      "answer": "Partly. Hum found three cases that people point to, all in the US. In Oregon, wells in a farming area are polluted with nitrate. Part of it comes from wastewater full of fertiliser, from food factories and data centres at a port, which is spread on farm fields. The data centres use water that already holds nitrate. Cooling the computers concentrates the nitrate further. In March 2026 Amazon agreed to pay $20.5 million to people there. It denies that it added to the pollution, and says the trouble is decades older than its data centres. The state first said the water needed cleaning up more than 30 years ago, and Amazon is one of 17 being sued. In Georgia, four families say that building Meta’s data centre ruined their wells. Meta says a study it paid for found no effect. The families have gone to court. In Cheyenne, Wyoming, the city says a contractor on Meta’s building site let rare bacteria into the sewers. The city’s recycled water, which it sprays on parks and golf courses, was off for months. Local officials said drinking water was never at risk. Meta has appealed, and says the city hasn’t shown the evidence.",
       "world": "Hum found no country that publishes how often data centres pollute water. In Virginia, a state full of them, a news site found little tracking of the chemicals in the water they send away.",
       "you": false,
       "why": "The dirty water people show is real. What is hard is showing where it came from: fertiliser, building work, or something older than the data centre. Here the companies and the people who live there disagree, and mostly the courts will decide.",
@@ -20597,6 +20875,9 @@
         "wp_wy_parks",
         "wp_ga_wells",
         "wp_or_before"
+      ],
+      "lead": [
+        "wp_or_pay"
       ],
       "calcs": [],
       "keys": "water pollution polluted polluting pollute contaminated contamination contaminate poison poisoned toxic dirty muddy brown tap water well wells groundwater aquifer nitrate nitrates bacteria sewage sewer chemicals pfas meta georgia newton county morgan county mansfield amazon oregon morrow county boardman cheyenne wyoming; is it safe to drink",

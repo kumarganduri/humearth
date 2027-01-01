@@ -40,7 +40,7 @@ export function say(a: Answer, starts: string[]): string {
 
 /** Where the headline figure comes from: one of the opening answer's own sources. */
 export function sourceOf(p: Place, src: AnswersSource): AnswerSource {
-  const cites = get(p.main, src).cites, k = p.source ?? cites[0]!;
+  const { cites, lead } = get(p.main, src), k = p.source ?? lead[0]!;
   if (!cites.includes(k)) throw new Error(`/place/${p.slug}: "${p.main}" doesn’t cite "${k}"`);
   return src.sources[k]!;
 }

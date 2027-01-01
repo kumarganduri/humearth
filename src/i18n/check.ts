@@ -8,14 +8,16 @@ export interface Spanish { answers: Record<string, Translated> }
 
 const EN: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
 const tidy = (n: number) => Number(n.toPrecision(9));
+/** A model's name keeps its own spelling in every language: the 2.1 of WAN2.1 is not a figure. */
+const unnamed = (t: string) => t.replace(/\b[A-Z]{2,}\d[\w.]*(?:[–-][\w.]+)*/g, ' ');
 /** Every number in an English text, with its "million" or "billion" worked in, smallest first. */
 export function numbersEn(t: string): number[] {
-  return [...t.matchAll(/(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?:\s(thousand|million|billion|trillion)\b)?/g)].map((m) => tidy(Number(m[1]!.replace(/,/g, '') + (m[2] ?? '')) * (m[3] ? EN[m[3]]! : 1))).sort((a, b) => a - b);
+  return [...unnamed(t).matchAll(/(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?:\s(thousand|million|billion|trillion)\b)?/g)].map((m) => tidy(Number(m[1]!.replace(/,/g, '') + (m[2] ?? '')) * (m[3] ? EN[m[3]]! : 1))).sort((a, b) => a - b);
 }
 /** The same for Spanish: thousands apart by a space, the decimal mark the place uses, "mil millones" for a billion. */
 export function numbersEs(t: string, dec: ',' | '.'): number[] {
   const re = new RegExp(`(\\d{1,3}(?:[\\u00a0 ]\\d{3})+(?!\\d)|\\d+)(?:${dec === '.' ? '\\.' : ','}(\\d+))?(?:[\\u00a0 ](mil millones|millones|millón|mil)(?![a-zá-ú]))?`, 'g');
-  return [...t.matchAll(re)].map((m) => tidy(Number(m[1]!.replace(/[\u00a0 ]/g, '') + (m[2] ? `.${m[2]}` : '')) * (m[3] === 'mil millones' ? 1e9 : m[3] === 'mil' ? 1e3 : m[3] ? 1e6 : 1))).sort((a, b) => a - b);
+  return [...unnamed(t).matchAll(re)].map((m) => tidy(Number(m[1]!.replace(/[\u00a0 ]/g, '') + (m[2] ? `.${m[2]}` : '')) * (m[3] === 'mil millones' ? 1e9 : m[3] === 'mil' ? 1e3 : m[3] ? 1e6 : 1))).sort((a, b) => a - b);
 }
 /** Thousands never break across a line, nor a number from its % sign. */
 export const nbsp = (t: string) => t.replace(/(\d) (?=\d{3}(?!\d)|%)/g, '$1\u00a0');

@@ -5,6 +5,7 @@
 //   calcs ──── expr evaluates to result ─┼─> number pool per answer ─> every number a reader sees must be in it
 //   answers ── cites / calcs / links ────┘
 
+import { leadErrors } from './lead';
 import { CATEGORIES, MISSING_STATUS, PROVENANCE, STAMPS, type Answer, type AnswersSource, type Calc } from './types';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -144,6 +145,7 @@ function validateAnswer(a: Answer, src: AnswersSource, slugs: Set<string>, rungs
   for (const k of a.cites) if (!src.sources[k]) errs.push(`${key}.cites: unknown source "${k}"`);
   if (!Array.isArray(a.calcs)) return [...errs, `${key}.calcs: array required`];
   for (const k of a.calcs) if (!src.calcs[k]) errs.push(`${key}.calcs: unknown calc "${k}"`);
+  if (!errs.length) errs.push(...leadErrors(a, src.sources, src.calcs).map((e) => `${key}.${e}`));
   if (errs.length) return errs;
 
   const pool = numberPool(a, src);

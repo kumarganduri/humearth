@@ -155,6 +155,8 @@ export interface Answer {
   /** Highlighted rung on the "How big is that?" ladder. */
   rung?: string;
   cites: string[];
+  /** The one to three sources behind the result: what “Cite this” credits (lead.ts). */
+  lead: string[];
   calcs: string[];
 }
 

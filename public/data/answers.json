@@ -1,5 +1,5 @@
 {
-  "contentHash": "776b1fab0f3212ac",
+  "contentHash": "a308fa02d11ba681",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -925,7 +925,7 @@
       "stamp": "PARTLY",
       "result": "Not for a typical question. Only OpenAI’s average, coding included, comes close",
       "reveal": "A typical ChatGPT question is about level with Google’s 2009 figure for a search. OpenAI’s average, pulled up by long, hard jobs, is about 10 times it.",
-      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "share": "“ChatGPT uses 10× a Google search”: not for a typical question, which is about level with Google’s 2009 search figure (0.33 Wh, OpenAI’s median). OpenAI’s average, 2.9 Wh, is about 10 times that.",
       "points": {
@@ -1001,7 +1001,7 @@
       "stamp": "NO",
       "result": "No: an hour of streaming uses as much electricity as about 27 to 230 questions",
       "reveal": "An hour of Netflix, about 77 Wh in 2019 by the IEA’s estimate, is about 230 typical questions, or 27 at OpenAI’s average.",
-      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "share": "An hour of Netflix used about as much electricity as 230 typical ChatGPT questions, or 27 at OpenAI’s average (IEA, 2019; OpenAI, 2026)."
     },
@@ -1016,7 +1016,7 @@
       "stamp": "PARTLY",
       "result": "Not for ordinary chatting. A year of heavy AI coding can be more",
       "reveal": "One passenger’s 1,000 km domestic flight is about 1.5 million typical questions.",
-      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "share": "One passenger’s 1,000 km domestic flight is about 0.9 to 1.5 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid)."
     },
@@ -1068,7 +1068,7 @@
       "stamp": "PARTLY",
       "result": "Rising, yes. How much is AI, they don’t say",
       "reveal": "Google’s emissions rose 18% in 2025, and Microsoft’s 25% in its 2025 fiscal year, by their own reports.",
-      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": false,
       "share": "By their own reports: Google’s emissions rose 18% in 2025 (electricity use up 37%), Microsoft’s 25% in fiscal 2025. How much is AI, they don’t say."
     },
@@ -1097,10 +1097,10 @@
       "heardFrom": "news about the US power grid",
       "stamp": "PARTLY",
       "result": "A real risk in some places, but not so far",
-      "reveal": "PJM, the grid operator around Washington, D.C., warns of controlled power cuts from as early as summer 2027. It points to demand from data centres, and to power plants and lines being built too slowly.",
+      "reveal": "PJM, the grid operator around Washington, D.C., warns of controlled power cuts from as early as the US summer of 2027. It points to demand from data centres, and to power plants and lines being built too slowly.",
       "world": "NERC, which oversees the reliability of North America’s grids, says 13 of the 23 areas it studies could struggle to have enough power over the next 10 years. Grid Strategies, a consulting firm writing for four environmental groups, says NERC overstates the risk, partly by expecting too many data centres.",
       "you": false,
-      "share": "Will data centres cause blackouts? Partly: Hum found none blamed on them so far, but the grid operator around Washington, D.C. warns of controlled power cuts as early as summer 2027."
+      "share": "Will data centres cause blackouts? Partly: Hum found none blamed on them so far, but the grid operator around Washington, D.C. warns of controlled power cuts as early as the US summer of 2027."
     },
     {
       "slug": "power-mix",
@@ -2842,7 +2842,7 @@
       "stamp": "YES",
       "result": "Yes, by the best estimates: about 650 early deaths in the US in 2023",
       "reveal": "The newest study estimates about 650 early US deaths in 2023, from the power plants that supply data centres. It is a computer model, not a count.",
-      "world": "In the newest study, data centres used 3.8% of US electricity but caused 5.3% of the deaths from power-plant air pollution. That is because much of their extra electricity came from fossil fuels. The UC Riverside team’s forecast is about 1,300 deaths in 2028 if data centres grow fast.",
+      "world": "In the newest study, data centres accounted for 3.8% of the electricity made in the US but caused 5.3% of the deaths from power-plant air pollution. That is because much of their extra electricity came from fossil fuels. The UC Riverside team’s forecast is about 1,300 deaths in 2028 if data centres grow fast.",
       "you": false,
       "share": "Does air pollution from data centres kill people? Yes, by the best estimates: about 650 early deaths in the US in 2023 (range 559 to 740). It’s a model, not a count, and it covers all data centres, not only AI."
     },
@@ -2946,7 +2946,7 @@
       "stamp": "YES",
       "result": "Yes, for ordinary chatting. A year of heavy AI coding is far worse than a burger",
       "reveal": "The beef in one burger makes about 6.8 kg of CO₂e. A year of typical questions makes about 0.2 kg of CO₂, or 1.8 kg at OpenAI’s average.",
-      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
+      "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "share": "Is one beef burger worse for the climate than a year of ChatGPT? Yes, for ordinary chatting: about 6.8 kg of CO₂e against 0.2 to 1.8 kg of CO₂. A year of heavy AI coding, about 500 kg, is far worse (Hum’s sums).",
       "points": {

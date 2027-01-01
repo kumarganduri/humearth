@@ -169,7 +169,7 @@ export const WORDS: Record<string, Words> = {
   'water-pollution': {
     open: 'I looked this up. There’s something to it.',
     ask: 'Do you know which town it was about?',
-    short: ['In a few places, people say', 'Amazon settled one case'],
+    short: ['In Oregon, reporters say', 'Amazon denies adding'],
     numbers: ['Hum found three cases', 'In March 2026 Amazon', 'It denies that it added', 'In Georgia, four families', 'Meta says a study', 'Local officials said drinking'],
   },
   'air-pollution': {
@@ -188,8 +188,8 @@ export const WORDS: Record<string, Words> = {
     open: 'I looked this up. You’re right for ordinary chatting, but not for heavy AI coding.',
     ask: 'Do you mean everyday questions?',
     short: ['The beef in one burger warms'],
-    numbers: ['A year of typical ChatGPT', 'At OpenAI’s average, which', 'The beef in one quarter-pound', 'But a year of heavy AI coding'],
-    asking: ['The beef in one burger warms', 'But a year of heavy AI coding'],
+    numbers: ['A year of typical ChatGPT', 'At OpenAI’s average, which', 'The beef in one quarter-pound', 'But one heavy user’s year of AI'],
+    asking: ['The beef in one burger warms', 'But one heavy user’s year of AI'],
   },
   'heat-island': {
     open: 'I looked this up, and you’re right about the streets close to some big ones.',
