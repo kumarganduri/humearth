@@ -12,9 +12,9 @@
 .fc-line .axis { stroke: #5C6573; stroke-width: 2; }
 .fc-line .said { fill: var(--color-forecast); }
 .fc-line .mid { stroke: var(--color-data-centres); stroke-width: 4; }
-.fc-line .came, .fc-line .came-range { fill: var(--color-text); stroke: var(--color-text); }
+.fc-line .came, .fc-line .came-range, .fc-line .came-end { fill: var(--color-text); stroke: var(--color-text); }
 .fc-line .came { stroke: var(--color-surface); stroke-width: 2; }
-.fc-line .came-range { stroke-width: 5; }
+.fc-line .came-range, .fc-line .came-end { stroke-width: 5; }
 .fc-two { display: flex; flex-wrap: wrap; gap: 8px 36px; }
 .fc-two dt { font-size: .875rem; color: var(--color-text-muted); display: flex; align-items: center; gap: 8px; }
 .fc-two dd { margin: 0; }

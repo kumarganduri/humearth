@@ -272,6 +272,8 @@ export interface PromiseEntry {
   /** The day it is due; the last day when only a month, quarter or year was given. `dueWords` is how they put it. */
   due: string;
   dueWords: string;
+  /** The exact day isn't certain: the list and the calendar say “about”. */
+  about?: true;
   status: PromiseStatus;
   outcome?: string;
   outcomeDate?: string;

@@ -24,7 +24,7 @@ export interface PlaceFiles { countries: Pick<CountriesFile, 'countries' | 'year
 
 const get = (slug: string, src: AnswersSource): Answer => { const a = src.answers.find((x) => x.slug === slug); if (!a) throw new Error(`/place: no answer "${slug}"`); return a; };
 /** "Central Statistics Office" from "Central Statistics Office (Ireland), Data Centres Metered …" */
-const shortName = (s: AnswerSource) => s.publisher.split(/[,(]/)[0]!.trim();
+const shortName = (s: AnswerSource) => s.publisher.split(/[,(]/)[0]!.trim() + (/^Eurostat.* in a table by Statistics Netherlands/.test(s.publisher) ? ', in a table by Statistics Netherlands' : '');
 const out = (s: Pick<AnswerSource, 'url'>, text: string) => `<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(text)}</a>`;
 const checked = (s: AnswerSource) => `${out(s, shortName(s))}, checked ${dateWords(s.retrieved)}`;
 
@@ -121,8 +121,7 @@ function gapsHtml(p: Place, src: AnswersSource): string {
   const gaps = gapsOf(p, src), missing = notChecked(p, src), n = new Set([p.main, ...p.rows.map((r) => r[1])]).size;
   return `<section aria-labelledby="g-h"><h2 id="g-h">What is missing</h2>
 ${gaps.length ? `<h3>Nobody has published it, or Hum couldn’t find it</h3><ul class="plain pc-gaps">${gaps.slice(0, GAPS_SHOWN).map((g) => `<li>${esc(g)}</li>`).join('')}</ul>${gaps.length > GAPS_SHOWN ? `<p class="muted">There is more on this under “What nobody knows yet” on the <a href="${answerUrl(p.main)}">full answer’s page</a>.</p>` : ''}` : ''}
-<h3>Hum hasn’t checked it yet</h3>
-<p>${missing.length ? `Hum has nothing on these ${esc(p.where)}: ${esc(list(missing.map((k) => small(ASKED[k]))))}. ` : ''}${n === 1 ? 'This page draws on one of Hum’s answers.' : `This page draws on ${n} of Hum’s answers.`}</p></section>`;
+${missing.length ? '<h3>Hum hasn’t checked it yet</h3>\n' : ''}<p>${missing.length ? `Hum has nothing on these ${esc(p.where)}: ${esc(list(missing.map((k) => small(ASKED[k]))))}. ` : ''}${n === 1 ? 'This page draws on one of Hum’s answers.' : `This page draws on ${n} of Hum’s answers.`}</p></section>`;
 }
 
 /* ---------- something to do ---------- */
@@ -170,7 +169,7 @@ export function pjmLine(src: AnswersSource): string {
 export function placeData(src: AnswersSource, f: PlaceFiles): PlaceData {
   const covered = new Set(PLACES.map((p) => p.country));
   return {
-    places: PLACES.map((p) => ({ slug: p.slug, names: p.names, near: p.near ?? [], langs: (p.regions ?? []).map((r) => `x-${r}`) })),
+    places: PLACES.map((p) => ({ slug: p.slug, names: p.names.includes(p.name) ? p.names : [p.name, ...p.names], near: p.near ?? [], langs: (p.regions ?? []).map((r) => `x-${r}`) })),
     countries: f.countries.countries.filter((c) => !covered.has(c.name)).map((c) => ({ name: c.name, twh: c.demandTWh })),
     year: f.countries.year, world: src.ladder.find((r) => r.key === 'all')!.wh / 1e12,
   };

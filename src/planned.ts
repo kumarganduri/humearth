@@ -34,10 +34,10 @@ function start() {
     const a = readSize(num.value, unit.value);
     if (a) unit.value = a.u; // "1 GW" typed whole
     const ok = !!a && !sizeProblem(a, data.rungs, home);
-    card.innerHTML = sizeCardHtml(a, data.rungs, home);
+    card.innerHTML = sizeCardHtml(a, data.rungs, home, num.value);
     if (keep) say(cardSays(card));
     title.textContent = ok ? sheetTitle(a) : 'How big is it?';
-    notes.hidden = take.hidden = !ok;
+    notes.hidden = take.hidden = !ok; $('pl-jump')!.querySelector<HTMLElement>('[href="#take"]')!.hidden = !ok;
     num.setAttribute('aria-invalid', String(!ok));
     for (const b of presets) b.setAttribute('aria-pressed', String(!!a && b.textContent === amountText(a)));
     if (!ok) return;

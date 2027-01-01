@@ -30,9 +30,9 @@ function card(s: Seen): HTMLElement {
   return c;
 }
 async function check(typed: string): Promise<void> {
-  const text = typed.trim(); if (!text) { box.focus(); return; }
+  const text = typed.trim(); if (!text) { out.replaceChildren(el('p', 'Type or paste a code first. They look like Hum 5AM-07D.')); say('Type or paste a code first.'); box.focus(); return; }
   let l: Lot[]; try { l = await load(); } catch { out.replaceChildren(el('p', 'The list of codes didn’t load. Check your connection and try again.')); say('The list didn’t load.'); return; }
-  const one = tidy(text.replace(/^\s*(?:https?:\/\/)?(?:humearth\.org\/n\/|hum\s+)/i, '')), found = one ? [look(one, l)!] : scan(text.slice(0, READ_MAX), l);
+  const one = tidy(text.replace(/^\s*(?:https?:\/\/)?(?:humearth\.org\/n\/|hum\s+)/i, '')), found = one ? [look(one, l)!] : scan(text.slice(0, READ_MAX), l, 100, true);
   if (!found.length) { out.replaceChildren(el('p', 'No code of Hum’s in there. They look like Hum 5AM-07D, or humearth.org/n/5am07d.')); say('No code found.'); return; }
   const bad = found.filter((s) => s.kind !== 'lot' || s.odd || s.state !== 'holds').length;
   if (found.length > 1) out.replaceChildren(el('p', `${found.length} codes. ${bad ? `${bad} need${bad === 1 ? 's' : ''} a look.` : 'All of them still hold.'}`, 'lot-h'), ...found.sort((a, b) => Number(a.kind === 'lot' && !a.odd && a.state === 'holds') - Number(b.kind === 'lot' && !b.odd && b.state === 'holds')).map(card)); else out.replaceChildren(card(found[0]!));

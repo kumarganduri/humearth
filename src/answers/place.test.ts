@@ -94,7 +94,7 @@ describe('every place', () => {
       const gaps = gapsOf(p, src), known = src.answers.flatMap((a) => a.dontknow);
       expect(gaps.length, p.slug).toBeGreaterThan(0);
       for (const g of gaps) expect(known).toContain(g);
-      expect(text(html)).toContain('Hum hasn’t checked it yet');
+      expect(text(html).includes('Hum hasn’t checked it yet'), p.slug).toBe(notChecked(p, src).length > 0); // no heading over nothing
     }
     const by = (slug: string) => notChecked(PLACES.find((p) => p.slug === slug)!, src);
     expect(by('ireland')).toEqual(['water', 'cuts', 'noise', 'plants', 'clean']);

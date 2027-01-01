@@ -231,6 +231,7 @@ ul.plain { margin: 0; padding-left: 20px; }
 /* /claims, /in-brief: links that jump to a group. /sums: each sum with arithmetic to retype. */
 .jump { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9375rem; }
 .jump a { display: inline-flex; align-items: center; min-height: 44px; }
+.jump a[hidden] { display: none; }
 .about h2[id] { scroll-margin-top: 80px; }
 .brief dt { font-weight: 400; }
 .brief dt a { font-weight: 700; }

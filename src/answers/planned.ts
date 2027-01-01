@@ -41,11 +41,24 @@ export const QUESTIONS = [
 
 /** A typed size, or null. Takes "300 MW" pasted whole, and "1,5" as people write one and a half in much of Europe. */
 export function readSize(raw: unknown, unit: unknown): Amount | null {
-  const m = /^([\d.,\s]+?)[\s-]*(mw|gw|megawatts?|gigawatts?)?$/i.exec(String(raw ?? '').trim());
+  const m = /^(?:an?\s)?([\d.,\s]+?)[\s-]*(mw|gw|kw|megawatts?|gigawatts?|kilowatts?)?(?:\s+(?:ai\s+)?(?:data[ -]?cent(?:re|er)|campus|site|facility|project))?$/i.exec(digits(raw));
   if (!m) return null;
-  const u = (m[2] ? `${m[2][0]!.toUpperCase()}W` : unit) as Unit;
-  return SIZE_UNITS.includes(u) ? readAmount(m[1], u) : null;
+  const k = /^k/i.test(m[2] ?? ''), u = (m[2] && !k ? `${m[2][0]!.toUpperCase()}W` : k ? 'MW' : unit) as Unit;
+  if (!SIZE_UNITS.includes(u)) return null;
+  const a = readAmount(m[1], u); return a && k ? readAmount(a.n / 1000, 'MW') : a;
 }
+/** Arabic, Persian, Hindi and full-width digits as 0 to 9. */
+const digits = (raw: unknown) => String(raw ?? '').normalize('NFKC').replace(/[\u0660-\u0669\u06f0-\u06f9\u0966-\u096f]/g, (c) => String((c.charCodeAt(0) - (c < '\u0670' ? 0x660 : c < '\u0900' ? 0x6f0 : 0x966)))).trim();
+/** Why what was typed isn't a size, when it is nearly one. */
+function sizeSlip(typed: string): string {
+  const t = digits(typed);
+  if (/\d\s*(?:-|–|to|or)\s*\d/i.test(t)) return 'That is a range. Type one number, such as the bigger one.';
+  if (/\d\s*[kmgt]?wh\b/i.test(t)) return 'That is an amount of electricity, not a size. A size is in MW or GW, without the h.';
+  if (/\d\s*[mg]va\b/i.test(t)) return 'MVA is the size of the grid connection. It is close to MW: type the number and choose MW for a rough sheet.';
+  return 'Type a number above zero, such as 300.';
+}
+/** "1.200" is twelve hundred in much of Europe, and one and a fifth here: say how it was read. */
+const dotNote = (typed: string) => { const m = /^(\d{1,3})\.(\d{3})(?!\d)/.exec(digits(typed)); return m ? `<p class="say">Hum read that as ${Number(`${m[1]}.${m[2]}`)}. If you meant ${Number(m[1]).toLocaleString('en-US')},${m[2]}, type it without the dot.</p>` : ''; };
 
 /** The size a shared link carries, or null when it carries none this page can use. */
 export function sizeFromHash(hash: string): Amount | null {
@@ -57,8 +70,8 @@ const rungOf = (rungs: Rung[], key: string) => rungs.find((r) => r.key === key)!
 const homeLine = (a: Amount, rungs: Rung[], home?: LocalHome | null) => lines(toWh(a), rungs, home).find((l) => l.key === 'home')!;
 
 /** Why a size gets no sheet: nothing typed, smaller than one home, or as big as every data centre there is. Else ''. */
-export function sizeProblem(a: Amount | null, rungs: Rung[], home?: LocalHome | null): string {
-  if (!a) return 'Type a number above zero, such as 300.';
+export function sizeProblem(a: Amount | null, rungs: Rung[], home?: LocalHome | null, typed = ''): string {
+  if (!a) return sizeSlip(typed);
   const wh = toWh(a);
   if (wh < (home ? home.kwh * 1000 : rungOf(rungs, 'homeyear').wh)) return 'That is less than one home uses. Check the number and the unit.';
   if (wh >= rungOf(rungs, 'all').wh * 0.95) return 'That is as much as every data centre in the world uses, or more. Check the number and the unit.';
@@ -69,9 +82,9 @@ export const sizeUrl = (a: Amount) => `${SITE}${PLANNED_PATH}${convertHash(a)}`;
 export const sheetTitle = (a: Amount) => `${an(a)} ${amountText(a)} data centre`;
 
 /** The size in homes and as a share: the converter's own card, with only those two lines. */
-export function sizeCardHtml(a: Amount | null, rungs: Rung[], home?: LocalHome | null): string {
-  const problem = sizeProblem(a, rungs, home);
-  return problem ? `<p class="y-who">${esc(problem)}</p>` : convertCardHtml(a, rungs.filter((r) => r.key === 'homeyear' || r.key === 'all'), home);
+export function sizeCardHtml(a: Amount | null, rungs: Rung[], home?: LocalHome | null, typed = ''): string {
+  const problem = sizeProblem(a, rungs, home, typed);
+  return problem ? `<p class="y-who">${esc(problem)}</p>` : convertCardHtml(a, rungs.filter((r) => r.key === 'homeyear' || r.key === 'all'), home) + dotNote(typed);
 }
 
 /** "Copy for my story": three sentences a reporter can print. The link goes after them. */
@@ -110,11 +123,11 @@ export function plannedBody(src: AnswersSource, inSpanish = false): string {
   return `<article class="answer year convert planned" aria-labelledby="pl-h">
 <h1 id="pl-h">A data centre is planned near you</h1>
 <p class="lede no-print">Type its size. You get one sheet: how big that is, what is known about living near one, and questions to ask. Print it, or quote it.</p>
-${inSpanish ? '<p class="no-print"><a href="/es/cerca" hreflang="es" lang="es">Las ocho preguntas para la reunión, en español</a></p>\n' : ''}<div class="cv-in js-only" role="group" aria-label="How big is it?"><div><label for="pl-n">How big is it?</label><input id="pl-n" type="text" inputmode="decimal" autocomplete="off" value="${a.n}" disabled></div><div><label for="pl-u">Unit</label><select id="pl-u" disabled>${SIZE_UNITS.map((u) => `<option value="${u}"${u === a.u ? ' selected' : ''}>${u}</option>`).join('')}</select></div></div>
+${inSpanish ? '<p class="no-print"><a href="/es/cerca" hreflang="es" lang="es">Las ocho preguntas para la reunión, en español</a></p>\n' : ''}<div class="cv-in js-only" role="group" aria-label="How big is it?"><div><label for="pl-n">How big is it?</label><input id="pl-n" type="text" inputmode="decimal" autocomplete="off" value="${a.n}" aria-describedby="pl-card" disabled></div><div><label for="pl-u">Unit</label><select id="pl-u" disabled>${SIZE_UNITS.map((u) => `<option value="${u}"${u === a.u ? ' selected' : ''}>${u}</option>`).join('')}</select></div></div>
 <div class="presets js-only" role="group" aria-label="Try a size">${SIZE_EXAMPLES.map(preset).join('')}</div>
 <p class="muted no-print js-only">News stories give the size in MW or GW. Hum doesn’t send the number you type anywhere: it stays on this page.</p>
 <noscript><p class="muted no-print">With scripts off this sheet is for one size: ${esc(amountText(a))}. The rest is the same for any size.</p></noscript>
-<p class="jump no-print"><a href="#ask">Questions to ask</a><a href="#known">What is known</a><a href="#take">Copy or print</a></p>
+<p class="jump no-print" id="pl-jump"><a href="#ask">Questions to ask</a><a href="#known">What is known</a><a href="#take">Copy or print</a></p>
 
 <h2 id="pl-title">${esc(sheetTitle(a))}</h2>
 <section class="y-card" id="pl-card" aria-label="How big that is">${sizeCardHtml(a, data.rungs)}</section>
@@ -139,13 +152,13 @@ ${KNOWN.map(get).map((x) => `<div><dt><a href="${answerUrl(x.slug)}">${esc(x.q)}
 <div><dt><a href="${answerUrl('loudoun')}">How much tax could it pay?</a></dt><dd><p>It depends on local rules and on the deal. One example, from a county with about half of Virginia’s data-centre industry: ${esc(get('loudoun').plain)}</p></dd></div>
 </dl>
 <div class="pl-places no-print"><h3>Is it in one of these places?</h3>
-<p class="jump">${PLACES.map(([slug, name]) => `<a href="${answerUrl(get(slug).slug)}">${esc(name)}</a>`).join('')}</p></div>
+<p class="jump">${PLACES.map(([slug, name]) => `<a href="${answerUrl(get(slug).slug)}">${esc(name)}</a>`).join('')}<a href="/place">Every place Hum has a page on</a></p></div>
 <section class="pl-take" id="pl-take" aria-labelledby="take"><h2 id="take">Copy it, send it, print it</h2>
 <p class="pl-story" id="pl-story">${storyHtml(a, data.rungs)}</p>
 <div class="pl-do js-only"><button type="button" class="btn solid" id="pl-copy">Copy for my story</button><div class="share" id="pl-share" data-share-text="${esc(sheetShare(a, data.rungs))}" data-share-url="${esc(sizeUrl(a))}"><button type="button" class="btn">Share</button> <span class="share-done muted" aria-live="polite"></span></div><button type="button" class="btn" id="pl-print">Print this sheet</button><span class="muted" id="pl-done" aria-live="polite"></span></div>
 <p class="muted no-print">A shared link carries the number after a #, the part of a link browsers never send to a server.</p></section>
 <p class="src no-print">More: <a href="/near-a-data-centre">Living near a data centre</a>, <a href="/convert">any other number</a>, <a href="/press">for journalists</a>.</p>
-<p class="pl-paper">This sheet, with links: <b id="pl-url">${esc(sizeUrl(a))}</b>. Every answer’s sources are on its page, and single places have pages of their own: humearth.org/topics. Hum is independent, and no company funds it.</p>
+<p class="pl-paper">This sheet, with links: <b id="pl-url">${esc(sizeUrl(a))}</b>. Every answer’s sources are on its page, and single places have pages of their own: humearth.org/place. Hum is independent, and no company funds it.</p>
 <script type="application/json" id="planned-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 ${homesData(src)}
 </article>`;

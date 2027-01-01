@@ -111,7 +111,7 @@ export const PLACES: Place[] = [
     names: ['UAE', 'United Arab Emirates', 'Emirates', 'Dubai', 'Abu Dhabi', 'Saudi Arabia', 'Riyadh', 'Gulf', 'Middle East'], near: ['Qatar', 'Doha', 'Kuwait', 'Bahrain', 'Oman'], regions: ['AE', 'SA', 'QA', 'KW', 'BH', 'OM'] },
 
   { slug: 'south-africa', name: 'South Africa', where: 'in South Africa', region: 'Africa', main: 'south-africa', source: 'za_surplus', lead: 'Load shedding', country: 'South Africa', letter: 'South Africa', see: ['africa'],
-    rows: [['cuts|After 2030', 'south-africa', 'After 2030 it is less sure', 'Several of Eskom’s coal plants', 'New data centres would add'], ['How much there is', 'south-africa', 'How many there are now', 'One news agency says', 'A group of campaigners'], ['water', 'south-africa', 'Water is the other worry', 'Teraco, the largest operator', 'Five civil society groups', 'By their estimate'], ['What is expected next', 'south-africa', 'It is looking for buyers', 'One research firm, Electron', 'That is about 4.6%']],
+    rows: [['cuts|After 2030', 'south-africa', 'After 2030 it is less sure', 'Several of Eskom’s coal plants', 'New data centres would add'], ['How much there is', 'south-africa', 'How many there are now', 'One news agency says', 'A group of campaigners'], ['water', 'south-africa', 'Water is the other worry', 'Teraco, the largest operator', 'Five civil society groups', 'By their estimate'], ['What is expected next', 'south-africa', 'The power company has up to 5 GW', 'It is looking for buyers', 'One research firm, Electron', 'That is about 4.6%']],
     names: ['South Africa', 'Johannesburg', 'Cape Town', 'Durban', 'Pretoria', 'Isando', 'Gauteng', 'Western Cape'], regions: ['ZA'] },
   { slug: 'africa', name: 'Nigeria and the rest of Africa', where: 'in Nigeria and the rest of Africa', region: 'Africa', main: 'africa', lead: 'Electricity', country: 'Nigeria', see: ['south-africa'],
     rows: [['What Nigeria has', 'africa', 'Estate Intel, a research firm', 'Capacity (MW) is not energy'], ['cuts', 'africa', 'In Nigeria, a lot of the power', 'Aggreko, a company', 'It later switched'], ['South Africa', 'africa', 'South Africa is far ahead', 'The IEA expects it to pass'], ['Today, and what is expected', 'africa', 'About 1.6 TWh in 2025', 'That is an estimate by the International', 'The IEA expects 2.9 TWh', 'That is a projection']],
@@ -222,7 +222,28 @@ export interface PlaceHits {
   country: CountryUse | null;
 }
 
+/** The two letters Americans write for their states. */
+export const STATES: Record<string, string> = Object.fromEntries('al alabama,ak alaska,az arizona,ar arkansas,ca california,co colorado,ct connecticut,de delaware,fl florida,ga georgia,hi hawaii,id idaho,il illinois,in indiana,ia iowa,ks kansas,ky kentucky,la louisiana,me maine,md maryland,ma massachusetts,mi michigan,mn minnesota,ms mississippi,mo missouri,mt montana,ne nebraska,nv nevada,nh new hampshire,nj new jersey,nm new mexico,ny new york,nc north carolina,nd north dakota,oh ohio,ok oklahoma,or oregon,pa pennsylvania,ri rhode island,sc south carolina,sd south dakota,tn tennessee,tx texas,ut utah,vt vermont,va virginia,wa washington,wv west virginia,wi wisconsin,wy wyoming'.split(',').map((x) => [x.slice(0, 2), x.slice(3)]));
+const NATION = /^(?:u\.?s\.?(?:a\.?)?|united states(?: of america)?|america)$/i;
+/** "Texas, USA", "Columbus, Ohio", "Ashburn VA", "TX", "state of Ohio": the same places, as people write them in an address. */
 export function findPlaces(typed: string, d: PlaceData): PlaceHits {
+  const none: PlaceHits = { slugs: [], within: null, country: null }, clean = typed.trim().replace(/^(?:the )?(?:state|county|city|town) of (?=\S)/i, '');
+  const spelt = (s: string) => STATES[s.toLowerCase().replace(/\./g, '')] ?? s;
+  if (/^[A-Z]{2}$/.test(clean) && STATES[clean.toLowerCase()] && clean !== 'IN') { const s = findOne(spelt(clean), d); if (s.slugs.length) return s; }
+  const first = findOne(clean, d);
+  if (/^[a-z]{2}$/i.test(clean) && STATES[clean.toLowerCase()]) { const s = findOne(spelt(clean), d); return first.slugs.length ? { ...first, slugs: [...new Set([...s.slugs, ...first.slugs])] } : s; } // "va" may be the start of Vancouver
+  if (first.slugs.length || first.country || !clean) return first;
+  const cut = /^(.{2,}?)(?:\s*,\s*|\s+(?=(?:[A-Z]{2}|u\.?s\.?a\.?|usa|united states)$))(.+)$/.exec(clean); if (!cut) return first;
+  const town = cut[1]!.trim(), rest = cut[2]!.trim(), a = findOne(town, d);
+  if (NATION.test(rest)) return a.slugs.length || STATES[town.toLowerCase()] ? findPlaces(town, d) : { ...findOne('United States', d), within: town };
+  const b = findPlaces(spelt(rest), d);
+  if (!a.slugs.length) return b.slugs.length ? { ...b, within: town } : none;
+  // “Dublin, Ireland” is Dublin; “Paris, Texas” is not in France, so what comes after has to agree.
+  const end = fold(spelt(rest)).join(' '), agree = a.slugs.filter((s) => b.slugs.includes(s) || d.places.find((p) => p.slug === s)!.names.some((n) => fold(n).join(' ').includes(end)));
+  return agree.length ? { ...a, slugs: agree } : b.slugs.length ? { ...b, within: town } : none;
+}
+
+function findOne(typed: string, d: PlaceData): PlaceHits {
   const words = fold(typed.replace(/^\s*the\s+(?=\S)/i, ''));
   const all = d.places.map((p) => p.slug);
   if (!words.length) return { slugs: typed.trim() ? [] : all, within: null, country: null };

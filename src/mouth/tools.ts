@@ -2,7 +2,7 @@
 // `search` and `fetch` have the names and shapes ChatGPT's connectors look for; the others say what they do.
 import { amountText, lines, POWER_NOTE, readAmount, isPower, toWh, UNITS } from '../answers/convert';
 import { find } from '../answers/find';
-import { findPlaces } from '../answers/places';
+import { findPlaces, STATES } from '../answers/places';
 import { shown, tidy } from '../lots/code';
 import { look, sayLot, scan } from '../lots/scan';
 import { findZones } from '../night/find';
@@ -63,7 +63,6 @@ function textOf(d: MachineData, a: MachineAnswer): Set<string> {
   return t;
 }
 
-const STATES: Record<string, string> = Object.fromEntries('al alabama,ak alaska,az arizona,ar arkansas,ca california,co colorado,ct connecticut,de delaware,fl florida,ga georgia,hi hawaii,id idaho,il illinois,in indiana,ia iowa,ks kansas,ky kentucky,la louisiana,me maine,md maryland,ma massachusetts,mi michigan,mn minnesota,ms mississippi,mo missouri,mt montana,ne nebraska,nv nevada,nh new hampshire,nj new jersey,nm new mexico,ny new york,nc north carolina,nd north dakota,oh ohio,ok oklahoma,or oregon,pa pennsylvania,ri rhode island,sc south carolina,sd south dakota,tn tennessee,tx texas,ut utah,vt vermont,va virginia,wa washington,wv west virginia,wi wisconsin,wy wyoming'.split(',').map((x) => [x.slice(0, 2), x.slice(3)]));
 const COUNTRY = /^(?:the )?(?:us|usa|united states(?: of america)?|america)$/;
 /** A place as people write it. “Dublin, Ireland” is Dublin; “Paris, Texas” is not in France, so the part after the comma has to agree. */
 export function whichPlace(name: string, d: MachineData): { slugs: string[]; within: string | null } {

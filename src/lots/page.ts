@@ -1,5 +1,5 @@
 // /code ("Does this number still hold?"), a page and a small picture for every lot, and the recall feed. Built from the ledger.
-import { answerUrl, dateWords, esc, SITE } from '../answers/bits';
+import { answerUrl, dateWords, esc, sentencesOf, SITE } from '../answers/bits';
 import { shown } from './code';
 import { heir, stateOf, type Lot } from './ledger';
 import { lotPath, STATES } from './words';
@@ -37,7 +37,7 @@ export function badgeSvg(l: Lot, ledger: Lot[]): string {
 export const moved = (ledger: Lot[]) => ledger.filter((l) => ['changed', 'wrong', 'gone'].includes(stateOf(l, ledger))).sort((a, b) => b.to!.localeCompare(a.to!) || a.slug.localeCompare(b.slug));
 
 export function codeBody(ledger: Lot[]): string {
-  const m = moved(ledger), wrong = m.filter((l) => l.end === 'wrong'), rest = m.filter((l) => l.end !== 'wrong'), row = (l: Lot) => { const n = heir(l, ledger); return `<li><a href="${lotPath(l.code)}"><b>${esc(l.q)}</b> <span>Was: ${esc(l.stamp ? `${l.stamp}. ${l.result}` : l.result)}</span>${n ? ` <span>Now: ${esc(n.stamp ? `${n.stamp}. ${n.result}` : n.result)}</span>` : ''} <span class="muted">${dateWords(l.to!)}</span></a></li>`; };
+  const m = moved(ledger), wrong = m.filter((l) => l.end === 'wrong'), rest = m.filter((l) => l.end !== 'wrong'), head = (x: Lot) => (x.stamp ? `${x.stamp}. ${x.result}` : x.result), /* The headline may be the same and a figure in its sentence not: then show the sentences that differ. */ words = (x: Lot, y: Lot | null) => { if (!y || head(x) !== head(y)) return head(x); const mine = sentencesOf(x.plain).filter((s) => !y.plain.includes(s)); return mine.length ? mine.join(' ') : head(x); }, row = (l: Lot) => { const n = heir(l, ledger); return `<li><a href="${lotPath(l.code)}"><b>${esc(l.q)}</b> ${n && words(l, n) === words(n, l) ? `<span>${esc(head(l))}. The words are the same. A figure behind them changed.</span>` : `<span>Was: ${esc(words(l, n))}</span>${n ? ` <span>Now: ${esc(words(n, l))}</span>` : ''}`} <span class="muted">${dateWords(l.to!)}</span></a></li>`; };
   return `<article class="answer about code">
 <h1>Does this number still hold?</h1>
 <p class="lede">A number travels, and its correction doesn’t. So every number Hum publishes has a code, like the lot number on a box of medicine. Type it in, now or in ten years, and see if the number is still good.</p>

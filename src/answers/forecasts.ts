@@ -38,10 +38,11 @@ export function howFar(f: ForecastEntry): string | null {
   return `${near ? 'What came was ' : 'What came was '}${times ? `${times} ${near ? 'its highest figure' : 'the forecast'}` : `${Math.round((r - 1) * 100)}% above ${near ? 'its highest figure' : 'the forecast'}`}.`;
 }
 
-/** Both on one line from zero: a band (or a line) for what was said, a diamond for what came. */
+/** Both on one line from zero: a band (or a line) for what was said, a diamond for what came. A range with no best figure gets
+ *  its two ends and no diamond: one in the middle would be a figure nobody published. */
 export function lineHtml(f: ForecastEntry): string {
-  const W = 600, y = 34, [lo, hi] = span(f), [a, b] = span(f.actual), max = Math.max(hi, b) * 1.06, x = (v: number) => Number(((v / max) * (W - 20) + 10).toFixed(1)), mid = f.mid ?? (lo === hi ? lo : undefined), av = f.actual.value ?? (a + b) / 2;
-  return `<svg class="fc-line" viewBox="0 0 ${W} 60" role="img" aria-label="${esc(`Said: ${say(f, unit(f))}. Came: ${say(f.actual, unit(f))}.`)}"><line class="axis" x1="10" x2="${W - 10}" y1="${y}" y2="${y}"/>${lo === hi ? '' : `<rect class="said" x="${x(lo)}" y="${y - 11}" width="${Math.max(3, x(hi) - x(lo)).toFixed(1)}" height="22" rx="3"/>`}${mid === undefined ? '' : `<line class="mid" x1="${x(mid)}" x2="${x(mid)}" y1="${y - 16}" y2="${y + 16}"/>`}${a === b ? '' : `<line class="came-range" x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}"/>`}<path class="came" d="M${x(av)} ${y - 10}l10 10-10 10-10-10z"/></svg>`;
+  const W = 600, y = 34, [lo, hi] = span(f), [a, b] = span(f.actual), max = Math.max(hi, b) * 1.06, x = (v: number) => Number(((v / max) * (W - 20) + 10).toFixed(1)), mid = f.mid ?? (lo === hi ? lo : undefined), av = f.actual.value ?? (a === b ? a : undefined);
+  return `<svg class="fc-line" viewBox="0 0 ${W} 60" role="img" aria-label="${esc(`Said: ${say(f, unit(f))}. Came: ${say(f.actual, unit(f))}.`)}"><line class="axis" x1="10" x2="${W - 10}" y1="${y}" y2="${y}"/>${lo === hi ? '' : `<rect class="said" x="${x(lo)}" y="${y - 11}" width="${Math.max(3, x(hi) - x(lo)).toFixed(1)}" height="22" rx="3"/>`}${mid === undefined ? '' : `<line class="mid" x1="${x(mid)}" x2="${x(mid)}" y1="${y - 16}" y2="${y + 16}"/>`}${a === b ? '' : `<line class="came-range" x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}"/>`}${av === undefined ? [a, b].map((v) => `<line class="came-end" x1="${x(v)}" x2="${x(v)}" y1="${y - 9}" y2="${y + 9}"/>`).join('') : `<path class="came" d="M${x(av)} ${y - 10}l10 10-10 10-10-10z"/>`}</svg>`;
 }
 
 const when = (d: string) => (d.length === 4 ? d : d.length === 7 ? new Date(`${d}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : dateWords(d));

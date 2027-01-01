@@ -33,8 +33,9 @@ async function check(): Promise<void> {
   checked = true; out.hidden = false; reset.hidden = box.value === theirs;
   out.className = `wi-out ${r.ok ? 'ok' : 'no'}`;
   const seen = l.last ? `They were on the page on ${day(l.last)}${l.found > 1 ? `, and in ${l.found} checks since ${day(l.first)}` : ''}.` : l.seen === 'saved' ? 'They come from a saved copy that never changes.' : 'The site turns Hum’s script away, so the record says they couldn’t be checked there.';
-  const head = r.ok ? 'In the record.' : r.why === 'words' ? 'Not in the record.' : 'The record itself doesn’t add up.';
-  const why = r.ok ? `These are the words Hum quotes. ${seen}` : r.why === 'words' ? 'These aren’t the words Hum wrote down. The fingerprint is a different number.' : 'Something in it was changed after it was written. Please tell Hum.';
+  const other = r.why === 'words' ? f.lines.findIndex((x) => x.q === r.print) : -1;
+  const head = r.ok ? 'In the record.' : other >= 0 ? 'Not this source’s words.' : r.why === 'words' ? 'Not in the record.' : 'The record itself doesn’t add up.';
+  const why = r.ok ? `These are the words Hum quotes. ${seen}` : r.why === 'words' ? (other >= 0 ? `They are a quote Hum holds, but from another source: ${f.titles[other]}. Here they don’t match.` : 'These aren’t the words Hum wrote down. The fingerprint is a different number.') : 'Something in it was changed after it was written. Please tell Hum.';
   out.replaceChildren(el('p', head, 'wi-head'), el('p', why), print('These words', r.print, r.wants), print('The record', r.wants, r.print),
     ...(r.ok ? [el('p', `Your browser followed ${r.steps} steps from these words to the fingerprint of check ${c.n}, which covers ${c.count.toLocaleString('en-US')} quotes.${c.signed ? ` An outside clock signed it on ${day(c.signed.slice(0, 10))}.` : ''}`, 'muted')] : []));
   say(`${head} ${why}`);

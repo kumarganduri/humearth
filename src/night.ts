@@ -22,10 +22,12 @@ function show(z: ZoneRow, move = true): void {
 }
 const row = (z: ZoneRow) => { const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'nt-row'; b.dataset.zone = z.id; s.textContent = z.name; b.append(s); li.append(b); return li; };
 document.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('.nt-row'); const z = b && byId.get(b.dataset.zone!); if (z) show(z); });
+const NONE = 'Hum has no night figures for a place with that name. In the US, much of the south-east and the west isn’t split up. In Europe, the smallest countries and Switzerland are left out.';
+q.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); const z = findZones(q.value, places)[0]; if (z) show(z); });
 q.addEventListener('input', () => {
   const found = findZones(q.value, places); hits.hidden = !q.value.trim();
-  if (found.length) hits.replaceChildren(...found.map(row)); else { const li = document.createElement('li'); li.className = 'muted'; li.textContent = 'No zone with that name. Much of the south-east and the west isn’t split up in these figures.'; hits.replaceChildren(li); }
-  if (q.value.trim()) say(found.length ? `${found.length} places: ${found.slice(0, 3).map((z) => z.name).join(', ')}.` : 'No zone with that name.');
+  if (found.length) hits.replaceChildren(...found.map(row)); else { const li = document.createElement('li'); li.className = 'muted'; li.textContent = NONE; hits.replaceChildren(li); }
+  if (q.value.trim()) say(found.length ? `${found.length} places: ${found.slice(0, 3).map((z) => z.name).join(', ')}.` : NONE);
 });
 
 /** One note a year. Phone speakers can't play 60 Hz, so the note's own overtones carry it, as they do in a real transformer. */

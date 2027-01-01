@@ -74,6 +74,7 @@ export function simPageHtml(c: Constants, s: SeriesFile, gridList: Grid[]): stri
   <form class="mix" id="mix" aria-labelledby="mix-h">
     <h2 id="mix-h" class="sr-only">Your choices</h2>
     <div class="stack" id="s-stack" aria-hidden="true">${stackHtml(r, grids)}</div>
+    <p class="muted">Each percentage is that grid’s share of the mix. They always add up to 100%, so moving one changes the others.</p>
     ${rows}
     <div class="row eff"><label for="s-eff">Efficiency<span class="g">lighter models, better chips</span></label><input type="range" id="s-eff" min="0" max="100" step="5" value="0" disabled><output class="num" aria-live="off" id="s-effv" for="s-eff">0%</output></div>
     <div class="sim-actions"><button type="button" class="btn solid" id="s-share" disabled>Share your 2030</button><button type="button" class="btn" id="s-reset" disabled>Start again</button></div>

@@ -46,7 +46,7 @@ function start() {
     note.hidden = !said.length;
     if (!aloud) return;
     const found = !typed ? '' : slugs.length === 1 ? `One place: ${nameOf(slugs[0]!)}.` : slugs.length ? `${slugs.length} places.` : '';
-    say([...said.slice(0, 2).map((s) => s[0]), found].filter(Boolean).join(' '));
+    say([...said.slice(0, 2).map((s) => s[0]).filter((s) => typeof s === 'string'), found].filter(Boolean).join(' '));
   };
   input.addEventListener('input', () => update());
   update(false); // the browser may have kept what was typed

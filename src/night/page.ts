@@ -23,7 +23,7 @@ export function nightData({ us, ie, gb, eu, ladder, homes }: NightSources): Nigh
   const zones = Object.entries(us.zones).flatMap(([id, y]): ZoneRow[] => {
     const z = ZONES[id], c = change(y, SINCE, last);
     if (!z || !c || y[SINCE]!.mw < MIN_MW) return [];
-    return [{ id, name: z.name, where: z.where, states: z.states, ...(z.slug ? { slug: z.slug } : {}), years: years(y, last), mw: c.mw, pct: c.pct, home: american, mains: 60 }];
+    return [{ id, name: z.name, where: z.where, states: z.states, ...(z.slug ? { slug: z.slug } : {}), years: years(y, last).filter(([k]) => !(id.startsWith('CISO') && k === 2019)), mw: c.mw, pct: c.pct, home: american, mains: 60 }];
   });
   return { since: SINCE, last, to: us.to, zones: zones.sort((a, b) => b.pct - a.pct), isles: [
     ...isle('IE', 'Ireland', 'The Republic of Ireland', 'Dublin Cork Galway Eire', ie.floors.IE, homeIn('Ireland', 'typical Irish homes'), 'ireland'),
@@ -51,7 +51,7 @@ export function chartHtml(z: ZoneRow): string {
 const aboutHomes = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(/\.0$/, '')} million` : n0(Number(n.toPrecision(2))));
 /** What the chart says, in a sentence or two. */
 export function sayZone(z: ZoneRow, d: Pick<NightData, 'since'>): string {
-  const [y0, v0] = z.years[0]!, [, v1] = z.years.at(-1)!;
+  const [, v1] = z.years.at(-1)!, [y0, v0] = z.years.find(([y]) => y !== 2020 && !(y === 2021 && z.id.startsWith('ERCO'))) ?? z.years[0]!; // the lockdown year, and the Texas blackout, are no starting point
   const p = (x: number) => (Math.abs(x) < 2.5 ? 'about the same as' : `${Math.abs(Math.round(x))}% ${x > 0 ? 'more' : 'less'} than`), longer = y0 < d.since ? `, and ${p((v1 / v0 - 1) * 100)} in ${y0}` : '';
   const homes = z.mw >= 50 && z.home ? ` The rise since ${d.since} is as much as about ${aboutHomes(z.mw / z.home.mw)} ${z.home.label} use on average.` : '';
   return `On its quietest nights ${z.name} uses ${n0(v1)} MW. That is ${p(z.pct)} in ${d.since}${longer}${z.years.at(-1)![0] < Number(new Date().getUTCFullYear()) ? ` (figures to ${z.years.at(-1)![0]})` : ''}.${homes}`;
@@ -72,7 +72,7 @@ export function nightBody(all0: NightSources): string {
 <p class="lede">At four in the morning on a mild night, almost everything is off. No heating, no air conditioning, shops shut, people asleep. The electricity a place still uses then is its night floor. In Virginia, the world’s busiest place for data centres, the floor ${rose(z.pct)} from ${d.since} to ${d.last}.</p>
 <section class="nt-stage" aria-labelledby="nt-name">
 <div id="nt-zone">${zoneHtml(z, d)}</div>
-<p class="nt-do js-only"><button type="button" class="btn solid" id="nt-play">Hear it rise</button> <span class="muted">Mains electricity hums: at 60 Hz in America, at 50 Hz in Europe. The note starts there and goes up as the floor does. Twice the power would be one octave.</span></p>
+<p class="nt-do js-only"><button type="button" class="btn solid" id="nt-play">Hear it change</button> <span class="muted">Mains electricity hums: at 60 Hz in America, at 50 Hz in Europe. The note starts there and goes up as the floor does. Twice the power would be one octave.</span></p>
 <p class="nt-find js-only"><label for="nt-q">Another place</label> <input id="nt-q" type="search" autocomplete="off" placeholder="Omaha, Ohio or Denmark" /></p>
 <ul id="nt-hits" class="nt-list" hidden></ul>
 <p class="sr-only" id="nt-say" role="status"></p>
@@ -84,7 +84,7 @@ export function nightBody(all0: NightSources): string {
 <details><summary>All ${d.zones.length} zones</summary><ol class="nt-list">${d.zones.map(rowHtml).join('')}</ol></details>
 
 <h2>Across the Atlantic</h2>
-<p>Most of Europe’s nights have changed far less. Ireland’s rose the most, and data centres there use a larger share of the electricity than anywhere else in the EU. In ${d.isles.filter((x) => x.pct < 2.5).length} of these ${d.isles.length} places the floor hardly rose, or fell. Keep in mind that 2022 was the year of the energy crisis, when many people and factories used less. The figures run to ${Object.values(all0.eu.countries).reduce((m, y) => Math.max(m, ...Object.keys(y).map(Number).filter((k) => y[k]!.nights >= MIN_NIGHTS)), 0)}, and to ${d.last} for Ireland and Britain.</p>
+<p>Most of Europe’s nights have changed far less. Ireland’s rose the most, and data centres there use a larger share of the electricity than anywhere else in the EU. In ${d.isles.filter((x) => x.pct < 2.5).length} of these ${d.isles.length} places the floor hardly rose, or fell. Keep in mind that 2022 was the year of the energy crisis, when many people and factories used less. The figures run to ${Object.values(all0.eu.countries).reduce((m, y) => Math.max(m, ...Object.keys(y).map(Number).filter((k) => y[k]!.nights >= MIN_NIGHTS)), 0)}, and to ${d.last} for Ireland, Northern Ireland and Britain.</p>
 <ol class="nt-list">${d.isles.map(rowHtml).join('')}</ol>
 
 <h2 id="test">Is it data centres?</h2>
@@ -95,7 +95,7 @@ export function nightBody(all0: NightSources): string {
 <p><b class="num">+${n0(t.meters)} MW</b> <span>what the meters say data centres added, as a steady load</span></p>
 <p><b class="num">${Math.round(Math.abs(t.off) * 100)}% ${t.off > 0 ? 'too high' : 'too low'}</b> <span>so Hum doesn’t use the floor to count data centres anywhere</span></p>
 </div>
-<p>Something else grew at night too. Still, in Ireland data centres added as much as ${Math.round(share * 100)}% of the rise. And in Northern Ireland, on the same island with the same weather, the floor went from ${n0(ni[t.from]!.mw)} to ${n0(ni[t.to]!.mw)} MW while Ireland’s went from ${n0(f[t.from]!.mw)} to ${n0(f[t.to]!.mw)}.</p>
+<p>Something else grew at night too. Still, in Ireland data centres added as much as ${Math.round(share * 100)}% of the rise. And in Northern Ireland, on the same island with the same weather, the floor went from ${n0(ni[t.from]!.mw)} to ${n0(ni[t.to]!.mw)} MW from ${t.from} to ${t.to}, while Ireland’s went from ${n0(f[t.from]!.mw)} to ${n0(f[t.to]!.mw)}.${ni[d.last] && d.last > t.to && ni[d.last]!.mw > ni[t.to]!.mw * 1.025 ? ` In ${d.last} Northern Ireland’s rose again, to ${n0(ni[d.last]!.mw)} MW.` : ''}</p>
 
 ${s2 ? `<h3>The second try</h3>
 <p>Data centres are flat: they use nearly the same day and night. Other demand comes in waves. So instead of the floor, Hum measured how far the whole range of winter’s dark hours had moved up. This time the recipe and the pass mark were <a href="https://github.com/kumarganduri/humearth/blob/main/docs/sources/night-method-2.md" rel="noopener noreferrer">written down</a> and signed by an outside clock on ${dateWords(ie.shift!.sealed.slice(0, 10))}, before it was run on anything.</p>
@@ -112,10 +112,10 @@ ${s2 ? `<h3>The second try</h3>
 <h2>What to keep in mind</h2>
 <ul class="plain">
 <li><b>Zones follow power companies, not state lines.</b> Some states have several, and much of the south-east and the west isn’t split up in these figures at all.</li>
-<li><b>Hum compares from ${d.since}.</b> Lockdowns and long blackouts before that made some nights too quiet. The charts show the years before where they are complete.</li>
+<li><b>Hum compares from ${d.since}.</b> Lockdowns and long blackouts before that made some nights too quiet. The charts show the years before where they are complete, except California’s 2019, a year of planned blackouts.</li>
 <li><b>One thing changed after the test was written down.</b> “The quietest hours” first meant any time of day. With many solar roofs, that can be noon. So only midnight to six counts now. The Irish result was the same either way.</li>
 <li><b>Not every European country is here.</b> Hum left out the smallest, and Switzerland, whose figures jump from one year to the next.</li>
-<li><b>Small zones are left out:</b> under ${n0(MIN_MW)} MW, one factory can be the whole story.</li></ul>
+<li><b>Small zones of the US grid are left out:</b> under ${n0(MIN_MW)} MW in ${d.since}, one factory can be the whole story.</li></ul>
 <h2>Check it yourself</h2>
 <p>The figures come from <a href="${esc(us.source.replace('/sixMonthFiles', '/about'))}" rel="noopener noreferrer">the US Energy Information Administration’s hourly grid data</a> (to ${dateWords(us.to)}), <a href="${esc(all0.gb.source)}" rel="noopener noreferrer">Britain’s grid operator, NESO</a>, <a href="${esc(all0.eu.source)}" rel="noopener noreferrer">ENTSO-E, the association of Europe’s grid operators</a>, <a href="https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity" rel="noopener noreferrer">Statistics Netherlands</a>, <a href="https://www.eirgrid.ie/grid/system-and-renewable-data-reports" rel="noopener noreferrer">EirGrid’s system data</a> and <a href="https://data.cso.ie/table/MEC02" rel="noopener noreferrer">Ireland’s Central Statistics Office, table MEC02</a>. In a copy of <a href="https://github.com/kumarganduri/humearth" rel="noopener noreferrer">Hum’s code</a>, <code>npm run night -- --all</code> works everything out again from the raw files. <a href="/data/night.json">The results as a file</a>.</p>
 <p>See also <a href="/missing">the missing numbers</a>: what you can do when an office has the real figure.</p>

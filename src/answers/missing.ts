@@ -72,7 +72,7 @@ ${m.figure ? `<p class="mi-fig num">${esc(m.figure)}</p>` : ''}${m.happened ? `<
 <p><b>${m.status === 'released' ? 'What it doesn’t tell you' : 'What is known today'}:</b> ${esc(m.known)}${m.status === 'open' && m.searched ? ` <span class="muted">Hum last looked for it on ${dateWords(m.searched)}.</span>` : ''}</p>
 ${m.status === 'waiting' ? `<p><b>The law gives them until ${dateWords(m.due!)}.</b> <a href="${esc(m.url!)}" rel="noopener noreferrer">Read the request</a></p>` : ''}
 ${sourcesLine(m.cites, src)}
-<p class="mi-more"><a href="${answerUrl(m.slug)}">${esc(src.answers.find((x) => x.slug === m.slug)!.q)}</a></p>
+<p class="mi-more">Related: <a href="${answerUrl(m.slug)}">${esc(src.answers.find((x) => x.slug === m.slug)!.q)}</a></p>
 ${m.ask ? askHtml(m, m.ask, src) : ''}</li>`;
 }
 

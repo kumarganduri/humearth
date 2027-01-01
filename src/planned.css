@@ -35,3 +35,4 @@
   .planned .gloss > div, .planned li, .y-card, .pl-places { break-inside: avoid; }
   .pl-paper { display: block; border-top: 1px solid; padding-top: 7pt; margin-top: 7pt !important; }
 }
+.planned [aria-invalid="true"] { border-color: var(--color-warning); }
