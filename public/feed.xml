@@ -5,8 +5,16 @@
   <id>https://humearth.org/</id>
   <link rel="self" type="application/atom+xml" href="https://humearth.org/feed.xml" />
   <link rel="alternate" type="text/html" href="https://humearth.org/new" />
-  <updated>2027-01-01T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <author><name>Hum</name><uri>https://humearth.org/about</uri></author>
+  <entry>
+    <title>Which country’s data centres use the biggest share of its electricity?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/biggest-share" />
+    <id>https://humearth.org/q/biggest-share</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Ireland, of the countries Hum has found figures for: 23% in 2025. Singapore is next, with about 10%. In the US, whose data centres use the most of all, it is under 5%.</summary>
+  </entry>
   <entry>
     <title>How much electricity will data centres and AI use by 2030?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/by-2030" />
@@ -398,13 +406,5 @@
     <published>2026-11-14T00:00:00Z</published>
     <updated>2026-11-14T00:00:00Z</updated>
     <summary>Less than 1% of the electricity made in India in 2024, by one research firm’s estimate. Worldwide, data centres use about 1.5% of all that is consumed. It could reach 2.6% by 2030.</summary>
-  </entry>
-  <entry>
-    <title>How much of Singapore’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/singapore" />
-    <id>https://humearth.org/q/singapore</id>
-    <published>2026-11-14T00:00:00Z</published>
-    <updated>2026-11-14T00:00:00Z</updated>
-    <summary>Slightly more than 10% in 2024, by the government’s count. In 2020 it was about 7%, so it has grown fast.</summary>
   </entry>
 </feed>

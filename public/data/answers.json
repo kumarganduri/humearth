@@ -1,5 +1,5 @@
 {
-  "contentHash": "93713e2e23462bf2",
+  "contentHash": "e1422df53e03ed54",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -66,7 +66,8 @@
     "air-pollution",
     "bitcoin",
     "everyday-things",
-    "heat-island"
+    "heat-island",
+    "biggest-share"
   ],
   "today": [
     "one-question",
@@ -102,7 +103,8 @@
     "by-2030",
     "bitcoin",
     "golf-courses",
-    "big-tech-electricity"
+    "big-tech-electricity",
+    "biggest-share"
   ],
   "pages": [
     {
@@ -1067,7 +1069,8 @@
     "bt_meta",
     "bt_meta_dc",
     "bt_meta_35",
-    "bt_g_noai"
+    "bt_g_noai",
+    "ms_is_lv"
   ],
   "answers": [
     {
@@ -1353,6 +1356,82 @@
       "world": "In April 2026 the IEA expected data centres to use about 950 TWh by 2030, roughly double 2025. Its newest outlook, from November, puts it at about 1,000 TWh by 2030 and 1,500 TWh by 2035.",
       "you": false,
       "share": "Data centres used about 1.5% of the world’s electricity in 2024 (IEA). By 2025 that was about as much as France uses in a year, and the IEA expects it to roughly double by 2030."
+    },
+    {
+      "slug": "biggest-share",
+      "q": "Which country’s data centres use the biggest share of its electricity?",
+      "cat": "The world’s total",
+      "keys": "which country countries most highest top ranking rank list compare comparison share percent percentage by country iceland reykjavik north dakota",
+      "type": "how-much",
+      "guess": {
+        "prompt": "In which of these countries do data centres use the biggest share of the electricity?",
+        "options": [
+          "The United States",
+          "Ireland",
+          "China",
+          "Singapore"
+        ],
+        "right": 1
+      },
+      "result": "Ireland, of the countries Hum has found figures for: 23% in 2025",
+      "reveal": "Ireland: 23% in 2025, counted from electricity meters. The US uses the most in total, but it also uses far more electricity for everything else.",
+      "world": "Worldwide, data centres used about 1.5% of all electricity in 2024, by the IEA’s estimate. So Ireland’s share in 2025 was many times the world’s. Where data centres sit close together, the local grid feels it long before the world’s total does.",
+      "you": false,
+      "share": "In Ireland, data centres used 23% of the country’s metered electricity in 2025, the biggest share of any country Hum has figures for. In the US it was 4.7% in 2024.",
+      "points": {
+        "title": "Data centres’ share of electricity: the latest figure Hum has for each country",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 23,
+            "label": "Ireland",
+            "how": "2025, counted from meters",
+            "source": "ie_cso_share"
+          },
+          {
+            "value": 10,
+            "label": "Singapore",
+            "how": "2024, slightly more than this",
+            "source": "sg_min_65"
+          },
+          {
+            "value": 9.28,
+            "label": "Malaysia",
+            "how": "September 2026, the regulator",
+            "source": "my_928"
+          },
+          {
+            "value": 6.7,
+            "label": "Iceland",
+            "how": "2024, estimate",
+            "source": "ms_is"
+          },
+          {
+            "value": 5,
+            "label": "Netherlands",
+            "how": "2025, provisional count",
+            "source": "nl_cbs_2025"
+          },
+          {
+            "value": 4.7,
+            "label": "United States",
+            "how": "2024, estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.6,
+            "label": "China",
+            "how": "2025, the energy agency",
+            "source": "cn_nea_2025"
+          },
+          {
+            "value": 1.5,
+            "label": "World",
+            "how": "2024, estimate",
+            "source": "iea_15"
+          }
+        ]
+      }
     },
     {
       "slug": "ai-total",
@@ -1709,7 +1788,7 @@
       "slug": "how-many-data-centres",
       "q": "How many data centres are there in the world?",
       "cat": "The world’s total",
-      "keys": "count number many hyperscale",
+      "keys": "count number many hyperscale country most",
       "type": "how-much",
       "guess": {
         "prompt": "About how many giant ‘hyperscale’ data centres did the big cloud and internet companies run at the end of 2025?",

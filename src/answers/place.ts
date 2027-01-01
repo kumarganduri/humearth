@@ -180,6 +180,7 @@ export function placesBody(src: AnswersSource, f: PlaceFiles): string {
   const row = (p: Place) => `<li data-place="${p.slug}"><a href="${placeUrl(p.slug)}"><span>${esc(p.name)}</span><span class="sub">${p.lead ? `${esc(p.lead)}: ${esc(small(get(p.main, src).result))}` : esc(get(p.main, src).result)}</span></a></li>`;
   return `<section class="topic places"><h1>Your place</h1>
 <p class="lede">Pick a country, a US state or a county. You get everything Hum knows about data centres there on one page, and what you can do.</p>
+<p><a class="all-topic" href="${answerUrl('biggest-share')}">Which country’s data centres use the biggest share of its electricity?</a></p>
 <div class="js-only pf" role="search"><label for="pf">Find your place</label><input id="pf" type="search" maxlength="60" autocomplete="off" placeholder="e.g. India, Ohio, Dublin" aria-controls="pf-list"></div>
 <div class="js-only pf-own" id="pf-own"><p class="muted">Type a place, or choose one below. What you type stays on this page.</p></div>
 <p class="sr-only" id="pf-say" role="status"></p>

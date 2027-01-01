@@ -311,3 +311,4 @@ bt_ms_rise,"37,026,353 ÷ 29,829,540 MWh ≈ 24% more than the year before (Micr
 bt_g_since,"Google: 43,586,600 ÷ 18,058,300 MWh ≈ 2.4 times 2021",43586600/18058300,2.4137,,https://humearth.org/q/big-tech-electricity
 golf_flip,"211 billion gallons ÷ 176 TWh in 2023 × 464 TWh in 2028 ≈ 556 billion gallons, against golf’s 531 billion",211/176*464,556.3,,https://humearth.org/q/golf-courses
 ny_twh,"4,067,385 MWh ÷ 1,000,000 ≈ 4.1 TWh (New York’s data centres, 2023, EPRI)",4067385/1e6,4.07,,https://humearth.org/q/new-york
+ms_next,"Ireland’s share against the next highest in the same table of 2024 figures, the Netherlands: 21.3 / 4.6 = about 4.6 times.",21.3 / 4.6,4.63,,https://humearth.org/q/biggest-share

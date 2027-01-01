@@ -2088,7 +2088,8 @@
     "air-pollution",
     "bitcoin",
     "everyday-things",
-    "heat-island"
+    "heat-island",
+    "biggest-share"
   ],
   "today": [
     "one-question",
@@ -2124,7 +2125,8 @@
     "by-2030",
     "bitcoin",
     "golf-courses",
-    "big-tech-electricity"
+    "big-tech-electricity",
+    "biggest-share"
   ],
   "homes": [
     {
@@ -13747,6 +13749,30 @@
       "retrieved": "2027-01-01",
       "kind": "rule",
       "checked": "page"
+    },
+    "ms_nd": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence: Analyzing Artificial Intelligence and Data Center Energy Consumption, white paper, May 2024 (data-centre electricity consumption in MWh and share of the state’s electricity consumption; these two columns are 2023)",
+      "quote": "North Dakota 3,915,720 15.42%",
+      "url": "https://restservice.epri.com/publicdownload/000000003002028905/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ms_is": {
+      "publisher": "4E TCP (an energy-efficiency programme set up under the IEA), Data Centre Energy Use: Critical Review of Models and Results, March 2025, citing Iceland’s energy authority",
+      "quote": "the National Electricity Regulatory Authority estimates that data centres accounted for 1.1 TWh in 2023 (5.5% of national electricity) and 1.4 TWh in 2024 (6.7%)",
+      "url": "https://www.iea-4e.org/wp-content/uploads/2025/05/Data-Centre-Energy-Use-Critical-Review-of-Models-and-Results.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ms_is_lv": {
+      "publisher": "Landsvirkjun (Iceland’s national power company), news release, 23 June 2026",
+      "quote": "Data centres currently consume around 70 MW of power, representing approximately 3.5% of total power consumption in Iceland.",
+      "url": "https://www.landsvirkjun.com/news/borealis-and-landsvirkjun-sign-a-12-mw-power-purchasing-agreement",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -15392,6 +15418,11 @@
       "text": "4,067,385 MWh ÷ 1,000,000 ≈ 4.1 TWh (New York’s data centres, 2023, EPRI)",
       "expr": "4067385/1e6",
       "result": 4.07
+    },
+    "ms_next": {
+      "text": "Ireland’s share against the next highest in the same table of 2024 figures, the Netherlands: 21.3 / 4.6 = about 4.6 times.",
+      "expr": "21.3 / 4.6",
+      "result": 4.63
     }
   },
   "ladder": [
@@ -16195,7 +16226,7 @@
       "next": {
         "deeper": "power-mix",
         "bigger": "big-tech-emissions",
-        "closer": "bills"
+        "closer": "biggest-share"
       },
       "share": "Data centres used about 1.5% of the world’s electricity in 2024 (IEA). By 2025 that was about as much as France uses in a year, and the IEA expects it to roughly double by 2030.",
       "cites": [
@@ -16222,6 +16253,123 @@
       "chips": [],
       "keys": "world global total percent share france",
       "searched": "2026-12-31"
+    },
+    {
+      "slug": "biggest-share",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "type": "how-much",
+      "cat": "The world’s total",
+      "q": "Which country’s data centres use the biggest share of its electricity?",
+      "guess": {
+        "prompt": "In which of these countries do data centres use the biggest share of the electricity?",
+        "options": [
+          "The United States",
+          "Ireland",
+          "China",
+          "Singapore"
+        ],
+        "right": 1
+      },
+      "result": "Ireland, of the countries Hum has found figures for: 23% in 2025",
+      "plain": "Ireland, of the countries Hum has found figures for: 23% in 2025. Singapore is next, with about 10%. In the US, whose data centres use the most of all, it is under 5%.",
+      "reveal": "Ireland: 23% in 2025, counted from electricity meters. The US uses the most in total, but it also uses far more electricity for everything else.",
+      "answer": "Ireland, of the countries Hum has found figures for. Its data centres used 23% of the country’s metered electricity in 2025. In one table of European figures for 2024, Ireland’s share is about 4.6 times that of the next country, the Netherlands. Singapore comes second on Hum’s list, with slightly more than 10% in 2024. Malaysia’s energy regulator gave 9.28% in September 2026. Iceland had 6.7% in 2024, by an estimate from its energy authority. The Netherlands is at 5% and the US at 4.7%. The biggest share and the biggest use are different things. Of all the electricity data centres used in 2024, the US had 45% and China 25%. But both countries are so large that data centres stay a small part of the total: about 1.6% in China. Small countries with many data centres come out on top. Inside a country the share can be far higher. In the US state of Virginia it was about 31% in 2025, by the state’s own energy plan. North Dakota had 15.42% in 2023, by an estimate from EPRI, a US electricity research institute. Slough, a town next to London, had 65% in 2024. In Santa Clara, in California’s Silicon Valley, it is 55%, the city’s power company says.",
+      "world": "Worldwide, data centres used about 1.5% of all electricity in 2024, by the IEA’s estimate. So Ireland’s share in 2025 was many times the world’s. Where data centres sit close together, the local grid feels it long before the world’s total does.",
+      "you": false,
+      "points": {
+        "title": "Data centres’ share of electricity: the latest figure Hum has for each country",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 23,
+            "label": "Ireland",
+            "how": "2025, counted from meters",
+            "source": "ie_cso_share"
+          },
+          {
+            "value": 10,
+            "label": "Singapore",
+            "how": "2024, slightly more than this",
+            "source": "sg_min_65"
+          },
+          {
+            "value": 9.28,
+            "label": "Malaysia",
+            "how": "September 2026, the regulator",
+            "source": "my_928"
+          },
+          {
+            "value": 6.7,
+            "label": "Iceland",
+            "how": "2024, estimate",
+            "source": "ms_is"
+          },
+          {
+            "value": 5,
+            "label": "Netherlands",
+            "how": "2025, provisional count",
+            "source": "nl_cbs_2025"
+          },
+          {
+            "value": 4.7,
+            "label": "United States",
+            "how": "2024, estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.6,
+            "label": "China",
+            "how": "2025, the energy agency",
+            "source": "cn_nea_2025"
+          },
+          {
+            "value": 1.5,
+            "label": "World",
+            "how": "2024, estimate",
+            "source": "iea_15"
+          }
+        ]
+      },
+      "dontknow": [
+        "Whether another country is higher. Most countries publish nothing, and Hum has only looked up some of them.",
+        "How exact the order is. The figures are for different years, and each country counts in its own way: Ireland goes through its electricity meters, the US works from estimates.",
+        "Iceland’s true place. In June 2026 its national power company said approximately 3.5%, about half the energy authority’s estimate for 2024.",
+        "How much of these shares is AI. None of these counts splits it out by country."
+      ],
+      "next": {
+        "deeper": "ireland",
+        "bigger": "world-share",
+        "closer": "singapore"
+      },
+      "share": "In Ireland, data centres used 23% of the country’s metered electricity in 2025, the biggest share of any country Hum has figures for. In the US it was 4.7% in 2024.",
+      "cites": [
+        "ie_cso_share",
+        "se_cbs_21",
+        "sg_min_65",
+        "my_928",
+        "ms_is",
+        "ms_is_lv",
+        "nl_cbs_2025",
+        "usshare_2024",
+        "iea_us",
+        "iea_cn",
+        "cn_nea_2025",
+        "va_plan_31",
+        "ms_nd",
+        "uk_desnz_slough",
+        "ca2_svp_55",
+        "iea_15"
+      ],
+      "lead": [
+        "ie_cso_share"
+      ],
+      "calcs": [
+        "ms_next"
+      ],
+      "chips": [],
+      "keys": "which country countries most highest top ranking rank list compare comparison share percent percentage by country iceland reykjavik north dakota",
+      "searched": "2027-01-02"
     },
     {
       "slug": "ai-total",
@@ -17162,7 +17310,7 @@
         "count_hyper_share",
         "count_growth"
       ],
-      "keys": "count number many hyperscale",
+      "keys": "count number many hyperscale country most",
       "searched": "2026-12-31"
     },
     {
