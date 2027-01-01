@@ -169,7 +169,7 @@ export const WORDS: Record<string, Words> = {
   'water-pollution': {
     open: 'I looked this up. There’s something to it.',
     ask: 'Do you know which town it was about?',
-    short: ['In a few places, people say', 'Amazon paid'],
+    short: ['In a few places, people say', 'Amazon settled one case'],
     numbers: ['Hum found three cases', 'In March 2026 Amazon', 'It denies that it added', 'In Georgia, four families', 'Meta says a study', 'Local officials said drinking'],
   },
   'air-pollution': {

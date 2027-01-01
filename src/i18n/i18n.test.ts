@@ -38,7 +38,7 @@ describe('the Spanish pages', () => {
   it('keep the sources in their own words, and point both ways', () => {
     for (const k of by.get('queretaro')!.cites) expect(html).toContain(src.sources[k]!.url.replace(/&/g, '&amp;'));
     expect(html).toContain('hreflang="en" href="https://humearth.org/q/queretaro"'); expect(pages['q/queretaro.html']).toContain('hreflang="es" href="https://humearth.org/es/q/queretaro"'); expect(pages['q/queretaro.html']).toContain('Léelo en español');
-    expect(pages['q/netflix.html']).not.toContain('hreflang'); expect(answerPage(by.get('chile')!, src)).not.toContain('español');
+    expect(pages['q/my-year.html']).not.toContain('hreflang'); expect(answerPage(by.get('chile')!, src)).not.toContain('español');
     expect(sitemapXml(src, es)).toContain('https://humearth.org/es/q/chile'); expect(sitemapXml(src)).not.toContain('/es');
   });
   it('say so when the English has moved on', () => { expect(answerPages(src, es, new Set(['chile']))['es/q/chile.html']).toContain('cambió después de esta traducción'); expect(pages['es/q/chile.html']).not.toContain('cambió después'); });

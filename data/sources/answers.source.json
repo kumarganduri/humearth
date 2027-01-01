@@ -14602,7 +14602,7 @@
       "result": "Not for ordinary chatting. A year of heavy AI coding can be more",
       "plain": "Partly. Not for ordinary chatting: one passenger’s share of a 1,000 km flight warms the climate as much as about 1.5 million typical questions. But a year of heavy AI coding can pass it.",
       "reveal": "One passenger’s 1,000 km domestic flight is about 1.5 million typical questions.",
-      "answer": "Not for ordinary chatting. A 1,000 km domestic flight emits about 229 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.15 g of CO₂. So the flight equals about 1.5 million questions, or about 0.9 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.5 g a question, the flight’s CO₂ alone equals about 89,000. Heavy coding is different. One heavy user of a coding agent, a climate scientist, estimates it takes about 1.1 MWh a year. On the world-average grid that is about 500 kg of CO₂, about as much as two of those flights.",
+      "answer": "Not for ordinary chatting. A 1,000 km domestic flight emits about 229 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.15 g of CO₂. So the flight equals about 1.5 million questions, or about 0.9 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.5 g a question, the flight’s CO₂ alone equals about 89,000. Heavy coding is different. One heavy user of a coding agent, a climate scientist, estimates it takes about 1.1 MWh a year. On the world-average grid that is about 500 kg of CO₂, about as much warming as two of those flights.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "why": "It treats all AI use as the same. Chatting is tiny next to a flight; coding agents running most days are not.",
@@ -14814,7 +14814,7 @@
       "result": "It depends where you live. In the eastern US, the grid’s monitor says they raised some prices",
       "plain": "Partly. On the grid that covers parts of Ohio, Virginia, Pennsylvania and other states, estimates say data centres add about $9 to $11 a month to a home’s bill. Most places have no figure.",
       "reveal": "In the PJM grid of the eastern US, the independent market monitor calls data-centre load growth the primary reason capacity prices jumped.",
-      "answer": "It depends on where you live. The clearest evidence is from PJM, the grid for part of the eastern US. PJM holds auctions that pay power plants to be ready when demand is highest. Prices in those auctions jumped, and the grid’s independent monitor says the growth of data centres is the main reason. It estimates that data centres, existing and planned, added $7.3 billion to the 2026/2027 auction. In the first nine months of 2026, it says, they made up about 9% of the wholesale cost of power, the price paid before electricity is sold on to homes. For a home using the US average of 899 kWh a month, that is about $9 a month, if the cost passes straight through. In all, it said before December’s auction, data centres had added $29.4 billion to the cost of these auctions, some of it for years still to come. These are “what if” estimates, not measured bills. How much reaches your bill depends on your state and your electricity company.",
+      "answer": "It depends on where you live. The clearest evidence is from PJM, the grid for part of the eastern US. PJM holds auctions that pay power plants to be ready when demand is highest. Prices in those auctions jumped, and the grid’s independent monitor says the growth of data centres is the main reason. It estimates that data centres, existing and planned, added $7.3 billion to the 2026/2027 auction. In the first nine months of 2026, it says, they made up about 9% of the wholesale cost of power, the price paid before electricity is sold on to homes. For a home using the US average of 899 kWh a month, that is about $9 a month, if the cost passes straight through. Figures from a University of Pennsylvania researcher give about $11 a month in western Maryland. In all, it said before December’s auction, data centres had added $29.4 billion to the cost of these auctions, some of it for years still to come. These are “what if” estimates, not measured bills. How much reaches your bill depends on your state and your electricity company.",
       "world": "Across US states from 2019 to 2025, Berkeley Lab found those with the highest demand growth generally saw average prices fall after inflation, and says data-centre load doesn’t appear to change that. In PJM, the market monitor’s estimates point to data centres pushing capacity costs up.",
       "you": false,
       "why": "True in some regions, stated as if it were true everywhere.",
@@ -18061,7 +18061,7 @@
       "why": "It’s true of heavy uses like video and thinking modes, not of everyday questions. The largest choices, what is built, where, on what power and what gets published, are made by companies, regulators and local planners, and people can push on those.",
       "dontknow": [
         "Few AI companies publish energy figures for each model, and Hum found none per video.",
-        "The figures for video, thinking modes and model size come from tests of open models. The big apps may differ.",
+        "The figures for video and thinking modes come from tests of open models. The big apps may differ.",
         "Mistral AI’s figures and advice are a company’s own.",
         "Nobody can yet say how much people’s choices change what gets built."
       ],
@@ -20562,8 +20562,8 @@
         "nobody keeps count"
       ],
       "result": "In a few places people say so. One company settled for $20.5 million, and denies it",
-      "plain": "In a few places, people say one did, and the companies deny it. Amazon paid $20.5 million to settle one case. Hum found no case where a court or an official study showed that a data centre made drinking water unsafe.",
-      "reveal": "There are real cases, but in none of them has it been shown who is to blame. In Oregon, Amazon paid $20.5 million over polluted wells, without admitting it was at fault.",
+      "plain": "In a few places, people say one did, and the companies deny it. Amazon settled one case for $20.5 million. Hum found no case where a court or an official study showed that a data centre made drinking water unsafe.",
+      "reveal": "There are real cases, but in none of them has it been shown who is to blame. In Oregon, Amazon agreed to pay $20.5 million over polluted wells, without admitting it was at fault.",
       "answer": "Partly. Hum found three cases that people point to, all in the US. In Oregon, wells in a farming area are polluted with nitrate. Part of it comes from wastewater full of fertiliser, from food factories and data centres at a port, which is spread on farm fields. The data centres use water that already holds nitrate. Cooling the computers makes it stronger. In March 2026 Amazon agreed to pay $20.5 million to people there. It denies that it added to the pollution, and says the trouble is decades older than its data centres. The state first said the water needed cleaning up more than 30 years ago, and Amazon is one of 17 being sued. In Georgia, four families say that building Meta’s data centre ruined their wells. Meta says a study it paid for found no effect. The families have gone to court. In Cheyenne, Wyoming, the city says a contractor on Meta’s building site let rare bacteria into the sewers. The city’s recycled water, which it sprays on parks and golf courses, was off for months. Local officials said drinking water was never at risk. Meta has appealed, and says the city hasn’t shown the evidence.",
       "world": "Hum found no country that publishes how often data centres pollute water. In Virginia, a state full of them, a news site found little tracking of the chemicals in the water they send away.",
       "you": false,
@@ -20579,7 +20579,7 @@
         "bigger": "air-pollution",
         "closer": "data-centre-noise"
       },
-      "share": "Do data centres pollute drinking water? Partly: Amazon paid $20.5 million to settle one case in Oregon, and denies it was to blame. Hum found no case where a court or official study showed it.",
+      "share": "Do data centres pollute drinking water? Partly: Amazon settled one case in Oregon for $20.5 million, and denies it was to blame. Hum found no case where a court or official study showed it.",
       "cites": [
         "wp_or_pay",
         "wp_or_deny",

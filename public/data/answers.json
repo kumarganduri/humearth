@@ -1,5 +1,5 @@
 {
-  "contentHash": "eeec26ebf0822e71",
+  "contentHash": "776b1fab0f3212ac",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -3725,10 +3725,10 @@
       "heardFrom": "news stories and videos about brown tap water",
       "stamp": "PARTLY",
       "result": "In a few places people say so. One company settled for $20.5 million, and denies it",
-      "reveal": "There are real cases, but in none of them has it been shown who is to blame. In Oregon, Amazon paid $20.5 million over polluted wells, without admitting it was at fault.",
+      "reveal": "There are real cases, but in none of them has it been shown who is to blame. In Oregon, Amazon agreed to pay $20.5 million over polluted wells, without admitting it was at fault.",
       "world": "Hum found no country that publishes how often data centres pollute water. In Virginia, a state full of them, a news site found little tracking of the chemicals in the water they send away.",
       "you": false,
-      "share": "Do data centres pollute drinking water? Partly: Amazon paid $20.5 million to settle one case in Oregon, and denies it was to blame. Hum found no case where a court or official study showed it."
+      "share": "Do data centres pollute drinking water? Partly: Amazon settled one case in Oregon for $20.5 million, and denies it was to blame. Hum found no case where a court or official study showed it."
     }
   ]
 }
