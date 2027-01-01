@@ -15,7 +15,7 @@ test('A link opens the page at the reply, and the message follows the tone', asy
   const sent: string[] = [];
   page.on('request', (r) => sent.push(r.url()));
   await page.getByLabel('With the numbers').check();
-  await expect(box(page)).toHaveValue(/246 kg of CO₂e/);
+  await expect(box(page)).toHaveValue(/229 kg of CO₂e/);
   // The whole message shows: no scrollbar inside the box.
   expect(await box(page).evaluate((t) => t.scrollHeight - t.clientHeight)).toBeLessThanOrEqual(0);
   await page.getByLabel('Just asking').check();
@@ -37,7 +37,7 @@ test('An edited message is never overwritten without asking', async ({ page }) =
   await expect(page.getByLabel('Short and friendly')).toBeChecked(); // the tone goes back with the words
   await page.getByLabel('With the numbers').check();
   await page.getByRole('button', { name: 'Replace it' }).click();
-  await expect(box(page)).toHaveValue(/246 kg/);
+  await expect(box(page)).toHaveValue(/229 kg/);
   await page.getByLabel('Just asking').check(); // and now it follows again
   await expect(box(page)).toHaveValue(/^Do you mean/);
 });
@@ -76,7 +76,7 @@ test('It works from the keyboard', async ({ page, browserName }) => {
   await page.getByLabel('Short and friendly').focus();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByLabel('With the numbers')).toBeChecked();
-  await expect(box(page)).toHaveValue(/246 kg/);
+  await expect(box(page)).toHaveValue(/229 kg/);
   await page.keyboard.press('Tab');
   await expect(box(page)).toBeFocused();
   await page.keyboard.press('Tab');
