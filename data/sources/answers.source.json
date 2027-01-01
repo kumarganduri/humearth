@@ -14482,14 +14482,6 @@
       "kind": "forecast",
       "checked": "page"
     },
-    "in_20": {
-      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence, 2026 update, summary",
-      "quote": "In the Medium scenario, eight states exceed 20% shares by 2030. ... seven additional states could see data centers exceeding a 20% share (Oregon, Iowa, Nebraska, Nevada, Wyoming, Arizona, and Indiana) under the Medium scenario.",
-      "url": "https://restservice.epri.com/publicattachment/97025",
-      "retrieved": "2027-01-02",
-      "kind": "forecast",
-      "checked": "page"
-    },
     "in_uva": {
       "publisher": "University of Virginia, Weldon Cooper Center, Data Centers in the Great Lakes Region: Indiana fact sheet, January 2026 (share of statewide total electricity demand)",
       "quote": "1.4% CURRENT USE",
@@ -14536,6 +14528,22 @@
       "url": "https://www.in.gov/iurc/files/ord_46454_120926.pdf",
       "retrieved": "2027-01-02",
       "kind": "rule",
+      "checked": "page"
+    },
+    "dk_may": {
+      "publisher": "Energinet (Denmark’s grid operator), news release, 27 May 2026, in Danish",
+      "quote": "Det betyder, at der ikke træffes nye beslutninger efter den nye praksis om nettilslutningsaftaler for større kunder i transmissionsnettet før da.",
+      "url": "https://via.ritzau.dk/pressemeddelelse/14952374/energinet-indforer-ny-model-for-storre-tilslutninger-og-vil-forst-underskrive-nye-nettilslutningsaftaler-til-efteraret",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "in_20": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence, 2026 update, summary",
+      "quote": "In the Medium scenario, eight states exceed 20% shares by 2030. ... seven additional states could see data centers exceeding a 20% share (Oregon, Iowa, Nebraska, Nevada, Wyoming, Arizona, and Indiana) under the Medium scenario.",
+      "url": "https://restservice.epri.com/publicattachment/97025",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
       "checked": "page"
     }
   },
@@ -23528,7 +23536,7 @@
       "result": "About 3.6% in 2025, going by what data centres report. The true share may be higher",
       "plain": "About 3.6% in 2025, going by what data centres report themselves. Not all of them do, so it may be more. Since March 2026 no new ones have been able to sign up for the main grid.",
       "reveal": "The 2026 forecast for 2030 is 4.65 TWh, down from 17.1 TWh two years earlier. The agency now expects fewer data centres by then, and no longer assumes that they use all the power they sign up for.",
-      "answer": "About 3.6% in 2025, going by what data centres report themselves. They reported about 1.2 TWh, up from about 0.8 TWh in 2024, in figures the Danish Energy Agency takes from an EU database. The share is Hum’s arithmetic. The true figure may be higher, because not every data centre reports. For 2024, 17 of an estimated 58 in Denmark did, by a European Commission report. The climate ministry’s own estimate for 2024 is about 1.1 TWh, more than was reported, so much of the rise may only be more of them reporting. An industry report from 2025 said 7% for 2024. The ministry has since halved its figure for that year. Denmark’s official forecasts went up, then down a lot. Those made in 2021 and 2022 expected 4.5 and 3.9 TWh in 2025, well above what was reported. The forecast for 2030 climbed to 17.1 TWh in the 2024 edition and is 4.65 TWh in the newest, from October 2026. It now expects less than half as much data-centre capacity by 2030, and no longer assumes that data centres use all of it. The power grid is the real argument. In March 2026 about 60 GW of new users of all kinds were waiting for a connection, and the whole country uses about 7 GW at its busiest. The data centres’ trade body says 16 to 18 GW of the queue is data centres, and that the newest forecast is too low. In October 2026 parliament set an order for who gets connected first. Most data centres are in the last of four groups. Those that serve critical public functions can be moved to the first. The grid operator, Energinet, had stopped signing all new agreements in March. In November it started again, but not for data centres: on 30 November it said the main grid has no room left for them. About 2 GW of data centres were already connected or had an agreement. The government has rejected calls for a national pause. Its plan for data centres was late in December 2026, and was then expected at the start of the new year.",
+      "answer": "About 3.6% in 2025, going by what data centres report themselves. They reported about 1.2 TWh, up from about 0.8 TWh in 2024, in figures the Danish Energy Agency takes from an EU database. The share is Hum’s arithmetic. The true figure may be higher, because not every data centre reports. For 2024, 17 of an estimated 58 in Denmark did, by a European Commission report. The climate ministry’s own estimate for 2024 is about 1.1 TWh, more than was reported, so much of the rise may only be more of them reporting. An industry report from 2025 said 7% for 2024. The ministry has since halved its figure for that year. Denmark’s official forecasts went up, then down a lot. Those made in 2021 and 2022 expected 4.5 and 3.9 TWh in 2025, well above what was reported. The forecast for 2030 climbed to 17.1 TWh in the 2024 edition and is 4.65 TWh in the newest, from October 2026. It now expects less than half as much data-centre capacity by 2030, and no longer assumes that data centres use all of it. The power grid is the real argument. In March 2026 about 60 GW of new users of all kinds were waiting for a connection, and the whole country uses about 7 GW at its busiest. The data centres’ trade body says 16 to 18 GW of the queue is data centres, and that the newest forecast is too low. In October 2026 parliament set an order for who gets connected first. Most data centres are in the last of four groups. Those that serve critical public functions can be moved to the first. The grid operator, Energinet, had stopped signing all new agreements in March, and in May it said there would be none before the autumn. In November it started again, but not for data centres: on 30 November it said the main grid has no room left for them. About 2 GW of data centres were already connected or had an agreement. The government has rejected calls for a national pause. Its plan for data centres was late in December 2026, and was then expected at the start of the new year.",
       "heads": [
         [
           "Denmark’s official forecasts",
@@ -23599,6 +23607,7 @@
         "dk_kf",
         "dk_7pct",
         "dk_march",
+        "dk_may",
         "dk_1950",
         "dk_759",
         "dk_60",
@@ -24194,7 +24203,7 @@
       "result": "Under 1%, by two estimates. The new governor has promised a pause",
       "plain": "Very little so far: under 1%, by two estimates. Two giant sites with approved power contracts could change that. The new governor has promised to pause new ones, and had not done it when Hum last looked.",
       "reveal": "EPRI’s estimate for 2023. Two approved sites could use about a fifth of the state’s electricity, if they ever ran at full power all year.",
-      "answer": "Very little so far. EPRI, a US electricity research institute, estimated 0.52% for 2023. A University of Virginia study from January 2026 puts current use at 0.9%, and expects 2.6% by 2030. Nobody measures it. That study came before Google’s plan below. Sales to shops, offices and other businesses, a group that includes many data centres, rose only about 0.4% in the first ten months of 2026. Two very large sites could change that. Both have power contracts approved by the state regulator. The one in Saline Township, for Oracle and OpenAI, is for 1.38 GW and is being built. Google’s, in Van Buren Township, is for 1 GW and should start taking power in December 2027. If both ran at full power all year, they would use about 21% of the electricity sold in Michigan in 2024 (Hum’s arithmetic). That is a ceiling, and real use would be lower. Who pays is disputed. Google must pay for at least 80% of the power it signed up for, even if it uses less. The power company, DTE, says the contract saves its other customers $1.7 billion over 20 years. The regulator says its approval makes sure no costs are passed on to them. The attorney general at the time said the regulator itself accepts that other customers will subsidise the site from 2035 to 2038, and asked it to look again. Michigan also gives large data centres a break from sales tax, until 2050. Bills to end it were sent to a committee, and Hum found no vote on them before the lawmakers’ term ended in December 2026. Many places have said no. By July 2026 as many as 52 towns and cities had paused new data centres, and more have since. In Augusta Township, voters overturned a plan for one by about 90% in August 2026. Jocelyn Benson, who became governor on 1 January 2027, said in the campaign: “As governor, I will put a moratorium on data centers.” When Hum looked the next day, there was no pause for the whole state yet.",
+      "answer": "Very little so far. EPRI, a US electricity research institute, estimated 0.52% for 2023. A University of Virginia study from January 2026 puts current use at 0.9%, and expects 2.6% by 2030. Nobody measures it. That study is older than Google’s plan below. Sales to shops, offices and other businesses, a group that includes many data centres, rose only about 0.4% in the first ten months of 2026. Two very large sites could change that. Both have power contracts approved by the state regulator. The one in Saline Township, for Oracle and OpenAI, is for 1.38 GW and is being built. Google’s, in Van Buren Township, is for 1 GW and should start taking power in December 2027. If both ran at full power all year, they would use about 21% of the electricity sold in Michigan in 2024 (Hum’s arithmetic). That is a ceiling, and real use would be lower. Who pays is disputed. Google must pay for at least 80% of the power it signed up for, even if it uses less. The power company, DTE, says the contract saves its other customers $1.7 billion over 20 years. The regulator says its approval makes sure no costs are passed on to them. The attorney general at the time said the regulator itself accepts that other customers will subsidise the site from 2035 to 2038, and asked it to look again. Michigan also gives large data centres a break from sales tax, until 2050. Bills to end it were sent to a committee, and Hum found no vote on them before the lawmakers’ term ended in December 2026. Many places have said no. By July 2026 as many as 52 towns and cities had paused new data centres, and more have since. In Augusta Township, voters overturned a plan for one by about 90% in August 2026. Jocelyn Benson, who became governor on 1 January 2027, said in the campaign: “As governor, I will put a moratorium on data centers.” When Hum looked the next day, there was no pause for the whole state yet.",
       "heads": [
         [
           "Two very large sites",
