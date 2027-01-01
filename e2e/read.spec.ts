@@ -57,3 +57,16 @@ test('back from an answer: the notes are still there, and so is where the story 
   await page.reload();
   await expect(page.locator('#rd-out')).toBeHidden();
 });
+
+test('when the reading part can’t be loaded, the page says so and keeps the text', async ({ page, context, request }) => {
+  const first = await (await request.get('/read')).text();
+  await page.route(/\/assets\/read-[^/]+\.js$/, (r) => (first.includes(new URL(r.request().url()).pathname) ? r.continue() : r.abort()));
+  await page.goto('/read');
+  const text = 'One ChatGPT question uses a whole bottle of water, critics say.';
+  await page.locator('#rd-t').fill(text); await page.locator('#rd-go').click();
+  await expect(page.locator('#rd-msg')).toContainText('open this page in a new tab');
+  await expect(page.locator('#rd-t')).toHaveValue(text); await expect(page.locator('#rd-out')).toBeHidden();
+  const tab = await context.newPage(); await tab.goto('/read');
+  await tab.locator('#rd-t').fill(text); await tab.locator('#rd-go').click();
+  await expect(tab.locator('#rd-out')).toBeVisible();
+});

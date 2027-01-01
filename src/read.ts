@@ -23,7 +23,8 @@ const FROM = {
 interface Came { from: keyof typeof FROM; y: number }
 
 /** The reader itself (every claim Hum knows) is the heavy part. It is fetched as soon as the page is there, so it is ready by
- *  the time anyone has pasted something, and asked for again on the next tap if the connection dropped. */
+ *  the time anyone has pasted something. Chrome remembers a failed load until the page is opened again, and Safari
+ *  for as long as the tab is open, so the message asks for a new tab. */
 let reader: Promise<typeof import('./answers/read')> | null = null;
 const load = () => (reader ??= import('./answers/read').catch((e: unknown) => { reader = null; throw e; }));
 
@@ -45,7 +46,7 @@ function start() {
     msg.textContent = '';
     const mine = ++turn;
     let m: typeof import('./answers/read');
-    try { m = await load(); } catch { msg.textContent = 'Hum couldn’t load the part that reads. Check your connection, then try again. Your text is still in the box.'; return; }
+    try { m = await load(); } catch { msg.textContent = 'Hum couldn’t load the part that reads. Check your connection, copy your text from the box, then open this page in a new tab.'; return; }
     if (mine !== turn) return;
     const { notesText, read, readingHtml } = m, text = from === 'example' ? m.EXAMPLE : typed;
     const r: Reading = read(text, d, home);
