@@ -112,7 +112,7 @@ function inSpanish<T extends Findable>(q: string, es: T[], en: T[]): T[] {
   const words = [...new Set(wordsOf(q))].filter((w) => !LITTLE_ES.has(w) && w !== 'ia'); if (!words.length || !es.length) return [];
   const bag = (l: T[]) => new Set(l.flatMap((x) => wordsOf(`${x.q} ${x.keys ?? ''}`))), a = bag(es), b = bag(en), has = (s: Set<string>, w: string) => s.has(w) || (w.length >= 5 && [...s].some((x) => x.startsWith(w.slice(0, -1))));
   const only = words.filter((w) => has(a, w) && (w === 'agua' || !b.has(w))), other = words.filter((w) => b.has(w) && !has(a, w));
-  if (!only.length || other.length) return [];
+  if (!(only.length || /\bcentros? de datos\b/i.test(q)) || other.length) return []; // “moratoria centros de datos”: every word is in an English answer's keys too
   // The English search drops English endings and small words, so this one is its own: a rare word counts for more, and half of them must be there.
   const hay = es.map((x) => bag([x])), weight = new Map(words.map((w) => [w, Math.log((es.length + 1) / (hay.filter((h) => has(h, w)).length || es.length + 1)) + 0.1])), all = [...weight.values()].reduce((n, x) => n + x, 0);
   const title = (x: T) => { const t = new Set(wordsOf(x.q)); return words.filter((w) => has(t, w)).length; };

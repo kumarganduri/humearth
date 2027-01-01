@@ -64,6 +64,7 @@ describe('the way to the Spanish pages', () => {
 describe('searching in Spanish', () => {
   const file = answersFile(src, 'x', 'now', ['India', 'Ireland'], es), items: Findable[] = [...file.answers, ...file.pages], top = (q: string) => { const h = find(q, items).hits[0]; return h?.href ?? `/q/${h?.slug}`; };
   it('finds the Spanish answer first', () => {
+    expect([top('moratoria centros de datos'), top('prohibir centros de datos')]).toEqual(['/es/q/pauses', '/es/q/pauses']);
     for (const [q, to] of [['botella de agua', 'bottle-of-water'], ['cuánta agua gasta ChatGPT', 'bottle-of-water'], ['empleos', 'jobs'], ['valor de mi casa', 'home-values'], ['ruido', 'data-centre-noise'], ['apagones', 'blackouts'], ['factura de la luz', 'bills'], ['agua potable', 'drinking-water'], ['por favor y gracias', 'please-thank-you'], ['cuánta energía consume la ia', 'one-question'], ['avión', 'flight']] as const) expect([q, top(q)]).toEqual([q, `/es/q/${to}`]);
     expect(find('agua Querétaro', items).hits.map((h) => h.href ?? h.slug)).toEqual(expect.arrayContaining(['/es/q/queretaro']));
   });
