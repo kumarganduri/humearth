@@ -712,6 +712,39 @@
         ]
       },
       "of": "d8b69099cb0a"
+    },
+    "pauses": {
+      "dec": ",",
+      "q": "¿Qué lugares han parado o prohibido los centros de datos nuevos, y cuánto ha durado?",
+      "result": "Cientos de municipios y condados de Estados Unidos, y algunas ciudades y países. La mayoría de las pausas que llegaron a su fin se alargaron",
+      "plain": "Cientos de municipios y condados de Estados Unidos, el estado de Nueva York, Singapur y Ámsterdam, entre otros. En Estados Unidos, un recuento encontró 95 lugares que alargaron su pausa y 24 que la dejaron vencer sin reglas nuevas.",
+      "answer": "Cientos de lugares lo han hecho, y muchas pausas siguen en marcha. En Estados Unidos son sobre todo municipios y condados. FracTracker, una organización sin ánimo de lucro crítica con los centros de datos, había contado allí 674 pausas aprobadas hasta mediados de noviembre de 2026. Otro recuento, de la consultora Metro Colo, dice que más de 900 gobiernos locales tienen ahora una pausa o una prohibición en vigor. El ritmo se acelera: en los primeros siete meses de 2026, los estados y municipios de Estados Unidos aprobaron casi cinco veces más que en todo 2025, según la Agencia Internacional de la Energía (AIE). FracTracker encontró 95 lugares que alargaron su pausa y 24 que la dejaron vencer sin reglas nuevas. Más de 50 pausas se han sustituido por reglas o prohibiciones duraderas. Los estados enteros rara vez lo hacen. Nueva York lo hizo en julio de 2026. Oregón lo hizo en octubre, por orden de su gobierno, hasta el 1 de julio de 2027. La de Oregón afecta a los permisos de aire y de agua. El gobierno de Texas ordenó una pausa de los permisos ambientales el 21 de septiembre de 2026 y la levantó el 13 de noviembre. El parlamento de Maine aprobó una pausa de 18 meses, y el gobierno del estado la vetó. En Monterey Park, California, los votantes prohibieron los centros de datos en junio de 2026, con un 88,33 % a favor. Fuera de Estados Unidos, Singapur dejó de admitir centros nuevos en 2019, y lo levantó en 2022 con límites a cuánto se puede construir. Ámsterdam los paró durante un año en 2019, los volvió a permitir con condiciones estrictas en 2020, frenó otra vez los nuevos a finales de 2023, y en 2025 dio pasos para mantenerlo hasta 2035. En la zona de Dublín no hubo una prohibición oficial, pero el operador de la red dijo en 2022 que no conectaría ninguno nuevo al menos hasta 2028. En diciembre de 2025 llegaron nuevas reglas nacionales, y en mayo de 2026 el operador seguía diciendo que la zona estaba al límite. En septiembre de 2026 Tailandia dejó en espera 117 proyectos pendientes de aprobación mientras escribía reglas nuevas. Pidió a los promotores de otros 49 que pararan, algo que no tenía poder para ordenar.",
+      "heads": [
+        [
+          "El ritmo se acelera",
+          "Cuánto duran"
+        ],
+        [
+          "Los estados enteros",
+          "Estados enteros"
+        ],
+        [
+          "En Monterey Park",
+          "Una prohibición votada"
+        ],
+        [
+          "Fuera de Estados Unidos",
+          "El resto del mundo"
+        ]
+      ],
+      "world": "¿Frenan las pausas el auge? Por ahora solo un poco, según un cálculo. SemiAnalysis, que vende previsiones a la industria, dijo en septiembre de 2026 que las pausas locales y la orden de Nueva York retrasaron de verdad unos 2,3 GW de capacidad prevista en Estados Unidos. Esperaba que en 2027 se abrieran 38 GW en el país. Eso fue antes de la pausa de Oregón y de la ley de Nueva York. Las pausas son solo una parte: Metro Colo cuenta 97 proyectos bloqueados o parados, y algunos fueron rechazados o retirados. Brookings, un instituto de investigación de Estados Unidos, dice que las pausas no frenarán el impulso nacional de los proyectos que ya están en marcha.",
+      "dontknow": [
+        "Cuántas hay en realidad. Nadie lleva una cuenta oficial, y los recuentos miden cosas distintas: las pausas aprobadas alguna vez, o solo las que siguen en vigor. Metro Colo dice que su lista no es un recuento completo del país. Una pausa que vence sin ruido se pasa por alto con facilidad, porque FracTracker trabaja sobre todo con noticias de prensa.",
+        "Si las pausas cambiaron algo para quienes viven cerca. Hum no encontró ningún estudio de lo que hicieron con las facturas, el agua o el ruido, ni con las reglas que vinieron después.",
+        "Qué pasará con la mayoría. 251 pausas de Estados Unidos vencían entre mediados de noviembre de 2026 y mediados de mayo de 2027.",
+        "Si los 49 proyectos de Tailandia pararon. Hum no encontró un final oficial de esa pausa. Un borrador de reglas de diciembre de 2026 dejaría seguir a los proyectos con permiso de obra anterior a mediados de agosto."
+      ],
+      "of": "a37a1fb1da54"
     }
   }
 }
