@@ -5,6 +5,7 @@ import './base.css';
 import './answers.css';
 import './where.css';
 import { browserOf } from './answers/pure';
+import { carried } from './answers/carried';
 import { sayer } from './answers/say';
 import { buttonAddress, buttonSource } from './where/button';
 import { toCompare } from './where/compare';
@@ -71,7 +72,7 @@ function askAgain(words = true): HTMLElement {
 }
 /** The same text in the news reader, which needs no links. It travels after the #, which browsers never send to a server. */
 function toRead(text: string): HTMLElement {
-  const p = el('p', 'Hum can still look for claims it has checked: '), a = el('a', 'read this answer with Hum'); a.href = `/read#t=${encodeURIComponent(text.slice(0, 20_000))}`; p.append(a, '.'); return p;
+  const p = el('p', 'Hum can still look for claims it has checked: '), a = el('a', 'read this answer with Hum'); a.addEventListener('click', carried); a.href = `/read#t=${encodeURIComponent(text.slice(0, 20_000))}`; p.append(a, '.'); return p;
 }
 const plural = (n: number, one: string, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
 function show(text: string, focus = true): void {

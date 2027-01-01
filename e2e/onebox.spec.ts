@@ -31,3 +31,20 @@ test('a bare link gets a straight answer; clearing the box brings the list back;
   await q.fill('bottle of water per question'); await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/q/bottle-of-water');
   await q.press('Enter'); await expect(page.locator('#picks a').first()).toBeFocused();
 });
+test('something typed before the script came is looked at when it does', async ({ page }) => {
+  await page.route('**/assets/*.js', async (r) => { await new Promise((x) => setTimeout(x, 1200)); await r.continue(); });
+  await page.goto('/', { waitUntil: 'commit' }); await page.locator('#q').waitFor({ state: 'attached' }); await page.evaluate(() => { document.querySelector<HTMLTextAreaElement>('#q')!.value = 'ireland'; });
+  await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/q/ireland', { timeout: 15_000 });
+});
+test('the news reader says where a text came from: this site, or a link anybody can write', async ({ page }) => {
+  await page.goto('/'); await page.locator('#q').fill(STORY); await page.locator('#one-go').click(); await expect(page.locator('.rd-care').first()).toContainText('From the page you were on');
+  await page.goto('/about'); await page.goto(`/read#t=${encodeURIComponent(STORY)}`); await expect(page.locator('.rd-care').first()).toContainText('this text came in a link');
+});
+test('with nothing found, Enter goes to the line that says so; a paste is said aloud', async ({ page }) => {
+  await page.goto('/'); const q = page.locator('#q'); await q.fill('zzzz qqqq'); await expect(page.locator('#q-note')).toContainText('nothing on “zzzz qqqq”'); await q.press('Enter'); await expect(page.locator('#q-note')).toBeFocused();
+  await q.fill('AI will drain the Great Lakes of water'); await expect(page.locator('#q-note')).not.toContainText('so there’s nothing on');
+  await q.fill(STORY); await expect(page.locator('#q-say')).toContainText('Button: Mark what Hum has checked', { timeout: 5000 });
+});
+test('a bottle is never half a billion litres', async ({ page }) => {
+  await page.goto('/'); await page.locator('#q').fill('500ml of water per email'); await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/q/bottle-of-water'); await expect(page.locator('#picks')).not.toContainText('million litres');
+});

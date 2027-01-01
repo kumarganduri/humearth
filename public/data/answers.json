@@ -1,5 +1,5 @@
 {
-  "contentHash": "a308fa02d11ba681",
+  "contentHash": "e8420e4106128807",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -352,7 +352,7 @@
       "href": "/about",
       "q": "Who makes Hum, and who pays for it?",
       "sub": "Made and paid for by Kumar Ganduri. No company funds it",
-      "keys": "about site website behind made maker owner author funded funding funds money pays sponsor trust bias contact error hum"
+      "keys": "about site website behind made maker owner author funded funding funds money pays sponsor trust bias contact error hum; does hum use ai; hum ai"
     },
     {
       "href": "/sources",
@@ -1342,7 +1342,7 @@
       "slug": "data-centre-noise",
       "q": "Why do people near data centres hear a constant hum, and how loud can it be?",
       "cat": "Near you",
-      "keys": "noise loud sound hum humming neighbour neighbor virginia fairfax arizona chandler living near",
+      "keys": "noise noisy loud sound hum humming neighbour neighbor virginia fairfax arizona chandler living near",
       "type": "how-much",
       "guess": {
         "prompt": "In Fairfax County, Virginia, the night-time limit for steady noise in residential areas, which a new data centre must show it meets, is…",
@@ -1559,7 +1559,7 @@
       "slug": "should-i-stop",
       "q": "Should I stop using ChatGPT to help the planet?",
       "cat": "About you",
-      "keys": "bad harm guilty guilt destroying stop quit worth environment environmental impact boycott car driving; global warming; climate change",
+      "keys": "bad harm guilty guilt destroying stop quit worth environment environmental impact boycott car driving; global warming; climate change; should i feel guilty for using ai; is ai killing the planet; is ai ruining the planet",
       "type": "claim",
       "heard": "“Using ChatGPT is bad for the planet.”",
       "heardFrom": "said at school, at parties and online",

@@ -17,15 +17,17 @@ export function todaySlug(d: { deck: string[]; today?: string[] }, day: number):
 }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/center/g, 'centre').replace(/\bdatacentre/g, 'data centre'); // US spelling, and one word for two, find UK text
-const STOP = new Set('a an the is are do does did i my me of to in on for and or it its be can how what why will with by from than that this ai use uses using really much one any about there who mean meaning true false run running lot lots going go our we you your us make makes making get gets need needs take takes have has had should would could so much still actually even just like tell went up worse better bad good compared versus vs than all whole'.split(' '));
+const STOP = new Set('a an the per day daily because new is are do does did i my me of to in on for and or it its be can how what why will with by from than that this ai use uses using really much one any about there who mean meaning true false run running lot lots going go our we you your us make makes making get gets need needs take takes have has had should would could so much still actually even just like tell went up worse better bad good compared versus vs than all whole'.split(' '));
 const stem = (w: string) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
 /** One word for a few that mean the same here, so "water usage" and "water use" are the same search. */
 const SAME: Record<string, string> = { usage: 'use', uses: 'use', used: 'use', using: 'use', consume: 'use', consumes: 'use', consumed: 'use', consuming: 'use', consumption: 'use', reasoning: 'thinking', electric: 'electricity', electrical: 'electricity', harmful: 'harm', harming: 'harm' };
 const one = (w: string) => (Object.hasOwn(SAME, w) ? SAME[w]! : w);
+/** A bare number is in too many places to search by: “10%” isn't “10 times a Google search”. Years are kept. */
+const BARE = /^\d{1,3}$/;
 const split = (s: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 1).map(one);
 const tokens = (s: string) => split(s).map(stem);
 /** The words worth searching by. Small words go before stemming: "does" stems to "doe", which isn't one of them. */
-const telling = (s: string, keep?: string) => split(s).filter((w) => (w === keep || (!STOP.has(w) && !STOP.has(stem(w))))).map(stem);
+const telling = (s: string, keep?: string) => split(s).filter((w) => !BARE.test(w) && (w === keep || (!STOP.has(w) && !STOP.has(stem(w))))).map(stem);
 
 /** For a search made by an assistant: the words that matter in what was asked, and all the words of a text, to see which are missing. */
 export const askedWords = (q: string): string[] => [...new Set(telling(q))];
@@ -60,7 +62,7 @@ function editDistance(a: string, b: string): number {
 }
 
 /** Real words one letter away from a word Hum has: a different thing, not a slip. */
-const NOT_SLIPS = new Set(['colombia', 'iceland', 'indiana', 'maine']);
+const NOT_SLIPS = new Set(['colombia', 'iceland', 'indiana', 'maine', 'ruining', 'ruin', 'ruins', 'noisy', 'noise', 'zealand', 'york']);
 
 /**
  * For a search that found nothing: what Hum has on the words it does know ("does ai use a lot of tap water in ohio"),

@@ -7,7 +7,7 @@
 // It tries; it can't catch everything (a name is just words), and the site says so. Every pattern here takes
 // the text in one pass: one that starts again at each character let 4,000 "@" freeze a tab for 19 seconds.
 
-export const ASK_MAX = 120;
+export const ASK_MAX = 200;
 /** Questions are kept this long, then Cloudflare deletes them. */
 export const ASK_TTL_DAYS = 90;
 /** Nothing past this is even looked at. */

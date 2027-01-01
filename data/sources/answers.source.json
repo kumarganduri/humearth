@@ -4,6 +4,12 @@
   "corrections": [
     {
       "date": "2027-01-01",
+      "page": "/read",
+      "pageName": "Read it with Hum",
+      "text": "The news reader, the search box and the converter took “ml” for a million litres, so “500 ml of water”, about a small bottle, was shown as 500 million litres. They now read “ml” and “mL” as millilitres. The news reader also marked sentences about any amount of water, even recycled wastewater, as claims about drinking water. It no longer does."
+    },
+    {
+      "date": "2027-01-01",
       "page": "/press",
       "pageName": "For journalists",
       "text": "“Cite this” on about fifty answers credited one of the answer’s sources, but not the one behind its headline figure. For the 650 early deaths linked to data centres’ air pollution, for example, it named a satellite study that has no such figure. Each answer now names the source of its figure, or says the sum is Hum’s. If you copied one before 1 January 2027, please copy it again."
@@ -15240,7 +15246,7 @@
         "US evidence",
         "depends on local rules"
       ],
-      "keys": "noise loud sound hum humming neighbour neighbor virginia fairfax arizona chandler living near",
+      "keys": "noise noisy loud sound hum humming neighbour neighbor virginia fairfax arizona chandler living near",
       "searched": "2026-12-31"
     },
     {
@@ -15741,7 +15747,7 @@
         "stop_car_km",
         "stop_heavy_km"
       ],
-      "keys": "bad harm guilty guilt destroying stop quit worth environment environmental impact boycott car driving; global warming; climate change",
+      "keys": "bad harm guilty guilt destroying stop quit worth environment environmental impact boycott car driving; global warming; climate change; should i feel guilty for using ai; is ai killing the planet; is ai ruining the planet",
       "searched": "2026-12-31"
     },
     {

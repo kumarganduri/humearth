@@ -105,15 +105,23 @@ export const RULES: [slug: string, ...all: RegExp[]][] = [
   ['big-data-centre', DC, AS_HOMES, POWERISH, NOT_A_SUPPLY],
   ['jobs', DC, /\bjobs?\b(?! (?:Act|Bill)\b)/i, /creat|bring|permanent|construction|full[- ]time|promis|hundreds|thousands|local|hire|\d/i],
   ['reasoning', /\b(?:reasoning|thinking) (?:models?|modes?)\b|deep research/i, POWERISH],
-  ['pictures-and-video', AI, /\b(?:images?|pictures?|videos?)\b/i, /generat|creat|mak(?:e|ing)/i, POWERISH],
-  ['training-vs-using', /\btrain(?:ing|ed)?\b/i, /\bmodels?\b|\bGPT\b|\bAI\b/, POWERISH],
+  ['pictures-and-video', AI, /\b(?:images?|pictures?|videos?)\b/i, /generat|creat|mak(?:e|ing)/i, /electric|energy|power|watt|charg(?:e|ing)\b/i],
+  ['training-vs-using', /\btrain(?:ing|ed)?\b/i, /\bmodels?\b|\bGPT\b|\bA\.?I\b/i, POWERISH],
   ['one-question', AI, /\b(?:one|single|each|every|average|per|a)\s+(?:[\w-]+\s+){0,2}(?:query|question|prompt|request|message|response|answer)\b/i, POWERISH],
   ['us-share', DC, PCT, /\bU\.?S\.?\b|United States|America|\bnational\b/, POWERISH],
   ['ai-total', AI, /^(?:(?!.*data[ -]?cent)|.*\bA\.?I\b)/is, /\bas much (?:[\w-]+ ){0,4}as\b|\bmore (?:[\w-]+ ){0,3}than\b/i, /\b(?:countr(?:y|ies)|nations?|Sweden|Netherlands|Argentina|Ireland|Japan|France|Belgium|Austria)\b/i, POWERISH],
   ['efficiency-rebound', /efficien/i, /\bchips?\b|\bmodels?\b|hardware/i, /\bAI\b|data[ -]?cent/i, POWERISH],
   ['is-ai-the-reason', AI, DC, /\bwhy\b|\breasons?\b|because|driv|fuell?|behind|thanks to/i, /(?:electric|power|energy)\w* (?:demand|use|consumption|growth|needs)|more (?:electric|power|energy)/i],
-  ['should-i-stop', AI, /bad for|destroy|killing|harm|terrible|wreck/i, /planet|environment|climate|\bEarth\b/i],
+  ['should-i-stop', AI, /bad for|destroy|killing|harm|terrible|wreck|ruin/i, /planet|environment|climate|\bEarth\b/i],
 ];
+
+/** Which answers a few typed words are about, by the same rules. What people type here is about AI or data centres, so those
+ *  need not be said. In the rules' order, one for each thing. */
+export function claimsLike(text: string): string[] {
+  const out: string[] = [], t = text.trim(); if (t.length < 12) return out;
+  for (const [slug, ...all] of RULES) if (!out.includes(slug) && !SAME_THING.some((g) => g.includes(slug) && out.some((o) => g.includes(o))) && all.every((re) => ABOUT.has(re) || re.test(t))) out.push(slug);
+  return out.slice(0, 2);
+}
 
 /** Places Hum has a page on, offered once at the end when the text is about data centres. */
 export const PLACES: [slug: string, name: RegExp][] = [
@@ -295,8 +303,11 @@ function readParagraph(p: string, rules: Rule[], d: ReadData, seen: Set<string>,
 
 export interface Reading { paragraphs: { text: string; notes: Note[] }[]; places: string[]; count: Record<Kind, number>; about: boolean }
 
+/** An AI's answer comes with markdown and long addresses: only the words are read and shown. */
+const plainOf = (t: string) => t.replace(/!?\[([^\[\]\n]{0,300})\]\(\s*<?https?:[^)\s]{1,2000}>?\s*\)/g, '$1').replace(/https?:\/\/(?:www\.)?([a-z\d.-]{3,80})(?:\/[^\s<>"')\]]*)?/gi, '$1').replace(/\*\*|__/g, '').replace(/^#{1,6} +/gm, '');
+
 export function read(input: string, d: ReadData, home?: LocalHome | null): Reading {
-  const text = input.slice(0, READ_MAX).replace(/\r/g, '').replace(/\u00a0/g, ' ');
+  const text = plainOf(input.slice(0, READ_MAX).replace(/\r/g, '').replace(/\u00a0/g, ' '));
   const seen = new Set<string>(), count: Record<Kind, number> = { claim: 0, size: 0, slip: 0, word: 0 };
   let n = 0;
   const rules = rulesFor(text, d); if (DC.test(text) || AI.test(text)) seen.add('about');

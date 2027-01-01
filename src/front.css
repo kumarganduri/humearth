@@ -158,3 +158,6 @@
 .one-do .go { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .one-do .go.quiet { border: 1px solid var(--color-data-centres); }
 .ask-box blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--color-data-centres); font-weight: 700; overflow-wrap: anywhere; }
+/* The line under the box: room for the box's focus ring, and no ring of its own when Enter brings a reader to it. */
+#q-note { margin-top: 10px; }
+#q-note:focus { outline: none; }

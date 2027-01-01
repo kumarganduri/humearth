@@ -16,6 +16,7 @@ import { homeFor, READ_MAX, searchFromHash, searchHash, timesFit, type LocalHome
 import { find, foundNote, FOUND_SHOWN } from './answers/find';
 import { energy, esc, findRow, FIND_SHOWN, FIND_START, REPO } from './answers/bits';
 import { holdShare, holdWords, homesIn, MAX_LIGHTS } from './answers/hold';
+import { carried } from './answers/carried';
 import { carry, offerFor } from './answers/onebox';
 import { sayer } from './answers/say';
 import { bindShares } from './answers/share';
@@ -226,12 +227,15 @@ function startLookup() {
   if (!input || !list || !note) return;
   let data: Data | null = null;
   const first = note.textContent ?? '';
-  const ask = askBox(), more = moreBox(input);
+  const ask = askBox(), more = moreBox(input, () => none);
   // The count changes with every letter: a screen reader hears it once, when the typing stops.
   const say = sayer('q-say');
   const tell = (text: string, aloud = true) => { note.textContent = text; if (aloud) say(text); };
+  let none = false; // nothing was found: Enter goes to the line that says so, not to an answer about something else
+  let like: ((t: string) => string[]) | null = null; // the news reader's rules, once they are here
+  const rules = () => (like ? Promise.resolve() : import('./where/rules').then((m) => { like = m.claimsLike; }, () => {}));
   const load = () => (data ? Promise.resolve(data) : getJson<Data>('answers').then((d) => (data = d)));
-  input.addEventListener('focus', () => void load().catch(() => {}), { once: true });
+  input.addEventListener('focus', () => { void load().catch(() => {}); void rules(); }, { once: true });
   // On a phone the box sits low on the first screen, so results would land out of sight: bring the box to the top.
   input.addEventListener('focus', () => {
     if (matchMedia('(max-width: 760px)').matches) input.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
@@ -270,11 +274,11 @@ function startLookup() {
   input.addEventListener('input', async () => {
     const v = input.value.trim();
     // A whole text is never put in the address, never searched for, and never offered to be sent.
-    if (more(v)) { keepLink(''); ask.hide(); list.hidden = true; note.hidden = true; say(''); return; }
+    if (more(v)) { keepLink(''); ask.hide(); list.hidden = true; note.hidden = true; none = false; say([$('one-say')?.textContent, ...['one-go', 'one-or'].map((i) => $<HTMLButtonElement>(i)).filter((b) => b && !b.hidden).map((b) => `Button: ${b!.textContent}.`)].join(' ')); return; }
     list.hidden = false; note.hidden = false;
     keepLink(v);
     if (!data && v) tell('Looking…', false);
-    const d = await load().catch(() => null);
+    const [d] = await Promise.all([load().catch(() => null), v ? rules() : null]);
     if (input.value.trim() !== v) return;
     if (!d) {
       if (!v) return tell(first, false);
@@ -283,12 +287,13 @@ function startLookup() {
       note.innerHTML = sorry.replace('all topics', '<a href="/topics">$&</a>');
       return;
     }
-    if (!v) ask.hide();
+    if (!v) { ask.hide(); none = false; }
     const bySlug = new Map(d.answers.map((a) => [a.slug, a]));
     const start = FIND_START.map((s) => bySlug.get(s)).filter((a): a is Data['answers'][number] => !!a);
     if (!v) { list.innerHTML = start.slice(0, FIND_SHOWN).map(findRow).join(''); tell(`${d.answers.length} checked answers. Some people start with these:`, false); say(''); return; }
     const all: Findable[] = [...d.answers, ...(d.pages ?? [])];
-    const found = find(v, all, navigator.languages ?? [navigator.language]), { hits } = found;
+    const found = find(v, all, navigator.languages ?? [navigator.language], like ? (like as (t: string) => string[])(v) : []), { hits } = found;
+    none = !hits.length || found.near;
     if (hits.length) {
       const row = (h: Findable) => (h.href ? `<li><a href="${esc(h.href)}"${h.lang ? ' lang="es" hreflang="es"' : ''}><span class="q">${esc(h.q)}</span><span></span><span class="r">${esc(h.sub ?? '')}</span></a></li>` : findRow(bySlug.get(h.slug!)!));
       const show = (n: number) => {
@@ -302,24 +307,30 @@ function startLookup() {
       if (found.near) ask.offer(v); else ask.hide();
     } else {
       list.innerHTML = start.slice(0, FIND_SHOWN).map(findRow).join('');
-      tell(`Hum checks claims about the electricity, water and CO₂ of AI and data centres, so there’s nothing on “${v}” yet. People often start with these:`);
+      tell(OURS.test(v) ? `Hum hasn’t checked “${v}” yet. People often start with these:` : `Hum checks claims about the electricity, water and CO₂ of AI and data centres, so there’s nothing on “${v}” yet. People often start with these:`);
       ask.offer(v);
     }
   });
   fromLink();
+  // Typed or pasted before this script came, or put back by the browser after Back: look at it now.
+  const waiting = () => { if (input.value.trim() && !searchFromHash(location.hash)) input.dispatchEvent(new Event('input')); };
+  waiting(); addEventListener('pageshow', waiting);
 }
 
+/** A search about what Hum is about, even when it has nothing on it. */
+const OURS = /electric|energy|power|water|watt|carbon|co2|co₂|emission|climate|planet|data[ -]?cent|\bA\.?I\b|chat ?gpt/i;
+
 /** The box holds a story or an answer with links: say what Hum can do with it, and take it there after the #. */
-function moreBox(input: HTMLTextAreaElement): (v: string) => boolean {
+function moreBox(input: HTMLTextAreaElement, nothing: () => boolean): (v: string) => boolean {
   const box = $('one'), said = $('one-say'), go = $<HTMLButtonElement>('one-go'), or = $<HTMLButtonElement>('one-or');
   if (!box || !said || !go || !or) return () => false;
   let offer: ReturnType<typeof offerFor> = null;
-  const take = (x: { path: '/read' | '/where' } | null | undefined) => { if (x) location.href = carry(x.path, input.value, READ_MAX); };
+  const take = (x: { path: '/read' | '/where' } | null | undefined) => { if (!x) return; if (x.path === '/read') carried(); location.href = carry(x.path, input.value, READ_MAX); };
   go.addEventListener('click', () => take(offer?.go)); or.addEventListener('click', () => take(offer?.or));
   // Enter is for the lookup's first answer, or for taking a text where it belongs. Shift and Enter still make a new line.
   input.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
-    e.preventDefault(); if (offer) take(offer.go); else $('picks')?.querySelector('a')?.focus();
+    e.preventDefault(); if (offer) take(offer.go); else if (nothing()) $('q-note')?.focus(); else $('picks')?.querySelector('a')?.focus();
   });
   // Links in something copied from a page are only in its HTML: a plain paste would lose them, and with them the sources.
   input.addEventListener('paste', (e) => {

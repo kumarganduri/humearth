@@ -6,12 +6,14 @@ import './answers.css';
 import './front.css';
 import './read.css';
 import { homeFor, type LocalHome } from './answers/pure';
+import { cameFromHum } from './answers/carried';
 import { EXAMPLE, notesText, read, READ_MAX, READ_MIN, readingHtml, textFromHash, type ReadData, type Reading } from './answers/read';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
 const FROM = {
   box: '',
+  front: '<p class="rd-care">From the page you were on. It hasn’t left your browser.</p>',
   example: '<p class="rd-care">An example, made up by Hum from things people say.</p>',
   // Anyone can write a link that does the same, so the page says whose words these aren't.
   button: '<p class="rd-care">Sent here by your Hum button. It hasn’t left your browser. <span class="muted">Didn’t press it? Then this text came in a link, and Hum didn’t write it.</span></p>',
@@ -31,7 +33,7 @@ function start() {
   // Kept with this page's place in the browser's history, for coming back to it: never the text itself.
   const remember = (from: keyof typeof FROM, y = 0) => history.replaceState({ from, y } satisfies Came, '');
 
-  const show = (text: string, from: 'box' | 'example' | 'button' = 'box', cut = text.length > READ_MAX) => {
+  const show = (text: string, from: keyof typeof FROM = 'box', cut = text.length > READ_MAX) => {
     if (text.trim().length < READ_MIN) { msg.textContent = 'Paste a sentence or more.'; box.focus(); return; }
     msg.textContent = '';
     const r: Reading = read(text, d, home);
@@ -82,7 +84,7 @@ function start() {
     history.replaceState(null, '', location.pathname + location.search);
     if (!sent) { msg.textContent = note!; return; }
     box.value = sent.text;
-    show(sent.text, 'button', sent.cut);
+    show(sent.text, cameFromHum() ? 'front' : 'button', sent.cut);
   };
   arrive();
   addEventListener('hashchange', arrive);

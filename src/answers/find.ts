@@ -100,8 +100,16 @@ export interface Found<T> {
 /** A search in Spanish: some word of it is in the Spanish answers and in none of the English ones, and no word is the other way round. */
 const LITTLE_ES = new Set('de la el los las del un una en y o a al que por para con se es son mi tu su me lo cual como cuanto cuanta cuantos cuantas donde hay si no mas esta estan'.split(' '));
 const wordsOf = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+/** French, Italian, Portuguese and German share words with Spanish, and Hum isn't in those yet. */
+const OTHER = /(?:^|[^\p{L}])(?:combien|eau|consomme|[ée]nergie|acqua|quanta|quanto|consuma|[áà]gua|quantos|gasta o|wie|viel|wasser|strom|verbraucht)(?![\p{L}])/iu;
+/** A claim in the words Hum has it in, or nearly: two thirds of all the words of both are the same. */
+function saidAs<T extends Findable & { heard?: string }>(q: string, items: T[]): T | undefined {
+  const a = new Set(wordsOf(q)); if (a.size < 4) return undefined;
+  return items.map((x) => { const b = new Set(wordsOf(x.heard ?? '')), both = [...a].filter((w) => b.has(w)).length; return { x, s: b.size ? both / (a.size + b.size - both) : 0 }; }).filter((r) => r.s >= 0.66).sort((m, n) => n.s - m.s)[0]?.x;
+}
 function inSpanish<T extends Findable>(q: string, es: T[], en: T[]): T[] {
-  const words = [...new Set(wordsOf(q))].filter((w) => !LITTLE_ES.has(w)); if (!words.length || !es.length) return [];
+  if (OTHER.test(q)) return [];
+  const words = [...new Set(wordsOf(q))].filter((w) => !LITTLE_ES.has(w) && w !== 'ia'); if (!words.length || !es.length) return [];
   const bag = (l: T[]) => new Set(l.flatMap((x) => wordsOf(`${x.q} ${x.keys ?? ''}`))), a = bag(es), b = bag(en), has = (s: Set<string>, w: string) => s.has(w) || (w.length >= 5 && [...s].some((x) => x.startsWith(w.slice(0, -1))));
   const only = words.filter((w) => has(a, w) && (w === 'agua' || !b.has(w))), other = words.filter((w) => b.has(w) && !has(a, w));
   if (!only.length || other.length) return [];
@@ -111,7 +119,19 @@ function inSpanish<T extends Findable>(q: string, es: T[], en: T[]): T[] {
   return es.map((x, i) => ({ x, s: words.filter((w) => has(hay[i]!, w)).reduce((n, w) => n + weight.get(w)!, 0) })).filter((r) => r.s > 0 && r.s >= all / 2).sort((a, b) => b.s - a.s || title(b.x) - title(a.x)).map((r) => r.x);
 }
 
-export function find<T extends Findable>(q: string, all: T[], languages: readonly string[] = []): Found<T> {
+const HUM = /^(?:who|what|does|do|is|can|are)\b.*\bhum\b/i, NOISE = /nois|hear|sound|loud|near|data[ -]?cent|neighbo|constant|\ba hum\b|that hum/i;
+
+/** `sure`: answers the news reader's rules say this is about. They and a claim in Hum's own words come before what the word search finds. */
+export function find<T extends Findable>(q: string, all: T[], languages: readonly string[] = [], sure: string[] = []): Found<T> {
+  const f = search(q, all, languages), said = saidAs(q, all), own = ownFirst([...new Set([...(said?.slug ? [said] : []), ...sure.map((s) => all.find((x) => x.slug === s)).filter((x): x is T => !!x)])], q, languages);
+  // Hum is a noise as well as this site's name: “who makes Hum” and “does Hum use AI” are about the site.
+  const about = HUM.test(q) && !NOISE.test(q) ? all.find((x) => x.href === '/about') : undefined;
+  if (about) return { hits: [about, ...f.hits.filter((h) => h !== about && h.slug !== 'data-centre-noise')].slice(0, 1), instead: null, near: false };
+  if (!own.length) return f;
+  return { hits: [...own, ...(f.near ? [] : f.hits.filter((h) => !own.includes(h as T)))], instead: f.near ? null : f.instead, near: false };
+}
+
+function search<T extends Findable>(q: string, all: T[], languages: readonly string[]): Found<T> {
   const es = all.filter((x) => x.lang === 'es'), items = es.length ? all.filter((x) => !x.lang) : all, spanish = inSpanish(q, es, items);
   if (spanish.length) return { hits: [...spanish, ...matches(q, items, Infinity)], instead: null, near: false }; // a place's English page may say more
   const size = amountIn(q);

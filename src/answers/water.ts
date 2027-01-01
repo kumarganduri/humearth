@@ -75,9 +75,10 @@ export function waterFromHash(hash: string): Water | null { const p = new URLSea
 
 const TIMES: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
 const NUMBER = '(\\d{1,3}(?:,\\d{3})+(?:\\.\\d{1,6})?|\\d{1,12}(?:\\.\\d{1,6})?)', TIME = '(?:a|per|each|every)\\s+(day|year)|/\\s?(day|year)|(daily|annually|yearly)';
-const UNIT = '(?:u\\.?s\\.?\\s+)?(gallons?|gal|lit(?:er|re)s?|megalit(?:er|re)s?|ML|cubic\\s+met(?:er|re)s?|m³|m3|acre[- ]f(?:ee|oo)t)';
+const UNIT = '(?:u\\.?s\\.?\\s+)?(gallons?|gal|millilit(?:er|re)s?|lit(?:er|re)s?|megalit(?:er|re)s?|ML|cubic\\s+met(?:er|re)s?|m³|m3|acre[- ]f(?:ee|oo)t)';
 const AMOUNT = new RegExp(`(^|[^\\d.,$£€])${NUMBER}[- ]?(?:(thousand|million|billion|trillion)[- ])?${UNIT}(?![a-z\\d])(?:\\s+of\\s+(?:[a-z-]+\\s+){0,2}water)?(?:\\s*(?:${TIME}))?`, 'gi');
-const LITRES = (u: string) => (/^gal/i.test(u) ? GAL : /^mega|^ML$/i.test(u) ? 1e6 : /^cubic|^m[³3]$/i.test(u) ? 1e3 : /^acre/i.test(u) ? ACRE_FOOT : 1);
+// “ML” is a megalitre, “ml” and “mL” a millilitre. Until 1 January 2027 “500 ml of water” became 500 million litres here.
+const LITRES = (u: string) => (/^gal/i.test(u) ? GAL : /^milli/i.test(u) || (/^ml$/i.test(u) && u !== 'ML') ? 1e-3 : /^mega/i.test(u) || u === 'ML' ? 1e6 : /^cubic|^m[³3]$/i.test(u) ? 1e3 : /^acre/i.test(u) ? ACRE_FOOT : 1);
 export interface Found { start: number; end: number; quote: string; litres: number; per: 'day' | 'year' | null }
 /** Amounts of water in a text. Only where the words around them are about water: a site keeps gallons of diesel too. */
 export function waterIn(text: string): Found[] {
@@ -102,9 +103,9 @@ export function foundWords(f: Found, d: WaterData): string {
 }
 /** The first amount in a search, as the converter takes it. */
 export function waterAsked(q: string): Water | null {
-  const f = waterIn(`${q} water`)[0]; if (!f) return null;
+  const f = waterIn(`${q} water`)[0]; if (!f || (f.litres < 1000 && !/gal/i.test(f.quote))) return null; // a glass or a bottle isn't a site's use
   const year = f.per === 'year', n = f.litres / (GAL * 1e6), gal = /gal/i.test(f.quote), v = (x: number) => Number(x.toPrecision(12));
-  return /acre/i.test(f.quote) && f.per !== 'day' ? { n: v(f.litres / ACRE_FOOT), u: 'acft/y' } : gal ? (n >= 1 || year ? { n: v(n), u: year ? 'Mgal/y' : 'Mgal/d' } : { n: v(f.litres / GAL), u: 'gal/d' }) : { n: v(f.litres / 1e6), u: year ? 'ML/y' : 'ML/d' };
+  return /acre/i.test(f.quote) && f.per !== 'day' ? { n: v(f.litres / ACRE_FOOT), u: 'acft/y' } : gal ? (n >= 1 || year ? { n: v(n), u: year ? 'Mgal/y' : 'Mgal/d' } : { n: v(f.litres / GAL), u: 'gal/d' }) : f.litres < 1e6 ? { n: v(f.litres / 1e3), u: year ? 'm3/y' : 'm3/d' } : { n: v(f.litres / 1e6), u: year ? 'ML/y' : 'ML/d' };
 }
 export const waterData = (src: AnswersSource): WaterData => ({ yardsticks: src.water.yardsticks, sites: src.water.sites });
 
