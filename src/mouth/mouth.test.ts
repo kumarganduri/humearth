@@ -108,7 +108,7 @@ describe('the tools', () => {
     const a = tool('fetch', { id: 'https://humearth.org/q/netflix#reply' }), s = src.answers.find((x) => x.slug === 'netflix')!;
     expect(a.structuredContent).toMatchObject({ id: 'netflix', url: 'https://humearth.org/q/netflix' });
     for (const k of s.cites) expect(a.content[0].text).toContain(src.sources[k]!.quote);
-    expect(a.content[0].text).toContain('What nobody knows yet:');
+    expect(a.content[0].text).toMatch(/What nobody knows yet( \(Hum last searched on [\d-]+\))?:/);
   });
   it('says so when Hum has nothing, and never calls a near miss an answer', () => {
     expect(tool('search', { query: 'zxqv plugh' })).toMatchObject({ structuredContent: { results: [] }, isError: false });

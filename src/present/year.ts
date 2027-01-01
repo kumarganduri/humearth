@@ -52,7 +52,7 @@ export function yearCompare(src: AnswersSource): YearCompare {
     heavyPerDay: Number(heavy),
     phoneWh: rung('phone').wh,
     home: { label: 'a US home', kwh: rung('homeyear').wh / 1000, basis: 'Epoch AI from US data' },
-    flightGPerKm: calc('flight_kg').result, // 246 kg over 1,000 km = 246 g a km
+    flightGPerKm: calc('flight_kg').result, // 229 kg over 1,000 km = 229 g a km
     personKg: calc('person_t').result * 1000,
     burgerKg: calc('et_burger').result,
   };

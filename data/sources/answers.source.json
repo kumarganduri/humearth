@@ -4,6 +4,12 @@
   "corrections": [
     {
       "date": "2027-01-01",
+      "slug": "coal-kept-open",
+      "numberStood": true,
+      "text": "The answer said the US government’s papers for most of the other coal plants don’t mention data centres. That is true of its announcements, but Hum had not read the orders themselves. The current ones, for plants in Washington, Colorado, Florida, Indiana and Minnesota, all name data centres, among other reasons. The verdict, “Partly”, stays."
+    },
+    {
+      "date": "2027-01-01",
       "slug": "backup-generators",
       "numberStood": true,
       "text": "The answer left out a figure Hum had on another page: Ireland’s environment agency gives a typical minimum of 72 hours a year, far more than Virginia’s 3 to 10. Both are now in the answer."
@@ -7719,18 +7725,18 @@
       "checked": "page"
     },
     "owid_flight": {
-      "publisher": "Our World in Data (UK government factors)",
-      "quote": "A domestic flight emits 246 grams per kilometer.",
+      "publisher": "Our World in Data, from UK government emission factors, updated in 2026",
+      "quote": "A domestic flight emits 229 grams per kilometer.",
       "url": "https://ourworldindata.org/travel-carbon-footprint",
-      "retrieved": "2026-10-18",
+      "retrieved": "2027-01-01",
       "kind": "estimate",
       "checked": "page"
     },
     "owid_rf": {
-      "publisher": "Our World in Data",
-      "quote": "a \"multiplier\" of 1.9 is applied to aviation emissions to account for this.",
+      "publisher": "Our World in Data, from UK government emission factors, updated in 2026",
+      "quote": "of 1.7 is applied to aviation emissions to account for this",
       "url": "https://ourworldindata.org/travel-carbon-footprint",
-      "retrieved": "2026-10-18",
+      "retrieved": "2027-01-01",
       "kind": "estimate",
       "checked": "page"
     },
@@ -12565,6 +12571,126 @@
       "retrieved": "2027-01-01",
       "kind": "estimate",
       "checked": "page"
+    },
+    "coal_o_wa": {
+      "publisher": "US Department of Energy, emergency order for the Centralia plant, Washington, December 2026",
+      "quote": "driven by an influx of data centers into the Pacific Northwest",
+      "url": "https://www.energy.gov/documents/202-26-54-202c-centralia-order",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "coal_o_co": {
+      "publisher": "US Department of Energy, emergency order for the Craig plant, Colorado, December 2026 (SI is its term for “super intelligence”)",
+      "quote": "The prolific growth of data centers for the development of [SI], as well as their immense energy needs, presents a new and unexpected source of load growth.",
+      "url": "https://www.energy.gov/documents/202-26-58-order-craig-5",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "coal_o_fl": {
+      "publisher": "US Department of Energy, emergency order for the Stanton plant, Florida, November 2026",
+      "quote": "projections for resource and transmission growth lag behind what is needed to support new data centers and other large loads that drive escalating demand forecasts",
+      "url": "https://www.energy.gov/documents/doe-order-no-202-26-53-stanton-3",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "coal_o_in": {
+      "publisher": "US Department of Energy, emergency order for the Schahfer plant, Indiana, December 2026",
+      "quote": "This determination is based on the combination of accelerating demand growth from new data centers and the retirement of existing thermal generators.",
+      "url": "https://www.energy.gov/documents/202-26-56-order-schahfer-5",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "coal_o_in2": {
+      "publisher": "US Department of Energy, emergency order for the Culley plant, Indiana, December 2026",
+      "quote": "This determination is based on the combination of accelerating demand growth from new data centers and the retirement of existing thermal generators.",
+      "url": "https://www.energy.gov/documents/202-26-57-order-culley-5",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "coal_o_mn": {
+      "publisher": "US Department of Energy, emergency order for the Sherco plant, Minnesota, December 2026",
+      "quote": "This determination is based on the combination of accelerating demand growth from new data centers and the retirement of existing thermal generators.",
+      "url": "https://www.energy.gov/documents/202-26-59-order-sherco-1",
+      "retrieved": "2027-01-01",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "coal_gp_80": {
+      "publisher": "CBS News Atlanta, 21 December 2025, on Georgia Power",
+      "quote": "It says it needs 10,000 megawatts of new capacity — enough to power 4 million Georgia homes — with 80% of that flowing to data centers.",
+      "url": "https://www.cbsnews.com/atlanta/news/georgia-regulators-approve-huge-electric-generation-increase-for-data-centers/",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "eb_34": {
+      "publisher": "Eco-Business, reporting the IEA’s World Energy Outlook 2026 (published 19 November 2026)",
+      "quote": "Servers built for AI account for about three-quarters of the growth to 2030.",
+      "url": "https://eco-business.com/news/global-electricity-demand-to-rise-about-37-per-cent-by-2035-with-heatwaves-and-ai-pushing-projections-higher-iea",
+      "retrieved": "2027-01-01",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "eb_60": {
+      "publisher": "Eco-Business, reporting the IEA’s World Energy Outlook 2026 (published 19 November 2026)",
+      "quote": "Coal and gas currently supply about 60 per cent of the electricity data centres use, and emissions linked to the sector are on track to rise 70 per cent by 2030",
+      "url": "https://eco-business.com/news/global-electricity-demand-to-rise-about-37-per-cent-by-2035-with-heatwaves-and-ai-pushing-projections-higher-iea",
+      "retrieved": "2027-01-01",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "su_half": {
+      "publisher": "Sulat, 21 November 2026, reporting the IEA’s World Energy Outlook 2026",
+      "quote": "nearly half of commercial data centres’ electricity demand is matched by renewable power purchase agreements",
+      "url": "https://news.sulat.com/2026/11/21/iea-data-centres-cop31-ai-pledge/",
+      "retrieved": "2027-01-01",
+      "kind": "report",
+      "checked": "page"
+    },
+    "g_tokens_7x": {
+      "publisher": "Google, I/O keynote, May 2026",
+      "quote": "that grew to roughly 480 trillion tokens. Fast forward to today, that number jumped 7x to over 3.2 quadrillion per month",
+      "url": "https://blog.google/innovation-and-ai/sundar-pichai-io-2026/",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "ab_6of8": {
+      "publisher": "Epoch AI, page on OpenAI Stargate Abilene, updated November 2026, quoting Oracle’s earnings call of 10 September 2026",
+      "quote": "6 of the 8 campus buildings, representing 618 megawatts and 75% of total capacity have now been delivered to the customer",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "tmi_h2": {
+      "publisher": "American Nuclear Society, Nuclear Newswire, 12 November 2026",
+      "quote": "remains on track for the second half of 2027",
+      "url": "https://www.ans.org/news/2026-11-12/article-8576/constellation-q3-updates-new-peak-uprates-restart-midterm-elections/",
+      "retrieved": "2027-01-01",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "hv_loudoun": {
+      "publisher": "Newsweek, 19 October 2026, on a working paper about Loudoun County",
+      "quote": "sold for roughly 2.8 percent less than otherwise similar properties located slightly farther away",
+      "url": "https://www.newsweek.com/ai-politics/ai-data-center-property-value-communities-at-risk-12580464",
+      "retrieved": "2027-01-01",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "hv_dutch": {
+      "publisher": "Timber van Tilburg, master’s thesis, University of Groningen, 2021",
+      "quote": "the development of a data center generates a 5.27% increase in transaction prices on average relative to residential units in the control area",
+      "url": "https://frw.studenttheses.ub.rug.nl/3724/1/vanTilburgT%20-%20MScThesis%20.pdf",
+      "retrieved": "2027-01-01",
+      "kind": "estimate",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -13027,9 +13153,9 @@
       "result": 503.8
     },
     "agent_flights": {
-      "text": "500 kg ÷ 246 kg ≈ 2 of those flights",
-      "expr": "503.8/246",
-      "result": 2.048
+      "text": "500 kg ÷ 229 kg ≈ 2 of those flights",
+      "expr": "503.8/229",
+      "result": 2.2
     },
     "ap_day": {
       "text": "650 deaths a year ÷ 365 days ≈ 1.8 a day",
@@ -13187,32 +13313,32 @@
       "result": 1.522
     },
     "flight_kg": {
-      "text": "246 g × 1,000 km = 246 kg of CO₂e per passenger",
-      "expr": "246*1000/1000",
-      "result": 246,
+      "text": "229 g × 1,000 km = 229 kg of CO₂e per passenger",
+      "expr": "229*1000/1000",
+      "result": 229,
       "assume": {
         "1000": "a 1,000 km flight"
       }
     },
     "flight_q": {
-      "text": "246 kg ÷ 0.151 g ≈ 1.6 million questions",
-      "expr": "246*1000/0.1511",
-      "result": 1628000
+      "text": "229 kg ÷ 0.151 g ≈ 1.5 million questions",
+      "expr": "229*1000/0.1511",
+      "result": 1516000
     },
     "flight_co2_only": {
-      "text": "246 ÷ 1.9 ≈ 129 g of CO₂ alone per km, so about 129 kg for 1,000 km",
-      "expr": "246/1.9",
-      "result": 129.5
+      "text": "229 ÷ 1.7 ≈ 135 g of CO₂ alone per km, so about 135 kg for 1,000 km",
+      "expr": "229/1.7",
+      "result": 134.7
     },
     "flight_q_co2_only": {
-      "text": "129 kg ÷ 0.151 g ≈ 0.9 million questions",
-      "expr": "129.5*1000/0.1511",
-      "result": 857000
+      "text": "135 kg ÷ 0.151 g ≈ 0.9 million questions",
+      "expr": "134.7*1000/0.1511",
+      "result": 891500
     },
     "flight_q_high": {
-      "text": "129 kg ÷ 1.5 g ≈ 85,000 questions",
-      "expr": "129.5*1000/1.522",
-      "result": 85090
+      "text": "135 kg ÷ 1.5 g ≈ 89,000 questions",
+      "expr": "134.7*1000/1.522",
+      "result": 88500
     },
     "msgs_per_user": {
       "text": "18 billion ÷ 700 million ≈ 26 messages each a week",
@@ -13698,9 +13824,9 @@
       "result": 15.71
     },
     "work_flights": {
-      "text": "About 760 kg ÷ 246 kg per passenger on a 1,000 km flight ≈ 3 passengers",
-      "expr": "755.7/246",
-      "result": 3.072
+      "text": "About 760 kg ÷ 229 kg per passenger on a 1,000 km flight ≈ 3 passengers",
+      "expr": "755.7/229",
+      "result": 3.3
     },
     "work_low": {
       "text": "5,000,000 questions × 0.16 Wh = 800 kWh a year",
@@ -14097,9 +14223,9 @@
       "result": 51332170000
     },
     "co2_flight_t": {
-      "text": "246 kg for one passenger on a 1,000 km flight = 0.246 tonnes",
-      "expr": "246/1000",
-      "result": 0.246
+      "text": "229 kg for one passenger on a 1,000 km flight = 0.229 tonnes",
+      "expr": "229/1000",
+      "result": 0.229
     }
   },
   "ladder": [
@@ -14425,7 +14551,8 @@
       "rung": "question",
       "why": "It compares one question with an hour of video, and the two figures count different things.",
       "dontknow": [
-        "The IEA hasn’t updated its streaming figure since 2019.", "This is about chat questions. One task for an AI coding agent, about 150 Wh by one heavy user’s estimate, uses more than an hour of Netflix."
+        "The IEA’s figure is for 2019. Hum found no newer one from it.",
+        "This is about chat questions. One task for an AI coding agent, about 150 Wh by one heavy user’s estimate, uses more than an hour of Netflix."
       ],
       "next": {
         "deeper": "one-question",
@@ -14448,8 +14575,11 @@
         "netflix_q_mid",
         "netflix_q_high"
       ],
-      "chips": ["company figures"],
-      "keys": "streaming youtube video tv watching"
+      "chips": [
+        "company figures"
+      ],
+      "keys": "streaming youtube video tv watching",
+      "searched": "2027-01-01"
     },
     {
       "slug": "flight",
@@ -14461,9 +14591,9 @@
       "heardFrom": "social media",
       "stamp": "PARTLY",
       "result": "Not for ordinary chatting. A year of heavy AI coding can be more",
-      "plain": "Partly. Not for ordinary chatting: one passenger’s share of a 1,000 km flight warms the climate as much as about 1.6 million typical questions. But a year of heavy AI coding can pass it.",
-      "reveal": "One passenger’s 1,000 km domestic flight is about 1.6 million typical questions.",
-      "answer": "Not for ordinary chatting. A 1,000 km domestic flight emits about 246 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.15 g of CO₂. So the flight equals about 1.6 million questions, or about 0.9 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.5 g a question, the flight’s CO₂ alone equals about 85,000. Heavy coding is different. One heavy user of a coding agent, a climate scientist, estimates it takes about 1.1 MWh a year. On the world-average grid that is about 500 kg of CO₂, about as much as two of those flights.",
+      "plain": "Partly. Not for ordinary chatting: one passenger’s share of a 1,000 km flight warms the climate as much as about 1.5 million typical questions. But a year of heavy AI coding can pass it.",
+      "reveal": "One passenger’s 1,000 km domestic flight is about 1.5 million typical questions.",
+      "answer": "Not for ordinary chatting. A 1,000 km domestic flight emits about 229 kg of CO₂e per passenger by UK government factors (via Our World in Data), which include the extra warming of emissions at altitude. A typical question at OpenAI’s median of 0.33 Wh on the world-average grid is about 0.15 g of CO₂. So the flight equals about 1.5 million questions, or about 0.9 million counting the flight’s CO₂ alone. Even at OpenAI’s average of 2.9 Wh on a coal-heavy grid, about 1.5 g a question, the flight’s CO₂ alone equals about 89,000. Heavy coding is different. One heavy user of a coding agent, a climate scientist, estimates it takes about 1.1 MWh a year. On the world-average grid that is about 500 kg of CO₂, about as much as two of those flights.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "why": "It treats all AI use as the same. Chatting is tiny next to a flight; coding agents running most days are not.",
@@ -14475,7 +14605,7 @@
         "bigger": "world-share",
         "closer": "my-year"
       },
-      "share": "One passenger’s 1,000 km domestic flight is about 0.9 to 1.6 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid).",
+      "share": "One passenger’s 1,000 km domestic flight is about 0.9 to 1.5 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid).",
       "cites": [
         "ca_h_year",
         "oai_use",
@@ -14500,8 +14630,11 @@
         "q_co2_high",
         "flight_q_high"
       ],
-      "chips": ["company figures"],
-      "keys": "flying plane fly airplane travel"
+      "chips": [
+        "company figures"
+      ],
+      "keys": "flying plane fly airplane travel",
+      "searched": "2027-01-01"
     },
     {
       "slug": "reasoning",
@@ -14550,12 +14683,12 @@
           "0.2 kg of CO₂",
           "3 kg of CO₂",
           "26 kg of CO₂",
-          "246 kg of CO₂"
+          "229 kg of CO₂"
         ],
         "right": 0
       },
       "result": "About 0.2 kg of CO₂ for typical questions, or 1.8 kg at the average",
-      "plain": "About 0.2 kg of CO₂ a year if your questions are typical, or about 1.8 kg at OpenAI’s average, which long, hard jobs pull up. One passenger on a 1,000 km flight: about 246 kg.",
+      "plain": "About 0.2 kg of CO₂ a year if your questions are typical, or about 1.8 kg at OpenAI’s average, which long, hard jobs pull up. One passenger on a 1,000 km flight: about 229 kg.",
       "reveal": "About 26 questions a week at 0.33 Wh each, OpenAI’s figure for a typical one, on the world-average grid.",
       "answer": "About 0.2 kg of CO₂ a year for typical questions, by Hum’s sums. OpenAI’s own usage paper reports 18 billion messages a week from 700 million users, about 26 each a week. At OpenAI’s median of 0.33 Wh each, that’s about 0.44 kWh a year, or about 0.2 kg on the world-average grid. OpenAI’s average is much higher, 2.9 Wh, because heavy users give it long, hard jobs. At that rate the year comes to about 3.9 kWh, or 1.8 kg. Even 50 typical questions a day comes to about 3 kg. An average person’s fossil CO₂ is about 4.8 tonnes a year. This counts answering questions only, not training models, making chips or building data centres.",
       "world": "One person’s share is small, but the total keeps growing: electricity use by AI-focused data centres grew 50% in 2025, by the IEA’s estimate.",
@@ -14787,11 +14920,11 @@
       "plain": "Mostly fossil fuels. Worldwide, about 30% of their electricity comes from coal and 26% from gas; renewables give 27% and nuclear 15%.",
       "reveal": "Coal is the largest single source at about 30%, then renewables at 27%, gas at 26% and nuclear at 15%.",
       "answer": "Mostly fossil fuels. By the IEA’s estimate (Energy and AI, 2025), the electricity data centres use worldwide comes about 30% from coal, 26% from gas, 27% from renewables (mainly wind, solar and hydro) and 15% from nuclear. It’s shaped by where data centres are: the US used 45% of the total and China 25%. That’s the grid they draw from, not what companies buy on paper, which is why “fully renewable” claims can differ.",
-      "world": "In its 2025 report, the IEA expected renewables to meet about half of the growth in data-centre demand.",
+      "world": "In its 2025 report, the IEA expected renewables to meet about half of the growth in data-centre demand. Its newest outlook, from November 2026, says coal and gas supply about 60% of data centres’ electricity, as Eco-Business reports it.",
       "you": false,
       "dontknow": [
         "The IEA page doesn’t give the exact year for this split.",
-        "How much renewable electricity data centres buy through contracts, all together. News reports say the IEA’s newest outlook has a figure. Hum hasn’t read it yet."
+        "How much renewable electricity data centres buy through contracts. The IEA’s newest outlook says contracts match nearly half of commercial data centres’ demand, a news report says. Hum hasn’t read the outlook itself."
       ],
       "next": {
         "deeper": "big-tech-emissions",
@@ -14806,12 +14939,15 @@
         "iea_mix_nuc",
         "iea_us",
         "iea_cn",
-        "iea_half"
+        "iea_half",
+        "eb_60",
+        "su_half"
       ],
       "calcs": [],
       "chips": [],
       "keys": "coal gas renewables solar wind nuclear clean dirty fossil",
-      "news": "2026-12-31"
+      "news": "2026-12-31",
+      "searched": "2027-01-01"
     },
     {
       "slug": "world-share",
@@ -14941,7 +15077,7 @@
       "plain": "Nobody knows yet. One forecast says AI tools could cut about 5% of emissions from energy by 2035, but only if widely used. Nobody has measured it.",
       "reveal": "In the IEA’s wide-adoption scenario, AI tools cut around 5% of energy-related emissions in 2035. That depends on uptake the IEA says has no momentum yet.",
       "answer": "Nobody knows yet. The IEA estimates that if existing AI tools were widely used, for example in factories, buildings and transport, the cuts could equal around 5% of energy-related emissions in 2035: three to four times what data centres would emit. That is a scenario, not a measurement. The IEA says there is “currently no momentum” behind that uptake, that rebound effects could undercut the gains, and that AI is “not a silver bullet”. Data centres’ own emissions are already happening.",
-      "world": "Data centres’ own emissions, from the electricity they consume, were about 180 million tonnes of CO₂ in the IEA’s 2025 report, heading for 300 Mt by 2035 in that report’s Base Case and up to 500 Mt in its Lift-Off Case. Its newer report expects more. That stays below 1.5% of energy-sector emissions.",
+      "world": "Data centres’ own emissions, from the electricity they consume, were about 180 million tonnes of CO₂ in the IEA’s 2025 report, heading for 300 Mt by 2035 in that report’s Base Case and up to 500 Mt in its Lift-Off Case. Its newest outlook, from November 2026, expects them to rise 70% by 2030, as Eco-Business reports it. In the 2025 report that stayed below 1.5% of energy-sector emissions.",
       "you": false,
       "why": "It states a forecast as if it were a result. The savings depend on wide uptake that isn’t happening yet; the emissions from data centres are already real.",
       "dontknow": [
@@ -14965,10 +15101,12 @@
         "aicut_overstated",
         "aicut_times",
         "aicut_momentum",
-        "aicut_marginal"
+        "aicut_marginal",
+        "eb_60"
       ],
       "calcs": [],
-      "keys": "good benefit benefits help climate solve save co2 carbon"
+      "keys": "good benefit benefits help climate solve save co2 carbon",
+      "searched": "2027-01-01"
     },
     {
       "slug": "data-centre-noise",
@@ -15128,7 +15266,7 @@
       "result": "Not on their own",
       "plain": "No, not on their own. Each AI answer uses far less energy than before, but people use AI so much more that data centres’ electricity still grew 17% in 2025.",
       "reveal": "Each AI answer uses far less energy than it did, but use is growing faster, so the total keeps rising.",
-      "answer": "Not on their own. Efficiency is improving fast: the IEA says energy per AI task has fallen at least tenfold a year recently, and Google says its median Gemini text prompt used 33x less energy over 12 months. But use grows faster. Google processed 50 times more tokens a month than a year before, and data centres’ electricity consumption grew 17% in 2025. Even in the IEA’s High Efficiency case, data centres use around 970 TWh in 2035, about double 2025.",
+      "answer": "Not on their own. Efficiency is improving fast: the IEA says energy per AI task has fallen at least tenfold a year recently, and Google says its median Gemini text prompt used 33x less energy over 12 months. But use grows faster. Google processed about 7 times more tokens a month in May 2026 than a year before, after a rise of 50 times the year before that, and data centres’ electricity consumption grew 17% in 2025. Even in the IEA’s High Efficiency case, data centres use around 970 TWh in 2035, about double 2025.",
       "world": "The world’s data centres used about 485 TWh in 2025, about as much electricity as France uses in a year. In April 2026 the IEA expected that to roughly double, to about 950 TWh by 2030.",
       "you": false,
       "why": "Cheaper answers get used more, and heavier uses such as video, reasoning and agents can take hundreds or thousands of times more energy per query than plain text (IEA). In the IEA’s forecasts, the only case that levels off, at around 700 TWh, pairs efficiency with slower AI uptake.",
@@ -15158,7 +15296,7 @@
         ]
       },
       "dontknow": [
-        "Nobody outside Google has checked its 33x figure, and Google doesn’t publish its total AI electricity, so the fall per prompt can’t be set against the 50 times rise in tokens (prompts and tokens are different units).",
+        "Nobody outside Google has checked its 33x figure, and Google doesn’t publish its total AI electricity, so the fall per prompt can’t be set against the rise in tokens (prompts and tokens are different units).",
         "The 2035 figures are IEA forecasts. How fast people take up AI, and how heavy new uses get, matter as much as chip efficiency, and nobody knows them yet."
       ],
       "next": {
@@ -15179,12 +15317,14 @@
         "eff_iea_700",
         "eff_rebound",
         "iea_485",
-        "ember_fr"
+        "ember_fr",
+        "g_tokens_7x"
       ],
       "calcs": [
         "eff_double"
       ],
-      "keys": "efficient efficiency chips future jevons"
+      "keys": "efficient efficiency chips future jevons",
+      "searched": "2027-01-01"
     },
     {
       "slug": "nuclear-restarts",
@@ -15203,7 +15343,7 @@
       "result": "One reactor there, for Microsoft’s data centres. It isn’t running yet",
       "plain": "Partly. A reactor there, not the one from the 1979 accident, is being restarted under a deal with Microsoft for its data centres. It isn’t running yet; its owner expects 2027.",
       "reveal": "It’s Unit 1, not Unit 2, the reactor in the 1979 accident. Constellation expects it online in 2027.",
-      "answer": "Partly. Constellation is restarting Three Mile Island Unit 1, renamed the Crane Clean Energy Center, under a 20-year agreement for Microsoft to buy its energy. Constellation says that helps match what Microsoft’s data centres in the PJM region use, not AI alone, and the power goes onto the grid. It isn’t the 1979 accident reactor: that was Unit 2, now being decommissioned. Unit 1 shut in 2019 for economic reasons. It isn’t running yet: Constellation expects 2027, and the regulator’s final decision is expected in 2027.",
+      "answer": "Partly. Constellation is restarting Three Mile Island Unit 1, renamed the Crane Clean Energy Center, under a 20-year agreement for Microsoft to buy its energy. Constellation says that helps match what Microsoft’s data centres in the PJM region use, not AI alone, and the power goes onto the grid. It isn’t the 1979 accident reactor: that was Unit 2, now being decommissioned. Unit 1 shut in 2019 for economic reasons. It isn’t running yet: Constellation says the second half of 2027, and the regulator’s final decision is expected in 2027.",
       "world": "Once running, it would restore 835 megawatts to the grid, Constellation says. All the world’s data centres, of which AI is one part, used about 485 TWh of electricity in 2025.",
       "you": false,
       "why": "There is a real restart deal with Microsoft. But it’s for its data centres in general, it’s Unit 1 rather than the 1979 accident reactor, and it isn’t generating yet.",
@@ -15226,10 +15366,12 @@
         "tmi_shut",
         "tmi_nrc",
         "tmi_ea",
-        "iea_485"
+        "iea_485",
+        "tmi_h2"
       ],
       "calcs": [],
-      "keys": "nuclear three mile island microsoft reactor"
+      "keys": "nuclear three mile island microsoft reactor",
+      "searched": "2027-01-01"
     },
     {
       "slug": "pictures-and-video",
@@ -15622,7 +15764,7 @@
         "Companies publish capacity, the most power a campus can draw. None of them publishes how much electricity these campuses actually use in a year.",
         "Meta says “compute capacity”. Louisiana’s economic agency calls the 5 GW “IT capacity”, so cooling and the rest of the site may come on top.",
         "The IEA’s summary doesn’t say which country’s households it means, so its 100,000 isn’t quite the same as Hum’s US homes.",
-        "Crusoe expected Abilene’s second phase to be finished in mid-2026. Hum hasn’t checked that it is.",
+        "Whether all of Abilene is running. Crusoe expected the second phase to be finished in mid-2026. In September 2026 Oracle said 6 of the 8 buildings had been delivered, and Hum found no announcement about the last two.",
         "Which home to count. This page uses the energy agency’s average US home, 10,791 kWh a year. Hum’s converter uses Epoch AI’s, about 10,500, so it shows a few more homes for the same site."
       ],
       "next": {
@@ -15643,7 +15785,8 @@
         "bigdc_eia_home",
         "bigdc_eia_la",
         "iea_485",
-        "epoch_home"
+        "epoch_home",
+        "ab_6of8"
       ],
       "calcs": [
         "bigdc_home_kw",
@@ -15661,7 +15804,8 @@
         "toKwh": 1000000000,
         "as": "homes",
         "what": "Meta’s planned 5 GW campus, run flat out for a year,"
-      }
+      },
+      "searched": "2027-01-01"
     },
     {
       "slug": "how-many-data-centres",
@@ -15847,14 +15991,14 @@
       "stamp": "YES",
       "chips": [],
       "result": "Yes, the biggest single reason, but not the only one",
-      "plain": "Yes, the biggest single reason, but not the only one. AI servers make almost half of the expected growth to 2030; ordinary servers and cooling make most of the rest.",
-      "reveal": "AI-type servers make up almost half of the expected growth to 2030. Ordinary servers, other equipment and cooling make up the rest.",
-      "answer": "Yes, but not on its own. The IEA calls AI “the most important driver” of growth. In its forecast to 2030, servers built for AI (called accelerated servers) make almost half of the rise in the world’s data-centre electricity consumption. Ordinary servers make about 20%, other computer equipment about 10%, and cooling and other infrastructure about 20%. Some of that cooling is for AI servers too. AI is also growing fastest: AI-focused data centres used 50% more electricity in 2025, while all data centres used 17% more.",
+      "plain": "Yes, the biggest single reason, but not the only one. AI servers make the biggest part of growth to 2030: almost half in a 2025 forecast, about three-quarters in the newest.",
+      "reveal": "AI-type servers make up almost half of the expected growth to 2030 in the IEA’s 2025 report, and about three-quarters in its newest outlook. Ordinary servers, other equipment and cooling make up the rest.",
+      "answer": "Yes, but not on its own. The IEA calls AI “the most important driver” of growth. In its 2025 forecast to 2030, servers built for AI (called accelerated servers) make almost half of the rise in the world’s data-centre electricity consumption. Its newest outlook, from November 2026, puts them at about three-quarters, as Eco-Business reports it, though the two may not count quite the same things. In the 2025 forecast, ordinary servers make about 20%, other computer equipment about 10%, and cooling and other infrastructure about 20%. Some of that cooling is for AI servers too. AI is also growing fastest: AI-focused data centres used 50% more electricity in 2025, while all data centres used 17% more.",
       "world": "The world’s data centres used about 485 TWh in 2025. In April 2026 the IEA expected 950 TWh by 2030. It expects electricity use by AI-focused data centres to triple in that time. Those sites hold more than AI servers, so the two forecasts don’t add up to one share.",
       "you": false,
       "why": "AI servers use more electricity each year: the IEA expects it to grow 30% a year, against 9% a year for ordinary servers. In the US, Berkeley Lab says the rise is driven mainly by more AI-type servers, each drawing more power, though ordinary servers kept growing too up to 2024.",
       "points": {
-        "title": "Where the growth in world data-centre electricity comes from, 2024 to 2030 (IEA forecast)",
+        "title": "Where the growth in world data-centre electricity comes from, 2024 to 2030 (IEA forecast, 2025 report)",
         "unit": "% of the increase",
         "items": [
           {
@@ -15894,7 +16038,7 @@
         "bigger": "ai-total",
         "closer": "efficiency-rebound"
       },
-      "share": "AI is the biggest single reason data-centre electricity is growing, but not the only one: the IEA expects AI-type servers to make almost half of the growth to 2030.",
+      "share": "AI is the biggest single reason data-centre electricity is growing, but not the only one: the IEA’s 2025 report had AI-type servers making almost half of the growth to 2030, and its newest outlook about three-quarters.",
       "cites": [
         "aigrowth_driver",
         "aigrowth_half",
@@ -15906,12 +16050,14 @@
         "aigrowth_lbnl55",
         "eff_iea_17",
         "iea_ai50",
-        "iea_485"
+        "iea_485",
+        "eb_34"
       ],
       "calcs": [
         "aigrowth_rest"
       ],
-      "keys": "growth growing demand rising driver"
+      "keys": "growth growing demand rising driver",
+      "searched": "2027-01-01"
     },
     {
       "slug": "new-gas-plants",
@@ -15987,23 +16133,22 @@
       ],
       "result": "Some are, and data centres are one of several reasons given",
       "plain": "Partly. Some US coal plants that were due to close are staying open, and data centres are one of the reasons given, usually alongside others such as old plants retiring.",
-      "reveal": "Georgia kept two big coal plants running as data centres grow. A US emergency order for a Michigan coal plant names data centres; the government’s announcements for the other plants don’t.",
-      "answer": "Partly. Some US coal plants that were due to close are still open, and data centres are one of the reasons given, usually alongside others. In Georgia, regulators approved Georgia Power’s plan to keep its Bowen and Scherer coal plants running. Together they make 4,000 MW, and they had been due to shut in 2028 and 2035. Georgia Power points to about 8,500 MW of growth in electricity use over six years, and the regulators’ chairman linked the plan to data centre construction in Georgia. Separately, the US Department of Energy has used emergency orders to keep coal units open in several states, Michigan, Washington, Colorado and Florida among them. Its order for Michigan’s 1,420 MW J.H. Campbell plant names rising demand from new data centres, together with old power plants retiring. Its announcements for the plants in Washington, Colorado and Florida talk about grid reliability and don’t mention data centres. In September 2026 a federal appeals court ruled the first Campbell order unlawful. In December the court refused to look at it again. But a newer order, which the ruling doesn’t cover, keeps the plant open to February 12, 2027. In December 2026 the department also ordered a coal unit in Minnesota, due to close at the end of the year, to stay open until March 31. That order names demand from data centres and manufacturing, together with old plants retiring.",
+      "reveal": "Georgia kept two big coal plants running as data centres grow. US emergency orders for coal plants in Michigan, Indiana, Minnesota, Washington, Colorado and Florida all name data centres, among other reasons.",
+      "answer": "Partly. Some US coal plants that were due to close are still open, and data centres are one of the reasons given, usually alongside others. In Georgia, regulators approved Georgia Power’s plan to keep its Bowen and Scherer coal plants running. Together they make 4,000 MW, and they had been due to shut in 2028 and 2035. Georgia Power points to about 8,500 MW of growth in electricity use over six years, and the regulators’ chairman linked the plan to data centre construction in Georgia. Separately, the US Department of Energy has used emergency orders to keep coal units open in several states, Michigan, Washington, Colorado and Florida among them. Its order for Michigan’s 1,420 MW J.H. Campbell plant names rising demand from new data centres, together with old power plants retiring. Its announcements for the plants in Washington, Colorado and Florida talk about grid reliability and don’t mention data centres. But the orders themselves do. The current ones for those plants, and for two in Indiana, all name growing demand from data centres, alongside other reasons. In September 2026 a federal appeals court ruled the first Campbell order unlawful. In December the court refused to look at it again. But a newer order, which the ruling doesn’t cover, keeps the plant open to February 12, 2027. In December 2026 the department also ordered a coal unit in Minnesota, due to close at the end of the year, to stay open until March 31. That order names demand from data centres and manufacturing, together with old plants retiring.",
       "world": "The Department of Energy says more than 17 gigawatts of US coal power were saved from going offline in 2025, for all its reasons, not only data centres. Worldwide, the IEA says coal supplies about 30% of the electricity data centres use, and nearly 70% in China.",
       "you": false,
-      "why": "Data centres are named as a reason for keeping some coal plants open, but rarely the only one, and most of the emergency orders’ announcements don’t mention them.",
+      "why": "Data centres are named as a reason for keeping many coal plants open, but rarely the only one.",
       "dontknow": [
-        "How much of Georgia’s expected growth is data centres. Georgia Power’s figure counts all its new demand.",
+        "How much of Georgia’s expected growth is data centres. Georgia Power said 80% of the 10,000 MW of new capacity it asked for in 2025 would go to them, but that is its own forecast.",
         "Whether these plants would have closed if no data centres were coming. The Campbell order also points to other power plants retiring.",
-        "What the court ruling means for the newer Campbell orders. The court ruled on the first order, which had already expired.",
-        "Hum read the full text of the Campbell order only. For the other plants it read the Department of Energy’s announcements, and it hasn’t yet checked the orders for coal plants in Indiana."
+        "What the court ruling means for the newer Campbell orders. The court ruled on the first order, which had already expired."
       ],
       "next": {
         "deeper": "power-mix",
         "bigger": "world-share",
         "closer": "bills"
       },
-      "share": "Partly: Georgia kept two coal plants (4,000 MW) open as data centres grow, and a US emergency order for Michigan’s Campbell coal plant names data centres. The government’s announcements for the other coal plants don’t mention them.",
+      "share": "Partly: Georgia kept two coal plants (4,000 MW) open as data centres grow, and a US emergency order for Michigan’s Campbell coal plant names data centres. So do its orders for plants in five other states, among other reasons.",
       "cites": [
         "coal_sherco",
         "coal_sherco_why",
@@ -16024,10 +16169,18 @@
         "coal_doe_stanton",
         "coal_doe_17gw",
         "iea_mix_coal",
-        "coal_iea_china"
+        "coal_iea_china",
+        "coal_o_wa",
+        "coal_o_co",
+        "coal_o_fl",
+        "coal_o_in",
+        "coal_o_in2",
+        "coal_o_mn",
+        "coal_gp_80"
       ],
       "calcs": [],
-      "keys": "coal plant plants michigan georgia"
+      "keys": "coal plant plants michigan georgia",
+      "searched": "2027-01-01"
     },
     {
       "slug": "delete-emails",
@@ -17939,7 +18092,8 @@
         "del_photos_phone",
         "phone_wh"
       ],
-      "keys": "do help helping reduce cut change tips advice guilty guilt worried anxious anxiety action act difference choices campaign planning consultation local environment; what can i do; what should i do; how can i help; what can we do"
+      "keys": "do help helping reduce cut change tips advice guilty guilt worried anxious anxiety action act difference choices campaign planning consultation local environment; what can i do; what should i do; how can i help; what can we do",
+      "searched": "2027-01-01"
     },
     {
       "slug": "phoenix-water",
@@ -18624,12 +18778,12 @@
       "result": "It may, if a big one is very close, but the studies disagree",
       "plain": "Partly. One US study found homes within a mile of a big new data centre lost about $7 in every $100 of value. Others found no loss, or even higher prices nearby.",
       "reveal": "One study found a 7.2% fall within a mile of big new data centres. Another found that homes nearer to data centres in Northern Virginia sold for more.",
-      "answer": "Partly. The studies disagree, and they look at different things. A UC Berkeley working paper looked at homes near large new data centres, and compared them with similar areas that got one later. Prices within a mile (about 1.6 km) fell by 7.2% on average, and within 3 miles by 3%. A Princeton student’s thesis on Virginia and Texas found a smaller fall, 1.3 to 1.8%, near mid-size and large sites. It found no clear effect near small ones. Other studies found no loss. Realtor.com, a property website, compared 43 US ZIP code areas that gained a large data centre with similar areas that didn’t. Home values moved in the same way in both. George Mason University studied 2023 home sales in Northern Virginia, which has many data centres. Homes closer to a data centre sold for more, even after allowing for things like size and age. One of its authors says useful things nearby, and good planning, may be part of the reason.",
+      "answer": "Partly. The studies disagree, and they look at different things. A UC Berkeley working paper looked at homes near large new data centres, and compared them with similar areas that got one later. Prices within a mile (about 1.6 km) fell by 7.2% on average, and within 3 miles by 3%. A Princeton student’s thesis on Virginia and Texas found a smaller fall, 1.3 to 1.8%, near mid-size and large sites. It found no clear effect near small ones. Other studies found no loss. Realtor.com, a property website, compared 43 US ZIP code areas that gained a large data centre with similar areas that didn’t. Home values moved in the same way in both. George Mason University studied 2023 home sales in Northern Virginia, which has many data centres. Homes closer to a data centre sold for more, even after allowing for things like size and age. One of its authors says useful things nearby, and good planning, may be part of the reason. A working paper on Loudoun County, in the same area, found the opposite: homes within half a mile of a data centre that had been announced sold for about 2.8% less than similar ones a little farther away, Newsweek reports.",
       "world": "Studies of wider areas disagree too. One US working paper found that house prices rose in counties where data centres grew, and electricity prices rose later. Another found that three years after a data centre was announced, growth in house prices was 3.1 percentage points lower than in places without one. Prices across a whole county can also rise while the nearest streets lose value.",
       "you": false,
-      "why": "The word “will” is too sure. The clearest losses are close to large data centres, and the Berkeley paper found bigger ones around the first large site in an area. Small sites, and places that already have many, may see no loss at all.",
+      "why": "The word “will” is too sure. The clearest losses are close to large data centres, and the Berkeley paper found bigger ones around the first large site in an area. Small sites, and some places that already have many, may see no loss at all.",
       "dontknow": [
-        "No study can say what will happen to your home. These are averages, and all of them are from the US.",
+        "No study can say what will happen to your home. These are averages, and nearly all of them are from the US. A Dutch master’s thesis from 2021 found prices 5.27% higher, but its evidence is weak.",
         "Most of these studies are recent working papers, so other experts may not have checked them yet. Hum read the summaries of the Berkeley and Princeton papers, not the full papers.",
         "The George Mason study covers one year, 2023, and had no data on the condition of the homes. Realtor.com looked at whole ZIP code areas, not at the homes next door.",
         "Newer data centres are bigger and in different kinds of places. Realtor.com says its own finding may not hold for them.",
@@ -18657,13 +18811,16 @@
         "hv_g_why",
         "hv_nber",
         "hv_loch",
-        "hv_sabey"
+        "hv_sabey",
+        "hv_loudoun",
+        "hv_dutch"
       ],
       "calcs": [
         "hv_100",
         "hv_km"
       ],
-      "keys": "home homes house houses property value values price prices sell selling resale real estate neighbour neighbor neighbourhood neighborhood nearby next door mile near living; house prices; property values; home prices"
+      "keys": "home homes house houses property value values price prices sell selling resale real estate neighbour neighbor neighbourhood neighborhood nearby next door mile near living; house prices; property values; home prices",
+      "searched": "2027-01-01"
     },
     {
       "slug": "backup-generators",
@@ -18857,7 +19014,8 @@
         "company figures",
         "Hum’s sums"
       ],
-      "keys": "burger burgers hamburger hamburgers cheeseburger beef meat steak food eating vegan vegetarian shower showers hot bath coffee cup latte t-shirt tshirt shirt cotton clothes clothing jeans everyday things compare compared comparison worse; beef burger; hot shower; cup of coffee"
+      "keys": "burger burgers hamburger hamburgers cheeseburger beef meat steak food eating vegan vegetarian shower showers hot bath coffee cup latte t-shirt tshirt shirt cotton clothes clothing jeans everyday things compare compared comparison worse; beef burger; hot shower; cup of coffee",
+      "searched": "2027-01-01"
     },
     {
       "slug": "heat-island",
@@ -20658,9 +20816,9 @@
       },
       {
         "key": "flight",
-        "t": 0.246,
+        "t": 0.229,
         "label": "One passenger’s share of a 1,000 km flight",
-        "note": "246 kg of CO₂e, by UK government factors",
+        "note": "229 kg of CO₂e, by UK government factors",
         "source": "owid_flight",
         "calc": "co2_flight_t"
       },

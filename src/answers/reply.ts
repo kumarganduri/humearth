@@ -96,7 +96,7 @@ export const WORDS: Record<string, Words> = {
     open: 'I looked this up. Better chips do help, but not enough on their own.',
     ask: 'Wouldn’t people just use AI more, though?',
     short: ['Each AI answer uses far less energy than before'],
-    numbers: ['Efficiency is improving fast', 'But use grows faster', 'Google processed 50'],
+    numbers: ['Efficiency is improving fast', 'But use grows faster', 'Google processed about 7'],
   },
   'nuclear-restarts': {
     open: 'I looked this up, and the deal is real.',
@@ -127,8 +127,8 @@ export const WORDS: Record<string, Words> = {
   'is-ai-the-reason': {
     open: 'I looked this up, and you’re right: AI is the biggest single reason, though not the only one.',
     ask: 'Do you know how much of the growth is AI?',
-    short: ['AI servers make almost half'],
-    numbers: ['The IEA calls AI', 'In its forecast to 2030', 'Ordinary servers make about'],
+    short: ['AI servers make the biggest part'],
+    numbers: ['The IEA calls AI', 'In its 2025 forecast to 2030', 'Its newest outlook'],
   },
   'new-gas-plants': {
     open: 'I looked this up, and you’re right, in some places at least.',
@@ -137,10 +137,10 @@ export const WORDS: Record<string, Words> = {
     numbers: ['In Louisiana, Entergy asked', 'The customer’s name', 'On 16 December 2026 regulators approved', 'That makes ten', 'How much gas would'],
   },
   'coal-kept-open': {
-    open: 'I looked this up. You’re right about some of them.',
+    open: 'I looked this up. That’s partly right.',
     ask: 'Is that the main reason, or one of several?',
     short: ['Some US coal plants that were due to close are staying'],
-    numbers: ['Some US coal plants that were due to close are staying', 'In Georgia, regulators', 'Together they make', 'A US emergency order'],
+    numbers: ['Some US coal plants that were due to close are staying', 'In Georgia, regulators', 'Together they make', 'US emergency orders for coal plants'],
   },
   'delete-emails': {
     open: 'I looked this up. It does save a little water, but far too little to notice.',

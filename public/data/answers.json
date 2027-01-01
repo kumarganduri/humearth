@@ -1,5 +1,5 @@
 {
-  "contentHash": "fcfe8772e599d4ca",
+  "contentHash": "c78ed2cb67ee549e",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -843,7 +843,11 @@
     "mesa_meta",
     "mesa_google",
     "cl_g_sb",
-    "w_g_sites"
+    "w_g_sites",
+    "coal_gp_80",
+    "g_tokens_7x",
+    "ab_6of8",
+    "tmi_h2"
   ],
   "answers": [
     {
@@ -999,10 +1003,10 @@
       "heardFrom": "social media",
       "stamp": "PARTLY",
       "result": "Not for ordinary chatting. A year of heavy AI coding can be more",
-      "reveal": "One passenger’s 1,000 km domestic flight is about 1.6 million typical questions.",
+      "reveal": "One passenger’s 1,000 km domestic flight is about 1.5 million typical questions.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year, and around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
-      "share": "One passenger’s 1,000 km domestic flight is about 0.9 to 1.6 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid)."
+      "share": "One passenger’s 1,000 km domestic flight is about 0.9 to 1.5 million typical AI questions in CO₂ (UK factors via Our World in Data; OpenAI’s median, 0.33 Wh; world-average grid)."
     },
     {
       "slug": "reasoning",
@@ -1031,7 +1035,7 @@
           "0.2 kg of CO₂",
           "3 kg of CO₂",
           "26 kg of CO₂",
-          "246 kg of CO₂"
+          "229 kg of CO₂"
         ],
         "right": 0
       },
@@ -1104,7 +1108,7 @@
       },
       "result": "Mostly fossil fuels: coal about 30%, gas 26%",
       "reveal": "Coal is the largest single source at about 30%, then renewables at 27%, gas at 26% and nuclear at 15%.",
-      "world": "In its 2025 report, the IEA expected renewables to meet about half of the growth in data-centre demand.",
+      "world": "In its 2025 report, the IEA expected renewables to meet about half of the growth in data-centre demand. Its newest outlook, from November 2026, says coal and gas supply about 60% of data centres’ electricity, as Eco-Business reports it.",
       "you": false,
       "share": "The world’s data centres run mostly on fossil fuels: about 30% coal and 26% gas, with 27% renewables and 15% nuclear (IEA, Energy and AI 2025)."
     },
@@ -1163,7 +1167,7 @@
       "stamp": "NOBODY KNOWS",
       "result": "It could, in a forecast. Nobody has measured it",
       "reveal": "In the IEA’s wide-adoption scenario, AI tools cut around 5% of energy-related emissions in 2035. That depends on uptake the IEA says has no momentum yet.",
-      "world": "Data centres’ own emissions, from the electricity they consume, were about 180 million tonnes of CO₂ in the IEA’s 2025 report, heading for 300 Mt by 2035 in that report’s Base Case and up to 500 Mt in its Lift-Off Case. Its newer report expects more. That stays below 1.5% of energy-sector emissions.",
+      "world": "Data centres’ own emissions, from the electricity they consume, were about 180 million tonnes of CO₂ in the IEA’s 2025 report, heading for 300 Mt by 2035 in that report’s Base Case and up to 500 Mt in its Lift-Off Case. Its newest outlook, from November 2026, expects them to rise 70% by 2030, as Eco-Business reports it. In the 2025 report that stayed below 1.5% of energy-sector emissions.",
       "you": false,
       "share": "Will AI cut more emissions than it causes? In an IEA scenario, yes: around 5% of energy-related emissions in 2035 if AI tools are widely used. But that’s a forecast, and the IEA calls AI “not a silver bullet”."
     },
@@ -1601,12 +1605,12 @@
       "heardFrom": "news coverage of new data centres",
       "stamp": "YES",
       "result": "Yes, the biggest single reason, but not the only one",
-      "reveal": "AI-type servers make up almost half of the expected growth to 2030. Ordinary servers, other equipment and cooling make up the rest.",
+      "reveal": "AI-type servers make up almost half of the expected growth to 2030 in the IEA’s 2025 report, and about three-quarters in its newest outlook. Ordinary servers, other equipment and cooling make up the rest.",
       "world": "The world’s data centres used about 485 TWh in 2025. In April 2026 the IEA expected 950 TWh by 2030. It expects electricity use by AI-focused data centres to triple in that time. Those sites hold more than AI servers, so the two forecasts don’t add up to one share.",
       "you": false,
-      "share": "AI is the biggest single reason data-centre electricity is growing, but not the only one: the IEA expects AI-type servers to make almost half of the growth to 2030.",
+      "share": "AI is the biggest single reason data-centre electricity is growing, but not the only one: the IEA’s 2025 report had AI-type servers making almost half of the growth to 2030, and its newest outlook about three-quarters.",
       "points": {
-        "title": "Where the growth in world data-centre electricity comes from, 2024 to 2030 (IEA forecast)",
+        "title": "Where the growth in world data-centre electricity comes from, 2024 to 2030 (IEA forecast, 2025 report)",
         "unit": "% of the increase",
         "items": [
           {
@@ -1662,10 +1666,10 @@
       "heardFrom": "news coverage of US coal plant orders since 2025",
       "stamp": "PARTLY",
       "result": "Some are, and data centres are one of several reasons given",
-      "reveal": "Georgia kept two big coal plants running as data centres grow. A US emergency order for a Michigan coal plant names data centres; the government’s announcements for the other plants don’t.",
+      "reveal": "Georgia kept two big coal plants running as data centres grow. US emergency orders for coal plants in Michigan, Indiana, Minnesota, Washington, Colorado and Florida all name data centres, among other reasons.",
       "world": "The Department of Energy says more than 17 gigawatts of US coal power were saved from going offline in 2025, for all its reasons, not only data centres. Worldwide, the IEA says coal supplies about 30% of the electricity data centres use, and nearly 70% in China.",
       "you": false,
-      "share": "Partly: Georgia kept two coal plants (4,000 MW) open as data centres grow, and a US emergency order for Michigan’s Campbell coal plant names data centres. The government’s announcements for the other coal plants don’t mention them."
+      "share": "Partly: Georgia kept two coal plants (4,000 MW) open as data centres grow, and a US emergency order for Michigan’s Campbell coal plant names data centres. So do its orders for plants in five other states, among other reasons."
     },
     {
       "slug": "delete-emails",
