@@ -69,7 +69,7 @@ export const PLACES: Place[] = [
     rows: [['bills', 'ireland-bills'], ['What is expected next', 'ireland', 'The grid operator, EirGrid', 'Almost all the extra demand'], ['Rules for new data centres', 'ireland', 'Since December 2025 the energy regulator', 'It must also match']],
     names: ['Ireland', 'Republic of Ireland', 'Dublin', 'Cork', 'Eire'], regions: ['IE'] },
   { slug: 'great-britain', name: 'Great Britain', where: 'in Great Britain', region: 'Europe', main: 'uk', also: ['uk-bills'], share: PLAIN_SHARE, country: 'United Kingdom', letter: 'Great Britain',
-    rows: [['bills', 'uk-bills'], ['What is planned', 'uk', 'The queue is far bigger', 'Requests to connect data centres', 'NESO expects about 5.2 GW'], ['What is expected next', 'uk', 'The grid operator, NESO', 'The meters showed', 'NESO’s forecast was', 'In 2026 it lowered'], ['Having your say', 'what-can-i-do', 'In England, for example']],
+    rows: [['bills', 'uk-bills'], ['What is planned', 'uk', 'The queue is far bigger', 'Requests to connect data centres', 'NESO had expected about 5.2 GW'], ['What is expected next', 'uk', 'The grid operator, NESO', 'The meters showed', 'NESO’s forecast was', 'In 2026 it lowered'], ['Having your say', 'what-can-i-do', 'In England, for example']],
     gaps: [['delete-emails', 'How much water all UK data centres use']],
     names: ['Great Britain', 'United Kingdom', 'UK', 'Britain', 'England', 'Scotland', 'Wales', 'London', 'Slough'], near: ['Northern Ireland'], regions: ['GB'] },
   { slug: 'germany', name: 'Germany', where: 'in Germany', region: 'Europe', main: 'germany', share: PLAIN_SHARE, country: 'Germany', letter: 'Germany',

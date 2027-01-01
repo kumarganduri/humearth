@@ -1,5 +1,5 @@
 {
-  "contentHash": "512b9bee041d42dd",
+  "contentHash": "fcfe8772e599d4ca",
   "builtAt": "2027-01-01",
   "launch": "2026-10-18",
   "deck": [
@@ -1602,7 +1602,7 @@
       "stamp": "YES",
       "result": "Yes, the biggest single reason, but not the only one",
       "reveal": "AI-type servers make up almost half of the expected growth to 2030. Ordinary servers, other equipment and cooling make up the rest.",
-      "world": "The world’s data centres used about 485 TWh in 2025. In April 2026 the IEA expected 950 TWh by 2030. It expects electricity use by AI-focused data centres to triple in that time.",
+      "world": "The world’s data centres used about 485 TWh in 2025. In April 2026 the IEA expected 950 TWh by 2030. It expects electricity use by AI-focused data centres to triple in that time. Those sites hold more than AI servers, so the two forecasts don’t add up to one share.",
       "you": false,
       "share": "AI is the biggest single reason data-centre electricity is growing, but not the only one: the IEA expects AI-type servers to make almost half of the growth to 2030.",
       "points": {
@@ -1938,7 +1938,7 @@
       "reveal": "That’s an estimate by S&P Global, a research firm. It expects 57 TWh by 2030. India’s government publishes capacity (MW), not yearly use (TWh).",
       "world": "India’s 13 TWh was about 3% of the 415 TWh that data centres used worldwide in 2024. The US used 45% (IEA).",
       "you": false,
-      "share": "India’s data centres used about 13 TWh of electricity in 2024, under 1% of the country’s total (S&P Global estimate). That could reach 57 TWh by 2030.",
+      "share": "India’s data centres used about 13 TWh of electricity in 2024, under 1% of what the country generated (S&P Global estimate). That could reach 57 TWh by 2030.",
       "points": {
         "title": "India’s data-centre capacity (government figures). This is power they can draw, not energy used in a year",
         "unit": "MW",
@@ -3653,7 +3653,7 @@
       },
       "result": "About 2.1% in 2024",
       "reveal": "About 3 TWh a year, by the grid operator’s figure. Far more has been asked for, and in December 2026 the grid operator paused its answers to big new users.",
-      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Sweden’s 2.1% is above the world average. In the Netherlands it was 4.6% and in Ireland 21.3%.",
+      "world": "Worldwide, data centres used about 1.5% of electricity consumption in 2024 (IEA), so Sweden’s 2.1% is above the world average. In the Netherlands it was 4.6% and in Ireland 21.3%, all in the same Eurostat table.",
       "you": false,
       "share": "Data centres used about 2.1% of Sweden’s electricity in 2024. In December 2026 the grid operator stopped answering big new requests until 30 June 2027.",
       "points": {
