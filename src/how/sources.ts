@@ -9,6 +9,7 @@
 
 import { forecastCites, FORECASTS_PATH } from '../answers/forecasts';
 import { promiseCites, PROMISES_PATH } from '../answers/promises';
+import { stateCites, STATES_PATH } from '../answers/states';
 import { ARCHIVE_REFUSED, collectQuotes, DOWN_WEEKS, HAND_DAYS, handDue, refusesScript, type FreshnessFile, type Status } from '../../scripts/lib/freshness';
 import { LIGHTER_CITES, LIGHTER_PATH } from '../answers/lighter';
 import { MISSING_PATH, missingCites } from '../answers/missing';
@@ -48,6 +49,7 @@ export function describe(where: string, files: Record<string, unknown>): { title
     if (missingCites(a).has(id)) used.push({ href: MISSING_PATH, label: 'The missing numbers' });
     if (forecastCites(a).has(id)) used.push({ href: FORECASTS_PATH, label: 'Forecasts, marked' });
     if (promiseCites(a).has(id)) used.push({ href: PROMISES_PATH, label: 'Promises, with dates' });
+    if (stateCites(a).has(id)) used.push({ href: STATES_PATH, label: 'Data centres in your US state' });
     if (LIGHTER_CITES.has(id)) used.push({ href: LIGHTER_PATH, label: 'Use AI with less energy' });
     // A home's second source (the conversion table behind its sum) is named after the first: home_ca, home_ca_2.
     if ((a.homes ?? []).some((h) => h.source === id || id.startsWith(`${h.source}_`))) used.push({ href: '/your-ai-year', label: 'Homes by country (front page, answers and Your year of AI)' });

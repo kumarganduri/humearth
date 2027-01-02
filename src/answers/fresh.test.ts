@@ -19,7 +19,7 @@ describe('/place: places as people write them', () => {
   const d = placeData(src, { countries: JSON.parse(readFileSync('data/sources/countries.source.json', 'utf8')) } as Parameters<typeof placeData>[1]), got = (q: string) => findPlaces(q, d);
   it('finds every page by its own name', () => { for (const p of PLACES) expect(got(p.name).slugs, p.name).toContain(p.slug); });
   it('town and state, state and country, and two letters', () => {
-    for (const [q, slug] of [['Texas, USA', 'texas'], ['Columbus, Ohio', 'ohio'], ['Dublin, Ireland', 'ireland'], ['Phoenix, AZ', 'phoenix'], ['Ashburn, VA', 'loudoun-county'], ['Loudoun County VA', 'loudoun-county'], ['state of Ohio', 'ohio'], ['Austin TX', 'texas'], ['Atlanta, USA', 'georgia'], ['TX', 'texas'], ['VA', 'virginia'], ['GA', 'georgia'], ['PA', 'pjm'], ['LA', 'louisiana'], ['va', 'virginia'], ['Ashburn, VA, USA', 'loudoun-county']] as const) expect(got(q).slugs[0], q).toBe(slug);
+    for (const [q, slug] of [['Texas, USA', 'texas'], ['Columbus, Ohio', 'ohio'], ['Dublin, Ireland', 'ireland'], ['Phoenix, AZ', 'phoenix'], ['Ashburn, VA', 'loudoun-county'], ['Loudoun County VA', 'loudoun-county'], ['state of Ohio', 'ohio'], ['Austin TX', 'texas'], ['Atlanta, USA', 'georgia'], ['TX', 'texas'], ['VA', 'virginia'], ['GA', 'georgia'], ['PA', 'pennsylvania'], ['MD', 'pjm'], ['LA', 'louisiana'], ['va', 'virginia'], ['Ashburn, VA, USA', 'loudoun-county']] as const) expect(got(q).slugs[0], q).toBe(slug);
   });
   it('says so when the town is only inside a bigger place', () => { expect(got('Springfield, Ohio')).toMatchObject({ within: 'Springfield' }); expect(got('Denver, USA')).toMatchObject({ slugs: ['united-states'], within: 'Denver' }); expect(got('in').slugs).toContain('india'); });
 });

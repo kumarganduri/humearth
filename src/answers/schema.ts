@@ -7,6 +7,7 @@
 
 import { leadErrors } from './lead';
 import { headErrors } from './heads';
+import { validateStates } from './states';
 import { CATEGORIES, MISSING_STATUS, PROVENANCE, STAMPS, type Answer, type AnswersSource, type Calc } from './types';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -349,6 +350,7 @@ export function validateAnswersSource(input: unknown): string[] {
   });
   errs.push(...validateWater(src), ...validateCo2(src));
   errs.push(...validateMissing(src, slugs));
+  errs.push(...validateStates(src));
   errs.push(...validatePromises(src, slugs));
   errs.push(...validateForecasts(src));
   if (src.glossary !== undefined && !Array.isArray(src.glossary)) errs.push('glossary: must be a list');

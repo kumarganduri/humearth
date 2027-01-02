@@ -57,11 +57,11 @@ export function amountRow(f: { amount: Amount; said: string }): Findable {
 /** Answers about one place, by the region in a browser's language ("en-GB"). The two bill answers rest on US figures. */
 const ABOUT: Record<string, string[]> = {
   GB: ['uk', 'uk-bills'], IE: ['ireland', 'ireland-bills'], IN: ['india', 'india-water'], SG: ['singapore'], DE: ['germany'], ES: ['spain'], CA: ['canada'], AU: ['australia'], BR: ['brazil'], MX: ['queretaro'], AE: ['uae'], NG: ['africa'],
-  FR: ['france'], NL: ['netherlands', 'netherlands-water'], SE: ['sweden'], NO: ['norway'], DK: ['denmark'], CN: ['china'], JP: ['japan'], MY: ['malaysia', 'johor-water'], CL: ['chile'], ZA: ['south-africa'],
-  US: ['bills', 'bill-dollars', 'us-share', 'virginia', 'loudoun', 'ohio', 'new-york', 'michigan', 'indiana', 'texas', 'louisiana', 'california', 'oregon', 'georgia-bills', 'memphis', 'phoenix-water'],
+  FR: ['france'], NL: ['netherlands', 'netherlands-water'], SE: ['sweden'], NO: ['norway'], DK: ['denmark'], FI: ['finland'], KR: ['south-korea'], TH: ['thailand'], CN: ['china'], JP: ['japan'], MY: ['malaysia', 'johor-water'], CL: ['chile'], ZA: ['south-africa'],
+  US: ['bills', 'bill-dollars', 'us-share', 'virginia', 'loudoun', 'ohio', 'new-york', 'new-mexico', 'illinois', 'pennsylvania', 'michigan', 'indiana', 'texas', 'louisiana', 'california', 'oregon', 'georgia-bills', 'memphis', 'phoenix-water'],
 };
 /** Someone who names a place wants that place, not their own. */
-const NAMED = /\b(?:u\.?k\.?|britain|england|scotland|wales|ireland|dublin|india|singapore|germany|spain|canada|ontario|quebec|alberta|australia|brazil|mexico|quer[eé]taro|uae|dubai|emirates|nigeria|kenya|africa|loudoun|ashburn|virginia|texas|ercot|oregon|georgia|atlanta|arizona|phoenix|ohio|michigan|detroit|indiana|indianapolis|maryland|pennsylvania|illinois|new jersey|california|louisiana|usa|america|united states|france|paris|japan|tokyo|china|netherlands|amsterdam|sweden|norway|oslo|denmark|copenhagen|malaysia|johor|chile|santiago|south africa|memphis|tennessee|europe)\b/i;
+const NAMED = /\b(?:u\.?k\.?|britain|england|scotland|wales|ireland|dublin|india|singapore|germany|spain|canada|ontario|quebec|alberta|australia|brazil|(?:new )?mexico|albuquerque|quer[eé]taro|uae|dubai|emirates|nigeria|kenya|africa|loudoun|ashburn|virginia|texas|ercot|oregon|georgia|atlanta|arizona|phoenix|ohio|michigan|detroit|indiana|indianapolis|maryland|pennsylvania|philadelphia|illinois|chicago|new jersey|california|louisiana|usa|america|united states|france|paris|japan|tokyo|china|netherlands|amsterdam|sweden|norway|oslo|finland|helsinki|(?:south )?korea|seoul|thailand|bangkok|denmark|copenhagen|malaysia|johor|chile|santiago|south africa|memphis|tennessee|europe)\b/i;
 const NAMED_US = /\bU\.?S\.?(?![a-z])/; // not "us"
 
 /** Where the visitor is, when Hum has answers about it: the first of the browser's languages that names such a place. */
@@ -122,7 +122,15 @@ function inSpanish<T extends Findable>(q: string, es: T[], en: T[]): T[] {
 const HUM = /^(?:who|what|does|do|is|can|are)\b.*\bhum\b/i, NOISE = /nois|hear|sound|loud|near|data[ -]?cent|neighbo|constant|\ba hum\b|that hum/i;
 
 /** `sure`: answers the news reader's rules say this is about. They and a claim in Hum's own words come before what the word search finds. */
-export function find<T extends Findable>(q: string, all: T[], languages: readonly string[] = [], sure: string[] = []): Found<T> {
+export function find<T extends Findable>(q: string, every: T[], languages: readonly string[] = [], sure: string[] = []): Found<T> {
+  const f = found(q, every, languages, sure);
+  // A pause in general is one answer; the places' own answers say the word too.
+  if (!f.near && /\bmoratori|\bpaus|\bban(?:s|ned|ning)?\b/i.test(q) && !NAMED.test(q)) f.hits.sort((a, b) => Number(b.slug === 'pauses') - Number(a.slug === 'pauses'));
+  return f;
+}
+function found<T extends Findable>(q: string, every: T[], languages: readonly string[], sure: string[]): Found<T> {
+  // Mexico and New Mexico share a word, and are never the same search.
+  const not = /\bnew mexico\b/i.test(q) ? /queretaro$/ : /\bm[eé]xico\b/i.test(q) ? /new-mexico$/ : null, all = not ? every.filter((x) => !not.test(x.slug ?? x.href ?? '')) : every;
   const f = search(q, all, languages), said = saidAs(q, all), own = ownFirst([...new Set([...(said?.slug ? [said] : []), ...sure.map((s) => all.find((x) => x.slug === s)).filter((x): x is T => !!x)])], q, languages);
   // Hum is a noise as well as this site's name: “who makes Hum” and “does Hum use AI” are about the site.
   const about = HUM.test(q) && !NOISE.test(q) ? all.find((x) => x.href === '/about') : undefined;

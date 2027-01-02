@@ -26,7 +26,7 @@ const VERDICT_COLOUR: Record<Stamp, string> = { NO: '#FF6B5B', PARTLY: '#FFA630'
 /** The claim on the quiz's card. Its verdict is not shown. */
 export const QUIZ_CARD_CLAIM = 'bottle-of-water';
 
-export const CARD_PAGES = ['guess', 'read', 'anywhere', 'missing', 'for-ai', 'night', 'forecasts', 'code', 'where', 'witness', 'promises', 'lighter', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'place', 'planned', 'letter', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
+export const CARD_PAGES = ['guess', 'read', 'anywhere', 'missing', 'for-ai', 'night', 'forecasts', 'states', 'code', 'where', 'witness', 'promises', 'lighter', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'place', 'planned', 'letter', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
 export type CardPage = (typeof CARD_PAGES)[number];
 
 const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${cardText(s)}</text>`;
@@ -43,6 +43,7 @@ function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>,
     case 'where': return { headline: ['Show me where', 'it says that.'], figure: 'Paste an AI’s answer', caption: 'Every claim opens its source at the words. Nothing leaves your browser' };
     case 'code': return { headline: ['Does this number', 'still hold?'], figure: 'Type in its code', caption: 'Every number of Hum’s has one, like the lot number on a box of medicine' };
     case 'forecasts': return { headline: ['Forecasts, marked.'], figure: 'Said, and came', caption: 'What people said data centres would use by a year that has come' };
+    case 'states': { const top = Object.values(src.states!.rows).flatMap((r) => (r.share ? [Number(r.share.split(' ')[1]!.slice(0, -1))] : [])); return { headline: ['Data centres in', 'your US state.'], figure: `${Math.min(...top)}% to ${Math.max(...top)}%`, caption: 'Their share of each state’s electricity in 2023, by EPRI’s estimates. Find yours' }; }
     case 'night': return { headline: ['What never sleeps.'], figure: 'Four in the morning', caption: 'The electricity a place uses when almost everything is off, year by year' };
     case 'witness': return { headline: ['What the sources said,', 'and when.'], figure: 'Try to cheat it', caption: 'A record that can only grow, checked in your own browser' };
     case 'for-ai': return { headline: ['Plug Hum into your AI.'], figure: `${n} answers with sources`, caption: 'For Claude, ChatGPT and other assistants. Free, no sign-up' };

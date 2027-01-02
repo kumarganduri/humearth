@@ -1,4 +1,5 @@
 // Hum v4 answers: the shapes in data/sources/answers.source.json and public/data/answers.json.
+import type { StatesSource } from './states';
 
 export type Provenance = 'measured' | 'estimate' | 'company_claim' | 'forecast' | 'dataset' | 'rule' | 'report';
 export const PROVENANCE: readonly Provenance[] = ['measured', 'estimate', 'company_claim', 'forecast', 'dataset', 'rule', 'report'];
@@ -204,6 +205,7 @@ export interface AnswersSource {
   /** Figures nobody publishes, and what happened when somebody asked: /missing. */
   promises?: PromiseEntry[];
   forecasts?: ForecastEntry[];
+  states?: StatesSource;
   missing?: { laws: Record<string, MissingLaw>; numbers: MissingNumber[] };
 }
 

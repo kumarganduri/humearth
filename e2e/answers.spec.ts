@@ -109,7 +109,7 @@ test('search sends a place to The Earth, "who makes Hum" to the About page, and 
   await page.goto('/');
   await page.fill('#q', 'India');
   await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/q/india');
-  await page.fill('#q', 'South Korea');
+  await page.fill('#q', 'Russia');
   await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/earth');
   await page.fill('#q', 'who is behind Hum');
   await expect(page.locator('#picks a').first()).toHaveAttribute('href', '/about');

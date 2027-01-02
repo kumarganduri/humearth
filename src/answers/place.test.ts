@@ -166,10 +166,10 @@ describe('the filter', () => {
     for (const [q, slugs] of Object.entries(want)) expect(f(q).slugs, q).toEqual(slugs);
   });
   it('says when a place is only inside a bigger one', () => {
-    for (const [q, name, slug] of [['Kenya', 'Kenya', 'africa'], ['colorado', 'Colorado', 'united-states'], ['Northern Ireland', 'Northern Ireland', 'great-britain'], ['Qatar', 'Qatar', 'uae'], ['Niger', 'Niger', 'africa'], ['New Mexico', 'New Mexico', 'united-states']]) expect(f(q!), q).toMatchObject({ slugs: [slug], within: name });
+    for (const [q, name, slug] of [['Kenya', 'Kenya', 'africa'], ['colorado', 'Colorado', 'united-states'], ['Northern Ireland', 'Northern Ireland', 'great-britain'], ['Qatar', 'Qatar', 'uae'], ['Niger', 'Niger', 'africa'], ['Nevada', 'Nevada', 'united-states']]) expect(f(q!), q).toMatchObject({ slugs: [slug], within: name });
   });
   it('knows a country Hum has no answer for, with its electricity from the data', () => {
-    expect(data.countries.map((c) => c.name).sort()).toEqual(['Italy', 'Mexico', 'Russia', 'South Korea']);
+    expect(data.countries.map((c) => c.name).sort()).toEqual(['Italy', 'Mexico', 'Russia']);
     for (const c of files.countries.countries) expect(f(c.name).country?.twh ?? null, c.name).toBe(data.countries.some((x) => x.name === c.name) ? c.demandTWh : null);
     expect(f('italy')).toMatchObject({ slugs: [], within: null, country: { name: 'Italy' } });
     expect(f('Mexico').slugs).toEqual(['queretaro']);

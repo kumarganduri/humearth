@@ -48,6 +48,54 @@
     <summary>About 1.4%, by a study from January 2026. Nobody measures it. It is growing fast: businesses’ electricity use jumped in 2026, and far more data centres have signed up for power.</summary>
   </entry>
   <entry>
+    <title>How much of Illinois’s electricity do data centres use, and who pays for them?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/illinois" />
+    <id>https://humearth.org/q/illinois</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About 7.2%, by a study from January 2026. Nobody measures it. Far more have signed up for power, and a consumer group blames them for higher bills. Lawmakers have argued all year about new rules.</summary>
+  </entry>
+  <entry>
+    <title>How much of Pennsylvania’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/pennsylvania" />
+    <id>https://humearth.org/q/pennsylvania</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Between 2.6% and 3.16%, by two estimates. Nobody measures it yet, but under a law from July 2026 data centres will have to tell the state how much they use. Plans are very large, and little of it is running.</summary>
+  </entry>
+  <entry>
+    <title>How much of Finland’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/finland" />
+    <id>https://humearth.org/q/finland</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About 3% in 2024, by official figures. By 2030 they could use four to nine times as much. A planned law would put large ones at the back of the queue for the grid, behind homes and hospitals.</summary>
+  </entry>
+  <entry>
+    <title>How much of South Korea’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/south-korea" />
+    <id>https://humearth.org/q/south-korea</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About 1% so far, less than you might expect of a country full of technology. The government expects several times as much by 2040, and tries to steer new ones away from Seoul.</summary>
+  </entry>
+  <entry>
+    <title>How much of Thailand’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/thailand" />
+    <id>https://humearth.org/q/thailand</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Nobody has published it. Government figures from September 2026 cover 16 running sites, and those were using only about a seventh of the power they had signed up for. Far more is planned.</summary>
+  </entry>
+  <entry>
+    <title>How much of New Mexico’s electricity do data centres use, and why has the state paused new ones?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/new-mexico" />
+    <id>https://humearth.org/q/new-mexico</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Little in 2023: under 2%, by one estimate, and probably more now. The new governor paused big new ones on 1 January 2027, the day they took office. The biggest one being built is not covered.</summary>
+  </entry>
+  <entry>
     <title>How much electricity will data centres and AI use by 2030?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/by-2030" />
     <id>https://humearth.org/q/by-2030</id>
@@ -93,7 +141,7 @@
     <id>https://humearth.org/q/pauses</id>
     <published>2027-01-01T00:00:00Z</published>
     <updated>2027-01-01T00:00:00Z</updated>
-    <summary>Hundreds of US towns and counties, New York State, Singapore and Amsterdam, among others. In the US, one tracker found 95 places that made their pause longer and 24 that let it lapse with no new rules.</summary>
+    <summary>Hundreds of US towns and counties, New York and New Mexico, Singapore and Amsterdam, among others. In the US, one tracker found 95 places that made their pause longer and 24 that let it lapse with no new rules.</summary>
   </entry>
   <entry>
     <title>Are data centres taking Santiago’s water?</title>
@@ -358,53 +406,5 @@
     <published>2026-11-15T00:00:00Z</published>
     <updated>2026-11-15T00:00:00Z</updated>
     <summary>About a twentieth in 2023, close to the US average. It is growing fast: requests to connect add up to about 5.5 times the main grid’s highest demand in 2024.</summary>
-  </entry>
-  <entry>
-    <title>How much of Oregon’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/oregon" />
-    <id>https://humearth.org/q/oregon</id>
-    <published>2026-11-15T00:00:00Z</published>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <summary>More than a tenth in 2023, by one estimate. A newer study says almost a quarter in 2025. Nobody measures the total directly.</summary>
-  </entry>
-  <entry>
-    <title>How much of Canada’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/canada" />
-    <id>https://humearth.org/q/canada</id>
-    <published>2026-11-15T00:00:00Z</published>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <summary>About 2.1% in 2023, by the government’s estimate. Another review says 1% or less, and nobody has counted it from electricity meters.</summary>
-  </entry>
-  <entry>
-    <title>How much of Australia’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/australia" />
-    <id>https://humearth.org/q/australia</id>
-    <published>2026-11-15T00:00:00Z</published>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <summary>About 3% of the main grid’s electricity in 2025-26, about twice the world share. The grid operator expects 13% by 2035-36.</summary>
-  </entry>
-  <entry>
-    <title>How much of Spain’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/spain" />
-    <id>https://humearth.org/q/spain</id>
-    <published>2026-11-15T00:00:00Z</published>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <summary>Somewhere between 0.3% and 2.4% in 2024. The EU’s statistics office has the lowest figure, a consultancy the highest. Projects with grid permits add up to far more than is running today.</summary>
-  </entry>
-  <entry>
-    <title>How much of Brazil’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/brazil" />
-    <id>https://humearth.org/q/brazil</id>
-    <published>2026-11-15T00:00:00Z</published>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <summary>About 1.7% in 2024, by a tech industry estimate, not a count from meters. Government planners expect about 3.1% by 2036.</summary>
-  </entry>
-  <entry>
-    <title>How much electricity do data centres use in Nigeria and the rest of Africa?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/africa" />
-    <id>https://humearth.org/q/africa</id>
-    <published>2026-11-15T00:00:00Z</published>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <summary>A tiny amount: about 0.33% of the world’s data-centre electricity, though Africa has 19% of the world’s people. Nobody publishes a figure for Nigeria.</summary>
   </entry>
 </feed>

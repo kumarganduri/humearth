@@ -118,6 +118,12 @@
   <url><loc>https://humearth.org/q/big-tech-electricity</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://humearth.org/q/michigan</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/q/indiana</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://humearth.org/q/illinois</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://humearth.org/q/pennsylvania</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://humearth.org/q/finland</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://humearth.org/q/south-korea</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://humearth.org/q/thailand</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://humearth.org/q/new-mexico</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/q/new-york</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/q/pauses</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/topics</loc></url>
@@ -144,12 +150,14 @@
   <url><loc>https://humearth.org/sources</loc></url>
   <url><loc>https://humearth.org/near-a-data-centre</loc></url>
   <url><loc>https://humearth.org/place</loc></url>
+  <url><loc>https://humearth.org/states</loc></url>
   <url><loc>https://humearth.org/place/ireland</loc></url>
   <url><loc>https://humearth.org/place/great-britain</loc></url>
   <url><loc>https://humearth.org/place/germany</loc></url>
   <url><loc>https://humearth.org/place/france</loc></url>
   <url><loc>https://humearth.org/place/netherlands</loc></url>
   <url><loc>https://humearth.org/place/sweden</loc></url>
+  <url><loc>https://humearth.org/place/finland</loc></url>
   <url><loc>https://humearth.org/place/norway</loc></url>
   <url><loc>https://humearth.org/place/denmark</loc></url>
   <url><loc>https://humearth.org/place/spain</loc></url>
@@ -157,6 +165,8 @@
   <url><loc>https://humearth.org/place/singapore</loc></url>
   <url><loc>https://humearth.org/place/china</loc></url>
   <url><loc>https://humearth.org/place/japan</loc></url>
+  <url><loc>https://humearth.org/place/south-korea</loc></url>
+  <url><loc>https://humearth.org/place/thailand</loc></url>
   <url><loc>https://humearth.org/place/malaysia</loc></url>
   <url><loc>https://humearth.org/place/johor</loc></url>
   <url><loc>https://humearth.org/place/uae</loc></url>
@@ -173,6 +183,9 @@
   <url><loc>https://humearth.org/place/ohio</loc></url>
   <url><loc>https://humearth.org/place/michigan</loc></url>
   <url><loc>https://humearth.org/place/indiana</loc></url>
+  <url><loc>https://humearth.org/place/illinois</loc></url>
+  <url><loc>https://humearth.org/place/pennsylvania</loc></url>
+  <url><loc>https://humearth.org/place/new-mexico</loc></url>
   <url><loc>https://humearth.org/place/new-york</loc></url>
   <url><loc>https://humearth.org/place/pjm</loc></url>
   <url><loc>https://humearth.org/place/texas</loc></url>

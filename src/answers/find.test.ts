@@ -121,3 +121,18 @@ describe('numbers as people elsewhere type them', () => {
     amountIn('111 '.repeat(10000));
   });
 });
+
+it('a pause in general finds the answer about pauses, and a place’s pause finds the place', () => {
+  for (const q of ['moratorium', 'data center moratorium', 'has any state banned data centers', 'which places paused data centres']) expect(top(q), q).toBe('pauses');
+  for (const [q, slug] of [['oregon moratorium', 'oregon'], ['michigan moratorium', 'michigan'], ['new mexico pause', 'new-mexico']] as const) expect(top(q), q).toBe(slug);
+});
+describe('Mexico and New Mexico', () => {
+  it('are never the same search', () => {
+    expect(all('new mexico data centers')).toContain('new-mexico'); expect(all('new mexico data centers')).not.toContain('queretaro');
+    expect(top('mexico')).toBe('queretaro'); expect(all('mexico water')).not.toContain('new-mexico');
+  });
+});
+describe('a US state Hum has no answer on', () => {
+  it('finds the map of states', () => { for (const q of ['iowa', 'data centers in iowa', 'nebraska', 'north dakota electricity', 'wisconsin', 'us states map']) expect(all(q), q).toContain('/states'); });
+  it('comes after the state’s own answer', () => { for (const [q, slug] of [['texas', 'texas'], ['ohio', 'ohio'], ['virginia', 'virginia']] as const) { const h = all(q); expect(h.indexOf(slug), q).toBeLessThan(h.includes('/states') ? h.indexOf('/states') : Infinity); } });
+});

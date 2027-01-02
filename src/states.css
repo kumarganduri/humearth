@@ -1,0 +1,45 @@
+/* /states: the US as squares in amber steps, the card of one state, and the table. The figures are published, so amber is right. */
+.states { --s0: #2B2317; --s1: #5A3E19; --s2: #8C5C1E; --s3: #C98227; --s4: var(--color-data-centres); }
+.st-pick select { display: block; width: 100%; max-width: 24rem; min-height: 44px; margin-top: 6px; background: var(--color-night); color: var(--color-text); border: 1.5px solid #5C6573; border-radius: var(--rounded-md); padding: 10px 12px; font: 400 1.05rem/1.4 var(--body); }
+.st-map { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+.st-t { min-height: 54px; display: grid; align-content: center; justify-items: center; gap: 1px; border-radius: var(--rounded-sm); color: var(--color-text); text-decoration: none; font: 400 .8rem/1.2 var(--num); }
+.st-t b { font: 700 .95rem/1.2 var(--body); }
+.r0 { grid-row: 1; } .r1 { grid-row: 2; } .r2 { grid-row: 3; } .r3 { grid-row: 4; } .r4 { grid-row: 5; } .r5 { grid-row: 6; } .r6 { grid-row: 7; } .r7 { grid-row: 8; }
+.c0 { grid-column: 1; } .c1 { grid-column: 2; } .c2 { grid-column: 3; } .c3 { grid-column: 4; } .c4 { grid-column: 5; } .c5 { grid-column: 6; } .c6 { grid-column: 7; } .c7 { grid-column: 8; } .c8 { grid-column: 9; } .c9 { grid-column: 10; } .c10 { grid-column: 11; }
+.st-t:hover, .st-t[aria-current] { outline: 2px solid var(--color-text); outline-offset: 1px; }
+.st-t:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.s0 { background: var(--s0); } .s1 { background: var(--s1); } .s2 { background: #7A501B; } .s3 { background: var(--s3); } .s4 { background: var(--s4); }
+.st-t.s3, .st-t.s4 { color: var(--color-night); }
+.sx { background: none; border: 1px dashed #5C6573; }
+.st-t.sx { color: var(--color-text-muted); }
+.st-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem; color: var(--color-text-muted); }
+.st-key span { display: inline-flex; align-items: center; gap: 7px; }
+.st-key i { width: 16px; height: 16px; border-radius: var(--rounded-sm); }
+.st-card { padding: 22px 24px; border: 1px solid var(--color-rule); border-radius: var(--rounded-md); background: var(--color-surface); display: grid; gap: 14px; scroll-margin-top: 12px; }
+.st-card[hidden] { display: none; }
+.st-card > * { margin: 0; min-width: 0; }
+.states .st-card h2 { margin: 0; font: 400 2rem/1.1 var(--display); }
+.st-card h2:focus { outline: none; }
+.st-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.st-big b { font-size: 2.6rem; line-height: 1.1; color: var(--color-data-centres); }
+.st-bars { list-style: none; padding: 0; display: grid; gap: 8px; }
+.st-bars li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 4.5rem; align-items: center; gap: 12px; }
+.st-bars svg { display: block; height: 12px; width: 100%; fill: var(--color-data-centres); opacity: .55; }
+.st-bars .own svg { opacity: 1; }
+.st-bars b { text-align: right; font-weight: 400; }
+.st-low { border-left: 3px solid var(--color-text-muted); padding-left: 14px; }
+.st-wrap { overflow-x: auto; }
+.st-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.st-table th, .st-table td { padding: 9px 0 9px 14px; border-bottom: 1px solid var(--color-rule); text-align: right; white-space: nowrap; }
+.st-table thead th { white-space: normal; min-width: 5.4rem; vertical-align: bottom; font-size: .9rem; color: var(--color-text-muted); }
+.st-table th:first-child { padding-left: 0; text-align: left; font-weight: 400; }
+.st-table tr { scroll-margin-top: 16px; }
+.st-table tr:target { background: var(--color-surface); }
+@media (max-width: 560px) {
+  .st-map { gap: 2px; }
+  .st-t { min-height: 46px; } .st-t span { display: none; } .st-t b { font-size: .84rem; }
+  .st-card { padding: 18px 16px; }
+  .st-bars li { grid-template-columns: minmax(0, 1fr) 4.5rem; gap: 2px 10px; } .st-bars svg { grid-row: 2; grid-column: 1 / -1; }
+}
+@media (forced-colors: active) { .st-t, .st-key i, .st-bars svg { forced-color-adjust: none; } }
+@media print { .st-map, .st-key { display: none; } }

@@ -4,7 +4,7 @@ import './analytics';
 import './base.css';
 import './answers.css';
 import './place.css';
-import { askToAdd, findPlaces, nextToWorld, withThe, type PlaceData } from './answers/places';
+import { askToAdd, findPlaces, nextToWorld, STATES, withThe, type PlaceData } from './answers/places';
 import { homeFor, searchHash } from './answers/pure';
 import { sayer } from './answers/say';
 
@@ -39,6 +39,7 @@ function start() {
     const said: (string | Node)[][] = [], missing = country ? withThe(country.name) : within ?? typed;
     if (typed && (country || within || !slugs.length)) {
       said.push([slugs.length && !within ? `Hum has no answer about all of ${missing} yet, only the place below.` : within ? `Hum has no answer about ${within} alone yet. The closest is below.` : country ? `Hum has no answer about ${missing} yet.` : `Hum has nothing on “${typed}” yet.`]);
+      if (within && Object.values(STATES).includes(within.toLowerCase())) said.push([link(`/states#${within.toLowerCase().replace(/ /g, '-')}`, `${within}’s share of electricity`), ' is on the map of US states.']);
       if (country) said.push([nextToWorld(country, data.world, data.year)]);
       if (typed.length > 2) said.push([link(`/${searchHash(askToAdd(missing))}`, `Ask Hum to add ${missing}`), ', or ', link(`${REPO}/issues/new`, 'ask on GitHub'), '. The first opens the question box: nothing is sent until you press its button.']);
     }

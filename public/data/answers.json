@@ -1,6 +1,6 @@
 {
-  "contentHash": "7233190da266f300",
-  "builtAt": "2027-01-01",
+  "contentHash": "4677d49c311bb040",
+  "builtAt": "2027-01-02",
   "launch": "2026-10-18",
   "deck": [
     "one-question",
@@ -162,6 +162,12 @@
       "keys": "place Sweden Sverige Stockholm Skellefteå Luleå Timrå Torsboda Sundsvall Gävle Sandviken Staffanstorp Gothenburg Göteborg Malmö"
     },
     {
+      "href": "/place/finland",
+      "q": "Data centres in Finland: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Finland Helsinki Espoo Kirkkonummi Hamina Kajaani Muhos Oulu Tampere Turku Suomi"
+    },
+    {
       "href": "/place/norway",
       "q": "Data centres in Norway: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
@@ -202,6 +208,18 @@
       "q": "Data centres in Japan: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Japan Nippon 日本 Tokyo Osaka Inzai Chiba Akishima Hino Hokkaido Kyushu"
+    },
+    {
+      "href": "/place/south-korea",
+      "q": "Data centres in South Korea: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place South Korea Korea Seoul Busan Incheon Ulsan Daegu Gunsan Jeolla"
+    },
+    {
+      "href": "/place/thailand",
+      "q": "Data centres in Thailand: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Thailand Bangkok Rayong Chonburi Chachoengsao Ban Chang"
     },
     {
       "href": "/place/malaysia",
@@ -300,6 +318,24 @@
       "keys": "place Indiana Indianapolis New Carlisle South Bend Fort Wayne Monrovia Lebanon Michigan City Merrillville Hobart Evansville Bloomington Gary Marion County"
     },
     {
+      "href": "/place/illinois",
+      "q": "Data centres in Illinois: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Illinois Chicago Joliet DeKalb Aurora Naperville Elk Grove Village Springfield Peoria Rockford"
+    },
+    {
+      "href": "/place/pennsylvania",
+      "q": "Data centres in Pennsylvania: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Pennsylvania Philadelphia Pittsburgh Scranton Allentown Harrisburg Berwick Salem Township Falls Township Homer City Archbald Erie"
+    },
+    {
+      "href": "/place/new-mexico",
+      "q": "Data centres in New Mexico: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place New Mexico Albuquerque Santa Fe Las Cruces Santa Teresa Doña Ana Los Lunas Rio Rancho Socorro Sunland Park Roswell"
+    },
+    {
       "href": "/place/new-york",
       "q": "Data centres in New York State: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
@@ -307,9 +343,9 @@
     },
     {
       "href": "/place/pjm",
-      "q": "Data centres in Pennsylvania and nearby states: everything Hum knows",
+      "q": "Data centres in Maryland, New Jersey and nearby states: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
-      "keys": "place PJM Delaware Illinois Indiana Kentucky Maryland Michigan New Jersey North Carolina Ohio Pennsylvania Tennessee Virginia West Virginia District of Columbia Washington DC Philadelphia Pittsburgh Chicago Baltimore"
+      "keys": "place PJM Delaware Illinois Indiana Kentucky Maryland Michigan New Jersey North Carolina Ohio Pennsylvania Tennessee Virginia West Virginia District of Columbia Washington DC Baltimore Newark"
     },
     {
       "href": "/place/texas",
@@ -449,6 +485,12 @@
       "q": "Does this number still hold?",
       "sub": "Type in the code next to any number of Hum’s",
       "keys": "code codes lot number check verify recall recalled still true valid outdated old changed corrected scan"
+    },
+    {
+      "href": "/states",
+      "q": "Data centres in your US state",
+      "sub": "Every state’s share of electricity, on a map, with a card for each",
+      "keys": "us state states map america usa every which alabama alaska arizona arkansas california colorado connecticut delaware florida georgia hawaii idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming"
     },
     {
       "href": "/forecasts",
@@ -1107,7 +1149,16 @@
     "mi_17",
     "in_3400",
     "dk_7pct",
-    "in_why"
+    "in_why",
+    "nm_245",
+    "nm_oracle",
+    "nm_1600",
+    "nm_57",
+    "il_65",
+    "pa_ppl",
+    "pa_108",
+    "pa_pplsays",
+    "kr_ulsan"
   ],
   "answers": [
     {
@@ -4440,6 +4491,276 @@
       }
     },
     {
+      "slug": "illinois",
+      "q": "How much of Illinois’s electricity do data centres use, and who pays for them?",
+      "cat": "Near you",
+      "keys": "illinois il chicago joliet dekalb aurora elk grove naperville springfield peoria sangamon comed exelon ameren meta microsoft power act tax break moratorium pause coal state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "By one estimate, what share of Illinois’s electricity did data centres use in 2023?",
+        "options": [
+          "0.5%",
+          "5.48%",
+          "25%",
+          "43%"
+        ],
+        "right": 1
+      },
+      "result": "About 7.2%, by a study from January 2026. Nobody measures it",
+      "reveal": "That is EPRI’s estimate for 2023. A study from January 2026 says 7.2%, and expects 15.6% by 2030.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In neighbouring Indiana, the same study from January 2026 says about 1.4%.",
+      "you": false,
+      "share": "Data centres use about 7.2% of Illinois’s electricity, by a study from January 2026, and far more have signed up for power.",
+      "points": {
+        "title": "Share of electricity used by data centres: Illinois, the US and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 5.48,
+            "label": "Illinois, 2023",
+            "how": "EPRI estimate",
+            "source": "il_epri"
+          },
+          {
+            "value": 7.2,
+            "label": "Illinois, study from January 2026",
+            "how": "University of Virginia",
+            "source": "il_uva"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "pennsylvania",
+      "q": "How much of Pennsylvania’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "pennsylvania pa philadelphia pittsburgh scranton allentown lehigh salem township berwick luzerne susquehanna falls township bucks county homer city archbald ppl peco firstenergy amazon microsoft shapiro puc tax break moratorium state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How much power did Amazon’s big site next to a nuclear plant draw at its busiest by October 2026?",
+        "options": [
+          "11 MW",
+          "108 MW",
+          "1,080 MW",
+          "10,800 MW"
+        ],
+        "right": 1
+      },
+      "result": "2.6% or 3.16%, by two estimates. A new law will make them report what they use",
+      "reveal": "That is at the Salem Township site, by its agreement with the state. It is planned to reach 1,502 MW by the end of 2033.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In neighbouring Ohio, the same study from January 2026 says 5.3%.",
+      "you": false,
+      "share": "Data centres use between 2.6% and 3.16% of Pennsylvania’s electricity, by two estimates. Plans are far larger, and a new law will make them report what they use.",
+      "points": {
+        "title": "Share of electricity used by data centres: Pennsylvania, the US and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 3.16,
+            "label": "Pennsylvania, 2023",
+            "how": "EPRI estimate",
+            "source": "pa_epri"
+          },
+          {
+            "value": 2.6,
+            "label": "Pennsylvania, study from January 2026",
+            "how": "University of Virginia",
+            "source": "pa_uva"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "finland",
+      "q": "How much of Finland’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "finland finnish suomi helsinki espoo kirkkonummi vihti hamina kajaani muhos kouvola lappeenranta oulu fingrid fortum google microsoft datakeskus datakeskukset sähkö nordic europe",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How much electricity could data centres in Finland use in 2030, by the grid company’s highest estimate?",
+        "options": [
+          "2 TWh",
+          "9 TWh",
+          "18 TWh",
+          "90 TWh"
+        ],
+        "right": 2
+      },
+      "result": "About 3% in 2024, by official figures. It could be several times more by 2030",
+      "reveal": "From about 2 TWh now to between 9 and 18, by Fingrid’s estimate, as the minister gave it in December 2026.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In Sweden it was 2.1% that year, and in Ireland 21.3%, in the same EU figures.",
+      "you": false,
+      "share": "Data centres used about 3% of Finland’s electricity in 2024. By 2030 they could use four to nine times as much.",
+      "points": {
+        "title": "Share of electricity used by data centres in 2024, in EU figures",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 21.3,
+            "label": "Ireland",
+            "how": "Eurostat",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 4.6,
+            "label": "Netherlands",
+            "how": "Eurostat",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 3.1,
+            "label": "Finland",
+            "how": "Eurostat",
+            "source": "se_cbs_21"
+          },
+          {
+            "value": 2.1,
+            "label": "Sweden",
+            "how": "Eurostat",
+            "source": "se_cbs_21"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "south-korea",
+      "q": "How much of South Korea’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "south korea korea korean seoul busan ulsan incheon pangyo gunsan jeolla kepco sk naver kakao samsung amazon asia 한국 데이터센터 전력",
+      "type": "how-much",
+      "guess": {
+        "prompt": "Around Seoul, how many of 28 projects passed the final check on the power grid by the end of 2026?",
+        "options": [
+          "2",
+          "9",
+          "19",
+          "28"
+        ],
+        "right": 1
+      },
+      "result": "About 1% so far: 0.91% in 2023, by the power company’s sales figures",
+      "reveal": "Away from Seoul it was 54 of 65. Large users have to pass a check on what they would do to the grid.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In Japan and in the US the share is higher, and in Ireland far higher.",
+      "you": false,
+      "share": "Data centres used 0.91% of South Korea’s electricity in 2023. The government expects several times as much by 2040.",
+      "points": {
+        "title": "Share of electricity used by data centres: South Korea and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 0.65,
+            "label": "South Korea, 2019",
+            "how": "KEPCO sales",
+            "source": "kr_091"
+          },
+          {
+            "value": 0.91,
+            "label": "South Korea, 2023",
+            "how": "KEPCO sales",
+            "source": "kr_091"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "thailand",
+      "q": "How much of Thailand’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "thailand thai bangkok rayong chonburi chachoengsao ban chang eastern economic corridor eec egat boi google amazon microsoft siam asia moratorium pause ศูนย์ข้อมูล ไฟฟ้า",
+      "type": "how-much",
+      "guess": {
+        "prompt": "16 running data centres in Thailand had signed up for 739.12 MW. How much were they really getting in September 2026?",
+        "options": [
+          "101.24 MW",
+          "370 MW",
+          "739.12 MW",
+          "1,500 MW"
+        ],
+        "right": 0
+      },
+      "result": "Nobody has published it. 16 sites were using 13.7% of the power they signed for",
+      "reveal": "That is 13.7% of what they had contracts for, in government figures. Contracts say what may come, not what is used.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In neighbouring Malaysia, now one of Asia’s busiest places for data centres, the share is far higher.",
+      "you": false,
+      "share": "Nobody has published how much of Thailand’s electricity data centres use. 16 sites were using about a seventh of the power they had signed up for."
+    },
+    {
+      "slug": "new-mexico",
+      "q": "How much of New Mexico’s electricity do data centres use, and why has the state paused new ones?",
+      "cat": "Near you",
+      "keys": "new mexico nm albuquerque santa fe las cruces santa teresa dona ana sunland park los lunas socorro grant sierra county pnm el paso electric meta oracle openai stargate project jupiter bloom fuel cells haaland moratorium pause ban state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How big must a planned data centre be for New Mexico’s pause to cover it?",
+        "options": [
+          "Over 2 megawatts",
+          "Over 20 megawatts",
+          "Over 200 megawatts",
+          "Over 2,000 megawatts"
+        ],
+        "right": 1
+      },
+      "result": "1.48% in 2023, by one estimate, and probably more now. Big new ones are paused",
+      "reveal": "It covers new projects that would draw more than 20 megawatts at their busiest. Sites with permits or already being built can go on.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). New Mexico’s share in 2023 was about the same as the world’s.",
+      "you": false,
+      "share": "New Mexico paused big new data centres on 1 January 2027. They used 1.48% of its electricity in 2023, by one estimate. The biggest one being built is not covered.",
+      "points": {
+        "title": "Share of electricity used by data centres: New Mexico, the world and the US",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 1.48,
+            "label": "New Mexico, 2023",
+            "how": "EPRI estimate",
+            "source": "nm_epri"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          }
+        ]
+      }
+    },
+    {
       "slug": "new-york",
       "q": "How much of New York State’s electricity do data centres use, and are new ones paused?",
       "cat": "Near you",
@@ -4503,7 +4824,7 @@
       },
       "result": "Hundreds of US towns and counties, and a few cities and countries. Most pauses that reached their end were made longer",
       "reveal": "One tracker found 95 US places that made a pause longer, and 24 that let it run out with no new rules.",
-      "world": "Do pauses slow the boom? So far only a little, by one estimate. SemiAnalysis, which sells forecasts to the industry, said in September 2026 that local pauses and New York’s order really delayed about 2.3 GW of planned US capacity. It expected 38 GW to open in the US in 2027. That was before Oregon’s pause and New York’s law. Pauses are only part of the picture: Metro Colo lists 97 projects blocked or stalled, and some of those were refused or withdrawn. Brookings, a US research institute, says pauses won’t slow the national momentum behind projects already under way.",
+      "world": "Do pauses slow the boom? So far only a little, by one estimate. SemiAnalysis, which sells forecasts to the industry, said in September 2026 that local pauses and New York’s order really delayed about 2.3 GW of planned US capacity. It expected 38 GW to open in the US in 2027. That was before Oregon’s and New Mexico’s pauses and New York’s law. Pauses are only part of the picture: Metro Colo lists 97 projects blocked or stalled, and some of those were refused or withdrawn. Brookings, a US research institute, says pauses won’t slow the national momentum behind projects already under way.",
       "you": false,
       "share": "Hundreds of US towns and counties have paused new data centres. Where a pause reached its end date, 95 made it longer and 24 let it run out, one tracker found."
     }

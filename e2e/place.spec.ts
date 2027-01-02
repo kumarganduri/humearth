@@ -11,15 +11,15 @@ test('The filter narrows the list, leads to a page, and sends nothing', async ({
   await expect(rows(page)).toHaveCount(PLACES.length);
   const sent: string[] = [];
   page.on('request', (r) => sent.push(r.url()));
-  await box(page).fill('pennsylvania');
+  await box(page).fill('maryland');
   await expect(rows(page)).toHaveCount(1);
   await expect(page.locator('#pf-list h2:visible')).toHaveText(['Inside the United States']);
   await expect(page.locator('#pf-note')).toBeHidden();
-  await expect(page.locator('#pf-say')).toHaveText('One place: Pennsylvania and nearby states.');
+  await expect(page.locator('#pf-say')).toHaveText('One place: Maryland, New Jersey and nearby states.');
   expect(sent).toEqual([]);
   expect(page.url()).toMatch(/\/place$/);
   await rows(page).locator('a').click();
-  await expect(page.locator('h1')).toHaveText('Data centres in Pennsylvania and nearby states');
+  await expect(page.locator('h1')).toHaveText('Data centres in Maryland, New Jersey and nearby states');
 });
 
 test('A country Hum has no answer for: it says so, sets it next to the world’s data centres, and offers to ask', async ({ page }) => {
