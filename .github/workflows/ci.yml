@@ -41,7 +41,10 @@ jobs:
         run: npm run check:budget
 
       - name: Install Chromium and WebKit (Safari's engine) for E2E
-        run: npx playwright install --with-deps chromium webkit firefox
+        # Usually 40 seconds. On 2 January 2027 it hung for 15 minutes, the job ran out of time, and an approved release didn't go out.
+        run: |
+          for try in 1 2 3; do timeout 240 npx playwright install --with-deps chromium webkit firefox && exit 0; echo "try $try hung or failed"; done
+          exit 1
       - name: End-to-end tests (desktop, phone, and Safari's engine as an iPhone)
         run: npx playwright test
         env:

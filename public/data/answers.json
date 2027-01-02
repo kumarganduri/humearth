@@ -1,5 +1,5 @@
 {
-  "contentHash": "1928a08b651c66cb",
+  "contentHash": "2cffa7fc13da5054",
   "builtAt": "2027-01-02",
   "launch": "2026-10-18",
   "deck": [
@@ -348,6 +348,12 @@
       "keys": "place Pennsylvania Philadelphia Pittsburgh Scranton Allentown Harrisburg Berwick Salem Township Falls Township Homer City Archbald Erie"
     },
     {
+      "href": "/place/north-carolina",
+      "q": "Data centres in North Carolina: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place North Carolina Charlotte Raleigh Durham Greensboro Asheville Fayetteville Forest City Cumberland County Richmond County"
+    },
+    {
       "href": "/place/new-mexico",
       "q": "Data centres in New Mexico: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
@@ -509,6 +515,12 @@
       "q": "Data centres in your US state",
       "sub": "Every state’s share of electricity, on a map, with a card for each",
       "keys": "us state states map america usa every which alabama alaska arizona arkansas california colorado connecticut delaware florida georgia hawaii idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming"
+    },
+    {
+      "href": "/traced",
+      "q": "Where did that number come from?",
+      "sub": "Famous figures about AI, followed back to where they first appeared",
+      "keys": "trace traced origin original source who said first history myth wrong repeated number figure statistic come from provenance"
     },
     {
       "href": "/europe",
@@ -1199,7 +1211,14 @@
     "kr_ulsan",
     "it_ida",
     "be_strat",
-    "be_green"
+    "be_green",
+    "tr_88",
+    "tr_llama",
+    "pn_nd",
+    "pn_kansas",
+    "pn_tangible",
+    "nc_653",
+    "nc_settle"
   ],
   "answers": [
     {
@@ -3315,6 +3334,28 @@
       }
     },
     {
+      "slug": "paid-neighbours",
+      "q": "Do data centres pay the people who live next to them?",
+      "cat": "Near you",
+      "keys": "paid pay payment compensation compensate money cash check cheque household neighbour neighbor neighbours buyout buy my house sell home bribe silence nda non disclosure community benefits agreement fund dividend offer $10,000 hazle ellendale de soto saline gregg township southaven mason county",
+      "type": "how-much",
+      "guess": {
+        "prompt": "A developer offered every household in a Pennsylvania township $10,000. What had to happen first?",
+        "options": [
+          "Nothing: it was paid at once",
+          "A vote by the residents",
+          "The data centre had to be built",
+          "Each family had to move away"
+        ],
+        "right": 2
+      },
+      "result": "Rarely in cash. Most offers are promises, and some ask people not to object",
+      "reveal": "The money would come only once the first building was ready, perhaps in late 2027. The township had already turned the project down.",
+      "world": "Most of what data centres pay locally is tax. In Loudoun County, Virginia, that is a large part of the county’s income. In many US states they also get large tax breaks.",
+      "you": false,
+      "share": "Do data centres pay their neighbours? Rarely in cash. Hum found no confirmed payment of $10,000, and some deals ask people not to object."
+    },
+    {
       "slug": "home-values",
       "q": "Will a data centre nearby lower my home’s value?",
       "cat": "Near you",
@@ -4844,6 +4885,52 @@
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In neighbouring Malaysia, now one of Asia’s busiest places for data centres, the share is far higher.",
       "you": false,
       "share": "Nobody has published how much of Thailand’s electricity data centres use. 16 sites were using about a seventh of the power they had signed up for."
+    },
+    {
+      "slug": "north-carolina",
+      "q": "How much of North Carolina’s electricity do data centres use, and who pays?",
+      "cat": "Near you",
+      "keys": "north carolina nc charlotte raleigh durham greensboro forest city richmond county cumberland fayetteville asheville duke energy carolinas progress meta amazon google microsoft apple maiden tax break moratorium pause rate bill state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "Since 1 January 2027, big new data centres in North Carolina pay a charge for the power they sign up for. On how much of it, at the least?",
+        "options": [
+          "None of it",
+          "At least 25%",
+          "At least 75%",
+          "All of it"
+        ],
+        "right": 2
+      },
+      "result": "About 2.6% in 2024, by one estimate. New rules on who pays began in January 2027",
+      "reveal": "The rule is for sites of 50 megawatts or more. Contracts have to run for at least 10 years, or 15 for the biggest.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In neighbouring Virginia, where the industry is largest, it was about 31% in 2025.",
+      "you": false,
+      "share": "Data centres used about 2.6% of North Carolina’s electricity in 2024, by one estimate. Since January 2027 big new ones must pay for most of the power they sign up for, used or not.",
+      "points": {
+        "title": "Share of electricity used by data centres: North Carolina, the US and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 2.6,
+            "label": "North Carolina, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "nc_ch"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      }
     },
     {
       "slug": "new-mexico",

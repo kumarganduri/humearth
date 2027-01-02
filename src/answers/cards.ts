@@ -26,7 +26,7 @@ const VERDICT_COLOUR: Record<Stamp, string> = { NO: '#FF6B5B', PARTLY: '#FFA630'
 /** The claim on the quiz's card. Its verdict is not shown. */
 export const QUIZ_CARD_CLAIM = 'bottle-of-water';
 
-export const CARD_PAGES = ['guess', 'read', 'anywhere', 'missing', 'for-ai', 'night', 'forecasts', 'states', 'europe', 'code', 'where', 'witness', 'promises', 'lighter', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'place', 'planned', 'letter', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
+export const CARD_PAGES = ['guess', 'read', 'anywhere', 'missing', 'for-ai', 'night', 'forecasts', 'states', 'europe', 'traced', 'code', 'where', 'witness', 'promises', 'lighter', 'quiz', 'convert', 'claims', 'in-brief', 'sums', 'glossary', 'topics', 'new', 'near-a-data-centre', 'place', 'planned', 'letter', 'for-teachers', 'press', 'open-data', 'corrections', 'about', 'today'] as const;
 export type CardPage = (typeof CARD_PAGES)[number];
 
 const serif = (x: number, y: number, size: number, s: string) => `<text x="${x}" y="${y}" font-family="Instrument Serif" font-size="${size}" fill="${C.text}">${cardText(s)}</text>`;
@@ -45,6 +45,7 @@ function words(page: Exclude<CardPage, 'guess' | 'quiz' | 'convert' | 'claims'>,
     case 'forecasts': return { headline: ['Forecasts, marked.'], figure: 'Said, and came', caption: 'What people said data centres would use by a year that has come' };
     case 'states': { const top = Math.max(...Object.values(src.states!.rows).flatMap((r) => { const [a, b] = (r.chart ?? '').split(' ').map(Number); return b === undefined ? [] : [(a! + b) / 2]; })); return { headline: ['Data centres in', 'your US state.'], figure: `Under 1% to ${Math.round(top)}%`, caption: 'Their share of each state’s electricity in 2024, by EPRI’s estimates. Find yours' }; }
     case 'europe': { const n = Object.values(src.europe!.rows).filter((r) => r.secret?.includes(src.europe!.year)).length; return { headline: ['Data centres in Europe,', 'country by country.'], figure: `${n} keep it secret`, caption: 'Each country’s share of its electricity, by the figure it gave the EU' }; }
+    case 'traced': return { headline: ['Where did that', 'number come from?'], figure: `${(src.traces ?? []).length} figures, traced back`, caption: 'Who said it first, what they measured, and how it changed on the way' };
     case 'night': return { headline: ['What never sleeps.'], figure: 'Four in the morning', caption: 'The electricity a place uses when almost everything is off, year by year' };
     case 'witness': return { headline: ['What the sources said,', 'and when.'], figure: 'Try to cheat it', caption: 'A record that can only grow, checked in your own browser' };
     case 'for-ai': return { headline: ['Plug Hum into your AI.'], figure: `${n} answers with sources`, caption: 'For Claude, ChatGPT and other assistants. Free, no sign-up' };

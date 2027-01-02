@@ -229,6 +229,11 @@ export function datesLine(a: Answer, src: AnswersSource): string {
   return `Added ${dateWords(a.added)}. Its quotes were checked on their pages ${first === last ? `on ${dateWords(last)}` : `between ${dateWords(first)} and ${dateWords(last)}`}.${news}`;
 }
 
+/** Where a number in this answer comes from, when Hum has followed it back (/traced). */
+export function traceLine(a: Answer, src: AnswersSource): string {
+  return (src.traces ?? []).filter((t) => t.slug === a.slug).map((t) => `<p class="no-print"><a class="all-topic" href="/traced#${t.id}">Where ${esc(t.heard)} comes from, step by step</a></p>\n`).join('');
+}
+
 /** Glossary words that point at this answer, as links (”” when there are none). */
 export function wordsLine(a: Answer, src: AnswersSource): string {
   const words = (src.glossary ?? []).filter((g) => g.see?.includes(a.slug));
@@ -305,7 +310,7 @@ ${UNITS_HTML}
 <p class="dates muted">${datesLine(a, src)}</p>
 ${correctionNote(a.slug, src)}
 ${codeLine(a.slug, src)}
-${wordsLine(a, src)}
+${traceLine(a, src)}${wordsLine(a, src)}
 ${replySection(a)}
 <section aria-labelledby="send-h"><h2 id="send-h">Send this answer</h2><p class="muted">${esc(a.share)}</p>${shareHtml(a.share, sharedUrl(a.slug, src))}</section>
 <section aria-labelledby="next-h"><h2 id="next-h">Next questions</h2><ul class="next">${nexts}</ul>${inTopic > 1 ? `<p class="words"><a class="all-topic" href="/topics/${topicSlug(a.cat)}">All ${inTopic} answers about “${esc(a.cat)}”</a></p>` : ''}</section>

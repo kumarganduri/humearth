@@ -360,3 +360,11 @@ it_101c,"“101,4 GW” is 101.4 GW, and 1.9 ÷ 101.4 = under 2%",101+4/10,101.4
 it_68,"RSE’s “6,8 TWh” is 6.8 TWh",6+8/10,6.8,,https://humearth.org/q/italy
 it_22,"RSE’s “2,2%” is 2.2%",2+2/10,2.2,,https://humearth.org/q/italy
 it_load,"513 MW × 1.45 × 0.60 × 8,760 hours = 3.91 TWh, the sum behind the figure",513*1.45*0.60*8760/1e6,3.91,,https://humearth.org/q/italy
+tr_g03,0.0003 kWh = 0.3 Wh,0.0003*1000,0.3,,
+tr_29,13 million users × 15 answers = 195 million a day. 564 MWh ÷ 195 million = about 2.9 Wh,564*1e6/(13*1e6*15),2.89,,
+tr_five,"626,155 pounds ÷ 126,000 pounds for a car’s whole life = about 5 cars",626155/126000,4.97,,
+tr_396,"914 kWh ÷ 230,768 requests = about 3.96 Wh each",914*1000/230768,3.96,,
+tr_17,"17 thousand = 17,000",17*1000,17000,,
+tr_ire,155 TWh ÷ 29.2 TWh = about 5 times,155/29.2,5.31,,
+nc_rise,"43,926 GWh ÷ 42,392 GWh = up about 3.6% in the first ten months of 2026",(43926/42392-1)*100,3.62,,https://humearth.org/q/north-carolina
+nc_mid,(2.4% + 2.8%) ÷ 2 = 2.6%,(2.4+2.8)/2,2.6,,https://humearth.org/q/north-carolina

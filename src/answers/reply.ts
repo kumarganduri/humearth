@@ -34,7 +34,7 @@ export const WORDS: Record<string, Words> = {
     open: 'I looked this up. You’re right on average, but not for a typical question.',
     ask: 'Is that for a typical question, or the average?',
     short: ['A typical question uses', 'OpenAI’s average, pulled'],
-    numbers: ['The 10 times came', 'In December 2026 OpenAI', 'A typical question, the median', 'The average is 2.9'],
+    numbers: ['The 10 times has two', 'In December 2026 OpenAI', 'A typical question, the median', 'The average is 2.9'],
   },
   'bottle-of-water': {
     open: 'I looked this up. That was about an older model.',

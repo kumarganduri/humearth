@@ -16,6 +16,14 @@
     <summary>Ireland, of the countries Hum has found figures for: 23% in 2025. Singapore is next, with about 10%. In the US, whose data centres use the most of all, it is under 5%.</summary>
   </entry>
   <entry>
+    <title>Do data centres pay the people who live next to them?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/paid-neighbours" />
+    <id>https://humearth.org/q/paid-neighbours</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Rarely in cash. Big sums have been offered, such as $10,000 a household, but Hum found none of them paid. Some people got a smaller electricity bill, some sold their homes, and some were asked not to object.</summary>
+  </entry>
+  <entry>
     <title>How much of Denmark’s electricity do data centres use?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/denmark" />
     <id>https://humearth.org/q/denmark</id>
@@ -110,6 +118,14 @@
     <published>2027-01-02T00:00:00Z</published>
     <updated>2027-01-02T00:00:00Z</updated>
     <summary>Nobody has published it. Government figures from September 2026 cover 16 running sites, and those were using only about a seventh of the power they had signed up for. Far more is planned.</summary>
+  </entry>
+  <entry>
+    <title>How much of North Carolina’s electricity do data centres use, and who pays?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/north-carolina" />
+    <id>https://humearth.org/q/north-carolina</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About 2.6% in 2024, by one estimate. Far more has signed up for power. Since 1 January 2027 big new data centres have to pay for most of what they sign up for. Bills for homes went up the same day.</summary>
   </entry>
   <entry>
     <title>How much of New Mexico’s electricity do data centres use, and why has the state paused new ones?</title>
@@ -390,21 +406,5 @@
     <published>2026-12-13T00:00:00Z</published>
     <updated>2026-12-13T00:00:00Z</updated>
     <summary>Probably a little. One model, commissioned by campaign groups, says an average home paid about €360 extra from 2015 to 2023. No official body has put a figure on it.</summary>
-  </entry>
-  <entry>
-    <title>Will data centres raise household energy bills in Great Britain?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/uk-bills" />
-    <id>https://humearth.org/q/uk-bills</id>
-    <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Nobody official has put a figure on it. Estimates point both ways: one for the tech industry says £35 a year off bills by 2035, one by the Scottish Greens says £317 a year more.</summary>
-  </entry>
-  <entry>
-    <title>Are data centres pushing up electricity bills in Georgia?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/georgia-bills" />
-    <id>https://humearth.org/q/georgia-bills</id>
-    <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Nobody has worked it out. The main charges are frozen until the end of 2028. After that it is disputed: regulators’ staff say new power plants could cost a home about $20 a month.</summary>
   </entry>
 </feed>

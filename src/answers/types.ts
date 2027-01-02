@@ -208,6 +208,7 @@ export interface AnswersSource {
   forecasts?: ForecastEntry[];
   states?: StatesSource;
   europe?: EuropeSource;
+  traces?: TraceEntry[];
   missing?: { laws: Record<string, MissingLaw>; numbers: MissingNumber[] };
 }
 
@@ -237,6 +238,25 @@ export interface MissingAsk {
   english?: string;
   /** What Hum couldn't check about it: a page that turned its check away, a language nobody has read over. */
   note?: string;
+}
+
+/** How a step of a trace is tied to the one before it: src/answers/traced.ts. */
+export type TraceLink = 'start' | 'second' | 'proven' | 'likely' | 'unknown';
+export const TRACE_LINKS: readonly TraceLink[] = ['start', 'second', 'proven', 'likely', 'unknown'];
+export interface TraceStep { /** YYYY-MM-DD, YYYY-MM or YYYY. */ date: string; who: string; said: string; /** What is different from the step before. */ change?: string; link: TraceLink; /** The step it names (0 is the first), when that isn't the one just before it. */ from?: number; cites: string[] }
+/** A number people repeat, followed back (/traced). */
+export interface TraceEntry {
+  id: string;
+  /** As people say it, in quotation marks. */
+  heard: string;
+  short: string;
+  steps: TraceStep[];
+  /** The best there is today, and its quotes. */
+  now: string;
+  nowCites?: string[];
+  calcs?: string[];
+  /** The answer on Hum about the same thing. */
+  slug: string;
 }
 
 /** One missing number. Every figure a reader sees in it is in a cited quote or sum (the letters carry only years and units). */

@@ -9,7 +9,7 @@ import { leadErrors } from './lead';
 import { headErrors } from './heads';
 import { validateEurope } from './europe';
 import { validateStates } from './states';
-import { CATEGORIES, MISSING_STATUS, PROVENANCE, STAMPS, type Answer, type AnswersSource, type Calc } from './types';
+import { CATEGORIES, MISSING_STATUS, PROVENANCE, STAMPS, TRACE_LINKS, type Answer, type AnswersSource, type Calc } from './types';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -245,6 +245,44 @@ export function validatePromises(src: AnswersSource, slugs: Set<string>): string
   });
   return errs;
 }
+/** /traced: every step has a date and a quote, in order, and no number that isn't in its chain's quotes or sums. */
+export function validateTraces(src: AnswersSource, slugs: Set<string>): string[] {
+  const list = src.traces as unknown;
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) return ['traces: a list'];
+  const errs: string[] = [], ids = new Set<string>();
+  list.forEach((x, i) => {
+    const key = `traces[${isObj(x) && str(x.id) ? x.id : i}]`;
+    if (!isObj(x)) return errs.push(`${key}: must be an object`);
+    if (!str(x.id) || !SLUG.test(x.id)) errs.push(`${key}.id: lower-case words joined by hyphens`);
+    else if (ids.has(x.id)) errs.push(`${key}.id: used twice`);
+    else ids.add(x.id);
+    if (!str(x.heard) || !/^“.+”$/.test(x.heard)) errs.push(`${key}.heard: the number as people say it, in “quotation marks”`);
+    for (const f of ['short', 'now'] as const) if (!str(x[f])) errs.push(`${key}.${f}: required`);
+    if (!str(x.slug) || !slugs.has(x.slug)) errs.push(`${key}.slug: unknown answer "${x.slug}"`);
+    const steps = Array.isArray(x.steps) ? (x.steps as unknown[]) : [];
+    if (steps.length < 2) return errs.push(`${key}.steps: at least two`);
+    const cites = [...steps.flatMap((s) => (isObj(s) && Array.isArray(s.cites) ? (s.cites as string[]) : [])), ...(Array.isArray(x.nowCites) ? (x.nowCites as string[]) : [])], calcs = Array.isArray(x.calcs) ? (x.calcs as string[]) : [];
+    for (const k of cites) if (!src.sources?.[k]) errs.push(`${key}: unknown source "${k}"`);
+    for (const c of calcs) if (!src.calcs?.[c]) errs.push(`${key}.calcs: unknown sum "${c}"`);
+    const pool = [1, ...cites.flatMap((k) => { const s = src.sources?.[k]; return s ? [...numbersIn(s.quote), ...numbersIn(s.publisher)] : []; }), ...calcs.flatMap((k) => { const c = src.calcs?.[k]; return c ? [c.result, ...numbersIn(c.text)] : []; })];
+    const texts: [string, unknown][] = [['heard', x.heard], ['short', x.short], ['now', x.now]];
+    let before = '';
+    steps.forEach((s, j) => {
+      const k = `steps[${j}]`;
+      if (!isObj(s)) return errs.push(`${key}.${k}: must be an object`);
+      for (const f of ['who', 'said'] as const) if (!str(s[f])) errs.push(`${key}.${k}.${f}: required`);
+      if (!TRACE_LINKS.includes(s.link as never) || (s.link === 'start') !== (j === 0)) errs.push(`${key}.${k}.link: “start” for the first step and only there; then ${TRACE_LINKS.slice(1).join(', ')}`);
+      if (s.from !== undefined && !(Number.isInteger(s.from) && (s.from as number) >= 0 && (s.from as number) < j && ['proven', 'likely'].includes(s.link as string))) errs.push(`${key}.${k}.from: the number of an earlier step, for a step that is proven or likely`);
+      if (!Array.isArray(s.cites) || !s.cites.length) errs.push(`${key}.${k}.cites: at least one quote`);
+      if (!str(s.date) || !/^\d{4}(-\d{2}){0,2}$/.test(s.date)) errs.push(`${key}.${k}.date: YYYY-MM-DD, YYYY-MM or YYYY`);
+      else { const n = Math.min(before.length, s.date.length); if (before && s.date.slice(0, n) < before.slice(0, n)) errs.push(`${key}.${k}.date: before the step above it`); before = s.date; pool.push(...numbersIn(s.date.replaceAll('-', ' '))); }
+      texts.push([`${k}.who`, s.who], [`${k}.said`, s.said], [`${k}.change`, s.change]);
+    });
+    for (const [f, t] of texts) { if (!str(t)) continue; if (/[A-Za-z]'[A-Za-z]/.test(t)) errs.push(`${key}.${f}: a straight apostrophe; Hum’s own words use ’`); for (const n of numbersIn(t)) if (!pool.some((p) => close(p, n, 1e-9))) errs.push(`${key}.${f}: ${n} is not in any of its quotes or sums`); }
+  });
+  return errs;
+}
 /** Water yardsticks: each equals its sum, each number in a note is in a quote or a sum, and each site's figure stands beside its name in the quote. */
 export function validateWater(src: AnswersSource): string[] {
   const w = src.water as unknown, errs: string[] = [];
@@ -353,6 +391,7 @@ export function validateAnswersSource(input: unknown): string[] {
   errs.push(...validateMissing(src, slugs));
   errs.push(...validateStates(src));
   errs.push(...validateEurope(src));
+  errs.push(...validateTraces(src, slugs));
   errs.push(...validatePromises(src, slugs));
   errs.push(...validateForecasts(src));
   if (src.glossary !== undefined && !Array.isArray(src.glossary)) errs.push('glossary: must be a list');

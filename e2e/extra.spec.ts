@@ -86,7 +86,7 @@ test('a friend’s claims link starts that round', async ({ page }) => {
 test('an answer says when its quotes were checked, links its glossary words and its topic', async ({ page }) => {
   await page.goto('/q/one-question');
   await expect(page.locator('.dates')).toHaveText(/^Added \d+ \w+ 2026\. Its quotes were checked on their pages between /);
-  await page.locator('a.all-topic').click();
+  await page.locator('a.all-topic[href^="/topics"]').click();
   await expect(page).toHaveURL(/\/topics\/about-you$/);
   await page.goto('/q/reasoning');
   const word = page.locator('.words a[href^="/glossary#"]').first();

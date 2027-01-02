@@ -4,6 +4,12 @@
   "corrections": [
     {
       "date": "2027-01-02",
+      "slug": "google-search",
+      "numberStood": true,
+      "text": "The answer said the 10 times came from the IEA’s 2024 report. Hum has now traced it further back, to a remark about cost and an estimate of ChatGPT’s servers, both from February 2023."
+    },
+    {
+      "date": "2027-01-02",
       "slug": "texas",
       "numberStood": true,
       "text": "The answer called EPRI’s 4.59% for 2023 the latest estimate for the state. There was a newer one: EPRI’s 2026 update puts it at about 6.4% to 7% in 2024, with crypto mining counted in. Its range for 2030 was out of date too, and is now 12% to 23%."
@@ -16291,6 +16297,790 @@
       "retrieved": "2027-01-02",
       "kind": "report",
       "checked": "page"
+    },
+    "it_gaudi": {
+      "publisher": "FIRE (an association for energy managers in Italy), September 2025, the note under its Table 15",
+      "quote": "Data sources include Polimi-DC and Terna-GAUDI.",
+      "url": "https://www.rinnovabili.it/wp-content/uploads/2025/09/AI-for-energy-management-report-EN.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_hennessy": {
+      "publisher": "Reuters (on ksl.com), 22 February 2023, reporting what the chairman of Google’s parent company, Alphabet, said",
+      "quote": "having an exchange with AI known as a large language model likely cost 10 times more than a standard keyword search, though fine-tuning will help reduce the expense quickly",
+      "url": "https://www.ksl.com/article/50584679/using-ai-like-chatgpt-costs-more-than-other-internet-searches-its-a-billion-dollar-problem",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_register": {
+      "publisher": "The Register, 11 October 2023, on the paper by Alex de Vries in the journal Joule",
+      "quote": "The paper refers to a quote from Alphabet’s chairman that this would “likely cost 10 times more than a standard keyword search”, suggesting an electricity consumption of approximately 3 Wh each.",
+      "url": "https://www.theregister.com/2023/10/11/ai_processing_electricity/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_goldman": {
+      "publisher": "Goldman Sachs, 14 May 2024",
+      "quote": "A single ChatGPT query requires 2.9 watt-hours of electricity, compared with 0.3 watt-hours for a Google search, according to the International Energy Agency.",
+      "url": "https://www.goldmansachs.com/insights/articles/AI-poised-to-drive-160-increase-in-power-demand",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_bt": {
+      "publisher": "Business Today, 13 March 2026",
+      "quote": "A single query in ChatGPT consumes at least ten times more energy than a simple Google search.",
+      "url": "https://www.businesstoday.in/technology/news/story/chatgpts-900-million-weekly-users-handle-billions-of-daily-queries-each-using-10-google-search-energy-study-520516-2026-03-13",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_53": {
+      "publisher": "Luccioni, Gamazaychikov, Alves da Costa and Strubell, Misinformation by Omission, arXiv, June 2025",
+      "quote": "53% of articles cite the figure of 3 Wh per ChatGPT query or claim it consumes 10 times more energy than a Google search",
+      "url": "https://arxiv.org/pdf/2506.15572",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "tr_semi": {
+      "publisher": "SemiAnalysis, February 2023 (HGX A100 is a kind of AI server)",
+      "quote": "OpenAI requires ~3,617 HGX A100 servers (28,936 GPUs) to serve Chat GPT.",
+      "url": "https://newsletter.semianalysis.com/p/the-inference-cost-of-search-disruption",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "tr_semi2": {
+      "publisher": "SemiAnalysis, February 2023",
+      "quote": "15 responses per user, 13 million daily active users",
+      "url": "https://newsletter.semianalysis.com/p/the-inference-cost-of-search-disruption",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "tr_semi3": {
+      "publisher": "SemiAnalysis, February 2023",
+      "quote": "Please challenge our assumptions",
+      "url": "https://newsletter.semianalysis.com/p/the-inference-cost-of-search-disruption",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "tr_564": {
+      "publisher": "Cell Press, news release on the paper by Alex de Vries in Joule, 10 October 2023",
+      "quote": "ChatGPT could cost 564 MWh of electricity a day to run",
+      "url": "https://www.eurekalert.org/news-releases/1003775",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "tr_both": {
+      "publisher": "Alex de Vries, The growing energy footprint of artificial intelligence, Joule, October 2023 (as quoted by Engineering Prompts; the paper itself is behind a paywall)",
+      "quote": "requiring an estimated average electricity consumption of 564 MWh per day, or, at most, 2.9 Wh per request",
+      "url": "https://engineeringprompts.substack.com/p/does-chatgpt-use-10x-more-energy",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "tr_ieasrc": {
+      "publisher": "IEA, Electricity 2024, January 2024, its list of sources",
+      "quote": "Joule (2023), Alex de Vries, The growing energy footprint of artificial intelligence",
+      "url": "https://iea.blob.core.windows.net/assets/6b2fd954-2017-408e-bf08-952fdd62118a/Electricity2024-Analysisandforecastto2026.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_bb": {
+      "publisher": "BestBrokers, 29 August 2024, updated in 2026",
+      "quote": "reportedly at least ten times more than traditional Google searches",
+      "url": "https://www.bestbrokers.com/forex-brokers/ais-power-demand-calculating-chatgpts-electricity-consumption-for-handling-over-78-billion-user-queries-every-year/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_btbb": {
+      "publisher": "Business Today, 13 March 2026",
+      "quote": "According to a study by financial research platform BestBrokers",
+      "url": "https://www.businesstoday.in/technology/news/story/chatgpts-900-million-weekly-users-handle-billions-of-daily-queries-each-using-10-google-search-energy-study-520516-2026-03-13",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_100": {
+      "publisher": "Luccioni, Gamazaychikov, Alves da Costa and Strubell, Misinformation by Omission, arXiv, June 2025",
+      "quote": "100 news articles",
+      "url": "https://arxiv.org/pdf/2506.15572",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_cars": {
+      "publisher": "Strubell, Ganesh and McCallum (University of Massachusetts Amherst), Energy and Policy Considerations for Deep Learning in NLP, June 2019 (Table 1, pounds of CO₂)",
+      "quote": "Transformer (big) 192 w/ neural architecture search 626,155",
+      "url": "https://arxiv.org/pdf/1906.02243",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "tr_car1": {
+      "publisher": "Strubell, Ganesh and McCallum (University of Massachusetts Amherst), June 2019 (Table 1, pounds of CO₂)",
+      "quote": "Car, avg incl. fuel, 1 lifetime 126,000",
+      "url": "https://arxiv.org/pdf/1906.02243",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "tr_mitcar": {
+      "publisher": "MIT Technology Review, 6 June 2019",
+      "quote": "Training a single AI model can emit as much carbon as five cars in their lifetimes",
+      "url": "https://www.technologyreview.com/2019/06/06/239031/training-a-single-ai-model-can-emit-as-much-carbon-as-five-cars-in-their-lifetimes/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_misattr": {
+      "publisher": "Patterson and others (Google and UC Berkeley), Carbon Emissions and Large Neural Network Training, 2021 (NAS is the automated search)",
+      "quote": "characterizing NAS were misattributed to single model training costs in the popular press",
+      "url": "https://arxiv.org/pdf/2104.10350",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_88": {
+      "publisher": "Patterson and others (Google and UC Berkeley), The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink, 2022",
+      "quote": "the actual number was only 3.2 tCO 2 e, a factor of 88 smaller",
+      "url": "https://arxiv.org/pdf/2204.05149",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "tr_quint": {
+      "publisher": "The Quint, 1 March 2025, quoting an answer by ChatGPT",
+      "quote": "One study from University of Massachusetts Amherst (2020) estimated that training a large AI model (similar in size to GPT-3, which powers ChatGPT) can emit over 284 tons of CO2",
+      "url": "https://www.thequint.com/climate-change/chatgpt-carbon-footprint-environmental-concerns",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_proxy": {
+      "publisher": "Luccioni, Gamazaychikov, Alves da Costa and Strubell, Misinformation by Omission, arXiv, June 2025",
+      "quote": "has since been misinterpreted as a proxy for the carbon footprint of training AI models at large",
+      "url": "https://arxiv.org/pdf/2506.15572",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_llama": {
+      "publisher": "Luccioni, Gamazaychikov, Alves da Costa and Strubell, Misinformation by Omission, arXiv, June 2025",
+      "quote": "Meta reports that their Llama 3 family of models emitted 11,390 tons CO 2 e 35 or over 40x the “five cars” estimate",
+      "url": "https://arxiv.org/pdf/2506.15572",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "tr_284": {
+      "publisher": "Patterson and others (Google and UC Berkeley), 2022, on the 2019 estimate",
+      "quote": "The UMass estimate was 284 tCO 2 e for NAS",
+      "url": "https://arxiv.org/pdf/2204.05149",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_nbc": {
+      "publisher": "NBC News, 19 June 2021, quoting the director of the Water Resources Center at Texas Tech University",
+      "quote": "The typical data center uses about 3-5 million gallons of water per day -- the same amount of water as a city of 30,000-50,000 people",
+      "url": "https://www.nbcnews.com/tech/internet/drought-stricken-communities-push-back-against-data-centers-n1271344",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_wapo5": {
+      "publisher": "The Washington Post, April 2023 (on datacenterknowledge.com)",
+      "quote": "A large data center, researchers say, can gobble up anywhere between 1 million and 5 million gallons of water a day - as much as a town of 10,000 to 50,000 people.",
+      "url": "https://www.datacenterknowledge.com/sustainability/a-new-front-in-the-water-wars-your-internet-use",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_eesi": {
+      "publisher": "Environmental and Energy Study Institute, 25 June 2025",
+      "quote": "Large data centers can consume up to 5 million gallons per day, equivalent to the water use of a town populated by 10,000 to 50,000 people.",
+      "url": "https://www.eesi.org/articles/view/data-centers-and-water-consumption",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_politi": {
+      "publisher": "PolitiFact, 4 March 2026",
+      "quote": "A larger AI data center can use up to 5 million gallons of water a day, as much as a 50,000-person city.",
+      "url": "https://www.politifact.com/factchecks/2026/mar/04/james-fishback/ai-data-centers-energy-water-florida-governor/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_usaf": {
+      "publisher": "USAFacts, 21 October 2026",
+      "quote": "It’s a number that’s often referenced, but never sourced.",
+      "url": "https://usafacts.org/articles/analyst-notes/answering-your-questions-about-data-centers-and-water/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_pac": {
+      "publisher": "Pacific Institute, September 2026 (65 data centres in the US; water taken in, averaged over a year)",
+      "quote": "were 44.3 million gallons per year (or 121,000 gallons per day)",
+      "url": "https://pacinst.org/wp-content/uploads/2026/09/Issue-Brief_AI-Data-Centers-2026_Final.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "tr_pac39": {
+      "publisher": "Pacific Institute, September 2026 (65 data centres in the US; water taken in, averaged over a year)",
+      "quote": "270 gallons per day to 3.9 million gallons per day",
+      "url": "https://pacinst.org/wp-content/uploads/2026/09/Issue-Brief_AI-Data-Centers-2026_Final.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "tr_politi2": {
+      "publisher": "PolitiFact, 4 March 2026, its list of sources",
+      "quote": "Environmental and Energy Study Institute, Data Centers and Water Consumption",
+      "url": "https://www.politifact.com/factchecks/2026/mar/04/james-fishback/ai-data-centers-energy-water-florida-governor/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_gough": {
+      "publisher": "Olly Gough, 5 million gallons per day, 18 August 2026",
+      "quote": "But where does it come from? In 2021 NBC News asked Venkatesh Uddameri",
+      "url": "https://ollygough.substack.com/p/5-million-gallons-per-day-how-one",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_bloom": {
+      "publisher": "Luccioni, Viguier and Ligozat, Estimating the Carbon Footprint of BLOOM, November 2022",
+      "quote": "consumed 914 kWh of electricity",
+      "url": "https://arxiv.org/pdf/2211.02001",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "tr_bloom2": {
+      "publisher": "Luccioni, Viguier and Ligozat, Estimating the Carbon Footprint of BLOOM, November 2022",
+      "quote": "for 230,768 requests in total",
+      "url": "https://arxiv.org/pdf/2211.02001",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "tr_ren1": {
+      "publisher": "Li, Yang, Islam and Ren (UC Riverside), Making AI Less Thirsty, first version, 6 April 2023",
+      "quote": "500ml bottle of water for a simple conversation of roughly 20-50 questions and answers, depending on when and where ChatGPT is deployed",
+      "url": "https://arxiv.org/pdf/2304.03271v1",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "tr_apw": {
+      "publisher": "Associated Press, in Fortune, 9 September 2023",
+      "quote": "Ren’s team estimates ChatGPT gulps up 500 milliliters of water (close to what’s in a 16-ounce water bottle) every time you ask it a series of between 5 to 50 prompts or questions.",
+      "url": "https://fortune.com/2023/09/09/ai-chatgpt-usage-fuels-spike-in-microsoft-water-consumption/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_apind": {
+      "publisher": "Associated Press, in Fortune, 9 September 2023",
+      "quote": "The estimate includes indirect water usage",
+      "url": "https://fortune.com/2023/09/09/ai-chatgpt-usage-fuels-spike-in-microsoft-water-consumption/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_wc": {
+      "publisher": "Windows Central, 11 September 2023",
+      "quote": "every query also uses the equivalent of a bottle of water in cooling",
+      "url": "https://www.windowscentral.com/microsoft/bing-chat-and-chatgpt-use-1-bottle-of-water-in-cooling-for-every-query-leading-to-concerns-for-local-water-supplies",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_ren1d": {
+      "publisher": "Li, Yang, Islam and Ren (UC Riverside), Making AI Less Thirsty, first version, 6 April 2023 (e is the electricity of one answer, in kWh; [33] is a blog post)",
+      "quote": "we assume that each inference consumes e = 0 . 00396 kWh energy based on the estimate of [33]",
+      "url": "https://arxiv.org/pdf/2304.03271v1",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "tr_pic1": {
+      "publisher": "Luccioni, Jernite and Strubell (Hugging Face and Carnegie Mellon University), Power Hungry Processing, first version, November 2023 (for 1,000 pictures)",
+      "quote": "the least efficient image generation model uses as much energy as 950 smartphone charges (11.49 kWh), or nearly 1 charge per image generation",
+      "url": "https://arxiv.org/pdf/2311.16863v1",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "tr_pic2": {
+      "publisher": "MIT Technology Review, 1 December 2023",
+      "quote": "generating an image using a powerful AI model takes as much energy as fully charging your smartphone",
+      "url": "https://www.technologyreview.com/2023/12/01/1084189/making-an-image-with-generative-ai-uses-as-much-energy-as-charging-your-phone/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_pic3": {
+      "publisher": "Luccioni, Jernite and Strubell (Hugging Face and Carnegie Mellon University), Power Hungry Processing, revised in 2024 (for 1,000 pictures)",
+      "quote": "522 smartphone charges (11.49 kWh), or around half a charge per image generation",
+      "url": "https://arxiv.org/pdf/2311.16863",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "tr_pic3b": {
+      "publisher": "Luccioni, Jernite and Strubell (Hugging Face and Carnegie Mellon University), Power Hungry Processing, revised in 2024",
+      "quote": "Before January 2024, the EPA website estimated a smartphone charge to consume 0.012 kWh of energy, which was the number used for comparisons in an earlier version of this study",
+      "url": "https://arxiv.org/pdf/2311.16863",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_pic4": {
+      "publisher": "Silicon Canals, 9 July 2026",
+      "quote": "Generating one AI image can use as much energy as fully charging a smartphone, one study found",
+      "url": "https://siliconcanals.com/ai-image-generation-energy-use/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_pic4b": {
+      "publisher": "Silicon Canals, 9 July 2026",
+      "quote": "describes one particularly heavy model, not image generation in general",
+      "url": "https://siliconcanals.com/ai-image-generation-energy-use/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_pic4c": {
+      "publisher": "Silicon Canals, 9 July 2026",
+      "quote": "As MIT Technology Review put it",
+      "url": "https://siliconcanals.com/ai-image-generation-energy-use/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_pic2h": {
+      "publisher": "MIT Technology Review, 1 December 2023, headline",
+      "quote": "Making an image with generative AI uses as much energy as charging your phone",
+      "url": "https://www.technologyreview.com/2023/12/01/1084189/making-an-image-with-generative-ai-uses-as-much-energy-as-charging-your-phone/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_epoch": {
+      "publisher": "Epoch AI, February 2025",
+      "quote": "De Vries cites a February 2023 estimate from SemiAnalysis of the compute cost of inference for ChatGPT",
+      "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_ny": {
+      "publisher": "The New Yorker, 9 March 2024",
+      "quote": "It’s been estimated that ChatGPT is responding to something like two hundred million requests per day, and, in so doing, is consuming more than half a million kilowatt-hours of electricity.",
+      "url": "https://www.newyorker.com/news/daily-comment/the-obscene-energy-demands-of-ai",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_bi": {
+      "publisher": "Business Insider (on Yahoo News), 10 March 2024",
+      "quote": "Dividing the amount of electricity that ChatGPT uses per day by the amount used by the average household shows that ChatGPT uses more than 17 thousand times the amount of electricity.",
+      "url": "https://ca.news.yahoo.com/chatgpt-uses-17-000-times-011444977.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_bi29": {
+      "publisher": "Business Insider (on Yahoo News), 10 March 2024",
+      "quote": "the average US household uses just 29 kilowatt-hours",
+      "url": "https://ca.news.yahoo.com/chatgpt-uses-17-000-times-011444977.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_nyj": {
+      "publisher": "The New Yorker, 9 March 2024, on Alex de Vries",
+      "quote": "In a paper he published last fall, in Joule",
+      "url": "https://www.newyorker.com/news/daily-comment/the-obscene-energy-demands-of-ai",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_ny29": {
+      "publisher": "The New Yorker, 9 March 2024",
+      "quote": "the average U.S. household consumes twenty-nine kilowatt-hours a day",
+      "url": "https://www.newyorker.com/news/daily-comment/the-obscene-energy-demands-of-ai",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_292": {
+      "publisher": "Cell Press, news release on the paper by Alex de Vries in Joule, 10 October 2023",
+      "quote": "it would need about 29.2 TWh of power a year, which is equivalent to the annual electricity consumption of Ireland",
+      "url": "https://www.eurekalert.org/news-releases/1003775",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "tr_unlikely": {
+      "publisher": "Cell Press, news release on the paper by Alex de Vries in Joule, 10 October 2023",
+      "quote": "This extreme scenario is unlikely to happen in the short term",
+      "url": "https://www.eurekalert.org/news-releases/1003775",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "tr_spec": {
+      "publisher": "IEEE Spectrum, 29 October 2023",
+      "quote": "He predicted that current AI technology could be on track to annually consume as much electricity as the entire country of Ireland (29.3 terawatt-hours per year).",
+      "url": "https://spectrum.ieee.org/ai-energy-consumption",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tr_sciam": {
+      "publisher": "Scientific American, 13 October 2023, quoting Alex de Vries",
+      "quote": "Google would need as much power as Ireland just to run its search engine. Now, it’s not going to happen like that",
+      "url": "https://www.scientificamerican.com/article/the-ai-boom-could-use-a-shocking-amount-of-electricity/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_10k": {
+      "publisher": "PennLive, 1 July 2026, on Hazle Township, Pennsylvania",
+      "quote": "A $45 million resident grant fund covering $10,000 per household",
+      "url": "https://www.pennlive.com/news/2026/07/developer-offers-10k-to-every-household-in-pa-township-the-catch-data-center-approval.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_refused": {
+      "publisher": "PennLive, 1 July 2026, on Hazle Township, Pennsylvania",
+      "quote": "A data center developer who was turned away by the Hazle Township supervisors and a county judge is appealing directly to residents",
+      "url": "https://www.pennlive.com/news/2026/07/developer-offers-10k-to-every-household-in-pa-township-the-catch-data-center-approval.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_when": {
+      "publisher": "PennLive, 1 July 2026, on Hazle Township, Pennsylvania",
+      "quote": "Residents would get paid when Hazelnut gets a certificate of occupancy for its first data center building, which could happen by late 2027.",
+      "url": "https://www.pennlive.com/news/2026/07/developer-offers-10k-to-every-household-in-pa-township-the-catch-data-center-approval.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_nd": {
+      "publisher": "South Dakota Searchlight (on Yahoo News), 30 January 2026, the power company’s figure",
+      "quote": "The average Montana-Dakota Utilities customer saved about $70 in 2025.",
+      "url": "https://www.yahoo.com/news/articles/north-dakota-town-serves-example-190900812.html",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pn_ndrule": {
+      "publisher": "South Dakota Searchlight (on Yahoo News), 30 January 2026",
+      "quote": "Regulated utilities in North Dakota are required to provide the credits because of a return on equity cap",
+      "url": "https://www.yahoo.com/news/articles/north-dakota-town-serves-example-190900812.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_teach": {
+      "publisher": "WWL (TV news, New Orleans), on Yahoo News, 28 October 2026",
+      "quote": "Wagner suggested the president might have been thinking of $50,000 bonuses given to teachers in the Richland Parish school district",
+      "url": "https://www.yahoo.com/news/politics/articles/trump-claim-residents-getting-10k-185958709.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_teachtax": {
+      "publisher": "WWL (TV news, New Orleans), on Yahoo News, 28 October 2026",
+      "quote": "The bonuses resulted from a surge in sales tax revenue",
+      "url": "https://www.yahoo.com/news/politics/articles/trump-claim-residents-getting-10k-185958709.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_75": {
+      "publisher": "Tioga Publishing, 31 July 2026, on a proposal in Gregg Township, Pennsylvania",
+      "quote": "plus a premium equal to 75% of that value",
+      "url": "https://www.tiogapublishing.com/news/nation/betrayed-community-regrouping-after-neighbors-yield-to-data-center-developer/article_f2f6a1d1-c614-575b-bea2-72a2704ee096.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_wv": {
+      "publisher": "WSAZ (TV news, West Virginia), 10 June 2026, from the realtor",
+      "quote": "around 15 of the 53 neighborhood homes have either been sold or are in the process of being sold",
+      "url": "https://www.wsaz.com/2026/06/10/mason-county-data-center-developer-nscale-offering-buy-neighboring-homes/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_kansas": {
+      "publisher": "KSHB (TV news, Kansas City), 2026, on De Soto, Kansas",
+      "quote": "give every household a yearly credit up to $1,000 for the next 10 years to be used for property tax and/or utility relief",
+      "url": "https://www.kshb.com/news/local-news/kansas/johnson-county/de-soto-data-center-plans-to-offer-1-000-to-households-but-neighbors-say-theyre-not-so-sure",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pn_bribe": {
+      "publisher": "KSHB (TV news, Kansas City), 2026, quoting a resident of De Soto, Kansas",
+      "quote": "It’s a bribe, is what it looks like",
+      "url": "https://www.kshb.com/news/local-news/kansas/johnson-county/de-soto-data-center-plans-to-offer-1-000-to-households-but-neighbors-say-theyre-not-so-sure",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_tangible": {
+      "publisher": "KSHB (TV news, Kansas City), 2026, quoting the developer, Digital Realty",
+      "quote": "designed to deliver tangible benefits for De Soto residents",
+      "url": "https://www.kshb.com/news/local-news/kansas/johnson-county/de-soto-data-center-plans-to-offer-1-000-to-households-but-neighbors-say-theyre-not-so-sure",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "pn_letter": {
+      "publisher": "Tioga Publishing, 31 July 2026, on a proposal in Gregg Township, Pennsylvania",
+      "quote": "a participating owner agrees to sign a “Letter of Non-Opposition”",
+      "url": "https://www.tiogapublishing.com/news/nation/betrayed-community-regrouping-after-neighbors-yield-to-data-center-developer/article_f2f6a1d1-c614-575b-bea2-72a2704ee096.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_refrain": {
+      "publisher": "Tioga Publishing, 31 July 2026, on a proposal in Gregg Township, Pennsylvania",
+      "quote": "to refrain from opposing the data center at meetings, hearings or online",
+      "url": "https://www.tiogapublishing.com/news/nation/betrayed-community-regrouping-after-neighbors-yield-to-data-center-developer/article_f2f6a1d1-c614-575b-bea2-72a2704ee096.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_unknown": {
+      "publisher": "Tioga Publishing, 31 July 2026, on a proposal in Gregg Township, Pennsylvania",
+      "quote": "it is not known whether its terms match what any individual household ultimately agreed to",
+      "url": "https://www.tiogapublishing.com/news/nation/betrayed-community-regrouping-after-neighbors-yield-to-data-center-developer/article_f2f6a1d1-c614-575b-bea2-72a2704ee096.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_xai": {
+      "publisher": "CBC, 30 October 2026, on Southaven, Mississippi (MZX Tech is linked to xAI)",
+      "quote": "MZX Tech is offering to buy houses near the Southaven plant in exchange for “among other things, a release of all claims.”",
+      "url": "https://www.cbc.ca/radio/asithappens/spacexai-data-centre-buyouts-9.7403378",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_saline": {
+      "publisher": "Planet Detroit, October 2025, on a court settlement in Saline Township, Michigan",
+      "quote": "$4 million for a township farmland preservation trust fund; $2 million for a community investment fund; $8 million for area fire services",
+      "url": "https://planetdetroit.org/2025/10/saline-data-center-settlement/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_checks": {
+      "publisher": "WWL (TV news, New Orleans), on Yahoo News, 28 October 2026, quoting Louisiana’s economic development agency",
+      "quote": "If there were $10,000 payments, I’d be shouting it from the rooftops",
+      "url": "https://www.yahoo.com/news/politics/articles/trump-claim-residents-getting-10k-185958709.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_uk": {
+      "publisher": "UK government, The Data Centre Covenant, 2026",
+      "quote": "Strategic data centres should agree a Local Benefit Plan that commits to substantial investment",
+      "url": "https://www.gov.uk/government/publications/data-centre-covenant/the-data-centre-covenant",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "pn_mass": {
+      "publisher": "Massachusetts, executive order 658, 8 September 2026",
+      "quote": "submitted a community benefits agreement with key stakeholders",
+      "url": "https://www.mass.gov/executive-orders/no-658-establishing-requirements-for-responsible-data-center-development-and-operations-in-massachusetts-to-protect-and-support-ratepayers-communities-and-the-environment",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "pn_wri": {
+      "publisher": "Spotlight PA, September 2026, quoting the World Resources Institute",
+      "quote": "Typically it’s not an even playing field between communities and developers",
+      "url": "https://www.spotlightpa.org/news/2026/09/data-center-gifts-bonuses-incentives-communities-pennsylvania-federal-government/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_poll": {
+      "publisher": "Heatmap News, October 2026, on its poll of US voters",
+      "quote": "a majority of people surveyed said they’d reject the data center cash payment in any amount",
+      "url": "https://heatmap.news/plus/the-fight/spotlight/data-center-dividend-poll",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pn_median": {
+      "publisher": "Heatmap News, October 2026, on its poll of US voters",
+      "quote": "the median figure was around $10,000",
+      "url": "https://heatmap.news/plus/the-fight/spotlight/data-center-dividend-poll",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_ch": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence, 2026 update, Figure 10, a chart of each state’s share, crypto mining included (EPRI prints no values: Hum measured the dots, to within about 0.2 points)",
+      "quote": "North Carolina: 2.4% to 2.8% in 2024, 4.7% to 9.4% by 2030",
+      "url": "https://restservice.epri.com/publicdownload/000000003002034696/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "nc_sales": {
+      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 edition; the page always shows the newest month (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
+      "quote": "North Carolina 56,191 54,026 43,926 42,392",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "nc_epri": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence: Analyzing Artificial Intelligence and Data Center Energy Consumption, white paper, May 2024 (data-centre electricity consumption in MWh and share of the state’s electricity consumption; these two columns are 2023)",
+      "quote": "North Carolina 2,672,676 1.92%",
+      "url": "https://restservice.epri.com/publicdownload/000000003002028905/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "nc_67": {
+      "publisher": "WRAL (TV news, Raleigh), November 2026",
+      "quote": "Between March 2024 and April 2026, Duke signed contracts to provide 6.7 gigawatts of electricity capacity to new large customers in North Carolina and South Carolina.",
+      "url": "https://www.wral.com/news/state/nc-approves-duke-energy-rate-hikes-new-rules-for-data-centers-november-2026/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_92": {
+      "publisher": "WRAL (TV news, Raleigh), November 2026",
+      "quote": "Data centers account for 92% of that contracted demand",
+      "url": "https://www.wral.com/news/state/nc-approves-duke-energy-rate-hikes-new-rules-for-data-centers-november-2026/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_75": {
+      "publisher": "WRAL (TV news, Raleigh), November 2026, on the state regulator’s order",
+      "quote": "Data centers must pay demand charges based on at least 75% of their contracted power demand, even if they use less.",
+      "url": "https://www.wral.com/news/state/nc-approves-duke-energy-rate-hikes-new-rules-for-data-centers-november-2026/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_10": {
+      "publisher": "WRAL (TV news, Raleigh), November 2026, on the state regulator’s order",
+      "quote": "Minimum contract terms of 10 years, or at least 15 years for facilities requiring 100 megawatts or more.",
+      "url": "https://www.wral.com/news/state/nc-approves-duke-energy-rate-hikes-new-rules-for-data-centers-november-2026/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_50": {
+      "publisher": "WRAL (TV news, Raleigh), November 2026, on the state regulator’s order",
+      "quote": "regulators established a separate electricity rate schedule for large data centers with power demands of at least 50 megawatts",
+      "url": "https://www.wral.com/news/state/nc-approves-duke-energy-rate-hikes-new-rules-for-data-centers-november-2026/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_653": {
+      "publisher": "Duke Energy, news release, November 2026 (a home using 1,000 kWh a month)",
+      "quote": "$6.53 on Jan. 1, 2027, and $4.66 on Jan. 1, 2028, for Duke Energy Carolinas customers and a projected increase of $9.62 on Jan. 1, 2027, and $5.89 on Jan. 1, 2028, for Duke Energy Progress customers",
+      "url": "https://news.duke-energy.com/releases/north-carolina-regulators-approve-more-cost-effective-path-to-strengthen-reliability-and-power-the-states-future",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "nc_growth": {
+      "publisher": "WUNC (public radio), 18 November 2026",
+      "quote": "spend billions on new infrastructure to meet rising populations and new data center growth",
+      "url": "https://www.wunc.org/2026-11-18/nc-regulators-approve-new-rates-for-data-centers-in-rate-hike-plan",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_aug": {
+      "publisher": "EY, July 2026, on the same law",
+      "quote": "billing periods that start on or after August 6, 2026",
+      "url": "https://taxnews.ey.com/news/2026-1662-north-carolina-repeals-sales-and-use-tax-exemption-for-electricity-used-at-qualifying-data-centers",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "nc_remain": {
+      "publisher": "WUNC (public radio), 18 November 2026, quoting a commissioner who voted against",
+      "quote": "whatever they do not pay, the families, small businesses, and manufacturers who remain will",
+      "url": "https://www.wunc.org/2026-11-18/nc-regulators-approve-new-rates-for-data-centers-in-rate-hike-plan",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_gov": {
+      "publisher": "WLOS (TV news, Asheville), November 2026, quoting the governor",
+      "quote": "We still need a separate rate class so data centers clearly pay for their own energy usage",
+      "url": "https://wlos.com/news/local/nc-regulators-approve-duke-energy-rate-increases-data-center-protections",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_tax": {
+      "publisher": "EY, July 2026, on a law signed on 7 July 2026",
+      "quote": "Electricity will now be subject to sales tax at a rate of 7.0%",
+      "url": "https://taxnews.ey.com/news/2026-1662-north-carolina-repeals-sales-and-use-tax-exemption-for-electricity-used-at-qualifying-data-centers",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "nc_30": {
+      "publisher": "Data Center Bans (a tracker), read on 2 January 2027",
+      "quote": "more than 30 North Carolina jurisdictions have enacted temporary data center moratoriums or zoning freezes during 2026",
+      "url": "https://www.datacenterbans.com/state/north-carolina",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_clt": {
+      "publisher": "WBTV (TV news, Charlotte), 27 October 2026, on Charlotte’s pause",
+      "quote": "until Oct. 18, 2027",
+      "url": "https://www.wbtv.com/2026/10/27/data-center-moratorium-extended-city-charlotte-what-know/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nc_settle": {
+      "publisher": "Duke Energy, October 2026 (copy on finviz.com), on who signed a settlement",
+      "quote": "Amazon, Google, Meta, Microsoft, Carolina Industrial Group for Fair Utility Rates and the U.S. Department of Defense",
+      "url": "https://finviz.com/news/399999/duke-energy-protects-customers-from-data-center-costs",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -18181,6 +18971,46 @@
       "text": "513 MW × 1.45 × 0.60 × 8,760 hours = 3.91 TWh, the sum behind the figure",
       "expr": "513*1.45*0.60*8760/1e6",
       "result": 3.91
+    },
+    "tr_g03": {
+      "text": "0.0003 kWh = 0.3 Wh",
+      "expr": "0.0003*1000",
+      "result": 0.3
+    },
+    "tr_29": {
+      "text": "13 million users × 15 answers = 195 million a day. 564 MWh ÷ 195 million = about 2.9 Wh",
+      "expr": "564*1e6/(13*1e6*15)",
+      "result": 2.89
+    },
+    "tr_five": {
+      "text": "626,155 pounds ÷ 126,000 pounds for a car’s whole life = about 5 cars",
+      "expr": "626155/126000",
+      "result": 4.97
+    },
+    "tr_396": {
+      "text": "914 kWh ÷ 230,768 requests = about 3.96 Wh each",
+      "expr": "914*1000/230768",
+      "result": 3.96
+    },
+    "tr_17": {
+      "text": "17 thousand = 17,000",
+      "expr": "17*1000",
+      "result": 17000
+    },
+    "tr_ire": {
+      "text": "155 TWh ÷ 29.2 TWh = about 5 times",
+      "expr": "155/29.2",
+      "result": 5.31
+    },
+    "nc_rise": {
+      "text": "43,926 GWh ÷ 42,392 GWh = up about 3.6% in the first ten months of 2026",
+      "expr": "(43926/42392-1)*100",
+      "result": 3.62
+    },
+    "nc_mid": {
+      "text": "(2.4% + 2.8%) ÷ 2 = 2.6%",
+      "expr": "(2.4+2.8)/2",
+      "result": 2.6
     }
   },
   "ladder": [
@@ -18360,7 +19190,7 @@
       "result": "Not for a typical question. Only OpenAI’s average, coding included, comes close",
       "plain": "Partly. A typical question uses about as much as a Google search did in 2009. OpenAI’s average, pulled up by long, hard jobs, is about 10 times that. Google has published no newer search figure.",
       "reveal": "A typical ChatGPT question is about level with Google’s 2009 figure for a search. OpenAI’s average, pulled up by long, hard jobs, is about 10 times it.",
-      "answer": "It depends which question you mean. The 10 times came from the IEA’s 2024 report: 2.9 Wh for a ChatGPT request against 0.3 Wh for a Google search. The ChatGPT number goes back to an estimate of around 3 Wh by de Vries (2023). The search number is Google’s own, from 2009. In December 2026 OpenAI published its own measurements. A typical question, the median, uses 0.33 Wh: about level with that old search figure. The average is 2.9 Wh, but it also counts OpenAI’s coding tool, and a few long, hard jobs pull it up: nine in ten questions use 2.7 Wh or less. So the claim is wrong for a typical question. Only the average comes close to it. Nobody has published what a search uses now.",
+      "answer": "It depends which question you mean. The 10 times has two beginnings, both in February 2023: a remark about cost by the chairman of Google’s parent company, and an estimate of how many servers ChatGPT needed. A paper by de Vries (2023) got around 3 Wh a question from the two. The IEA’s 2024 report then gave 2.9 Wh for a ChatGPT request against 0.3 Wh for a Google search. The search number is Google’s own, from 2009. In December 2026 OpenAI published its own measurements. A typical question, the median, uses 0.33 Wh: about level with that old search figure. The average is 2.9 Wh, but it also counts OpenAI’s coding tool, and a few long, hard jobs pull it up: nine in ten questions use 2.7 Wh or less. So the claim is wrong for a typical question. Only the average comes close to it. Nobody has published what a search uses now.",
       "world": "All the world’s data centres, of which AI is one part, used about 485 TWh in 2025. That’s about as much electricity as France uses in a year. In 2024, data centres used around 1.5% of the world’s. The IEA expects it to roughly double by 2030.",
       "you": true,
       "points": {
@@ -18425,7 +19255,8 @@
         "mittr",
         "iea_485",
         "ember_fr",
-        "iea_15"
+        "iea_15",
+        "tr_hennessy"
       ],
       "lead": [
         "oai_use",
@@ -23354,6 +24185,91 @@
       "searched": "2026-12-31"
     },
     {
+      "slug": "paid-neighbours",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "Do data centres pay the people who live next to them?",
+      "guess": {
+        "prompt": "A developer offered every household in a Pennsylvania township $10,000. What had to happen first?",
+        "options": [
+          "Nothing: it was paid at once",
+          "A vote by the residents",
+          "The data centre had to be built",
+          "Each family had to move away"
+        ],
+        "right": 2
+      },
+      "result": "Rarely in cash. Most offers are promises, and some ask people not to object",
+      "plain": "Rarely in cash. Big sums have been offered, such as $10,000 a household, but Hum found none of them paid. Some people got a smaller electricity bill, some sold their homes, and some were asked not to object.",
+      "reveal": "The money would come only once the first building was ready, perhaps in late 2027. The township had already turned the project down.",
+      "answer": "Rarely in cash, as far as Hum could find. The best-known offer is $10,000 for each household in Hazle Township, Pennsylvania, made in the summer of 2026 by a developer the township had already turned away. It would be paid only once the first data centre was ready for use, perhaps in late 2027. In De Soto, Kansas, another company plans a credit of up to $1,000 a year for each household, for 10 years, towards property tax or utility bills. Hum found no confirmed payment of $10,000 to anybody. When people heard that a place in Louisiana had got such checks, the state’s own agency said: “If there were $10,000 payments, I’d be shouting it from the rooftops”. It pointed to something else that was real: bonuses of $50,000 for teachers there, paid from the extra sales tax. Some money has reached people. In North Dakota a power company sells so much electricity to data centres that a rule on its profits makes it give some of the money back. It says its average customer saved about $70 in 2025. That goes to all its customers, not only to neighbours. In West Virginia around 15 of 53 homes next to one site had been sold to its developer, or were being sold, by June 2026. Read what you would give up. A confidential proposal that became public in Gregg Township, Pennsylvania, offers to buy homes for their market value plus 75%. In return, owners sign a “Letter of Non-Opposition” and don’t speak against the data centre “at meetings, hearings or online”. It isn’t known what anybody there signed in the end. In Southaven, Mississippi, a company linked to xAI offers to buy homes in exchange for, among other things, “a release of all claims”. More often the money goes to a town, not to people. A court settlement in Saline Township, Michigan, set aside $8 million for fire services, $4 million for farmland and $2 million for a community fund. Massachusetts now asks big sites for an agreement with the community, and the UK says large ones should have a plan for local benefits. Is it fair pay or a bribe? Developers say it shares the benefits. A resident of De Soto called it a bribe. An expert at the World Resources Institute says it is typically “not an even playing field”. In a poll of US voters in October 2026, most said they would turn down any amount, and among those who would take it, the one in the middle wanted around $10,000.",
+      "heads": [
+        [
+          "Some money has reached",
+          "What was really paid"
+        ],
+        [
+          "Read what you would",
+          "What people give up"
+        ],
+        [
+          "More often the money",
+          "Money for the town"
+        ],
+        [
+          "Is it fair pay",
+          "Fair pay or a bribe"
+        ]
+      ],
+      "world": "Most of what data centres pay locally is tax. In Loudoun County, Virginia, that is a large part of the county’s income. In many US states they also get large tax breaks.",
+      "you": false,
+      "dontknow": [
+        "How many people have signed such deals, and for how much. They are often confidential, and nobody collects them.",
+        "Whether payments make up for anything. Hum found no study that compares what people got with what changed for them.",
+        "Whether the offers in Pennsylvania and Kansas will reach households. Hum found no payment yet."
+      ],
+      "next": {
+        "deeper": "home-values",
+        "bigger": "jobs",
+        "closer": "loudoun"
+      },
+      "share": "Do data centres pay their neighbours? Rarely in cash. Hum found no confirmed payment of $10,000, and some deals ask people not to object.",
+      "cites": [
+        "pn_10k",
+        "pn_refused",
+        "pn_when",
+        "pn_kansas",
+        "pn_checks",
+        "pn_teach",
+        "pn_teachtax",
+        "pn_ndrule",
+        "pn_nd",
+        "pn_wv",
+        "pn_75",
+        "pn_letter",
+        "pn_refrain",
+        "pn_unknown",
+        "pn_xai",
+        "pn_saline",
+        "pn_mass",
+        "pn_uk",
+        "pn_tangible",
+        "pn_bribe",
+        "pn_wri",
+        "pn_poll",
+        "pn_median"
+      ],
+      "lead": [
+        "pn_10k"
+      ],
+      "calcs": [],
+      "chips": [],
+      "keys": "paid pay payment compensation compensate money cash check cheque household neighbour neighbor neighbours buyout buy my house sell home bribe silence nda non disclosure community benefits agreement fund dividend offer $10,000 hazle ellendale de soto saline gregg township southaven mason county",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "searched": "2027-01-02"
+    },
+    {
       "slug": "home-values",
       "added": "2026-12-26",
       "type": "claim",
@@ -26364,7 +27280,7 @@
       "result": "The official figure is secret. Estimates run from about 1% to 2.2%",
       "plain": "The public can’t know. Italy gives the EU a figure, and it is confidential. Estimates run from about 1% to 2.2%. One that several reports give was worked out with ChatGPT.",
       "reveal": "The report says so itself, and that the results are “not direct outputs from real-world measurement”. Later reports gave the figure without saying that.",
-      "answer": "The public can’t know. Italy has a figure for 2022, 2023 and 2024, and the EU’s statistics office marks each of them confidential. Hum found no public reason for that. Such figures are hidden when they could tell you about single companies. The estimates disagree. RSE, an energy research body, has 6.8 TWh for 2025, or 2.2% of the country’s electricity. The consultancy TEHA, in a report with the power company A2A, says 1.9% for 2024. IDA, the data centres’ own trade body, says 2 to 3 TWh at most, which would be about 1% or less (Hum’s arithmetic). You may also meet 3.9 TWh for 2024. Be careful with that one. The earliest place Hum found it is a report of September 2025 by FIRE, an association for energy managers. FIRE is open about it: the assessment “was conducted using ChatGPT”, the results are “not direct outputs from real-world measurement”, and ChatGPT’s own text “contains errors”. The report calls the 3.91 TWh AI’s use. But the sum behind it starts from 513 MW, which others give as the size of all data centres in Italy. In November 2025 the think tank I-Com gave 3.91 TWh for all data centres, and named FIRE’s report. In July 2026 a University of Padua report, supported by WWF Italy, gave 3.9 TWh with the same split, 66% for answering questions. It credits Terna, the grid company. Hum found no Terna document with that figure, so it very likely comes from the same place, but Hum can’t prove it. What is coming is no clearer. Terna and the gas network Snam expect data centres to need about 15 TWh in 2030. Terna’s plan a year earlier had said 11. Companies had asked for 101.4 GW of connections by October 2026, and only 1.9 GW of that was at an advanced stage, by a study from the Politecnico di Milano. The energy regulator is rewriting the rules for the queue, and means to finish by the end of 2027. Lombardy, the region around Milan, tightened its law at the end of November 2026. Building on farmland now costs three times the normal charge, and five times in protected areas. Legambiente, an environmental group, says that is not enough, and residents’ groups want a pause.",
+      "answer": "The public can’t know. Italy has a figure for 2022, 2023 and 2024, and the EU’s statistics office marks each of them confidential. Hum found no public reason for that. Such figures are hidden when they could tell you about single companies. The estimates disagree. RSE, an energy research body, has 6.8 TWh for 2025, or 2.2% of the country’s electricity. The consultancy TEHA, in a report with the power company A2A, says 1.9% for 2024. IDA, the data centres’ own trade body, says 2 to 3 TWh at most, which would be about 1% or less (Hum’s arithmetic). You may also meet 3.9 TWh for 2024. Be careful with that one. The earliest place Hum found it is a report of September 2025 by FIRE, an association for energy managers. FIRE is open about it: the assessment “was conducted using ChatGPT”, the results are “not direct outputs from real-world measurement”, and ChatGPT’s own text “contains errors”. The report calls the 3.91 TWh AI’s use. But the sum behind it starts from 513 MW, which others give as the size of all data centres in Italy. In November 2025 the think tank I-Com gave 3.91 TWh for all data centres, and named FIRE’s report. In July 2026 a University of Padua report, supported by WWF Italy, gave 3.9 TWh with the same split, 66% for answering questions. It credits Terna, the grid company. That may be because FIRE’s note names Terna among the sources of its data. Hum found no Terna document with that figure, so it very likely comes from the same place, but Hum can’t prove it. What is coming is no clearer. Terna and the gas network Snam expect data centres to need about 15 TWh in 2030. Terna’s plan a year earlier had said 11. Companies had asked for 101.4 GW of connections by October 2026, and only 1.9 GW of that was at an advanced stage, by a study from the Politecnico di Milano. The energy regulator is rewriting the rules for the queue, and means to finish by the end of 2027. Lombardy, the region around Milan, tightened its law at the end of November 2026. Building on farmland now costs three times the normal charge, and five times in protected areas. Legambiente, an environmental group, says that is not enough, and residents’ groups want a pause.",
       "heads": [
         [
           "You may also meet",
@@ -26416,7 +27332,8 @@
         "it_lomb",
         "it_lega",
         "se_cbs_21",
-        "iea_15"
+        "iea_15",
+        "it_gaudi"
       ],
       "lead": [
         "it_row"
@@ -27105,6 +28022,112 @@
       ],
       "chips": [],
       "keys": "thailand thai bangkok rayong chonburi chachoengsao ban chang eastern economic corridor eec egat boi google amazon microsoft siam asia moratorium pause ศูนย์ข้อมูล ไฟฟ้า",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "searched": "2027-01-02"
+    },
+    {
+      "slug": "north-carolina",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of North Carolina’s electricity do data centres use, and who pays?",
+      "guess": {
+        "prompt": "Since 1 January 2027, big new data centres in North Carolina pay a charge for the power they sign up for. On how much of it, at the least?",
+        "options": [
+          "None of it",
+          "At least 25%",
+          "At least 75%",
+          "All of it"
+        ],
+        "right": 2
+      },
+      "result": "About 2.6% in 2024, by one estimate. New rules on who pays began in January 2027",
+      "plain": "About 2.6% in 2024, by one estimate. Far more has signed up for power. Since 1 January 2027 big new data centres have to pay for most of what they sign up for. Bills for homes went up the same day.",
+      "reveal": "The rule is for sites of 50 megawatts or more. Contracts have to run for at least 10 years, or 15 for the biggest.",
+      "answer": "About 2.4% to 2.8% in 2024, by an estimate from EPRI, a US electricity research institute. That counts crypto mining too. Its older report, without crypto, said 1.92% for 2023. EPRI expects 4.7% to 9.4% by 2030. Nobody measures the total. In the first ten months of 2026, sales of electricity to shops, offices, data centres and other businesses rose by about 3.6%. Much more has been signed. Between March 2024 and April 2026, Duke Energy, the main power company, signed contracts for 6.7 GW with new large customers in North and South Carolina together. Data centres make up 92% of it. A contract is not a building, and Hum found no figure for North Carolina alone. Who pays was settled in November 2026, for now. The state regulator ordered a new set of terms for data centres of 50 megawatts or more, from 1 January 2027. They must pay the charge for having that power ready on at least 75% of what they sign up for, even if they use less. Contracts run for at least 10 years, or 15 for sites of 100 megawatts or more. Amazon, Google, Meta and Microsoft had agreed to an earlier version with Duke. Not everyone thinks it is enough. One commissioner voted against, and wrote that whatever data centres don’t pay, “the families, small businesses, and manufacturers who remain will”. The governor wants a separate price class for them. Home bills went up on the same day, by $6.53 a month for a typical home with Duke Energy Carolinas and $9.62 with Duke Energy Progress, and they rise again in 2028. Duke is to spend billions, partly for a growing population and partly for data centres. Hum found nobody who says how much of the rise is for which. In July 2026 the state also ended a tax break: since August data centres pay 7% sales tax on their electricity. More than 30 towns and counties paused new data centres in 2026, by one tracker’s count. Charlotte’s pause runs until 18 October 2027.",
+      "heads": [
+        [
+          "Much more has been",
+          "What is signed"
+        ],
+        [
+          "Who pays was settled",
+          "Who pays"
+        ],
+        [
+          "In July 2026 the",
+          "Taxes and pauses"
+        ]
+      ],
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In neighbouring Virginia, where the industry is largest, it was about 31% in 2025.",
+      "you": false,
+      "points": {
+        "title": "Share of electricity used by data centres: North Carolina, the US and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 2.6,
+            "label": "North Carolina, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "nc_ch"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much they really use. Nobody publishes a measured total for the state.",
+        "How much of Duke’s 6.7 GW is in North Carolina. Hum found only the two states together.",
+        "Whether the new terms keep other people’s bills down. They have only just begun.",
+        "How many pauses are in force. Hum has only one tracker’s count."
+      ],
+      "next": {
+        "deeper": "bills",
+        "bigger": "us-share",
+        "closer": "virginia"
+      },
+      "share": "Data centres used about 2.6% of North Carolina’s electricity in 2024, by one estimate. Since January 2027 big new ones must pay for most of the power they sign up for, used or not.",
+      "cites": [
+        "nc_ch",
+        "nc_epri",
+        "nc_sales",
+        "nc_67",
+        "nc_92",
+        "nc_50",
+        "nc_75",
+        "nc_10",
+        "nc_settle",
+        "nc_remain",
+        "nc_gov",
+        "nc_653",
+        "nc_growth",
+        "nc_tax",
+        "nc_aug",
+        "nc_30",
+        "nc_clt",
+        "va_plan_31",
+        "usshare_2024",
+        "iea_15"
+      ],
+      "lead": [
+        "nc_ch"
+      ],
+      "calcs": [
+        "nc_mid",
+        "nc_rise"
+      ],
+      "chips": [],
+      "keys": "north carolina nc charlotte raleigh durham greensboro forest city richmond county cumberland fayetteville asheville duke energy carolinas progress meta amazon google microsoft apple maiden tax break moratorium pause rate bill state usa america",
       "added": "2027-01-02",
       "news": "2027-01-02",
       "searched": "2027-01-02"
@@ -28348,5 +29371,512 @@
         "total": 4283.5
       }
     }
-  }
+  },
+  "traces": [
+    {
+      "id": "ten-google-searches",
+      "heard": "“A ChatGPT question uses 10 times as much electricity as a Google search”",
+      "slug": "google-search",
+      "short": "It has two beginnings, two weeks apart: a guess at how many servers ChatGPT needed, and a remark about money.",
+      "steps": [
+        {
+          "date": "2023-02-09",
+          "who": "SemiAnalysis, which studies the chip industry",
+          "said": "It assumed 13 million people a day and 15 answers each, and worked out that ChatGPT needs about 3,617 servers. “Please challenge our assumptions”, it wrote.",
+          "link": "start",
+          "cites": [
+            "tr_semi",
+            "tr_semi2",
+            "tr_semi3"
+          ]
+        },
+        {
+          "date": "2023-02-22",
+          "who": "Reuters, reporting the chairman of Alphabet, Google’s parent company",
+          "said": "An exchange with a large language model likely cost 10 times more than a keyword search, the chairman told it. That was about cost, and it was expected to fall quickly.",
+          "link": "second",
+          "cites": [
+            "tr_hennessy"
+          ]
+        },
+        {
+          "date": "2023-10",
+          "who": "Alex de Vries, in the journal Joule",
+          "said": "The paper used both. The remark, times Google’s own 0.3 Wh for a search from 2009, gives about 3 Wh a question. The servers’ electricity, shared out over the questions, gives “at most” 2.9 Wh.",
+          "change": "From money to electricity, and from servers to a single question.",
+          "link": "proven",
+          "cites": [
+            "tr_register",
+            "tr_both",
+            "google_2009"
+          ]
+        },
+        {
+          "date": "2024-01",
+          "who": "The International Energy Agency (IEA)",
+          "said": "It put a typical Google search at 0.3 Wh and a ChatGPT request at 2.9 Wh, with the paper among its sources.",
+          "change": "“At most” is gone.",
+          "link": "proven",
+          "cites": [
+            "iea_2024",
+            "tr_ieasrc"
+          ]
+        },
+        {
+          "date": "2024-05-14",
+          "who": "Goldman Sachs",
+          "said": "It wrote that a question “requires” 2.9 watt-hours, and named the IEA.",
+          "change": "It reads as a measured fact.",
+          "link": "proven",
+          "cites": [
+            "tr_goldman"
+          ]
+        },
+        {
+          "date": "2024-08-29",
+          "who": "BestBrokers, a site that compares brokers",
+          "said": "ChatGPT uses “reportedly at least ten times more” than a Google search, it wrote. Hum read the page as it was updated in 2026.",
+          "change": "Ten times is now the least it could be.",
+          "link": "unknown",
+          "cites": [
+            "tr_bb"
+          ]
+        },
+        {
+          "date": "2026-03-13",
+          "who": "Business Today",
+          "said": "“At least ten times more energy than a simple Google search”, it wrote, in a story on BestBrokers’ study.",
+          "change": "“Reportedly” is gone.",
+          "link": "proven",
+          "cites": [
+            "tr_bt",
+            "tr_btbb"
+          ]
+        }
+      ],
+      "now": "In December 2026 OpenAI published its own measurements: 0.33 Wh for a typical question, and 2.9 Wh on average, its coding tool included. A study of 100 news articles in 2025 found the old figure in 53% of them.",
+      "nowCites": [
+        "oai_use",
+        "oai_mean",
+        "tr_53",
+        "tr_100"
+      ],
+      "calcs": [
+        "tr_g03",
+        "tr_29"
+      ]
+    },
+    {
+      "id": "bottle-every-question",
+      "heard": "“ChatGPT drinks a bottle of water for every question”",
+      "slug": "bottle-of-water",
+      "short": "The study said a whole conversation, of 20 to 50 questions. Two news stories later it was every question.",
+      "steps": [
+        {
+          "date": "2023-04-06",
+          "who": "Researchers at the University of California, Riverside",
+          "said": "A bottle of 500 ml covers a simple conversation of roughly 20 to 50 questions, they estimated, water at power plants included. OpenAI had published nothing, so they took the electricity of an answer from a blog post: 3.96 Wh. Hum couldn’t open the post. Another model, BLOOM, had been measured at exactly that in 2022.",
+          "link": "start",
+          "cites": [
+            "tr_ren1",
+            "tr_ren1d",
+            "tr_bloom",
+            "tr_bloom2"
+          ]
+        },
+        {
+          "date": "2023-09-09",
+          "who": "The Associated Press, in Fortune",
+          "said": "500 ml for a series of 5 to 50 questions, by the same team’s newer estimate.",
+          "change": "The same bottle now covers as few as 5.",
+          "link": "proven",
+          "cites": [
+            "tr_apw",
+            "tr_apind"
+          ]
+        },
+        {
+          "date": "2023-09-11",
+          "who": "Windows Central",
+          "said": "“Every query” uses a bottle of water in cooling, it wrote, with Fortune as its source.",
+          "change": "From a series of questions to each one. And from all the water, power plants included, to cooling alone.",
+          "link": "proven",
+          "cites": [
+            "tr_wc"
+          ]
+        }
+      ],
+      "now": "One of the Riverside researchers now estimates roughly 7 to 12 ml a question, from OpenAI’s own averages of December 2026. “A bottle for every email” is a separate estimate, for one older model.",
+      "nowCites": [
+        "w_ren_new",
+        "w_fortune"
+      ],
+      "calcs": [
+        "tr_396"
+      ]
+    },
+    {
+      "id": "five-cars",
+      "heard": "“Training one AI model emits as much as five cars”",
+      "slug": "training-vs-using",
+      "short": "It was never about training one model. It was about a computer trying out a huge number of designs.",
+      "steps": [
+        {
+          "date": "2019-06",
+          "who": "Researchers at the University of Massachusetts Amherst",
+          "said": "They estimated 626,155 pounds of CO₂ for an automated search through many designs of one language model. A car’s whole life, fuel included, is 126,000. Training that model just once came to 192 pounds, in the same table.",
+          "link": "start",
+          "cites": [
+            "tr_cars",
+            "tr_car1"
+          ]
+        },
+        {
+          "date": "2019-06-06",
+          "who": "MIT Technology Review",
+          "said": "Its headline said that training “a single AI model” can emit as much as five cars.",
+          "change": "From a search through many designs to one model. The article explains the search further down.",
+          "link": "proven",
+          "cites": [
+            "tr_mitcar"
+          ]
+        },
+        {
+          "date": "2021",
+          "who": "Researchers at Google and UC Berkeley",
+          "said": "They wrote that the figure had been “misattributed to single model training costs in the popular press”. In 2022 they put even the search at 88 times less, from Google’s own records.",
+          "link": "proven",
+          "cites": [
+            "tr_misattr",
+            "tr_88"
+          ],
+          "from": 0
+        },
+        {
+          "date": "2025-03-01",
+          "who": "The Quint, quoting ChatGPT",
+          "said": "Asked about itself, ChatGPT named the Massachusetts study, and said that training a model about the size of GPT-3 can emit over 284 tons.",
+          "change": "284 tonnes is the search again, and not one training. The model in the study was far smaller than GPT-3.",
+          "link": "proven",
+          "cites": [
+            "tr_quint",
+            "tr_284"
+          ],
+          "from": 0
+        },
+        {
+          "date": "2025-06",
+          "who": "One of the 2019 authors, with others",
+          "said": "They wrote that the number “has since been misinterpreted” as standing for the training of AI models in general.",
+          "link": "proven",
+          "cites": [
+            "tr_proxy"
+          ],
+          "from": 1
+        }
+      ],
+      "now": "It depends on the model, and a big one can emit far more than five cars. Meta reports 11,390 tons for its Llama 3 family, which is several models together.",
+      "nowCites": [
+        "tr_llama"
+      ],
+      "calcs": [
+        "tr_five"
+      ]
+    },
+    {
+      "id": "picture-phone-charge",
+      "heard": "“Making one AI picture uses as much electricity as charging your phone”",
+      "slug": "pictures-and-video",
+      "short": "That was the worst of the models tested. And then the phone’s figure was corrected, which cut it to half a charge.",
+      "steps": [
+        {
+          "date": "2023-11",
+          "who": "Researchers at Hugging Face and Carnegie Mellon University",
+          "said": "They measured open picture models. The least efficient one used as much as nearly 1 phone charge a picture.",
+          "link": "start",
+          "cites": [
+            "tr_pic1"
+          ]
+        },
+        {
+          "date": "2023-12-01",
+          "who": "MIT Technology Review",
+          "said": "A picture from “a powerful AI model” takes as much as a full charge, it wrote. Its headline left out “powerful”.",
+          "change": "From the worst model to any picture.",
+          "link": "proven",
+          "cites": [
+            "tr_pic2",
+            "tr_pic2h"
+          ]
+        },
+        {
+          "date": "2024",
+          "who": "The same researchers, in a revised paper",
+          "said": "Around half a charge. The US environment agency had corrected what charging a phone takes. The picture’s electricity stayed the same.",
+          "change": "From one charge to half.",
+          "link": "proven",
+          "cites": [
+            "tr_pic3",
+            "tr_pic3b"
+          ],
+          "from": 0
+        },
+        {
+          "date": "2026-07-09",
+          "who": "Silicon Canals",
+          "said": "One picture “can use as much energy as fully charging a smartphone”, says its headline. The article explains that this was “one particularly heavy model”.",
+          "change": "It has the first version’s figure, and not the correction of 2024.",
+          "link": "proven",
+          "cites": [
+            "tr_pic4",
+            "tr_pic4b",
+            "tr_pic4c"
+          ],
+          "from": 1
+        }
+      ],
+      "now": "In later lab tests one picture took about 0.63 to 1.22 Wh. A full phone charge is about 19 Wh, so that is a small part of one.",
+      "nowCites": [
+        "pics_mittr_image_std",
+        "pics_mittr_image_hq",
+        "epa_phone"
+      ],
+      "calcs": [
+        "pics_img_std_wh",
+        "pics_img_hq_wh",
+        "phone_wh"
+      ]
+    },
+    {
+      "id": "five-million-gallons",
+      "heard": "“A data centre uses 5 million gallons of water a day”",
+      "slug": "drinking-water",
+      "short": "Nobody who repeats it says what it rests on. The earliest Hum found is one expert’s sentence in a news story.",
+      "steps": [
+        {
+          "date": "2021-06-19",
+          "who": "NBC News, quoting a water researcher at Texas Tech University",
+          "said": "The “typical” data centre uses about 3 to 5 million gallons a day, as much as a city of 30,000 to 50,000 people. The article doesn’t say what that rests on.",
+          "link": "start",
+          "cites": [
+            "tr_nbc"
+          ]
+        },
+        {
+          "date": "2023-04",
+          "who": "The Washington Post",
+          "said": "A large data centre can use between 1 and 5 million gallons a day, “researchers say”, as much as a town of 10,000 to 50,000 people. It names no researcher.",
+          "change": "“Typical” is now “large”, and the low end is lower.",
+          "link": "likely",
+          "cites": [
+            "tr_wapo5"
+          ]
+        },
+        {
+          "date": "2025-06-25",
+          "who": "The Environmental and Energy Study Institute",
+          "said": "Large data centres can use up to 5 million gallons a day, it wrote, with a link to the Post’s article.",
+          "change": "The low end is gone.",
+          "link": "proven",
+          "cites": [
+            "tr_eesi"
+          ]
+        },
+        {
+          "date": "2026-03-04",
+          "who": "PolitiFact",
+          "said": "A larger AI data centre can use up to 5 million gallons a day, it wrote, with the institute’s page and the Post’s article among its sources.",
+          "change": "Now it is about AI.",
+          "link": "proven",
+          "cites": [
+            "tr_politi",
+            "tr_politi2"
+          ]
+        },
+        {
+          "date": "2026-08-18",
+          "who": "Olly Gough, in a newsletter",
+          "said": "Gough traced the number before Hum did, and got to the same place: what the Texas researcher told NBC News.",
+          "link": "proven",
+          "cites": [
+            "tr_gough"
+          ],
+          "from": 0
+        },
+        {
+          "date": "2026-10-21",
+          "who": "USAFacts",
+          "said": "It followed the number back to the words “researchers say”, found nothing behind them, and wrote that it is “often referenced, but never sourced”.",
+          "link": "likely",
+          "cites": [
+            "tr_usaf"
+          ],
+          "from": 1
+        }
+      ],
+      "now": "The Pacific Institute collected real figures for 65 US data centres in 2026. The one in the middle took 121,000 gallons a day, and the highest 3.9 million. Those are averages over a year, so a hot day can be much higher.",
+      "nowCites": [
+        "tr_pac",
+        "tr_pac39"
+      ]
+    },
+    {
+      "id": "seventeen-thousand-homes",
+      "heard": "“ChatGPT uses as much electricity as 17,000 homes”",
+      "slug": "one-question",
+      "short": "It rests on a guess at how many servers ChatGPT needed, by people who asked to be corrected.",
+      "steps": [
+        {
+          "date": "2023-02-09",
+          "who": "SemiAnalysis, which studies the chip industry",
+          "said": "It assumed 13 million people a day and 15 answers each, and worked out that ChatGPT needs about 3,617 servers. “Please challenge our assumptions”, it wrote.",
+          "link": "start",
+          "cites": [
+            "tr_semi",
+            "tr_semi2",
+            "tr_semi3"
+          ]
+        },
+        {
+          "date": "2023-10-10",
+          "who": "Alex de Vries, in the journal Joule",
+          "said": "ChatGPT “could” use 564 MWh a day, with all those servers running.",
+          "change": "From a number of servers to electricity.",
+          "link": "proven",
+          "cites": [
+            "tr_564",
+            "tr_epoch"
+          ]
+        },
+        {
+          "date": "2024-03-09",
+          "who": "The New Yorker",
+          "said": "ChatGPT “is consuming” more than half a million kilowatt-hours a day, it wrote, and an average US home twenty-nine. It doesn’t say whose estimate the first one is, but the same article is about de Vries and the paper in Joule.",
+          "change": "“Could” is now “is”.",
+          "link": "likely",
+          "cites": [
+            "tr_ny",
+            "tr_nyj",
+            "tr_ny29"
+          ]
+        },
+        {
+          "date": "2024-03-10",
+          "who": "Business Insider",
+          "said": "It divided one of The New Yorker’s figures by the other, and got more than 17,000.",
+          "change": "Two figures became one, and that is the one people remember.",
+          "link": "proven",
+          "cites": [
+            "tr_bi",
+            "tr_bi29"
+          ]
+        }
+      ],
+      "now": "ChatGPT has grown many times since, and OpenAI hasn’t published what all of it uses in a day. It has published what one question uses: 0.33 Wh for a typical one, and 2.9 Wh on average.",
+      "nowCites": [
+        "oai_use",
+        "oai_mean"
+      ],
+      "calcs": [
+        "tr_17"
+      ]
+    },
+    {
+      "id": "as-much-as-ireland",
+      "heard": "“AI is on track to use as much electricity as Ireland”",
+      "slug": "world-share",
+      "short": "It was the worst case for Google’s search alone, and its author said it wouldn’t happen like that. AI passed Ireland anyway, in another way.",
+      "steps": [
+        {
+          "date": "2023-10-10",
+          "who": "Alex de Vries, in the journal Joule",
+          "said": "If every Google search used AI, that would take about 29.2 TWh a year, as much as Ireland. “This extreme scenario is unlikely to happen in the short term”, says the news release.",
+          "link": "start",
+          "cites": [
+            "tr_292",
+            "tr_unlikely"
+          ]
+        },
+        {
+          "date": "2023-10-13",
+          "who": "Alex de Vries, in Scientific American",
+          "said": "De Vries used the same example, and added: “it’s not going to happen like that”.",
+          "link": "proven",
+          "cites": [
+            "tr_sciam"
+          ]
+        },
+        {
+          "date": "2023-10-29",
+          "who": "IEEE Spectrum",
+          "said": "It wrote that AI “could be on track” to use as much as Ireland.",
+          "change": "From a worst case for one company’s search to where AI is heading. “Unlikely” is gone.",
+          "link": "proven",
+          "cites": [
+            "tr_spec"
+          ],
+          "from": 0
+        }
+      ],
+      "now": "By the IEA’s estimate, data centres focused on AI used about 155 TWh in 2025, about 5 times what Ireland used then. So the comparison came true and was passed, for reasons other than Google’s search.",
+      "nowCites": [
+        "ai_iea_155"
+      ],
+      "calcs": [
+        "tr_ire"
+      ]
+    },
+    {
+      "id": "italy-3-9-twh",
+      "heard": "“Italy’s data centres used 3.9 TWh in 2024”",
+      "slug": "italy",
+      "short": "It began as a sum made with ChatGPT, for AI alone.",
+      "steps": [
+        {
+          "date": "2025-09",
+          "who": "FIRE, an association for energy managers",
+          "said": "It asked ChatGPT about AI’s electricity in Italy, and printed the result: 3.91 TWh in 2024. It said openly that ChatGPT did the sum and that nothing was measured. Under the table it names its data sources, Terna among them.",
+          "link": "start",
+          "cites": [
+            "it_391",
+            "it_gpt",
+            "it_notreal",
+            "it_gaudi"
+          ]
+        },
+        {
+          "date": "2025-11",
+          "who": "I-Com, a think tank",
+          "said": "It gave 3.91 TWh as the use of all data centres in Italy. Its own chart, and the text beside it, say that FIRE’s figure is for AI.",
+          "change": "From AI alone to all data centres. The warning about ChatGPT is gone.",
+          "link": "proven",
+          "cites": [
+            "it_icom",
+            "it_icom2"
+          ]
+        },
+        {
+          "date": "2026-07",
+          "who": "The University of Padua, in a report supported by WWF Italy",
+          "said": "It gave around 3.9 TWh, with the same 66% for answering questions, and credited Terna, the grid company.",
+          "change": "From a sum made with ChatGPT to an estimate by the grid company. FIRE’s note may be why. Hum found no Terna document with the figure.",
+          "link": "likely",
+          "cites": [
+            "it_wwf",
+            "it_padua"
+          ]
+        }
+      ],
+      "now": "Italy’s official figure is confidential. Estimates run from about 1% of its electricity to 2.2%.",
+      "nowCites": [
+        "it_rse22",
+        "it_row"
+      ],
+      "calcs": [
+        "it_39",
+        "it_ida_pct",
+        "it_22"
+      ]
+    }
+  ]
 }

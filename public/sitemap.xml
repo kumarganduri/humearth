@@ -33,7 +33,7 @@
   <url><loc>https://humearth.org/es/q/new-mexico</loc></url>
   <url><loc>https://humearth.org/es/q/biggest-share</loc></url>
   <url><loc>https://humearth.org/q/one-question</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://humearth.org/q/google-search</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://humearth.org/q/google-search</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/q/bottle-of-water</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://humearth.org/q/netflix</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://humearth.org/q/flight</loc><lastmod>2027-01-01</lastmod></url>
@@ -92,6 +92,7 @@
   <url><loc>https://humearth.org/q/loudoun</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://humearth.org/q/air-pollution</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://humearth.org/q/coding-agents</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://humearth.org/q/paid-neighbours</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/q/home-values</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://humearth.org/q/backup-generators</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://humearth.org/q/everyday-things</loc><lastmod>2026-12-31</lastmod></url>
@@ -128,6 +129,7 @@
   <url><loc>https://humearth.org/q/finland</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/q/south-korea</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/q/thailand</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://humearth.org/q/north-carolina</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/q/new-mexico</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/q/new-york</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://humearth.org/q/pauses</loc><lastmod>2027-01-02</lastmod></url>
@@ -157,6 +159,7 @@
   <url><loc>https://humearth.org/place</loc></url>
   <url><loc>https://humearth.org/states</loc></url>
   <url><loc>https://humearth.org/europe</loc></url>
+  <url><loc>https://humearth.org/traced</loc></url>
   <url><loc>https://humearth.org/place/ireland</loc></url>
   <url><loc>https://humearth.org/place/great-britain</loc></url>
   <url><loc>https://humearth.org/place/germany</loc></url>
@@ -194,6 +197,7 @@
   <url><loc>https://humearth.org/place/indiana</loc></url>
   <url><loc>https://humearth.org/place/illinois</loc></url>
   <url><loc>https://humearth.org/place/pennsylvania</loc></url>
+  <url><loc>https://humearth.org/place/north-carolina</loc></url>
   <url><loc>https://humearth.org/place/new-mexico</loc></url>
   <url><loc>https://humearth.org/place/new-york</loc></url>
   <url><loc>https://humearth.org/place/pjm</loc></url>

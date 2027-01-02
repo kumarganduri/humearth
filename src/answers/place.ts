@@ -61,7 +61,7 @@ function shareFigure(p: Place, src: AnswersSource): string {
 
 function worldHtml(p: Place, src: AnswersSource, f: PlaceFiles): string {
   const a = get(p.main, src), c = f.countries.countries.find((x) => x.name === p.country), all = src.ladder.find((r) => r.key === 'all')!;
-  const own = p.share ? `<p>${esc(a.world)}</p>` : p.slug === 'africa' ? `<p>${esc(a.world)}</p>`
+  const own = p.share || p.lead === 'Electricity' || p.slug === 'africa' ? `<p>${esc(a.world)}</p>`
     : `<p>Hum has no figure for data centres’ share of the electricity ${esc(p.where)}. Worldwide: ${esc(get('world-share', src).plain.replace(/^./, (x) => x.toLowerCase()))}</p>`;
   const total = c ? `<p>${esc(nextToWorld({ name: c.name, twh: c.demandTWh }, all.wh / 1e12, f.countries.year))} <span class="muted">Sources: ${esc(withThe(c.name))}, <a href="${esc(f.countries.dataset.page)}" rel="noopener noreferrer">Ember</a>; data centres, ${out(src.sources[all.source]!, shortName(src.sources[all.source]!))}.</span></p>` : '';
   return `<section aria-labelledby="w-h"><h2 id="w-h">Next to the rest of the world</h2>${shareFigure(p, src)}${own}${total}</section>`;

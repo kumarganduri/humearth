@@ -78,7 +78,7 @@ describe('every place', () => {
     for (const [p, html] of bodies) {
       const s = shareOf(p, src);
       expect(html.includes('pc-fig'), p.slug).toBe(!!s);
-      if (!s) { if (p.slug !== 'africa') expect(text(html)).toContain('Hum has no figure for data centres’ share of the electricity'); continue; }
+      if (!s) { const says = text(html).includes('Hum has no figure for data centres’ share of the electricity'); expect(says, p.slug).toBe(p.slug !== 'africa' && p.lead !== 'Electricity'); continue; } // a page that opens with a figure must not say there is none
       expect(s.pct).toBeGreaterThan(0);
       expect(s.pct).toBeLessThan(100);
       expect(html).toContain(`<rect class="pc-dc" width="${s.pct}"`);
@@ -160,7 +160,7 @@ describe('the filter', () => {
   it('shows everything for nothing typed, and finds places by the names people use', () => {
     expect(f('').slugs).toHaveLength(PLACES.length);
     const want: Record<string, string[]> = {
-      ire: ['ireland'], India: ['india'], india: ['india'], indiana: ['indiana', 'pjm'], Dublin: ['ireland'], uk: ['great-britain'], 'the UK': ['great-britain'], Deutschland: ['germany'], espana: ['spain'], Ohio: ['ohio', 'pjm'], 'north carolina': ['pjm'], 'New Jersey': ['pjm'], 'W. Virginia': ['pjm'],
+      ire: ['ireland'], India: ['india'], india: ['india'], indiana: ['indiana', 'pjm'], Dublin: ['ireland'], uk: ['great-britain'], 'the UK': ['great-britain'], Deutschland: ['germany'], espana: ['spain'], Ohio: ['ohio', 'pjm'], 'north carolina': ['north-carolina', 'pjm'], 'New Jersey': ['pjm'], 'W. Virginia': ['pjm'],
       Virginia: ['virginia', 'loudoun-county', 'pjm'], 'northern virginia': ['virginia', 'loudoun-county'], queretaro: ['queretaro'], USA: ['united-states'], dubai: ['uae'], Lagos: ['africa'], Georgia: ['georgia'], Arizona: ['phoenix'], DC: ['pjm'],
     };
     for (const [q, slugs] of Object.entries(want)) expect(f(q).slugs, q).toEqual(slugs);

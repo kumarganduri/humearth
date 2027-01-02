@@ -1,0 +1,25 @@
+/* /traced: a number's way back, step by step. The line between two steps is solid when one names the other, dashed when it is only likely. */
+.tr-toc ul { list-style: none; margin: 0; padding: 0; }
+.tr-toc a { display: flex; align-items: center; min-height: 44px; padding: 9px 0; border-bottom: 1px solid var(--color-rule); color: var(--color-text); text-decoration: none; }
+.tr-toc a:hover { text-decoration: underline; }
+.tr { display: grid; gap: 14px; scroll-margin-top: 16px; }
+.tr > * { margin: 0; min-width: 0; }
+.traced .tr h2 { margin-top: 28px; }
+.tr-chain { list-style: none; padding: 0; display: grid; }
+.tr-step { position: relative; display: grid; gap: 6px; padding: 0 0 26px 30px; }
+.tr-step > * { margin: 0; min-width: 0; }
+.tr-step::before { content: ""; position: absolute; left: 0; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--color-night); border: 2px solid var(--color-text); }
+.tr-step.start::before, .tr-step.second::before { background: var(--color-text); }
+.tr-step::after { content: ""; position: absolute; left: 7px; top: 25px; bottom: 0; border-left: 2px solid var(--color-text-muted); }
+.tr-step:has(+ .likely)::after { border-left-style: dashed; }
+.tr-step:has(+ .unknown)::after, .tr-step:has(+ .second)::after { border-left-style: dotted; border-color: var(--color-rule); }
+.tr-step:last-child { padding-bottom: 0; }
+.tr-step:last-child::after { display: none; }
+.tr-when { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .9rem; color: var(--color-text-muted); }
+.tr-when .num { color: var(--color-text); }
+.traced .tr-step h3 { font: 700 1.05rem/1.4 var(--body); margin: 0; }
+.tr-change { padding-left: 12px; border-left: 3px solid var(--color-text); }
+.tr-step details > div { display: grid; gap: 12px; padding-top: 10px; }
+.tr-step blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--color-rule); overflow-wrap: anywhere; }
+.tr-step blockquote p { margin: 0 0 4px; }
+.tr-step blockquote footer { font-size: .9rem; color: var(--color-text-muted); }

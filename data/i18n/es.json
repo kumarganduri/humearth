@@ -60,7 +60,7 @@
       "heard": "“Preguntar a ChatGPT gasta 10 veces la energía de una búsqueda en Google.”",
       "result": "Para una pregunta típica, no. Solo se acerca el promedio de OpenAI, que incluye programación",
       "plain": "En parte. Una pregunta típica gasta más o menos lo mismo que una búsqueda en Google en 2009. El promedio de OpenAI, que los trabajos largos y difíciles hacen subir, es unas 10 veces eso. Google no ha publicado una cifra más nueva de sus búsquedas.",
-      "answer": "Depende de qué pregunta sea. Lo de las 10 veces viene del informe de 2024 de la Agencia Internacional de la Energía (AIE): 2,9 Wh por una consulta a ChatGPT frente a 0,3 Wh por una búsqueda en Google. El número de ChatGPT parte de una estimación de unos 3 Wh hecha por De Vries (2023). El de la búsqueda es de la propia Google, de 2009. En diciembre de 2026, OpenAI publicó sus propias mediciones. Una pregunta típica, la mediana, gasta 0,33 Wh: casi lo mismo que aquella cifra antigua de la búsqueda. El promedio es de 2,9 Wh, pero cuenta también la herramienta de programación de OpenAI, y unos pocos trabajos largos y difíciles lo hacen subir: nueve de cada diez preguntas gastan 2,7 Wh o menos. Así que la frase es falsa para una pregunta típica. Solo el promedio se acerca. Nadie ha publicado cuánto gasta hoy una búsqueda.",
+      "answer": "Depende de qué pregunta sea. Lo de las 10 veces tiene dos orígenes, los dos de febrero de 2023: un comentario sobre el costo de quien preside la empresa matriz de Google, y un cálculo de cuántos servidores necesitaba ChatGPT. Un artículo de De Vries (2023) sacó de los dos unos 3 Wh por pregunta. El informe de 2024 de la Agencia Internacional de la Energía (AIE) dio luego 2,9 Wh por una consulta a ChatGPT frente a 0,3 Wh por una búsqueda en Google. El de la búsqueda es de la propia Google, de 2009. En diciembre de 2026, OpenAI publicó sus propias mediciones. Una pregunta típica, la mediana, gasta 0,33 Wh: casi lo mismo que aquella cifra antigua de la búsqueda. El promedio es de 2,9 Wh, pero cuenta también la herramienta de programación de OpenAI, y unos pocos trabajos largos y difíciles lo hacen subir: nueve de cada diez preguntas gastan 2,7 Wh o menos. Así que la frase es falsa para una pregunta típica. Solo el promedio se acerca. Nadie ha publicado cuánto gasta hoy una búsqueda.",
       "world": "Todos los centros de datos del mundo, de los que la IA es una parte, usaron unos 485 TWh en 2025. Es más o menos la electricidad que Francia usa en un año. En 2024, los centros de datos usaron cerca del 1,5 % de la del mundo. La AIE espera que se duplique, más o menos, para 2030.",
       "why": "Trata todas las preguntas como si fueran iguales, cuando unas pocas gastan mucho más que el resto. Y las compara con una cifra de búsqueda de 2009.",
       "dontknow": [
@@ -93,7 +93,7 @@
           ]
         ]
       },
-      "of": "689d0f5acb27"
+      "of": "30a25870b59e"
     },
     "should-i-stop": {
       "dec": ",",
