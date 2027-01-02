@@ -15389,6 +15389,22 @@
       "retrieved": "2027-01-02",
       "kind": "report",
       "checked": "page"
+    },
+    "bills_cap2029": {
+      "publisher": "The Philadelphia Inquirer, 23 December 2026, on PJM’s auction for the year from June 2029",
+      "quote": "the wholesale capacity price would rise to a federally approved price cap of $337.83 per megawatt",
+      "url": "https://www.inquirer.com/business/energy/pjm-power-auction-price-increase-pennsylvania-20261223.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "bills_lastcap": {
+      "publisher": "Governor of Pennsylvania, news release, 23 December 2026",
+      "quote": "The December 2026 auction is the last capped auction in the PJM market.",
+      "url": "https://www.pa.gov/governor/newsroom/2026-press-releases/gov--shapiro-s-legal-action-saves-another--16-2-billion-in-lates",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -17792,7 +17808,7 @@
     {
       "slug": "bills",
       "added": "2026-10-18",
-      "news": "2026-12-27",
+      "news": "2027-01-02",
       "type": "claim",
       "cat": "Your bills and the grid",
       "q": "Are data centres making my electricity bill go up?",
@@ -17807,7 +17823,7 @@
       "result": "It depends where you live. In the eastern US, the grid’s monitor says they raised some prices",
       "plain": "Partly. On the grid that covers parts of Ohio, Virginia, Pennsylvania and other states, estimates say data centres add about $9 to $11 a month to a home’s bill. Most places have no figure.",
       "reveal": "In the PJM grid of the eastern US, the independent market monitor calls data-centre load growth the primary reason capacity prices jumped.",
-      "answer": "It depends on where you live. The clearest evidence is from PJM, the grid for part of the eastern US. PJM holds auctions that pay power plants to be ready when demand is highest. Prices in those auctions jumped, and the grid’s independent monitor says the growth of data centres is the main reason. It estimates that data centres, existing and planned, added $7.3 billion to the 2026/2027 auction. In the first nine months of 2026, it says, they made up about 9% of the wholesale cost of power, the price paid before electricity is sold on to homes. For a home using the US average of 899 kWh a month, that is about $9 a month, if the cost passes straight through. Figures from a University of Pennsylvania researcher give about $11 a month in western Maryland. In all, the monitor said before December’s auction, data centres had added $29.4 billion to the cost of these auctions, some of it for years still to come. These are “what if” estimates, not measured bills. How much reaches your bill depends on your state and your electricity company.",
+      "answer": "It depends on where you live. The clearest evidence is from PJM, the grid for part of the eastern US. PJM holds auctions that pay power plants to be ready when demand is highest. Prices in those auctions jumped, and the grid’s independent monitor says the growth of data centres is the main reason. It estimates that data centres, existing and planned, added $7.3 billion to the 2026/2027 auction. In the first nine months of 2026, it says, they made up about 9% of the wholesale cost of power, the price paid before electricity is sold on to homes. For a home using the US average of 899 kWh a month, that is about $9 a month, if the cost passes straight through. Figures from a University of Pennsylvania researcher give about $11 a month in western Maryland. In all, the monitor said before December’s auction, data centres had added $29.4 billion to the cost of these auctions, some of it for years still to come. These are “what if” estimates, not measured bills. December’s auction, for the year from June 2029, ended at the highest price allowed. It was the last one with a price cap, Pennsylvania’s governor says. How much reaches your bill depends on your state and your electricity company.",
       "world": "Across US states from 2019 to 2025, Berkeley Lab found those with the highest demand growth generally saw average prices fall after inflation, and says data-centre load doesn’t appear to change that. In PJM, the market monitor’s estimates point to data centres pushing capacity costs up. The International Energy Agency (IEA) says analysis doesn’t yet show a clear link between growth in data centres and rising electricity prices. It says a data centre can raise other people’s bills if everyone pays for the new lines and power plants it needs, and can ease them if it uses spare capacity and pays its share.",
       "you": false,
       "why": "True in some regions, stated as if it were true everywhere.",
@@ -17842,7 +17858,9 @@
         "bills_lbnl_future",
         "weo_prices",
         "weo_raise",
-        "weo_ease"
+        "weo_ease",
+        "bills_cap2029",
+        "bills_lastcap"
       ],
       "lead": [
         "bills_imm_wholesale",
@@ -17856,7 +17874,17 @@
         "bills_9"
       ],
       "keys": "electric electricity bill bills price prices cost raise raising rise rising higher pjm ohio virginia maryland pennsylvania jersey illinois",
-      "searched": "2026-12-31"
+      "searched": "2027-01-02",
+      "heads": [
+        [
+          "For a home using",
+          "For one home"
+        ],
+        [
+          "In all, the monitor",
+          "All of it, and what comes next"
+        ]
+      ]
     },
     {
       "slug": "blackouts",

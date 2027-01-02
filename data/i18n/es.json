@@ -405,7 +405,7 @@
       "heard": "“Los centros de datos están haciendo que todos paguemos más por la luz.”",
       "result": "Depende de dónde vivas. En el este de Estados Unidos, el supervisor de la red dice que hicieron subir algunos precios",
       "plain": "En parte. En la red que cubre partes de Ohio, Virginia, Pensilvania y otros estados, las estimaciones dicen que los centros de datos suman unos 9 a 11 dólares al mes a la factura de la luz de un hogar. En la mayoría de los lugares no hay ninguna cifra.",
-      "answer": "Depende de dónde vivas. Los datos más claros vienen de PJM, la red eléctrica de una parte del este de Estados Unidos. PJM organiza subastas en las que se paga a las centrales eléctricas por estar listas cuando la demanda es más alta. Los precios de esas subastas se dispararon, y el supervisor independiente de la red dice que la causa principal es el crecimiento de los centros de datos. Estima que los centros de datos, los que ya existen y los planeados, sumaron 7 300 millones de dólares a la subasta de 2026/2027. En los primeros nueve meses de 2026, dice, representaron cerca del 9 % del costo mayorista de la electricidad, el precio que se paga antes de venderla a los hogares. Para un hogar que usa el promedio de Estados Unidos, 899 kWh al mes, son unos 9 dólares al mes, si ese costo pasa entero a la factura. Las cifras de una persona que investiga en la Universidad de Pensilvania dan unos 11 dólares al mes en el oeste de Maryland. En total, según dijo el supervisor antes de la subasta de diciembre, los centros de datos habían sumado 29 400 millones de dólares al costo de estas subastas, una parte para años que aún no han llegado. Son estimaciones de lo que habría pasado sin ellos, no facturas medidas. Cuánto de eso llega a tu factura depende de tu estado y de tu empresa eléctrica.",
+      "answer": "Depende de dónde vivas. Los datos más claros vienen de PJM, la red eléctrica de una parte del este de Estados Unidos. PJM organiza subastas en las que se paga a las centrales eléctricas por estar listas cuando la demanda es más alta. Los precios de esas subastas se dispararon, y el supervisor independiente de la red dice que la causa principal es el crecimiento de los centros de datos. Estima que los centros de datos, los que ya existen y los planeados, sumaron 7 300 millones de dólares a la subasta de 2026/2027. En los primeros nueve meses de 2026, dice, representaron cerca del 9 % del costo mayorista de la electricidad, el precio que se paga antes de venderla a los hogares. Para un hogar que usa el promedio de Estados Unidos, 899 kWh al mes, son unos 9 dólares al mes, si ese costo pasa entero a la factura. Las cifras de una persona que investiga en la Universidad de Pensilvania dan unos 11 dólares al mes en el oeste de Maryland. En total, según dijo el supervisor antes de la subasta de diciembre, los centros de datos habían sumado 29 400 millones de dólares al costo de estas subastas, una parte para años que aún no han llegado. Son estimaciones de lo que habría pasado sin ellos, no facturas medidas. La subasta de diciembre, para el año que empieza en junio de 2029, terminó en el precio más alto permitido. Fue la última con un límite de precio, según el gobierno de Pensilvania. Cuánto de eso llega a tu factura depende de tu estado y de tu empresa eléctrica.",
       "world": "Al comparar los estados de Estados Unidos entre 2019 y 2025, el Berkeley Lab encontró que, en general, los precios promedio bajaron, descontada la inflación, en los estados donde más creció la demanda, y dice que el consumo de los centros de datos no parece cambiar eso. En PJM, las estimaciones del supervisor del mercado apuntan a que los centros de datos hacen subir los costos de capacidad. La Agencia Internacional de la Energía (AIE) dice que los análisis aún no muestran una relación clara entre el crecimiento de los centros de datos y la subida de los precios de la electricidad. Dice que un centro de datos puede encarecer la factura de los demás si entre todos se pagan las líneas y centrales nuevas que necesita, y puede aliviarla si usa capacidad que ya sobraba y paga su parte.",
       "why": "Es verdad en algunas regiones, pero se dice como si lo fuera en todas partes.",
       "dontknow": [
@@ -415,7 +415,17 @@
         "El Berkeley Lab advierte que lo que pasó hasta ahora (más demanda, precios más bajos) puede no mantenerse a medida que se acelera el crecimiento de los centros de datos.",
         "Hum aún no ha revisado las estimaciones de la propia PJM ni las de las empresas eléctricas sobre el efecto en la factura."
       ],
-      "of": "0bd893c4dffa"
+      "of": "d42dbdf30243",
+      "heads": [
+        [
+          "Para un hogar que",
+          "Para un hogar"
+        ],
+        [
+          "En total, según dijo",
+          "Todo junto, y lo que viene"
+        ]
+      ]
     },
     "netflix": {
       "dec": ",",
