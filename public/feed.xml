@@ -120,6 +120,30 @@
     <summary>Nobody has published it. Government figures from September 2026 cover 16 running sites, and those were using only about a seventh of the power they had signed up for. Far more is planned.</summary>
   </entry>
   <entry>
+    <title>How much of Iowa’s electricity do data centres use, and who pays?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/iowa" />
+    <id>https://humearth.org/q/iowa</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About one seventh in 2024, by one estimate. Few US states have a higher share. Who pays for new power lines and plants is being decided now.</summary>
+  </entry>
+  <entry>
+    <title>How much of Nebraska’s electricity do data centres use, and who pays?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/nebraska" />
+    <id>https://humearth.org/q/nebraska</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About one seventh in 2024, by one estimate. In Omaha it was about one fifth. Big sites now have to report what they use, but Google’s figure is blacked out.</summary>
+  </entry>
+  <entry>
+    <title>How much of Nevada’s electricity do data centres use, and who pays?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/nevada" />
+    <id>https://humearth.org/q/nevada</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About one eighth in 2024, by one estimate. The main power company says a twentieth of what it sells. It expects most of its sales to go to data centres by 2046.</summary>
+  </entry>
+  <entry>
     <title>How much of North Carolina’s electricity do data centres use, and who pays?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/north-carolina" />
     <id>https://humearth.org/q/north-carolina</id>
@@ -382,29 +406,5 @@
     <published>2026-12-13T00:00:00Z</published>
     <updated>2026-12-13T00:00:00Z</updated>
     <summary>Not much: about 33 phone charges a year for a child asking 10 questions every school day. AI videos and thinking modes use far more.</summary>
-  </entry>
-  <entry>
-    <title>What can I actually do about AI’s energy use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/what-can-i-do" />
-    <id>https://humearth.org/q/what-can-i-do</id>
-    <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Partly. Skip AI videos you don’t need: one short clip can use as much as about 270 typical questions. Everyday questions are small. The biggest choices are made by companies and planners, but you have a say.</summary>
-  </entry>
-  <entry>
-    <title>Are data centres using up the Phoenix area’s water?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/phoenix-water" />
-    <id>https://humearth.org/q/phoenix-water</id>
-    <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
-    <summary>No. Farming there uses hundreds of times more water than data centres use on site. Even if they grow tenfold, and counting the power plants that feed them, farming would still use about 10 times as much.</summary>
-  </entry>
-  <entry>
-    <title>Are data centres pushing up electricity bills in Ireland?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/ireland-bills" />
-    <id>https://humearth.org/q/ireland-bills</id>
-    <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Probably a little. One model, commissioned by campaign groups, says an average home paid about €360 extra from 2015 to 2023. No official body has put a figure on it.</summary>
   </entry>
 </feed>

@@ -1,5 +1,5 @@
 {
-  "contentHash": "2cffa7fc13da5054",
+  "contentHash": "d5e0f6d0d1eda78e",
   "builtAt": "2027-01-02",
   "launch": "2026-10-18",
   "deck": [
@@ -346,6 +346,24 @@
       "q": "Data centres in Pennsylvania: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Pennsylvania Philadelphia Pittsburgh Scranton Allentown Harrisburg Berwick Salem Township Falls Township Homer City Archbald Erie"
+    },
+    {
+      "href": "/place/iowa",
+      "q": "Data centres in Iowa: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Iowa Des Moines West Des Moines Altoona Council Bluffs Cedar Rapids Linn County Waukee Davenport Sioux City Iowa City"
+    },
+    {
+      "href": "/place/nebraska",
+      "q": "Data centres in Nebraska: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Nebraska Omaha Lincoln, Nebraska Papillion Sarpy County Kearney North Platte Grand Island"
+    },
+    {
+      "href": "/place/nevada",
+      "q": "Data centres in Nevada: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Nevada Las Vegas Reno Henderson Lake Tahoe Sparks Carson City Boulder City Storey County"
     },
     {
       "href": "/place/north-carolina",
@@ -1218,7 +1236,11 @@
     "pn_kansas",
     "pn_tangible",
     "nc_653",
-    "nc_settle"
+    "nc_settle",
+    "ia_meta",
+    "ne_345",
+    "ne_13",
+    "ne_owned"
   ],
   "answers": [
     {
@@ -4885,6 +4907,144 @@
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In neighbouring Malaysia, now one of Asia’s busiest places for data centres, the share is far higher.",
       "you": false,
       "share": "Nobody has published how much of Thailand’s electricity data centres use. 16 sites were using about a seventh of the power they had signed up for."
+    },
+    {
+      "slug": "iowa",
+      "q": "How much of Iowa’s electricity do data centres use, and who pays?",
+      "cat": "Near you",
+      "keys": "iowa ia des moines west altoona council bluffs cedar rapids linn county waukee palo clinton davenport sioux city meta facebook google microsoft apple qts midamerican alliant rob sand tax break moratorium pause rate bill water state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "Meta has one data-centre site in Altoona, Iowa. How much more electricity did it use in 2025 than in 2021?",
+        "options": [
+          "About the same",
+          "About 2.2 times as much",
+          "About 5 times as much",
+          "About 10 times as much"
+        ],
+        "right": 1
+      },
+      "result": "About 13.8% to 14.7% in 2024, by one estimate: among the highest shares in the US",
+      "reveal": "It used about 2.1 TWh in 2025, by Meta’s own figures. That is about 3.9% of all the electricity sold in Iowa in 2024 (Hum’s arithmetic).",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In Virginia it was about 31% in 2025, by the state’s own estimate.",
+      "you": false,
+      "share": "Data centres used about 13.8% to 14.7% of Iowa’s electricity in 2024, by one estimate. Who pays for the growth is being decided now.",
+      "points": {
+        "title": "Share of electricity used by data centres: Iowa, the US and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 14.3,
+            "label": "Iowa, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "ia_ch"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nebraska",
+      "q": "How much of Nebraska’s electricity do data centres use, and who pays?",
+      "cat": "Near you",
+      "keys": "nebraska ne omaha lincoln papillion sarpy county springfield kearney north platte oppd nppd les public power meta facebook google mara crypto coal north omaha pillen tax break moratorium pause rate bill water irrigation state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "In 2018, data centres used 1% of the electricity sold by Omaha’s public power company. What was it in 2024?",
+        "options": [
+          "2%",
+          "8%",
+          "21%",
+          "50%"
+        ],
+        "right": 2
+      },
+      "result": "About 13.3% to 13.8% in 2024, by one estimate. Big sites now have to report",
+      "reveal": "By 2035 the company expects 41%. It is public, so there are no shareholders to carry a loss.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In Virginia it was about 31% in 2025, by the state’s own estimate.",
+      "you": false,
+      "share": "Data centres used about 13.3% to 13.8% of Nebraska’s electricity in 2024, by one estimate. In Omaha it was 21% of what the public power company sold.",
+      "points": {
+        "title": "Share of electricity used by data centres: Nebraska, the US and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 13.6,
+            "label": "Nebraska, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "ne_ch"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nevada",
+      "q": "How much of Nevada’s electricity do data centres use, and who pays?",
+      "cat": "Near you",
+      "keys": "nevada nv las vegas reno henderson sparks storey county tahoe reno industrial center lake tahoe liberty utilities nv energy sierra pacific power switch google apple tract boulder city fort churchill gas plants tax break abatement moratorium pause rate bill water state usa america",
+      "type": "how-much",
+      "guess": {
+        "prompt": "In 2025, data centres took 5% of the electricity that NV Energy, Nevada’s main power company, sold. What does it expect for 2046?",
+        "options": [
+          "8%",
+          "20%",
+          "64%",
+          "95%"
+        ],
+        "right": 2
+      },
+      "result": "About 11.2% to 12.7% in 2024, by one estimate. The main power company says 5% of its sales",
+      "reveal": "That is a forecast, from the plan it gave to the state regulator. Many of the projects behind it may never be built.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In Virginia it was about 31% in 2025, by the state’s own estimate.",
+      "you": false,
+      "share": "Data centres used about 11.2% to 12.7% of Nevada’s electricity in 2024, by one estimate. Its main power company says 5% of what it sold in 2025, and expects 64% by 2046.",
+      "points": {
+        "title": "Share of electricity used by data centres: Nevada, the US and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 12,
+            "label": "Nevada, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "nv_ch"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      }
     },
     {
       "slug": "north-carolina",

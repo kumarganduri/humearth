@@ -17081,6 +17081,742 @@
       "retrieved": "2027-01-02",
       "kind": "company_claim",
       "checked": "page"
+    },
+    "ia_ch": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence, 2026 update, Figure 10, a chart of each state’s share, crypto mining included (EPRI prints no values: Hum measured the dots, to within about 0.2 points)",
+      "quote": "Iowa: 13.8% to 14.7% in 2024, 20.9% to 32.1% by 2030",
+      "url": "https://restservice.epri.com/publicdownload/000000003002034696/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "ia_epri": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence: Analyzing Artificial Intelligence and Data Center Energy Consumption, white paper, May 2024 (data-centre electricity consumption in MWh and share of the state’s electricity consumption; these two columns are 2023)",
+      "quote": "Iowa 6,193,320 11.43%",
+      "url": "https://restservice.epri.com/publicdownload/000000003002028905/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ia_sales": {
+      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 edition; the page always shows the newest month (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops and offices, then industry)",
+      "quote": "Iowa 12,738 12,664 11,518 11,448 26,940 24,973",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "ia_total": {
+      "publisher": "US Energy Information Administration, Iowa electricity profile 2024",
+      "quote": "Total retail sales (megawatthours) 54,930,422",
+      "url": "https://www.eia.gov/electricity/state/iowa/",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ne_ch": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence, 2026 update, Figure 10, a chart of each state’s share, crypto mining included (EPRI prints no values: Hum measured the dots, to within about 0.2 points)",
+      "quote": "Nebraska: 13.3% to 13.8% in 2024, 21.7% to 25.9% by 2030",
+      "url": "https://restservice.epri.com/publicdownload/000000003002034696/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "ne_epri": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence: Analyzing Artificial Intelligence and Data Center Energy Consumption, white paper, May 2024 (data-centre electricity consumption in MWh and share of the state’s electricity consumption; these two columns are 2023)",
+      "quote": "Nebraska 3,959,520 11.70%",
+      "url": "https://restservice.epri.com/publicdownload/000000003002028905/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ne_sales": {
+      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 edition; the page always shows the newest month (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
+      "quote": "Nebraska 9,020 8,969 14,873 12,374",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "ne_total": {
+      "publisher": "US Energy Information Administration, Nebraska electricity profile 2024",
+      "quote": "Total retail sales (megawatthours) 35,191,045",
+      "url": "https://www.eia.gov/electricity/state/nebraska/",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nv_ch": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence, 2026 update, Figure 10, a chart of each state’s share, crypto mining included (EPRI prints no values: Hum measured the dots, to within about 0.2 points)",
+      "quote": "Nevada: 11.2% to 12.7% in 2024, 18.5% to 39% by 2030",
+      "url": "https://restservice.epri.com/publicdownload/000000003002034696/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "nv_epri": {
+      "publisher": "EPRI (Electric Power Research Institute), Powering Intelligence: Analyzing Artificial Intelligence and Data Center Energy Consumption, white paper, May 2024 (data-centre electricity consumption in MWh and share of the state’s electricity consumption; these two columns are 2023)",
+      "quote": "Nevada 3,416,707 8.69%",
+      "url": "https://restservice.epri.com/publicdownload/000000003002028905/0/Product",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "nv_total": {
+      "publisher": "US Energy Information Administration, Nevada electricity profile 2024",
+      "quote": "Total retail sales (megawatthours) 40,664,639",
+      "url": "https://www.eia.gov/electricity/state/nevada/",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ia_meta": {
+      "publisher": "Meta, 2026 Sustainability Report, electricity used at its site in Altoona, Iowa, in MWh, 2021 to 2025",
+      "quote": "Altoona (IA) 950,705 1,043,606 1,243,306 1,585,392 2,124,570",
+      "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "ia_grist": {
+      "publisher": "Grist, 2026, on a study by Guidi and others of the largest data centres only, May 2024 to April 2025",
+      "quote": "In Virginia and Iowa, data centers consumed 15.5 and 13.1 percent, respectively",
+      "url": "https://grist.org/energy/data-centers-use-2-of-us-electricity-in-some-states-the-share-is-far-higher/",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "ia_50": {
+      "publisher": "KXEL (radio, Waterloo), 9 December 2026",
+      "quote": "The proposed tariff would apply to customers with more than 50 megawatts of demand.",
+      "url": "https://kxel.com/news/2026/12/09/midamerican-energy-seeks-to-shield-utility-customers-from-data-center-energy-costs",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_feb": {
+      "publisher": "KXEL (radio, Waterloo), 9 December 2026",
+      "quote": "to be effective Feb. 1, 2027",
+      "url": "https://kxel.com/news/2026/12/09/midamerican-energy-seeks-to-shield-utility-customers-from-data-center-energy-costs",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_oca": {
+      "publisher": "KXEL (radio, Waterloo), 9 December 2026",
+      "quote": "The Office of Consumer Advocate has filed a conditional objection",
+      "url": "https://kxel.com/news/2026/12/09/midamerican-energy-seeks-to-shield-utility-customers-from-data-center-energy-costs",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_300": {
+      "publisher": "KTTC (TV news), 9 December 2026, on MidAmerican’s proposal",
+      "quote": "a customer requiring 1,000 megawatts of electricity would pay $300 million each year to MidAmerican’s system",
+      "url": "https://www.kttc.com/2026/12/09/midamerican-energy-wants-large-customers-pay-electricity-infrastructure-improvements/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_ibce": {
+      "publisher": "KCRG (TV news, Cedar Rapids), 11 September 2026, quoting the director of Iowa Business for Clean Energy",
+      "quote": "nor do they need to prove the data center rates will cover the cost before these plants are built",
+      "url": "https://www.kcrg.com/2026/09/11/clean-energy-group-calls-more-public-scrutiny-data-center-energy-costs/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_alliant": {
+      "publisher": "KCRG (TV news, Cedar Rapids), 11 September 2026, quoting Alliant Energy",
+      "quote": "existing customers will not pay for new large-energy-user growth",
+      "url": "https://www.kcrg.com/2026/09/11/clean-energy-group-calls-more-public-scrutiny-data-center-energy-costs/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_both": {
+      "publisher": "Iowa Public Radio, 31 December 2026",
+      "quote": "called for ending state tax breaks for data centers and requiring developers to cover their own utility costs",
+      "url": "https://www.iowapublicradio.org/state-government-news/2026-12-31/iowas-data-center-boom-is-prompting-bipartisan-calls-for-regulation-how-far-will-lawmakers-go",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_session": {
+      "publisher": "Iowa Public Radio, 31 December 2026",
+      "quote": "the Iowa legislative session that begins Jan. 11",
+      "url": "https://www.iowapublicradio.org/state-government-news/2026-12-31/iowas-data-center-boom-is-prompting-bipartisan-calls-for-regulation-how-far-will-lawmakers-go",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_pays": {
+      "publisher": "KXEL (radio, Waterloo), 9 December 2026, on MidAmerican’s proposal",
+      "quote": "would have to pay for any new generation, transmission or other infrastructure",
+      "url": "https://kxel.com/news/2026/12/09/midamerican-energy-seeks-to-shield-utility-customers-from-data-center-energy-costs",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_rev": {
+      "publisher": "KCRG (TV news, Cedar Rapids), 11 September 2026, quoting Alliant Energy",
+      "quote": "not included in customer rates unless and until they are reviewed in a future rate proceeding",
+      "url": "https://www.kcrg.com/2026/09/11/clean-energy-group-calls-more-public-scrutiny-data-center-energy-costs/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_appr": {
+      "publisher": "KCRG (TV news, Cedar Rapids), 11 September 2026, on what Alliant Energy says of its prices for data centres",
+      "quote": "are “reviewed and approved” by the IUC",
+      "url": "https://www.kcrg.com/2026/09/11/clean-energy-group-calls-more-public-scrutiny-data-center-energy-costs/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_lahn": {
+      "publisher": "Iowa Public Radio, 31 December 2026",
+      "quote": "Both Democratic Gov.-elect Rob Sand and Republican gubernatorial nominee Zach Lahn",
+      "url": "https://www.iowapublicradio.org/state-government-news/2026-12-31/iowas-data-center-boom-is-prompting-bipartisan-calls-for-regulation-how-far-will-lawmakers-go",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_half": {
+      "publisher": "WHO (TV news, Des Moines), on Yahoo News, October 2026, on the Iowa AI Coalition’s count",
+      "quote": "nearly half of Iowa’s counties have passed some sort of moratorium",
+      "url": "https://www.yahoo.com/news/us/articles/nearly-half-iowa-counties-pass-003732685.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_uninc": {
+      "publisher": "Iowa Public Radio, 31 December 2026, on Linn County",
+      "quote": "an 18-month moratorium on new applications to rezone unincorporated land for large-scale data centers",
+      "url": "https://www.iowapublicradio.org/state-government-news/2026-12-31/iowas-data-center-boom-is-prompting-bipartisan-calls-for-regulation-how-far-will-lawmakers-go",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_linn": {
+      "publisher": "Iowa Public Radio, 31 December 2026, on Linn County",
+      "quote": "The moratorium runs through Jan. 1, 2028.",
+      "url": "https://www.iowapublicradio.org/state-government-news/2026-12-31/iowas-data-center-boom-is-prompting-bipartisan-calls-for-regulation-how-far-will-lawmakers-go",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_notyet": {
+      "publisher": "KCCI (TV news, Des Moines), 1 January 2027",
+      "quote": "Republican leaders have not committed to ending their tax breaks",
+      "url": "https://www.kcci.com/article/what-gov-elect-rob-sand-wants-to-accomplish-in-2027-and-what-could-stand-in-his-way/74820437",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ia_cb": {
+      "publisher": "Radio Iowa, 18 June 2026",
+      "quote": "The Council Bluffs City Council has rejected a year-long pause on approving data center projects",
+      "url": "https://www.radioiowa.com/2026/06/18/council-bluffs-city-council-rejects-data-center-moratorium/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_law": {
+      "publisher": "Nebraska Legislature, Unicameral Update, 15 May 2026, on LB1111, which became part of LB1010",
+      "quote": "requires the owner or operator of a data center to submit an annual report",
+      "url": "https://update.legislature.ne.gov/?p=41158",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ne_full": {
+      "publisher": "Nebraska Legislature, Unicameral Update, 15 May 2026, on what the law lets power companies ask for",
+      "quote": "requiring data centers to pay the full cost of providing their electric service",
+      "url": "https://update.legislature.ne.gov/?p=41158",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ne_meta": {
+      "publisher": "State of Nebraska, slides for its data-centre task force, 20 October 2026, from the companies’ reports (MWh a year)",
+      "quote": "Meta (Raven Northbrook, LLC) Omaha (Sarpy) 1,674,619",
+      "url": "https://dwee.nebraska.gov/sites/default/files/about/Data%20Center%20Task%20Force/2026.10.20_TaskForcePresentationCombined-FINAL.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "ne_mara": {
+      "publisher": "KOLN (TV news, Lincoln), 29 October 2026, on MARA’s site in Kearney",
+      "quote": "786,878 megawatt-hour",
+      "url": "https://www.1011now.com/2026/10/29/data-centers-decoded-water-electricity-usage-put-into-context/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_water": {
+      "publisher": "KOLN (TV news, Lincoln), 29 October 2026, on Meta’s site",
+      "quote": "Withdrawal: 36 million gallons",
+      "url": "https://www.1011now.com/2026/10/29/data-centers-decoded-water-electricity-usage-put-into-context/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_rely": {
+      "publisher": "Flatwater Free Press, 23 December 2026, on what OPPD’s managers say",
+      "quote": "there could be an increased risk to reliability",
+      "url": "https://flatwaterfreepress.org/oppd-may-keep-burning-coal-in-north-omaha-until-2032-years-longer-than-previously-suggested/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_2014": {
+      "publisher": "Flatwater Free Press, 23 December 2026",
+      "quote": "Two coal units remain in operation despite a 2014 plan to retire coal operations.",
+      "url": "https://flatwaterfreepress.org/oppd-may-keep-burning-coal-in-north-omaha-until-2032-years-longer-than-previously-suggested/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_claim": {
+      "publisher": "Gadget Review, 2026",
+      "quote": "figures that Google-affiliated entities had claimed as confidential trade secrets",
+      "url": "https://www.gadgetreview.com/botched-redactions-expose-googles-nebraska-data-center-water-use-and-electricity-demand",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_drop": {
+      "publisher": "KOLN (TV news, Lincoln), 29 October 2026, quoting Aaron Young, a geologist at the University of Nebraska-Lincoln",
+      "quote": "In comparison with how much water we use for irrigation, the data center water use is really a drop in the bucket.",
+      "url": "https://www.1011now.com/2026/10/29/data-centers-decoded-water-electricity-usage-put-into-context/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_21": {
+      "publisher": "Nebraska Public Media, 26 December 2025, on the Omaha Public Power District",
+      "quote": "In 2018, data centers used 1% of the electricity sold by the utility. In 2024, they used 21%",
+      "url": "https://nebraskapublicmedia.org/en/news/news-articles/nebraskans-cope-with-rising-demand-prices-for-electricity/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_41": {
+      "publisher": "Nebraska Public Media, 26 December 2025, on the Omaha Public Power District",
+      "quote": "by 2035, data centers are projected to account for 41% of OPPD’s electricity sales",
+      "url": "https://nebraskapublicmedia.org/en/news/news-articles/nebraskans-cope-with-rising-demand-prices-for-electricity/",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "ne_eat": {
+      "publisher": "Flatwater Free Press, October 2026",
+      "quote": "OPPD’s ratepayers will likely have to eat the cost",
+      "url": "https://flatwaterfreepress.org/the-omaha-area-is-running-low-on-power-capacity-that-could-harm-nebraskas-ability-to-grow/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_100": {
+      "publisher": "Flatwater Free Press, October 2026",
+      "quote": "less than 100 megawatts of available power capacity for new or expanding large customers for the next few years",
+      "url": "https://flatwaterfreepress.org/the-omaha-area-is-running-low-on-power-capacity-that-could-harm-nebraskas-ability-to-grow/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_345": {
+      "publisher": "Omaha Public Power District, December 2026, on its prices from 1 January 2027",
+      "quote": "Residential customers will see a 3% increase, or $3.45 on an average $115 bill.",
+      "url": "https://oppdthewire.com/oppd-board-approves-3-4-billion-budget-and-rate-plan-for-2027/",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "ne_13": {
+      "publisher": "Omaha Public Power District, December 2026, on its prices from 1 January 2027",
+      "quote": "Hyperscale customers that use huge amounts of electricity will see an average increase of 13%.",
+      "url": "https://oppdthewire.com/oppd-board-approves-3-4-billion-budget-and-rate-plan-for-2027/",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "ne_519": {
+      "publisher": "KOLN (TV news, Lincoln), 20 July 2026, with figures from the governor’s office",
+      "quote": "Nebraska data centers have received $519M in property tax exemptions since 2021",
+      "url": "https://www.1011now.com/2026/07/20/nebraska-data-centers-have-received-519m-property-tax-exemptions-since-2021/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_owned": {
+      "publisher": "Nebraska Public Power District, read on 2 January 2027",
+      "quote": "There are no stockholders and thus no profit motive.",
+      "url": "https://www.nppd.com/powering-nebraska/public-power",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "ne_denies": {
+      "publisher": "Nebraska Public Media, 26 December 2025, on OPPD’s finance chief",
+      "quote": "denied that data centers’ skyrocketing demand for power is driving up residential rates",
+      "url": "https://nebraskapublicmedia.org/en/news/news-articles/nebraskans-cope-with-rising-demand-prices-for-electricity/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_keep": {
+      "publisher": "North Platte Post, July 2026, on the governor’s order",
+      "quote": "previously approved projects are not affected",
+      "url": "https://northplattepost.com/posts/a9b50f59-5d7e-43e2-9d0c-8774fa00ca4a",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_10mw": {
+      "publisher": "State of Nebraska, slides for its data-centre task force, 20 October 2026, on who must report",
+      "quote": "a peak electricity demand of 10 MW or more",
+      "url": "https://dwee.nebraska.gov/sites/default/files/about/Data%20Center%20Task%20Force/2026.10.20_TaskForcePresentationCombined-FINAL.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "ne_delay": {
+      "publisher": "Flatwater Free Press, 23 December 2026, on OPPD",
+      "quote": "has already repeatedly delayed plans to convert the North Omaha plant to cleaner natural gas",
+      "url": "https://flatwaterfreepress.org/oppd-may-keep-burning-coal-in-north-omaha-until-2032-years-longer-than-previously-suggested/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_givers": {
+      "publisher": "North Platte Post, July 2026, quoting Governor Jim Pillen",
+      "quote": "We need to make sure that we attract givers, not takers",
+      "url": "https://northplattepost.com/posts/a9b50f59-5d7e-43e2-9d0c-8774fa00ca4a",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_walz": {
+      "publisher": "Nebraska Public Media, July 2026, quoting Lynne Walz",
+      "quote": "Less than four months ago, he was lobbying senators to pass these same incentives",
+      "url": "https://nebraskapublicmedia.org/en/news/news-articles/pillen-ends-tax-incentives-for-data-center-developers-building-in-nebraska/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_coal": {
+      "publisher": "Flatwater Free Press, 23 December 2026",
+      "quote": "OPPD’s North Omaha Station could keep burning coal through 2032 as the utility weighs yet another delay.",
+      "url": "https://flatwaterfreepress.org/oppd-may-keep-burning-coal-in-north-omaha-until-2032-years-longer-than-previously-suggested/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_dozen": {
+      "publisher": "Nebraska Public Media, August 2026",
+      "quote": "More than a dozen Nebraska counties have approved moratoriums on data centers",
+      "url": "https://nebraskapublicmedia.org/en/news/news-articles/lancaster-county-halts-plans-for-data-center-moratorium/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ne_secret": {
+      "publisher": "State of Nebraska, slides for its data-centre task force, 20 October 2026",
+      "quote": "Redacted",
+      "url": "https://dwee.nebraska.gov/sites/default/files/about/Data%20Center%20Task%20Force/2026.10.20_TaskForcePresentationCombined-FINAL.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_5": {
+      "publisher": "KTNV (TV news, Las Vegas), 2026, on NV Energy’s filing",
+      "quote": "in 2025 data centers accounted for just 5% of NV Energy’s total power sales",
+      "url": "https://www.ktnv.com/news/nevadas-unprecedented-data-center-boom-comes-with-a-massive-power-bill",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_64": {
+      "publisher": "KTNV (TV news, Las Vegas), 2026, on NV Energy’s filing",
+      "quote": "By 2046, data centers are projected to account for a whopping 64%.",
+      "url": "https://www.ktnv.com/news/nevadas-unprecedented-data-center-boom-comes-with-a-massive-power-bill",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "nv_others": {
+      "publisher": "US Energy Information Administration, Nevada electricity profile 2024 (electricity that customers buy from companies other than the one that owns the wires)",
+      "quote": "Energy-only provider sales 6,636,032",
+      "url": "https://www.eia.gov/electricity/state/nevada/",
+      "retrieved": "2027-01-02",
+      "kind": "measured",
+      "checked": "page"
+    },
+    "nv_14": {
+      "publisher": "Great Basin Sun, 2026, on what NV Energy told the state regulator",
+      "quote": "as much as 14,080 megawatts (MW) of potential demand",
+      "url": "https://www.greatbasinsun.com/article/1097,powering-nevada-who-uses-all-this-power",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_4596": {
+      "publisher": "Great Basin Sun, 2026, on what NV Energy told the state regulator",
+      "quote": "another 4,596 MW represents the estimated full buildout of projects with signed line-extension agreements",
+      "url": "https://www.greatbasinsun.com/article/1097,powering-nevada-who-uses-all-this-power",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_order": {
+      "publisher": "Southwest Energy Efficiency Project (a campaign group), 29 December 2026",
+      "quote": "The Commission approved the construction of major new gas-fired generation capacity at Fort Churchill as part of NV Energy’s long-term energy plan.",
+      "url": "https://www.swenergy.org/pucn-authorizes-new-gas-fired-power-plants/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_risk": {
+      "publisher": "Southwest Energy Efficiency Project (a campaign group), 29 December 2026",
+      "quote": "creates a real risk that families will be left paying for plants we don’t need",
+      "url": "https://www.swenergy.org/pucn-authorizes-new-gas-fired-power-plants/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_5bn": {
+      "publisher": "MGRID (a trade news site), 1 January 2027",
+      "quote": "The gas plants alone cost about $5 billion.",
+      "url": "https://mgrid.org/2027/01/01/nevada-approves-5-4-gw-of-batteries-and-5-billion-of-gas-plants-that-nv-energy-would-not-need-without-big-new-loads/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_20y": {
+      "publisher": "MGRID (a trade news site), 1 January 2027, on what large customers must sign",
+      "quote": "The temporary contract runs for 20 years. It includes minimum payments, an early termination charge and a fee of $2 per MWh.",
+      "url": "https://mgrid.org/2027/01/01/nevada-approves-5-4-gw-of-batteries-and-5-billion-of-gas-plants-that-nv-energy-would-not-need-without-big-new-loads/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_brown": {
+      "publisher": "MGRID (a trade news site), 1 January 2027, quoting Commissioner Randy Brown",
+      "quote": "costs caused by large-load customers are borne by those customers",
+      "url": "https://mgrid.org/2027/01/01/nevada-approves-5-4-gw-of-batteries-and-5-billion-of-gas-plants-that-nv-energy-would-not-need-without-big-new-loads/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_short": {
+      "publisher": "MGRID (a trade news site), 1 January 2027",
+      "quote": "NV Energy says the order “falls short” and plans to ask for changes.",
+      "url": "https://mgrid.org/2027/01/01/nevada-approves-5-4-gw-of-batteries-and-5-billion-of-gas-plants-that-nv-energy-would-not-need-without-big-new-loads/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_49": {
+      "publisher": "California Public Utilities Commission, July 2026",
+      "quote": "Liberty serves approximately 49,000 electric customers in and around the California side of the Lake Tahoe Basin",
+      "url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M610/K428/610428411.PDF",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_later": {
+      "publisher": "California Public Utilities Commission, July 2026, on when NV Energy stops supplying Liberty",
+      "quote": "when NV Energy’s new Greenlink-West transmission line is operational, or December 2027, whichever is later",
+      "url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M610/K428/610428411.PDF",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "nv_led": {
+      "publisher": "California Public Utilities Commission, July 2026, on new large customers such as data centres",
+      "quote": "This additional demand is what led NV Energy to terminate its service agreement with Liberty.",
+      "url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M610/K428/610428411.PDF",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_not": {
+      "publisher": "T&D World (a trade magazine), 2026, quoting NV Energy",
+      "quote": "Data centers did not influence this decision.",
+      "url": "https://www.tdworld.com/utility-business/article/55379858/are-lake-tahoe-residents-really-losing-electricity-supply-to-data-center-hyperscalers",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_nolose": {
+      "publisher": "T&D World (a trade magazine), 2026, on what NV Energy says",
+      "quote": "no customers will lose power as a result of this transition",
+      "url": "https://www.tdworld.com/utility-business/article/55379858/are-lake-tahoe-residents-really-losing-electricity-supply-to-data-center-hyperscalers",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_052": {
+      "publisher": "The Nevada Independent, on Carson Now, 13 December 2026, on the Las Vegas area",
+      "quote": "data centers made up 0.52 percent of the community’s total water use last year",
+      "url": "https://www.carsonnow.org/12/13/2026/worried-over-how-much-water-data-centers-use-heres-why-nevada-water-managers-arent",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_bell": {
+      "publisher": "The Nevada Independent, on Carson Now, 13 December 2026, on Google in Henderson",
+      "quote": "about 1,241 acre-feet in 2025, more than the Bellagio",
+      "url": "https://www.carsonnow.org/12/13/2026/worried-over-how-much-water-data-centers-use-heres-why-nevada-water-managers-arent",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_cool": {
+      "publisher": "The Nevada Independent, on Carson Now, 13 December 2026, on the Las Vegas area",
+      "quote": "Since 2023, the valley has barred evaporative cooling for all new development",
+      "url": "https://www.carsonnow.org/12/13/2026/worried-over-how-much-water-data-centers-use-heres-why-nevada-water-managers-arent",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_reno": {
+      "publisher": "The Nevada Independent, on Carson Now, 13 December 2026, on Reno’s city council",
+      "quote": "a moratorium on new data center permits through Aug. 31, 2027, or until new regulations are adopted, whichever comes first",
+      "url": "https://www.carsonnow.org/12/13/2026/worried-over-how-much-water-data-centers-use-heres-why-nevada-water-managers-arent",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_537": {
+      "publisher": "The Nevada Independent, 2026",
+      "quote": "local governments missed out on more than $537 million in sales and use tax revenues",
+      "url": "https://thenevadaindependent.com/article/have-data-center-tax-breaks-helped-nevadas-economy-heres-what-we-found",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_137": {
+      "publisher": "The Nevada Independent, December 2026",
+      "quote": "sign off on more than $137 million this week in estimated tax abatements for data centers",
+      "url": "https://thenevadaindependent.com/article/nevada-officials-want-to-reform-data-center-tax-breaks-the-state-just-gave-out-137m-more",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_ford": {
+      "publisher": "The Nevada Independent, December 2026, on Aaron Ford, the next governor",
+      "quote": "with a pledge to pause Nevada’s data center tax break program",
+      "url": "https://thenevadaindependent.com/article/nevada-officials-want-to-reform-data-center-tax-breaks-the-state-just-gave-out-137m-more",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_mix": {
+      "publisher": "MGRID (a trade news site), 1 January 2027",
+      "quote": "It adds 5,405 MW of batteries, about 4,550 MW of renewable power and 1,223 MW of gas turbines.",
+      "url": "https://mgrid.org/2027/01/01/nevada-approves-5-4-gw-of-batteries-and-5-billion-of-gas-plants-that-nv-energy-would-not-need-without-big-new-loads/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_stop": {
+      "publisher": "MGRID (a trade news site), 1 January 2027",
+      "quote": "The Nevada contract is a stopgap until the commission approves a permanent rate for large customers.",
+      "url": "https://mgrid.org/2027/01/01/nevada-approves-5-4-gw-of-batteries-and-5-billion-of-gas-plants-that-nv-energy-would-not-need-without-big-new-loads/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_doubt": {
+      "publisher": "MGRID (a trade news site), 1 January 2027, on NV Energy’s objection",
+      "quote": "It says the commission changed the process that decides which data center projects go ahead.",
+      "url": "https://mgrid.org/2027/01/01/nevada-approves-5-4-gw-of-batteries-and-5-billion-of-gas-plants-that-nv-energy-would-not-need-without-big-new-loads/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_slides": {
+      "publisher": "MGRID (a trade news site), 1 January 2027, on the gas plants",
+      "quote": "none of them would be needed by 2032 without new and accelerated requests from large customers",
+      "url": "https://mgrid.org/2027/01/01/nevada-approves-5-4-gw-of-batteries-and-5-billion-of-gas-plants-that-nv-energy-would-not-need-without-big-new-loads/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_years": {
+      "publisher": "Southwest Energy Efficiency Project (a campaign group), 29 December 2026",
+      "quote": "NV Energy’s 2027–2046 Integrated Resource Plan",
+      "url": "https://www.swenergy.org/pucn-authorizes-new-gas-fired-power-plants/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_if": {
+      "publisher": "The Nevada Independent, 2026, on the $537 million",
+      "quote": "how much more money could have been collected if the abatements were not in effect and the companies still had active operations",
+      "url": "https://thenevadaindependent.com/article/have-data-center-tax-breaks-helped-nevadas-economy-heres-what-we-found",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_lomb": {
+      "publisher": "The Nevada Independent, December 2026, on Governor Joe Lombardo’s order of September 2026",
+      "quote": "It requires companies to cover their own power costs",
+      "url": "https://thenevadaindependent.com/article/nevada-officials-want-to-reform-data-center-tax-breaks-the-state-just-gave-out-137m-more",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_audit": {
+      "publisher": "The Nevada Independent, December 2026, on Aaron Ford",
+      "quote": "would pause approving new data center tax breaks pending state audits",
+      "url": "https://thenevadaindependent.com/article/nevada-officials-want-to-reform-data-center-tax-breaks-the-state-just-gave-out-137m-more",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_22": {
+      "publisher": "KTNV (TV news, Las Vegas), 2026, on a report by the Desert Research Institute",
+      "quote": "data centers consumed 22% of Nevada’s electricity generation capacity in 2024",
+      "url": "https://www.ktnv.com/news/nevadas-unprecedented-data-center-boom-comes-with-a-massive-power-bill",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "nv_71": {
+      "publisher": "The Nevada Independent, November 2026, on Boulder City",
+      "quote": "With nearly 71 percent of voters saying no",
+      "url": "https://thenevadaindependent.com/article/did-anger-over-data-centers-lead-to-nevadas-blue-tsunami/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tx_resume": {
+      "publisher": "Utility Dive, December 2026, on ERCOT",
+      "quote": "the grid operator said it plans to resume work on the Batch Zero study in January",
+      "url": "https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "tx_tceq": {
+      "publisher": "ABC13 (TV news, Houston), 20 November 2026",
+      "quote": "has resumed approving data center permits",
+      "url": "https://abc13.com/story/20057236/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "ny_million": {
+      "publisher": "WCAX (TV news, Vermont), 24 December 2026, on sites of 36 MW or more",
+      "quote": "contribute at least $1 million per megawatt into a local community investment fund",
+      "url": "https://www.wcax.com/2026/12/24/hochul-signs-compromise-bill-regulating-massive-ai-data-centers-through-2027/?outputType=amp",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -19011,6 +19747,86 @@
       "text": "(2.4% + 2.8%) ÷ 2 = 2.6%",
       "expr": "(2.4+2.8)/2",
       "result": 2.6
+    },
+    "ia_twh": {
+      "text": "2,124,570 MWh = about 2.1 TWh",
+      "expr": "2124570/1000000",
+      "result": 2.12
+    },
+    "ia_double": {
+      "text": "2,124,570 MWh ÷ 950,705 MWh = about 2.2 times",
+      "expr": "2124570/950705",
+      "result": 2.23
+    },
+    "ia_part": {
+      "text": "2,124,570 MWh in 2025 ÷ 54,930,422 MWh sold in Iowa in 2024 = about 3.9%",
+      "expr": "2124570/54930422*100",
+      "result": 3.87
+    },
+    "ia_mid": {
+      "text": "(13.8% + 14.7%) ÷ 2 = about 14.3%",
+      "expr": "(13.8+14.7)/2",
+      "result": 14.25
+    },
+    "ia_rise": {
+      "text": "Businesses: 11,518 GWh ÷ 11,448 GWh = up about 0.6%",
+      "expr": "(11518/11448-1)*100",
+      "result": 0.61
+    },
+    "ia_ind": {
+      "text": "Industry: 26,940 GWh ÷ 24,973 GWh = up about 7.9%",
+      "expr": "(26940/24973-1)*100",
+      "result": 7.88
+    },
+    "ia_day": {
+      "text": "1,746.4 million gallons ÷ 365 days = about 4.8 million gallons a day",
+      "expr": "1746.4/365",
+      "result": 4.78
+    },
+    "ne_mid": {
+      "text": "(13.3% + 13.8%) ÷ 2 = about 13.6%",
+      "expr": "(13.3+13.8)/2",
+      "result": 13.55
+    },
+    "ne_twh": {
+      "text": "1,674,619 MWh = about 1.7 TWh",
+      "expr": "1674619/1000000",
+      "result": 1.67
+    },
+    "ne_part": {
+      "text": "1,674,619 MWh ÷ 35,191,045 MWh sold in Nebraska in 2024 = about 4.8%",
+      "expr": "1674619/35191045*100",
+      "result": 4.76
+    },
+    "ne_mara2": {
+      "text": "786,878 MWh = about 0.8 TWh",
+      "expr": "786878/1000000",
+      "result": 0.79
+    },
+    "ne_rise": {
+      "text": "Businesses: 14,873 GWh ÷ 12,374 GWh = up about 20%",
+      "expr": "(14873/12374-1)*100",
+      "result": 20.2
+    },
+    "nv_mid": {
+      "text": "(11.2% + 12.7%) ÷ 2 = about 12%",
+      "expr": "(11.2+12.7)/2",
+      "result": 11.95
+    },
+    "nv_six": {
+      "text": "6,636,032 MWh ÷ 40,664,639 MWh = about 16%",
+      "expr": "6636032/40664639*100",
+      "result": 16.3
+    },
+    "nv_gw": {
+      "text": "14,080 MW = about 14 GW",
+      "expr": "14080/1000",
+      "result": 14.08
+    },
+    "nv_gw2": {
+      "text": "4,596 MW = about 4.6 GW",
+      "expr": "4596/1000",
+      "result": 4.6
     }
   },
   "ladder": [
@@ -22369,7 +23185,7 @@
       "result": "About 6.4% to 7% in 2024, by one estimate, and growing fast",
       "plain": "About 6.4% to 7% in 2024, by one estimate. It is growing fast: requests to connect add up to about 5.5 times the main grid’s highest demand in 2024.",
       "reveal": "EPRI estimated 4.59% in 2023, or about 21.8 TWh. Its newer estimate for 2024 is 6.4% to 7%, with crypto mining counted in. Across the whole US the share was about 4.7% in 2024.",
-      "answer": "About 6.4% to 7% in 2024, by an estimate from EPRI, a US electricity research institute. It draws that in a chart, with crypto mining counted in, and Hum measured it. Its older report left crypto mining out, and said 4.59% for 2023. That is about 21.8 TWh (Hum’s arithmetic). Only Virginia’s data centres used more in 2023. But Texas industry uses so much power that its share is far below Virginia’s. It is growing fast. The US Energy Information Administration (EIA) says electricity consumption is growing faster in Texas than anywhere else in the US. ERCOT, the main Texas grid, carries 90% of the state’s load. In October 2024 the EIA forecast that ERCOT’s biggest flexible users, sites that can draw 75 megawatts or more, would use 54 billion kWh in 2025. That would be about 10% of the electricity consumed on ERCOT. This group counts crypto mines as well as data centres. In July 2025 the EIA forecast that demand on ERCOT would rise 7% in 2025 and 14% in 2026, as large data centres and crypto mines switch on. Far more is waiting. By September 2026, big users asking to connect to ERCOT added up to 474 GW, about 90% of it data centres, Utility Dive reported. That is about 5.5 times ERCOT’s highest demand in 2024, which was 86 GW. A GW measures power at one moment, not energy over a year, and a request is not a building. Texas passed a law in 2025, Senate Bill 6. It covers sites asking for more than 75 megawatts. They must pay towards the cost of connecting them, and share in power cuts when supply runs short. In 2026 the governor paused new data-centre connections and ordered an audit of the requests (EIA). ERCOT published it in December. The developers of 429 planned sites, crypto mines included, ask for about 177 GW, and two-thirds of the sites have no customer under contract yet, Utility Dive reported. By 2030 EPRI expects 12% to 23% of Texas’s electricity to go to data centres.",
+      "answer": "About 6.4% to 7% in 2024, by an estimate from EPRI, a US electricity research institute. It draws that in a chart, with crypto mining counted in, and Hum measured it. Its older report left crypto mining out, and said 4.59% for 2023. That is about 21.8 TWh (Hum’s arithmetic). Only Virginia’s data centres used more in 2023. But Texas industry uses so much power that its share is far below Virginia’s. It is growing fast. The US Energy Information Administration (EIA) says electricity consumption is growing faster in Texas than anywhere else in the US. ERCOT, the main Texas grid, carries 90% of the state’s load. In October 2024 the EIA forecast that ERCOT’s biggest flexible users, sites that can draw 75 megawatts or more, would use 54 billion kWh in 2025. That would be about 10% of the electricity consumed on ERCOT. This group counts crypto mines as well as data centres. In July 2025 the EIA forecast that demand on ERCOT would rise 7% in 2025 and 14% in 2026, as large data centres and crypto mines switch on. Far more is waiting. By September 2026, big users asking to connect to ERCOT added up to 474 GW, about 90% of it data centres, Utility Dive reported. That is about 5.5 times ERCOT’s highest demand in 2024, which was 86 GW. A GW measures power at one moment, not energy over a year, and a request is not a building. Texas passed a law in 2025, Senate Bill 6. It covers sites asking for more than 75 megawatts. They must pay towards the cost of connecting them, and share in power cuts when supply runs short. In 2026 the governor paused new data-centre connections and ordered an audit of the requests (EIA). ERCOT published it in December. The developers of 429 planned sites, crypto mines included, ask for about 177 GW, and two-thirds of the sites have no customer under contract yet, Utility Dive reported. That December ERCOT said it would go back to its study of the waiting projects in January. By 2030 EPRI expects 12% to 23% of Texas’s electricity to go to data centres.",
       "heads": [
         [
           "The US Energy Information",
@@ -22425,6 +23241,7 @@
         "Nobody meters every data centre in Texas and publishes the total. EPRI’s two estimates, for 2023 and 2024, can’t be set side by side, because only the newer one counts crypto mining.",
         "The EIA’s 10% is a forecast made in October 2024. It covers ERCOT, not all of Texas, and it counts every very large flexible user, crypto mines included. Hum has not found a published count of what data centres alone used in 2025.",
         "The 474 GW is a list of requests, not of data centres that exist. The EIA said in 2024 that when or if such planned sites come online is uncertain. ERCOT’s own files block automated readers, so Hum quotes a news report for this figure.",
+        "Whether the governor’s pause on connecting to the grid has ended. Hum found no report that says so. The state had started to approve environmental permits for data centres again by November 2026, after a separate pause.",
         "The 2030 range rests on projects that have been announced. Many of those are never built.",
         "Nobody publishes how much of this electricity goes to AI."
       ],
@@ -22460,7 +23277,9 @@
         "va_epri_row",
         "usshare_2024",
         "iea_15",
-        "tx_ch"
+        "tx_ch",
+        "tx_resume",
+        "tx_tceq"
       ],
       "lead": [
         "tx_ch"
@@ -28027,6 +28846,391 @@
       "searched": "2027-01-02"
     },
     {
+      "slug": "iowa",
+      "q": "How much of Iowa’s electricity do data centres use, and who pays?",
+      "guess": {
+        "prompt": "Meta has one data-centre site in Altoona, Iowa. How much more electricity did it use in 2025 than in 2021?",
+        "options": [
+          "About the same",
+          "About 2.2 times as much",
+          "About 5 times as much",
+          "About 10 times as much"
+        ],
+        "right": 1
+      },
+      "result": "About 13.8% to 14.7% in 2024, by one estimate: among the highest shares in the US",
+      "plain": "About one seventh in 2024, by one estimate. Few US states have a higher share. Who pays for new power lines and plants is being decided now.",
+      "reveal": "It used about 2.1 TWh in 2025, by Meta’s own figures. That is about 3.9% of all the electricity sold in Iowa in 2024 (Hum’s arithmetic).",
+      "answer": "About 13.8% to 14.7% in 2024, by an estimate from EPRI, a US electricity research institute. That counts crypto mining too. Its older report, without crypto, said 11.43% for 2023. Another study counted only the largest sites and got 13.1%, close behind Virginia’s 15.5%. EPRI expects 20.9% to 32.1% by 2030. Nobody measures the total. One site shows the size. Meta’s in Altoona used about 2.1 TWh in 2025, about 2.2 times as much as in 2021. That is about 3.9% of all the electricity sold in Iowa in 2024 (Hum’s arithmetic). In the first ten months of 2026, sales to industry rose by about 7.9%, and sales to shops, offices and other businesses by about 0.6%. Hum found nothing that says which of the two groups Iowa’s data centres are counted in. Who pays is being decided now. In December 2026 MidAmerican, a large power company there, asked the state regulator for new terms for customers of more than 50 megawatts, from 1 February 2027. They would pay for any new power plants and lines they need, and for a share of the ones it has. In its example, a customer of 1,000 megawatts would pay $300 million a year. The state’s consumer advocate filed a conditional objection, and asked for more time. Iowa Business for Clean Energy, a group, says Alliant, another large power company, doesn’t have to prove that data centres’ prices will cover the cost of new gas plants before they are built. Alliant says the regulator approves those prices, the cost of plants reaches bills only after a later review, and “existing customers will not pay” for big users’ growth. Tax breaks may end. Both main candidates for governor in 2026, Rob Sand, who won, and Zach Lahn, called for that. The Republican leaders in the state legislature had not agreed to it, and its session begins on 11 January 2027. On water, Google took in about 4.8 million gallons a day in Council Bluffs in 2025, more than at any other site it lists. That city turned down a pause on new data centres in June 2026. By October nearly half of Iowa’s counties had paused new data centres for a time, by one group’s count. Linn County’s pause, until 1 January 2028, covers only land outside its cities.",
+      "heads": [
+        [
+          "One site shows the",
+          "How big one site is"
+        ],
+        [
+          "Who pays is being",
+          "Who pays"
+        ],
+        [
+          "Tax breaks may end",
+          "Tax breaks"
+        ],
+        [
+          "On water, Google took",
+          "Water and pauses"
+        ]
+      ],
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In Virginia it was about 31% in 2025, by the state’s own estimate.",
+      "points": {
+        "title": "Share of electricity used by data centres: Iowa, the US and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 14.3,
+            "label": "Iowa, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "ia_ch"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much they really use. Nobody publishes a measured total for the state.",
+        "How much of MidAmerican’s or Alliant’s electricity goes to data centres. Hum found no figure from either.",
+        "What the tax breaks cost now. Hum found no official figure for the last few years.",
+        "Whether the regulator will accept MidAmerican’s plan. It had not decided when Hum last looked."
+      ],
+      "next": {
+        "deeper": "bills",
+        "bigger": "us-share",
+        "closer": "nebraska"
+      },
+      "share": "Data centres used about 13.8% to 14.7% of Iowa’s electricity in 2024, by one estimate. Who pays for the growth is being decided now.",
+      "cites": [
+        "ia_ch",
+        "ia_epri",
+        "ia_grist",
+        "ia_meta",
+        "ia_total",
+        "ia_sales",
+        "ia_50",
+        "ia_feb",
+        "ia_pays",
+        "ia_300",
+        "ia_oca",
+        "ia_ibce",
+        "ia_appr",
+        "ia_rev",
+        "ia_alliant",
+        "ia_lahn",
+        "ia_both",
+        "ia_notyet",
+        "ia_session",
+        "w_g_sites",
+        "ia_cb",
+        "ia_half",
+        "ia_uninc",
+        "ia_linn",
+        "va_plan_31",
+        "usshare_2024",
+        "iea_15"
+      ],
+      "lead": [
+        "ia_ch"
+      ],
+      "calcs": [
+        "ia_mid",
+        "ia_twh",
+        "ia_double",
+        "ia_part",
+        "ia_ind",
+        "ia_rise",
+        "ia_day"
+      ],
+      "keys": "iowa ia des moines west altoona council bluffs cedar rapids linn county waukee palo clinton davenport sioux city meta facebook google microsoft apple qts midamerican alliant rob sand tax break moratorium pause rate bill water state usa america",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "searched": "2027-01-02",
+      "type": "how-much",
+      "cat": "Near you",
+      "you": false,
+      "chips": []
+    },
+    {
+      "slug": "nebraska",
+      "q": "How much of Nebraska’s electricity do data centres use, and who pays?",
+      "guess": {
+        "prompt": "In 2018, data centres used 1% of the electricity sold by Omaha’s public power company. What was it in 2024?",
+        "options": [
+          "2%",
+          "8%",
+          "21%",
+          "50%"
+        ],
+        "right": 2
+      },
+      "result": "About 13.3% to 13.8% in 2024, by one estimate. Big sites now have to report",
+      "plain": "About one seventh in 2024, by one estimate. In Omaha it was about one fifth. Big sites now have to report what they use, but Google’s figure is blacked out.",
+      "reveal": "By 2035 the company expects 41%. It is public, so there are no shareholders to carry a loss.",
+      "answer": "About 13.3% to 13.8% in 2024, by an estimate from EPRI, a US electricity research institute. That counts crypto mining too. Its older report, without crypto, said 11.70% for 2023. EPRI expects 21.7% to 25.9% by 2030. Part of it is now measured. A state law from 2026 makes data centres of 10 megawatts or more report every year what they use. In the first reports Meta’s site near Omaha used about 1.7 TWh a year, about 4.8% of all the electricity sold in the state in 2024 (Hum’s arithmetic). A crypto mine in Kearney used about 0.8 TWh. Google’s yearly figure is blacked out in the state’s slides: Google’s companies claim it as a trade secret. Omaha’s public power company, OPPD, says data centres took 1% of its electricity in 2018 and 21% in 2024, and expects 41% by 2035. Sales to shops, offices and other businesses in Nebraska rose by about 20% in the first ten months of 2026. Nebraska’s power companies are public, with no shareholders to take a loss. If OPPD builds power plants for data centres that never come, its customers “will likely have to eat the cost”, Flatwater Free Press wrote. It has less than 100 megawatts left for large new customers in the next few years. From 1 January 2027 its prices rise by 3% for homes, about $3.45 a month, and by 13% on average for the very largest customers. It denies that data centres are driving up home bills. The 2026 law lets power companies make data centres pay the full cost of serving them. OPPD may also burn coal in North Omaha until 2032. It first made plans to stop in 2014 and has put it off several times. Its managers now say that stopping too soon could make the grid less reliable. New AI data centres no longer get tax breaks under the state’s main programme. Governor Jim Pillen ordered that in July 2026, to “attract givers, not takers”. Ones already approved keep theirs. Since 2021 data centres have been let off an estimated $519 million in property tax. Lynne Walz, who ran against Pillen, said the governor had asked for the same breaks less than four months before. On water, Google took in 677.8 million gallons in Papillion and 241.8 million in Omaha in 2025, by its own figures. Meta’s site took in 36 million. Next to what farms use for irrigation that is “really a drop in the bucket”, a university geologist said. More than a dozen counties paused new data centres in 2026.",
+      "heads": [
+        [
+          "Part of it is",
+          "What is measured"
+        ],
+        [
+          "Nebraska’s power companies are",
+          "Who pays"
+        ],
+        [
+          "New AI data centres",
+          "Tax breaks"
+        ],
+        [
+          "On water, Google took",
+          "Water and pauses"
+        ]
+      ],
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In Virginia it was about 31% in 2025, by the state’s own estimate.",
+      "points": {
+        "title": "Share of electricity used by data centres: Nebraska, the US and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 13.6,
+            "label": "Nebraska, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "ne_ch"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much all of them use together. Nobody has published Google’s yearly electricity there. Local news printed the highest power its sites drew, after the blacking-out failed. Hum leaves those figures out: Google claims them as secret, and a peak doesn’t say how much is used in a year.",
+        "How much electricity goes to AI, and how much to other computing or crypto mining.",
+        "Whether the coal plant in North Omaha will run until 2032. OPPD’s board had not decided when Hum last looked.",
+        "Whether lawmakers will end the tax breaks for good. The governor’s order can be undone by another governor."
+      ],
+      "next": {
+        "deeper": "coal-kept-open",
+        "bigger": "us-share",
+        "closer": "iowa"
+      },
+      "share": "Data centres used about 13.3% to 13.8% of Nebraska’s electricity in 2024, by one estimate. In Omaha it was 21% of what the public power company sold.",
+      "cites": [
+        "ne_ch",
+        "ne_epri",
+        "ne_law",
+        "ne_10mw",
+        "ne_meta",
+        "ne_total",
+        "ne_mara",
+        "ne_secret",
+        "ne_claim",
+        "ne_21",
+        "ne_41",
+        "ne_sales",
+        "ne_owned",
+        "ne_eat",
+        "ne_100",
+        "ne_345",
+        "ne_13",
+        "ne_denies",
+        "ne_full",
+        "ne_coal",
+        "ne_2014",
+        "ne_delay",
+        "ne_rely",
+        "ne_519",
+        "ne_givers",
+        "ne_keep",
+        "ne_walz",
+        "w_g_sites",
+        "ne_water",
+        "ne_drop",
+        "ne_dozen",
+        "va_plan_31",
+        "usshare_2024",
+        "iea_15"
+      ],
+      "lead": [
+        "ne_ch"
+      ],
+      "calcs": [
+        "ne_mid",
+        "ne_twh",
+        "ne_part",
+        "ne_mara2",
+        "ne_rise"
+      ],
+      "keys": "nebraska ne omaha lincoln papillion sarpy county springfield kearney north platte oppd nppd les public power meta facebook google mara crypto coal north omaha pillen tax break moratorium pause rate bill water irrigation state usa america",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "searched": "2027-01-02",
+      "type": "how-much",
+      "cat": "Near you",
+      "you": false,
+      "chips": []
+    },
+    {
+      "slug": "nevada",
+      "q": "How much of Nevada’s electricity do data centres use, and who pays?",
+      "guess": {
+        "prompt": "In 2025, data centres took 5% of the electricity that NV Energy, Nevada’s main power company, sold. What does it expect for 2046?",
+        "options": [
+          "8%",
+          "20%",
+          "64%",
+          "95%"
+        ],
+        "right": 2
+      },
+      "result": "About 11.2% to 12.7% in 2024, by one estimate. The main power company says 5% of its sales",
+      "plain": "About one eighth in 2024, by one estimate. The main power company says a twentieth of what it sells. It expects most of its sales to go to data centres by 2046.",
+      "reveal": "That is a forecast, from the plan it gave to the state regulator. Many of the projects behind it may never be built.",
+      "answer": "About 11.2% to 12.7% in 2024, by an estimate from EPRI, a US electricity research institute. That counts crypto mining too. Its older report, without crypto, said 8.69% for 2023. EPRI expects 18.5% to 39% by 2030. NV Energy, the main power company, gives a lower number: data centres took 5% of what it sold in 2025. It expects 64% by 2046. One reason for the gap may be that large customers can buy their electricity from others. About 16% of the electricity sold in Nevada in 2024 was bought that way, and Hum found nothing that says by whom. Far more is asked for. Large projects that NV Energy is studying or has signed for add up to about 14 GW, and about 4.6 GW of that has a signed agreement for power lines. Who pays was decided in part on 29 December 2026. The state regulator approved NV Energy’s plan for the years to 2046: 5,405 megawatts of batteries, about 4,550 of renewables and 1,223 of gas turbines, the trade site MGRID reported. The gas plants cost about $5 billion, and are mainly for the growth from data centres. For now, large customers must sign for 20 years, with minimum payments and a charge for leaving early. A lasting price for them is still to come. One of the commissioners said “costs caused by large-load customers are borne by those customers”. SWEEP, a campaign group, sees “a real risk that families will be left paying for plants we don’t need”. NV Energy says the order “falls short”, and that it creates doubt about which projects go ahead. NV Energy says no customers at Lake Tahoe will lose power. It will stop supplying Liberty, a company with about 49,000 customers on the California side, in December 2027 or when a new power line is ready, if that is later. Liberty has to buy its power elsewhere. California’s regulator, citing Liberty, says demand from large new customers, such as data centres, led to this. NV Energy says data centres “did not influence this decision”. On water, data centres used 0.52% of the Las Vegas area’s total in 2025. Google’s site in Henderson used more than the Bellagio hotel. Since 2023, new buildings there may not cool by evaporating water. Tax breaks are in dispute. Over eight years local governments would have collected more than $537 million more without them, The Nevada Independent worked out, if the same data centres had come anyway. Since an order Joe Lombardo signed as governor in September 2026, companies that get them must cover their own power costs. The state approved more than $137 million more that December. Aaron Ford, elected governor in November, has promised to stop approving new ones until they have been checked. Reno has paused new data centres until 31 August 2027, or until it has new rules. In Boulder City, nearly 71% voted against letting them use city land.",
+      "heads": [
+        [
+          "Far more is asked",
+          "What is planned"
+        ],
+        [
+          "Who pays was decided",
+          "Who pays"
+        ],
+        [
+          "NV Energy says no customers",
+          "Lake Tahoe"
+        ],
+        [
+          "On water, data centres",
+          "Water"
+        ],
+        [
+          "Tax breaks are in",
+          "Tax breaks and votes"
+        ]
+      ],
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In Virginia it was about 31% in 2025, by the state’s own estimate.",
+      "points": {
+        "title": "Share of electricity used by data centres: Nevada, the US and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 12,
+            "label": "Nevada, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "nv_ch"
+          },
+          {
+            "value": 4.7,
+            "label": "United States, 2024",
+            "how": "Berkeley Lab estimate",
+            "source": "usshare_2024"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      },
+      "dontknow": [
+        "How much they really use. Nobody publishes a measured total for the state. You may also see 22%: that is a share of what Nevada’s power plants can make, and not of the electricity people buy.",
+        "How the cost of the gas plants will be shared out. Hum has not read the regulator’s order itself, only reports of it, and NV Energy plans to ask for changes.",
+        "How much of the 14 GW will be built. NV Energy’s own forecast doesn’t count all of it.",
+        "How much water all the data centres use at the big industrial park east of Reno. Google says its site there took in 66.7 million gallons in 2025. The park’s water company had not handed over the records a newspaper asked for."
+      ],
+      "next": {
+        "deeper": "new-gas-plants",
+        "bigger": "us-share",
+        "closer": "california"
+      },
+      "share": "Data centres used about 11.2% to 12.7% of Nevada’s electricity in 2024, by one estimate. Its main power company says 5% of what it sold in 2025, and expects 64% by 2046.",
+      "cites": [
+        "nv_ch",
+        "nv_epri",
+        "w_g_sites",
+        "nv_22",
+        "nv_5",
+        "nv_64",
+        "nv_others",
+        "nv_total",
+        "nv_14",
+        "nv_4596",
+        "nv_order",
+        "nv_years",
+        "nv_mix",
+        "nv_5bn",
+        "nv_slides",
+        "nv_20y",
+        "nv_stop",
+        "nv_brown",
+        "nv_risk",
+        "nv_short",
+        "nv_doubt",
+        "nv_49",
+        "nv_later",
+        "nv_led",
+        "nv_not",
+        "nv_nolose",
+        "nv_052",
+        "nv_bell",
+        "nv_cool",
+        "nv_537",
+        "nv_if",
+        "nv_lomb",
+        "nv_137",
+        "nv_ford",
+        "nv_audit",
+        "nv_reno",
+        "nv_71",
+        "va_plan_31",
+        "usshare_2024",
+        "iea_15"
+      ],
+      "lead": [
+        "nv_ch"
+      ],
+      "calcs": [
+        "nv_mid",
+        "nv_six",
+        "nv_gw",
+        "nv_gw2"
+      ],
+      "keys": "nevada nv las vegas reno henderson sparks storey county tahoe reno industrial center lake tahoe liberty utilities nv energy sierra pacific power switch google apple tract boulder city fort churchill gas plants tax break abatement moratorium pause rate bill water state usa america",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "searched": "2027-01-02",
+      "type": "how-much",
+      "cat": "Near you",
+      "you": false,
+      "chips": []
+    },
+    {
       "slug": "north-carolina",
       "type": "how-much",
       "cat": "Near you",
@@ -28241,7 +29445,7 @@
     {
       "slug": "new-york",
       "added": "2027-01-01",
-      "news": "2027-01-01",
+      "news": "2027-01-02",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of New York State’s electricity do data centres use, and are new ones paused?",
@@ -28258,7 +29462,7 @@
       "result": "2.84% in 2023, by one estimate. State permits for big new ones are paused for a year",
       "plain": "2.84% in 2023, by one estimate. New York was the first US state to pause big new data centres, by the governor’s order in July 2026. A law signed that December widens the pause to smaller ones for a year.",
       "reveal": "EPRI estimated about 4.1 TWh, or 2.84% of the state’s electricity, in 2023. A newer study, from January 2026, puts current use at 2.6%.",
-      "answer": "2.84% in 2023, or about 4.1 TWh, by an estimate from EPRI, a US electricity research institute. A University of Virginia study from January 2026 puts current use at 2.6%, and expects 4.3% by 2030. EPRI’s newer estimate for 2024 is 2.8% to 3.2%, with crypto mining counted in. Hum found no measured figure. There are more data centres now: EPRI’s 2026 update puts the computing capacity in the state, crypto mining included, at 633 MW in 2023 and 964 to 1,206 MW in 2024. Even so, data centres have not been what pushes demand up there, the grid operator, NYISO, said in August 2026. Much more is planned. In August 2026 data centres and crypto mines asking for 12 GW, in 40 projects, were waiting for the grid operator’s review. It expects only about 3 GW of large users, factories included, to be built in the next 10 years. In July 2026 New York became the first US state to pause new data centres. An order from the governor stopped state environmental permits for those of 50 MW or more until the state has finished studying their effects, with no fixed date. On 23 December 2026 the governor signed a law that reaches smaller ones too. For one year, the state’s environment department may not give permits to data centres of 20 MW or more. Ones already being built are not covered, and the July order still stands beside the law. The order does not stop towns and cities from giving their own approvals. Many reports give 36 MW instead. That is part of a change the governor and lawmakers have agreed on, and lawmakers still had to pass it when this was written. It would also make the pause last until six months after the state’s study is done. New York’s December law also tells power companies to set separate rates for large data centres, which must carry the whole cost of serving them. The law has critics on both sides. The state’s Business Council said the law sends a message that New York is not “open for business”. Food & Water Watch, which campaigns against data centres, said the governor “sold us out” by agreeing to weaken it.",
+      "answer": "2.84% in 2023, or about 4.1 TWh, by an estimate from EPRI, a US electricity research institute. A University of Virginia study from January 2026 puts current use at 2.6%, and expects 4.3% by 2030. EPRI’s newer estimate for 2024 is 2.8% to 3.2%, with crypto mining counted in. Hum found no measured figure. There are more data centres now: EPRI’s 2026 update puts the computing capacity in the state, crypto mining included, at 633 MW in 2023 and 964 to 1,206 MW in 2024. Even so, data centres have not been what pushes demand up there, the grid operator, NYISO, said in August 2026. Much more is planned. In August 2026 data centres and crypto mines asking for 12 GW, in 40 projects, were waiting for the grid operator’s review. It expects only about 3 GW of large users, factories included, to be built in the next 10 years. In July 2026 New York became the first US state to pause new data centres. An order from the governor stopped state environmental permits for those of 50 MW or more until the state has finished studying their effects, with no fixed date. On 23 December 2026 the governor signed a law that reaches smaller ones too. For one year, the state’s environment department may not give permits to data centres of 20 MW or more. Ones already being built are not covered, and the July order still stands beside the law. The order does not stop towns and cities from giving their own approvals. Many reports give 36 MW instead. That is part of a change the governor and lawmakers have agreed on, and lawmakers still had to pass it when this was written. It would also make the pause last until six months after the state’s study is done, and make each site of 36 MW or more pay at least $1 million per megawatt into a fund for the community around it. New York’s December law also tells power companies to set separate rates for large data centres, which must carry the whole cost of serving them. The law has critics on both sides. The state’s Business Council said the law sends a message that New York is not “open for business”. Food & Water Watch, which campaigns against data centres, said the governor “sold us out” by agreeing to weaken it.",
       "heads": [
         [
           "There are more data centres",
@@ -28343,7 +29547,8 @@
         "ny_drop",
         "ny_uva",
         "ny_uva30",
-        "ny_ch"
+        "ny_ch",
+        "ny_million"
       ],
       "lead": [
         "ny_epri"
@@ -28353,7 +29558,7 @@
       ],
       "chips": [],
       "keys": "new york state ny nys nyc new york city manhattan long island buffalo albany rochester syracuse ithaca genesee stamp lansing cayuga lake mariner terawulf hochul pause ban paused banned law signed nyiso con edison national grid s10642 state usa america",
-      "searched": "2027-01-01"
+      "searched": "2027-01-02"
     },
     {
       "slug": "pauses",

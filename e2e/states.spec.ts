@@ -26,8 +26,8 @@ test('a state somebody searches for on the front page opens on the map, and so d
   await page.goto('/'); await page.fill('#q', 'data centers in nebraska');
   const hit = page.locator('#picks a[href^="/states"]'); await expect(hit).toBeVisible(); await hit.click();
   await expect(page.locator('#st-name')).toHaveText('Nebraska');
-  await page.goto('/place'); await page.fill('#pf', 'Nevada');
-  await page.locator('#pf-note a[href="/states#nevada"]').click(); await expect(page.locator('#st-name')).toHaveText('Nevada');
+  await page.goto('/place'); await page.fill('#pf', 'Utah');
+  await page.locator('#pf-note a[href="/states#utah"]').click(); await expect(page.locator('#st-name')).toHaveText('Utah');
 });
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });

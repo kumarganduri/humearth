@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { checkedAmong, EXAMPLE, markedHtml, notesText, PLACES, read, readBody, readData, READ_MAX, READ_MIN, readingHtml, RULES, summary, textFromHash, turnedBy, unitOf, WORDS } from './read';
+import { checkedAmong, EXAMPLE, markedHtml, notesText, PLACES, read, readBody, readData, READ_MAX, READ_MIN, readingHtml, RULES, summary, textFromHash, TRACED, turnedBy, unitOf, WORDS } from './read';
 import type { AnswersSource } from './types';
 
 const src = JSON.parse(readFileSync('data/sources/answers.source.json', 'utf8')) as AnswersSource;
@@ -310,4 +310,35 @@ describe('what a fresh reader found wrong (1 January 2027)', () => {
     expect(claims('A data centre is planned in England. Everybody’s energy bills will go up, they say.')).toEqual(['uk-bills']); expect(claims('A data center is planned in Ohio. Everybody’s energy bills will go up, they say.')).toEqual(['bills']);
   });
   it('a page that isn’t about a claim is shown with its question', () => { const r = read('Data center jobs: they say it will bring hundreds of permanent jobs.', d); expect(readingHtml(r, d)).toContain(`<p class="rd-heard">${d.answers.find((a) => a.slug === 'jobs')!.q}</p>`); expect(claims('By 2030, data centers worldwide will use more electricity than Japan.')).not.toContain('ai-total'); });
+});
+
+describe('reading a story: where a famous number comes from', () => {
+  const traced = (t: string) => notes(t).flatMap((n) => (n.traced ? [n.traced] : []));
+  it('knows each of them as Hum quotes it, and each has a chain', () => {
+    expect(TRACED.map(([id]) => id).sort()).toEqual(src.traces!.map((t) => t.id).sort());
+    for (const t of src.traces!) expect(traced(`${t.heard.replace(/[“”]/g, '')}. AI.`), t.id).toEqual([t.id]);
+  });
+  it('knows them as news stories say them', () => {
+    for (const [said, id] of [
+      ['Training a single AI model can emit as much carbon as five cars in their lifetimes.', 'five-cars'],
+      ['Generating one image with AI takes as much energy as fully charging your smartphone.', 'picture-phone-charge'],
+      ['Large data centers can consume up to 5 million gallons of water per day, equal to a town of 50,000.', 'five-million-gallons'],
+      ['ChatGPT uses more than 17,000 times the electricity of the average US home; that is 17,000 US households.', 'seventeen-thousand-homes'],
+      ['By 2027 AI could use the same amount of electricity as Ireland.', 'as-much-as-ireland'],
+      ['A ChatGPT query needs 2.9 watt-hours, against 0.3 for a Google search.', 'ten-google-searches'],
+    ] as const) expect(traced(said), said).toEqual([id]);
+  });
+  it('says nothing of a sentence with another figure, or about something else', () => {
+    for (const said of ['AI investment in Ireland rose by as much as a third, and electricity got dearer.', 'The data centre will use 2 million gallons of water a day.', 'A data centre used 5 million gallons of water in 2025.', 'AI apps now work on your phone, and charge for images.', 'The company parked five cars outside its AI lab.', 'Searches for AI rose tenfold in five years.', 'The data centre will use as much power as 17,000 homes.']) expect(traced(said), said).toEqual([]);
+  });
+  it('adds the way back to a note on the same claim, and makes one of its own otherwise', () => {
+    const one = notes('A ChatGPT question takes 10 times the electricity of a Google search.');
+    expect(one.map((n) => [n.kind, n.traced])).toEqual([['claim', 'ten-google-searches']]);
+    expect(readingHtml(read('A ChatGPT question takes 10 times the electricity of a Google search.', d), d)).toContain('href="/traced#ten-google-searches"');
+    const own = read('Training one AI model emits as much as five cars.', d), html = readingHtml(own, d);
+    expect(own.count.trace).toBe(1);
+    expect(summary(own)).toContain('1 number Hum has followed back');
+    expect(html).toContain('href="/traced#five-cars"');
+    expect(notesText(own, d)).toContain('https://humearth.org/traced#five-cars');
+  });
 });

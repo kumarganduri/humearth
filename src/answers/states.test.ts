@@ -37,7 +37,7 @@ describe('a state’s card', () => {
   it('never ranks the small ones', () => { const t = stateHtml(of('IN'), d); expect(t).toContain('under 1%'); expect(t).toContain('10% to 28%'); expect(t).not.toContain('is number'); });
   it('keeps the older report’s figure apart', () => { expect(stateHtml(of('ND'), d)).toMatch(/about 6\.\d%/); expect(stateHtml(of('ND'), d)).toContain('You may see <b>15.42%</b> quoted'); });
   it('gives the other study where there is one', () => { expect(stateHtml(of('MN'), d)).toContain('Another study says 1.2% now,</b> and 9.1% by 2030'); expect(stateHtml(of('IA'), d)).not.toContain('Another study'); });
-  it('links Hum’s own answer', () => { expect(stateHtml(of('NM'), d)).toContain('/q/new-mexico'); expect(stateHtml(of('GA'), d)).toContain('/q/georgia-bills'); expect(stateHtml(of('IA'), d)).not.toContain('/q/'); });
+  it('links Hum’s own answer', () => { expect(stateHtml(of('NM'), d)).toContain('/q/new-mexico'); expect(stateHtml(of('GA'), d)).toContain('/q/georgia-bills'); expect(stateHtml(of('UT'), d)).not.toContain('/q/'); });
   it('has a card for every state without a gap in it', () => { for (const f of all) { expect(stateHtml(f, d), f.name).not.toMatch(/undefined|NaN|Infinity|>null/); expect(stateSays(f), f.name).not.toMatch(/undefined|NaN/); } for (const c of ['AK', 'HI']) expect(stateHtml(of(c), d)).toContain('leaves out'); });
 });
 it('finds the state people mean', () => {

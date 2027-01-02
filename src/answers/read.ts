@@ -119,10 +119,23 @@ export function claimsLike(text: string): string[] {
 /** Places Hum has a page on, offered once at the end when the text is about data centres. */
 export const PLACES: [slug: string, name: RegExp][] = [
   ['loudoun', /\bLoudoun\b|\bAshburn\b/], ['virginia', /\bVirginia\b/], ['texas', /\bTexas\b|\bERCOT\b/], ['oregon', /\bOregon\b/], ['georgia-bills', /\bGeorgia\b/], ['phoenix-water', /\bArizona\b|\bPhoenix\b/],
-  ['ohio', /\bOhio\b/], ['michigan', /\bMichigan\b(?! (?:City|State|Avenue|Ave))/], ['indiana', /\bIndiana\b(?! (?:University|Jones))|\bIndianapolis\b/], ['new-york', /\bNew York\b(?! (?:Times|Post|Magazine|Stock|University|\())/], ['new-mexico', /\bNew Mexico\b/], ['north-carolina', /\bNorth Carolina\b/], ['illinois', /\bIllinois\b(?! Tool)|\bChicago\b(?! Tribune| Sun)/], ['pennsylvania', /\bPennsylvania\b(?! Avenue)|\bPhiladelphia\b(?! Inquirer)/], ['california', /\bCalifornia\b/], ['louisiana', /\bLouisiana\b/], ['memphis', /\bMemphis\b|\bSouthaven\b/],
+  ['ohio', /\bOhio\b/], ['michigan', /\bMichigan\b(?! (?:City|State|Avenue|Ave))/], ['indiana', /\bIndiana\b(?! (?:University|Jones))|\bIndianapolis\b/], ['new-york', /\bNew York\b(?! (?:Times|Post|Magazine|Stock|University|\())/], ['new-mexico', /\bNew Mexico\b/], ['north-carolina', /\bNorth Carolina\b/], ['iowa', /\bIowa\b(?! City\b)|\bDes Moines\b/], ['nebraska', /\bNebraska\b|\bOmaha\b(?! Beach)/], ['nevada', /\bNevada\b(?!, (?:Iowa|Missouri))|\bLas Vegas\b|\bLake Tahoe\b/], ['illinois', /\bIllinois\b(?! Tool)|\bChicago\b(?! Tribune| Sun)/], ['pennsylvania', /\bPennsylvania\b(?! Avenue)|\bPhiladelphia\b(?! Inquirer)/], ['california', /\bCalifornia\b/], ['louisiana', /\bLouisiana\b/], ['memphis', /\bMemphis\b|\bSouthaven\b/],
   ['ireland', /\bIreland\b|\bDublin\b/], ['uk', /\bU\.?K\.?\b|\bBritain\b|\bEngland\b|\bScotland\b|\bWales\b/], ['germany', /\bGermany\b|\bFrankfurt\b/], ['spain', /\bSpain\b|\bAragon\b/], ['india', /\bIndia\b/], ['singapore', /\bSingapore\b/],
   ['canada', /\bCanada\b|\bAlberta\b|\bQuebec\b/], ['australia', /\bAustralia\b/], ['brazil', /\bBrazil\b/], ['queretaro', /\bQuer[ée]taro\b/], ['uae', /\bUAE\b|\bAbu Dhabi\b|\bDubai\b|\bEmirates\b/], ['south-africa', /\bSouth Africa\b|\bEskom\b/], ['africa', /\bNigeria\b|\bKenya\b/],
   ['france', /\bFrance\b/], ['netherlands', /\bNetherlands\b|\bAmsterdam\b/], ['sweden', /\bSweden\b/], ['norway', /\bNorway\b/], ['denmark', /\bDenmark\b|\bCopenhagen\b/], ['finland', /\bFinland\b|\bHelsinki\b/], ['italy', /\bItaly\b|\bMilan\b|\bLombardy\b/], ['poland', /\bPoland\b|\bWarsaw\b/], ['belgium', /\bBelgium\b|\bWallonia\b/], ['south-korea', /\bSouth Korea\b|\bSeoul\b/], ['thailand', /\bThailand\b|\bBangkok\b/], ['china', /\bChina\b/], ['japan', /\bJapan\b/], ['johor-water', /\bJohor\b/], ['malaysia', /\bMalaysia\b/], ['chile', /\bChile\b/],
+];
+
+/** Famous figures Hum has followed back (`traces`), as news stories repeat them. Each needs the figure itself in the
+ *  sentence, so a story about something else that happens to be tenfold gets no note. */
+export const TRACED: [id: string, ...all: RegExp[]][] = [
+  ['ten-google-searches', AI, /\bsearch(?:es)?\b/i, /\b(?:10|ten)[ -]?(?:x|times|fold)\b|\btenfold\b|\b2\.9 ?(?:Wh|watt[ -]?hours?)\b/i, /electric|energy|power|watt|\bWh\b/i],
+  ['bottle-every-question', AI, BOTTLE, ONE_ASK, SWALLOWS, NOT_A_PERSON, NOT_MANY_ASKS],
+  ['five-cars', /\bA\.?I\b|\bmodels?\b|\btrain(?:ing|ed)?\b/i, /\b(?:five|5)(?: \w+){0,2} (?:cars?|automobiles?)\b|\b626,?[01]\d\d (?:pounds|lbs?)\b|\b28[34] (?:metric )?ton(?:ne)?s\b/i, /carbon|emi(?:t|ssion)|co2|co₂|lifetime/i],
+  ['picture-phone-charge', AI, /\b(?:images?|pictures?)\b/i, /\bcharg(?:e|es|ing)(?: of)?(?: [\w’']+){0,3} (?:smart)?phones?\b|\b(?:smart)?phones?(?:[’']s)?(?: battery)? charges?\b/i],
+  ['five-million-gallons', DC, /\b(?:5|five) million gallons\b/i, /\b(?:a|per|each|every) day\b|\bdaily\b/i],
+  ['seventeen-thousand-homes', AI, /\b(?:17,?\d00|17,000|17 thousand|seventeen thousand)\b(?: \w+){0,3} (?:homes|households)\b/i],
+  ['as-much-as-ireland', /\bA\.?I\b|artificial intelligence|\bgoogle\b/i, /\b(?:as much|the same|same amount|equal|equivalent|rival\w*|match\w*|comparable)\b.{0,80}\bIreland\b/i, POWERISH],
+  ['italy-3-9-twh', /\bItal(?:y|ian)\b/, /\b3[.,]9\d? ?TWh\b/i],
 ];
 
 /** Words from the glossary worth a note, at their first use. */
@@ -168,6 +181,8 @@ export interface ReadData {
   ladder: Rung[];
   water: WaterData;
   co2: Co2Data;
+  /** The figures Hum has followed back to where they began. */
+  traces?: { id: string; slug: string; heard: string; short: string }[];
 }
 export const readData = (src: AnswersSource): ReadData => ({
   answers: src.answers.map((a) => ({ slug: a.slug, q: a.q, ...(a.stamp ? { stamp: a.stamp, heard: a.heard! } : {}), plain: a.plain })),
@@ -175,10 +190,13 @@ export const readData = (src: AnswersSource): ReadData => ({
   ladder: src.ladder,
   water: waterData(src),
   co2: co2Data(src),
+  ...(src.traces ? { traces: src.traces.map(({ id, slug, heard, short }) => ({ id, slug, heard, short })) } : {}),
 });
 
-export type Kind = 'claim' | 'size' | 'slip' | 'word';
-export interface Note { n: number; kind: Kind; start: number; end: number; quote: string; slug?: string; id?: string; text: string; /** The sentence says “no” or “not”: Hum’s verdict would be about the opposite, so none is shown. */ turned?: true }
+export type Kind = 'claim' | 'trace' | 'size' | 'slip' | 'word';
+/** These two are about a whole sentence; the others mark their own few letters. */
+const whole = (k: Kind) => k === 'claim' || k === 'trace';
+export interface Note { n: number; kind: Kind; start: number; end: number; quote: string; slug?: string; id?: string; /** The chain on /traced for a figure in this sentence. */ traced?: string; text: string; /** The sentence says “no” or “not”: Hum’s verdict would be about the opposite, so none is shown. */ turned?: true }
 
 /** A size in everyday words: two comparisons at most. */
 export function sizeWords(wh: number, power: boolean, ladder: Rung[], home?: LocalHome | null): string {
@@ -244,6 +262,14 @@ function readParagraph(p: string, rules: Rule[], d: ReadData, seen: Set<string>,
         ? { turned: true as const, text: `This sentence has a “${no!.toLowerCase()}” in it, so it may say the opposite of the claim Hum has checked: ${heard} Hum’s verdict is about that claim, not this sentence.` }
         : { text: plain }) });
     }
+    for (const [id, ...all] of TRACED) {
+      const t = d.traces?.find((x) => x.id === id);
+      if (!t || seen.has(`trace:${id}`) || !all.every((re) => re.test(text))) continue;
+      seen.add(`trace:${id}`);
+      const same = out.find((x) => x.kind === 'claim' && x.start === at && x.slug === t.slug && !x.turned);
+      if (same) same.traced = id; // one thing, one note
+      else out.push({ kind: 'trace', start: at, end: at + text.length, quote: text, traced: id, text: t.short });
+    }
   }
   for (const m of p.matchAll(SIZE)) {
     const [all, before, digits, many, word] = m as unknown as [string, string, string, string | undefined, string];
@@ -301,7 +327,7 @@ const plainOf = (t: string) => t.replace(/!?\[([^\[\]\n]{0,300})\]\(\s*<?https?:
 
 export function read(input: string, d: ReadData, home?: LocalHome | null): Reading {
   const text = plainOf(input.slice(0, READ_MAX).replace(/\r/g, '').replace(/\u00a0/g, ' '));
-  const seen = new Set<string>(), count: Record<Kind, number> = { claim: 0, size: 0, slip: 0, word: 0 };
+  const seen = new Set<string>(), count: Record<Kind, number> = { claim: 0, trace: 0, size: 0, slip: 0, word: 0 };
   let n = 0;
   const rules = rulesFor(text, d); if (DC.test(text) || AI.test(text)) seen.add('about');
   const paragraphs = text.split(/\n+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean).map((p) => {
@@ -326,9 +352,9 @@ export function checkedAmong(claims: string[], all: string, d: ReadData): (Note 
 const many = (n: number, one: string, more: string) => `${n} ${n === 1 ? one : more}`;
 /** "6 notes: 2 claims Hum has looked into, 3 sizes and 1 word." */
 export function summary(r: Reading): string {
-  const c = r.count, total = c.claim + c.slip + c.size + c.word;
+  const c = r.count, total = c.claim + c.trace + c.slip + c.size + c.word;
   if (!total) return r.about ? 'Hum has no notes on this one.' : 'This doesn’t seem to be about AI or data centres.';
-  const parts = [c.claim && many(c.claim, 'claim Hum has looked into', 'claims Hum has looked into'), c.slip && many(c.slip, 'unit that looks wrong', 'units that look wrong'), c.size && many(c.size, 'size', 'sizes'), c.word && many(c.word, 'word', 'words')].filter(Boolean) as string[];
+  const parts = [c.claim && many(c.claim, 'claim Hum has looked into', 'claims Hum has looked into'), c.trace && many(c.trace, 'number Hum has followed back', 'numbers Hum has followed back'), c.slip && many(c.slip, 'unit that looks wrong', 'units that look wrong'), c.size && many(c.size, 'size', 'sizes'), c.word && many(c.word, 'word', 'words')].filter(Boolean) as string[];
   return `${many(total, 'note', 'notes')}: ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0]}.`;
 }
 
@@ -339,9 +365,9 @@ export function markedHtml(p: string, notes: Note[]): string {
   const ref = (x: Note) => `<a class="rd-n" href="#n${x.n}" id="r${x.n}" aria-label="Note ${x.n}">${x.n}</a>`;
   for (const x of notes) {
     // Two notes on one sentence share its underline.
-    const again = x.kind === 'claim' && notes.some((y) => y.kind === 'claim' && y.start === x.start && y.n < x.n);
+    const again = whole(x.kind) && notes.some((y) => whole(y.kind) && y.start === x.start && y.n < x.n);
     if (again) add(close, x.end, ref(x));
-    else if (x.kind === 'claim') { add(open, x.start, '<span class="rd-said">', true); add(close, x.end, `</span>${ref(x)}`); }
+    else if (whole(x.kind)) { add(open, x.start, '<span class="rd-said">', true); add(close, x.end, `</span>${ref(x)}`); }
     else { add(open, x.start, `<mark class="rd-${x.kind}">`); add(close, x.end, `</mark>${ref(x)}`, true); }
   }
   let out = '';
@@ -349,15 +375,17 @@ export function markedHtml(p: string, notes: Note[]): string {
   return out;
 }
 
-const LEAD: Record<Kind, string> = { claim: 'Hum has checked a claim like this', size: 'How big that is', slip: 'Check this unit', word: 'What that means' };
+const LEAD: Record<Kind, string> = { claim: 'Hum has checked a claim like this', trace: 'Where this number comes from', size: 'How big that is', slip: 'Check this unit', word: 'What that means' };
 export function noteHtml(x: Note, d: ReadData): string {
   const a = x.slug ? d.answers.find((y) => y.slug === x.slug) : undefined;
   const g = x.id ? d.glossary.find((y) => y.id === x.id) : undefined;
   const lead = x.kind === 'claim' && (!a?.stamp || x.turned) ? 'Hum has a page on this' : g ? g.term : LEAD[x.kind];
+  const t = x.traced ? d.traces?.find((y) => y.id === x.traced) : undefined, back = t ? `<a href="/traced#${t.id}">${x.kind === 'trace' ? 'Follow it back, step by step' : 'Where that number comes from'}</a>` : '';
+  if (x.kind === 'trace') return `<li id="n${x.n}" class="rd-note k-trace"><p class="rd-lead"><a href="#r${x.n}" class="rd-back num" aria-label="Back to the text, note ${x.n}">${x.n}</a> ${esc(lead)}</p><p class="rd-heard">${esc(t!.heard)}</p><p>${esc(x.text)} ${back}</p></li>`;
   const more = a ? `<a href="/q/${a.slug}">See the sources</a>` : x.kind === 'size' ? '<a href="/convert">Convert another</a>' : g ? `<a href="/glossary#${g.id}">Glossary</a>` : '';
   const stamp = x.turned ? undefined : a?.stamp;
-  const reply = stamp ? `<p class="rd-links">${more}${replyLink(a!.slug, `this, note ${x.n}`)}</p>` : '';
-  return `<li id="n${x.n}" class="rd-note k-${x.kind}"><p class="rd-lead"><a href="#r${x.n}" class="rd-back num" aria-label="Back to the text, note ${x.n}">${x.n}</a> ${esc(lead)}</p>${stamp ? `<p class="rd-heard">${esc(a!.heard ?? a!.q)} <span class="rd-stamp s-${stamp === 'NOBODY KNOWS' ? 'nobody' : stamp.toLowerCase()}">${esc(stamp)}</span></p>` : a && !x.turned ? `<p class="rd-heard">${esc(a.q)}</p>` : ''}<p>${esc(x.text)}${reply ? '' : ` ${more}`}</p>${reply}</li>`;
+  const reply = stamp ? `<p class="rd-links">${more}${back}${replyLink(a!.slug, `this, note ${x.n}`)}</p>` : '';
+  return `<li id="n${x.n}" class="rd-note k-${x.kind}"><p class="rd-lead"><a href="#r${x.n}" class="rd-back num" aria-label="Back to the text, note ${x.n}">${x.n}</a> ${esc(lead)}</p>${stamp ? `<p class="rd-heard">${esc(a!.heard ?? a!.q)} <span class="rd-stamp s-${stamp === 'NOBODY KNOWS' ? 'nobody' : stamp.toLowerCase()}">${esc(stamp)}</span></p>` : a && !x.turned ? `<p class="rd-heard">${esc(a.q)}</p>` : ''}<p>${esc(x.text)}${reply ? '' : ` ${more}${back ? ` ${back}` : ''}`}</p>${reply}</li>`;
 }
 
 export function readingHtml(r: Reading, d: ReadData): string {
@@ -373,7 +401,7 @@ ${r.places.length ? `<h2 class="rd-h">Places in this story</h2><ul class="rows">
 export function notesText(r: Reading, d: ReadData): string {
   const by = new Map(d.answers.map((a) => [a.slug, a]));
   const cut = (s: string) => (s.length > 140 ? `${s.slice(0, 137).trimEnd()}…` : s);
-  return `${r.paragraphs.flatMap((p) => p.notes).map((x) => { const a = x.slug ? by.get(x.slug) : undefined; return `“${cut(x.quote)}”\n${a?.stamp && !x.turned ? `The claim Hum checked: ${a.heard} ${a.stamp}. ` : a && !x.turned ? `${a.q} ` : ''}${x.text}${a ? ` ${SITE}/q/${a.slug}` : ''}`; }).join('\n\n')}\n\nRead with Hum: ${SITE}${READ_PATH}`;
+  return `${r.paragraphs.flatMap((p) => p.notes).map((x) => { const a = x.slug ? by.get(x.slug) : undefined; return `“${cut(x.quote)}”\n${a?.stamp && !x.turned ? `The claim Hum checked: ${a.heard} ${a.stamp}. ` : a && !x.turned ? `${a.q} ` : ''}${x.kind === 'trace' ? 'Where this number comes from: ' : ''}${x.text}${a ? ` ${SITE}/q/${a.slug}` : ''}${x.traced ? ` ${SITE}/traced#${x.traced}` : ''}`; }).join('\n\n')}\n\nRead with Hum: ${SITE}${READ_PATH}`;
 }
 
 /** Made up by Hum from things people say, and the page says so. */
