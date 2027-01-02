@@ -1118,6 +1118,66 @@
         "mi_google"
       ],
       "watch": "DTE’s results calls, and the state regulator’s file on the contract"
+    },
+    {
+      "id": "korea-ai-law-march-2027",
+      "who": "South Korea",
+      "what": "The law on AI data centres would come into force.",
+      "kind": "rule",
+      "said": "2026-12-31",
+      "due": "2027-03-10",
+      "dueWords": "on 10 March 2027",
+      "status": "open",
+      "slug": "south-korea",
+      "cites": [
+        "kr_law"
+      ],
+      "watch": "The final rules under the law, and which sites may skip the check on the grid"
+    },
+    {
+      "id": "finland-grid-queue-2027",
+      "who": "Finland’s government",
+      "what": "A law would put homes and hospitals first in the queue for the grid, and large data centres near the end.",
+      "kind": "rule",
+      "said": "2026-12-10",
+      "due": "2027-03-31",
+      "dueWords": "at the beginning of March 2027",
+      "status": "open",
+      "slug": "finland",
+      "cites": [
+        "fi_march"
+      ],
+      "watch": "The vote in parliament, and whether the groups stay as proposed"
+    },
+    {
+      "id": "ulsan-data-centre-2027",
+      "who": "SK and Amazon",
+      "what": "Their AI data centre in Ulsan, South Korea, would start running.",
+      "kind": "goal",
+      "said": "2026-09-13",
+      "due": "2027-12-31",
+      "dueWords": "in the second half of 2027",
+      "status": "open",
+      "slug": "south-korea",
+      "cites": [
+        "kr_ulsan"
+      ],
+      "watch": "News from SK and the city of Ulsan"
+    },
+    {
+      "id": "amazon-falls-township-2029",
+      "who": "Amazon",
+      "what": "Its data centre in Falls Township, Pennsylvania, would be fully running, drawing up to 713 MW.",
+      "kind": "forecast",
+      "said": "2026-12-04",
+      "due": "2029-12-31",
+      "dueWords": "by 31 December 2029",
+      "status": "open",
+      "slug": "pennsylvania",
+      "cites": [
+        "pa_falls"
+      ],
+      "watch": "The yearly power and water reports that a state law from July 2026 asks for"
     }
   ],
   "forecasts": [
@@ -14123,12 +14183,12 @@
       "checked": "page"
     },
     "mi_sales": {
-      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
+      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 edition; the page always shows the newest month (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
       "quote": "Michigan 28,794 28,871 31,585 31,474",
       "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b",
       "retrieved": "2027-01-02",
-      "kind": "measured",
-      "checked": "page"
+      "kind": "dataset",
+      "checked": "dataset"
     },
     "mi_two": {
       "publisher": "Michigan Public Service Commission (the state’s power regulator), 29 December 2026",
@@ -14243,12 +14303,12 @@
       "checked": "page"
     },
     "in_sales": {
-      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
+      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 edition; the page always shows the newest month (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
       "quote": "Indiana 28,893 29,029 24,383 21,336",
       "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b",
       "retrieved": "2027-01-02",
-      "kind": "measured",
-      "checked": "page"
+      "kind": "dataset",
+      "checked": "dataset"
     },
     "in_total": {
       "publisher": "US Energy Information Administration, Indiana electricity profile 2024",
@@ -14803,12 +14863,12 @@
       "checked": "page"
     },
     "il_sales": {
-      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
+      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 edition; the page always shows the newest month (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
       "quote": "Illinois 39,305 39,339 38,968 38,755",
       "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b",
       "retrieved": "2027-01-02",
-      "kind": "measured",
-      "checked": "page"
+      "kind": "dataset",
+      "checked": "dataset"
     },
     "il_65": {
       "publisher": "ComEd (the power company for northern Illinois), news release, 6 January 2026",
@@ -14947,12 +15007,12 @@
       "checked": "page"
     },
     "pa_sales": {
-      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
+      "publisher": "US Energy Information Administration, Electric Power Monthly, Table 5.4.B, December 2026 edition; the page always shows the newest month (electricity sold, GWh, January to October, 2026 then 2025: homes, then businesses such as shops, offices and data centres)",
       "quote": "Pennsylvania 46,602 46,322 33,986 33,843",
       "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b",
       "retrieved": "2027-01-02",
-      "kind": "measured",
-      "checked": "page"
+      "kind": "dataset",
+      "checked": "dataset"
     },
     "pa_ppl": {
       "publisher": "PPL (a power company in Pennsylvania), results, 6 November 2026 (copy on finviz.com)",

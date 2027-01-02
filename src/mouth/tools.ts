@@ -1,5 +1,6 @@
 // The questions an assistant can put to Hum, each answered from machine.json. Pure: no network, nothing kept.
 // `search` and `fetch` have the names and shapes ChatGPT's connectors look for; the others say what they do.
+import { pickState, stateSays } from '../answers/states';
 import { amountText, lines, POWER_NOTE, readAmount, isPower, toWh, UNITS } from '../answers/convert';
 import { find } from '../answers/find';
 import { findPlaces, STATES } from '../answers/places';
@@ -131,12 +132,14 @@ export const TOOLS: Tool[] = [
       const name = str(args.name, 100);
       if (!name) return no('Give the name of a place.');
       const hits = whichPlace(name, d), found = hits.slugs.slice(0, 3).map((x) => d.places.find((p) => p.slug === x)!);
-      if (!found.length) return { text: `Hum’s search found nothing on data centres in “${name}”. Say Hum has nothing on it instead of guessing.`, data: { places: [], exact: false } };
+      // Every US state has a figure of its own on /states, also where no answer is about it.
+      const s = d.states && pickState(name, d.states.all), state = s && d.states ? `${stateSays(s, d.states)}${s.newer ? ` A newer University of Virginia study, January 2026: ${s.newer[0]}%, and ${s.newer[1]}% expected by 2030.` : ''}${s.mw24 ? ` EPRI’s newer report: computers that could draw ${s.mw24.join(' to ')} MW in 2024, crypto mining included${s.mw30 ? `, and ${s.mw30.join(' to ')} MW expected by 2030` : ''}. That is capacity, not use.` : ''} All are estimates. ${HOME}/states#${s.slug}\n\n` : '';
+      if (!found.length) return state ? { text: state.trim(), data: { places: [], exact: true, state: s } } : { text: `Hum’s search found nothing on data centres in “${name}”. Say Hum has nothing on it instead of guessing.`, data: { places: [], exact: false } };
       const places = found.map((p) => ({ name: p.name, url: `${HOME}/place/${p.slug}`, answers: p.answers.map((s) => row(bySlug(d, s)!)) }));
       // A town can lead to a page about the whole country. Say so when nothing there names the town.
       const asked = askedWords(name.split(',')[0]!), named = !hits.within && found.some((p) => { const own = wordsOf(p.name); return asked.every((w) => own.has(w) || p.answers.some((x) => { const a = bySlug(d, x)!; return wordsOf(`${a.plain} ${a.answer} ${a.unknown.join(' ')}`).has(w); })); });
       const lead = named ? '' : `Hum has nothing on ${hits.within ?? name} alone. This covers ${found.map((p) => p.name).join(', ')} as a whole:\n\n`;
-      return { text: `${lead}${places.map((p) => `${p.name}: ${p.url}\n${p.answers.map((a) => `- ${a.title} ${a.text} (id: ${a.id})`).join('\n')}`).join('\n\n')}`, data: { places, exact: named } };
+      return { text: `${state}${lead}${places.map((p) => `${p.name}: ${p.url}\n${p.answers.map((a) => `- ${a.title} ${a.text} (id: ${a.id})`).join('\n')}`).join('\n\n')}`, data: { places, exact: named, ...(state ? { state: s } : {}) } };
     },
   },
   {

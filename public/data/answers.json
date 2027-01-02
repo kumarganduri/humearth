@@ -1,5 +1,5 @@
 {
-  "contentHash": "4677d49c311bb040",
+  "contentHash": "cd5e4840e5848aae",
   "builtAt": "2027-01-02",
   "launch": "2026-10-18",
   "deck": [
@@ -967,6 +967,13 @@
       "q": "¿Qué lugares han parado o prohibido los centros de datos nuevos, y cuánto ha durado?",
       "sub": "Cientos de municipios y condados de Estados Unidos, y algunas ciudades y países. La mayoría de las pausas que llegaron a su fin se alargaron",
       "keys": "moratoria moratorias pausa prohibición prohibidos prohibir ciudades municipios",
+      "lang": "es"
+    },
+    {
+      "href": "/es/q/new-mexico",
+      "q": "¿Qué parte de la electricidad de Nuevo México usan los centros de datos, y por qué el estado ha parado los nuevos?",
+      "sub": "El 1,48 % en 2023, según un cálculo, y probablemente más ahora. Los grandes nuevos están en pausa",
+      "keys": "nuevo méxico albuquerque santa fe las cruces pausa moratoria proyecto júpiter",
       "lang": "es"
     }
   ],

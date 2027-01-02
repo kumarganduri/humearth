@@ -745,6 +745,49 @@
         "Si los 49 proyectos de Tailandia pararon. Hum no encontró un final oficial de esa pausa. Un borrador de reglas de diciembre de 2026 dejaría seguir a los proyectos con permiso de obra anterior a mediados de agosto."
       ],
       "of": "afa1cb183890"
+    },
+    "new-mexico": {
+      "dec": ",",
+      "q": "¿Qué parte de la electricidad de Nuevo México usan los centros de datos, y por qué el estado ha parado los nuevos?",
+      "result": "El 1,48 % en 2023, según un cálculo, y probablemente más ahora. Los grandes nuevos están en pausa",
+      "plain": "Poca en 2023: menos del 2 %, según un cálculo, y probablemente más ahora. El nuevo gobierno del estado paró los grandes centros nuevos el 1 de enero de 2027, su primer día. El mayor que se construye queda fuera.",
+      "answer": "El 1,48 % en 2023, o unos 0,4 TWh, según un cálculo de EPRI, un instituto de investigación eléctrica de Estados Unidos. Probablemente ahora es más. La actualización de EPRI de 2026 calcula que la capacidad de los ordenadores en el estado, incluida la minería de criptomonedas, era de 353 a 434 MW en 2024. Si la cifra intermedia, 393 MW, funcionara a plena potencia todo el año, usaría cerca del 11 % de la electricidad que se vende en el estado (cálculo de Hum). Es un máximo, y el uso real sería menor. La misma actualización espera que Nuevo México pase del 10 % en 2030. El 1 de enero de 2027 Deb Haaland tomó posesión al frente del gobierno del estado y firmó el mismo día una orden que pone en pausa los grandes centros de datos nuevos. Según el Albuquerque Journal, Nuevo México es así el segundo estado del país con una pausa, después de Nueva York. Afecta a los proyectos nuevos, a las nuevas ayudas del estado y a los permisos recién pedidos para centros de datos que consumirían más de 20 megavatios en su momento de mayor uso. No tiene fecha de fin. Dura hasta que se firme una ley con reglas para el sector, y el parlamento del estado se reúne a partir del 19 de enero de 2027. El motivo que da el gobierno son las facturas y el agua: las familias no deberían pagar la electricidad de una empresa tecnológica, y la gente necesita el agua antes que las máquinas. No todo el mundo está de acuerdo. Michael Padilla, del senado del estado, dijo de una pausa en el verano de 2026 que no quería que pareciera que Nuevo México está cerrado a los negocios. Cuatro condados, Santa Fe, Socorro, Grant y Sierra, tienen sus propias pausas, y la orden no las toca. El mayor proyecto queda fuera. El Proyecto Júpiter, para Oracle y OpenAI, se está construyendo en Santa Teresa, cerca de El Paso. Produciría su propia electricidad con gas natural, en pilas de combustible, así que no la tomaría de la red. Oracle dice que pagará todos los costes de la energía, sin efecto en las facturas de la gente. En octubre de 2026 el plan se redujo a 1600 MW en uso, de 2462 MW instalados. A plena potencia todo el año, eso sería hasta cerca del 46 % de toda la electricidad vendida en el estado en 2024 (cálculo de Hum). Oracle espera que emita hasta 5,7 millones de toneladas de gases de efecto invernadero al año, frente a los 8,8 millones del plan anterior. El regulador federal de la energía aprobó su gasoducto el 17 de diciembre de 2026. Todavía no tiene el permiso de aire del estado, y es poco probable que la nueva pausa cambie cómo se decide, según el Santa Fe New Mexican.",
+      "heads": [
+        [
+          "El 1 de enero",
+          "La pausa"
+        ],
+        [
+          "El mayor proyecto queda",
+          "El que queda fuera"
+        ]
+      ],
+      "world": "En todo Estados Unidos, los centros de datos usaron cerca del 4,7 % de la electricidad en 2024 (Berkeley Lab), y en todo el mundo cerca del 1,5 % (AIE). La parte de Nuevo México en 2023 era más o menos la misma que la del mundo.",
+      "dontknow": [
+        "Cuánto usan ahora. Nadie publica un total medido, y Hum no encontró una cifra más nueva que la de 2023.",
+        "Cuánto durará la pausa. Depende de una ley que no estaba escrita cuando Hum miró por última vez.",
+        "Si el Proyecto Júpiter llegará a funcionar, y a qué ritmo. Necesita un permiso de aire, y 1600 MW es lo máximo que dice que usaría.",
+        "Cuánto suman los centros de datos a las facturas del estado. Hum no encontró ninguna cifra."
+      ],
+      "points": {
+        "title": "Parte de la electricidad que usan los centros de datos: Nuevo México, el mundo y Estados Unidos",
+        "unit": "% de la electricidad",
+        "items": [
+          [
+            "Nuevo México, 2023",
+            "cálculo de EPRI"
+          ],
+          [
+            "El mundo, 2024",
+            "cálculo de la AIE"
+          ],
+          [
+            "Estados Unidos, 2024",
+            "cálculo del Berkeley Lab"
+          ]
+        ]
+      },
+      "of": "a4b94e08b48b"
     }
   }
 }

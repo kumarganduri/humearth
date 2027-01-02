@@ -1,6 +1,7 @@
 // What an assistant can ask Hum for: every answer with its quotes, sums and gaps, in one file (public/data/machine.json,
 // written by build-data). The server (functions/mcp.ts) reads it from the site itself, so it can never say something the site doesn't.
 import { PLACES } from '../answers/places';
+import { statesData, type StatesData } from '../answers/states';
 import { readData, type ReadData } from '../answers/read';
 import { shown } from '../lots/code';
 import type { Lot } from '../lots/ledger';
@@ -26,6 +27,8 @@ export interface MachineData {
   forecasts: (Omit<ForecastEntry, 'cites'> & { mark: string; sources: MachineSource[] })[];
   /** The night floor of US grid zones (/night). Never an amount of data-centre electricity. */
   night?: NightData;
+  /** Every US state's share of electricity used by data centres, and the computers in it (/states). */
+  states?: StatesData;
   missing: Pick<MissingNumber, 'id' | 'where' | 'what' | 'holder' | 'status' | 'known' | 'figure' | 'happened' | 'date'>[];
   promises: (Omit<PromiseEntry, 'cites' | 'slug'> & { sources: MachineSource[] })[];
 }
@@ -33,7 +36,7 @@ export interface MachineData {
 export function machineData(src: AnswersSource, built: string, night?: MachineData['night'], lots: Lot[] = []): MachineData {
   const cite = (k: string): MachineSource => { const s = src.sources[k]!; return { publisher: s.publisher, quote: s.quote, url: s.url, checked: s.retrieved, kind: s.kind }; };
   return {
-    built, lots, read: readData(src), ...(night ? { night } : {}),
+    built, lots, read: readData(src), ...(night ? { night } : {}), ...(src.states ? { states: statesData(src) } : {}),
     answers: src.answers.map((a) => ({
       slug: a.slug, url: `${HOME}/q/${a.slug}`, q: a.q, topic: a.cat, keys: a.keys, ...(a.stamp ? { claim: a.heard, verdict: a.stamp } : {}), ...(src.codes?.[a.slug] ? { code: shown(src.codes[a.slug]!) } : {}),
       plain: a.plain, answer: a.answer, compared: a.world, ...(a.why ? { why: a.why } : {}), unknown: a.dontknow, ...(a.searched ? { searched: a.searched } : {}), sums: a.calcs.map((k) => src.calcs[k]!.text),

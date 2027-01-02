@@ -15,7 +15,7 @@ import { hasLocalFacts, LETTER_PATH, letterData, letterHash } from './letter';
 import { pageCard } from './cards';
 import { pageShell, REPO } from './pages';
 import { PLANNED_PATH, START_SIZE } from './planned';
-import { aboutOf, answersOf, ASKED, askMissing, labelOf, nextToWorld, PLACE_PATH, placeBySlug, PLACES, placeUrl, REGIONS, shareOf, worldShare, type Asked, type Place, type PlaceData, type Row, withThe } from './places';
+import { aboutOf, answersOf, ASKED, askMissing, labelOf, nextToWorld, PLACE_PATH, placeBySlug, PJM_STATES, PLACES, placeUrl, REGIONS, shareOf, worldShare, type Asked, type Place, type PlaceData, type Row, withThe } from './places';
 import { searchHash, type LocalHome } from './pure';
 import { answerUrl, dateWords, esc, fitSentences, sentencesOf, UNITS_NOTE } from './render';
 import type { Answer, AnswerSource, AnswersSource } from './types';
@@ -137,15 +137,22 @@ function doHtml(p: Place, src: AnswersSource): string {
 
 /* ---------- the pages ---------- */
 
+/** Where a place inside the US sits on the map of states (/states). */
+function onMap(p: Place, src: AnswersSource): string {
+  if (!src.states || (p.region !== 'Inside the United States' && p.slug !== 'united-states')) return '';
+  const inState: Record<string, string> = { phoenix: 'arizona', 'loudoun-county': 'virginia', memphis: 'tennessee' }, state = inState[p.slug] ?? p.slug, one = Object.values(src.states.rows).some((r) => r.name.toLowerCase().replace(/ /g, '-') === state);
+  return `\n<p><a href="/states${one ? `#${state}` : ''}">${one ? 'The state next to all the others, on a map' : 'Every US state’s share, on a map'}</a></p>`;
+}
+
 export function placeBody(p: Place, src: AnswersSource, f: PlaceFiles, spanish: ReadonlySet<string> = new Set()): string {
   const a = get(p.main, src), first = sourceOf(p, src);
-  const pjm = p.slug === 'pjm' ? `<p>These states share one power grid, run by a company called PJM. ${esc(pjmLine(src))} Hum has no answer yet about any of them alone, except Ohio and Virginia.</p>` : '';
+  const pjm = p.slug === 'pjm' ? `<p>These states share one power grid, run by a company called PJM. ${esc(pjmLine(src))} ${list(PLACES.filter((x) => PJM_STATES.includes(x.name)).map((x) => `<a href="${placeUrl(x.slug)}">${esc(x.name)}</a>`))} have pages of their own.</p>` : '';
   return `<article class="answer place" aria-labelledby="pc-h">
 <p class="crumb"><a href="${PLACE_PATH}">All places</a>${spanish.has(p.main) ? ` <a class="other-lang" href="/es/q/${p.main}" hreflang="es" lang="es">Léelo en español</a>` : ''}</p>
 <h1 id="pc-h">Data centres ${esc(p.where)}</h1>
 <p class="short"><span class="k">${esc(a.q)}</span>${esc(a.plain)}</p>
 <p class="src">Main source: ${checked(first)}. <a href="${answerUrl(a.slug)}">The full answer, with ${a.cites.length === 1 ? 'its source' : `all ${a.cites.length} sources`}</a></p>
-${pjm}
+${pjm}${onMap(p, src)}
 ${worldHtml(p, src, f)}
 <section aria-labelledby="m-h"><h2 id="m-h">More about this place</h2><dl class="gloss">
 ${p.rows.map((r) => rowHtml(p, r, src, f)).join('\n')}
@@ -181,6 +188,7 @@ export function placesBody(src: AnswersSource, f: PlaceFiles): string {
   return `<section class="topic places"><h1>Your place</h1>
 <p class="lede">Pick a country, a US state or a county. You get everything Hum knows about data centres there on one page, and what you can do.</p>
 <p><a class="all-topic" href="${answerUrl('biggest-share')}">Which country’s data centres use the biggest share of its electricity?</a></p>
+<p><a class="all-topic" href="/states">Every US state’s share, on a map</a></p>
 <div class="js-only pf" role="search"><label for="pf">Find your place</label><input id="pf" type="search" maxlength="60" autocomplete="off" placeholder="e.g. India, Ohio, Dublin" aria-controls="pf-list"></div>
 <div class="js-only pf-own" id="pf-own"><p class="muted">Type a place, or choose one below. What you type stays on this page.</p></div>
 <p class="sr-only" id="pf-say" role="status"></p>

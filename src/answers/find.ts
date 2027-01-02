@@ -130,7 +130,7 @@ export function find<T extends Findable>(q: string, every: T[], languages: reado
 }
 function found<T extends Findable>(q: string, every: T[], languages: readonly string[], sure: string[]): Found<T> {
   // Mexico and New Mexico share a word, and are never the same search.
-  const not = /\bnew mexico\b/i.test(q) ? /queretaro$/ : /\bm[eé]xico\b/i.test(q) ? /new-mexico$/ : null, all = not ? every.filter((x) => !not.test(x.slug ?? x.href ?? '')) : every;
+  const not = /\b(?:new|nuevo) m[eé]xico\b/i.test(q) ? /queretaro$/ : /(?:^|[^\p{L}])m[eé]xico(?![\p{L}])/iu.test(q) ? /new-mexico$/ : null, all = not ? every.filter((x) => !not.test(x.slug ?? x.href ?? '')) : every;
   const f = search(q, all, languages), said = saidAs(q, all), own = ownFirst([...new Set([...(said?.slug ? [said] : []), ...sure.map((s) => all.find((x) => x.slug === s)).filter((x): x is T => !!x)])], q, languages);
   // Hum is a noise as well as this site's name: “who makes Hum” and “does Hum use AI” are about the site.
   const about = HUM.test(q) && !NOISE.test(q) ? all.find((x) => x.href === '/about') : undefined;

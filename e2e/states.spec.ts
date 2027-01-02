@@ -8,7 +8,7 @@ test('the map, the list and a link all open a state’s card, and nothing is sen
   await page.locator('.st-t[data-st="IA"]').click();
   await expect(page.locator('#st-name')).toHaveText('Iowa'); await expect(page.locator('#st-name')).toBeFocused();
   await expect(page.locator('#st-card')).toContainText('11.43%'); await expect(page).toHaveURL(/#iowa$/);
-  await page.selectOption('#st-pick', 'IN');
+  await page.focus('#st-pick'); await page.selectOption('#st-pick', 'IN');
   await expect(page.locator('#st-name')).toHaveText('Indiana'); await expect(page.locator('#st-card')).toContainText('probably too low'); await expect(page.locator('#st-pick')).toBeFocused();
   await expect(page.locator('#st-say')).toContainText('Indiana: data centres used 0.19%');
   await expect(page.locator('.st-t[aria-current]')).toHaveCount(1);
