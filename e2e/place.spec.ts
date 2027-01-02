@@ -117,9 +117,9 @@ test('With scripts off both read whole, with no dead controls', async ({ browser
   await page.goto('/place');
   await expect(rows(page)).toHaveCount(PLACES.length);
   await expect(page.locator('main :is(input, button):visible')).toHaveCount(0);
-  await page.goto('/place/texas');
+  await page.goto('/place/oregon');
   await expect(page.locator('.pc-fig')).toBeVisible();
-  await expect(page.locator('main')).toContainText('Senate Bill 6');
+  await expect(page.locator('main')).toContainText('POWER Act');
   await ctx.close();
 });
 
