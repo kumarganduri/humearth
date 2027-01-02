@@ -113,7 +113,8 @@ describe('the tools', () => {
   it('says so when Hum has nothing, and never calls a near miss an answer', () => {
     expect(tool('search', { query: 'zxqv plugh' })).toMatchObject({ structuredContent: { results: [] }, isError: false });
     expect(tool('search', { query: 'zxqv plugh' }).content[0].text).toContain('instead of guessing');
-    expect(tool('search', { query: 'data centers in Kansas' })).toMatchObject({ structuredContent: { notMentioned: ['Kansas'] } });
+    expect(tool('search', { query: 'data centers in Belarus' })).toMatchObject({ structuredContent: { notMentioned: ['Belarus'] } });
+    expect(tool('search', { query: 'data centers in Kansas' }).content[0].text).toContain('/states#kansas');
     expect(tool('search', { query: 'how much electricty does chatgpt use' }).content[0].text).toContain('Searched for “how much electricity does chatgpt use” instead');
     expect(tool('fetch', { id: 'nope' }).isError).toBe(true);
   });
@@ -148,7 +149,7 @@ describe('the tools', () => {
     expect(r.structuredContent.codes[0].mismatch).toContain('40');
     expect(tool('search', { query: 'ireland electricity' }).content[0].text).toMatch(/\(Hum [0-9A-Z]{3}-[0-9A-Z]{3}\)/);
   });
-  it('has a figure for a US state no answer is about', () => { const r = tool('place', { name: 'Iowa' }); expect(r.content[0].text).toContain('Iowa: data centres used 11.43%'); expect(r.content[0].text).toContain('/states#iowa'); expect(r.structuredContent.state).toMatchObject({ code: 'IA', pct: 11.43 }); expect(tool('place', { name: 'Ireland' }).structuredContent.state).toBeUndefined(); });
+  it('has a figure for a US state no answer is about', () => { const r = tool('place', { name: 'Iowa' }); expect(r.content[0].text).toContain('Iowa: data centres used about 14% of its electricity in 2024'); expect(r.content[0].text).toContain('/states#iowa'); expect(r.structuredContent.state).toMatchObject({ code: 'IA', pct23: 11.43 }); expect(tool('place', { name: 'Ireland' }).structuredContent.state).toBeUndefined(); });
   it('gives old forecasts with their mark', () => { const r = tool('old_forecasts', { about: 'ireland' }); expect(r.structuredContent.forecasts[0]).toMatchObject({ mark: 'Too low', place: 'Ireland' }); });
   it('says so when an argument has the wrong name', () => { const r = tool('missing_numbers', { place: 'Ireland' }); expect(r.isError).toBe(true); expect(r.content[0].text).toContain('no argument "place"'); });
   it('checks a draft answer: the claim, the size and the slip', () => {

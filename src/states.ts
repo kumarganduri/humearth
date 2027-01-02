@@ -15,7 +15,7 @@ function show(f: StateFacts, move: boolean): void {
   card.innerHTML = stateHtml(f, d); card.hidden = false; pick.value = f.code;
   for (const a of document.querySelectorAll('.st-t')) if ((a as HTMLElement).dataset.st === f.code) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   history.replaceState(null, '', `#${f.slug}`);
-  if (move) { card.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('st-name').focus({ preventScroll: true }); } else say(stateSays(f, d));
+  if (move) { card.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('st-name').focus({ preventScroll: true }); } else say(stateSays(f));
 }
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest<HTMLElement>('.st-t'), f = a && d.all.find((x) => x.code === a.dataset.st);

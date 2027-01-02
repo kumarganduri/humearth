@@ -139,6 +139,8 @@ export function sourcesBody(rows: QuoteRow[], fresh: FreshnessFile | null): stri
     })
     .join('');
 
+  // Woken by src/sources.ts: who published it, the site, or the answer that uses it.
+  const finder = '<p class="js-only sr-find"><label for="sr-q">Find a source</label> <input id="sr-q" type="search" maxlength="60" autocomplete="off" placeholder="IEA, eia.gov or Ohio" aria-controls="sr-list"></p><p class="muted" id="sr-n" role="status"></p>';
   return `<article class="answer sources-page" aria-labelledby="src-h">
 <h1 id="src-h">The weekly source check</h1>
 <p class="lede">The numbers on Hum come from quotes checked on the source’s own page before they go in. Every week a script tries to open each of those pages again and looks for each quote, word for word. Some sites don’t let it in, and this page says which.${when ? ` This is what it found on ${esc(when)}.` : ' The first weekly result will appear here after the next check.'}</p>
@@ -165,11 +167,11 @@ ${down.length ? `<details><summary>Show the ${down.length} quotes</summary><ul c
 
 <h2>Every page Hum quotes (${pages.size})</h2>
 <p class="muted">The worst result on each page, how many of Hum’s quotes it holds, and when they were added or last read on the page.</p>
-<details class="fresh-pages"><summary>Show all ${pages.size} pages</summary><ul class="fresh-list">${pageRows}</ul></details>
+${finder}<details class="fresh-pages"><summary>Show all ${pages.size} pages</summary><ul class="fresh-list" id="sr-list">${pageRows}</ul></details>
 
 ` : `<p>The list of every page is below; each quote’s status appears after the first weekly check.</p>
 <h2>Every page Hum quotes (${pages.size})</h2>
-<details class="fresh-pages"><summary>Show all ${pages.size} pages</summary><ul class="fresh-list">${pageRows}</ul></details>
+${finder}<details class="fresh-pages"><summary>Show all ${pages.size} pages</summary><ul class="fresh-list" id="sr-list">${pageRows}</ul></details>
 
 `}
 <h2>How the check works</h2>

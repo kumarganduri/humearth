@@ -135,7 +135,7 @@ export function matches<T extends Findable>(q: string, items: T[], max = 6): T[]
   if (!words.length) return exact.slice(0, max);
   const hay = items.map((a) => indexed(a).hay);
   // A longer form counts (“emission” finds “emissions”), but India is not Indiana.
-  const has = (set: Set<string>, w: string) => set.has(w) || (w.length >= 4 && w !== 'india' && !JUDGING.has(w) && [...set].some((t) => t.startsWith(w)));
+  const has = (set: Set<string>, w: string) => set.has(w) || (w.length >= 4 && w !== 'india' && w !== 'kansa' && !JUDGING.has(w) && [...set].some((t) => t.startsWith(w)));
   // How rare a word is, is counted among the answers only, so adding pages (the glossary) can't make an answer's own word look common.
   const pool = items.some((a) => a.slug) ? hay.filter((_, i) => items[i]!.slug) : hay;
   const weight = new Map(words.map((w) => [w, Math.log((pool.length + 1) / (Math.max(1, pool.filter((h) => has(h, w)).length) + 1))])); // a word found nowhere weighs as much as the rarest found word

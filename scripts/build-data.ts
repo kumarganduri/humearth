@@ -187,7 +187,7 @@ try {
   const fresh = readJson<FreshnessFile>('data/freshness.json');
   writeFileSync('sources.html', pageShell({
     title: 'The weekly source check · Hum', description: 'Every number on Hum rests on a quote from its source’s own page. Every week a script looks for each quote again. This is what it found.',
-    path: '/sources', ogImage: '/og/sources.png', ogAlt: 'The night globe beside: The weekly source check, with how many quotes were found on their pages.', body: sourcesBody(quoteRows(sourceFiles, fresh), fresh),
+    path: '/sources', ogImage: '/og/sources.png', ogAlt: 'The night globe beside: The weekly source check, with how many quotes were found on their pages.', body: sourcesBody(quoteRows(sourceFiles, fresh), fresh), script: '/src/sources.ts',
   }));
   // The Witness: the record itself is written by the weekly check. A log that doesn't hold together stops the build.
   const record = loadWitness(), broken = await audit(record);

@@ -87,7 +87,7 @@ describe('every place', () => {
     const of = (slug: string) => shareOf(PLACES.find((p) => p.slug === slug)!, src);
     expect(of('ireland')).toMatchObject({ pct: 23, year: '2025' });
     expect(of('india')).toMatchObject({ pct: 0.84, year: '2024' });
-    expect(of('texas')).toMatchObject({ pct: 4.59, year: '2023' });
+    expect(of('new-mexico')).toMatchObject({ pct: 3, year: '2024' });
   });
   it('says what is missing: gaps from the answers, and what Hum hasn’t checked', () => {
     for (const [p, html] of bodies) {

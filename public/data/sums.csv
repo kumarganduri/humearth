@@ -331,15 +331,18 @@ in_signed_share,54 TWh ÷ 99.2 TWh sold in Indiana in 2024 = about 55%,(3400+240
 dk_cap,"206 + 552 = about 759 MW in the 2026 edition, against 1,950 MW in the 2024 edition (written 1.950): about 39%, less than half",(206.24+552.31)/(1.95*1000)*100,38.9,,https://humearth.org/q/denmark
 dk_kf_twh,4 PJ ÷ 3.6 PJ per TWh = about 1.1 TWh in 2024,4/3.6,1.11,,https://humearth.org/q/denmark
 nm_twh,"402,960 MWh = about 0.4 TWh",402960/1e6,0.4,,https://humearth.org/q/new-mexico
-nm_full,"393 MW at full power for all 8,760 hours of a year = about 3.4 TWh. 3.4 TWh ÷ 30.3 TWh sold in New Mexico in 2024 = about 11%",393*8760/1e6/(30296354/1e6)*100,11.36,,https://humearth.org/q/new-mexico
 nm_jup,"1,600 MW at full power for all 8,760 hours of a year = about 14 TWh. 14 TWh ÷ 30.3 TWh sold in New Mexico in 2024 = about 46%",1600*8760/1e6/(30296354/1e6)*100,46.26,,https://humearth.org/q/new-mexico
 il_rise,"38,968 GWh ÷ 38,755 GWh = up about 0.5% in the first ten months of 2026",(38968/38755-1)*100,0.55,,https://humearth.org/q/illinois
 il_ceiling,"6.5 GW at full power for all 8,760 hours of a year = about 57 TWh. 57 TWh ÷ 133 TWh sold in Illinois in 2024 = about 43%",6.5*8760/1000/(133226907/1e6)*100,42.74,,https://humearth.org/q/illinois
 pa_rise,"33,986 GWh ÷ 33,843 GWh = up about 0.4% in the first ten months of 2026",(33986/33843-1)*100,0.42,,https://humearth.org/q/pennsylvania
 pa_ceiling,"11.4 GW at full power for all 8,760 hours of a year = about 100 TWh. 100 TWh ÷ 142 TWh sold in Pennsylvania in 2024 = about 70%",11.4*8760/1000/(142146514/1e6)*100,70.26,,https://humearth.org/q/pennsylvania
 fi_twh,"2,347 GWh = about 2.3 TWh",2347/1000,2.35,,https://humearth.org/q/finland
-fi_times,"9 TWh ÷ 2 TWh = 4.5 times, and 18 TWh ÷ 2 TWh = 9 times",18/2,9,,https://humearth.org/q/finland
 kr_11,6.2 TWh ÷ 549.4 TWh = about 1.1%,6.2/549.4*100,1.13,,https://humearth.org/q/south-korea
-kr_x,42.1 TWh ÷ 6.2 TWh = about 6.8 times,42.1/6.2,6.79,,https://humearth.org/q/south-korea
 th_max,"101.24 MW for all 8,760 hours of a year = about 0.9 TWh. 0.9 TWh ÷ 220.6 TWh made in Thailand in 2024 = about 0.4%",101.24*8760/1000/220600*100,0.4,,https://humearth.org/q/thailand
 il_667,"$666,613,443 = about $667 million",666613443/1e6,666.6,,https://humearth.org/q/illinois
+nm_mid,"(2.9% + 3.4%) ÷ 2 = 3.15%, about 3%",(2.9+3.4)/2,3.15,,https://humearth.org/q/new-mexico
+il_mid,(6.5% + 7.1%) ÷ 2 = 6.8%,(6.5+7.1)/2,6.8,,https://humearth.org/q/illinois
+pa_mid,(1.7% + 2%) ÷ 2 = 1.85%,(1.7+2)/2,1.85,,https://humearth.org/q/pennsylvania
+kr_double,84.9 TWh ÷ 42.1 TWh = about 2 times,84.9/42.1,2.02,,https://humearth.org/q/south-korea
+fi_half,"The source writes the low end in words (“yhdeksään”, to nine). 18 TWh ÷ 2 = 9 TWh",18/2,9,,https://humearth.org/q/finland
+tx_mid,(6.4% + 7%) ÷ 2 = 6.7%,(6.4+7)/2,6.7,,https://humearth.org/q/texas

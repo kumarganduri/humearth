@@ -224,6 +224,8 @@ ul.plain { margin: 0; padding-left: 20px; }
 .fresh-list { list-style: none; margin: 0; padding: 0; }
 .fresh-list li { border-top: 1px solid var(--color-rule); padding: 12px 0; display: grid; gap: 6px; justify-items: start; }
 .fresh-list blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--color-rule); color: var(--color-text-muted); font-size: .95rem; }
+.fresh-list li[hidden] { display: none; }
+.sr-find input { display: block; width: 100%; max-width: 24rem; min-height: 44px; margin-top: 6px; background: var(--color-night); color: var(--color-text); border: 1.5px solid #5C6573; border-radius: var(--rounded-md); padding: 10px 12px; font: 400 1.05rem/1.4 var(--body); }
 .fresh-list .used { font-size: .875rem; color: var(--color-text-muted); }
 .fresh-list .used a { color: var(--color-text-muted); }
 .sources-page details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }

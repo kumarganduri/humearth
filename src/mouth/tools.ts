@@ -79,6 +79,12 @@ const STATUS = { open: 'not published', waiting: 'asked, waiting', released: 're
 const text = (description: string) => ({ type: 'string', description });
 const object = (properties: Record<string, unknown>, required: string[] = []) => ({ type: 'object', properties, ...(required.length ? { required } : {}), additionalProperties: false });
 
+/** Every US state has a figure of its own on /states, also where no answer is about it. */
+function stateOf(asked: string, d: MachineData) {
+  const s = d.states ? pickState(asked, d.states.all) : null;
+  return { s, state: s ? `${stateSays(s)}${s.now ? ` EPRI’s range for 2024: ${s.now.join('% to ')}%, crypto mining included. Hum measured it off a chart, to within about 0.2 points.` : ''}${s.other ? ` A University of Virginia study, January 2026: ${s.other[0]}%, and ${s.other[1]}% by 2030.` : ''}${s.pct23 !== undefined ? ` EPRI’s older report said ${s.pct23}% for 2023, without crypto mining: don’t compare the two.` : ''} All are estimates. ${HOME}/states#${s.slug}\n\n` : '' };
+}
+
 export const TOOLS: Tool[] = [
   {
     name: 'search', title: 'Search Hum’s answers',
@@ -94,10 +100,12 @@ export const TOOLS: Tool[] = [
       const missing = (a: MachineAnswer) => words.filter((w) => !textOf(d, a).has(w)).length;
       const best = site.length ? Math.min(...site.map(missing)) : words.length, more = best ? d.answers.filter((a) => !site.includes(a) && missing(a) < best) : [];
       const list = [...site, ...more].map((a, i) => ({ a, i, m: missing(a) })).sort((x, y) => x.m - y.m || x.i - y.i).slice(0, 6), results = list.map((x) => row(x.a));
+      const { s, state } = stateOf(q, d), extra = s ? { state: s } : {};
+      if (!results.length && state) return { text: state.trim(), data: { results: [], notMentioned: [], ...extra } };
       if (!results.length) return { text: `Hum’s search found nothing on “${q}”. Try other words, or say Hum has nothing on it instead of guessing.`, data: { results: [], notMentioned: words } };
       const asked = f.instead ?? q, typed = asked.match(/[\p{L}\p{N}]+/gu) ?? [], gone = words.filter((w) => !textOf(d, list[0]!.a).has(w)).map((w) => typed.find((x) => x.toLowerCase().startsWith(w)) ?? w);
       const head = `${f.instead ? `Searched for “${f.instead}” instead of “${q}”. ` : ''}The closest Hum has to “${asked}”.${gone.length ? ` The first one doesn’t mention ${gone.map((w) => `“${w}”`).join(', ')}.` : ''} Check that an answer is about what was asked before using it; if none is, say Hum has nothing on it.`;
-      return { text: `${head}\n\n${results.map((r) => `${r.title}\n${r.text}\n${r.url} (id: ${r.id})`).join('\n\n')}`, data: { results, notMentioned: gone, ...(f.instead ? { searchedFor: f.instead } : {}) } };
+      return { text: `${state}${head}\n\n${results.map((r) => `${r.title}\n${r.text}\n${r.url} (id: ${r.id})`).join('\n\n')}`, data: { results, notMentioned: gone, ...extra, ...(f.instead ? { searchedFor: f.instead } : {}) } };
     },
   },
   {
@@ -132,8 +140,7 @@ export const TOOLS: Tool[] = [
       const name = str(args.name, 100);
       if (!name) return no('Give the name of a place.');
       const hits = whichPlace(name, d), found = hits.slugs.slice(0, 3).map((x) => d.places.find((p) => p.slug === x)!);
-      // Every US state has a figure of its own on /states, also where no answer is about it.
-      const s = d.states && pickState(name, d.states.all), state = s && d.states ? `${stateSays(s, d.states)}${s.newer ? ` A newer University of Virginia study, January 2026: ${s.newer[0]}%, and ${s.newer[1]}% expected by 2030.` : ''}${s.mw24 ? ` EPRI’s newer report: computers that could draw ${s.mw24.join(' to ')} MW in 2024, crypto mining included${s.mw30 ? `, and ${s.mw30.join(' to ')} MW expected by 2030` : ''}. That is capacity, not use.` : ''} All are estimates. ${HOME}/states#${s.slug}\n\n` : '';
+      const { s, state } = stateOf(name, d);
       if (!found.length) return state ? { text: state.trim(), data: { places: [], exact: true, state: s } } : { text: `Hum’s search found nothing on data centres in “${name}”. Say Hum has nothing on it instead of guessing.`, data: { places: [], exact: false } };
       const places = found.map((p) => ({ name: p.name, url: `${HOME}/place/${p.slug}`, answers: p.answers.map((s) => row(bySlug(d, s)!)) }));
       // A town can lead to a page about the whole country. Say so when nothing there names the town.

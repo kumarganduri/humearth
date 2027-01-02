@@ -1,5 +1,5 @@
 {
-  "contentHash": "b19a02efd9f2fe45",
+  "contentHash": "74a9fa5ccebe1169",
   "builtAt": "2027-01-02",
   "launch": "2026-10-18",
   "deck": [
@@ -972,7 +972,7 @@
     {
       "href": "/es/q/new-mexico",
       "q": "¿Qué parte de la electricidad de Nuevo México usan los centros de datos, y por qué el estado ha parado los nuevos?",
-      "sub": "El 1,48 % en 2023, según un cálculo, y probablemente más ahora. Los grandes nuevos están en pausa",
+      "sub": "Cerca del 3 % en 2024, según un cálculo. Los grandes nuevos están en pausa",
       "keys": "nuevo méxico albuquerque santa fe las cruces pausa moratoria proyecto júpiter",
       "lang": "es"
     }
@@ -2584,11 +2584,11 @@
         ],
         "right": 1
       },
-      "result": "About a twentieth in 2023, close to the US average, and growing fast",
-      "reveal": "EPRI estimates 4.59% in 2023, or about 21.8 TWh. Across the whole US the share was about 4.7% in 2024.",
+      "result": "About 6.4% to 7% in 2024, by one estimate, and growing fast",
+      "reveal": "EPRI estimated 4.59% in 2023, or about 21.8 TWh. Its newer estimate for 2024 is 6.4% to 7%, with crypto mining counted in. Across the whole US the share was about 4.7% in 2024.",
       "world": "Across the whole US, data centres used about 4.7% of electricity consumption in 2024 (Berkeley Lab). Worldwide it was about 1.5% (IEA). In Virginia it was 25.59% in 2023 (EPRI).",
       "you": false,
-      "share": "Data centres used about 4.59% of Texas’s electricity in 2023 (EPRI), close to the US average. Requests to connect now add up to 474 GW, about 5.5 times the Texas grid’s highest demand in 2024.",
+      "share": "Data centres used about 6.4% to 7% of Texas’s electricity in 2024, by one estimate (EPRI). Requests to connect now add up to 474 GW, about 5.5 times the Texas grid’s highest demand in 2024.",
       "points": {
         "title": "Share of electricity consumption used by data centres (Texas and Virginia 2023; US and world 2024)",
         "unit": "% of electricity",
@@ -2600,10 +2600,10 @@
             "source": "iea_15"
           },
           {
-            "value": 4.59,
-            "label": "Texas, 2023",
-            "how": "EPRI estimate",
-            "source": "tx_epri_row"
+            "value": 6.7,
+            "label": "Texas, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "tx_ch"
           },
           {
             "value": 4.7,
@@ -4514,7 +4514,7 @@
         "right": 1
       },
       "result": "About 7.2%, by a study from January 2026. Nobody measures it",
-      "reveal": "That is EPRI’s estimate for 2023. A study from January 2026 says 7.2%, and expects 15.6% by 2030.",
+      "reveal": "That is EPRI’s older estimate. Its newer one is 6.5% to 7.1% for 2024, and a study from January 2026 says 7.2%.",
       "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In neighbouring Indiana, the same study from January 2026 says about 1.4%.",
       "you": false,
       "share": "Data centres use about 7.2% of Illinois’s electricity, by a study from January 2026, and far more have signed up for power.",
@@ -4523,10 +4523,10 @@
         "unit": "% of electricity",
         "items": [
           {
-            "value": 5.48,
-            "label": "Illinois, 2023",
-            "how": "EPRI estimate",
-            "source": "il_epri"
+            "value": 6.8,
+            "label": "Illinois, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "il_ch"
           },
           {
             "value": 7.2,
@@ -4565,20 +4565,20 @@
         ],
         "right": 1
       },
-      "result": "2.6% or 3.16%, by two estimates. A new law will make them report what they use",
+      "result": "1.7% to 2.6%, by two estimates. A new law will make them report what they use",
       "reveal": "That is at the Salem Township site, by its agreement with the state. It is planned to reach 1,502 MW by the end of 2033.",
       "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). In neighbouring Ohio, the same study from January 2026 says 5.3%.",
       "you": false,
-      "share": "Data centres use between 2.6% and 3.16% of Pennsylvania’s electricity, by two estimates. Plans are far larger, and a new law will make them report what they use.",
+      "share": "Data centres use between 1.7% and 2.6% of Pennsylvania’s electricity, by two estimates. Plans are far larger, and a new law will make them report what they use.",
       "points": {
         "title": "Share of electricity used by data centres: Pennsylvania, the US and the world",
         "unit": "% of electricity",
         "items": [
           {
-            "value": 3.16,
-            "label": "Pennsylvania, 2023",
-            "how": "EPRI estimate",
-            "source": "pa_epri"
+            "value": 1.85,
+            "label": "Pennsylvania, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "pa_ch"
           },
           {
             "value": 2.6,
@@ -4617,11 +4617,11 @@
         ],
         "right": 2
       },
-      "result": "About 3% in 2024, by official figures. It could be several times more by 2030",
+      "result": "About 2% to 3% in 2024, by official figures. It could be several times more by 2030",
       "reveal": "From about 2 TWh now to between 9 and 18, by Fingrid’s estimate, as the minister gave it in December 2026.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In Sweden it was 2.1% that year, and in Ireland 21.3%, in the same EU figures.",
       "you": false,
-      "share": "Data centres used about 3% of Finland’s electricity in 2024. By 2030 they could use four to nine times as much.",
+      "share": "Data centres used about 2% to 3% of Finland’s electricity in 2024. By 2030 they could use several times as much.",
       "points": {
         "title": "Share of electricity used by data centres in 2024, in EU figures",
         "unit": "% of electricity",
@@ -4673,7 +4673,7 @@
       "reveal": "Away from Seoul it was 54 of 65. Large users have to pass a check on what they would do to the grid.",
       "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In Japan and in the US the share is higher, and in Ireland far higher.",
       "you": false,
-      "share": "Data centres used 0.91% of South Korea’s electricity in 2023. The government expects several times as much by 2040.",
+      "share": "Data centres used 0.91% of South Korea’s electricity in 2023. The government’s planners expect many times as much by 2040.",
       "points": {
         "title": "Share of electricity used by data centres: South Korea and the world",
         "unit": "% of electricity",
@@ -4737,20 +4737,20 @@
         ],
         "right": 1
       },
-      "result": "1.48% in 2023, by one estimate, and probably more now. Big new ones are paused",
+      "result": "About 3% in 2024, by one estimate. Big new ones are paused",
       "reveal": "It covers new projects that would draw more than 20 megawatts at their busiest. Sites with permits or already being built can go on.",
-      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). New Mexico’s share in 2023 was about the same as the world’s.",
+      "world": "Across the whole US, data centres used about 4.7% of electricity in 2024 (Berkeley Lab), and worldwide about 1.5% (IEA). New Mexico’s share is between the two.",
       "you": false,
-      "share": "New Mexico paused big new data centres on 1 January 2027. They used 1.48% of its electricity in 2023, by one estimate. The biggest one being built is not covered.",
+      "share": "New Mexico paused big new data centres on 1 January 2027. They used about 3% of its electricity in 2024, by one estimate. The biggest one being built is not covered.",
       "points": {
         "title": "Share of electricity used by data centres: New Mexico, the world and the US",
         "unit": "% of electricity",
         "items": [
           {
-            "value": 1.48,
-            "label": "New Mexico, 2023",
-            "how": "EPRI estimate",
-            "source": "nm_epri"
+            "value": 3.15,
+            "label": "New Mexico, 2024",
+            "how": "EPRI estimate, the middle",
+            "source": "nm_ch"
           },
           {
             "value": 1.5,

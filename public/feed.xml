@@ -61,7 +61,7 @@
     <id>https://humearth.org/q/pennsylvania</id>
     <published>2027-01-02T00:00:00Z</published>
     <updated>2027-01-02T00:00:00Z</updated>
-    <summary>Between 2.6% and 3.16%, by two estimates. Nobody measures it yet, but under a law from July 2026 data centres will have to tell the state how much they use. Plans are very large, and little of it is running.</summary>
+    <summary>Between 1.7% and 2.6%, by two estimates. Nobody measures it yet, but under a law from July 2026 data centres will have to tell the state how much they use. Plans are very large, and little of it is running.</summary>
   </entry>
   <entry>
     <title>How much of Finland’s electricity do data centres use?</title>
@@ -69,7 +69,7 @@
     <id>https://humearth.org/q/finland</id>
     <published>2027-01-02T00:00:00Z</published>
     <updated>2027-01-02T00:00:00Z</updated>
-    <summary>About 3% in 2024, by official figures. By 2030 they could use four to nine times as much. A planned law would put large ones at the back of the queue for the grid, behind homes and hospitals.</summary>
+    <summary>About 2% to 3% in 2024, by official figures. By 2030 they could use several times as much. A planned law would put large ones at the back of the queue for the grid, behind homes and hospitals.</summary>
   </entry>
   <entry>
     <title>How much of South Korea’s electricity do data centres use?</title>
@@ -77,7 +77,7 @@
     <id>https://humearth.org/q/south-korea</id>
     <published>2027-01-02T00:00:00Z</published>
     <updated>2027-01-02T00:00:00Z</updated>
-    <summary>About 1% so far, less than you might expect of a country full of technology. The government expects several times as much by 2040, and tries to steer new ones away from Seoul.</summary>
+    <summary>About 1% so far, less than you might expect of a country full of technology. The government’s planners expect many times as much by 2040, and it tries to steer new ones away from Seoul.</summary>
   </entry>
   <entry>
     <title>How much of Thailand’s electricity do data centres use?</title>
@@ -93,7 +93,7 @@
     <id>https://humearth.org/q/new-mexico</id>
     <published>2027-01-02T00:00:00Z</published>
     <updated>2027-01-02T00:00:00Z</updated>
-    <summary>Little in 2023: under 2%, by one estimate, and probably more now. The new governor paused big new ones on 1 January 2027, the day they took office. The biggest one being built is not covered.</summary>
+    <summary>About 3% in 2024, by one estimate. The new governor paused big new ones on 1 January 2027, on the first day in office. The biggest one being built is not covered.</summary>
   </entry>
   <entry>
     <title>How much electricity will data centres and AI use by 2030?</title>
@@ -405,6 +405,6 @@
     <id>https://humearth.org/q/texas</id>
     <published>2026-11-15T00:00:00Z</published>
     <updated>2026-11-15T00:00:00Z</updated>
-    <summary>About a twentieth in 2023, close to the US average. It is growing fast: requests to connect add up to about 5.5 times the main grid’s highest demand in 2024.</summary>
+    <summary>About 6.4% to 7% in 2024, by one estimate. It is growing fast: requests to connect add up to about 5.5 times the main grid’s highest demand in 2024.</summary>
   </entry>
 </feed>
