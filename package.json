@@ -18,6 +18,7 @@
     "test:e2e": "playwright test",
     "checklist": "tsx scripts/source-checklist.ts",
     "check:countries": "tsx scripts/check-countries.ts",
+    "check:europe": "tsx scripts/check-europe.ts",
     "build:og": "tsx scripts/build-og.ts",
     "check:quotes": "tsx scripts/check-quotes.ts",
     "dig": "tsx scripts/dig.ts",

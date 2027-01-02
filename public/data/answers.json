@@ -1,5 +1,5 @@
 {
-  "contentHash": "6388a167b7aa8f0a",
+  "contentHash": "1928a08b651c66cb",
   "builtAt": "2027-01-02",
   "launch": "2026-10-18",
   "deck": [
@@ -154,6 +154,24 @@
       "q": "Data centres in the Netherlands: everything Hum knows",
       "sub": "On one page, with what nobody has published and what you can do",
       "keys": "place Netherlands Holland Nederland Amsterdam Middenmeer Hollands Kroon Wieringermeer North Holland Noord-Holland Haarlem Haarlemmermeer Schiphol Eemshaven Groningen Lelystad Zeewolde Rotterdam Utrecht The Hague Eindhoven"
+    },
+    {
+      "href": "/place/italy",
+      "q": "Data centres in Italy: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Italy Italia Milan Milano Lombardy Rome Turin Lodi Piedmont Bologna Naples"
+    },
+    {
+      "href": "/place/poland",
+      "q": "Data centres in Poland: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Poland Polska Warsaw Krakow Kraków Poznan Konin Choczewo Gdansk Gdańsk Wroclaw Wrocław"
+    },
+    {
+      "href": "/place/belgium",
+      "q": "Data centres in Belgium: everything Hum knows",
+      "sub": "On one page, with what nobody has published and what you can do",
+      "keys": "place Belgium België Belgique Brussels Flanders Wallonia Charleroi Antwerp Ghent Mons Liège Namur Lanaken"
     },
     {
       "href": "/place/sweden",
@@ -491,6 +509,12 @@
       "q": "Data centres in your US state",
       "sub": "Every state’s share of electricity, on a map, with a card for each",
       "keys": "us state states map america usa every which alabama alaska arizona arkansas california colorado connecticut delaware florida georgia hawaii idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming"
+    },
+    {
+      "href": "/europe",
+      "q": "Data centres in Europe, country by country",
+      "sub": "Each country’s share of its electricity, and who keeps the figure secret",
+      "keys": "europe european eu union eurostat map country countries compare secret confidential hidden italy poland portugal greece belgium austria switzerland czechia czech hungary romania bulgaria croatia slovenia slovakia estonia latvia lithuania luxembourg malta cyprus iceland serbia albania moldova montenegro macedonia turkey"
     },
     {
       "href": "/forecasts",
@@ -975,6 +999,13 @@
       "sub": "Cerca del 3 % en 2024, según un cálculo. Los grandes nuevos están en pausa",
       "keys": "nuevo méxico albuquerque santa fe las cruces pausa moratoria proyecto júpiter",
       "lang": "es"
+    },
+    {
+      "href": "/es/q/biggest-share",
+      "q": "¿En qué país es mayor la proporción de la electricidad que usan los centros de datos?",
+      "sub": "Irlanda, entre los países de los que Hum ha encontrado cifras: el 23 % en 2025",
+      "keys": "irlanda singapur malasia islandia país países mayor ranking clasificación",
+      "lang": "es"
     }
   ],
   "companies": [
@@ -1165,7 +1196,10 @@
     "pa_ppl",
     "pa_108",
     "pa_pplsays",
-    "kr_ulsan"
+    "kr_ulsan",
+    "it_ida",
+    "be_strat",
+    "be_green"
   ],
   "answers": [
     {
@@ -4493,6 +4527,96 @@
             "label": "2026",
             "how": "US energy agency",
             "source": "in_sales"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "italy",
+      "q": "How much of Italy’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "italy italian italia milan milano lombardy lombardia piedmont piemonte rome roma turin torino lodi a2a terna arera gse istat enea teha wwf chatgpt consumo elettricità europe",
+      "type": "how-much",
+      "guess": {
+        "prompt": "Reports say Italy’s data centres used 3.9 TWh in 2024. Where is the earliest place Hum found that figure?",
+        "options": [
+          "Electricity meters",
+          "The grid company",
+          "A report that used ChatGPT",
+          "The EU"
+        ],
+        "right": 2
+      },
+      "result": "The official figure is secret. Estimates run from about 1% to 2.2%",
+      "reveal": "The report says so itself, and that the results are “not direct outputs from real-world measurement”. Later reports gave the figure without saying that.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In France it was 1.1% that year, and in Ireland 21.3%, in the EU’s figures.",
+      "you": false,
+      "share": "How much electricity do Italy’s data centres use? The official figure is confidential, and one that several reports give was worked out with ChatGPT."
+    },
+    {
+      "slug": "poland",
+      "q": "How much of Poland’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "poland polish polska warsaw warszawa konin choczewo pomerania krakow poznan pse ure atman google microsoft centra danych prąd zloty europe",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How much did Poland tell the EU its data centres used in 2023?",
+        "options": [
+          "Nothing",
+          "459 GWh",
+          "1.7 TWh",
+          "28.8 TWh"
+        ],
+        "right": 0
+      },
+      "result": "About 0.3% by the official figure for 2024. Another estimate says about 1%",
+      "reveal": "It reported zero for 2022 and 2023, and then 459 GWh for 2024. That was the first year countries had to report, so the zeros say little.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In neighbouring Germany it was 4.2% that year, in the EU’s figures.",
+      "you": false,
+      "share": "Data centres used about 0.3% of Poland’s electricity in 2024 by the official figure. A trade site says about 1%."
+    },
+    {
+      "slug": "belgium",
+      "q": "How much of Belgium’s electricity do data centres use?",
+      "cat": "Near you",
+      "keys": "belgium belgian belgië belgique brussels bruxelles brussel flanders vlaanderen wallonia wallonie charleroi farciennes aiseau saint-ghislain mons hainaut elia creg vreg google datacenters stroom électricité europe",
+      "type": "how-much",
+      "guess": {
+        "prompt": "How much electricity does Belgium’s grid company expect data centres to use in 2034?",
+        "options": [
+          "Almost 1 TWh",
+          "Almost 8 TWh",
+          "Almost 80 TWh",
+          "Almost 800 TWh"
+        ],
+        "right": 1
+      },
+      "result": "About 2% in 2024 by the official figure, or 4% by another count",
+      "reveal": "That is more than twice the 3.2 TWh of today. An “eight times as much” in the news was about places reserved on the grid, and was corrected.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In the Netherlands next door it was 4.6% that year, and in France 1.1%, by the Dutch statistics office’s table of EU figures.",
+      "you": false,
+      "share": "Data centres used about 2% of Belgium’s electricity in 2024 by the official figure, and 4% by another count.",
+      "points": {
+        "title": "Share of Belgium’s electricity used by data centres: two counts, and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 2,
+            "label": "Belgium, 2024, official figure",
+            "how": "Eurostat, Hum’s sum",
+            "source": "be_row"
+          },
+          {
+            "value": 4,
+            "label": "Belgium, 47 large sites",
+            "how": "VRT, September 2026",
+            "source": "be_4"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
           }
         ]
       }

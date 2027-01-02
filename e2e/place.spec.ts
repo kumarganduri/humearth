@@ -24,15 +24,15 @@ test('The filter narrows the list, leads to a page, and sends nothing', async ({
 
 test('A country Hum has no answer for: it says so, sets it next to the world’s data centres, and offers to ask', async ({ page }) => {
   await page.goto('/place');
-  await box(page).fill('Italy');
+  await box(page).fill('Russia');
   await expect(rows(page)).toHaveCount(0);
   const note = page.locator('#pf-note');
-  await expect(note).toContainText('Hum has no answer about Italy yet.');
-  await expect(note).toContainText(/about 1\.6 times as much as Italy uses for everything: 485 TWh, next to 312 TWh \(2025\)/);
+  await expect(note).toContainText('Hum has no answer about Russia yet.');
+  await expect(note).toContainText(/about 41% of what Russia uses for everything: 485 TWh, next to 1,178 TWh \(2025\)/);
   await expect(note.getByRole('link', { name: 'ask on GitHub' })).toHaveAttribute('href', /github\.com\/.+\/issues\/new$/);
-  await note.getByRole('link', { name: 'Ask Hum to add Italy' }).click();
+  await note.getByRole('link', { name: 'Ask Hum to add Russia' }).click();
   await expect(page.locator('#ask')).toBeVisible();
-  await expect(page.locator('#ask-text')).toContainText('data centres in Italy');
+  await expect(page.locator('#ask-text')).toContainText('data centres in Russia');
 });
 
 test('A place inside a bigger one, a country with one state covered, and a word that is nowhere', async ({ page }) => {
@@ -65,7 +65,7 @@ test('The visitor’s own country comes first, and the list doesn’t move when 
     expect(await page.evaluate(() => (window as unknown as { moved: number }).moved)).toBeLessThan(0.05);
     await ctx.close();
   }
-  const ctx = await browser.newContext({ locale: 'it-IT' });
+  const ctx = await browser.newContext({ locale: 'pt-PT' });
   const page = await ctx.newPage();
   await page.goto('/place');
   await expect(page.locator('#pf-own')).toContainText('Type a place, or choose one below.');

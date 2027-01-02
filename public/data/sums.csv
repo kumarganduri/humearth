@@ -346,3 +346,17 @@ pa_mid,(1.7% + 2%) ÷ 2 = 1.85%,(1.7+2)/2,1.85,,https://humearth.org/q/pennsylva
 kr_double,84.9 TWh ÷ 42.1 TWh = about 2 times,84.9/42.1,2.02,,https://humearth.org/q/south-korea
 fi_half,"The source writes the low end in words (“yhdeksään”, to nine). 18 TWh ÷ 2 = 9 TWh",18/2,9,,https://humearth.org/q/finland
 tx_mid,(6.4% + 7%) ÷ 2 = 6.7%,(6.4+7)/2,6.7,,https://humearth.org/q/texas
+it_ida_pct,3 TWh ÷ 292.6 TWh that all final users in Italy consumed in 2024 = about 1%,3*1000/292640*100,1.03,,https://humearth.org/q/italy
+pl_pct,"459 GWh ÷ 153,841 GWh that all final users consumed in 2024 = about 0.3%",459.342/153841*100,0.3,,https://humearth.org/q/poland
+pl_four,"1.75 TWh, the middle of 1.7 to 1.8, ÷ 0.459 TWh = about 4 times",(1.7+1.8)/2*1000/459.342,3.81,,https://humearth.org/q/poland
+be_pct,"1,561.5 GWh ÷ 78,551 GWh that all final users consumed in 2024 = about 2%",1561.5/78551*100,1.99,,https://humearth.org/q/belgium
+be_twice,3.2 TWh ÷ 1.56 TWh = about 2 times,(3+2/10)*1000/1561.5,2.05,,https://humearth.org/q/belgium
+be_32calc,"3,2 in the Dutch text is 3.2",3+2/10,3.2,,https://humearth.org/q/belgium
+pl_168,"16,8 in the Polish text is 16.8",16+8/10,16.8,,https://humearth.org/q/poland
+pl_288c,"28,8 in the Polish text is 28.8",28+8/10,28.8,,https://humearth.org/q/poland
+it_19,"TEHA’s “1,9%” is 1.9%",1+9/10,1.9,,https://humearth.org/q/italy
+it_39,"FIRE’s 3.91 TWh, rounded as the Padua report gives it (“3,9”), is 3.9",3+9/10,3.9,,https://humearth.org/q/italy
+it_101c,"“101,4 GW” is 101.4 GW, and 1.9 ÷ 101.4 = under 2%",101+4/10,101.4,,https://humearth.org/q/italy
+it_68,"RSE’s “6,8 TWh” is 6.8 TWh",6+8/10,6.8,,https://humearth.org/q/italy
+it_22,"RSE’s “2,2%” is 2.2%",2+2/10,2.2,,https://humearth.org/q/italy
+it_load,"513 MW × 1.45 × 0.60 × 8,760 hours = 3.91 TWh, the sum behind the figure",513*1.45*0.60*8760/1e6,3.91,,https://humearth.org/q/italy

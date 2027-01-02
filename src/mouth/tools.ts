@@ -1,5 +1,6 @@
 // The questions an assistant can put to Hum, each answered from machine.json. Pure: no network, nothing kept.
 // `search` and `fetch` have the names and shapes ChatGPT's connectors look for; the others say what they do.
+import { countrySays, pickCountry } from '../answers/europe';
 import { pickState, stateSays } from '../answers/states';
 import { amountText, lines, POWER_NOTE, readAmount, isPower, toWh, UNITS } from '../answers/convert';
 import { find } from '../answers/find';
@@ -79,9 +80,10 @@ const STATUS = { open: 'not published', waiting: 'asked, waiting', released: 're
 const text = (description: string) => ({ type: 'string', description });
 const object = (properties: Record<string, unknown>, required: string[] = []) => ({ type: 'object', properties, ...(required.length ? { required } : {}), additionalProperties: false });
 
-/** Every US state has a figure of its own on /states, also where no answer is about it. */
+/** Every US state has a figure of its own on /states, and every European country a line on /europe, also where no answer is about it. */
 function stateOf(asked: string, d: MachineData) {
-  const s = d.states ? pickState(asked, d.states.all) : null;
+  const s = d.states ? pickState(asked, d.states.all) : null, c = !s && d.europe ? pickCountry(asked, d.europe.all) : null;
+  if (c && !c.answer) return { s: c, state: `${countrySays(c, d.europe!)} Source: Eurostat, each country’s own figures${c.kind === 'given' ? '; the share is Hum’s arithmetic' : ''}. Other estimates can be far higher. ${HOME}/europe#${c.slug}\n\n` };
   return { s, state: s ? `${stateSays(s)}${s.now ? ` EPRI’s range for 2024: ${s.now.join('% to ')}%, crypto mining included. Hum measured it off a chart, to within about 0.2 points.` : ''}${s.other ? ` A University of Virginia study, January 2026: ${s.other[0]}%, and ${s.other[1]}% by 2030.` : ''}${s.pct23 !== undefined ? ` EPRI’s older report said ${s.pct23}% for 2023, without crypto mining: don’t compare the two.` : ''} All are estimates. ${HOME}/states#${s.slug}\n\n` : '' };
 }
 

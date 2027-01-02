@@ -214,38 +214,279 @@
     }
   ],
   "glossary": [
-    {"id": "watt", "term": "Watt (W)", "plain": "How fast electricity is being used at one moment, like the speed of a car. A kilowatt (kW) is 1,000 watts.", "see": ["one-question"]},
-    {"id": "watt-hour", "term": "Watt-hour (Wh)", "plain": "An amount of electricity: one watt used for one hour, like the distance a car has gone. Electricity bills and most of Hum’s numbers are amounts.", "see": ["one-question"]},
-    {"id": "typical", "term": "Typical (median) and average", "plain": "Line up every question from the smallest to the biggest. The typical one, or median, is in the middle: half use less and half use more. The average adds them all up and shares the total out equally, so a few very big ones pull it far above the middle.", "see": ["one-question", "google-search", "my-year"]},
-    {"id": "kwh", "term": "kWh, MWh, GWh and TWh", "plain": "Bigger amounts of electricity. Each step is 1,000 times the one before: 1 kWh is 1,000 Wh, then come MWh, GWh and TWh. A home’s bill is counted in kWh, a country’s year in TWh.", "see": ["world-share", "big-data-centre"]},
-    {"id": "mw", "term": "MW and GW (megawatt, gigawatt)", "plain": "The size of a data centre or power plant: the most power it can draw or make at one moment. A megawatt is 1,000 kW and a gigawatt is 1,000 MW. It is not what the site uses in a year: that depends on how many hours it runs, and how hard.", "see": ["big-data-centre", "uae"]},
-    {"id": "data-centre", "term": "Data centre", "plain": "A building full of computers that store data and run online services, with the cooling and power equipment they need. AI runs in data centres, next to video, search, shopping and everything else online.", "see": ["how-many-data-centres", "world-share"]},
-    {"id": "hyperscaler", "term": "Hyperscaler", "plain": "One of the few very large companies that build and run the biggest data centres, such as Amazon, Microsoft, Google and Meta.", "see": ["big-tech-emissions", "renewable-claims"]},
-    {"id": "training", "term": "Training", "plain": "The work of making an AI model: computers go through huge amounts of data before anyone can use the model.", "see": ["training-vs-using"]},
-    {"id": "inference", "term": "Inference", "plain": "Running a finished AI model to answer one request. Every question, picture or video you ask for is inference.", "see": ["training-vs-using", "one-question"]},
-    {"id": "token", "term": "Token", "plain": "The small pieces of text an AI model reads and writes: a short word, or part of a longer one. A longer question or answer has more tokens and uses more electricity.", "see": ["please-thank-you", "reasoning"]},
-    {"id": "thinking-mode", "term": "Thinking (reasoning) mode", "plain": "A setting where the model works through a problem in many steps before it answers. It writes much more text than you see, so it uses more electricity.", "see": ["reasoning", "smaller-models"]},
-    {"id": "pue", "term": "PUE (power usage effectiveness)", "plain": "All the electricity a data centre uses, divided by the part that reaches its computers. The rest goes on cooling and other equipment. The closer to 1, the less goes on overheads.", "see": ["africa"]},
-    {"id": "water-use", "term": "Water withdrawn and water consumed", "plain": "Water withdrawn is taken from a river, a lake or the mains. Water consumed is the part that doesn’t come back, mostly because it evaporates in cooling. The two can be very different, so check which one a claim uses.", "see": ["drinking-water", "phoenix-water"]},
-    {"id": "power-plant-water", "term": "Water at the power plant", "plain": "Power plants use water too, to make the electricity a data centre buys. Some figures count only the water used at the data centre. Others add the water at the power plant.", "see": ["bottle-of-water", "delete-emails"]},
-    {"id": "grid", "term": "The grid", "plain": "The network of power plants and lines that brings electricity to homes and businesses. Most data centres take their electricity from it, so their CO₂ depends on how that grid makes its power.", "see": ["power-mix", "bills"]},
-    {"id": "carbon-intensity", "term": "Grid carbon intensity", "plain": "How much CO₂ is released for each kWh a grid makes. It is low where the power comes mostly from water, nuclear, wind or sun, and high where it comes from coal.", "see": ["power-mix", "my-year"]},
-    {"id": "co2e", "term": "CO₂e (CO₂ equivalent)", "plain": "All greenhouse gases counted together, each turned into the amount of CO₂ that would warm the planet as much.", "see": ["big-tech-emissions"]},
-    {"id": "scopes", "term": "Scope 1, 2 and 3", "plain": "How companies sort their emissions. Scope 1 is what they burn themselves. Scope 2 is the electricity they buy. Scope 3 is everything else in their chain, such as making the chips and building the data centres.", "see": ["big-tech-emissions"]},
-    {"id": "market-based", "term": "Location-based and market-based", "plain": "Two ways to count the CO₂ of bought electricity. Location-based uses the real mix of the grid where the electricity is used. Market-based takes off the clean power a company has paid for elsewhere, so it is usually lower.", "see": ["renewable-claims", "big-tech-emissions"]},
-    {"id": "ppa", "term": "Power purchase agreement (PPA)", "plain": "A long contract to buy the electricity of one wind farm, solar farm or other plant. The company usually still takes its power from the local grid. The contract pays for the clean power to be made.", "see": ["renewable-claims", "nuclear-restarts"]},
-    {"id": "certificate", "term": "Renewable energy certificate", "plain": "A certificate saying one unit of renewable electricity was made somewhere. A company can buy certificates to claim renewable power without using that electricity itself.", "see": ["renewable-claims"]},
-    {"id": "matched", "term": "Matched with renewables", "plain": "When a company says it runs on renewable energy, it usually means it bought as much renewable electricity over a year as it used. It does not mean every hour was covered: at night or in still weather, the grid’s normal mix runs the computers.", "see": ["renewable-claims"]},
-    {"id": "behind-the-meter", "term": "Behind the meter", "plain": "A power plant built at the data centre itself, feeding it directly and not through the grid.", "see": ["new-gas-plants"]},
-    {"id": "load-shedding", "term": "Load shedding (controlled outages)", "plain": "Cutting the power to some areas for a short time, on purpose, when there isn’t enough to go round. It keeps the whole grid from failing. Also called rolling blackouts.", "see": ["blackouts"]},
-    {"id": "demand", "term": "Demand (load)", "plain": "The electricity being drawn from the grid at one moment. When demand grows faster than new power plants and lines are built, prices can rise.", "see": ["bills", "us-share"]},
-    {"id": "ratepayer", "term": "Ratepayer", "plain": "A home or business that pays an electricity bill. When a utility builds lines or power plants for data centres, regulators decide how much of the cost its ratepayers carry.", "see": ["bills", "georgia-bills"]},
-    {"id": "rebound", "term": "Rebound effect (Jevons paradox)", "plain": "When something gets more efficient it gets cheaper to use, so people use more of it, and the total can go up, not down.", "see": ["efficiency-rebound"]},
-    {"id": "consumption", "term": "Consumption and generation", "plain": "Generation is the electricity power plants make. Consumption is the electricity that is used, which is a little less because some is lost on the way. Hum uses consumption, and says so.", "see": ["world-share"]},
-    {"id": "district-heating", "term": "District heating", "plain": "Hot water piped from one big source to warm many buildings. Some data centres feed their waste heat into a network like this.", "see": ["heat-reuse"]},
-    {"id": "decibel", "term": "Decibel (dB)", "plain": "A measure of how loud a sound is. The scale is not a straight line: a small rise in decibels is a big rise in loudness.", "see": ["data-centre-noise"]},
-    {"id": "range", "term": "Range (low, middle, high)", "plain": "Most numbers about AI’s electricity are estimates, so Hum gives the lowest and the highest published figure, not just one in the middle.", "see": ["one-question"]},
-    {"id": "hums-sum", "term": "Hum’s sum", "plain": "A number Hum worked out from published ones. The sum is always shown, and the site won’t build if it doesn’t add up.", "see": ["my-year"]}
+    {
+      "id": "watt",
+      "term": "Watt (W)",
+      "plain": "How fast electricity is being used at one moment, like the speed of a car. A kilowatt (kW) is 1,000 watts.",
+      "see": [
+        "one-question"
+      ]
+    },
+    {
+      "id": "watt-hour",
+      "term": "Watt-hour (Wh)",
+      "plain": "An amount of electricity: one watt used for one hour, like the distance a car has gone. Electricity bills and most of Hum’s numbers are amounts.",
+      "see": [
+        "one-question"
+      ]
+    },
+    {
+      "id": "typical",
+      "term": "Typical (median) and average",
+      "plain": "Line up every question from the smallest to the biggest. The typical one, or median, is in the middle: half use less and half use more. The average adds them all up and shares the total out equally, so a few very big ones pull it far above the middle.",
+      "see": [
+        "one-question",
+        "google-search",
+        "my-year"
+      ]
+    },
+    {
+      "id": "kwh",
+      "term": "kWh, MWh, GWh and TWh",
+      "plain": "Bigger amounts of electricity. Each step is 1,000 times the one before: 1 kWh is 1,000 Wh, then come MWh, GWh and TWh. A home’s bill is counted in kWh, a country’s year in TWh.",
+      "see": [
+        "world-share",
+        "big-data-centre"
+      ]
+    },
+    {
+      "id": "mw",
+      "term": "MW and GW (megawatt, gigawatt)",
+      "plain": "The size of a data centre or power plant: the most power it can draw or make at one moment. A megawatt is 1,000 kW and a gigawatt is 1,000 MW. It is not what the site uses in a year: that depends on how many hours it runs, and how hard.",
+      "see": [
+        "big-data-centre",
+        "uae"
+      ]
+    },
+    {
+      "id": "data-centre",
+      "term": "Data centre",
+      "plain": "A building full of computers that store data and run online services, with the cooling and power equipment they need. AI runs in data centres, next to video, search, shopping and everything else online.",
+      "see": [
+        "how-many-data-centres",
+        "world-share"
+      ]
+    },
+    {
+      "id": "hyperscaler",
+      "term": "Hyperscaler",
+      "plain": "One of the few very large companies that build and run the biggest data centres, such as Amazon, Microsoft, Google and Meta.",
+      "see": [
+        "big-tech-emissions",
+        "renewable-claims"
+      ]
+    },
+    {
+      "id": "training",
+      "term": "Training",
+      "plain": "The work of making an AI model: computers go through huge amounts of data before anyone can use the model.",
+      "see": [
+        "training-vs-using"
+      ]
+    },
+    {
+      "id": "inference",
+      "term": "Inference",
+      "plain": "Running a finished AI model to answer one request. Every question, picture or video you ask for is inference.",
+      "see": [
+        "training-vs-using",
+        "one-question"
+      ]
+    },
+    {
+      "id": "token",
+      "term": "Token",
+      "plain": "The small pieces of text an AI model reads and writes: a short word, or part of a longer one. A longer question or answer has more tokens and uses more electricity.",
+      "see": [
+        "please-thank-you",
+        "reasoning"
+      ]
+    },
+    {
+      "id": "thinking-mode",
+      "term": "Thinking (reasoning) mode",
+      "plain": "A setting where the model works through a problem in many steps before it answers. It writes much more text than you see, so it uses more electricity.",
+      "see": [
+        "reasoning",
+        "smaller-models"
+      ]
+    },
+    {
+      "id": "pue",
+      "term": "PUE (power usage effectiveness)",
+      "plain": "All the electricity a data centre uses, divided by the part that reaches its computers. The rest goes on cooling and other equipment. The closer to 1, the less goes on overheads.",
+      "see": [
+        "africa"
+      ]
+    },
+    {
+      "id": "water-use",
+      "term": "Water withdrawn and water consumed",
+      "plain": "Water withdrawn is taken from a river, a lake or the mains. Water consumed is the part that doesn’t come back, mostly because it evaporates in cooling. The two can be very different, so check which one a claim uses.",
+      "see": [
+        "drinking-water",
+        "phoenix-water"
+      ]
+    },
+    {
+      "id": "power-plant-water",
+      "term": "Water at the power plant",
+      "plain": "Power plants use water too, to make the electricity a data centre buys. Some figures count only the water used at the data centre. Others add the water at the power plant.",
+      "see": [
+        "bottle-of-water",
+        "delete-emails"
+      ]
+    },
+    {
+      "id": "grid",
+      "term": "The grid",
+      "plain": "The network of power plants and lines that brings electricity to homes and businesses. Most data centres take their electricity from it, so their CO₂ depends on how that grid makes its power.",
+      "see": [
+        "power-mix",
+        "bills"
+      ]
+    },
+    {
+      "id": "carbon-intensity",
+      "term": "Grid carbon intensity",
+      "plain": "How much CO₂ is released for each kWh a grid makes. It is low where the power comes mostly from water, nuclear, wind or sun, and high where it comes from coal.",
+      "see": [
+        "power-mix",
+        "my-year"
+      ]
+    },
+    {
+      "id": "co2e",
+      "term": "CO₂e (CO₂ equivalent)",
+      "plain": "All greenhouse gases counted together, each turned into the amount of CO₂ that would warm the planet as much.",
+      "see": [
+        "big-tech-emissions"
+      ]
+    },
+    {
+      "id": "scopes",
+      "term": "Scope 1, 2 and 3",
+      "plain": "How companies sort their emissions. Scope 1 is what they burn themselves. Scope 2 is the electricity they buy. Scope 3 is everything else in their chain, such as making the chips and building the data centres.",
+      "see": [
+        "big-tech-emissions"
+      ]
+    },
+    {
+      "id": "market-based",
+      "term": "Location-based and market-based",
+      "plain": "Two ways to count the CO₂ of bought electricity. Location-based uses the real mix of the grid where the electricity is used. Market-based takes off the clean power a company has paid for elsewhere, so it is usually lower.",
+      "see": [
+        "renewable-claims",
+        "big-tech-emissions"
+      ]
+    },
+    {
+      "id": "ppa",
+      "term": "Power purchase agreement (PPA)",
+      "plain": "A long contract to buy the electricity of one wind farm, solar farm or other plant. The company usually still takes its power from the local grid. The contract pays for the clean power to be made.",
+      "see": [
+        "renewable-claims",
+        "nuclear-restarts"
+      ]
+    },
+    {
+      "id": "certificate",
+      "term": "Renewable energy certificate",
+      "plain": "A certificate saying one unit of renewable electricity was made somewhere. A company can buy certificates to claim renewable power without using that electricity itself.",
+      "see": [
+        "renewable-claims"
+      ]
+    },
+    {
+      "id": "matched",
+      "term": "Matched with renewables",
+      "plain": "When a company says it runs on renewable energy, it usually means it bought as much renewable electricity over a year as it used. It does not mean every hour was covered: at night or in still weather, the grid’s normal mix runs the computers.",
+      "see": [
+        "renewable-claims"
+      ]
+    },
+    {
+      "id": "behind-the-meter",
+      "term": "Behind the meter",
+      "plain": "A power plant built at the data centre itself, feeding it directly and not through the grid.",
+      "see": [
+        "new-gas-plants"
+      ]
+    },
+    {
+      "id": "load-shedding",
+      "term": "Load shedding (controlled outages)",
+      "plain": "Cutting the power to some areas for a short time, on purpose, when there isn’t enough to go round. It keeps the whole grid from failing. Also called rolling blackouts.",
+      "see": [
+        "blackouts"
+      ]
+    },
+    {
+      "id": "demand",
+      "term": "Demand (load)",
+      "plain": "The electricity being drawn from the grid at one moment. When demand grows faster than new power plants and lines are built, prices can rise.",
+      "see": [
+        "bills",
+        "us-share"
+      ]
+    },
+    {
+      "id": "ratepayer",
+      "term": "Ratepayer",
+      "plain": "A home or business that pays an electricity bill. When a utility builds lines or power plants for data centres, regulators decide how much of the cost its ratepayers carry.",
+      "see": [
+        "bills",
+        "georgia-bills"
+      ]
+    },
+    {
+      "id": "rebound",
+      "term": "Rebound effect (Jevons paradox)",
+      "plain": "When something gets more efficient it gets cheaper to use, so people use more of it, and the total can go up, not down.",
+      "see": [
+        "efficiency-rebound"
+      ]
+    },
+    {
+      "id": "consumption",
+      "term": "Consumption and generation",
+      "plain": "Generation is the electricity power plants make. Consumption is the electricity that is used, which is a little less because some is lost on the way. Hum uses consumption, and says so.",
+      "see": [
+        "world-share"
+      ]
+    },
+    {
+      "id": "district-heating",
+      "term": "District heating",
+      "plain": "Hot water piped from one big source to warm many buildings. Some data centres feed their waste heat into a network like this.",
+      "see": [
+        "heat-reuse"
+      ]
+    },
+    {
+      "id": "decibel",
+      "term": "Decibel (dB)",
+      "plain": "A measure of how loud a sound is. The scale is not a straight line: a small rise in decibels is a big rise in loudness.",
+      "see": [
+        "data-centre-noise"
+      ]
+    },
+    {
+      "id": "range",
+      "term": "Range (low, middle, high)",
+      "plain": "Most numbers about AI’s electricity are estimates, so Hum gives the lowest and the highest published figure, not just one in the middle.",
+      "see": [
+        "one-question"
+      ]
+    },
+    {
+      "id": "hums-sum",
+      "term": "Hum’s sum",
+      "plain": "A number Hum worked out from published ones. The sum is always shown, and the site won’t build if it doesn’t add up.",
+      "see": [
+        "my-year"
+      ]
+    }
   ],
   "promises": [
     {
@@ -1184,6 +1425,21 @@
         "pa_falls"
       ],
       "watch": "The yearly power and water reports that a state law from July 2026 asks for"
+    },
+    {
+      "id": "italy-queue-rules-2027",
+      "who": "ARERA, Italy’s energy regulator",
+      "what": "It would finish rewriting the rules for who gets connected to the grid, large data centres included.",
+      "kind": "rule",
+      "said": "2026-12-28",
+      "due": "2027-12-31",
+      "dueWords": "by 31 December 2027",
+      "status": "open",
+      "slug": "italy",
+      "cites": [
+        "it_arera"
+      ],
+      "watch": "ARERA’s decisions, and whether requests without a real project lose their place"
     }
   ],
   "forecasts": [
@@ -1495,7 +1751,7 @@
       "said": "2023-02",
       "for": 2025,
       "unit": "TWh",
-      "low": 4.0,
+      "low": 4,
       "high": 4.4,
       "what": "In 2025, Sweden’s data centres would use between 4.0 and 4.4 TWh.",
       "actual": {
@@ -15555,6 +15811,486 @@
       "retrieved": "2027-01-02",
       "kind": "report",
       "checked": "page"
+    },
+    "eu_use": {
+      "publisher": "Eurostat (the EU’s statistics office), table isoc_env_ict_nrg: electricity used by data centres in each country, GWh, 2020 to 2024, updated 27 July 2026",
+      "quote": "IE 2024: 6969; DE 2024: 20000; BG, IT, MT and RS 2024 (Bulgaria, Italy, Malta, Serbia): confidential",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_env_ict_nrg/default/table?lang=en",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "eu_total": {
+      "publisher": "Eurostat (the EU’s statistics office), table nrg_cb_e: final consumption of electricity in each country, GWh, updated 17 December 2026",
+      "quote": "IE 2024: 32915.011",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_e/default/table?lang=en",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "eu_secret": {
+      "publisher": "Eurostat (the EU’s statistics office), on statistical confidentiality",
+      "quote": "defines confidential data as data which allows statistical units (respondents) to be identified",
+      "url": "https://ec.europa.eu/eurostat/about-us/statistical-confidentiality",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "eu_68": {
+      "publisher": "European Commission, draft rules on rating data centres, C(2026) 3472",
+      "quote": "In 2024, data centres in the EU consumed 68 TWh of electricity",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=PI_COM%3AC%282026%293472",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "pl_row": {
+      "publisher": "Eurostat (the EU’s statistics office), tables isoc_env_ict_nrg (data centres, GWh) and nrg_cb_e (all final users), copied on 2 January 2027",
+      "quote": "Poland: 2022: 0, 2023: 0, 2024: 459.342 GWh. All final users in 2024: 153841 GWh",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_env_ict_nrg/default/table?lang=en",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "be_row": {
+      "publisher": "Eurostat (the EU’s statistics office), tables isoc_env_ict_nrg (data centres, GWh) and nrg_cb_e (all final users), copied on 2 January 2027",
+      "quote": "Belgium: 2022: 1016.9, 2023: 1048.1, 2024: 1561.5 GWh. All final users in 2024: 78551 GWh",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_env_ict_nrg/default/table?lang=en",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "it_row": {
+      "publisher": "Eurostat (the EU’s statistics office), tables isoc_env_ict_nrg (data centres) and nrg_cb_e (all final users), copied on 2 January 2027",
+      "quote": "Italy: 2022: confidential, 2023: confidential, 2024: confidential. All final users in 2024: 292640 GWh",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_env_ict_nrg/default/table?lang=en",
+      "retrieved": "2027-01-02",
+      "kind": "dataset",
+      "checked": "dataset"
+    },
+    "it_gpt": {
+      "publisher": "FIRE (an association for energy managers in Italy), Artificial intelligence for energy management, September 2025",
+      "quote": "an in-depth assessment was conducted using ChatGPT o3 model to explore and simulate the potential energy impacts of Artificial Intelligence applications, on the Italian energy system",
+      "url": "https://www.rinnovabili.it/wp-content/uploads/2025/09/AI-for-energy-management-report-EN.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "it_notreal": {
+      "publisher": "FIRE (an association for energy managers in Italy), Artificial intelligence for energy management, September 2025",
+      "quote": "The results are not direct outputs from real-world measurement, but projections modelled through LLM reasoning",
+      "url": "https://www.rinnovabili.it/wp-content/uploads/2025/09/AI-for-energy-management-report-EN.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "it_391": {
+      "publisher": "FIRE (an association for energy managers in Italy), Artificial intelligence for energy management, September 2025 (its Table 15, “AI electricity consumption in Italy”: year, MW, two factors, then TWh for training, for answering and in all)",
+      "quote": "2024 513 1.45 0.60 1.34 2.57 3.91",
+      "url": "https://www.rinnovabili.it/wp-content/uploads/2025/09/AI-for-energy-management-report-EN.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "it_icom": {
+      "publisher": "I-Com (a think tank), report on AI and energy, November 2025, in Italian, on all data centres in Italy",
+      "quote": "Il consumo energetico di queste strutture dovrebbe aggirarsi intorno ai 3,91 TWh nel 2024",
+      "url": "https://www.qualenergia.it/wp-content/uploads/2025/11/Rapporto_Energ-IA.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "it_icom2": {
+      "publisher": "I-Com (a think tank), report on AI and energy, November 2025, in Italian",
+      "quote": "Secondo lo studio Artificial intelligence for energy management di FIRE, il consumo energetico legato all’IA in Italia ha raggiunto i 3,91 TWh nel 2024. Circa il 66%",
+      "url": "https://www.qualenergia.it/wp-content/uploads/2025/11/Rapporto_Energ-IA.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "it_wwf": {
+      "publisher": "University of Padua, report on data centres supported by WWF Italy, July 2026, in Italian",
+      "quote": "Terna ha stimato il consumo dei DC nel 2024 intorno ai 3,9 TWh, di cui circa il 66% è stato utilizzato per l’inferenza",
+      "url": "https://www.qualenergia.it/wp-content/uploads/2026/07/WWF-Report-Data-Center-2026.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "it_teha": {
+      "publisher": "TEHA and the power company A2A, report, September 2025, in Italian",
+      "quote": "potrebbe salire dall’1,9% del 2024 al 7,4% al 2035",
+      "url": "https://img.innovationpost.it/wp-content/uploads/2025/09/05173352/23736-.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "it_ida": {
+      "publisher": "IDA (the data centres’ trade body in Italy), paper for the energy regulator, 2026, in Italian",
+      "quote": "stimabile negli ultimi anni in crescita da 0,5 TWh a 2-3 TWh max",
+      "url": "https://www.arera.it/fileadmin/allegati/audizioni/pubbliche/26/15ter_-_IDA_White_paper_.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "it_terna11": {
+      "publisher": "Terna (Italy’s grid company), plan for 2025, in Italian",
+      "quote": "il consumo da data center al 2030 sarà pari a 11 TWh, equivalenti al 3% del fabbisogno nazionale",
+      "url": "https://www.arera.it/fileadmin/allegati/operatori/pds/25/Presentazione_della_consultazione_pubblica_sul_Piano_di_sviluppo_2025.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "it_101": {
+      "publisher": "Infobuild Energia, October 2026, in Italian, on a study by the Politecnico di Milano",
+      "quote": "A fronte di 101,4 GW di richieste di connessione registrate al 2 ottobre 2026, soltanto 1,9 GW, meno del 2% del totale, risultano in una fase avanzata del procedimento.",
+      "url": "https://www.infobuildenergia.it/data-center-ai-energia-competitivita-italia/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "it_lomb": {
+      "publisher": "Open, 1 December 2026, in Italian, on Lombardy’s law",
+      "quote": "portato al 300% per gli insediamenti su terreni agricoli e al 500% nelle aree protette",
+      "url": "https://www.open.online/2026/12/01/data-center-lombardia-cambia-legge-dopo-sei-mesi-piu-costoso-costruire-terreni-agricoli/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "it_lega": {
+      "publisher": "Open, 1 December 2026, in Italian, on the environmental group Legambiente",
+      "quote": "ritiene insufficienti le misure adottate per contrastare la pressione degli investitori sul territorio",
+      "url": "https://www.open.online/2026/12/01/data-center-lombardia-cambia-legge-dopo-sei-mesi-piu-costoso-costruire-terreni-agricoli/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "it_arera": {
+      "publisher": "ARERA (Italy’s energy regulator), decision 531/2026, 28 December 2026, in Italian",
+      "quote": "di individuare nel 31 dicembre 2027 la data di conclusione del suddetto procedimento",
+      "url": "https://www.arera.it/fileadmin/allegati/docs/26/531-2026-R-eel.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "pl_17": {
+      "publisher": "ITwiz (a Polish trade site), 10 February 2026, in Polish",
+      "quote": "ich roczne zużycie wynosi 1,7-1,8 TWh, czyli około 1% krajowej konsumpcji",
+      "url": "https://itwiz.pl/ile-energii-beda-potrzebowac-polskie-centra-danych/",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "pl_11gw": {
+      "publisher": "ITwiz, 19 November 2026, in Polish, on the register of the grid company PSE",
+      "quote": "ok. 11 GW, a i ta liczba może jeszcze spaść",
+      "url": "https://itwiz.pl/centra-danych-a-sieci-energetyczne-polski-rynek-ogromna-szansa-ale-i-wyzwania/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pl_200": {
+      "publisher": "ITwiz, 19 November 2026, in Polish",
+      "quote": "kolejka przyłączeń nagle wzrosła do 150–200 GW",
+      "url": "https://itwiz.pl/centra-danych-a-sieci-energetyczne-polski-rynek-ogromna-szansa-ale-i-wyzwania/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pl_fee": {
+      "publisher": "ITwiz, 19 November 2026, in Polish, on the energy law in force since 30 April 2026",
+      "quote": "(60 zł/kW, maks. 6 mln zł)",
+      "url": "https://itwiz.pl/centra-danych-a-sieci-energetyczne-polski-rynek-ogromna-szansa-ale-i-wyzwania/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pl_288": {
+      "publisher": "Rzeczpospolita, 22 October 2026, in Polish, on the planning of the grid company PSE",
+      "quote": "16,8 TWh rocznie w 2036 r. i 28,8 TWh w 2040 r.",
+      "url": "https://pro.rp.pl/esg-w-praktyce/art45408571-kto-zaplaci-za-energie-dla-sztucznej-inteligencji",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "pl_notuse": {
+      "publisher": "Rzeczpospolita, 22 October 2026, in Polish",
+      "quote": "Są to założenia planistyczne, a nie obecne zużycie",
+      "url": "https://pro.rp.pl/esg-w-praktyce/art45408571-kto-zaplaci-za-energie-dla-sztucznej-inteligencji",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pl_halt": {
+      "publisher": "Super Express, 6 November 2026, in Polish, on residents protesting outside parliament",
+      "quote": "Domagają się wstrzymania nowych inwestycji",
+      "url": "https://www.se.pl/warszawa/protest-przed-sejmem-mieszkancy-nie-chca-gigantycznych-serwerowni-obok-swoich-domow-aa-rCXY-ApPV-E1kh.html",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pl_30apr": {
+      "publisher": "ITwiz, 19 November 2026, in Polish, on the energy law",
+      "quote": "obowiązująca od 30 kwietnia 2026 r.",
+      "url": "https://itwiz.pl/centra-danych-a-sieci-energetyczne-polski-rynek-ogromna-szansa-ale-i-wyzwania/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_32": {
+      "publisher": "VRT (Belgium’s Flemish public broadcaster), 18 September 2026, in Dutch",
+      "quote": "Die 47 grote datacenters verbruiken samen 3,2 terawattuur.",
+      "url": "https://www.vrt.be/vrtnws/nl/2026/09/18/datacenters-meer-stroom-tegen-2034-elia/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_4": {
+      "publisher": "VRT (Belgium’s Flemish public broadcaster), 18 September 2026, in Dutch",
+      "quote": "ofwel 4 procent van het totale elektriciteitsverbruik van België",
+      "url": "https://www.vrt.be/vrtnws/nl/2026/09/18/datacenters-meer-stroom-tegen-2034-elia/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_8": {
+      "publisher": "VRT (Belgium’s Flemish public broadcaster), 18 September 2026, in Dutch, on the grid company Elia",
+      "quote": "Het elektriciteitsverbruik van datacenters tegen 2034 zal stijgen tot in totaal bijna 8 terawattuur.",
+      "url": "https://www.vrt.be/vrtnws/nl/2026/09/18/datacenters-meer-stroom-tegen-2034-elia/",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "be_corr": {
+      "publisher": "VRT (Belgium’s Flemish public broadcaster), 18 September 2026, in Dutch, a correction",
+      "quote": "dat dat cijfer slaat op de gereserveerde capaciteit voor nieuwe datacenters en niet op het te verwachten stroomverbruik",
+      "url": "https://www.vrt.be/vrtnws/nl/2026/09/18/datacenters-meer-stroom-tegen-2034-elia/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_8x": {
+      "publisher": "VRT (Belgium’s Flemish public broadcaster), 18 September 2026, in Dutch, a correction",
+      "quote": "er 8 keer meer stroom nodig zal zijn tegen 2034 voor grote datacenters, maar dat klopt niet",
+      "url": "https://www.vrt.be/vrtnws/nl/2026/09/18/datacenters-meer-stroom-tegen-2034-elia/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_strat": {
+      "publisher": "VRT (Belgium’s Flemish public broadcaster), 18 September 2026, in Dutch, quoting the industry",
+      "quote": "Datacenters maken deel uit van de strategische infrastructuur van een land.",
+      "url": "https://www.vrt.be/vrtnws/nl/2026/09/18/datacenters-meer-stroom-tegen-2034-elia/",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "be_lose": {
+      "publisher": "The Brussels Times, 2026, on the federal energy regulator CREG",
+      "quote": "Projects that are not built on time will lose their reserved capacity",
+      "url": "https://www.brusselstimes.com/2322989/belgian-data-centers-drive-energy-demands-to-record-highs",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_google": {
+      "publisher": "PPC Land, December 2026, on Google’s site near Charleroi",
+      "quote": "finding a building of 30,000 square metres almost finished even though the permit change it depended on had been refused in August",
+      "url": "https://ppc.land/belgian-region-halts-google-data-centre-over-unpermitted-3-hectare-building/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_hearing": {
+      "publisher": "PPC Land, December 2026",
+      "quote": "The Conseil d’Etat has scheduled a public hearing for January 7, 2027",
+      "url": "https://ppc.land/belgian-region-halts-google-data-centre-over-unpermitted-3-hectare-building/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_flem": {
+      "publisher": "Solar Magazine, 17 December 2026, in Dutch",
+      "quote": "De Vlaamse Nutsregulator raadt het Vlaams Parlement aan het decreetvoorstel met voorrangsregels voor netaansluitingen in congestiegebieden in zijn huidige vorm niet aan te nemen.",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45628/nutsregulator-wil-duidelijker-prioriteringskader-voordat-vlaanderen-voorrangsregels-voor-netaansluitingen-invoert",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_26nov": {
+      "publisher": "PPC Land, December 2026",
+      "quote": "Belgian regional inspectors stopped work on a large Google data centre near Charleroi on November 26",
+      "url": "https://ppc.land/belgian-region-halts-google-data-centre-over-unpermitted-3-hectare-building/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pl_peak": {
+      "publisher": "ITwiz, 19 November 2026, in Polish",
+      "quote": "kilka razy więcej niż szczytowe zapotrzebowanie na moc całego kraju",
+      "url": "https://itwiz.pl/centra-danych-a-sieci-energetyczne-polski-rynek-ogromna-szansa-ale-i-wyzwania/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_green": {
+      "publisher": "VRT (Belgium’s Flemish public broadcaster), 18 September 2026, in Dutch, quoting the industry",
+      "quote": "via eigen zonnepanelen, windmolens, batterijen en alternatieve koelingsmethodes",
+      "url": "https://www.vrt.be/vrtnws/nl/2026/09/18/datacenters-meer-stroom-tegen-2034-elia/",
+      "retrieved": "2027-01-02",
+      "kind": "company_claim",
+      "checked": "page"
+    },
+    "be_notbuilt": {
+      "publisher": "VRT (Belgium’s Flemish public broadcaster), 18 September 2026, in Dutch",
+      "quote": "Elia verwacht namelijk dat veel van de aanvragen voor nieuwe datacenters uiteindelijk niet zullen worden gerealiseerd.",
+      "url": "https://www.vrt.be/vrtnws/nl/2026/09/18/datacenters-meer-stroom-tegen-2034-elia/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "eu_1mw": {
+      "publisher": "EU Regulation 2024/264 on energy statistics, 17 January 2024, item 8.1.3.16 (the same as in Regulation 2022/132)",
+      "quote": "Only data centres hosted by reporting units (regardless of their NACE code) with a total power capacity of 1 MW or more need to be declared. The first mandatory reporting for this item is reference year 2024.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/264/oj",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "it_errors": {
+      "publisher": "FIRE (an association for energy managers in Italy), Artificial intelligence for energy management, September 2025, note above ChatGPT’s own text in its appendix",
+      "quote": "THIS PART CONTAINS ERRORS GENERATED BY THE AI",
+      "url": "https://www.rinnovabili.it/wp-content/uploads/2025/09/AI-for-energy-management-report-EN.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "it_513": {
+      "publisher": "TEHA and the power company A2A, report, September 2025, in Italian, on all data centres in Italy",
+      "quote": "la potenza installata dei data center che potrebbe crescere dagli attuali 513 MW",
+      "url": "https://img.innovationpost.it/wp-content/uploads/2025/09/05173352/23736-.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "it_15": {
+      "publisher": "Terna and Snam (Italy’s electricity and gas networks), 2026 scenarios, in Italian",
+      "quote": "dalla crescita dei Data Center, che al 2030 contribuiscono per circa 15 TWh alla domanda elettrica",
+      "url": "https://download.terna.it/terna/Documento_Descrizione_Scenari_2026_8df2616cc49b332.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "it_rse": {
+      "publisher": "RSE (an energy research body), December 2026, in Italian",
+      "quote": "i consumi elettrici potrebbero passare dai 6,8 TWh del 2025",
+      "url": "https://www.mcter.com/data-center-scenari-rete-flessibilita",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "it_rse22": {
+      "publisher": "RSE (an energy research body), December 2026, in Italian, on the share of Italy’s electricity",
+      "quote": "passare dal 2,2% del 2025",
+      "url": "https://www.mcter.com/data-center-scenari-rete-flessibilita",
+      "retrieved": "2027-01-02",
+      "kind": "estimate",
+      "checked": "page"
+    },
+    "it_padua": {
+      "publisher": "University of Padua, report on data centres, July 2026, in Italian",
+      "quote": "Rapporto realizzato con il contributo liberale di WWF Italia Università di Padova",
+      "url": "https://www.qualenergia.it/wp-content/uploads/2026/07/WWF-Report-Data-Center-2026.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pl_30sep": {
+      "publisher": "ITwiz, 19 November 2026, in Polish",
+      "quote": "Według rejestru PSE z 30 września",
+      "url": "https://itwiz.pl/centra-danych-a-sieci-energetyczne-polski-rynek-ogromna-szansa-ale-i-wyzwania/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "pl_new": {
+      "publisher": "Rzeczpospolita, 22 October 2026, in Polish, on PSE’s draft plan for the grid",
+      "quote": "w projekcie planu rozwoju sieci na lata 2027–2036. Na mapie zapotrzebowania nowych centrów danych",
+      "url": "https://pro.rp.pl/esg-w-praktyce/art45408571-kto-zaplaci-za-energie-dla-sztucznej-inteligencji",
+      "retrieved": "2027-01-02",
+      "kind": "forecast",
+      "checked": "page"
+    },
+    "be_last": {
+      "publisher": "Solar Magazine, 17 December 2026, in Dutch",
+      "quote": "onderaan datacenters en elektriciteitsopslagfaciliteiten die niet als congestieverzachter kwalificeren",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45628/nutsregulator-wil-duidelijker-prioriteringskader-voordat-vlaanderen-voorrangsregels-voor-netaansluitingen-invoert",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_aim": {
+      "publisher": "Solar Magazine, 17 December 2026, in Dutch",
+      "quote": "De Vlaamse Nutsregulator onderschrijft het doel van het voorstel",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45628/nutsregulator-wil-duidelijker-prioriteringskader-voordat-vlaanderen-voorrangsregels-voor-netaansluitingen-invoert",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_valid": {
+      "publisher": "PPC Land, 28 November 2026",
+      "quote": "the minister’s office said the original 2024 permit for three smaller buildings remains valid",
+      "url": "https://ppc.land/belgian-region-halts-google-data-centre-over-unpermitted-3-hectare-building/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "be_appeal": {
+      "publisher": "PPC Land, 28 November 2026",
+      "quote": "Google’s appeal waits for its January 7 court hearing",
+      "url": "https://ppc.land/belgian-region-halts-google-data-centre-over-unpermitted-3-hectare-building/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "va_gs5": {
+      "publisher": "Virginia State Corporation Commission (the state’s power regulator), final order on Dominion’s rates, 25 November 2025 (copy hosted by NPR)",
+      "quote": "The Company shall implement a new rate schedule, Rate Schedule GS-5, as set forth below, effective January 1, 2027.",
+      "url": "https://npr.brightspotcdn.com/b6/ac/706130b64d2b8eee6a9832b97e48/20251125-virginiascc-dominionenergyruling.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "va_14": {
+      "publisher": "Virginia State Corporation Commission (the state’s power regulator), final order on Dominion’s rates, 25 November 2025 (copy hosted by NPR)",
+      "quote": "The contract term shall be 14 years.",
+      "url": "https://npr.brightspotcdn.com/b6/ac/706130b64d2b8eee6a9832b97e48/20251125-virginiascc-dominionenergyruling.pdf",
+      "retrieved": "2027-01-02",
+      "kind": "rule",
+      "checked": "page"
+    },
+    "va_85": {
+      "publisher": "Williamsburg Yorktown Daily, 26 November 2025, on the order",
+      "quote": "required to pay a minimum of 85% of contracted distribution and transmission demand, and 60% of generation demand",
+      "url": "https://wydaily.com/latest/regional-national/2025/11/26/scc-creates-new-class-for-large-scale-energy-users/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "va_25": {
+      "publisher": "Williamsburg Yorktown Daily, 26 November 2025, on the order",
+      "quote": "the new GS-5 rate class will comprise customers demanding 25 megawatts or more",
+      "url": "https://wydaily.com/latest/regional-national/2025/11/26/scc-creates-new-class-for-large-scale-energy-users/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
+    },
+    "va_direct": {
+      "publisher": "WTOP, August 2026, from the Virginia Mercury",
+      "quote": "has ordered Dominion Energy to develop a policy to directly assign the cost of transmission infrastructure to data centers and other large-load users",
+      "url": "https://wtop.com/virginia/2026/08/scc-orders-dominion-to-develop-tariff-to-assign-more-transmission-costs-to-data-centers/",
+      "retrieved": "2027-01-02",
+      "kind": "report",
+      "checked": "page"
     }
   },
   "calcs": {
@@ -15581,7 +16317,7 @@
     "se_queue_share": {
       "text": "8,200 MW ÷ 28,250 MW = about 29% of the power asked for",
       "expr": "8200/28250*100",
-      "result": 29.0
+      "result": 29
     },
     "se_clean": {
       "text": "Everything except “other thermal power” (166.9 − 11.6 TWh; the table writes 166,9 and 11,6) = about 93% of the electricity generated in Sweden in 2025: water, nuclear, wind and sun",
@@ -15694,7 +16430,7 @@
     "oh_share": {
       "text": "9 TWh (the largest data centres, May 2024 to April 2025, here called 2024-25) ÷ about 150 TWh (all of Ohio’s electricity, 2023) ≈ 6%",
       "expr": "9/(2363886/1.58*100/1e6)*100",
-      "result": 6.0
+      "result": 6
     },
     "oh_total": {
       "text": "EPRI’s 2,363,886 MWh is 1.58% of Ohio’s electricity, so all of it is 2,363,886 ÷ 1.58% ≈ 150 TWh (149.6)",
@@ -15986,8 +16722,8 @@
       "expr": "59.8*(40-15)*4.184/3600",
       "result": 1.7376,
       "assume": {
-        "40": "shower water at about 40 °C",
         "15": "tap water starts at about 15 °C",
+        "40": "shower water at about 40 °C",
         "4.184": "heating a litre of water by 1 °C takes 4.184 kJ"
       }
     },
@@ -17375,6 +18111,76 @@
       "text": "(6.4% + 7%) ÷ 2 = 6.7%",
       "expr": "(6.4+7)/2",
       "result": 6.7
+    },
+    "it_ida_pct": {
+      "text": "3 TWh ÷ 292.6 TWh that all final users in Italy consumed in 2024 = about 1%",
+      "expr": "3*1000/292640*100",
+      "result": 1.03
+    },
+    "pl_pct": {
+      "text": "459 GWh ÷ 153,841 GWh that all final users consumed in 2024 = about 0.3%",
+      "expr": "459.342/153841*100",
+      "result": 0.3
+    },
+    "pl_four": {
+      "text": "1.75 TWh, the middle of 1.7 to 1.8, ÷ 0.459 TWh = about 4 times",
+      "expr": "(1.7+1.8)/2*1000/459.342",
+      "result": 3.81
+    },
+    "be_pct": {
+      "text": "1,561.5 GWh ÷ 78,551 GWh that all final users consumed in 2024 = about 2%",
+      "expr": "1561.5/78551*100",
+      "result": 1.99
+    },
+    "be_twice": {
+      "text": "3.2 TWh ÷ 1.56 TWh = about 2 times",
+      "expr": "(3+2/10)*1000/1561.5",
+      "result": 2.05
+    },
+    "be_32calc": {
+      "text": "3,2 in the Dutch text is 3.2",
+      "expr": "3+2/10",
+      "result": 3.2
+    },
+    "pl_168": {
+      "text": "16,8 in the Polish text is 16.8",
+      "expr": "16+8/10",
+      "result": 16.8
+    },
+    "pl_288c": {
+      "text": "28,8 in the Polish text is 28.8",
+      "expr": "28+8/10",
+      "result": 28.8
+    },
+    "it_19": {
+      "text": "TEHA’s “1,9%” is 1.9%",
+      "expr": "1+9/10",
+      "result": 1.9
+    },
+    "it_39": {
+      "text": "FIRE’s 3.91 TWh, rounded as the Padua report gives it (“3,9”), is 3.9",
+      "expr": "3+9/10",
+      "result": 3.9
+    },
+    "it_101c": {
+      "text": "“101,4 GW” is 101.4 GW, and 1.9 ÷ 101.4 = under 2%",
+      "expr": "101+4/10",
+      "result": 101.4
+    },
+    "it_68": {
+      "text": "RSE’s “6,8 TWh” is 6.8 TWh",
+      "expr": "6+8/10",
+      "result": 6.8
+    },
+    "it_22": {
+      "text": "RSE’s “2,2%” is 2.2%",
+      "expr": "2+2/10",
+      "result": 2.2
+    },
+    "it_load": {
+      "text": "513 MW × 1.45 × 0.60 × 8,760 hours = 3.91 TWh, the sum behind the figure",
+      "expr": "513*1.45*0.60*8760/1e6",
+      "result": 3.91
     }
   },
   "ladder": [
@@ -18296,7 +19102,7 @@
         ]
       },
       "dontknow": [
-        "Whether another country is higher. Many publish nothing: the European table has no data for Denmark, Italy, Luxembourg and four others.",
+        "Whether another country is higher. Many publish nothing, and in the EU’s own table Bulgaria, Italy, Malta and Serbia keep their figure confidential.",
         "How exact the order is. The figures are for different years, and each country counts in its own way: Ireland goes through its electricity meters, the US works from estimates.",
         "Iceland’s true place. In June 2026 its national power company said approximately 3.5%, about half the energy authority’s estimate for 2024.",
         "Why one ranking looks so different. IDCA, a data-centre industry body, puts Singapore at 19% and Lithuania at 11%. Singapore’s own government says about 10%.",
@@ -18327,7 +19133,8 @@
         "iea_15",
         "ms_idca",
         "ms_nodata",
-        "or_ch"
+        "or_ch",
+        "eu_use"
       ],
       "lead": [
         "ie_cso_share"
@@ -18337,7 +19144,17 @@
       ],
       "chips": [],
       "keys": "which country countries most highest top ranking rank list compare comparison share percent percentage by country iceland reykjavik north dakota idca lithuania",
-      "searched": "2027-01-02"
+      "searched": "2027-01-02",
+      "heads": [
+        [
+          "The biggest share and",
+          "Share is not size"
+        ],
+        [
+          "Inside a country",
+          "Inside a country"
+        ]
+      ]
     },
     {
       "slug": "ai-total",
@@ -20448,7 +21265,7 @@
     {
       "slug": "virginia",
       "added": "2026-11-14",
-      "news": "2026-12-27",
+      "news": "2027-01-02",
       "type": "how-much",
       "cat": "Near you",
       "q": "How much of Virginia’s electricity do data centres use?",
@@ -20465,7 +21282,7 @@
       "result": "About 31% in 2025, by the state’s own energy plan",
       "plain": "About 31% in 2025, by the state’s own energy plan. A research institute put it at about a quarter in 2023. Across the whole US, data centres use about 4.7%.",
       "reveal": "The state’s energy plan says about 31% in 2025. EPRI, a research institute, estimates 25.59% in 2023, or about 33.9 TWh. Across the whole US the share was about 4.7% in 2024.",
-      "answer": "Close to a third. The state’s energy plan of October 2026 says data centres used about 31% of the electricity consumed in Virginia in 2025. It doesn’t say how that was worked out. EPRI, a US electricity research institute, estimates that data centres used 25.59% of the electricity consumed in Virginia in 2023. That is about 33.9 TWh (Hum’s arithmetic). In 2024 EPRI said data centres use more power in Virginia than in any other state. Its 2026 update puts Texas level with it, if crypto mining is counted. Dominion Energy, Virginia’s biggest power company, said in October 2025 that more than 25% of its Virginia sales go to data centres. The reason is Northern Virginia, the largest data-centre market in the world. It holds 13% of the world’s reported data-centre capacity, a state audit found. Loudoun County alone has about half of Virginia’s data-centre industry. For years this did not show: the state’s energy demand was flat from 2006 to 2020. Then it climbed. From 2019 to 2023, electricity sales to commercial customers grew by 14 billion kWh, the most of any US state. A forecast made for the state’s auditors says Virginia’s demand for power would double within 10 years if nothing held it back, with data centres the main driver. EPRI’s 2026 update expects data centres to take 39% to 57% of Virginia’s electricity by 2030. It puts them at 24.4% to 25.4% in 2024, below the state’s own figure for 2025.",
+      "answer": "Close to a third. The state’s energy plan of October 2026 says data centres used about 31% of the electricity consumed in Virginia in 2025. It doesn’t say how that was worked out. EPRI, a US electricity research institute, estimates that data centres used 25.59% of the electricity consumed in Virginia in 2023. That is about 33.9 TWh (Hum’s arithmetic). In 2024 EPRI said data centres use more power in Virginia than in any other state. Its 2026 update puts Texas level with it, if crypto mining is counted. Dominion Energy, Virginia’s biggest power company, said in October 2025 that more than 25% of its Virginia sales go to data centres. The reason is Northern Virginia, the largest data-centre market in the world. It holds 13% of the world’s reported data-centre capacity, a state audit found. Loudoun County alone has about half of Virginia’s data-centre industry. For years this did not show: the state’s energy demand was flat from 2006 to 2020. Then it climbed. From 2019 to 2023, electricity sales to commercial customers grew by 14 billion kWh, the most of any US state. On 1 January 2027 a new rule on who pays began for Dominion’s biggest users, those of 25 MW or more. They must pay for at least 85% of the wires and 60% of the power plants they sign up for, even if they use less. New contracts run for 14 years. In August 2026 the regulator also told Dominion to work out how big users could pay directly for the power lines built for them. A forecast made for the state’s auditors says Virginia’s demand for power would double within 10 years if nothing held it back, with data centres the main driver. EPRI’s 2026 update expects data centres to take 39% to 57% of Virginia’s electricity by 2030. It puts them at 24.4% to 25.4% in 2024, below the state’s own figure for 2025.",
       "heads": [
         [
           "The reason is Northern Virginia",
@@ -20474,6 +21291,10 @@
         [
           "For years this did not show",
           "How it has grown"
+        ],
+        [
+          "On 1 January 2027 a",
+          "Who pays"
         ],
         [
           "A forecast made for",
@@ -20517,7 +21338,8 @@
         "No measured total is published for Virginia. The 31% and the 25.59% come from different places and may not be worked out the same way. Since 2026 the state has taxed data centres on each kilowatt-hour they use, so it should have a count, but Hum has found only the money collected.",
         "Dominion’s “more than 25%” covers only Dominion’s own sales. It leaves out data centres served by electric co-operatives, where the state’s auditors expect most of the growth (about 60%).",
         "The 2030 range rests on projects that have been announced. Many of those are never built.",
-        "The forecast that demand would double within 10 years assumes nothing holds data centres back. The auditors say building enough power stations and power lines for that would be very difficult."
+        "The forecast that demand would double within 10 years assumes nothing holds data centres back. The auditors say building enough power stations and power lines for that would be very difficult.",
+        "Whether the new rule protects people’s bills. It has only just begun, and Hum found no figures on it yet."
       ],
       "next": {
         "deeper": "us-share",
@@ -20550,7 +21372,12 @@
         "va_tax_paid",
         "tx_epri26_par",
         "va_ch",
-        "st_va"
+        "st_va",
+        "va_gs5",
+        "va_14",
+        "va_85",
+        "va_25",
+        "va_direct"
       ],
       "lead": [
         "va_plan_31"
@@ -20560,7 +21387,7 @@
       ],
       "chips": [],
       "keys": "virginia loudoun ashburn dominion northern nova data center alley state usa america",
-      "searched": "2026-12-31"
+      "searched": "2027-01-02"
     },
     {
       "slug": "germany",
@@ -24169,7 +24996,7 @@
             "source": "nl_cbs_series"
           },
           {
-            "value": 5.0,
+            "value": 5,
             "label": "2025",
             "how": "CBS, provisional",
             "source": "nl_cbs_series"
@@ -25517,6 +26344,264 @@
       ],
       "chips": [],
       "keys": "indiana indianapolis new carlisle south bend fort wayne monrovia lebanon michigan city nipsco i&m aep aes amazon google meta microsoft tax exemption sales tax pause moratorium ban state usa america hoosier",
+      "searched": "2027-01-02"
+    },
+    {
+      "slug": "italy",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of Italy’s electricity do data centres use?",
+      "guess": {
+        "prompt": "Reports say Italy’s data centres used 3.9 TWh in 2024. Where is the earliest place Hum found that figure?",
+        "options": [
+          "Electricity meters",
+          "The grid company",
+          "A report that used ChatGPT",
+          "The EU"
+        ],
+        "right": 2
+      },
+      "result": "The official figure is secret. Estimates run from about 1% to 2.2%",
+      "plain": "The public can’t know. Italy gives the EU a figure, and it is confidential. Estimates run from about 1% to 2.2%. One that several reports give was worked out with ChatGPT.",
+      "reveal": "The report says so itself, and that the results are “not direct outputs from real-world measurement”. Later reports gave the figure without saying that.",
+      "answer": "The public can’t know. Italy has a figure for 2022, 2023 and 2024, and the EU’s statistics office marks each of them confidential. Hum found no public reason for that. Such figures are hidden when they could tell you about single companies. The estimates disagree. RSE, an energy research body, has 6.8 TWh for 2025, or 2.2% of the country’s electricity. The consultancy TEHA, in a report with the power company A2A, says 1.9% for 2024. IDA, the data centres’ own trade body, says 2 to 3 TWh at most, which would be about 1% or less (Hum’s arithmetic). You may also meet 3.9 TWh for 2024. Be careful with that one. The earliest place Hum found it is a report of September 2025 by FIRE, an association for energy managers. FIRE is open about it: the assessment “was conducted using ChatGPT”, the results are “not direct outputs from real-world measurement”, and ChatGPT’s own text “contains errors”. The report calls the 3.91 TWh AI’s use. But the sum behind it starts from 513 MW, which others give as the size of all data centres in Italy. In November 2025 the think tank I-Com gave 3.91 TWh for all data centres, and named FIRE’s report. In July 2026 a University of Padua report, supported by WWF Italy, gave 3.9 TWh with the same split, 66% for answering questions. It credits Terna, the grid company. Hum found no Terna document with that figure, so it very likely comes from the same place, but Hum can’t prove it. What is coming is no clearer. Terna and the gas network Snam expect data centres to need about 15 TWh in 2030. Terna’s plan a year earlier had said 11. Companies had asked for 101.4 GW of connections by October 2026, and only 1.9 GW of that was at an advanced stage, by a study from the Politecnico di Milano. The energy regulator is rewriting the rules for the queue, and means to finish by the end of 2027. Lombardy, the region around Milan, tightened its law at the end of November 2026. Building on farmland now costs three times the normal charge, and five times in protected areas. Legambiente, an environmental group, says that is not enough, and residents’ groups want a pause.",
+      "heads": [
+        [
+          "You may also meet",
+          "One figure, traced back"
+        ],
+        [
+          "What is coming is",
+          "What is planned"
+        ],
+        [
+          "Lombardy, the region around",
+          "The rules"
+        ]
+      ],
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In France it was 1.1% that year, and in Ireland 21.3%, in the EU’s figures.",
+      "you": false,
+      "dontknow": [
+        "The real total. Somebody in Italy has counted it, and Hum found no page that says who sends it to the EU, or why it is confidential.",
+        "Whether Terna ever published 3.9 TWh. Hum looked and found nothing, but can’t rule it out.",
+        "How much will be built. Nearly all the requests to connect are at an early stage.",
+        "Which estimate is closest. They count different sites and assume different amounts of use, and none of them read the meters."
+      ],
+      "next": {
+        "deeper": "big-data-centre",
+        "bigger": "world-share",
+        "closer": "france"
+      },
+      "share": "How much electricity do Italy’s data centres use? The official figure is confidential, and one that several reports give was worked out with ChatGPT.",
+      "cites": [
+        "it_row",
+        "eu_secret",
+        "it_rse",
+        "it_rse22",
+        "it_teha",
+        "it_ida",
+        "it_gpt",
+        "it_notreal",
+        "it_errors",
+        "it_391",
+        "it_513",
+        "it_icom",
+        "it_icom2",
+        "it_wwf",
+        "it_padua",
+        "it_15",
+        "it_terna11",
+        "it_101",
+        "it_arera",
+        "it_lomb",
+        "it_lega",
+        "se_cbs_21",
+        "iea_15"
+      ],
+      "lead": [
+        "it_row"
+      ],
+      "calcs": [
+        "it_ida_pct",
+        "it_19",
+        "it_39",
+        "it_68",
+        "it_22",
+        "it_load",
+        "it_101c"
+      ],
+      "chips": [],
+      "keys": "italy italian italia milan milano lombardy lombardia piedmont piemonte rome roma turin torino lodi a2a terna arera gse istat enea teha wwf chatgpt consumo elettricità europe",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "searched": "2027-01-02"
+    },
+    {
+      "slug": "poland",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of Poland’s electricity do data centres use?",
+      "guess": {
+        "prompt": "How much did Poland tell the EU its data centres used in 2023?",
+        "options": [
+          "Nothing",
+          "459 GWh",
+          "1.7 TWh",
+          "28.8 TWh"
+        ],
+        "right": 0
+      },
+      "result": "About 0.3% by the official figure for 2024. Another estimate says about 1%",
+      "plain": "About 0.3% in 2024, by the figure Poland gave the EU. A trade site says about 1%, several times as much. For the years before, Poland reported zero, but countries didn’t have to count until 2024.",
+      "reveal": "It reported zero for 2022 and 2023, and then 459 GWh for 2024. That was the first year countries had to report, so the zeros say little.",
+      "answer": "About 0.3% in 2024, by the figure Poland gave the EU’s statistics office: 459 GWh (the share is Hum’s arithmetic). It may well be too low. The EU only asks about sites of 1 MW or more. The trade site ITwiz put it at 1.7 to 1.8 TWh a year in February 2026, or about 1% of the country’s electricity. That is about four times as much, and it seems to assume that the sites run at nearly full power all year. For 2022 and 2023 Poland had reported zero. That says little: 2024 was the first year countries had to report. The queue is a lesson in how plans shrink. Requests to connect data centres had grown to between 150 and 200 GW, several times the most power the whole country uses at once. On 30 April 2026 a new law made every applicant pay a deposit of 60 zloty a kilowatt, up to 6 million zloty. At the end of September about 11 GW was left in the grid company’s register, and even that may fall. In a draft plan the grid company, PSE, counts on new data centres needing 16.8 TWh a year in 2036 and 28.8 TWh in 2040. Those are assumptions for planning, not what data centres use now. People near some of the sites don’t want them. In November 2026 residents protested outside parliament in Warsaw and asked for a halt to new projects.",
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In neighbouring Germany it was 4.2% that year, in the EU’s figures.",
+      "you": false,
+      "dontknow": [
+        "Why the official 459 GWh is so far below the other estimate. Leaving out sites under 1 MW explains some of it, and Hum found nobody who says how much.",
+        "How much will be built. The deposit has cleared most of the queue, and what was left at the end of September 2026 was still many times what runs today.",
+        "How much is for AI. Nobody publishes that for Poland."
+      ],
+      "next": {
+        "deeper": "big-data-centre",
+        "bigger": "world-share",
+        "closer": "germany"
+      },
+      "share": "Data centres used about 0.3% of Poland’s electricity in 2024 by the official figure. A trade site says about 1%.",
+      "cites": [
+        "pl_row",
+        "eu_1mw",
+        "pl_30sep",
+        "pl_new",
+        "pl_17",
+        "pl_200",
+        "pl_peak",
+        "pl_fee",
+        "pl_30apr",
+        "pl_11gw",
+        "pl_288",
+        "pl_notuse",
+        "pl_halt",
+        "se_cbs_21",
+        "iea_15"
+      ],
+      "lead": [
+        "pl_row"
+      ],
+      "calcs": [
+        "pl_pct",
+        "pl_four",
+        "pl_168",
+        "pl_288c"
+      ],
+      "chips": [],
+      "keys": "poland polish polska warsaw warszawa konin choczewo pomerania krakow poznan pse ure atman google microsoft centra danych prąd zloty europe",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
+      "searched": "2027-01-02"
+    },
+    {
+      "slug": "belgium",
+      "type": "how-much",
+      "cat": "Near you",
+      "q": "How much of Belgium’s electricity do data centres use?",
+      "guess": {
+        "prompt": "How much electricity does Belgium’s grid company expect data centres to use in 2034?",
+        "options": [
+          "Almost 1 TWh",
+          "Almost 8 TWh",
+          "Almost 80 TWh",
+          "Almost 800 TWh"
+        ],
+        "right": 1
+      },
+      "result": "About 2% in 2024 by the official figure, or 4% by another count",
+      "plain": "About 2% in 2024, by the figure Belgium gave the EU. Another count, for the big ones alone, says 4%. The grid company expects them to use more than twice as much electricity by 2034 as now.",
+      "reveal": "That is more than twice the 3.2 TWh of today. An “eight times as much” in the news was about places reserved on the grid, and was corrected.",
+      "answer": "About 2% in 2024, by the figure Belgium gave the EU’s statistics office: 1,561.5 GWh, or about 1.6 TWh (the share is Hum’s arithmetic). Another count is twice as high. In September 2026 VRT, the Flemish public broadcaster, reported that 47 large data centres use 3.2 TWh, or 4% of the country’s electricity. That is a later year, which explains some of the gap, and Hum found nobody who explains the rest. Elia, which runs the main grid, expects data centres to use almost 8 TWh in 2034. You may have read that they will need eight times as much. VRT first reported that too, and corrected it: that figure is for places reserved on the grid, and Elia expects many of those projects never to be built. Who gets a place is the real argument now. The federal energy regulator says that projects not built on time will lose their reservation. In Flanders, a draft law would put data centres, and some battery sites, last in the queue where the grid is full. The region’s own energy regulator supports the aim, but has advised against passing it in its current form. In Wallonia, inspectors stopped work at a Google site near Charleroi on 26 November 2026. They had found a building of 30,000 square metres almost finished, although the change to its permit had been refused in August. The minister’s office says the first permit, for three smaller buildings, is still valid. Google is challenging the refusal, and the top administrative court is to hear the case on 7 January 2027. The industry says data centres are part of a country’s strategic infrastructure, and that it is investing in its own clean power.",
+      "heads": [
+        [
+          "Who gets a place",
+          "Who gets a place"
+        ],
+        [
+          "In Wallonia, inspectors stopped",
+          "Google’s site near Charleroi"
+        ]
+      ],
+      "world": "Worldwide, data centres used about 1.5% of electricity in 2024 (IEA). In the Netherlands next door it was 4.6% that year, and in France 1.1%, by the Dutch statistics office’s table of EU figures.",
+      "you": false,
+      "points": {
+        "title": "Share of Belgium’s electricity used by data centres: two counts, and the world",
+        "unit": "% of electricity",
+        "items": [
+          {
+            "value": 2,
+            "label": "Belgium, 2024, official figure",
+            "how": "Eurostat, Hum’s sum",
+            "source": "be_row"
+          },
+          {
+            "value": 4,
+            "label": "Belgium, 47 large sites",
+            "how": "VRT, September 2026",
+            "source": "be_4"
+          },
+          {
+            "value": 1.5,
+            "label": "World, 2024",
+            "how": "IEA estimate",
+            "source": "iea_15"
+          }
+        ]
+      },
+      "dontknow": [
+        "Which count is closer. The official figure is for 2024 and leaves out sites under 1 MW. The other is from 2026 and covers the 47 large ones.",
+        "How much of what is reserved will be built. Elia itself expects that many projects won’t be.",
+        "What the court will decide on Google’s site. The hearing was still ahead when Hum last looked.",
+        "How much of it is for AI. Nobody publishes that for Belgium."
+      ],
+      "next": {
+        "deeper": "big-data-centre",
+        "bigger": "world-share",
+        "closer": "netherlands"
+      },
+      "share": "Data centres used about 2% of Belgium’s electricity in 2024 by the official figure, and 4% by another count.",
+      "cites": [
+        "be_row",
+        "eu_1mw",
+        "be_32",
+        "be_4",
+        "be_8",
+        "be_8x",
+        "be_corr",
+        "be_notbuilt",
+        "be_lose",
+        "be_flem",
+        "be_last",
+        "be_aim",
+        "be_google",
+        "be_26nov",
+        "be_hearing",
+        "be_valid",
+        "be_appeal",
+        "be_strat",
+        "be_green",
+        "se_cbs_21",
+        "iea_15"
+      ],
+      "lead": [
+        "be_row"
+      ],
+      "calcs": [
+        "be_pct",
+        "be_twice",
+        "be_32calc"
+      ],
+      "chips": [],
+      "keys": "belgium belgian belgië belgique brussels bruxelles brussel flanders vlaanderen wallonia wallonie charleroi farciennes aiseau saint-ghislain mons hainaut elia creg vreg google datacenters stroom électricité europe",
+      "added": "2027-01-02",
+      "news": "2027-01-02",
       "searched": "2027-01-02"
     },
     {
@@ -26922,8 +28007,346 @@
     "us": [
       4.3,
       4.7,
-      9.0,
+      9,
       16.7
     ]
+  },
+  "europe": {
+    "useFrom": "eu_use",
+    "totalFrom": "eu_total",
+    "year": "2024",
+    "updated": "2026-07-27",
+    "totalsUpdated": "2026-12-17",
+    "rows": {
+      "BE": {
+        "name": "Belgium",
+        "gwh": {
+          "2022": 1016.9,
+          "2023": 1048.1,
+          "2024": 1561.5
+        },
+        "total": 78550.6
+      },
+      "BG": {
+        "name": "Bulgaria",
+        "gwh": {
+          "2022": 0,
+          "2023": 0
+        },
+        "secret": [
+          "2024"
+        ],
+        "total": 32495.071
+      },
+      "CZ": {
+        "name": "Czechia",
+        "gwh": {
+          "2022": 0,
+          "2023": 19.916,
+          "2024": 329.62
+        },
+        "estimated": [
+          "2023"
+        ],
+        "total": 56039.245
+      },
+      "DK": {
+        "name": "Denmark",
+        "gwh": {
+          "2020": 0,
+          "2021": 0,
+          "2022": 0
+        },
+        "total": 33163.106
+      },
+      "DE": {
+        "name": "Germany",
+        "gwh": {
+          "2022": 17900,
+          "2023": 18000,
+          "2024": 20000
+        },
+        "total": 475388
+      },
+      "EE": {
+        "name": "Estonia",
+        "gwh": {
+          "2022": 0,
+          "2023": 0,
+          "2024": 0
+        },
+        "total": 7030.061
+      },
+      "IE": {
+        "name": "Ireland",
+        "gwh": {
+          "2020": 3027,
+          "2021": 4010,
+          "2022": 5271,
+          "2023": 6336,
+          "2024": 6969
+        },
+        "total": 32915.011
+      },
+      "EL": {
+        "name": "Greece",
+        "gwh": {
+          "2024": 39.8
+        },
+        "total": 50994.075
+      },
+      "ES": {
+        "name": "Spain",
+        "gwh": {
+          "2024": 716.263
+        },
+        "total": 236573.447
+      },
+      "FR": {
+        "name": "France",
+        "gwh": {
+          "2022": 3920.303,
+          "2023": 4061.747,
+          "2024": 4348.256
+        },
+        "total": 408701.048
+      },
+      "HR": {
+        "name": "Croatia",
+        "gwh": {
+          "2022": 0,
+          "2023": 0
+        },
+        "total": 17133.22
+      },
+      "IT": {
+        "name": "Italy",
+        "secret": [
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "total": 292639.77
+      },
+      "CY": {
+        "name": "Cyprus",
+        "gwh": {
+          "2024": 3.4
+        },
+        "total": 5289.145
+      },
+      "LV": {
+        "name": "Latvia",
+        "gwh": {
+          "2020": 0,
+          "2021": 0,
+          "2022": 0,
+          "2023": 0,
+          "2024": 7.773
+        },
+        "total": 6753.587
+      },
+      "LT": {
+        "name": "Lithuania",
+        "gwh": {
+          "2022": 0,
+          "2023": 0,
+          "2024": 17.3
+        },
+        "total": 11607.6
+      },
+      "LU": {
+        "name": "Luxembourg",
+        "gwh": {
+          "2023": 0
+        },
+        "total": 6223.526
+      },
+      "HU": {
+        "name": "Hungary",
+        "gwh": {
+          "2022": 0,
+          "2023": 0,
+          "2024": 93.068
+        },
+        "total": 42205
+      },
+      "MT": {
+        "name": "Malta",
+        "gwh": {
+          "2021": 0
+        },
+        "secret": [
+          "2023",
+          "2024"
+        ],
+        "total": 2868.231
+      },
+      "NL": {
+        "name": "Netherlands",
+        "gwh": {
+          "2022": 4305.699,
+          "2023": 4489.041,
+          "2024": 5092.643
+        },
+        "total": 108384.01
+      },
+      "AT": {
+        "name": "Austria",
+        "gwh": {
+          "2020": 161.071,
+          "2021": 162.375,
+          "2022": 198.422,
+          "2023": 200.01,
+          "2024": 207.018
+        },
+        "total": 65385.114
+      },
+      "PL": {
+        "name": "Poland",
+        "gwh": {
+          "2022": 0,
+          "2023": 0,
+          "2024": 459.342
+        },
+        "total": 153840.761
+      },
+      "PT": {
+        "name": "Portugal",
+        "gwh": {
+          "2022": 25.883,
+          "2023": 70.212,
+          "2024": 79.597
+        },
+        "estimated": [
+          "2022"
+        ],
+        "total": 51324.441
+      },
+      "RO": {
+        "name": "Romania",
+        "gwh": {
+          "2023": 0,
+          "2024": 1.624
+        },
+        "estimated": [
+          "2024"
+        ],
+        "total": 45805.746
+      },
+      "SI": {
+        "name": "Slovenia",
+        "gwh": {
+          "2023": 12.541,
+          "2024": 11.703
+        },
+        "total": 12452.507
+      },
+      "SK": {
+        "name": "Slovakia",
+        "gwh": {
+          "2022": 0,
+          "2023": 0,
+          "2024": 41.62
+        },
+        "estimated": [
+          "2024"
+        ],
+        "total": 22122
+      },
+      "FI": {
+        "name": "Finland",
+        "gwh": {
+          "2024": 2347
+        },
+        "total": 76684
+      },
+      "SE": {
+        "name": "Sweden",
+        "gwh": {
+          "2022": 3000,
+          "2023": 2199.52,
+          "2024": 2640.097
+        },
+        "estimated": [
+          "2022"
+        ],
+        "total": 124677.63
+      },
+      "IS": {
+        "name": "Iceland",
+        "total": 18486.381
+      },
+      "NO": {
+        "name": "Norway",
+        "gwh": {
+          "2022": 1172,
+          "2023": 1431.764,
+          "2024": 2026.886
+        },
+        "total": 128970.82
+      },
+      "CH": {
+        "name": "Switzerland"
+      },
+      "UK": {
+        "name": "United Kingdom"
+      },
+      "ME": {
+        "name": "Montenegro",
+        "gwh": {
+          "2020": 1.328,
+          "2021": 1.303,
+          "2022": 1.825,
+          "2023": 2.043,
+          "2024": 1.96
+        },
+        "total": 2804.9
+      },
+      "MK": {
+        "name": "North Macedonia",
+        "gwh": {
+          "2023": 0,
+          "2024": 0
+        },
+        "total": 5700.494
+      },
+      "AL": {
+        "name": "Albania",
+        "gwh": {
+          "2023": 11.895,
+          "2024": 12.044
+        },
+        "total": 6975.358
+      },
+      "RS": {
+        "name": "Serbia",
+        "secret": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "total": 30871.244
+      },
+      "TR": {
+        "name": "Turkey",
+        "gwh": {
+          "2023": 593.704,
+          "2024": 644.841
+        },
+        "total": 308673.931
+      },
+      "MD": {
+        "name": "Moldova",
+        "gwh": {
+          "2022": 6.8,
+          "2023": 9.2,
+          "2024": 6.82
+        },
+        "total": 4283.5
+      }
+    }
   }
 }

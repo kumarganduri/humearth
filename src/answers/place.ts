@@ -139,6 +139,7 @@ function doHtml(p: Place, src: AnswersSource): string {
 
 /** Where a place inside the US sits on the map of states (/states). */
 function onMap(p: Place, src: AnswersSource): string {
+  if (src.europe && p.region === 'Europe') { const c = Object.values(src.europe.rows).find((r) => r.name === (p.country ?? p.name)); return `\n<p><a href="/europe${c ? `#${c.name.toLowerCase().replace(/ /g, '-')}` : ''}">Next to the rest of Europe, on a map</a></p>`; }
   if (!src.states || (p.region !== 'Inside the United States' && p.slug !== 'united-states')) return '';
   const inState: Record<string, string> = { phoenix: 'arizona', 'loudoun-county': 'virginia', memphis: 'tennessee' }, state = inState[p.slug] ?? p.slug, one = Object.values(src.states.rows).some((r) => r.name.toLowerCase().replace(/ /g, '-') === state);
   return `\n<p><a href="/states${one ? `#${state}` : ''}">${one ? 'The state next to all the others, on a map' : 'Every US state’s share, on a map'}</a></p>`;
@@ -178,6 +179,7 @@ export function placeData(src: AnswersSource, f: PlaceFiles): PlaceData {
   return {
     places: PLACES.map((p) => ({ slug: p.slug, names: p.names.includes(p.name) ? p.names : [p.name, ...p.names], near: p.near ?? [], langs: (p.regions ?? []).map((r) => `x-${r}`) })),
     countries: f.countries.countries.filter((c) => !covered.has(c.name)).map((c) => ({ name: c.name, twh: c.demandTWh })),
+    europe: Object.values(src.europe?.rows ?? {}).map((r) => r.name),
     year: f.countries.year, world: src.ladder.find((r) => r.key === 'all')!.wh / 1e12,
   };
 }
@@ -189,6 +191,7 @@ export function placesBody(src: AnswersSource, f: PlaceFiles): string {
 <p class="lede">Pick a country, a US state or a county. You get everything Hum knows about data centres there on one page, and what you can do.</p>
 <p><a class="all-topic" href="${answerUrl('biggest-share')}">Which country’s data centres use the biggest share of its electricity?</a></p>
 <p><a class="all-topic" href="/states">Every US state’s share, on a map</a></p>
+<p><a class="all-topic" href="/europe">Europe, country by country, on a map</a></p>
 <div class="js-only pf" role="search"><label for="pf">Find your place</label><input id="pf" type="search" maxlength="60" autocomplete="off" placeholder="e.g. India, Ohio, Dublin" aria-controls="pf-list"></div>
 <div class="js-only pf-own" id="pf-own"><p class="muted">Type a place, or choose one below. What you type stays on this page.</p></div>
 <p class="sr-only" id="pf-say" role="status"></p>

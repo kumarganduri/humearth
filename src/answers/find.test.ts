@@ -87,9 +87,9 @@ describe('the visitor’s own country', () => {
   });
   it('is read from the region, like the visitor’s home', () => {
     expect(placeOf(['en-GB', 'en-US'])).toBe('GB');
-    expect(placeOf(['en', 'it-IT', 'en-IE'])).toBe('IE');
+    expect(placeOf(['en', 'pt-PT', 'en-IE'])).toBe('IE');
     expect(placeOf(['zh-Hant-SG'])).toBe('SG');
-    expect(placeOf(['en', 'it-IT'])).toBeNull();
+    expect(placeOf(['en', 'pt-PT'])).toBeNull();
     const hits = [{ q: 'a', slug: 'ireland-bills', cat: 'x' }, { q: 'b', slug: 'uk-bills', cat: 'y' }];
     expect(ownFirst(hits, 'bill', ['en-GB'])).toEqual(hits); // another kind of answer stays where it is
   });

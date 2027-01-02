@@ -22,7 +22,7 @@ document.addEventListener('click', (e) => {
   if (!f || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault(); show(f, true);
 });
-pick.addEventListener('change', () => { const f = d.all.find((x) => x.code === pick.value); if (f) show(f, false); });
+pick.addEventListener('change', () => { const f = d.all.find((x) => x.code === pick.value); if (f) { show(f, false); card.scrollIntoView({ block: 'nearest' }); } else { card.hidden = true; document.querySelector('.st-t[aria-current]')?.removeAttribute('aria-current'); history.replaceState(null, '', location.pathname); } });
 const fromHash = () => { const f = pickState(searchFromHash(location.hash) || location.hash.slice(1), d.all); if (f) show(f, true); };
 fromHash();
 addEventListener('hashchange', fromHash);

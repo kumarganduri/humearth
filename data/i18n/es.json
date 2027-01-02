@@ -798,6 +798,70 @@
         ]
       },
       "of": "675fb48259ae"
+    },
+    "biggest-share": {
+      "dec": ",",
+      "q": "¿En qué país es mayor la proporción de la electricidad que usan los centros de datos?",
+      "result": "Irlanda, entre los países de los que Hum ha encontrado cifras: el 23 % en 2025",
+      "plain": "Irlanda, entre los países de los que Hum ha encontrado cifras: el 23 % en 2025. Le sigue Singapur, con cerca del 10 %. En Estados Unidos, donde más electricidad usan en total, es menos del 5 %.",
+      "answer": "Irlanda, entre los países de los que Hum ha encontrado cifras. Sus centros de datos usaron el 23 % de la electricidad medida del país en 2025. En una tabla de cifras europeas de 2024, la parte de Irlanda es unas 4,6 veces la del siguiente país, los Países Bajos. Singapur es el segundo en la lista de Hum, con algo más del 10 % en 2024. El regulador de la energía de Malasia dio el 9,28 % en septiembre de 2026. Islandia tenía el 6,7 % en 2024, según un cálculo de su autoridad de la energía. Los Países Bajos están en el 5 % y Estados Unidos en el 4,7 %. La mayor proporción y el mayor consumo son cosas distintas. De toda la electricidad que usaron los centros de datos en 2024, Estados Unidos tuvo el 45 % y China el 25 %. Pero los dos países son tan grandes que los centros de datos siguen siendo una parte pequeña del total: cerca del 1,6 % en China. Arriba quedan los países pequeños con muchos centros de datos. Dentro de un país, la parte puede ser mucho mayor. En el estado de Virginia, en Estados Unidos, fue cerca del 31 % en 2025, según el plan de energía del propio estado. En Oregón fue del 16,7 % al 20,5 % en 2024, según un cálculo de EPRI, un instituto de investigación eléctrica de Estados Unidos. Slough, una ciudad junto a Londres, tenía el 65 % en 2024. En Santa Clara, en el Silicon Valley de California, es el 55 %, según la compañía eléctrica de la ciudad.",
+      "heads": [
+        [
+          "La mayor proporción y",
+          "Proporción no es tamaño"
+        ],
+        [
+          "Dentro de un país",
+          "Dentro de un país"
+        ]
+      ],
+      "world": "En todo el mundo, los centros de datos usaron cerca del 1,5 % de toda la electricidad en 2024, según el cálculo de la AIE. Así que la parte de Irlanda en 2025 fue muchas veces la del mundo. Donde los centros de datos están muy juntos, la red local lo nota mucho antes que el total mundial.",
+      "dontknow": [
+        "Si otro país tiene más. Muchos no publican nada, y en la tabla de la propia UE, Bulgaria, Italia, Malta y Serbia mantienen su cifra como confidencial.",
+        "Hasta qué punto es exacto el orden. Las cifras son de años distintos, y cada país cuenta a su manera: Irlanda repasa sus contadores de electricidad, y Estados Unidos trabaja con cálculos.",
+        "El lugar real de Islandia. En junio de 2026 su compañía eléctrica nacional dijo que era aproximadamente el 3,5 %, cerca de la mitad del cálculo de la autoridad de la energía para 2024.",
+        "Por qué una clasificación es tan distinta. IDCA, una organización del sector de los centros de datos, pone a Singapur en el 19 % y a Lituania en el 11 %. El gobierno de Singapur dice que es cerca del 10 %.",
+        "Cuánto de todo esto es IA. Ninguno de estos recuentos lo separa por país."
+      ],
+      "points": {
+        "title": "Parte de la electricidad que usan los centros de datos: la última cifra que Hum tiene de cada país",
+        "unit": "% de la electricidad",
+        "items": [
+          [
+            "Irlanda",
+            "2025, contado en los contadores"
+          ],
+          [
+            "Singapur",
+            "2024, algo más que esto"
+          ],
+          [
+            "Malasia",
+            "septiembre de 2026, el regulador"
+          ],
+          [
+            "Islandia",
+            "2024, cálculo"
+          ],
+          [
+            "Países Bajos",
+            "2025, recuento provisional"
+          ],
+          [
+            "Estados Unidos",
+            "2024, cálculo"
+          ],
+          [
+            "China",
+            "2025, la agencia de la energía"
+          ],
+          [
+            "El mundo",
+            "2024, cálculo"
+          ]
+        ]
+      },
+      "of": "75bd2e98a026"
     }
   }
 }

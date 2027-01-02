@@ -150,6 +150,7 @@ describe('the tools', () => {
     expect(tool('search', { query: 'ireland electricity' }).content[0].text).toMatch(/\(Hum [0-9A-Z]{3}-[0-9A-Z]{3}\)/);
   });
   it('has a figure for a US state no answer is about', () => { const r = tool('place', { name: 'Iowa' }); expect(r.content[0].text).toContain('Iowa: data centres used about 14% of its electricity in 2024'); expect(r.content[0].text).toContain('/states#iowa'); expect(r.structuredContent.state).toMatchObject({ code: 'IA', pct23: 11.43 }); expect(tool('place', { name: 'Ireland' }).structuredContent.state).toBeUndefined(); });
+  it('has a line for a European country no answer is about, and says when its figure is confidential', () => { const r = tool('place', { name: 'Malta' }); expect(r.content[0].text).toContain('it is confidential'); expect(r.content[0].text).toContain('/europe#malta'); expect(tool('search', { query: 'data centres in Portugal' }).content[0].text).toContain('/europe#portugal'); });
   it('gives old forecasts with their mark', () => { const r = tool('old_forecasts', { about: 'ireland' }); expect(r.structuredContent.forecasts[0]).toMatchObject({ mark: 'Too low', place: 'Ireland' }); });
   it('says so when an argument has the wrong name', () => { const r = tool('missing_numbers', { place: 'Ireland' }); expect(r.isError).toBe(true); expect(r.content[0].text).toContain('no argument "place"'); });
   it('checks a draft answer: the claim, the size and the slip', () => {

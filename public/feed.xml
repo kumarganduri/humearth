@@ -48,6 +48,30 @@
     <summary>About 1.4%, by a study from January 2026. Nobody measures it. It is growing fast: businesses’ electricity use jumped in 2026, and far more data centres have signed up for power.</summary>
   </entry>
   <entry>
+    <title>How much of Italy’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/italy" />
+    <id>https://humearth.org/q/italy</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>The public can’t know. Italy gives the EU a figure, and it is confidential. Estimates run from about 1% to 2.2%. One that several reports give was worked out with ChatGPT.</summary>
+  </entry>
+  <entry>
+    <title>How much of Poland’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/poland" />
+    <id>https://humearth.org/q/poland</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About 0.3% in 2024, by the figure Poland gave the EU. A trade site says about 1%, several times as much. For the years before, Poland reported zero, but countries didn’t have to count until 2024.</summary>
+  </entry>
+  <entry>
+    <title>How much of Belgium’s electricity do data centres use?</title>
+    <link rel="alternate" type="text/html" href="https://humearth.org/q/belgium" />
+    <id>https://humearth.org/q/belgium</id>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>About 2% in 2024, by the figure Belgium gave the EU. Another count, for the big ones alone, says 4%. The grid company expects them to use more than twice as much electricity by 2034 as now.</summary>
+  </entry>
+  <entry>
     <title>How much of Illinois’s electricity do data centres use, and who pays for them?</title>
     <link rel="alternate" type="text/html" href="https://humearth.org/q/illinois" />
     <id>https://humearth.org/q/illinois</id>
@@ -382,29 +406,5 @@
     <published>2026-12-13T00:00:00Z</published>
     <updated>2026-12-13T00:00:00Z</updated>
     <summary>Nobody has worked it out. The main charges are frozen until the end of 2028. After that it is disputed: regulators’ staff say new power plants could cost a home about $20 a month.</summary>
-  </entry>
-  <entry>
-    <title>Are data centres taking Querétaro’s water and power?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/queretaro" />
-    <id>https://humearth.org/q/queretaro</id>
-    <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
-    <summary>For water, nobody knows: no data centre there publishes its use, and the state only starts publishing in 2027. The clearer strain is an old power grid that can’t keep up.</summary>
-  </entry>
-  <entry>
-    <title>What do data centres mean for Loudoun County?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/loudoun" />
-    <id>https://humearth.org/q/loudoun</id>
-    <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Data centres pay about 39% of Loudoun County’s budget, and the home tax rate has generally been cut each year for ten years. Neighbours live with the noise, power lines and substations.</summary>
-  </entry>
-  <entry>
-    <title>How much of Texas’s electricity do data centres use?</title>
-    <link rel="alternate" type="text/html" href="https://humearth.org/q/texas" />
-    <id>https://humearth.org/q/texas</id>
-    <published>2026-11-15T00:00:00Z</published>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <summary>About 6.4% to 7% in 2024, by one estimate. It is growing fast: requests to connect add up to about 5.5 times the main grid’s highest demand in 2024.</summary>
   </entry>
 </feed>
